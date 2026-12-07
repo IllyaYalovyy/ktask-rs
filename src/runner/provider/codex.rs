@@ -68,7 +68,6 @@ pub(super) fn launch(
 pub(super) fn event(stream: &mut Stream, value: &Value) -> Result<Vec<Event>> {
     let mut events = Vec::new();
     let kind = value["type"].as_str().unwrap_or("");
-    stream.input_accepted |= matches!(kind, "item.started" | "item.completed" | "turn.completed");
     match kind {
         "thread.started" => events.extend(stream.session(value["thread_id"].as_str())),
         "turn.completed" => {

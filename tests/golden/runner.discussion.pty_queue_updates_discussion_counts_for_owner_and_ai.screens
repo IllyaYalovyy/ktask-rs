@@ -115,26 +115,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ owner opened Discussion · 70x22 · keyboard+mouse
  project : ○ #1 Check the complete discussion count on a task with a …
- 1 Current  2 Queue  3 History                   9 Config  0 Projects
- Queue · 2 shown / 2 total · execution order
-[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
-╭ Queue · 1 / 2 · Ready ─────────────────────────────────────────────╮
 ╭ Task #1 · Discussion ──────────────────────────────────────────────╮
-│Owner's topic · 2 messages                                          │
-│Worker's topic · 1 message                                          │
+│── Worker's topic ──                                                │
+│worker · <date>                                                     │
+│An AI topic opener                                                  │
+│                                                                    │
+│── Owner's topic ──                                                 │
+│owner · <date>                                                      │
+│An owner message                                                    │
+│                                                                    │
+│planner · <date>                                                    │
+│An AI reply                                                         │
 │Action                                                              │
-│< Open topic >   click / Space to change                            │
+│< Reply >   click / Space to change                                 │
 │Topic                                                               │
 │< Owner's topic >   click / Space to change                         │
-│Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close    │
-│                                                                    │
-│[Copy] [Open] [Close] [Up] [Down]                                   │
-│                                                                    │
-╰────────────────────────────────────────────────────────────────────╯
+│Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc:   │
+│close                                                               │
+│[Copy] [Reply] [Close] [Up] [Down]                                  │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
-
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ owner read clears the new count · 70x22 · keyboard+mouse
  project : ○ #1 Check the complete discussion count on a task with a …
@@ -402,26 +402,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                ││                                        │
 │                                                                                                ││Discussion: 3 total · 0 new             │
 │                                                                                                ││                                        │
-│                                                                                                ││Goal: Create result.txt containing      │
-│                                                                                                ││verified                                │
-│                                                                                                ││                                        │
-│                                                                                                ││Check: result.txt contains verified     │
-│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│                              │Owner's topic · 2 messages                                                  │0 · none yet                  │
-│                              │Worker's topic · 1 message                                                  │                              │
-│                              │Action                                                                      │ codex/execution / none       │
-│                              │< Open topic >   click / Space to change                                    │                              │
+│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮te result.txt containing      │
+│                              │── Worker's topic ──                                                        │                              │
+│                              │worker · <date>                                                             │                              │
+│                              │An AI topic opener                                                          │ult.txt contains verified     │
+│                              │                                                                            │                              │
+│                              │── Owner's topic ──                                                         │0 · none yet                  │
+│                              │owner · <date>                                                              │                              │
+│                              │An owner message                                                            │ codex/execution / none       │
+│                              │                                                                            │                              │
+│                              │planner · <date>                                                            │                              │
+│                              │An AI reply                                                                 │                              │
+│                              │Action                                                                      │                              │
+│                              │< Reply >   click / Space to change                                         │                              │
 │                              │Topic                                                                       │                              │
 │                              │< Owner's topic >   click / Space to change                                 │                              │
-│                              │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │                              │
+│                              │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                              │
 │                              │                                                                            │                              │
-│                              │[Copy] [Open] [Close] [Up] [Down]                                           │                              │
+│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
 │                              │                                                                            │                              │
 │                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                                                ││                                        │
-│                                                                                                ││                                        │
-│                                                                                                ││                                        │
-│                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │

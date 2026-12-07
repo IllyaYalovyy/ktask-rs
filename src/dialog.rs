@@ -69,14 +69,13 @@ pub enum DialogKind {
     Quit,
     Discussion {
         task: i64,
-        topic: Option<i64>,
     },
     DiscussionEdit {
         task: i64,
         version: i64,
-        edit: crate::discussion_ui::Edit,
+        /// The topic replied to; a new topic has none.
+        topic: Option<i64>,
     },
-    Knowledge(Box<crate::knowledge_ui::Session>),
     Task {
         id: Option<usize>,
         insert: bool,

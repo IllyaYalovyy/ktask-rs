@@ -14,9 +14,7 @@ use source::{Kind, Observation, Source, Verification};
 use std::path::PathBuf;
 
 pub(crate) use review::{Batch, Decision};
-pub(crate) use sharing::{
-    Audience, Preview, PublicationStatus, Save, Scope, add_to_prompt, used_ids, used_notice,
-};
+pub(crate) use sharing::{Audience, Save, Scope, add_to_prompt, used_ids, used_notice};
 pub(crate) use transfer::Bundle;
 
 const DEFAULT_INTERVAL_MS: i64 = 7 * 86_400_000;
@@ -61,37 +59,6 @@ impl Advice {
     const SCOPE_LIMIT: usize = 80;
     const GUIDANCE_LIMIT: usize = 900;
     const REUSABLE_LIMIT: usize = 240;
-
-    pub(crate) fn proposal_schema() -> serde_json::Value {
-        serde_json::json!({
-            "type":"object","additionalProperties":false,
-            "required":["kind","topic","title","applicability","version_scope","environment_scope","guidance","reusable_because"],
-            "properties":{
-                "kind":{"type":"string","enum":EntryKind::ALL},
-                "topic":{"type":"string"},
-                "title":{"type":"string"},
-                "applicability":{"type":"string"},
-                "version_scope":{"type":"string"},
-                "environment_scope":{"type":"string"},
-                "guidance":{"type":"string"},
-                "reusable_because":{"type":"string"},
-            }
-        })
-    }
-
-    pub(crate) fn proposal_instructions() -> String {
-        format!(
-            "Use a stable topic of 1–{} characters using only lowercase ASCII letters, digits, and hyphens. \
-             Each version or environment label may be empty for general applicability, or contain up to {} characters using only lowercase ASCII letters, digits, periods, underscores, and hyphens. \
-             Use 1–{} characters for title, 1–{} for applicability, 1–{} for guidance, and 1–{} for reusable_because. Trim surrounding whitespace from these fields.",
-            Self::TOPIC_LIMIT,
-            Self::SCOPE_LIMIT,
-            Self::TITLE_LIMIT,
-            Self::APPLICABILITY_LIMIT,
-            Self::GUIDANCE_LIMIT,
-            Self::REUSABLE_LIMIT,
-        )
-    }
 
     pub(super) fn validate(&self) -> Result<()> {
         require(
@@ -185,19 +152,6 @@ pub(crate) struct Summary {
     pub(crate) scope: Scope,
     #[serde(skip_serializing_if = "Option::is_none")]
     audience: Option<sharing::PublishedAudience>,
-}
-
-pub(crate) struct CatalogCard {
-    pub entry: Summary,
-    pub publication_status: Option<PublicationStatus>,
-}
-
-pub(crate) struct Editable {
-    pub advice: Advice,
-    pub scope: Scope,
-    pub role: Audience,
-    pub category: String,
-    pub publication_status: Option<PublicationStatus>,
 }
 
 #[derive(Debug, PartialEq, Serialize)]
@@ -892,7 +846,7 @@ impl Provenance {
     }
 }
 
-pub(super) fn propose_from_discussion(
+fn propose_from_discussion(
     db: &Connection,
     project: i64,
     actor: &Actor,
@@ -1134,59 +1088,6 @@ impl Service {
         tx.commit()?;
         checks.persist(self.db.connection(), log_source_check_error);
         Ok(results)
-    }
-
-    pub(crate) fn project_knowledge_cards(&self) -> Result<(Vec<CatalogCard>, bool)> {
-        let tx = self.db.connection().unchecked_transaction()?;
-        let mut checks = SourceChecks::default();
-        let results = search(
-            &tx,
-            self.project_id,
-            &[],
-            MAX_SEARCH as usize,
-            true,
-            false,
-            &mut checks,
-        )?;
-        let truncated = results.len() == MAX_SEARCH as usize
-            && tx
-                .prepare("SELECT 1 FROM knowledge_entries WHERE project_id=?1 LIMIT 1 OFFSET ?2")?
-                .exists(params![self.project_id, MAX_SEARCH])?;
-        let cards = results
-            .into_iter()
-            .map(|entry| {
-                Ok(CatalogCard {
-                    publication_status: sharing::publication_status(
-                        &tx,
-                        self.project_id,
-                        &entry.id,
-                    )?,
-                    entry,
-                })
-            })
-            .collect::<Result<_>>()?;
-        tx.commit()?;
-        checks.persist(self.db.connection(), log_source_check_error);
-        Ok((cards, truncated))
-    }
-
-    pub(crate) fn editable_knowledge(&self, id: &str) -> Result<Editable> {
-        let tx = self.db.connection().unchecked_transaction()?;
-        let item = required_entry(&tx, self.project_id, id)?;
-        let scope = Scope::of(sharing::active_target(&tx, self.project_id, &item)?.is_some());
-        let publication = sharing::publication(&tx, self.project_id, id)?;
-        let publication_status = publication.as_ref().map(|item| item.status);
-        let (role, category) = publication
-            .map(|item| (item.target.role, item.target.category))
-            .unwrap_or((Audience::Any, String::new()));
-        tx.commit()?;
-        Ok(Editable {
-            advice: item.advice,
-            scope,
-            role,
-            category,
-            publication_status,
-        })
     }
 }
 

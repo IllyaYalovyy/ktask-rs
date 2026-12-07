@@ -10,10 +10,10 @@
 │  Check before task: Off ╭ Storage retention ─────────────────────────────────────────────────────────╮                         │
 │  Delivery: Local        │Retained: 2097818 logical bytes · eligible: 0 bytes in 0 attempt(s)         │                         │
 │  Storage: task output · │Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │                         │
-│  Project checks: 1 enabl│Allocated: 2060288 bytes in 22 files/directories · eligible files: 0 ·      │                         │
-│  Project profile: None  │reusable SQLite: 0 · protected: 2060288 bytes · WORK PAUSED AT CAPACITY     │                         │
+│  Project checks: 1 enabl│Allocated: 2019328 bytes in 22 files/directories · eligible files: 0 ·      │                         │
+│  Project profile: None  │reusable SQLite: 0 · protected: 2019328 bytes · WORK PAUSED AT CAPACITY     │                         │
 │  Default review lenses: │RESERVE                                                                     │                         │
-│  Planning model: claude/│SQLite: 978944 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │                         │
+│  Planning model: claude/│SQLite: 937984 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │                         │
 │  Execution model: codex/│8                                                                           │                         │
 │  Review model: codex/rev│Protected evidence: 2097818 bytes younger than the 30-day minimum age · 0   │                         │
 │  Validation model: codex│bytes referenced by reused checks · 0 bytes of open work                    │                         │
@@ -24,7 +24,7 @@
 │  scratch_bytes: 42949672│Action                                                                      │                         │
 │  scratch_entries: 200000│< Save policy >   click / Space to change                                   │                         │
 │  artifact_file_bytes: 13│Maximum allocated bytes                                                     │                         │
-│  artifact_attempt_bytes:│2125824                                                                     │                         │
+│  artifact_attempt_bytes:│2084864                                                                     │                         │
 │  artifact_attempt_files:│Maximum files and directories                                               │                         │
 │  output_bytes: 67108864 │100000                                                                      │                         │
 │  output_rows: 100000 row│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                         │
@@ -50,10 +50,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› Mouse: E╭ Storage retention ─────────────────────────────────────────────────────────╮          │
 │  Planner │Retained: 2097818 logical bytes · eligible: 0 bytes in 0 attempt(s)         │          │
 │  Agent ne│Artifacts: 2097152 logical bytes · 1048576 distinct bytes                   │          │
-│  Check be│Allocated: 2060288 bytes in 22 files/directories · eligible files: 0 ·      │          │
-│  Delivery│reusable SQLite: 0 · protected: 2060288 bytes · WORK PAUSED AT CAPACITY     │          │
+│  Check be│Allocated: 2019328 bytes in 22 files/directories · eligible files: 0 ·      │          │
+│  Delivery│reusable SQLite: 0 · protected: 2019328 bytes · WORK PAUSED AT CAPACITY     │          │
 │  Storage:│RESERVE                                                                     │          │
-│  Project │SQLite: 978944 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │          │
+│  Project │SQLite: 937984 · WAL: 0 · runner logs: 0 · evidence: 1048576 · directories: │          │
 │  Project │8                                                                           │          │
 │  Default │Protected evidence: 2097818 bytes younger than the 30-day minimum age · 0   │          │
 │  Planning│bytes referenced by reused checks · 0 bytes of open work                    │          │
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Work cat│Action                                                                      │          │
 │  Review l│< Save policy >   click / Space to change                                   │          │
 │  Build ca│Maximum allocated bytes                                                     │          │
-│  scratch_│2125824                                                                     │          │
+│  scratch_│2084864                                                                     │          │
 │  scratch_│Maximum files and directories                                               │          │
 │  artifact│100000                                                                      │          │
 │  artifact│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │

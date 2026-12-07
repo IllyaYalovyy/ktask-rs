@@ -344,15 +344,13 @@ CREATE TABLE draft_preparations (
     CHECK (merge_task_id <> task_id)
 ) STRICT;
 
--- A promoted topic links to the original message; the source topic keeps its transcript.
+-- A task's discussion is topics with plain messages. The author's role is derived from
+-- the recorded actor.
 CREATE TABLE discussion_topics (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     task_id INTEGER NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
     title TEXT NOT NULL CHECK (length(trim(title)) > 0),
-    origin_message INTEGER,
-    UNIQUE (task_id, id),
-    UNIQUE (task_id, origin_message),
-    FOREIGN KEY (task_id, origin_message) REFERENCES discussion_messages(task_id, id)
+    UNIQUE (task_id, id)
 ) STRICT;
 CREATE INDEX ix_discussion_topics_task ON discussion_topics(task_id, id);
 
@@ -364,19 +362,12 @@ CREATE TABLE discussion_messages (
     author_kind TEXT NOT NULL CHECK (author_kind IN ('human','ai')),
     author TEXT NOT NULL CHECK (length(trim(author)) > 0),
     body TEXT NOT NULL CHECK (length(trim(body)) > 0),
-    kind TEXT NOT NULL CHECK (kind IN ('comment','question','answer','proposal','decision','constraint','hint','critique')),
-    reply_to INTEGER,
     created_at_ms INTEGER NOT NULL,
-    planner_request INTEGER REFERENCES discussion_requests(id),
     UNIQUE (task_id, id),
     FOREIGN KEY (task_id, topic_id) REFERENCES discussion_topics(task_id, id) ON DELETE CASCADE,
-    FOREIGN KEY (task_id, revision) REFERENCES task_revisions(task_id, revision),
-    FOREIGN KEY (task_id, reply_to) REFERENCES discussion_messages(task_id, id),
-    CHECK (kind <> 'answer' OR reply_to IS NOT NULL)
+    FOREIGN KEY (task_id, revision) REFERENCES task_revisions(task_id, revision)
 ) STRICT;
 CREATE INDEX ix_discussion_messages_topic ON discussion_messages(topic_id, id);
-CREATE INDEX ix_discussion_replies ON discussion_messages(reply_to) WHERE reply_to IS NOT NULL;
-CREATE INDEX ix_discussion_planner_messages ON discussion_messages(planner_request) WHERE planner_request IS NOT NULL;
 CREATE INDEX ix_discussion_ai_messages ON discussion_messages(task_id, id) WHERE author_kind = 'ai';
 
 -- The owner's latest seen AI message for each task. An absent row means nothing was seen.
@@ -384,38 +375,6 @@ CREATE TABLE discussion_reads (
     task_id INTEGER PRIMARY KEY REFERENCES tasks(id) ON DELETE CASCADE,
     seen_message_id INTEGER NOT NULL CHECK (seen_message_id > 0)
 ) STRICT;
-
-CREATE TABLE discussion_requests (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    project_id INTEGER NOT NULL,
-    task_id INTEGER NOT NULL,
-    topic_id INTEGER NOT NULL,
-    revision INTEGER NOT NULL,
-    source_message INTEGER NOT NULL,
-    mode TEXT NOT NULL CHECK (mode IN ('discuss','challenge')),
-    attempt_id INTEGER,
-    deferred_attempt_id INTEGER,
-    state TEXT NOT NULL DEFAULT 'queued' CHECK (state IN ('queued','ready','failed')),
-    brief TEXT,
-    executor_input TEXT,
-    error TEXT,
-    offered_step INTEGER REFERENCES attempt_steps(id),
-    delivered_at_ms INTEGER,
-    FOREIGN KEY (task_id, topic_id) REFERENCES discussion_topics(task_id, id) ON DELETE CASCADE,
-    FOREIGN KEY (task_id, revision) REFERENCES task_revisions(task_id, revision),
-    FOREIGN KEY (task_id, source_message) REFERENCES discussion_messages(task_id, id),
-    FOREIGN KEY (task_id, project_id) REFERENCES tasks(id, project_id),
-    FOREIGN KEY (attempt_id, project_id, task_id, revision) REFERENCES attempts(id, project_id, task_id, revision),
-    FOREIGN KEY (deferred_attempt_id, project_id, task_id, revision) REFERENCES attempts(id, project_id, task_id, revision),
-    UNIQUE (source_message),
-    CHECK (deferred_attempt_id IS NULL OR attempt_id IS NULL),
-    CHECK (executor_input IS NULL OR (attempt_id IS NOT NULL AND state = 'ready')),
-    CHECK (delivered_at_ms IS NULL OR (offered_step IS NOT NULL AND (executor_input IS NOT NULL OR state='failed')))
-) STRICT;
-CREATE INDEX ix_discussion_planning ON discussion_requests(project_id, id) WHERE state='queued';
-CREATE INDEX ix_discussion_relay ON discussion_requests(attempt_id, id)
-    WHERE delivered_at_ms IS NULL;
-CREATE INDEX ix_discussion_offered ON discussion_requests(offered_step) WHERE offered_step IS NOT NULL;
 
 -- Project-owned guidance. The generated catalog key travels with local source
 -- references, so equal task/message numbers in different instances cannot alias.
@@ -645,7 +604,6 @@ CREATE TABLE attempts (
     finished_at_ms INTEGER CHECK (finished_at_ms >= started_at_ms),
     active_ms INTEGER NOT NULL DEFAULT 0 CHECK (active_ms >= 0),
     supervisor_repair_prompt TEXT,
-    conversation_sealed INTEGER NOT NULL DEFAULT 0 CHECK (conversation_sealed IN (0,1)),
     rate_waits INTEGER NOT NULL DEFAULT 0 CHECK (rate_waits BETWEEN 0 AND 3),
     wait_reason TEXT CHECK (wait_reason IN ('question', 'rate_limit', 'provider_unavailable', 'dependency')),
     waiting_since_ms INTEGER CHECK (waiting_since_ms >= started_at_ms),
@@ -813,8 +771,6 @@ CREATE TABLE attempt_steps (
     report TEXT,
     final_question TEXT CHECK (final_question IS NULL OR (role='remediation' AND state='succeeded' AND length(trim(final_question))>0)),
     repair_summary TEXT CHECK (repair_summary IS NULL OR (role='review' AND state='changes_requested')),
-    discussion_context TEXT CHECK (discussion_context IS NULL OR
-        (role='execution' AND discussion_context IN ('offered','received'))),
     -- NULL on steps recorded before ktask stored them.
     ktask_version TEXT CHECK (length(trim(ktask_version)) > 0),
     prompt_hash TEXT CHECK (prompt_hash IS NULL OR (role <> 'check' AND length(prompt_hash) = 64)),
@@ -1039,6 +995,7 @@ CREATE TABLE events (
 
 -- One row per action a human owner took on a task, written with the action itself.
 -- An action issued by an AI actor is never recorded here.
+-- 'promote' remains only on rows recorded while topics could be promoted.
 CREATE TABLE owner_interventions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     task_id INTEGER NOT NULL REFERENCES tasks(id),

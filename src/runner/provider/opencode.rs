@@ -77,13 +77,11 @@ pub(super) fn event(stream: &mut Stream, value: &Value) -> Result<Vec<Event>> {
     match value["type"].as_str().unwrap_or("") {
         "step_start" => stream.completed = false,
         "text" => {
-            stream.input_accepted = true;
             let text = part["text"].as_str().unwrap_or_default();
             stream.last_message = Some(json_reply(text).into());
             events.push(Event::Message(text.into()));
         }
         "tool_use" => {
-            stream.input_accepted = true;
             let state = &part["state"];
             let output = state["output"]
                 .as_str()
@@ -116,7 +114,6 @@ pub(super) fn event(stream: &mut Stream, value: &Value) -> Result<Vec<Event>> {
                 totals.cost_microusd,
             ));
             stream.completed = part["reason"] == "stop";
-            stream.input_accepted |= stream.completed;
         }
         "error" => {
             let error = &value["error"];

@@ -57,7 +57,7 @@ fn hint(dialog: &Dialog, has_position: bool) -> Cow<'_, str> {
         }
         DialogKind::Quit => "Enter: quit · Esc: cancel",
         DialogKind::Discussion { .. } => {
-            "Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close"
+            "Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close"
         }
         DialogKind::DiscussionEdit { .. } if dialog.editing_lines() => {
             "Ctrl-S: save · Enter: new line · Tab: field · Esc: cancel"
@@ -352,7 +352,6 @@ fn form_controls(dialog: &Dialog) -> Vec<(&'static str, Action)> {
         BreakdownPending | QueueReviewPending => return vec![("Cancel", Cancel)],
         _ if dialog.read_only() => return vec![("Close", Cancel)],
         DiscussionEdit { .. } => "Save",
-        Knowledge(ref session) => session.submit_label(),
         StorageConfirm(_) => "Delete evidence",
         BuildCacheConfirm(_) => "Confirm",
         Quit => "Quit",

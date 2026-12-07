@@ -227,7 +227,7 @@ pub enum Command {
         #[command(subcommand)]
         action: KnowledgeAction,
     },
-    /// Read or contribute to the planner conversation on a task.
+    /// Read a task's discussion, start a topic or reply.
     Discussion {
         #[command(flatten)]
         target: Target,
@@ -985,54 +985,21 @@ pub enum KnowledgeSource {
 
 #[derive(Subcommand)]
 pub enum DiscussionAction {
-    /// Start an independent topic. Questions request a planner reply.
+    /// Start a topic with its first message.
     Topic {
         /// Title of the new topic.
         title: String,
-        #[command(flatten)]
-        message: DiscussionMessage,
+        /// Text of the message.
+        body: String,
     },
-    /// Append a message. An answer names the question it answers with --reply-to.
+    /// Reply in a topic.
     Reply {
         /// ID of the topic to reply to, from discussion.
         #[arg(value_parser = positive)]
         topic: i64,
-        #[command(flatten)]
-        message: DiscussionMessage,
-    },
-    /// Promote a message and keep its link to the original discussion.
-    Promote {
-        /// ID of the message to promote, from discussion.
-        #[arg(value_parser = positive)]
-        message: i64,
-        /// Title of the promoted topic.
-        title: String,
-    },
-    /// Ask the planner to challenge the task or a proposed design in a topic.
-    Challenge {
-        /// ID of the topic where the critique will appear.
-        #[arg(value_parser = positive)]
-        topic: i64,
-        /// Describe the task or design for the planner to challenge.
+        /// Text of the message.
         body: String,
     },
-}
-
-#[derive(Args)]
-pub struct DiscussionMessage {
-    /// Text of the message to post.
-    pub body: String,
-    /// Classify the message. A question requests a planner reply.
-    #[arg(long, default_value = "comment", value_parser = clap::builder::PossibleValuesParser::new(
-        crate::application::discussion::MessageKind::OWNER.iter().map(|kind| kind.as_str())
-    ))]
-    pub kind: String,
-    /// ID of the message being answered or discussed. Required for an answer.
-    #[arg(long, value_parser = positive)]
-    pub reply_to: Option<i64>,
-    /// Request a planner response even when the task is idle.
-    #[arg(long)]
-    pub plan: bool,
 }
 
 #[derive(Args)]

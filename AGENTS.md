@@ -108,6 +108,11 @@
   report declares the artifact or an explicit zero-change result and gives the review
   instructions. Normalise only volatile tokens,
   by a named rule; never mask a frame or a test, and never drop a screen.
+- A task's discussion is topics with plain messages and nothing else: Reply and New topic in the
+  TUI and `ktask discussion`. A message has no type and requests nothing; each shows its author's
+  role (owner, planner, worker, reviewer, judge, remediator, ops, ktask), and an AI is never the
+  owner. The worker reads the stored discussion on every turn. Add no delivery state, planner
+  requests or message actions.
 - The owner authorized persistence, CLI and real orchestration. All use shared application
   commands. Execution must pass supervisor checks plus independent review/validation
   before success. Never present simulated outcomes as real. CLI JSON and exit codes are contracts.

@@ -1,0 +1,525 @@
+@@ empty discussion · 100x28 · keyboard+mouse
+ project : ○ #1 Discuss the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                             │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Task created                                  ││Goal: Create result.txt containing verified     │
+│          ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
+│          │No topics yet.                                                              │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          │Action                                                                      │          │
+│          │< New topic >   click / Space to change                                     │          │
+│          │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │          │
+│          │                                                                            │          │
+│          │[Copy] [New topic] [Close] [Up] [Down]                                      │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ new topic editor · 100x28 · keyboard+mouse
+ project : ○ #1 Discuss the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                             │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Task cre╭ New topic ─────────────────────────────────────────────────────────────────╮ified     │
+│          │Start a discussion with a title and a message.                              │          │
+│          │Topic title                                                                 │          │
+│          │▏                                                                           │          │
+│          │Body                                                                        │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │          │
+│          │                                                                            │          │
+│          │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ first topic · 100x28 · keyboard+mouse
+ project : ○ #1 Discuss the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                             │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Task cre╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮ified     │
+│          │── Storage ──                                                               │          │
+│          │owner · <date>                                                              │          │
+│          │Use an atomic rename                                                        │          │
+│          │Action                                                                      │          │
+│          │< Reply >   click / Space to change                                         │          │
+│          │Topic                                                                       │          │
+│          │< Storage >   click / Space to change                                       │          │
+│          │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │          │
+│          │                                                                            │          │
+│          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ two topics · 100x28 · keyboard+mouse
+ project : ○ #1 Discuss the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                             │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+╰──────────╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮──────────╯
+╭ Activity │── Storage ──                                                               │r Details]╮
+│• Task cre│owner · <date>                                                              │ified     │
+│          │Use an atomic rename                                                        │          │
+│          │                                                                            │          │
+│          │── Encoding ──                                                              │          │
+│          │owner · <date>                                                              │          │
+│          │Use UTF-8                                                                   │          │
+│          │Action                                                                      │          │
+│          │< Reply >   click / Space to change                                         │          │
+│          │Topic                                                                       │          │
+│          │< Encoding >   click / Space to change                                      │          │
+│          │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │          │
+│          │                                                                            │          │
+│          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ reply editor · 100x28 · keyboard+mouse
+ project : ○ #1 Discuss the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                             │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Task created                                  ││Goal: Create result.txt containing verified     │
+│          ╭ Storage ───────────────────────────────────────────────────────────────────╮          │
+│          │owner · <date>                                                              │          │
+│          │Use an atomic rename                                                        │          │
+│          │                                                                            │          │
+│          │                                                                            │          │
+│          │Message                                                                     │          │
+│          │▏                                                                           │          │
+│          │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │          │
+│          │                                                                            │          │
+│          │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ reply posted · 100x28 · keyboard+mouse
+ project : ○ #1 Discuss the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                             │
+│○ Setup → ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮h         │
+╰──────────│── Encoding ──                                                              │──────────╯
+╭ Activity │owner · <date>                                                              │r Details]╮
+│• Task cre│Use UTF-8                                                                   │ified     │
+│          │                                                                            │          │
+│          │── Storage ──                                                               │          │
+│          │owner · <date>                                                              │          │
+│          │Use an atomic rename                                                        │          │
+│          │                                                                            │          │
+│          │owner · <date>                                                              │          │
+│          │Sync the file first                                                         │          │
+│          │Action                                                                      │          │
+│          │< Reply >   click / Space to change                                         │          │
+│          │Topic                                                                       │          │
+│          │< Storage >   click / Space to change                                       │          │
+│          │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │          │
+│          │                                                                            │          │
+│          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ discussion after restart · 100x28 · keyboard+mouse
+ project : ○ #1 Discuss the result
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                             │
+│○ Setup → ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮h         │
+╰──────────│── Encoding ──                                                              │──────────╯
+╭ Activity │owner · <date>                                                              │r Details]╮
+│• Task cre│Use UTF-8                                                                   │ified     │
+│          │                                                                            │          │
+│          │── Storage ──                                                               │          │
+│          │owner · <date>                                                              │          │
+│          │Use an atomic rename                                                        │          │
+│          │                                                                            │          │
+│          │owner · <date>                                                              │          │
+│          │Sync the file first                                                         │          │
+│          │Action                                                                      │          │
+│          │< Reply >   click / Space to change                                         │          │
+│          │Topic                                                                       │          │
+│          │< Storage >   click / Space to change                                       │          │
+│          │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │          │
+│          │                                                                            │          │
+│          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ empty discussion · 140x45 · keyboard+mouse
+ project : ○ #1 Discuss the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Task created                                                      ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│                              │No topics yet.                                                              │                              │
+│                              │                                                                            │                              │
+│                              │                                                                            │                              │
+│                              │                                                                            │                              │
+│                              │Action                                                                      │                              │
+│                              │< New topic >   click / Space to change                                     │                              │
+│                              │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [New topic] [Close] [Up] [Down]                                      │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ new topic editor · 140x45 · keyboard+mouse
+ project : ○ #1 Discuss the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Task created                                                      ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                              ╭ New topic ─────────────────────────────────────────────────────────────────╮                              │
+│                              │Start a discussion with a title and a message.                              │                              │
+│                              │Topic title                                                                 │                              │
+│                              │▏                                                                           │                              │
+│                              │Body                                                                        │                              │
+│                              │                                                                            │                              │
+│                              │                                                                            │                              │
+│                              │                                                                            │                              │
+│                              │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Save] [Cancel] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ first topic · 140x45 · keyboard+mouse
+ project : ○ #1 Discuss the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Task created                                                      ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│                              │── Storage ──                                                               │                              │
+│                              │owner · <date>                                                              │                              │
+│                              │Use an atomic rename                                                        │                              │
+│                              │Action                                                                      │                              │
+│                              │< Reply >   click / Space to change                                         │                              │
+│                              │Topic                                                                       │                              │
+│                              │< Storage >   click / Space to change                                       │                              │
+│                              │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ two topics · 140x45 · keyboard+mouse
+ project : ○ #1 Discuss the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Task created                                                      ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│                              │── Storage ──                                                               │                              │
+│                              │owner · <date>                                                              │                              │
+│                              │Use an atomic rename                                                        │                              │
+│                              │                                                                            │                              │
+│                              │── Encoding ──                                                              │                              │
+│                              │owner · <date>                                                              │                              │
+│                              │Use UTF-8                                                                   │                              │
+│                              │Action                                                                      │                              │
+│                              │< Reply >   click / Space to change                                         │                              │
+│                              │Topic                                                                       │                              │
+│                              │< Encoding >   click / Space to change                                      │                              │
+│                              │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ reply editor · 140x45 · keyboard+mouse
+ project : ○ #1 Discuss the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Task created                                                      ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                              ╭ Storage ───────────────────────────────────────────────────────────────────╮                              │
+│                              │owner · <date>                                                              │                              │
+│                              │Use an atomic rename                                                        │                              │
+│                              │                                                                            │                              │
+│                              │                                                                            │                              │
+│                              │Message                                                                     │                              │
+│                              │▏                                                                           │                              │
+│                              │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Save] [Cancel] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ reply posted · 140x45 · keyboard+mouse
+ project : ○ #1 Discuss the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Task created                                                      ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│                              │── Encoding ──                                                              │                              │
+│                              │owner · <date>                                                              │                              │
+│                              │Use UTF-8                                                                   │                              │
+│                              │                                                                            │                              │
+│                              │── Storage ──                                                               │                              │
+│                              │owner · <date>                                                              │                              │
+│                              │Use an atomic rename                                                        │                              │
+│                              │                                                                            │                              │
+│                              │owner · <date>                                                              │                              │
+│                              │Sync the file first                                                         │                              │
+│                              │Action                                                                      │                              │
+│                              │< Reply >   click / Space to change                                         │                              │
+│                              │Topic                                                                       │                              │
+│                              │< Storage >   click / Space to change                                       │                              │
+│                              │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ discussion after restart · 140x45 · keyboard+mouse
+ project : ○ #1 Discuss the result
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                                                                     │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Task created                                                      ││Goal: Create result.txt containing verified                         │
+│                                                                    ││Proof: result.txt contains verified                                 │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
+│                              │── Encoding ──                                                              │                              │
+│                              │owner · <date>                                                              │                              │
+│                              │Use UTF-8                                                                   │                              │
+│                              │                                                                            │                              │
+│                              │── Storage ──                                                               │                              │
+│                              │owner · <date>                                                              │                              │
+│                              │Use an atomic rename                                                        │                              │
+│                              │                                                                            │                              │
+│                              │owner · <date>                                                              │                              │
+│                              │Sync the file first                                                         │                              │
+│                              │Action                                                                      │                              │
+│                              │< Reply >   click / Space to change                                         │                              │
+│                              │Topic                                                                       │                              │
+│                              │< Storage >   click / Space to change                                       │                              │
+│                              │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                              │
+│                              │                                                                            │                              │
+│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
+│                              │                                                                            │                              │
+│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

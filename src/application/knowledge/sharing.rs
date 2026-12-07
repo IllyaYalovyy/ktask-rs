@@ -135,16 +135,14 @@ impl Save {
 #[derive(Serialize)]
 pub(crate) struct Preview {
     id: String,
-    pub(crate) scope: Scope,
-    pub(crate) scope_label: &'static str,
+    scope: Scope,
+    scope_label: &'static str,
     scope_choices: [&'static str; 2],
-    pub(crate) advice: Advice,
+    advice: Advice,
     provenance: Provenance,
     publication: Option<Publication>,
-    #[serde(skip)]
-    pub(crate) current_publication_status: Option<PublicationStatus>,
-    pub(crate) overlapping_publications: Vec<String>,
-    pub(crate) token: String,
+    overlapping_publications: Vec<String>,
+    pub(super) token: String,
 }
 
 pub(super) fn publication(db: &Connection, project: i64, id: &str) -> Result<Option<Publication>> {
@@ -177,19 +175,6 @@ pub(super) fn publication(db: &Connection, project: i64, id: &str) -> Result<Opt
         publication.excluded_projects.push(name);
     }
     Ok(Some(publication))
-}
-
-pub(super) fn publication_status(
-    db: &Connection,
-    project: i64,
-    id: &str,
-) -> Result<Option<PublicationStatus>> {
-    Ok(db
-        .prepare_cached(
-            "SELECT status FROM knowledge_publications WHERE project_id=?1 AND entry_id=?2",
-        )?
-        .query_row(params![project, id], |row| row.get(0))
-        .optional()?)
 }
 
 pub(super) fn active_target(
@@ -440,7 +425,6 @@ fn prepare(db: &Connection, catalog: &Catalog, id: &str, change: &Save) -> Resul
         )?;
     }
     let current = publication(db, catalog.project, id)?;
-    let current_publication_status = current.as_ref().map(|publication| publication.status);
     let target = change
         .share
         .then(|| proposed_publication(db, current, change))
@@ -465,7 +449,6 @@ fn prepare(db: &Connection, catalog: &Catalog, id: &str, change: &Save) -> Resul
         advice: entry.advice.clone(),
         provenance: entry.provenance.clone(),
         publication: target,
-        current_publication_status,
         overlapping_publications: peers.iter().map(|peer| peer.id.clone()).collect(),
         token: String::new(),
     };

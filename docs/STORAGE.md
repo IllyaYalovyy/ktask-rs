@@ -309,18 +309,8 @@ erDiagram
 erDiagram
     tasks ||--o{ discussion_topics : "task_id"
     tasks ||--o| discussion_reads : "task_id"
-    discussion_messages o|--o| discussion_topics : "task_id, origin_message"
     discussion_topics ||--o{ discussion_messages : "task_id, topic_id"
     task_revisions ||--o{ discussion_messages : "task_id, revision"
-    discussion_messages o|--o{ discussion_messages : "task_id, reply_to"
-    discussion_requests o|--o{ discussion_messages : "planner_request"
-    discussion_topics ||--o{ discussion_requests : "task_id, topic_id"
-    task_revisions ||--o{ discussion_requests : "task_id, revision"
-    discussion_messages ||--o| discussion_requests : "task_id, source_message"
-    tasks ||--o{ discussion_requests : "task_id, project_id"
-    attempts o|--o{ discussion_requests : "attempt_id, project_id, task_id, revision"
-    attempts o|--o{ discussion_requests : "deferred_attempt_id, project_id, task_id, revision"
-    attempt_steps o|--o{ discussion_requests : "offered_step"
 ```
 
 ### Project knowledge
@@ -642,7 +632,6 @@ Check counts come from complete project-owned reports in [the reporting contract
 | `report` | TEXT | yes | Human-readable summary/evidence; not a serialized entity. |
 | `final_question` | TEXT | yes | Retained, no longer written: the owner question of a final remediation judgment recorded by earlier versions. |
 | `repair_summary` | TEXT | yes | The reviewer's explanation of the blockers in a review step with state changes_requested. |
-| `discussion_context` | TEXT | yes | An executor step has offered or received guidance previously delivered in another session of the same attempt. The original delivery receipts stay with their steps. |
 | `ktask_version` | TEXT | yes | The ktask release that recorded the step: the one that ran it, or that reused an earlier check result. NULL on steps older than the column. |
 | `prompt_hash` | TEXT | yes | SHA-256 of an AI turn's prompt template: the supervisor's rules for the role and the category or lens template before task content, evidence, paths and limits are filled in. Notes that depend on the run's state are not part of it. NULL for checks and for steps older than the column. |
 
@@ -676,7 +665,6 @@ One execution against an exact revision; retry creates another row. This is the 
 | `finished_at_ms` | INTEGER | yes | Finish time; NULL while active. |
 | `active_ms` | INTEGER | no | Accumulated active duration, nonnegative; default 0. |
 | `supervisor_repair_prompt` | TEXT | yes | Authorized supervisor repair plan awaiting the worker. Pause and dependency waits retain it for the same attempt. |
-| `conversation_sealed` | INTEGER | no | Boolean, default 0. The supervisor sets it after settling all queued input at the last executor boundary. Later comments remain in the discussion. |
 | `rate_waits` | INTEGER | no | Rate-limit waits since the last completed provider turn, capped at three; sets the backoff. |
 | `wait_reason` | TEXT | yes | question, dependency, rate_limit, provider_unavailable; required only while waiting. |
 | `waiting_since_ms` | INTEGER | yes | Start of the current wait; required only while waiting. |
@@ -770,8 +758,8 @@ The user-wide model defaults, the lowest layer of role resolution. Every project
 
 ### discussion_messages
 
-Append-only messages in ID order within a topic. An answer links to its question.
-Planner messages identify the provider and model in their author field.
+Append-only plain messages in ID order within a topic. The author's role (owner, planner,
+worker, reviewer, judge, remediator, ops or ktask) is derived from `author_kind` and `author`.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
@@ -782,20 +770,13 @@ Planner messages identify the provider and model in their author field.
 | `author_kind` | TEXT | no | human or ai. |
 | `author` | TEXT | no | Nonblank author attribution. |
 | `body` | TEXT | no | Nonblank message text. |
-| `kind` | TEXT | no | comment, question, answer, proposal, decision, constraint, hint, or critique. |
-| `reply_to` | INTEGER | yes | Message being answered or discussed. Required for an answer. |
 | `created_at_ms` | INTEGER | no | Posting time. |
-| `planner_request` | INTEGER | yes | Planning request that produced this message. |
 
 - PK `(id)`.
-- FK `(planner_request)` → `discussion_requests(id)`.
 - FK `(task_id, topic_id)` → `discussion_topics(task_id, id)` ON DELETE CASCADE.
 - FK `(task_id, revision)` → `task_revisions(task_id, revision)`.
-- FK `(task_id, reply_to)` → `discussion_messages(task_id, id)`.
 - UQ `(task_id, id)`.
 - Index `ix_discussion_messages_topic` on `(topic_id, id)`.
-- Partial index `ix_discussion_replies` on `(reply_to)` for non-NULL replies.
-- Partial index `ix_discussion_planner_messages` on `(planner_request)` for non-NULL planning requests.
 - Partial index `ix_discussion_ai_messages` on `(task_id, id)` for AI messages.
 
 ### discussion_reads
@@ -812,61 +793,19 @@ and acknowledging an older snapshot leaves the read position where it is.
 - PK `(task_id)`.
 - FK `(task_id)` → `tasks(id)` ON DELETE CASCADE.
 
-### discussion_requests
-
-One planning request per source message. The planner's replies, briefing and optional
-executor input are recorded atomically. Delivery belongs to the recorded attempt and a
-provider acknowledgement records receipt at its offered step. Pause retains the request and receipt.
-If the planner fails, an owner decision, constraint or hint can be offered directly from the source message.
-
-| Column | Type | Nullable | Definition |
-| --- | --- | --- | --- |
-| `id` | INTEGER | no | Stable request ID. |
-| `project_id` | INTEGER | no | Owning project. |
-| `task_id` | INTEGER | no | Owning task. |
-| `topic_id` | INTEGER | no | Topic receiving the planner's replies. |
-| `revision` | INTEGER | no | Task revision used by the planner. |
-| `source_message` | INTEGER | no | Message that requested planning. |
-| `mode` | TEXT | no | discuss or challenge. |
-| `attempt_id` | INTEGER | yes | Attempt eligible to receive live input. |
-| `deferred_attempt_id` | INTEGER | yes | Active attempt excluded from this request's briefing. Requires `attempt_id` to be NULL. |
-| `state` | TEXT | no | queued, ready, or failed. Defaults to queued. |
-| `brief` | TEXT | yes | Planner briefing with source message references. |
-| `executor_input` | TEXT | yes | Actionable guidance. Requires a ready request with an attempt. |
-| `error` | TEXT | yes | Planning failure detail. |
-| `offered_step` | INTEGER | yes | Executor step to which the guidance was last offered. |
-| `delivered_at_ms` | INTEGER | yes | Provider acknowledgement time. Requires an offered step and either executor input or failed planning. |
-
-- PK `(id)`.
-- FK `(offered_step)` → `attempt_steps(id)`.
-- FK `(task_id, topic_id)` → `discussion_topics(task_id, id)` ON DELETE CASCADE.
-- FK `(task_id, revision)` → `task_revisions(task_id, revision)`.
-- FK `(task_id, source_message)` → `discussion_messages(task_id, id)`.
-- FK `(task_id, project_id)` → `tasks(id, project_id)`.
-- FK `(attempt_id, project_id, task_id, revision)` → `attempts(id, project_id, task_id, revision)`.
-- FK `(deferred_attempt_id, project_id, task_id, revision)` → `attempts(id, project_id, task_id, revision)`.
-- UQ `(source_message)`.
-- Partial index `ix_discussion_planning` on `(project_id, id)` for queued requests.
-- Partial index `ix_discussion_relay` on `(attempt_id, id)` for requests without delivery acknowledgements.
-- Partial index `ix_discussion_offered` on `(offered_step)` for non-NULL offered steps.
-
 ### discussion_topics
 
-Independent threads attached to a task. Promotion creates a topic linked to the original
-message, which stays in its source thread.
+Independent threads attached to a task.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
 | `id` | INTEGER | no | Stable topic ID. |
 | `task_id` | INTEGER | no | Owning task. |
 | `title` | TEXT | no | Nonblank topic title. |
-| `origin_message` | INTEGER | yes | Original message for a promoted topic. |
 
 - PK `(id)`.
 - FK `(task_id)` → `tasks(id)` ON DELETE CASCADE.
-- FK `(task_id, origin_message)` → `discussion_messages(task_id, id)`.
 - UQ `(task_id, id)`.
-- UQ `(task_id, origin_message)`.
 - Index `ix_discussion_topics_task` on `(task_id, id)`.
 
 ### draft_preparations
@@ -1426,7 +1365,8 @@ also carries an eligible attempt across batches after its last artifact is prune
 
 One row per action a human owner took on a task, written with the action: approve, reject,
 edit, move, run, resume, retry, restart, pause, stop, mark done, stop after, cancel, supersede,
-copy, breakdown, answer, reply, promote, require, recheck and decline of a prerequisite. An AI
+copy, breakdown, answer, reply, require, recheck and decline of a prerequisite (`promote` remains
+on rows recorded while topics could be promoted). An AI
 actor's action is never recorded, and neither is an automatic continuation. One action is one
 row, including a Restart (stop, then start) and a Stop completed later by a running worker.
 Indexed by `ix_owner_interventions_task`.

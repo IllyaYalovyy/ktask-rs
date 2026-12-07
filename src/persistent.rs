@@ -1057,7 +1057,6 @@ impl StoredWorkspace {
             | DialogKind::BreakdownReview { .. }
             | DialogKind::Discussion { .. }
             | DialogKind::DiscussionEdit { .. }
-            | DialogKind::Knowledge(_)
             | DialogKind::ProjectModels(_)
             | DialogKind::UserDefaults(_)
             | DialogKind::ApplyDefaults(_)
@@ -1306,7 +1305,7 @@ impl Backend for StoredWorkspace {
             Action::Discussion => {
                 let Some(task) = target else { return Ok(None) };
                 let (dialog, marked) =
-                    crate::discussion_ui::show_topic(&self.service, task.id as i64, None)?;
+                    crate::discussion_ui::show(&self.service, task.id as i64, None)?;
                 if marked {
                     self.reload(screen)?;
                 }
@@ -1365,18 +1364,12 @@ impl Backend for StoredWorkspace {
     }
 
     fn apply(&mut self, screen: &mut Screen, dialog: &mut Dialog) -> Result<bool, String> {
-        if matches!(dialog.kind, DialogKind::Knowledge(_)) {
-            let paths = screen.instance.paths().map_err(|error| error.to_string())?;
-            crate::knowledge_ui::apply(&mut self.service, &paths, dialog)?;
-            return Ok(false);
-        }
         if matches!(
             dialog.kind,
             DialogKind::Discussion { .. } | DialogKind::DiscussionEdit { .. }
         ) {
             let editing = matches!(dialog.kind, DialogKind::DiscussionEdit { .. });
-            let paths = screen.instance.paths().map_err(|error| error.to_string())?;
-            let marked = crate::discussion_ui::apply(&mut self.service, &paths, dialog)?;
+            let marked = crate::discussion_ui::apply(&mut self.service, dialog)?;
             if editing || marked {
                 self.reload(screen)?;
             }

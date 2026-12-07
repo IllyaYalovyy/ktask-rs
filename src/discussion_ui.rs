@@ -1,14 +1,13 @@
-//! The Discussion dialogs: topics read as one chat thread, and a message is one text box.
-//! The owner never types or sees a message ID, topic ID or message kind here.
+//! The Discussion dialogs: every topic of a task reads as a chat thread, a reply is one
+//! text box, and a new topic is a title and a message. The owner never types or sees an ID.
 use crate::{
     application::{
         Service,
-        discussion::{Message, MessageKind, PlanningMode, Post, Topic},
+        discussion::{Message, Topic},
         now_ms,
     },
     clock::format_local,
     dialog::{Dialog, DialogKind, Field},
-    instance::Paths,
 };
 use std::{collections::HashMap, fmt::Write};
 
@@ -17,15 +16,8 @@ const TITLE: &str = "Topic title";
 const ACTION: &str = "Action";
 const MESSAGE: &str = "Message";
 const BODY: &str = "Body";
-const SOURCE: &str = "Message to promote";
-
-#[derive(Clone, Copy)]
-pub(crate) enum Edit {
-    New,
-    Reply(i64),
-    Plan(i64, PlanningMode),
-    Promote(i64),
-}
+const REPLY: &str = "Reply";
+const NEW_TOPIC: &str = "New topic";
 
 /// What a refresh found: whether the dialog changed and whether the owner's read position
 /// moved, which changes the new-message counts behind it.
@@ -35,12 +27,16 @@ pub(crate) struct Refresh {
     pub counts: bool,
 }
 
+/// A topic under the name the owner chooses it by.
+type Named<'a> = (String, &'a Topic);
+
 fn plain(error: crate::storage::Error) -> String {
     error.into_message()
 }
 
-/// The topics of a task, or one topic when selected. What the owner is shown counts as seen.
-pub(crate) fn show_topic(
+/// The discussion of a task, with `selected` chosen for a reply. What the owner is shown
+/// counts as seen.
+pub(crate) fn show(
     service: &Service,
     task: i64,
     selected: Option<i64>,
@@ -51,110 +47,79 @@ pub(crate) fn show_topic(
     Ok((dialog, marked))
 }
 
-/// The button that runs the chosen action: a message opens with one press of "Reply".
+/// The button that runs the chosen action.
 pub(crate) fn submit_label(dialog: &Dialog) -> &'static str {
-    match dialog.get(ACTION) {
-        "Reply" => "Reply",
-        "Ask planner" => "Ask planner",
-        "Challenge" => "Challenge",
-        "Promote" => "Promote",
-        "All topics" => "All topics",
-        "New topic" => "New topic",
-        "Knowledge" => "Knowledge",
-        _ => "Open",
+    if dialog.get(ACTION) == REPLY {
+        REPLY
+    } else {
+        NEW_TOPIC
     }
 }
 
 fn browser(task: i64, selected: Option<i64>, topics: &[Topic]) -> Dialog {
-    let selected_topic = topics.iter().find(|topic| Some(topic.id) == selected);
-    let (operations, primary): (&[&str], _) = if topics.is_empty() {
-        (&["New topic", "Knowledge"], "New topic")
-    } else if selected_topic.is_some() {
-        (
-            &[
-                "Reply",
-                "Ask planner",
-                "Challenge",
-                "Promote",
-                "All topics",
-                "New topic",
-                "Knowledge",
-            ],
-            "Reply",
-        )
-    } else {
-        (&["Open topic", "New topic", "Knowledge"], "Open topic")
+    let named = named(topics);
+    let chosen = named
+        .iter()
+        .find(|(_, topic)| Some(topic.id) == selected)
+        .or(named.last());
+    let fields = match chosen {
+        Some((chosen, _)) => {
+            let names: Vec<_> = named.iter().map(|(name, _)| name.as_str()).collect();
+            vec![
+                Field::choice(ACTION, &[REPLY, NEW_TOPIC], REPLY),
+                Field::choice(TOPIC, &names, chosen),
+            ]
+        }
+        None => vec![Field::choice(ACTION, &[NEW_TOPIC], NEW_TOPIC)],
     };
-    let options = topic_labels(topics);
-    let mut fields = vec![Field::choice(ACTION, operations, primary)];
-    if selected_topic.is_none() && !options.is_empty() {
-        let choices: Vec<_> = options.iter().map(String::as_str).collect();
-        fields.push(Field::choice(TOPIC, &choices, &options[0]));
-    }
-    let title = selected_topic.map_or_else(|| format!("Task #{task} · Discussion"), heading);
+    let body = if named.is_empty() {
+        "No topics yet.".to_owned()
+    } else {
+        named
+            .iter()
+            .map(|(name, topic)| format!("── {name} ──\n{}", thread(topic)))
+            .collect::<Vec<_>>()
+            .join("\n\n")
+    };
     let mut dialog = Dialog::new(
-        DialogKind::Discussion {
-            task,
-            topic: selected,
-        },
-        &title,
-        &body(topics, selected_topic),
+        DialogKind::Discussion { task },
+        &format!("Task #{task} · Discussion"),
+        &body,
         fields,
     );
-    if selected_topic.is_some() {
-        // A thread opens at its newest message, as a chat does.
-        dialog.scroll = usize::MAX;
-    }
+    // The discussion opens at its newest message, as a chat does.
+    dialog.scroll = usize::MAX;
     dialog
 }
 
 pub(crate) fn refresh(service: &Service, dialog: &mut Dialog) -> Result<Refresh, String> {
-    let DialogKind::Discussion { task, topic } = dialog.kind else {
+    let DialogKind::Discussion { task } = dialog.kind else {
         return Ok(Refresh::default());
     };
     let topics = service.discussion(task).map_err(plain)?;
     // Whatever arrives while the discussion is open is read as it arrives.
     let counts = service.mark_discussion_seen(task, &topics).map_err(plain)?;
-    let selected = topics.iter().find(|entry| Some(entry.id) == topic);
-    if selected.is_none() {
-        let available = topic_labels(&topics);
-        let known = dialog
-            .fields
-            .get(1)
-            .map_or(&[][..], |field| field.choices.as_slice());
-        if known != available {
-            let topic = optional_value(dialog, TOPIC).to_owned();
-            let action = dialog.get(ACTION).to_owned();
-            let focus = dialog.focus;
-            *dialog = browser(task, None, &topics);
-            if let Some(field) = dialog.fields.get_mut(1)
-                && field.choices.contains(&topic)
-            {
-                field.value = topic;
-                dialog.focus = focus.min(1);
-            }
-            if dialog.fields[0].choices.contains(&action) {
-                dialog.fields[0].value = action;
-            }
-            return Ok(Refresh {
-                dialog: true,
-                counts,
-            });
-        }
-    }
-    let new_body = body(&topics, selected);
-    if new_body == dialog.body {
+    let mut next = browser(task, None, &topics);
+    if next.body == dialog.body {
         return Ok(Refresh {
             dialog: false,
             counts,
         });
     }
-    // A reader at the newest message keeps following the thread.
-    let following = dialog.scroll >= dialog.max_scroll;
-    dialog.body = new_body;
-    if following && selected.is_some() {
+    // The owner's choices stay, and a reader at the newest message keeps following.
+    for field in &mut next.fields {
+        if let Some(old) = dialog.fields.iter().find(|old| old.label == field.label)
+            && field.choices.contains(&old.value)
+        {
+            field.value.clone_from(&old.value);
+        }
+    }
+    if dialog.scroll >= dialog.max_scroll {
         dialog.scroll = usize::MAX;
     }
+    dialog.focus = dialog.focus.min(next.fields.len() - 1);
+    dialog.fields = next.fields;
+    dialog.body = next.body;
     Ok(Refresh {
         dialog: true,
         counts,
@@ -162,430 +127,146 @@ pub(crate) fn refresh(service: &Service, dialog: &mut Dialog) -> Result<Refresh,
 }
 
 /// Runs the form. Returns whether the owner's read position moved.
-pub(crate) fn apply(
-    service: &mut Service,
-    paths: &Paths,
-    dialog: &mut Dialog,
-) -> Result<bool, String> {
-    if let DialogKind::Discussion { task, topic } = dialog.kind {
-        let (next, marked) = browse(service, task, topic, dialog)?;
-        *dialog = next;
-        return Ok(marked);
-    }
-    let DialogKind::DiscussionEdit {
-        task,
-        version,
-        edit,
-    } = dialog.kind
-    else {
-        unreachable!("discussion form")
-    };
-    let message = || {
-        let text = dialog.get(MESSAGE);
-        if text.is_empty() {
-            Err("Write a message first".to_owned())
-        } else {
-            Ok(text)
+pub(crate) fn apply(service: &mut Service, dialog: &mut Dialog) -> Result<bool, String> {
+    match dialog.kind {
+        DialogKind::Discussion { task } => {
+            *dialog = editor(service, task, dialog)?;
+            Ok(false)
         }
-    };
-    let saved = match edit {
-        Edit::New => {
-            let title = dialog.get(TITLE);
-            let body = dialog.get(BODY);
-            if title.is_empty() {
-                Err(Failure::Owner("Give the topic a title first".into()))
-            } else if body.is_empty() {
-                Err(Failure::Owner("Write a message first".into()))
-            } else {
-                service
-                    .say_discussion(task, Some(version), None, title, body)
-                    .map(|posted| (posted.topic, posted.planning, None))
-                    .map_err(Failure::Service)
-            }
-        }
-        Edit::Reply(topic) => message().map_err(Failure::Owner).and_then(|text| {
-            service
-                .say_discussion(task, Some(version), Some(topic), "", text)
-                .map(|posted| (posted.topic, posted.planning, None))
-                .map_err(Failure::Service)
-        }),
-        Edit::Plan(topic, mode) => {
-            let kind = match mode {
-                PlanningMode::Discuss => MessageKind::Question,
-                PlanningMode::Challenge => MessageKind::Comment,
-            };
-            message().map_err(Failure::Owner).and_then(|text| {
-                let post = Post {
-                    kind,
-                    body: text,
-                    reply_to: None,
-                    planning: Some(mode),
-                };
-                service
-                    .post_discussion(task, Some(version), Some(topic), "", post)
-                    .map(|posted| (posted.topic, posted.planning, None))
-                    .map_err(Failure::Service)
-            })
-        }
-        Edit::Promote(topic) => promote(service, task, version, topic, dialog),
-    };
-    let (topic, planning, notice) = match saved {
-        Ok(receipt) => receipt,
-        Err(Failure::Owner(message)) => return Err(message),
-        Err(Failure::Service(error)) => {
-            // The task's version, not the wording of an error, says that it changed.
-            if let Ok(current) = service.discussion_version(task)
-                && current != version
-            {
-                dialog.kind = DialogKind::DiscussionEdit {
-                    task,
-                    version: current,
-                    edit,
-                };
-                return Err("Task changed while you were editing. Save again to use the current task version.".into());
-            }
-            return Err(plain(error));
-        }
-    };
-    if planning {
-        crate::runner::observer::ensure(paths);
-    }
-    let (next, marked) = show_topic(service, task, Some(topic))?;
-    *dialog = next;
-    if let Some(notice) = notice {
-        dialog.error = notice;
-    }
-    Ok(marked)
-}
-
-enum Failure {
-    /// Something the owner can fix in the form before anything is saved.
-    Owner(String),
-    Service(crate::storage::Error),
-}
-
-type Saved = (i64, bool, Option<String>);
-
-fn promote(
-    service: &mut Service,
-    task: i64,
-    version: i64,
-    topic: i64,
-    dialog: &Dialog,
-) -> Result<Saved, Failure> {
-    let title = dialog.get(TITLE);
-    if title.is_empty() {
-        return Err(Failure::Owner("Give the new topic a title first".into()));
-    }
-    let topics = service.discussion(task).map_err(Failure::Service)?;
-    let source = promotable(&topics, topic)
-        .into_iter()
-        .find(|(_, label)| label == dialog.get(SOURCE))
-        .map(|(id, _)| id)
-        .ok_or_else(|| Failure::Owner("Choose the message to promote".into()))?;
-    service
-        .promote_discussion(task, Some(version), source, title)
-        .map(|receipt| {
-            let notice = receipt
-                .already_promoted
-                .then(|| "That message is already a topic. Showing it.".to_owned());
-            (receipt.topic, false, notice)
-        })
-        .map_err(Failure::Service)
-}
-
-fn browse(
-    service: &Service,
-    task: i64,
-    topic: Option<i64>,
-    dialog: &Dialog,
-) -> Result<(Dialog, bool), String> {
-    let selected = || topic.ok_or_else(|| "Open a topic first".to_owned());
-    let edit = match dialog.get(ACTION) {
-        "All topics" => return show_topic(service, task, None),
-        "Open topic" => {
-            let topics = service.discussion(task).map_err(plain)?;
-            return show_topic(service, task, Some(chosen_topic(&topics, dialog)?));
-        }
-        "Knowledge" => {
-            return crate::knowledge_ui::open(service, task, topic, "")
-                .map(|dialog| (dialog, false));
-        }
-        "New topic" => Edit::New,
-        "Reply" => Edit::Reply(selected()?),
-        "Ask planner" => Edit::Plan(selected()?, PlanningMode::Discuss),
-        "Challenge" => Edit::Plan(selected()?, PlanningMode::Challenge),
-        "Promote" => Edit::Promote(selected()?),
-        _ => return Err("Choose a discussion action".into()),
-    };
-    let version = service.discussion_version(task).map_err(plain)?;
-    let topics = service.discussion(task).map_err(plain)?;
-    let context = match edit {
-        Edit::New => None,
-        Edit::Reply(id) | Edit::Plan(id, _) | Edit::Promote(id) => Some(
-            topics
-                .iter()
-                .find(|entry| entry.id == id)
-                .ok_or("Open a topic first")?,
-        ),
-    };
-    if let Edit::Promote(id) = edit
-        && promotable(&topics, id).is_empty()
-    {
-        return Err("This topic has no message to promote".into());
-    }
-    Ok((editor(task, version, edit, context, &topics), false))
-}
-
-fn editor(
-    task: i64,
-    version: i64,
-    edit: Edit,
-    context: Option<&Topic>,
-    topics: &[Topic],
-) -> Dialog {
-    let named = |action: &str| match context {
-        Some(topic) => format!("{action} · {}", heading(topic)),
-        None => action.to_owned(),
-    };
-    let (title, body, fields) = match edit {
-        Edit::New => (
-            "New topic".to_owned(),
-            "Start a discussion with a title and a message.".to_owned(),
-            vec![Field::text(TITLE, ""), Field::multiline(BODY, "")],
-        ),
-        Edit::Reply(_) => {
-            let topic = context.expect("reply topic");
-            let mut body = thread(topic, topics);
-            if open_question(topic).is_some() {
-                body.push_str("\n\nYour message answers the open question.");
-            }
-            (heading(topic), body, vec![Field::text(MESSAGE, "")])
-        }
-        Edit::Plan(_, PlanningMode::Discuss) => (
-            named("Ask planner"),
-            "The planner replies in this topic.".to_owned(),
-            vec![Field::text(MESSAGE, "")],
-        ),
-        Edit::Plan(_, PlanningMode::Challenge) => (
-            named("Challenge"),
-            "Describe the task or proposed design for the planner to challenge.".to_owned(),
-            vec![Field::text(MESSAGE, "")],
-        ),
-        Edit::Promote(id) => {
-            let labels: Vec<_> = promotable(topics, id)
-                .into_iter()
-                .map(|(_, label)| label)
-                .collect();
-            let choices: Vec<_> = labels.iter().map(String::as_str).collect();
-            (
-                "Promote a message".to_owned(),
-                "The new topic starts from the message chosen and links back to this thread."
-                    .to_owned(),
-                vec![
-                    Field::choice(SOURCE, &choices, choices[0]),
-                    Field::text(TITLE, ""),
-                ],
-            )
-        }
-    };
-    let mut dialog = Dialog::new(
         DialogKind::DiscussionEdit {
             task,
             version,
-            edit,
-        },
-        &title,
-        &body,
-        fields,
+            topic,
+        } => {
+            let posted = save(service, task, version, topic, dialog)?;
+            let (next, marked) = show(service, task, Some(posted))?;
+            *dialog = next;
+            Ok(marked)
+        }
+        _ => unreachable!("discussion form"),
+    }
+}
+
+/// The form for the chosen action: a reply to the chosen topic, or a new topic.
+fn editor(service: &Service, task: i64, browser: &Dialog) -> Result<Dialog, String> {
+    let version = service.discussion_version(task).map_err(plain)?;
+    let form = |topic, title: &str, body: &str, fields| {
+        Dialog::new(
+            DialogKind::DiscussionEdit {
+                task,
+                version,
+                topic,
+            },
+            title,
+            body,
+            fields,
+        )
+    };
+    if browser.get(ACTION) != REPLY {
+        return Ok(form(
+            None,
+            NEW_TOPIC,
+            "Start a discussion with a title and a message.",
+            vec![Field::text(TITLE, ""), Field::multiline(BODY, "")],
+        ));
+    }
+    let topics = service.discussion(task).map_err(plain)?;
+    let (name, topic) = named(&topics)
+        .into_iter()
+        .find(|(name, _)| name == browser.get(TOPIC))
+        .ok_or("Choose a topic")?;
+    let mut dialog = form(
+        Some(topic.id),
+        &name,
+        &thread(topic),
+        vec![Field::text(MESSAGE, "")],
     );
-    if matches!(edit, Edit::Reply(_)) {
-        dialog.scroll = usize::MAX;
-    }
-    dialog
+    dialog.scroll = usize::MAX;
+    Ok(dialog)
 }
 
-fn optional_value<'a>(dialog: &'a Dialog, label: &str) -> &'a str {
-    dialog
-        .fields
-        .iter()
-        .find(|field| field.label == label)
-        .map_or("", |field| field.value.trim())
-}
-
-/// Topic titles as choices. Equal titles are told apart by their order.
-fn topic_labels(topics: &[Topic]) -> Vec<String> {
-    distinct(topics.iter().map(heading))
-}
-
-fn distinct(labels: impl Iterator<Item = String>) -> Vec<String> {
-    let mut seen: HashMap<String, usize> = HashMap::new();
-    labels
-        .map(|label| {
-            let count = seen.entry(label.clone()).or_default();
-            *count += 1;
-            if *count == 1 {
-                label
-            } else {
-                format!("{label} ({count})")
-            }
-        })
-        .collect()
-}
-
-fn chosen_topic(topics: &[Topic], dialog: &Dialog) -> Result<i64, String> {
-    let chosen = dialog.get(TOPIC);
-    topic_labels(topics)
-        .iter()
-        .position(|label| label == chosen)
-        .map(|index| topics[index].id)
-        .ok_or_else(|| "Choose a topic".into())
-}
-
-fn heading(topic: &Topic) -> String {
-    visible(&topic.title).replace('\n', " ")
-}
-
-/// The messages of an open topic that can start another topic, newest first. A message
-/// that already is a topic (this one's own origin, or any other) is not offered.
-fn promotable(topics: &[Topic], topic: i64) -> Vec<(i64, String)> {
-    let is_topic = |message: &Message| {
-        topics.iter().any(|other| {
-            other
-                .origin
-                .as_ref()
-                .is_some_and(|o| o.message.id == message.id)
-        })
+/// Posts the form and returns its topic.
+fn save(
+    service: &mut Service,
+    task: i64,
+    version: i64,
+    topic: Option<i64>,
+    dialog: &mut Dialog,
+) -> Result<i64, String> {
+    let (title, body) = match topic {
+        Some(_) => ("", dialog.get(MESSAGE)),
+        None => (dialog.get(TITLE), dialog.get(BODY)),
     };
-    let messages = topics
-        .iter()
-        .find(|entry| entry.id == topic)
-        .into_iter()
-        .flat_map(|topic| topic.messages.iter().rev())
-        .filter(|message| !is_topic(message));
-    labelled(messages.map(|message| (None, message)))
-}
-
-/// Messages to choose from by what they say, newest first: those of one topic, or of every
-/// topic of the task with the topic named. The choice is never an ID.
-pub(crate) fn message_choices(topics: &[Topic], within: Option<i64>) -> Vec<(i64, String)> {
-    let messages = topics
-        .iter()
-        .filter(|topic| within.is_none_or(|id| topic.id == id))
-        .flat_map(|topic| {
-            let name = within.is_none().then(|| heading(topic));
-            topic
-                .messages
-                .iter()
-                .map(move |message| (name.clone(), message))
-        });
-    let mut messages: Vec<_> = messages.collect();
-    messages.sort_by_key(|(_, message)| std::cmp::Reverse(message.id));
-    labelled(messages.into_iter())
-}
-
-/// Each message with a label of its author, time and first words. Equal labels are told
-/// apart by their order.
-fn labelled<'a>(
-    messages: impl Iterator<Item = (Option<String>, &'a Message)>,
-) -> Vec<(i64, String)> {
-    let now = now_ms();
-    let messages: Vec<_> = messages.collect();
-    let labels = distinct(messages.iter().map(|(topic, message)| {
-        let said = format!(
-            "{} · {} · {}",
-            author(message),
-            format_local(message.created_at_ms, now),
-            visible(&crate::application::discussion::subject(&message.body))
-        );
-        topic
-            .as_ref()
-            .map_or(said.clone(), |topic| format!("{topic} · {said}"))
-    }));
-    messages
-        .into_iter()
-        .map(|(_, message)| message.id)
-        .zip(labels)
-        .collect()
-}
-
-/// The newest AI question nobody has answered.
-fn open_question(topic: &Topic) -> Option<&Message> {
-    topic
-        .origin
-        .iter()
-        .map(|origin| origin.message.as_ref())
-        .chain(&topic.messages)
-        .rfind(|message| message.unanswered && message.author_kind == "ai")
-}
-
-fn body(topics: &[Topic], topic: Option<&Topic>) -> String {
-    let Some(topic) = topic else {
-        return if topics.is_empty() {
-            "No topics yet.".into()
-        } else {
-            topics
-                .iter()
-                .zip(topic_labels(topics))
-                .map(|(topic, label)| {
-                    let count = topic.messages.len() + usize::from(topic.origin.is_some());
-                    let mut line = format!(
-                        "{label} · {count} message{}",
-                        if count == 1 { "" } else { "s" }
-                    );
-                    if open_question(topic).is_some() {
-                        line.push_str(" · open question");
-                    }
-                    line
-                })
-                .collect::<Vec<_>>()
-                .join("\n")
+    if topic.is_none() && title.is_empty() {
+        return Err("Give the topic a title first".into());
+    }
+    if body.is_empty() {
+        return Err("Write a message first".into());
+    }
+    let error = match service.post_discussion(task, Some(version), topic, title, body) {
+        Ok(posted) => return Ok(posted.topic),
+        Err(error) => error,
+    };
+    // The task's version, not the wording of an error, says that it changed.
+    if let Ok(current) = service.discussion_version(task)
+        && current != version
+    {
+        dialog.kind = DialogKind::DiscussionEdit {
+            task,
+            version: current,
+            topic,
         };
-    };
-    thread(topic, topics)
-}
-
-fn author(message: &Message) -> String {
-    let name = visible(&message.author);
-    if message.author_kind != "human" {
-        name
-    } else if name.eq_ignore_ascii_case("owner") {
-        "Owner".into()
-    } else {
-        format!("Owner ({name})")
+        return Err(
+            "Task changed while you were editing. Save again to use the current task version."
+                .into(),
+        );
     }
+    Err(plain(error))
 }
 
-/// The whole conversation as one list: every message in order, each with who wrote it and
-/// when, and its full text.
-fn thread(topic: &Topic, topics: &[Topic]) -> String {
+/// Topics with the newest activity last. Equal titles are told apart by their creation order.
+fn named(topics: &[Topic]) -> Vec<Named<'_>> {
+    let mut seen: HashMap<String, usize> = HashMap::new();
+    let mut named: Vec<_> = topics
+        .iter()
+        .map(|topic| {
+            let title = visible(&topic.title).replace('\n', " ");
+            let count = seen.entry(title.clone()).or_default();
+            *count += 1;
+            let name = if *count == 1 {
+                title
+            } else {
+                format!("{title} ({count})")
+            };
+            (name, topic)
+        })
+        .collect();
+    named.sort_by_key(|(_, topic)| topic.messages.last().map(|message| message.id));
+    named
+}
+
+/// Every message of a topic in order, each with who wrote it, when, and its full text.
+fn thread(topic: &Topic) -> String {
     let now = now_ms();
     let mut output = String::new();
-    if let Some(origin) = &topic.origin
-        && let Some(parent) = topics.iter().find(|other| other.id == origin.topic)
-    {
-        writeln!(output, "Promoted from “{}”\n", heading(parent)).unwrap();
-    }
-    let opening = topic.origin.iter().map(|origin| origin.message.as_ref());
-    for message in opening.chain(&topic.messages) {
-        let mut line = format!(
-            "{} · {}",
-            author(message),
-            format_local(message.created_at_ms, now)
-        );
-        if message.unanswered && message.author_kind == "ai" {
-            line.push_str(" · open question");
-        }
-        for status in message.status() {
-            write!(line, " · {status}").unwrap();
-        }
-        writeln!(output, "{line}\n{}", visible(&message.body)).unwrap();
-        if let Some(error) = &message.planner_error {
-            writeln!(output, "Planner failed: {}", visible(error)).unwrap();
-        }
-        output.push('\n');
+    for message in &topic.messages {
+        writeln!(
+            output,
+            "{}\n{}\n",
+            heading(message, now),
+            visible(&message.body)
+        )
+        .unwrap();
     }
     output.trim_end().to_owned()
+}
+
+fn heading(message: &Message, now: i64) -> String {
+    format!(
+        "{} · {}",
+        visible(&message.byline()),
+        format_local(message.created_at_ms, now)
+    )
 }
 
 fn visible(text: &str) -> String {

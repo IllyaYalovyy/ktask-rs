@@ -294,10 +294,6 @@ impl<'s, F: FnMut(&Service) -> Result<Option<Outcome>>> Sink<'s, F> {
     ) -> Result<ControlFlow<Outcome>> {
         if let Some((stream, role)) = self.stream.as_mut().filter(|_| source == "stdout") {
             let events = stream.feed(bytes)?;
-            if stream.conversation_offered && stream.input_accepted {
-                service.acknowledge_discussion(step, stream.received_session())?;
-                stream.conversation_offered = false;
-            }
             for event in events {
                 match event {
                     provider::Event::Text(text) => rows.push(("stdout".into(), text)),

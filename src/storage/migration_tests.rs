@@ -610,6 +610,75 @@ fn v1_retirement_rolls_back_and_can_retry() -> Result {
 }
 
 #[test]
+fn v1_keeps_every_message_when_kinds_requests_and_promotion_are_removed() -> Result {
+    let retired = include_str!("../../tests/fixtures/retired_discussion.sql");
+    let old: &str = Box::leak(format!("{}\n{retired}", ALL[0].sql).into_boxed_str());
+    let db = &mut Connection::open_in_memory()?;
+    apply(
+        db,
+        &[Migration {
+            name: ALL[0].name,
+            sql: old,
+        }],
+    )?;
+    db.pragma_update(None, "foreign_keys", true)?;
+    db.execute_batch(
+        "INSERT INTO projects(name,root_path,created_at_ms) VALUES ('kept',x'2f776f726b',1);
+         INSERT INTO tasks(id,project_id,order_key,lifecycle,origin,created_at_ms,updated_at_ms)
+             VALUES (1,1,'8','new','human',1,1);
+         INSERT INTO task_revisions(task_id,revision,lifecycle,kind,title,goal,created_by_kind,created_by,created_at_ms)
+             VALUES (1,1,'draft','ai','Task','Goal','ai','test',1);
+         INSERT INTO attempts(id,project_id,task_id,revision,number,state,execution_token,started_at_ms,conversation_sealed)
+             VALUES (1,1,1,1,1,'running','token',1,1);
+         INSERT INTO attempt_steps(attempt_id,project_id,task_id,revision,ordinal,role,state,
+             command,working_directory,timeout_ms,started_at_ms,finished_at_ms)
+             VALUES (1,1,1,1,1,'check','succeeded','true','.',1000,1,2);
+         INSERT INTO discussion_topics(id,task_id,title) VALUES (1,1,'Design');
+         INSERT INTO discussion_messages(id,task_id,topic_id,revision,author_kind,author,body,kind,created_at_ms)
+             VALUES (1,1,1,1,'human','owner','Which path?','question',1);
+         INSERT INTO discussion_requests(id,project_id,task_id,topic_id,revision,source_message,mode,state)
+             VALUES (1,1,1,1,1,1,'discuss','queued');
+         INSERT INTO discussion_messages(id,task_id,topic_id,revision,author_kind,author,body,kind,reply_to,created_at_ms,planner_request)
+             VALUES (2,1,1,1,'ai','planner codex/x','The cache.','answer',1,2,1);
+         INSERT INTO discussion_topics(id,task_id,title,origin_message) VALUES (2,1,'Promoted',2);
+         INSERT INTO discussion_reads(task_id,seen_message_id) VALUES (1,2);
+         INSERT INTO owner_interventions(task_id,action,actor,occurred_at_ms) VALUES (1,'promote','owner',1);",
+    )?;
+
+    apply(db, ALL)?;
+    let rows = db
+        .prepare(
+            "SELECT t.title || ' | ' || coalesce(m.author_kind || ' ' || m.author || ': ' || m.body, '-')
+             FROM discussion_topics t LEFT JOIN discussion_messages m ON m.topic_id=t.id
+             ORDER BY t.id,m.id",
+        )?
+        .query_map([], |row| row.get::<_, String>(0))?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    assert_eq!(
+        rows,
+        [
+            "Design | human owner: Which path?",
+            "Design | ai planner codex/x: The cache.",
+            "Promoted | -",
+        ]
+    );
+    for table in [
+        "attempts",
+        "attempt_steps",
+        "discussion_reads",
+        "owner_interventions",
+    ] {
+        assert_eq!(count(db, table), 1, "{table}");
+    }
+    assert!(db.prepare("SELECT * FROM discussion_requests").is_err());
+    assert!(db.prepare("SELECT kind FROM discussion_messages").is_err());
+    // Reopening the upgraded database changes nothing.
+    apply(db, ALL)?;
+    assert_eq!(count(db, "discussion_messages"), 2);
+    Ok(())
+}
+
+#[test]
 fn v1_reconciliation_refuses_real_values_that_cast_to_the_same_blob() -> Result {
     let mut db = Connection::open_in_memory()?;
     let old: &'static str = Box::leak(

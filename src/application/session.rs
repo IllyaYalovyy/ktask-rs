@@ -30,7 +30,6 @@ pub(crate) const ORPHANED: &str =
 pub(crate) struct ObservedProject {
     pub id: i64,
     pub name: String,
-    pub planning: bool,
     pub queue: bool,
     pub knowledge_due: bool,
 }
@@ -298,7 +297,6 @@ impl Service {
         Ok(db.connection().prepare(
             "WITH work AS (
                SELECT p.id,p.name,
-                 EXISTS (SELECT 1 FROM discussion_requests r WHERE r.project_id=p.id AND r.state='queued') AS planning,
                  (s.project_id IS NOT NULL AND (
                     coalesce(s.observer_enabled,s.state IN ('running','waiting','resume_requested'))
                     OR (s.state='paused' AND s.reason LIKE 'Pause requested;%')
@@ -310,10 +308,10 @@ impl Service {
                FROM projects p LEFT JOIN execution_sessions s ON s.project_id=p.id
                LEFT JOIN knowledge_catalogs k ON k.project_id=p.id
              )
-             SELECT id,name,planning,queue,scheduled AND due FROM work
-             WHERE planning OR queue OR scheduled ORDER BY id",
+             SELECT id,name,queue,scheduled AND due FROM work
+             WHERE queue OR scheduled ORDER BY id",
         )?.query_map([now_ms()], |r| Ok(ObservedProject {
-            id:r.get(0)?, name:r.get(1)?, planning:r.get(2)?, queue:r.get(3)?, knowledge_due:r.get(4)?,
+            id:r.get(0)?, name:r.get(1)?, queue:r.get(2)?, knowledge_due:r.get(3)?,
         }))?.collect::<rusqlite::Result<_>>()?)
     }
 
@@ -604,8 +602,6 @@ impl Service {
                    OR (s.state='paused' AND s.reason LIKE 'Pause requested;%')
                 UNION ALL
                 SELECT 1 FROM pending_controls WHERE state='requested'
-                UNION ALL
-                SELECT 1 FROM discussion_requests WHERE state='queued'
                 UNION ALL
                 SELECT 1 FROM knowledge_catalogs WHERE interval_ms>0
             )",

@@ -668,6 +668,15 @@ choose the ordered selection (the first reads Project default, None or a lens; t
 lenses). Task details list **Review lenses**, and each attempt's report and Reviews view
 label every lens verdict and its findings.
 
+## Task discussion
+
+Each task has a discussion: topics with plain messages. Press **d** or click **Discussion** to
+read it, **Reply** in a topic or start a **New topic**; `ktask discussion ID` does the same from
+the command line (`topic TITLE BODY`, `reply TOPIC BODY`). Every message shows its author's
+role: owner, planner, worker, reviewer, judge, remediator, ops or ktask. A person is the owner;
+an AI actor takes the role its name says, otherwise ops. The worker reads the discussion at the
+start of each of its turns. Messages do not change the task or the workflow.
+
 ## Run real work
 
 Use an ordinary Git baseline commit in the registered checkout. Before starting a fresh task,

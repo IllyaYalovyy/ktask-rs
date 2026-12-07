@@ -27,7 +27,6 @@ stored_names! {
         Breakdown => "breakdown",
         Answer => "answer",
         Reply => "reply",
-        Promote => "promote",
         Require => "require",
         Recheck => "recheck",
         DeclineDependency => "decline_dependency",

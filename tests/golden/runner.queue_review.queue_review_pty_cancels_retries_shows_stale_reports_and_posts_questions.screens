@@ -141,16 +141,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 4 shown / 4 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
-╭ Queue · 3 / 4 · Queued ────────────────────────────────────────────╮
-╭ Queue review: Which report behavior should change? ────────────────╮
-│queue planner codex/queue-planner · <date> · open question          │
+╭ Task #3 · Discussion ──────────────────────────────────────────────╮
+│── Queue review: Which report behavior should change? ──            │
+│planner (queue codex/queue-planner) · <date>                        │
 │Which report behavior should change?                                │
-│                                                                    │
-│                                                                    │
 │Action                                                              │
 │< Reply >   click / Space to change                                 │
-│Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close    │
-│                                                                    │
+│Topic                                                               │
+│< Queue review: Which report behavior should change? >   click / Spa│
+│Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc:   │
+│close                                                               │
 │[Copy] [Reply] [Close] [Up] [Down]                                  │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
@@ -354,15 +354,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #1   Pending  Export CSV                                       codex/execution  ││Improve reports                   │
 │  #2   Pending  Define report schema                             codex/execution  ││#3 · Queued · AI                  │
 │› #3   Pending  Improve reports                                  codex/execution 1││                                  │
-│  #4   Pending  Export as CSV                                    codex/execution  ││Discussion: 1 total · 0 new       │
-│                    ╭ Queue review: Which report behavior should change? ────────────────────────╮                    │
-│                    │queue planner codex/queue-planner · <date> · open question                  │reports             │
+│  #4   Pending  Expo╭ Task #3 · Discussion ──────────────────────────────────────────────────────╮total · 0 new       │
+│                    │── Queue review: Which report behavior should change? ──                    │                    │
+│                    │planner (queue codex/queue-planner) · <date>                                │reports             │
 │                    │Which report behavior should change?                                        │                    │
-│                    │                                                                            │ are better         │
-│                    │                                                                            │                    │
-│                    │Action                                                                      │none yet            │
+│                    │Action                                                                      │ are better         │
 │                    │< Reply >   click / Space to change                                         │                    │
-│                    │Enter: go · Space: other action · PgUp/PgDn: scroll · Esc: close            │ex/execution / none │
+│                    │Topic                                                                       │none yet            │
+│                    │< Queue review: Which report behavior should change? >   click / Space to ch│                    │
+│                    │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │ex/execution / none │
 │                    │                                                                            │                    │
 │                    │[Copy] [Reply] [Close] [Up] [Down]                                          │                    │
 │                    │                                                                            │                    │

@@ -1,6 +1,6 @@
 //! Findings are normal work within one durable attempt, not failed attempts.
 use super::{
-    Context, Outcome, agent, check_timeout, checks, dependency, discussion, evidence,
+    Context, Outcome, agent, check_timeout, checks, dependency, evidence,
     judge::remediate,
     record_pause, resource_breach,
     turn::{ai, ai_with_notes},
@@ -143,28 +143,6 @@ fn phases(
             checks,
         )? {
             return Ok(outcome);
-        }
-        if matches!(
-            progress.phase,
-            Phase::Check
-                | Phase::VerifyFix
-                | Phase::Review
-                | Phase::Validate
-                | Phase::Decide
-                | Phase::Complete
-        ) {
-            match discussion::boundary(service, run, ctx, progress.phase == Phase::Complete)? {
-                Ok(true) => {
-                    // Persist the continuation before launching it. Even an accepted prompt
-                    // interrupted by Pause leaves the next run at an executor turn.
-                    progress.phase = Phase::Implement;
-                    progress.verified_tree.clear();
-                    service.save_progress(run, progress)?;
-                    continue;
-                }
-                Ok(false) => {}
-                Err(outcome) => return Ok(outcome),
-            }
         }
         let answers = service.answers(run)?;
         let attempts_used = service

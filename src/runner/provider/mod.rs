@@ -216,8 +216,6 @@ const MAX_EVENT_BYTES: usize = 16 * 1024 * 1024;
 pub struct Stream {
     pub provider: Provider,
     pub completed: bool,
-    pub(crate) conversation_offered: bool,
-    pub(crate) input_accepted: bool,
     pub failed: bool,
     pub rate_limited: bool,
     /// The provider's own reset time for a limit, when it names one.
@@ -385,10 +383,6 @@ impl Stream {
     fn limit(&mut self, reset_at_ms: Option<i64>) {
         self.rate_limited = true;
         self.reset_at_ms = self.reset_at_ms.or(reset_at_ms);
-    }
-
-    pub(crate) fn received_session(&self) -> Option<&str> {
-        self.session.as_deref()
     }
 
     /// The first session ID the provider reports.

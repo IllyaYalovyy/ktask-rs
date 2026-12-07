@@ -961,8 +961,8 @@ mod tests {
             results.iter().map(|r| &r.id).collect::<Vec<_>>(),
             [&verified]
         );
-        let (cards, _) = owner.project_knowledge_cards()?;
-        assert!(cards.iter().any(|card| card.entry.id == changed));
+        let every = owner.search_knowledge("", 20, true)?;
+        assert!(every.iter().any(|entry| entry.id == changed));
         let guidance =
             reader.shared_guidance(Audience::Execution, "code", ["atomic journal linux"])?;
         assert_eq!(used_ids(&guidance), [verified.as_str()]);

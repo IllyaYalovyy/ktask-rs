@@ -1054,7 +1054,6 @@ impl Backend for DemoWorkspace {
             | DialogKind::Inspect { .. } => {}
             DialogKind::Discussion { .. }
             | DialogKind::DiscussionEdit { .. }
-            | DialogKind::Knowledge(_)
             | DialogKind::QueueReviewPending
             | DialogKind::QueueReview { .. }
             | DialogKind::BreakdownPending

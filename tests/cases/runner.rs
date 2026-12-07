@@ -2704,14 +2704,15 @@ fn stop_after_completion_survives_a_storage_wait() -> Result {
         } else {
             terminal.send("r")?;
         }
-        let result = terminal.screen("ordinary run settled", |screen| {
-            screen.contains("Stopped after task #1 completed")
+        // The session settles before the supervisor releases its lease; until then
+        // Current shows the successor as starting.
+        let result = terminal.screen("ordinary run settled and supervisor exited", |screen| {
+            screen.contains("Stopped after task #1 completed") && screen.contains(" : ○ #2 ")
         })?;
         let successor = f.ok(&["show", "2"])?;
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
         assert_eq!(successor["status"], "ready", "{result}");
         assert_eq!(successor["attempts"], serde_json::json!([]));
-        assert!(result.contains(" : ○ #2 "), "{result}");
         crate::support::record("MARKER STOPPED BEFORE SUCCESSOR", mouse, &result);
         terminal.send("q")?;
         terminal.finish()?;

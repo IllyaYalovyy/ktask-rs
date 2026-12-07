@@ -86,7 +86,6 @@ pub(super) fn event(stream: &mut Stream, value: &Value) -> Result<Vec<Event>> {
             events.extend(stream.session(value["session_id"].as_str()));
         }
         "assistant" => {
-            stream.input_accepted = true;
             for block in blocks(&value["message"]["content"]) {
                 match block["type"].as_str() {
                     Some("text") => events.push(Event::Narration(text(&block["text"]))),
@@ -163,7 +162,6 @@ fn result(stream: &mut Stream, value: &Value) -> Result<Vec<Event>> {
         events.push(Event::Text(value.to_string()));
     } else {
         stream.completed = true;
-        stream.input_accepted = true;
         stream.last_message = Some(reply.clone());
         events.push(Event::Message(reply));
     }

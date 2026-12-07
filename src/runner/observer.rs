@@ -67,16 +67,6 @@ fn spawn(paths: &Paths) -> Result<()> {
     Ok(())
 }
 
-/// Current CLI providers accept input between turns. The supervisor calls this
-/// relay when preparing an executor invocation; it carries no recovery authority.
-pub(super) fn forward_discussion(
-    service: &mut Service,
-    run: &crate::application::execution::Run,
-    step: &crate::application::execution::Step,
-) -> Result<String> {
-    service.offer_discussion(run, step)
-}
-
 pub(crate) fn main(instance: Instance) -> ExitCode {
     match watch(instance) {
         Ok(()) => ExitCode::SUCCESS,
@@ -193,12 +183,11 @@ impl Projects {
         for ObservedProject {
             id,
             name,
-            planning,
             queue,
             knowledge_due,
         } in projects
         {
-            if !planning && !queue && !knowledge_due {
+            if !queue && !knowledge_due {
                 continue;
             }
             if self.running.len() >= PARALLEL_PROJECTS {
@@ -209,8 +198,7 @@ impl Projects {
             }
             match registration::active(paths, id) {
                 Ok(None) => {}
-                Ok(Some(_)) if !planning => continue,
-                Ok(Some(_)) => {}
+                Ok(Some(_)) => continue,
                 Err(error) => {
                     note!("Observer could not check project #{id}: {error}");
                     continue;
@@ -238,9 +226,7 @@ impl Projects {
             self.running.insert(
                 id,
                 thread::spawn(move || {
-                    let result = if planning {
-                        super::discussion::plan_next(&mut service.service, &paths, &stop)
-                    } else if knowledge_due {
+                    let result = if knowledge_due {
                         super::knowledge::review_next(&mut service.service, &paths, &stop)
                     } else {
                         reconcile(&paths, &mut service, &stop)

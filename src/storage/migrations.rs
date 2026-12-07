@@ -124,8 +124,10 @@ fn apply_transaction(connection: &mut Connection, migrations: &[Migration]) -> R
 
 type Object = (String, String, String);
 
-// Only these tables and model rows belonged to the retired owner-started tools.
-const RETIRED_AGENT_TABLES: &[&str] = &[
+// The only tables and columns an edit of V1 may drop: the retired owner-started tools,
+// single-task run mode, and the discussion's planner requests, message kinds and promotion.
+const RETIRED_TABLES: &[&str] = &[
+    "discussion_requests",
     "agent_fix_steps",
     "agent_fix_changes",
     "agent_fix_probes",
@@ -135,6 +137,15 @@ const RETIRED_AGENT_TABLES: &[&str] = &[
     "investigation_fix_steps",
     "investigations",
     "project_investigation_limits",
+];
+const RETIRED_COLUMNS: &[(&str, &str)] = &[
+    ("execution_sessions", "mode"),
+    ("discussion_topics", "origin_message"),
+    ("discussion_messages", "kind"),
+    ("discussion_messages", "reply_to"),
+    ("discussion_messages", "planner_request"),
+    ("attempts", "conversation_sealed"),
+    ("attempt_steps", "discussion_context"),
 ];
 const MODEL_TABLES: &[&str] = &["default_models", "model_profile_roles", "project_models"];
 
@@ -321,14 +332,14 @@ fn reconcile_v1(transaction: &Transaction<'_>, recorded: &str, desired: &str) ->
             .any(|name| name == "mode");
     for table in &old_tables {
         if !new_tables.contains(table) {
-            if RETIRED_AGENT_TABLES.contains(&table.as_str()) {
+            if RETIRED_TABLES.contains(&table.as_str()) {
                 continue;
             }
             return Err(Error::Incompatible(format!("table {table} was removed")));
         }
         for column in columns(&recorded_schema, table)? {
             if !columns(&desired_schema, table)?.contains(&column)
-                && !(remove_session_mode && table == "execution_sessions" && column == "mode")
+                && !RETIRED_COLUMNS.contains(&(table.as_str(), column.as_str()))
             {
                 return Err(Error::Incompatible(format!(
                     "column {table}.{column} was removed"
@@ -369,7 +380,7 @@ fn reconcile_v1(transaction: &Transaction<'_>, recorded: &str, desired: &str) ->
             transaction.execute_batch(&format!("DROP {} IF EXISTS {}", kind, quote(name)))?;
         }
     }
-    for table in RETIRED_AGENT_TABLES {
+    for table in RETIRED_TABLES {
         if old_tables.iter().any(|old| old == table) && !new_tables.iter().any(|new| new == table) {
             transaction.execute_batch(&format!("DROP TABLE {}", quote(table)))?;
         }
@@ -399,10 +410,9 @@ fn reconcile_v1(transaction: &Transaction<'_>, recorded: &str, desired: &str) ->
     let mut legacy_sessions = None;
     for (index, table) in changed.iter().enumerate() {
         let mut names = columns(&recorded_schema, table)?;
+        let kept = columns(&desired_schema, table)?;
+        names.retain(|name| kept.contains(name));
         let retired_mode = remove_session_mode && table.as_str() == "execution_sessions";
-        if retired_mode {
-            names.retain(|name| name != "mode");
-        }
         let list = names
             .iter()
             .map(|name| quote(name))

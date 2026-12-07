@@ -155,8 +155,7 @@ fn assert_published_question(f: &Fixture, proposal: &Value, snapshot: &str) -> R
     assert_eq!(message["author_kind"], "ai");
     assert_eq!(message["body"], proposal["questions"][0]["question"]);
     assert_eq!(message["revision"], 2);
-    assert_eq!(message["unanswered"], true);
-    assert_eq!(message["planning"], Value::Null);
+    assert_eq!(message["role"], "planner");
     assert_eq!(task_discussion(f, "1")?, json!([]));
     Ok(topic)
 }
@@ -757,14 +756,9 @@ fn queue_review_pty_cancels_retries_shows_stale_reports_and_posts_questions() ->
             press(&mut terminal, mouse, "Improve reports", "jj")?;
             terminal.screen("task #3 selected", |s| s.contains("› #3 "))?;
             press(&mut terminal, mouse, "d Discussion", "d")?;
-            let topics = terminal.screen("queue review topic found", |s| {
-                s.contains("Queue review: Which report behavior should change?")
-            });
-            topics?;
-            press(&mut terminal, mouse, "Open", "\r")?;
             let question = terminal.screen("question in task discussion", |s| {
                 s.contains("< Reply >")
-                    && s.contains("open question")
+                    && s.contains("planner (queue codex/queue-planner)")
                     && s.contains("Which report behavior should change?")
             })?;
             support::record("QUEUE REVIEW QUESTION IN TASK DISCUSSION", mouse, &question);
