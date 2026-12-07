@@ -3143,7 +3143,8 @@ fn owner_can_pause_or_retry_a_terminal_run_while_the_observer_starts() -> Result
         f.supervisor_stopped()?;
         let stopped = terminal.screen("the handoff ended without starting a worker", |s| {
             if pause {
-                s.contains("│Paused") && !s.contains("[p Pause]")
+                // Run returns only once a data refresh has seen the supervisor exit.
+                s.contains("│Paused") && !s.contains("[p Pause]") && s.contains("[r Run]")
             } else {
                 // The notice comes from the TUI's own launch poll; the observer's recorded
                 // failure reaches the header and Workflow only with the next data refresh.

@@ -205,11 +205,17 @@ fn dependency_probe_uses_project_cwd_relative_path_and_symlink_invocation_name()
     Ok(())
 }
 
+/// How long a stalling probe fixture blocks. A run that waits it out is over `CUT_OFF`.
+const STALL_SECS: u64 = 60;
+/// A whole `ktask run` that cut the stall off: ample for start-up and bookkeeping on a
+/// loaded host. The probe deadline itself is proven by what the run observed.
+const CUT_OFF: std::time::Duration = std::time::Duration::from_secs(30);
+const PROBE_TIMEOUT: &str = "timed out after 3 seconds";
+
 #[test]
-#[ignore = "Flaky: its 6 s limit times the whole task run, not the probe, and fails on a loaded host (queued as #580)"]
 fn dependency_probes_bound_fifo_and_detached_version_descendants() -> Result {
     use nix::{sys::stat::Mode, unistd::mkfifo};
-    use std::time::{Duration, Instant};
+    use std::time::Instant;
     for fixture in [
         "capability_fifo",
         "detached_version",
@@ -228,7 +234,8 @@ fn dependency_probes_bound_fifo_and_detached_version_descendants() -> Result {
             }
             "timeout_version" => {
                 let tool = root.join("timeout-tool");
-                support::write_executable(&tool, b"#!/bin/sh\nsleep 30\n")?;
+                let script = format!("#!/bin/sh\nsleep {STALL_SECS}\n");
+                support::write_executable(&tool, script.as_bytes())?;
                 tool.to_string_lossy().into_owned()
             }
             "denied_version" => {
@@ -247,7 +254,10 @@ fn dependency_probes_bound_fifo_and_detached_version_descendants() -> Result {
             }
             _ => {
                 let tool = root.join("detached-tool");
-                support::write_executable(&tool, b"#!/bin/sh\nsetsid sh -c 'echo $$ > \"$HOME/descendant.pid\"; sleep 30' &\nwhile [ ! -f \"$HOME/descendant.pid\" ]; do sleep 0.01; done\necho 'detached-tool 1.2.3'\n")?;
+                let script = format!(
+                    "#!/bin/sh\nsetsid sh -c 'echo $$ > \"$HOME/descendant.pid\"; sleep {STALL_SECS}' &\nwhile [ ! -f \"$HOME/descendant.pid\" ]; do sleep 0.01; done\necho 'detached-tool 1.2.3'\n"
+                );
+                support::write_executable(&tool, script.as_bytes())?;
                 tool.to_string_lossy().into_owned()
             }
         };
@@ -259,13 +269,15 @@ fn dependency_probes_bound_fifo_and_detached_version_descendants() -> Result {
         declare_blocker(&f, kind, &item, "task")?;
         let started = Instant::now();
         f.ok(&["run"])?;
-        let reply = f.ok(&["show", "1"])?;
         let elapsed = started.elapsed();
-        println!("{fixture}: {} ms of 6000 ms", elapsed.as_millis());
-        assert!(elapsed < Duration::from_secs(6), "{fixture} took too long");
+        assert!(elapsed < CUT_OFF, "{fixture} took {elapsed:?}");
+        let reply = f.ok(&["show", "1"])?;
         let observed = reply["dependencies"][0]["observed"].as_str().unwrap();
         if fixture == "denied_launch" {
             assert!(observed.starts_with("DENIED:"), "{observed}");
+        }
+        if fixture == "timeout_version" {
+            assert!(observed.contains(PROBE_TIMEOUT), "{observed}");
         }
         if fixture == "detached_version" {
             assert_eq!(reply["state"], "done", "{observed}");
@@ -290,7 +302,7 @@ fn dependency_probes_bound_fifo_and_detached_version_descendants() -> Result {
 
 #[test]
 fn executable_lookup_is_inside_the_guardian_deadline() -> Result {
-    use std::time::{Duration, Instant};
+    use std::time::Instant;
     let f = Fixture::new()?;
     let root = f.scratch.path();
     f.add("Bound executable lookup")?;
@@ -307,7 +319,7 @@ fn executable_lookup_is_inside_the_guardian_deadline() -> Result {
 #include <sys/stat.h>
 #include <unistd.h>
 static int block(const char *path) {
-    if (path && strstr(path, "lookup-stall")) { sleep(30); errno = ENOENT; return 1; }
+    if (path && strstr(path, "lookup-stall")) { sleep(STALL_SECS); errno = ENOENT; return 1; }
     return 0;
 }
 int stat(const char *path, struct stat *buf) {
@@ -329,7 +341,9 @@ int fstatat(int dirfd, const char *path, struct stat *buf, int flags) {
     )?;
     let library = root.join("lookup-shim.so");
     let compiled = Command::new("cc")
-        .args(["-shared", "-fPIC", "-o"])
+        .args(["-shared", "-fPIC"])
+        .arg(format!("-DSTALL_SECS={STALL_SECS}"))
+        .arg("-o")
         .arg(&library)
         .arg(&source)
         .arg("-ldl")
@@ -346,16 +360,12 @@ int fstatat(int dirfd, const char *path, struct stat *buf, int flags) {
         .env("LD_PRELOAD", &library)
         .args(["run"])
         .output()?;
-    assert!(output.status.success(), "{output:?}");
-    let reply = f.ok(&["current"])?;
     let elapsed = started.elapsed();
-    println!("lookup: {} ms of 6000 ms", elapsed.as_millis());
-    assert!(
-        elapsed < Duration::from_secs(6),
-        "lookup escaped guardian deadline"
-    );
+    assert!(output.status.success(), "{output:?}");
+    assert!(elapsed < CUT_OFF, "lookup took {elapsed:?}");
+    let reply = f.ok(&["current"])?;
     let observed = reply["dependencies"][0]["observed"].as_str().unwrap();
-    assert!(observed.contains("timed out after 3 seconds"), "{observed}");
+    assert!(observed.contains(PROBE_TIMEOUT), "{observed}");
     assert_eq!(reply["state"], "needs_dependency");
     Ok(())
 }
