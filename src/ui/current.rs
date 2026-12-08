@@ -7,10 +7,7 @@ use super::{
 };
 use crate::{
     app::{Action, App, Output},
-    application::{
-        explanation::{DependencyMessage, FOLLOW_PROJECT_SETUP, Message},
-        situation::Situation,
-    },
+    application::{explanation::Message, situation::Situation},
     presentation::{Kind, Status, Task},
 };
 use ratatui::{
@@ -18,8 +15,11 @@ use ratatui::{
     layout::{Constraint, Layout, Rect},
     style::{Color, Style},
     text::Line,
-    widgets::{Paragraph, Wrap},
+    widgets::Paragraph,
 };
+
+/// Rows the owner's question may take; its discussion keeps the whole text.
+const QUESTION_ROWS: usize = 3;
 
 /// Current Task commands, with the task's next step first.
 pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
@@ -34,16 +34,19 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
             .is_some_and(|task| !task.definition().kind.runs_ai());
     let done = ("D Mark done", MarkDone);
     let pause = (!raise_leads || alternate.is_some()).then_some(("p Pause", Pause));
-    let has_forward = [Run, Answer, Approve]
+    let has_forward = [Run, Reply, Approve]
         .into_iter()
         .any(|action| app.enabled(action));
-    let mut controls = vec![run];
+    let reply = ("w Reply", Reply);
+    // With nothing to run, the reply is the next step.
+    let reply_leads = app.enabled(Reply) && !app.enabled(Run);
+    let mut controls = vec![if reply_leads { reply } else { run }];
     if alternate_before_output {
         controls.extend(alternate);
     }
+    controls.extend((!reply_leads).then_some(reply));
     controls.extend([
         ("! Full text", FullText),
-        ("w Answer", Answer),
         ("v Approve", Approve),
         ("n Reject", Reject),
     ]);
@@ -55,11 +58,7 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
     if has_forward {
         controls.extend(pause);
     }
-    controls.extend([
-        ("X Decline", DeclineDependency),
-        ("s Stop", Stop),
-        (output_label(app), Output),
-    ]);
+    controls.extend([("s Stop", Stop), (output_label(app), Output)]);
     controls.extend((!manual_without_output).then_some(done));
     controls.extend([
         (super::stop_after_label(app), SetStopAfter),
@@ -95,7 +94,7 @@ pub(super) fn has_panel_action(app: &App, action: Action) -> bool {
         return false;
     };
     match action {
-        Action::Inspect => task.attempts.last().is_none_or(|a| a.question.is_none()),
+        Action::Inspect => true,
         Action::Events => task.attempts.is_empty() || app.output == Output::Hidden,
         _ => false,
     }
@@ -167,15 +166,19 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
         return;
     };
     let (status, tone) = status(app, task);
-    let reason = reason(app, task, status, columns);
-    let lines = super::workflow::lines(app, task, columns, status, tone, reason);
+    let reason = reason(app, task, status);
+    let mut lines = super::workflow::lines(app, task, columns, status, tone, reason);
+    lines.extend(
+        question_rows(app, columns)
+            .into_iter()
+            .map(|row| Line::styled(row, Style::new().fg(WARN))),
+    );
     let [workflow, body] = Layout::vertical([
         Constraint::Length((lines.len() as u16 + 2).min(area.height)),
         Constraint::Min(0),
     ])
     .areas(area);
     frame.render_widget(Paragraph::new(lines).block(panel(" Workflow ")), workflow);
-    let question = task.attempts.last().and_then(|a| a.question.clone());
     let output_visible = !task.attempts.is_empty() && app.output != Output::Hidden;
     app.selection.zone(content(workflow));
     let output_label = output_label(app);
@@ -199,49 +202,55 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
     if body.height < 3 {
         return;
     }
-    if output_visible && question.is_none() {
+    if output_visible {
         draw_output(frame, app, body);
         panel_button(frame, app, body, "Enter Details", Action::Inspect);
         return;
     }
     let [left, right] =
         Layout::horizontal([Constraint::Percentage(50), Constraint::Min(0)]).areas(body);
-    if let Some(question) = question {
-        frame.render_widget(
-            Paragraph::new(question)
-                .wrap(Wrap { trim: true })
-                .block(panel(" Question from the worker ").border_style(Style::new().fg(WARN))),
-            right,
-        );
-    } else {
-        frame.render_widget(
-            Paragraph::new(brief(app.current().expect("current task"), right.width))
-                .block(panel(" Task brief ")),
-            right,
-        );
-        panel_button(frame, app, right, "Enter Details", Action::Inspect);
-    }
+    frame.render_widget(
+        Paragraph::new(brief(app.current().expect("current task"), right.width))
+            .block(panel(" Task brief ")),
+        right,
+    );
+    panel_button(frame, app, right, "Enter Details", Action::Inspect);
     app.selection.zone(content(right));
-    if !output_visible {
-        let activity = activity_lines(
-            &app.task_events,
-            left.width.saturating_sub(2) as usize,
-            left.height.saturating_sub(2) as usize,
-        );
-        frame.render_widget(
-            Paragraph::new(if activity.is_empty() {
-                vec![Line::styled("Nothing recorded yet", Style::new().fg(MUTED))]
-            } else {
-                activity
-            })
-            .block(panel(" Activity ")),
-            left,
-        );
-        panel_button(frame, app, left, "l Events", Action::Events);
-        app.selection.zone(content(left));
-    } else {
-        draw_output(frame, app, left);
+    let activity = activity_lines(
+        &app.task_events,
+        left.width.saturating_sub(2) as usize,
+        left.height.saturating_sub(2) as usize,
+    );
+    frame.render_widget(
+        Paragraph::new(if activity.is_empty() {
+            vec![Line::styled("Nothing recorded yet", Style::new().fg(MUTED))]
+        } else {
+            activity
+        })
+        .block(panel(" Activity ")),
+        left,
+    );
+    panel_button(frame, app, left, "l Events", Action::Events);
+    app.selection.zone(content(left));
+}
+
+/// The question the owner is asked, in one sentence, whatever task Current shows.
+fn question_rows(app: &App, columns: usize) -> Vec<String> {
+    let Some(task) = app.asking() else {
+        return Vec::new();
+    };
+    let question = task.escalation.as_deref().unwrap_or_default();
+    let mut rows = wrapped(
+        &format!("#{} asks you: {question}", task.id),
+        columns.max(1),
+    );
+    if rows.len() > QUESTION_ROWS {
+        rows.truncate(QUESTION_ROWS);
+        if let Some(last) = rows.last_mut() {
+            *last = shortened(&format!("{last}…"), columns);
+        }
     }
+    rows
 }
 
 fn activity_lines(messages: &[String], width: usize, height: usize) -> Vec<Line<'static>> {
@@ -291,8 +300,6 @@ fn status<'a>(app: &'a App, task: &Task) -> (&'a str, Color) {
         _ if task.status() == Status::Pending && launch_error(app).is_some() => "Run blocked",
         Some(situation) => situation.label(),
         None if task.waiting_for_limit() => "Waiting for provider reset",
-        None if task.awaits_answer() => "Needs input",
-        None if task.status() == Status::NeedsInput => "Answer saved",
         None if task.status() == Status::Pending && task.definition().kind == Kind::Human => {
             "Your task"
         }
@@ -320,7 +327,11 @@ pub(super) fn ops_reason(app: &App, task: &Task) -> Option<String> {
     Some(format!("{} (ops summary)", latest.or(refusal)?))
 }
 
-fn reason(app: &App, task: &Task, status: &str, columns: usize) -> Option<String> {
+fn reason(app: &App, task: &Task, status: &str) -> Option<String> {
+    // The question row says why this task waits.
+    if task.escalation.is_some() {
+        return None;
+    }
     if app.supervisor_alive == Some(false)
         && let Some(session) = &app.execution_session
         && session.state == "resume_requested"
@@ -337,7 +348,6 @@ fn reason(app: &App, task: &Task, status: &str, columns: usize) -> Option<String
     let attempt = task.attempts.last();
     match status {
         "Runner stopped" => return Some("The runner exited before the attempt finished".into()),
-        "Needs input" => return Some("The worker is waiting for your answer".into()),
         "Your task" => return Some("This task is assigned to you".into()),
         label if label == Status::NeedsApproval.label() => {
             return task.draft().map(|draft| {
@@ -414,14 +424,7 @@ fn reason(app: &App, task: &Task, status: &str, columns: usize) -> Option<String
                 None
             }
             Message::Repair(message) | Message::Provider(message) => Some(message.clone()),
-            Message::DependencyDecision(_) => Some(explanation.message.summary("r Recheck")),
-            Message::Dependency(message) => {
-                Some(dependency_reason(message, columns.saturating_sub(5)))
-            }
         };
-    }
-    if status == "Needs dependency" {
-        return Some("A project prerequisite needs setup".into());
     }
     if status == "Waiting for provider reset" {
         let resumed = attempt.and_then(|a| a.resume_at).map(|at| {
@@ -437,31 +440,6 @@ fn reason(app: &App, task: &Task, status: &str, columns: usize) -> Option<String
         ));
     }
     None
-}
-
-fn dependency_reason(message: &DependencyMessage, columns: usize) -> String {
-    let more = if message.additional > 0 {
-        format!(" · +{} in Readiness", message.additional)
-    } else {
-        String::new()
-    };
-    let available = columns.saturating_sub(width(&more));
-    let action = match &message.setup_item {
-        Some(item) if width(&message.action) > available => {
-            let directions = format!(" · {FOLLOW_PROJECT_SETUP}");
-            if width(item) + width(&directions) <= available {
-                format!("{item}{directions}")
-            } else {
-                let directions = " · See project setup";
-                format!(
-                    "{}{directions}",
-                    shortened(item, available.saturating_sub(width(directions)))
-                )
-            }
-        }
-        _ => shortened(&message.action, available),
-    };
-    format!("{action}{more}")
 }
 
 pub(crate) fn next_output(app: &App) -> Output {

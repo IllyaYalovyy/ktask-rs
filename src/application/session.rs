@@ -8,24 +8,11 @@ use sha2::{Digest, Sha256};
 
 const LAUNCH_CLAIM_GRACE_MS: i64 = 30_000;
 
-pub(super) fn request_dependency_continuation(
-    tx: &Transaction<'_>,
-    project: i64,
-    task: i64,
-    now: i64,
-) -> Result<bool> {
-    let requested = tx.execute(
-        "UPDATE execution_sessions SET state='resume_requested',
-            reason='Dependency declined; waiting for supervisor handoff',updated_at_ms=?2
-         WHERE project_id=?1 AND state IN ('running','waiting')
-           AND (stopped_after_task IS NULL OR completion_continuation_task=?3)",
-        params![project, now, task],
-    )?;
-    Ok(requested > 0)
-}
-
 pub(crate) const ORPHANED: &str =
     "The supervisor stopped unexpectedly; Resume continues this attempt";
+/// An attempt that waited on the owner before questions became discussion messages.
+pub(crate) const RETIRED_WAIT: &str =
+    "The owner wait moved to the task discussion; Resume continues this attempt";
 
 pub(crate) struct ObservedProject {
     pub id: i64,
@@ -97,7 +84,6 @@ pub(super) fn start_session(db: &rusqlite::Connection, project: i64) -> Result<(
                AND t.revision_lifecycle='ready' AND t.status IN ('failed','paused','waiting')
                AND (a.observer_handoff IS NULL OR a.observer_handoff IN ('reconsider','reconsider_before_workflow')
                    OR (a.state='paused' AND a.report=?3))
-               AND NOT EXISTS(SELECT 1 FROM questions WHERE attempt_id=t.latest_attempt_id AND state='open')
                AND NOT EXISTS(SELECT 1 FROM recovery_repairs r WHERE r.task_id=t.id
                    AND r.revision=t.revision AND r.repair_key=s.observer_repair_key)
          )
@@ -643,10 +629,7 @@ impl Service {
                    WHERE current.project_id=?1 AND current.kind IN ('ai','docs')
                      AND (stopped_after_task IS NULL OR completion_continuation_task=current.id)
                      AND current.revision_lifecycle='ready'
-                     AND current.status IN ('ready','failed','waiting','paused')
-                     AND NOT EXISTS (SELECT 1 FROM questions question
-                         WHERE question.attempt_id=current.latest_attempt_id
-                           AND question.state='open'))",
+                     AND current.status IN ('ready','failed','waiting','paused'))",
             params![self.project_id, now_ms()],
         )?;
         Ok(())

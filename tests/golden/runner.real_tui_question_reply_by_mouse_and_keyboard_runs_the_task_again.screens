@@ -1,47 +1,16 @@
-@@ QUESTION SCREEN · 100x30 · keyboard+mouse
+@@ QUESTION CONTROLS · 100x30 · keyboard+mouse
  project : ! #1 Ask owner
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
-│Needs input · <t> · attempt 1 of 3                                                                │
-│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
+│Question for you                                                                                  │
+│‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
-│Why: The worker is waiting for your answer                                                        │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Question from the worker ──────────────────────╮
-│• Supervisor yielded this attempt for resume    ││Which content?                                  │
-│• Current task attempt recorded                 ││                                                │
-│• Task created                                  ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Answer] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [a Add] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ ATTEMPT STOPPED · 100x30 · keyboard
- project : ○ #1 Ask owner
- 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
-│Ready                                                                                             │
-│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
-│→ ○ Commit → – Push                                                                               │
+│#1 asks you: Which content?                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Back to Pending; the next Run starts fresh    ││Goal: Create result.txt containing verified     │
-│• Stopped: Not worth answering                  ││Proof: result.txt contains verified             │
-│• Supervisor yielded this attempt for resume    ││                                                │
-│• Which content?                                ││                                                │
+│• remediator codex/remediation asks: Which      ││Goal: Create result.txt containing verified     │
+│  content?                                      ││Proof: result.txt contains verified             │
+│• Asked the owner: Which content?               ││                                                │
 │• Current task attempt recorded                 ││                                                │
 │• Task created                                  ││                                                │
 │                                                ││                                                │
@@ -57,41 +26,41 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
-#1 stopped · back to Pending
+[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [a Add] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ MARK DONE FORM · 100x30 · mouse
+@@ ANSWER FORM · 100x30 · keyboard
  project : ! #1 Ask owner
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
-│Needs input · <t> · attempt 1 of 3                                                                │
-│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
+│Question for you                                                                                  │
+│‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
-│Why: The worker is waiting for your answer                                                        │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Question from the worker ──────────────────────╮
-│• Supervis╭ Mark done #1 Ask owner ────────────────────────────────────────────────────╮          │
-│• Current │Records the task as done by your decision and moves it to History.          │          │
-│• Task cre│A live attempt stops first and its uncommitted changes are stashed; commit  │          │
-│          │them first to keep them in the tree.                                        │          │
-│          │                                                                            │          │
-│          │Reason (optional)                                                           │          │
+│#1 asks you: Which content?                                                                       │
+╰──────────╭ Question: Which content? ──────────────────────────────────────────────────╮──────────╯
+╭ Activity │#1 · remediator (codex/remediation) · <date>                                │r Details]╮
+│• remediat│Owner action is required before delivery can continue                       │ified     │
+│  content?│                                                                            │          │
+│• Asked th│Question: Which content?                                                    │          │
+│• Current │                                                                            │          │
+│• Task cre│Reply here: the planner revises the task from your answer and makes it      │          │
+│          │ready.                                                                      │          │
+│          │Message                                                                     │          │
 │          │▏                                                                           │          │
-│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │          │
 │          │                                                                            │          │
-│          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│          │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
 │          │                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
-│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Answer] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [a Add] [F8 More]
-
+[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [a Add] [F8 More]
+This task asks you a question · w replies
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ AFTER MARK DONE · 100x30 · mouse
+@@ ANSWERED TASK COMPLETE · 100x30 · keyboard
  project : No current task
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
@@ -120,36 +89,67 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
-#1 marked done
+This task asks you a question · w replies
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ DONE IN HISTORY · 100x30 · mouse
+@@ ANSWER FORM · 100x30 · mouse
+ project : ! #1 Ask owner
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+│Question for you                                                                                  │
+│‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
+│→ ○ Commit → – Push                                                                               │
+│#1 asks you: Which content?                                                                       │
+╰──────────╭ Question: Which content? ──────────────────────────────────────────────────╮──────────╯
+╭ Activity │#1 · remediator (codex/remediation) · <date>                                │r Details]╮
+│• remediat│Owner action is required before delivery can continue                       │ified     │
+│  content?│                                                                            │          │
+│• Asked th│Question: Which content?                                                    │          │
+│• Current │                                                                            │          │
+│• Task cre│Reply here: the planner revises the task from your answer and makes it      │          │
+│          │ready.                                                                      │          │
+│          │Message                                                                     │          │
+│          │▏                                                                           │          │
+│          │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │          │
+│          │                                                                            │          │
+│          │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [a Add] [F8 More]
+Run started
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ ANSWERED TASK COMPLETE · 100x30 · mouse
  project : No current task
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
- History · 1 shown / 1 total · closed tasks
-[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
-╭ History · 1 / 1 · Finished Attempts Time Usage ───────────────╮╭ Details ────────────────────────╮
-│› #1   Done     Ask owner <date> 1 <t> 70 tkn +1 ?             ││Ask owner                        │
-│                                                               ││#1 · Marked done · AI · finished │
-│                                                               ││<date>                           │
-│                                                               ││                                 │
-│                                                               ││Goal: Create result.txt          │
-│                                                               ││containing verified              │
-│                                                               ││                                 │
-│                                                               ││Check: result.txt contains       │
-│                                                               ││verified                         │
-│                                                               ││                                 │
-│                                                               ││Attempts: 1 · 70 new tokens + 1  │
-│                                                               ││call(s) unreported               │
-│                                                               ││                                 │
-│                                                               ││Execution: codex/execution / none│
-│                                                               ││Attempt 1 · Cancelled · Active <t>│
-│                                                               ││· waited <t>                     │
-│                                                               ││3 calls · uncached 60 · cache    │
-│                                                               ││read 40 · cache write 0 · output │
-│                                                               ││10 (+1 call(s) unreported) · 70  │
-│                                                               ││new tokens + 1 call(s) unreported│
-│                                                               ││                                 │
-╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
-#1 [Enter Details] [C Copy to queue] [d Discussion] [/ Search] [f Filter] [E Export] [F8 More]
-#1 marked done
+╭ Ready ───────────────────────────────────────────────────────────────────────────────────────────╮
+│Queue complete.                                                                                   │
+│Inspect results in History, or add more work.                                                     │
+│Queue run · complete                                                                              │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

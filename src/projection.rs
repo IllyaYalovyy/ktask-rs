@@ -9,9 +9,7 @@ use std::time::{Duration, Instant};
 /// fail was stopped.
 fn attempt_state(attempt: &domain::Attempt) -> Status {
     match attempt.state.as_str() {
-        "running" | "paused" | "waiting" | "failed" | "succeeded" => {
-            Status::of(&attempt.state, attempt.wait_reason.as_deref())
-        }
+        "running" | "paused" | "waiting" | "failed" | "succeeded" => Status::of(&attempt.state),
         _ => Status::Cancelled,
     }
 }
@@ -76,11 +74,7 @@ fn step_label(steps: &[domain::Step], index: usize) -> String {
 }
 /// Keep the worker's claim distinct from the supervisor's outcome and recorded steps.
 fn report_text(attempt: &domain::Attempt) -> String {
-    let supervisor_report = attempt
-        .report
-        .clone()
-        .filter(|report| attempt.question.as_deref() != Some(report.trim()))
-        .unwrap_or_default();
+    let supervisor_report = attempt.report.clone().unwrap_or_default();
     let mut text = String::new();
     if let Some(claim) = &attempt.worker_claim {
         text.push_str(&format!("Worker claim (unverified):\n{claim}"));
@@ -213,7 +207,6 @@ pub(crate) fn project_task(task: &domain::Task) -> Result<model::Task, String> {
                     state => state.to_owned(),
                 }),
                 report: report_text(a),
-                question: a.question.clone(),
                 resource: a.resource_pause.clone(),
                 truncated: a.truncated_evidence.clone(),
                 workflow: a.workflow.clone(),
@@ -257,7 +250,7 @@ pub(crate) fn project_task(task: &domain::Task) -> Result<model::Task, String> {
                     task.resolved_by.as_deref().unwrap_or("unknown actor")
                 )
             }),
-        answer: String::new(),
+        escalation: task.escalation.clone(),
         needs_question: false,
         needs_rate_limit: false,
         repairs: None,

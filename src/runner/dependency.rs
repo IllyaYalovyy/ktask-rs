@@ -1,10 +1,11 @@
-//! The remediation model settles prerequisites before execution can wait for the owner.
+//! The remediation model settles prerequisites before the owner is asked about one.
 use super::{Context, Outcome, judge::dependency_turn, ops, process, sandbox, turn::role_model};
 use crate::application::prompt::TemplateHash;
 use crate::{
     application::{
         Service,
         dependency::{Action, Dependency, Resolution, SETUP_AVAILABLE},
+        escalation::Escalation,
         execution::{Check, Run, Step},
         ops::digest,
     },
@@ -55,8 +56,8 @@ pub(super) fn resolve(
     if pending.is_empty() {
         return Ok(None);
     }
-    // Setup and provider retries must not exhaust the working time and make a later
-    // Recheck impossible. The remediator and setup commands keep their stage limits.
+    // Setup and provider retries must not exhaust the working time. The remediator and
+    // setup commands keep their stage limits.
     let active = ctx.active_ms();
     let timing = ctx.started.take().is_some();
     ctx.prior_ms = active;
@@ -96,7 +97,7 @@ fn resolve_pending(
         );
         let history = service.worker_dependency_history(run, &dependency.requirement)?;
         let mut context = format!(
-            "Requirement and declarer: {}\nReproduction: {}\nCurrent probe output: {}\nCommitted project setup directions: {}\nAgent network enabled: {}\nEnabled checks: {}\nEarlier independent decisions for this exact tool (historical evidence only): {}\nWorkflow: {phase}\n{workflow}\nRecorded owner answers:\n{}",
+            "Requirement and declarer: {}\nReproduction: {}\nCurrent probe output: {}\nCommitted project setup directions: {}\nAgent network enabled: {}\nEnabled checks: {}\nEarlier independent decisions for this exact tool (historical evidence only): {}\nWorkflow: {phase}\n{workflow}",
             serde_json::to_string(&dependency).expect("requirement serialization"),
             dependency.requirement.reproduction,
             observation,
@@ -105,7 +106,6 @@ fn resolve_pending(
             serde_json::to_string(if run.runs_checks() { checks } else { &[] })
                 .expect("check serialization"),
             serde_json::to_string(&history).expect("dependency history serialization"),
-            service.answers(run)?,
         );
         // Ops can only agree that the prerequisite the probe found is enough; every other
         // answer needs the remediator.
@@ -126,23 +126,22 @@ fn resolve_pending(
                     let decision = Decision::Met {
                         reason: format!("Ops: {evidence}"),
                     };
-                    let (action, message) =
-                        apply(service, run, ctx, &dependency, &observation, decision)?;
+                    let decided = apply(service, run, ctx, &dependency, &observation, decision)?;
                     service.decide_dependency(
                         run,
                         &dependency,
                         Resolution {
-                            action,
-                            message: &message,
+                            action: decided.action,
+                            message: &decided.message,
                             observation: &observation,
                             // Ops' own record and Activity name it; it posts no reply.
                             model: None,
                         },
                     )?;
-                    if matches!(action, Action::Wait | Action::Failed) {
-                        return Ok(Some(Outcome::Dependency(message)));
+                    if decided.needs_owner() {
+                        return Ok(Some(ask(run, &dependency, decided)));
                     }
-                    service.note(run, &message)?;
+                    service.note(run, &decided.message)?;
                     continue;
                 }
                 ops::Ruling::PassOn(reading) => {
@@ -189,11 +188,11 @@ fn resolve_pending(
         let turn = dependency_turn(service, run, ctx, (prompt, schema(), template));
         let mut model = None;
         let mut result_step = None;
-        let resolution = match turn {
+        let decided = match turn {
             Ok((step, stream, outcome)) => match outcome {
-                Some(Outcome::Paused) => return Ok(Some(Outcome::Paused)),
-                Some(Outcome::RateLimit(_)) => failure(&dependency, "provider rate limit"),
-                Some(Outcome::Failed(_, message)) => failure(&dependency, &message),
+                Some(Outcome::Failed(category, message)) => {
+                    Err(unavailable(&dependency, category, &message))
+                }
                 Some(other) => return Ok(Some(other)),
                 None => {
                     result_step = Some(step);
@@ -213,38 +212,117 @@ fn resolve_pending(
                                     false,
                                 )?;
                             }
-                            apply(service, run, ctx, &dependency, &observation, decision)?
+                            Ok(apply(
+                                service,
+                                run,
+                                ctx,
+                                &dependency,
+                                &observation,
+                                decision,
+                            )?)
                         }
-                        Err(message) => failure(&dependency, &message),
+                        Err(message) => Err(unavailable(&dependency, "protocol", &message)),
                     }
                 }
             },
             Err(error @ (Error::Capacity(_) | Error::Breach(_))) => return Err(error),
-            Err(error) => failure(&dependency, &error.to_string()),
+            Err(error) => Err(unavailable(&dependency, "environment", &error.to_string())),
         };
         if ctx.interrupted(service, run)? {
             return Ok(Some(Outcome::Paused));
         }
-        let (action, message) = resolution;
+        let decided = match decided {
+            Ok(decided) => decided,
+            Err(unavailable) => {
+                if let Some(step) = result_step {
+                    service.finish_step(&step, false, &unavailable.1)?;
+                }
+                // A broken project setup stops every task: its owner action is the question.
+                // Any other missing decision is the provider's failure, not the owner's.
+                return Ok(Some(if dependency.is_project_setup() {
+                    ask(run, &dependency, failure(&dependency, &unavailable.1))
+                } else {
+                    Outcome::DiagnosisUnavailable("Dependency", unavailable.0, unavailable.1)
+                }));
+            }
+        };
         service.decide_dependency(
             run,
             &dependency,
             Resolution {
-                action,
-                message: &message,
+                action: decided.action,
+                message: &decided.message,
                 observation: &observation,
                 model,
             },
         )?;
         if let Some(step) = result_step {
-            finish(service, step, action, &message)?;
+            finish(service, step, &decided)?;
         }
-        if matches!(action, Action::Wait | Action::Failed) {
-            return Ok(Some(Outcome::Dependency(message)));
+        if decided.needs_owner() {
+            return Ok(Some(ask(run, &dependency, decided)));
         }
-        service.note(run, &message)?;
+        service.note(run, &decided.message)?;
     }
     Ok(None)
+}
+
+/// What the remediator's decision came to, and the step it asks of the owner.
+struct Decided {
+    action: Action,
+    message: String,
+    step: Option<String>,
+}
+
+impl Decided {
+    fn new(action: Action, message: String) -> Self {
+        Self {
+            action,
+            message,
+            step: None,
+        }
+    }
+
+    fn needs_owner(&self) -> bool {
+        matches!(self.action, Action::Wait | Action::Failed)
+    }
+}
+
+/// A turn that gave no decision: its failure category and message.
+fn unavailable(
+    dependency: &Dependency,
+    category: &'static str,
+    message: &str,
+) -> (&'static str, String) {
+    (category, format!("{}: {message}", display_item(dependency)))
+}
+
+/// The one question a prerequisite no agent can provide puts to the owner.
+fn ask(run: &Run, dependency: &Dependency, decided: Decided) -> Outcome {
+    let question = decided.step.unwrap_or_else(|| {
+        if dependency.is_project_setup() {
+            let problem = dependency.requirement.reproduction.lines().next();
+            format!(
+                "Can you fix this project setup problem: {}?",
+                problem.unwrap_or_default().trim_end_matches('.')
+            )
+        } else {
+            format!(
+                "Can you make {} available, or should the task go ahead without it?",
+                display_item(dependency)
+            )
+        }
+    });
+    let mut escalation = Escalation::new(
+        "remediator",
+        role_model(run, "remediation"),
+        &decided.message,
+        &question,
+    );
+    escalation.setup_problem = dependency
+        .is_project_setup()
+        .then(|| dependency.requirement.reproduction.clone());
+    Outcome::Question(Box::new(escalation))
 }
 
 const INSTRUCTIONS: &str = "Resolve this execution blocker as the task's remediator. Use the fresh machine probe, task, reproduction, declarer, project files, and owner discussion. Read the discussion on every turn, even on a resumed session. A minimum is met by that version or any newer one. Exact and maximum are explicit bounds. The probe reports a known mismatch separately from an unknown version. A mechanical probe is evidence, and a missing probe does not establish that the requirement is unmet. Decide exactly one action:
@@ -252,7 +330,7 @@ const INSTRUCTIONS: &str = "Resolve this execution blocker as the task's remedia
 - relax: explain why the whole prerequisite can be dropped and how to continue. This applies to requirements from any declarer.
 - drop_version: the project still needs the tool and the installed tool is usable. Explain why the version can be dropped, including legacy requirements marked 'no reason given'. The supervisor checks tool availability without the bound and retains your decision.
 - install: provide one noninteractive, repeatable shell command to install the dependency and one verification command. Use only Git-ignored locations inside the project for installation and verification output. The supervisor runs both commands on your behalf, without privileges, and checks that they leave the Git tree unchanged. The verification must exercise the installed tool or capability in the way the task can use it. Supply project-relative invocation details in the reason. Review any setup script before selecting it. Do not choose this action when it needs writes outside the project or privileges.
-- ask: give the owner exactly one command or manual step, why the task needs it, what you observed, and which versions are acceptable. Respect the recorded bound. Use Any version or Not versioned when the requirement has no bound. Keep the reason, step and version text short enough to read in four terminal lines.
+- ask: only when no other action can settle it, and the code, History, knowledge, docs and the discussion do not answer it. The task returns to draft with your question while later tasks go on. Give the owner exactly one command or manual step as one sentence, why the task needs it, what you observed, and which versions are acceptable. Respect the recorded bound. Use Any version or Not versioned when the requirement has no bound. Keep the reason, step and version text short enough to read in four terminal lines.
 For supervisor-reported project setup, the current observation says whether the underlying admission check now passes. An unresolved mandatory gate, such as a missing configured check or provider, needs an owner action.
 Evidence and discussion are context for this decision. Do not change the task, its source, or the host from this turn.";
 
@@ -319,7 +397,7 @@ fn apply(
     dependency: &Dependency,
     observation: &str,
     decision: Decision,
-) -> Result<(Action, String)> {
+) -> Result<Decided> {
     if dependency.is_project_setup()
         && observation != SETUP_AVAILABLE
         && !matches!(decision, Decision::Ask { .. })
@@ -332,7 +410,7 @@ fn apply(
     if let Some(before) = &dependency.install_tree {
         let tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
         if let Some(message) = install_changes(ctx, before, &tree) {
-            return Ok((Action::Failed, message));
+            return Ok(Decided::new(Action::Failed, message));
         }
         service.clear_dependency_install(run, dependency.id, before)?;
     }
@@ -341,8 +419,10 @@ fn apply(
         Decision::Met { .. } if observation.starts_with("VERSION MISMATCH:") => {
             failure(dependency, observation)
         }
-        Decision::Met { reason } => (Action::Continue, format!("{item} is available. {reason}")),
-        Decision::Relax { reason } => (
+        Decision::Met { reason } => {
+            Decided::new(Action::Continue, format!("{item} is available. {reason}"))
+        }
+        Decision::Relax { reason } => Decided::new(
             Action::Dismiss,
             format!("{item} requirement relaxed. {reason}"),
         ),
@@ -351,7 +431,7 @@ fn apply(
                 && !dependency.version_dropped
                 && (observation.starts_with("OK:") || observation.starts_with("FOUND:")) =>
         {
-            (
+            Decided::new(
                 Action::DropVersion,
                 format!("{item} version dropped. {reason}"),
             )
@@ -366,10 +446,11 @@ fn apply(
             versions,
         } => {
             let versions = dependency.acceptable_versions().unwrap_or(versions);
-            (
-                Action::Wait,
-                format!("{item}. {reason} {step} Acceptable versions: {versions}"),
-            )
+            Decided {
+                action: Action::Wait,
+                message: format!("{item}. {reason} Acceptable versions: {versions}"),
+                step: Some(step),
+            }
         }
         Decision::Install {
             reason,
@@ -395,11 +476,11 @@ fn apply(
             }
             let after = ctx.workspace.fingerprint(&ctx.scratch_root())?;
             if let Some(message) = install_changes(ctx, &before, &after) {
-                return Ok((Action::Failed, message));
+                return Ok(Decided::new(Action::Failed, message));
             }
             service.clear_dependency_install(run, dependency.id, &before)?;
             match verified {
-                Ok(output) => (
+                Ok(output) => Decided::new(
                     Action::Continue,
                     format!(
                         "Installed and verified {item} in the project. {reason}\nVerification: {output}"
@@ -423,7 +504,7 @@ fn install_changes(ctx: &Context<'_>, before: &str, after: &str) -> Option<Strin
             .tree_difference(before, after)
             .unwrap_or_else(|error| format!("Git could not list the paths ({error})"));
         format!(
-            "Install changed files Git would commit: {paths}. Restore those paths or put the install in a Git-ignored location, then Recheck."
+            "Install changed files Git would commit: {paths}. An install belongs in a Git-ignored location."
         )
     })
 }
@@ -479,7 +560,7 @@ fn display_item(dependency: &Dependency) -> &str {
     }
 }
 
-fn failure(dependency: &Dependency, message: &str) -> (Action, String) {
+fn failure(dependency: &Dependency, message: &str) -> Decided {
     let detail = message
         .lines()
         .next()
@@ -507,12 +588,16 @@ fn failure(dependency: &Dependency, message: &str) -> (Action, String) {
         format!("{blocker}. ")
     };
     let detail: String = detail.chars().take(160).collect();
-    (
+    Decided::new(
         Action::Failed,
         format!("{prefix}Remediator failed: {detail}"),
     )
 }
 
-fn finish(service: &mut Service, step: Step, action: Action, message: &str) -> Result<()> {
-    service.finish_step(&step, !matches!(action, Action::Failed), message)
+fn finish(service: &mut Service, step: Step, decided: &Decided) -> Result<()> {
+    service.finish_step(
+        &step,
+        !matches!(decided.action, Action::Failed),
+        &decided.message,
+    )
 }

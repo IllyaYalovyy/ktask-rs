@@ -91,7 +91,7 @@ To migrate, keep the existing check command and exit status, add an adapter in t
 
 Review and validation receive the supervisor verdict, protocol report, counts and references to retained output. `ktask show --json` includes `check_report` for a recorded protocol-aware result. Current and History use the same verdict and counts, and History's Results and Transcripts show the diagnostics and original output. Counts describe the project-declared suites. Changes in counts are advisory signals.
 
-## Project dependencies and recheck
+## Project dependencies
 
 Commit `ktask-dependencies.json` at the project root to give the dependency remediator project setup guidance. Its entries match the kind, item, version token and bound stored on a prerequisite. `version_bound` defaults to `minimum` and also accepts `exact` or `maximum`. Use these entries with declared requirements (`ktask require`) or dependencies independently confirmed during execution. Omit `version` for an unversioned executable or a locally probed capability path.
 
@@ -103,4 +103,4 @@ Commit `ktask-dependencies.json` at the project root to give the dependency reme
 ]
 ```
 
-The list can include a `setup` string, a project-relative `install_script` path, both, or neither. The remediator reads matching instructions from the attempt's starting Git commit. It may run a project-local installer and verify its result within the project. When host setup is required, Current and `ktask show` display the remediator's action for the owner. Use **Recheck** in Current or `ktask dependency-recheck ID` to give the remediator a fresh probe and the latest discussion.
+The list can include a `setup` string, a project-relative `install_script` path, both, or neither. The remediator reads matching instructions from the attempt's starting Git commit. It may run a project-local installer and verify its result within the project. When host setup is required, the task asks the owner for that action in its discussion and returns to draft while the queue goes on. The owner's reply makes it ready, and its next run probes again.

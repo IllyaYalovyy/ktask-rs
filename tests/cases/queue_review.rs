@@ -116,7 +116,7 @@ fn recommendations(revision: i64) -> Value {
             {"task_ids":[3], "description":"Better reports is not measurable. The goal and its acceptance check leave the intended change open.", "recommendation":"Name one report behavior to change and specify an observable result the owner can verify."},
             {"task_ids":[1,2], "description":"The export depends on the later schema. Task #1 names task #2 as the source of its CSV columns.", "recommendation":"Define the schema before the export so the column names and order are known when work begins."}
         ],
-        "questions": [{"task_id":3,"revision":revision,"question":"Which report behavior should change?"}],
+        "questions": [{"task_id":3,"revision":revision,"concern":"Only the owner knows who reads the reports.","question":"Which report behavior should change?"}],
         "proposed_order": {
             "task_ids":[2,1,3,4],
             "reason":"Task #2 supplies the schema that task #1 needs."
@@ -140,23 +140,28 @@ fn task_discussion(f: &Fixture, task: &str) -> Result<Value> {
 }
 
 fn assert_published_question(f: &Fixture, proposal: &Value, snapshot: &str) -> Result<Value> {
+    let asked = &proposal["questions"][0];
+    let question = asked["question"].as_str().unwrap();
     let topic = task_discussion(f, "3")?;
+    assert_eq!(topic.as_array().unwrap().len(), 1, "{topic}");
     let title = topic[0]["title"].as_str().unwrap();
-    assert_eq!(
-        title,
-        format!(
-            "Queue review: {}",
-            proposal["questions"][0]["question"].as_str().unwrap()
-        )
-    );
+    assert_eq!(title, format!("Question: {question}"));
     assert!(!title.contains(snapshot));
     let message = &topic[0]["messages"][0];
     assert_eq!(message["author"], "queue planner codex/queue-planner");
     assert_eq!(message["author_kind"], "ai");
-    assert_eq!(message["body"], proposal["questions"][0]["question"]);
+    let body = message["body"].as_str().unwrap();
+    for part in [
+        asked["concern"].as_str().unwrap(),
+        &format!("Question: {question}"),
+        "Reply here",
+    ] {
+        assert!(body.contains(part), "{body}");
+    }
     assert_eq!(message["revision"], 2);
     assert_eq!(message["role"], "planner");
     assert_eq!(task_discussion(f, "1")?, json!([]));
+    assert_eq!(f.question(3)?, question);
     Ok(topic)
 }
 
@@ -543,6 +548,10 @@ fn queue_review_cli_returns_specific_advice_and_uses_guarded_owner_commands() ->
     assert_review_input(&f, id)?;
 
     let mut expected = before;
+    // The question is the one change to the queue: its task now asks the owner.
+    expected["tasks"][2]["escalation"] = proposal["questions"][0]["question"].clone();
+    expected["tasks"][2]["situation"]["label"] = json!("Question for you");
+    expected["tasks"][2]["version"] = json!(expected["tasks"][2]["version"].as_i64().unwrap() + 1);
     expected["tasks"][2]["discussion_messages"] = json!(1);
     expected["tasks"][2]["new_discussion_messages"] = json!(1);
     assert_eq!(f.ok(&["list", "--scope", "queue"])?, expected);
@@ -551,7 +560,9 @@ fn queue_review_cli_returns_specific_advice_and_uses_guarded_owner_commands() ->
 
     // A retry after publication returns the original message receipt and no second question.
     let retried = f.ok(&["queue-review"])?;
-    assert_eq!(retried, review);
+    for key in ["discussion", "proposal", "stale"] {
+        assert_eq!(retried[key], review[key], "{key}");
+    }
     expected["tasks"][2]["new_discussion_messages"] = json!(0);
     assert_eq!(f.ok(&["list", "--scope", "queue"])?, expected);
     assert_eq!(task_discussion(&f, "3")?, topic);

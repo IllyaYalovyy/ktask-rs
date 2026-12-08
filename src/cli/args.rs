@@ -228,6 +228,9 @@ pub enum Command {
         action: KnowledgeAction,
     },
     /// Read a task's discussion, start a topic or reply.
+    ///
+    /// A task that asked you a question has "escalation" in list, show and current. Reply in
+    /// its question topic: the planner revises the task from your answer and makes it ready.
     Discussion {
         #[command(flatten)]
         target: Target,
@@ -384,8 +387,6 @@ pub enum Command {
         /// Accepted storage offer passed to the detached supervisor.
         #[arg(long, hide = true, requires = "notify", conflicts_with_all = ["raise", "background", "continue_session"])]
         storage_resume: Option<String>,
-        #[arg(long, hide = true, requires = "notify", conflicts_with_all = ["raise", "background", "continue_session", "storage_resume"])]
-        recheck_dependency: Option<String>,
         /// Raise and resume: raise a resource limit or storage budget, then resume work.
         /// Omit VALUE to use the proposal, or when both storage budgets need raising.
         #[arg(long, value_name = "VALUE", num_args = 0..=1)]
@@ -439,7 +440,7 @@ pub enum Command {
     /// List every registered project of this instance, from any working directory.
     ///
     /// Each line: ID, state, unfinished tasks, name, root, then the current task. States:
-    /// running, needs_owner (approval, answer, prerequisite, failure or Human task), paused,
+    /// running, needs_owner (approval, question, failure or Human task), paused,
     /// ready, idle, missing (the root is no longer a directory). Never registers a project.
     Projects,
     /// Point a registered project at another folder; its tasks and history follow it.
@@ -525,38 +526,12 @@ pub enum Command {
         #[arg(long, value_parser = positive)]
         before: Option<i64>,
     },
-    /// Answer the question a task needs input on; the task continues at once.
-    ///
-    /// An active queue session continues unless the task has a stop-after marker.
-    Answer {
-        #[command(flatten)]
-        target: Target,
-        /// The answer passed to the agent.
-        #[arg(long, value_parser=nonempty)]
-        text: String,
-    },
     /// Declare a local prerequisite on the pending Current Task before its baseline.
     Require {
         #[command(flatten)]
         target: Target,
         #[command(flatten)]
         requirement: RequirementArgs,
-    },
-    /// Probe unmet prerequisites locally. A successful result enables an explicit Run.
-    DependencyRecheck {
-        #[command(flatten)]
-        target: Target,
-    },
-    /// Decline an unmet prerequisite and continue without it.
-    DependencyDecline {
-        #[command(flatten)]
-        target: Target,
-        /// Requirement ID from show or current.
-        #[arg(long, value_parser = positive)]
-        requirement: i64,
-        /// Reason the prerequisite will not be provided.
-        #[arg(long, value_parser = nonempty)]
-        reason: String,
     },
     /// Add or update a project check: a shell command run from the project root.
     ///
@@ -662,7 +637,7 @@ pub enum Command {
     /// Show one task: definition, revisions, attempts with steps, usage, cost and reports.
     ///
     /// Draft appears as needs_approval in the JSON "state" field. Other values include
-    /// pending, running, paused, needs_input, failed, done, cancelled and superseded.
+    /// pending, running, paused, failed, done, cancelled and superseded.
     Show {
         /// Task ID.
         #[arg(value_parser = positive)]
@@ -688,7 +663,7 @@ pub enum Command {
     },
     /// Ask the ops model to carry out a plain request about the current task.
     ///
-    /// It can stop, resume, retry or recheck, through the same commands and with the same
+    /// It can stop, resume or retry, through the same commands and with the same
     /// refusals as those named above, recorded as the AI actor "ops". Anything else, or an
     /// unclear request, changes nothing and exits 4. Example: ktask ops "stop this one".
     Ops {
@@ -721,8 +696,7 @@ pub enum Command {
     /// Change a task by appending a revision; unspecified fields are kept.
     ///
     /// The approval state is kept unless --approval is given. Edit is available for
-    /// Pending, Draft, Paused, Needs input and Failed tasks. Use Stop to
-    /// return a task in Needs dependency to Pending before editing.
+    /// Pending, Draft, Paused and Failed tasks.
     Edit {
         #[command(flatten)]
         target: Target,
@@ -756,7 +730,8 @@ pub enum Command {
     /// Ask the planning model to review the project's unfinished tasks.
     ///
     /// Prepares pending drafts, returns recommendations and posts questions to task
-    /// discussions while the snapshot is current. Drafts still need owner approval.
+    /// discussions while the snapshot is current. Drafts still need owner approval; a task
+    /// it asks about returns to draft until you reply.
     QueueReview,
     /// Ask the planning model to split a task into ordered subtasks.
     ///

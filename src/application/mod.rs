@@ -75,6 +75,7 @@ pub mod delivery;
 pub mod dependency;
 pub(crate) mod direction;
 pub mod discussion;
+pub(crate) mod escalation;
 pub mod execution;
 pub(crate) mod explanation;
 pub mod interventions;
@@ -343,8 +344,6 @@ pub struct Attempt {
     pub(crate) direction_calls: Vec<direction::Recorded>,
     /// Most recent completed execution step's claim, separate from supervisor evidence.
     pub worker_claim: Option<String>,
-    /// Open question text while the attempt waits for an answer.
-    pub question: Option<String>,
     /// The ops model's one sentence for what the owner has to read about this attempt.
     pub summary: Option<String>,
     pub steps: Vec<Step>,
@@ -415,6 +414,8 @@ pub struct Task {
     pub status: String,
     pub order_key: String,
     pub stop_after_completion: bool,
+    /// The one question this task asks the owner, while it is open.
+    pub escalation: Option<String>,
     pub origin_task_id: Option<i64>,
     pub origin_attempt_id: Option<i64>,
     pub follow_ups: Vec<(i64, String)>,
@@ -524,7 +525,7 @@ pub struct Snapshot {
     /// Newest first.
     pub events: Vec<queries::Event>,
 }
-#[derive(Clone, Copy, Debug, Serialize, serde::Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, serde::Deserialize)]
 pub struct VersionedTask {
     pub id: i64,
     pub version: i64,

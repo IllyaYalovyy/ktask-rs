@@ -602,7 +602,6 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         continue_session,
         observed_launch,
         storage_resume,
-        recheck_dependency,
         raise,
         restarted,
     } = command
@@ -643,11 +642,6 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             continue_session: *continue_session,
             observed_launch: observed_launch.clone(),
             storage_resume,
-            dependency_recheck: recheck_dependency
-                .as_deref()
-                .map(serde_json::from_str)
-                .transpose()
-                .map_err(|error| Failure::usage(format!("Invalid dependency recheck: {error}")))?,
             fixture_active_clock: instance == Instance::Development
                 && std::env::var("KTASK_TEST_ACTIVE_CLOCK").as_deref() == Ok("1"),
         };
@@ -863,12 +857,7 @@ fn execute_project_command(
             None,
         )
     };
-    let continuation = if matches!(command, Command::DependencyDecline { .. }) {
-        crate::runner::continue_pending_session(service, paths)
-    } else if matches!(
-        command,
-        Command::Answer { .. } | Command::Approve { .. } | Command::Done { .. }
-    ) {
+    let continuation = if matches!(command, Command::Approve { .. } | Command::Done { .. }) {
         crate::runner::continue_after_intervention(service, paths)
     } else {
         Ok(false)

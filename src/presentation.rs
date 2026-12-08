@@ -16,8 +16,6 @@ pub fn badge(status: Status) -> &'static str {
         Status::Pending => "PENDING",
         Status::Running => "RUNNING",
         Status::Paused => "PAUSED",
-        Status::NeedsInput => "INPUT?",
-        Status::NeedsDependency => "DEPENDENCY?",
         Status::Failed => "FAILED",
         Status::Done => "DONE",
         Status::Cancelled => "CANCELLED",
@@ -139,8 +137,6 @@ pub struct Attempt {
     pub outcome: String,
     /// Rendered claim, check and verdict sections. Empty while unknown.
     pub report: String,
-    /// Question the worker is waiting on, while open.
-    pub question: Option<String>,
     /// The resource limit a paused attempt waits on.
     pub resource: Option<crate::application::resource_limits::ResourcePause>,
     /// Set when some of the attempt's evidence was not archived.
@@ -169,7 +165,6 @@ impl Attempt {
             resume_at_ms: None,
             outcome: "Running".into(),
             report: String::new(),
-            question: None,
             resource: None,
             truncated: None,
             workflow: None,
@@ -198,7 +193,9 @@ pub struct Task {
     pub(crate) attempt_number: usize,
     pub resolution: Option<Status>,
     pub resolution_reason: String,
-    pub answer: String,
+    /// The one question this draft asks the owner, while it is open.
+    pub escalation: Option<String>,
+    /// Demo only: the next run asks the owner.
     pub needs_question: bool,
     pub needs_rate_limit: bool,
     pub repairs: Option<usize>,
@@ -231,7 +228,7 @@ impl Task {
             attempt_number: 1,
             resolution: None,
             resolution_reason: String::new(),
-            answer: String::new(),
+            escalation: None,
             needs_question: false,
             needs_rate_limit: false,
             repairs: None,
@@ -273,11 +270,6 @@ impl Task {
             return Status::NeedsApproval;
         }
         self.attempts.last().map_or(Status::Pending, |a| a.state)
-    }
-    /// Needs input with its question still open; once answered, the forward move resumes.
-    pub fn awaits_answer(&self) -> bool {
-        self.status() == Status::NeedsInput
-            && self.attempts.last().is_some_and(|a| a.question.is_some())
     }
     /// Running, but waiting for the provider to accept work again.
     pub fn waiting_for_limit(&self) -> bool {

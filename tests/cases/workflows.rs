@@ -383,7 +383,18 @@ fn selecting_modal_text_does_not_stop_the_underlying_log() -> Result {
 
 #[test]
 fn full_following_log_freezes_on_mouse_down_before_drag() -> Result {
-    let mut t = Terminal::open(70, 22)?;
+    // The simulation holds at the step the file names, so no output lands between a screen
+    // and the input sent for it.
+    let sandbox = support::sandbox()?;
+    let hold = sandbox.path().join("hold-demo-ticks");
+    std::fs::write(&hold, "2")?;
+    let mut t = Terminal::open_demo_with_env(
+        env!("CARGO_BIN_EXE_ktask-dev"),
+        sandbox.path(),
+        70,
+        22,
+        &[("KTASK_TEST_DEMO_HOLD", hold.to_str().ok_or("hold path")?)],
+    )?;
     ready(&t)?;
     key(&mut t, "9e", "Step delay (ms)")?;
     key(&mut t, "\t\x012000\x13", "Configuration applied")?;
@@ -396,6 +407,7 @@ fn full_following_log_freezes_on_mouse_down_before_drag() -> Result {
         pause(&mut t, "p")?;
         key(&mut t, "r", " : ▶ #1 ")?;
     }
+    std::fs::write(&hold, "5")?;
     let full = t.screen("full following log", |s| {
         s.contains("Validation: checking the goal") && s.contains("Log · following")
     })?;
@@ -415,6 +427,7 @@ fn full_following_log_freezes_on_mouse_down_before_drag() -> Result {
     assert_eq!(location(&frozen, "Checks: running")?, start);
     crate::support::record("FULL LOG FROZEN ON MOUSE DOWN", true, &frozen);
     let frozen_time = active_time(&frozen).ok_or("no active time in frozen log")?;
+    std::fs::remove_file(&hold)?;
     let updated = t.screen("new output before drag", |s| {
         active_time(s).is_some_and(|time| time != frozen_time) && s.contains("Log · scrolled")
     })?;
@@ -798,10 +811,10 @@ fn keyboard_execution_retry_pause_resume_stop_human_question_and_completion() ->
     key(&mut t, "D\r", " : ○ #3 ")?;
     key(&mut t, "r", " : ▶ #3 ")?;
     t.screen("AI asks", |s| s.contains(" : ! #3 "))?;
-    let question = key(&mut t, "w", "Answer AI question")?;
+    let question = key(&mut t, "w", "Question: Choose the export format")?;
     crate::support::record("QUESTION", false, &question);
-    key(&mut t, "\r", "An answer is required")?;
-    key(&mut t, "TSV\r", "Answer recorded")?;
+    key(&mut t, "\r", "Write a message first")?;
+    key(&mut t, "TSV\r", "Reply recorded")?;
     let done = t.screen("all work done", |s| s.contains("Queue complete."))?;
     crate::support::record("QUEUE COMPLETE", false, &done);
     key(&mut t, "3", "History · 3 shown")?;
@@ -884,10 +897,10 @@ fn mouse_execution_logs_attempts_and_statistics() -> Result {
     crate::support::record(
         "MINIMUM QUESTION",
         true,
-        &click(&mut t, "r Answer", "Answer AI question")?,
+        &click(&mut t, "w Reply", "Question: Choose the export format")?,
     );
     key(&mut t, "JSON", "JSON")?;
-    click(&mut t, "Apply", "Answer recorded")?;
+    click(&mut t, "Save", "Reply recorded")?;
     t.screen("complete", |s| s.contains("Queue complete."))?;
     let stats = click(&mut t, "S Stats", "Project statistics")?;
     for text in [

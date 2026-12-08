@@ -42,7 +42,7 @@ pub(super) fn scalar(db: &Connection, sql: &str) -> rusqlite::Result<i64> {
 }
 
 #[test]
-fn stop_cancels_failed_attempt_question_and_terminal_lifecycle_wins() -> Result {
+fn stop_resets_a_failed_attempt_and_terminal_lifecycle_wins() -> Result {
     let scratch = support::sandbox()?;
     let root = scratch.path().canonicalize()?;
     let mut db = Database::open_in(&root.join("state"))?;
@@ -62,22 +62,10 @@ fn stop_cancels_failed_attempt_question_and_terminal_lifecycle_wins() -> Result 
         "UPDATE attempts SET state='failed',failure_category='configuration',finished_at_ms=102,outcome='invalid settings' WHERE id=?1",
         [attempt],
     )?;
-    db.connection().execute(
-        "INSERT INTO questions(attempt_id,prompt,state,created_at_ms) VALUES (?1,'Retained question','open',102)",
-        [attempt],
-    )?;
     // Copy to queue validates the copied revision's models like any new task.
     let mut service = Service::find(db, &root)?.expect("registered project");
     service.stop_task(VersionedTask { id, version: 2 }, "edit settings")?;
-    assert!(service.open_question(id)?.is_none());
     let mut db = Database::open_in(&root.join("state"))?;
-    assert_eq!(
-        scalar(
-            db.connection(),
-            "SELECT count(*) FROM questions WHERE state='cancelled' AND resolved_at_ms IS NOT NULL"
-        )?,
-        1
-    );
     assert_eq!(
         db.connection()
             .query_row("SELECT status FROM task_details WHERE id=?1", [id], |r| {
@@ -93,31 +81,14 @@ fn stop_cancels_failed_attempt_question_and_terminal_lifecycle_wins() -> Result 
         now_ms: 103,
     })?;
     db.connection().execute(
-        "UPDATE attempts SET state='waiting',wait_reason='question',waiting_since_ms=104 WHERE id=?1",
+        "UPDATE attempts SET state='paused' WHERE id=?1",
         [new_attempt],
     )?;
-    db.connection().execute(
-        "INSERT INTO questions(attempt_id,prompt,state,created_at_ms) VALUES (?1,'New question','open',104)",
-        [new_attempt],
-    )?;
-    assert_eq!(
-        service.open_question(id)?.expect("new question").1,
-        "New question"
-    );
-    let waiting = service.task(id)?.expect("waiting task");
-    service.answer(
-        VersionedTask {
-            id,
-            version: waiting.version,
-        },
-        "New answer",
-    )?;
-    assert!(service.open_question(id)?.is_none());
-    let answered = service.task(id)?.expect("answered task");
+    let paused = service.task(id)?.expect("paused task");
     service.stop_task(
         VersionedTask {
             id,
-            version: answered.version,
+            version: paused.version,
         },
         "edit again",
     )?;
@@ -269,7 +240,7 @@ fn stopped_successor_starts_fresh_and_rechecks_handed_off_delivery() -> Result {
 }
 
 #[test]
-fn concurrent_answer_and_stop_serialize_and_old_supervisor_cannot_resume() -> Result {
+fn concurrent_stops_serialize_and_old_supervisor_cannot_resume() -> Result {
     let scratch = support::sandbox()?;
     let root = scratch.path().canonicalize()?;
     let state = root.join("state");
@@ -285,46 +256,35 @@ fn concurrent_answer_and_stop_serialize_and_old_supervisor_cannot_resume() -> Re
         execution_token: "old-supervisor",
         now_ms: 101,
     })?;
-    db.connection().execute("UPDATE attempts SET state='waiting',wait_reason='question',waiting_since_ms=102 WHERE id=?1",[attempt])?;
-    db.connection().execute("INSERT INTO questions(attempt_id,prompt,state,created_at_ms) VALUES (?1,'What next?','open',102)",[attempt])?;
+    db.connection()
+        .execute("UPDATE attempts SET state='paused' WHERE id=?1", [attempt])?;
     drop(db);
     let barrier = std::sync::Arc::new(std::sync::Barrier::new(3));
-    let mut reset_service = Service::find(Database::open_in(&state)?, &root)?.expect("project");
-    let mut answer_service = Service::find(Database::open_in(&state)?, &root)?.expect("project");
-    let reset_barrier = barrier.clone();
-    let reset = thread::spawn(move || {
-        reset_barrier.wait();
-        reset_service
-            .stop_task(VersionedTask { id, version: 2 }, "race")
-            .is_ok()
-    });
-    let answer_barrier = barrier.clone();
-    let answer = thread::spawn(move || {
-        answer_barrier.wait();
-        answer_service
-            .answer(VersionedTask { id, version: 2 }, "Proceed")
-            .is_ok()
-    });
+    let stops: Vec<_> = ["first window", "second window"]
+        .into_iter()
+        .map(|reason| -> Result<_> {
+            let mut service = Service::find(Database::open_in(&state)?, &root)?.expect("project");
+            let barrier = barrier.clone();
+            Ok(thread::spawn(move || {
+                barrier.wait();
+                service
+                    .stop_task(VersionedTask { id, version: 2 }, reason)
+                    .is_ok()
+            }))
+        })
+        .collect::<Result<_>>()?;
     barrier.wait();
-    let reset_won = reset.join().expect("reset thread");
-    let answer_won = answer.join().expect("answer thread");
-    assert_ne!(
-        reset_won, answer_won,
+    let won: Vec<_> = stops
+        .into_iter()
+        .map(|stop| stop.join().expect("stop thread"))
+        .collect();
+    assert_eq!(
+        won.iter().filter(|won| **won).count(),
+        1,
         "exactly one versioned command must win"
     );
     let mut service = Service::find(Database::open_in(&state)?, &root)?.expect("project");
-    if answer_won {
-        let current = service.task(id)?.expect("task");
-        service.stop_task(
-            VersionedTask {
-                id,
-                version: current.version,
-            },
-            "after answer",
-        )?;
-    }
     assert_eq!(service.task(id)?.expect("task").status, "ready");
-    assert!(service.open_question(id)?.is_none());
     let mut db = Database::open_in(&state)?;
     let version =
         db.connection()
@@ -778,10 +738,10 @@ fn session_reuse_steps_and_provider_usage_are_relational() -> Result {
 }
 
 #[test]
-fn draft_only_task_is_visible_but_not_runnable_and_questions_gate_resume() -> Result {
+fn draft_only_task_is_visible_but_not_runnable_until_ready() -> Result {
     let scratch = support::sandbox()?;
     let mut store = Database::open_in(scratch.path())?;
-    let p = project(store.connection(), "questions")?;
+    let p = project(store.connection(), "drafts")?;
     let id = task(store.connection(), p, "5")?;
     store.connection().execute(
         "UPDATE task_revisions SET lifecycle = 'draft', decided_at_ms = NULL,
@@ -800,7 +760,7 @@ fn draft_only_task_is_visible_but_not_runnable_and_questions_gate_resume() -> Re
             .start_attempt(StartAttempt {
                 task_id: id,
                 expected_version: 1,
-                execution_token: "question",
+                execution_token: "draft",
                 now_ms: 100
             })
             .is_err()
@@ -813,32 +773,9 @@ fn draft_only_task_is_visible_but_not_runnable_and_questions_gate_resume() -> Re
     store.start_attempt(StartAttempt {
         task_id: id,
         expected_version: 1,
-        execution_token: "question",
+        execution_token: "draft",
         now_ms: 100,
     })?;
-    store.connection().execute(
-        "INSERT INTO questions(attempt_id, prompt, state, created_at_ms)
-        VALUES (1, 'Choose an option', 'open', 110)",
-        [],
-    )?;
-    wait(&store, "question", None)?;
-    let resume = || StartAttempt {
-        task_id: id,
-        expected_version: 3,
-        execution_token: "question",
-        now_ms: 120,
-    };
-    assert!(store.resume_attempt(resume()).is_err());
-    store.connection().execute(
-        "UPDATE questions SET state = 'answered', answer = 'Option A',
-        answered_by = 'owner', resolved_at_ms = 120",
-        [],
-    )?;
-    store.resume_attempt(resume())?;
-    assert_eq!(
-        scalar(store.connection(), "SELECT count(*) FROM attempts")?,
-        1
-    );
     assert_eq!(
         scalar(
             store.connection(),

@@ -616,7 +616,6 @@ mod tests {
                 observer_handoff: None,
                 observer_blocker: None,
                 worker_claim: None,
-                question: None,
                 summary: None,
                 steps: Vec::new(),
                 workflow: None,
@@ -630,6 +629,7 @@ mod tests {
             counted_from: 0,
             closed_at_ms: None,
             brief: None,
+            escalation: None,
         }
     }
 

@@ -99,6 +99,12 @@ while [ "$#" -gt 0 ]; do
     shift
 done
 prompt=$(cat)
+if [ "$model" = planning ]; then
+    while [ -f "$HOME/hold-planner" ]; do sleep 0.02; done
+    cat "$HOME/revision"
+    echo '{"type":"turn.completed","usage":{}}'
+    exit 0
+fi
 packet=$(printf '%s\n' "$prompt" | sed -n 's/^Read-only index directory: //p' | head -1)
 scope=$(cat "$packet/workflow.txt")
 printf '%s\n' "$model" >> "$HOME/calls"
@@ -296,7 +302,7 @@ fn the_same_criterion_failing_on_new_edge_cases_is_redirected_by_round_three() -
 }
 
 #[test]
-fn a_better_direction_that_changes_a_requirement_asks_the_owner_and_waits() -> Result {
+fn a_better_direction_that_changes_a_requirement_asks_the_owner() -> Result {
     for mouse in [false, true] {
         let f = Fixture::new()?;
         configure(
@@ -313,38 +319,57 @@ fn a_better_direction_that_changes_a_requirement_asks_the_owner_and_waits() -> R
                 json!({"call": "not_improving", "evidence": EVIDENCE, "plan": null, "question": QUESTION}),
             ),
         )?;
+        provider_event(
+            &f,
+            "revision",
+            &json!({
+                "title": "Export every edge case",
+                "goal": "Create result.txt containing verified",
+                "criteria": ["result.txt contains verified"],
+                "reason": "The owner keeps the legacy format",
+            })
+            .to_string(),
+        )?;
         release(&f, "ask-first")?;
+        f.planner()?;
         f.add("Export every edge case")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
         t.screen("current", |s| s.contains("Export every edge case"))?;
         press(&mut t, mouse, "r Run", "r")?;
-        let waiting = t.screen("direction question", |s| {
-            s.contains("│Needs input ·")
-                && s.contains("[r Answer]")
-                && s.contains("csv crate's default")
+        let asked = t.screen("direction question", |s| {
+            s.contains(" : ! #1 ") && s.contains("[w Reply]") && s.contains("csv crate's default")
         })?;
-        support::record("DIRECTION QUESTION", mouse, &waiting);
+        support::record("DIRECTION QUESTION", mouse, &asked);
+        assert_eq!(f.question(1)?, QUESTION);
+        // The judge's question is the one discussion message, with its evidence.
+        let messages = f.question_topic(1)?["messages"].clone();
+        assert_eq!(messages.as_array().unwrap().len(), 1, "{messages}");
+        let message = &messages[0];
+        assert_eq!(
+            message["author"], "final judge codex/validation",
+            "{message}"
+        );
+        let body = message["body"].as_str().unwrap();
+        assert!(body.contains(EVIDENCE) && body.contains(QUESTION), "{body}");
         let task = f.ok(&["show", "1"])?;
-        assert_eq!(task["status"], "waiting", "{task}");
         assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
-        assert_eq!(task["attempts"][0]["question"], QUESTION);
+        assert_eq!(task["attempts"][0]["state"], "interrupted");
         let calls = task["attempts"][0]["direction_calls"].as_array().unwrap();
         assert_eq!(calls.len(), 1);
         assert_eq!(calls[0]["call"], "question");
         assert_eq!(calls[0]["question"], QUESTION);
-        press(&mut t, mouse, "r Answer", "r")?;
-        t.screen("answer form", |s| s.contains("Answer AI question"))?;
-        t.send("Human answer: keep the legacy format")?;
-        press(&mut t, mouse, "Apply", "\r")?;
+        press(&mut t, mouse, "w Reply", "w")?;
+        t.screen("reply form", |s| s.contains("[Save]"))?;
+        super::answer_in_current(&f, &mut t, mouse, "Human answer: keep the legacy format")?;
         t.screen("complete", |s| {
             support::finished(s) && s.contains("Queue complete.")
         })?;
-        // The answer resumed the same attempt, and the judge read it before deciding.
+        // The reply made the task ready, and the judge read it before deciding.
         let done = f.ok(&["show", "1"])?;
         assert_eq!(done["status"], "succeeded", "{done}");
-        assert_eq!(done["attempts"].as_array().unwrap().len(), 1);
+        f.assert_revised_from_reply(1)?;
         let prompts = read(&f, "validation-prompts")?;
-        assert!(prompts.contains(&format!("{QUESTION}\nHuman answer: keep the legacy format")));
+        assert!(prompts.contains("Human answer: keep the legacy format"));
         t.send("q")?;
         t.finish()?;
         f.no_scratch()?;

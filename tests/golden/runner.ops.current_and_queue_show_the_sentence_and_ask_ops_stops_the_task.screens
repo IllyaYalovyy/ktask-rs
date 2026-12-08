@@ -1,39 +1,39 @@
 @@ OPS SUMMARY ON CURRENT · 70x22 · keyboard+mouse
- project : ! #1 Wait for a runtime tool
+ project : ‖ #1 Wait for a runtime tool
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
-│Needs dependency · <t> · attempt 1 of 3                             │
-│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify│
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Paused · <t> · attempt 1 of 3                                       │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✗ Repair <t> → ○ Verify│
 │→ ○ Review → ○ Validate → ○ Commit → – Push                         │
-│Why: missing-runtime-tool is not on PATH: install it, then press r  │
-│to recheck. (ops summary)                                           │
-│Version ≥1.2.3 · The fixture requires the tool API in version 1.2.3 │
+│Why: The remediator could not check missing-runtime-tool: resume    │
+│when it answers. (ops summary)                                      │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
 │• Supervisor yielded this        ││Goal: Create result.txt containi…│
 │  attempt for resume             ││Proof: result.txt contains verif…│
-│• missing-runtime-tool. The      ││                                 │
-│  probe could not use it. The…   ││                                 │
+│• executable                     ││                                 │
+│  missing-runtime-tool ≥1.2.3 ·… ││                                 │
 │• Current task attempt recorded  ││                                 │
 │• Task created                   ││                                 │
 │                                 ││                                 │
+│                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Recheck] [! Full text] [p Pause] [X Decline] [o Results] [F8 More]
+[r Resume] [! Full text] [p Pause] [s Stop] [o Log] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OPS FULL TEXT · 70x22 · keyboard+mouse
- project : ! #1 Wait for a runtime tool
+ project : ‖ #1 Wait for a runtime tool
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
-│Needs dependency · <t> · attempt 1 of 3                             │
-│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify│
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Paused · <t> · attempt 1 of 3                                       │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✗ Repair <t> → ○ Verify│
 ╭ Full text · #1 ────────────────────────────────────────────────────╮
-│Attempt 1 · ops summary: missing-runtime-tool is not on PATH:       │
-│install it, then press r to recheck.                                │
+│Attempt 1 · ops summary: The remediator could not check             │
+│missing-runtime-tool: resume when it answers.                       │
 │                                                                    │
-│missing-runtime-tool. The probe could not use it. The fixture check │
-│needs it. Make the tool available on PATH. Acceptable versions:     │
-│1.2.3 or newer                                                      │
+│Dependency diagnosis unavailable (transport): missing-runtime-tool: │
+│Codex exited 1: remediator transport lost. Restore the remediation  │
+│provider, then Resume                                               │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │
@@ -41,24 +41,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Recheck] [! Full text] [p Pause] [X Decline] [o Results] [F8 More]
+[r Resume] [! Full text] [p Pause] [s Stop] [o Log] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OPS SUMMARY IN QUEUE DETAILS · 70x22 · keyboard+mouse
- project : ! #1 Wait for a runtime tool
+ project : ‖ #1 Wait for a runtime tool
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │Prerequisites                                                       │
 │executable missing-runtime-tool ≥1.2.3 · The fixture requires the   │
 │tool API in version 1.2.3                                           │
 │                                                                    │
-│Attempt 1 / 1 · #1 · revision 1 · waiting                           │
-│Outcome: missing-runtime-tool is not on PATH: install it, then      │
-│press r to recheck. (ops summary)                                   │
+│Attempt 1 / 1 · #1 · revision 1 · paused                            │
+│Outcome: The remediator could not check missing-runtime-tool:       │
+│resume when it answers. (ops summary)                               │
 │Output page 1 / 1 · chunk 1 / 1 · 4 records · newest first ·        │
 │snapshot #4                                                         │
 │                                                                    │
-│#4 [stdout] Remediation decision:                                   │
-│{"decision":{"action":"ask","reason":"The probe could not use it.   │
+│#4 [stderr] remediator transport lost                               │
+│                                                                    │
 │Find output                                                         │
 │▏                                                                   │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
@@ -68,13 +68,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OPS REQUEST · 70x22 · keyboard+mouse
- project : ! #1 Wait for a runtime tool
+ project : ‖ #1 Wait for a runtime tool
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
-│Needs dependency · <t> · attempt 1 of 3                             │
-│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify│
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Paused · <t> · attempt 1 of 3                                       │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✗ Repair <t> → ○ Verify│
 ╭ Ask ops · #1 Wait for a runtime tool ──────────────────────────────╮
-│Say what to do with this task: stop, resume, retry or recheck.      │
+│Say what to do with this task: stop, resume or retry.               │
 │A small model reads your words and ktask runs that one command as   │
 │ops; anything else changes nothing.                                 │
 │                                                                    │
@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │                                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Recheck] [! Full text] [p Pause] [X Decline] [o Results] [F8 More]
+[r Resume] [! Full text] [p Pause] [s Stop] [o Log] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OPS STOPPED THE TASK · 70x22 · keyboard+mouse
@@ -95,7 +95,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
 │Ready                                                               │
-│✓ Setup <t> → – Baseline → × Implement <t> → ✓ Repair <t> → ○ Verify│
+│✓ Setup <t> → – Baseline → × Implement <t> → ✗ Repair <t> → ○ Verify│
 │→ ○ Review → ○ Validate → ○ Commit → – Push                         │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
@@ -114,20 +114,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Ops: #1 stopped · back to Pending · changes stashed as "ktask: task #…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OPS SUMMARY ON CURRENT · 140x40 · keyboard+mouse
- project : ! #1 Wait for a runtime tool
+ project : ‖ #1 Wait for a runtime tool
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
-│Needs dependency · <t> · attempt 1 of 3                                                                                                   │
-│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
-│Why: missing-runtime-tool is not on PATH: install it, then press r to recheck. (ops summary)                                              │
-│Version ≥1.2.3 · The fixture requires the tool API in version 1.2.3                                                                       │
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Paused · <t> · attempt 1 of 3                                                                                                             │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✗ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
+│Why: The remediator could not check missing-runtime-tool: resume when it answers. (ops summary)                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume                        ││Goal: Create result.txt containing verified                         │
-│• missing-runtime-tool. The probe could not use it. The fixture     ││Proof: result.txt contains verified                                 │
-│  check needs it. Make the tool available on PATH. Acceptable…      ││                                                                    │
+│• executable missing-runtime-tool ≥1.2.3 · The fixture requires the ││Proof: result.txt contains verified                                 │
+│  tool API in version 1.2.3 required for execution: fixture tool:…  ││                                                                    │
 │• Current task attempt recorded                                     ││                                                                    │
 │• Task created                                                      ││                                                                    │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -151,31 +151,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Recheck] [! Full text] [p Pause] [X Decline] [s Stop] [o Results] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [F8 More]
+[r Resume] [! Full text] [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OPS FULL TEXT · 140x40 · keyboard+mouse
- project : ! #1 Wait for a runtime tool
+ project : ‖ #1 Wait for a runtime tool
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
-│Needs dependency · <t> · attempt 1 of 3                                                                                                   │
-│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
-│Why: missing-runtime-tool is not on PATH: install it, then press r to recheck. (ops summary)                                              │
-│Version ≥1.2.3 · The fixture requires the tool API in version 1.2.3                                                                       │
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Paused · <t> · attempt 1 of 3                                                                                                             │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✗ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
+│Why: The remediator could not check missing-runtime-tool: resume when it answers. (ops summary)                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume                        ││Goal: Create result.txt containing verified                         │
-│• missing-runtime-tool. The probe could not use it. The fixture     ││Proof: result.txt contains verified                                 │
-│  check needs it. Make the tool available on PATH. Acceptable…      ││                                                                    │
+│• executable missing-runtime-tool ≥1.2.3 · The fixture requires the ││Proof: result.txt contains verified                                 │
+│  tool API in version 1.2.3 required for execution: fixture tool:…  ││                                                                    │
 │• Current task attempt recorded                                     ││                                                                    │
 │• Task created                                                      ││                                                                    │
+│                                                                    ││                                                                    │
 │                              ╭ Full text · #1 ────────────────────────────────────────────────────────────╮                              │
-│                              │Attempt 1 · ops summary: missing-runtime-tool is not on PATH: install it,   │                              │
-│                              │then press r to recheck.                                                    │                              │
+│                              │Attempt 1 · ops summary: The remediator could not check                     │                              │
+│                              │missing-runtime-tool: resume when it answers.                               │                              │
 │                              │                                                                            │                              │
-│                              │missing-runtime-tool. The probe could not use it. The fixture check needs   │                              │
-│                              │it. Make the tool available on PATH. Acceptable versions: 1.2.3 or newer    │                              │
-│                              │                                                                            │                              │
+│                              │Dependency diagnosis unavailable (transport): missing-runtime-tool: Codex   │                              │
+│                              │exited 1: remediator transport lost. Restore the remediation provider, then │                              │
+│                              │Resume                                                                      │                              │
 │                              │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                              │
 │                              │                                                                            │                              │
 │                              │[Copy] [Close] [Up] [Down]                                                  │                              │
@@ -192,23 +192,21 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Recheck] [! Full text] [p Pause] [X Decline] [s Stop] [o Results] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [F8 More]
+[r Resume] [! Full text] [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OPS SUMMARY IN QUEUE DETAILS · 140x40 · keyboard+mouse
- project : ! #1 Wait for a runtime tool
+ project : ‖ #1 Wait for a runtime tool
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details]
 ╭ Queue · 1 / 1 · Model ─────────────────────────────────────────────────────────────────────────╮╭ Details ───────────────────────────────╮
-│› #1   Needs dependency Wait for a runtime tool                             codex/execution 1 +1││Wait for a runtime tool                 │
-│                                                                                                ││#1 · Needs dependency · AI              │
+│› #1   Paused   Wait for a runtime tool                                          codex/execution││Wait for a runtime tool                 │
+│                                                                                                ││#1 · Paused · AI                        │
 │                                                                                                ││                                        │
-│                                                                                                ││Discussion: 1 total · 1 new             │
-│                                                                                                ││                                        │
-│                                                                                                ││Attempt 1: missing-runtime-tool is not  │
-│                                                                                                ││on PATH: install it, then press r to    │
-│                                                                                                ││recheck. (ops summary)                  │
+│                                                                                                ││Attempt 1: The remediator could not     │
+│                                                                                                ││check missing-runtime-tool: resume when │
+│                                                                                                ││it answers. (ops summary)               │
 │                                                                                                ││                                        │
 │                                                                                                ││Goal: Create result.txt containing      │
 │                                                                                                ││verified                                │
@@ -218,11 +216,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                ││Attempts: 1 · ? new tokens              │
 │                                                                                                ││                                        │
 │                                                                                                ││Execution: codex/execution / none       │
-│                                                                                                ││Attempt 1 · Needs dependency · Active <t>│
-│                                                                                                ││· waited <t>                            │
+│                                                                                                ││Attempt 1 · Paused · Active <t> · waited <t>│
 │                                                                                                ││2 calls · uncached unknown · cache read │
-│                                                                                                ││unknown · cache write 0 · output unknown│
-│                                                                                                ││· ? new tokens                          │
+│                                                                                                ││unknown · cache write unknown · output  │
+│                                                                                                ││unknown · ? new tokens                  │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
+│                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
@@ -233,26 +233,26 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#1 [Enter Details] [s Stop] [D Mark done] [B Stop after] [a Add] [i Insert] [/ Search] [f Filter] [o Import] [E Export] [S Stats] [F8 More]
+#1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [c Models] [T Restart] [a Add] [i Insert] [/ Search] [f Filter] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OPS REQUEST · 140x40 · keyboard+mouse
- project : ! #1 Wait for a runtime tool
+ project : ‖ #1 Wait for a runtime tool
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
-│Needs dependency · <t> · attempt 1 of 3                                                                                                   │
-│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
-│Why: missing-runtime-tool is not on PATH: install it, then press r to recheck. (ops summary)                                              │
-│Version ≥1.2.3 · The fixture requires the tool API in version 1.2.3                                                                       │
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Paused · <t> · attempt 1 of 3                                                                                                             │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✗ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
+│Why: The remediator could not check missing-runtime-tool: resume when it answers. (ops summary)                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume                        ││Goal: Create result.txt containing verified                         │
-│• missing-runtime-tool. The probe could not use it. The fixture     ││Proof: result.txt contains verified                                 │
-│  check needs it. Make the tool available on PATH. Acceptable…      ││                                                                    │
+│• executable missing-runtime-tool ≥1.2.3 · The fixture requires the ││Proof: result.txt contains verified                                 │
+│  tool API in version 1.2.3 required for execution: fixture tool:…  ││                                                                    │
 │• Current task attempt recorded                                     ││                                                                    │
 │• Task created                                                      ││                                                                    │
+│                                                                    ││                                                                    │
 │                              ╭ Ask ops · #1 Wait for a runtime tool ──────────────────────────────────────╮                              │
-│                              │Say what to do with this task: stop, resume, retry or recheck.              │                              │
+│                              │Say what to do with this task: stop, resume or retry.                       │                              │
 │                              │A small model reads your words and ktask runs that one command as ops;      │                              │
 │                              │anything else changes nothing.                                              │                              │
 │                              │                                                                            │                              │
@@ -274,7 +274,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Recheck] [! Full text] [p Pause] [X Decline] [s Stop] [o Results] [D Mark done] [B Stop after] [d Discussion] [u Readiness] [F8 More]
+[r Resume] [! Full text] [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OPS STOPPED THE TASK · 140x40 · keyboard+mouse
@@ -282,7 +282,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Ready                                                                                                                                     │
-│✓ Setup <t> → – Baseline → × Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
+│✓ Setup <t> → – Baseline → × Implement <t> → ✗ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Ops acted: Stop task #1. The owner wants the task stopped. ·      ││Goal: Create result.txt containing verified                         │
@@ -291,14 +291,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Stopped: Owner request: Halt this one                             ││                                                                    │
 │• Uncommitted changes saved as git stash "ktask: task #1 attempt #1"││                                                                    │
 │• Supervisor yielded this attempt for resume                        ││                                                                    │
-│• missing-runtime-tool. The probe could not use it. The fixture     ││                                                                    │
-│  check needs it. Make the tool available on PATH. Acceptable…      ││                                                                    │
-│• executable missing-runtime-tool: missing-runtime-tool. The probe  ││                                                                    │
-│  could not use it. The fixture check needs it. Make the tool…      ││                                                                    │
+│• Dependency diagnosis unavailable (transport):                     ││                                                                    │
+│  missing-runtime-tool: Codex exited 1: remediator transport lost.… ││                                                                    │
 │• executable missing-runtime-tool ≥1.2.3 · The fixture requires the ││                                                                    │
 │  tool API in version 1.2.3 required for execution: fixture tool:…  ││                                                                    │
 │• Current task attempt recorded                                     ││                                                                    │
 │• Task created                                                      ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │

@@ -125,7 +125,8 @@ fn apply_transaction(connection: &mut Connection, migrations: &[Migration]) -> R
 type Object = (String, String, String);
 
 // The only tables and columns an edit of V1 may drop: the retired owner-started tools,
-// single-task run mode, and the discussion's planner requests, message kinds and promotion.
+// single-task run mode, the discussion's planner requests, message kinds and promotion, and
+// the separate owner questions and dependency declines, kept as discussion messages.
 const RETIRED_TABLES: &[&str] = &[
     "discussion_requests",
     "agent_fix_steps",
@@ -137,6 +138,7 @@ const RETIRED_TABLES: &[&str] = &[
     "investigation_fix_steps",
     "investigations",
     "project_investigation_limits",
+    "questions",
 ];
 const RETIRED_COLUMNS: &[(&str, &str)] = &[
     ("execution_sessions", "mode"),
@@ -146,6 +148,9 @@ const RETIRED_COLUMNS: &[(&str, &str)] = &[
     ("discussion_messages", "planner_request"),
     ("attempts", "conversation_sealed"),
     ("attempt_steps", "discussion_context"),
+    ("task_requirements", "decline_reason"),
+    ("task_requirements", "declined_by_kind"),
+    ("task_requirements", "declined_by"),
 ];
 const MODEL_TABLES: &[&str] = &["default_models", "model_profile_roles", "project_models"];
 
@@ -260,6 +265,66 @@ fn same_rows(
     Ok(true)
 }
 
+/// Reads what the retired owner channels hold while their table and columns still exist,
+/// and pauses an attempt that waited on the owner: resuming it asks again through the
+/// discussion. Runs while no view or trigger exists.
+fn collect_owner_channels(transaction: &Transaction<'_>, declines: bool) -> Result<()> {
+    transaction.execute_batch(
+        "CREATE TEMP TABLE ktask_v1_owner_messages(
+             task INTEGER, revision INTEGER, topic TEXT, kind TEXT, author TEXT, body TEXT,
+             at INTEGER, source INTEGER, part INTEGER, answer INTEGER);
+         INSERT INTO ktask_v1_owner_messages
+             SELECT a.task_id,a.revision,'Owner questions','ai','ktask',q.prompt,
+                    q.created_at_ms,q.id,0,0
+             FROM questions q JOIN attempts a ON a.id=q.attempt_id;
+         INSERT INTO ktask_v1_owner_messages
+             SELECT a.task_id,a.revision,'Owner questions','ai',q.answered_by,q.answer,
+                    q.resolved_at_ms,q.id,1,1
+             FROM questions q JOIN attempts a ON a.id=q.attempt_id WHERE q.state='answered';",
+    )?;
+    if declines {
+        transaction.execute_batch(
+            "INSERT INTO ktask_v1_owner_messages
+                 SELECT q.task_id,
+                        coalesce((SELECT revision FROM attempts WHERE id=q.attempt_id),
+                                 (SELECT max(revision) FROM task_revisions WHERE task_id=q.task_id)),
+                        'Declined dependencies',
+                        CASE q.declined_by_kind WHEN 'human' THEN 'human' ELSE 'ai' END,
+                        q.declined_by,
+                        'Declined ' || q.kind || ' ' || q.item || ': ' || q.decline_reason,
+                        q.created_at_ms,q.id,2,0
+                 FROM task_requirements q WHERE q.decline_reason IS NOT NULL;",
+        )?;
+    }
+    transaction.execute(
+        "UPDATE attempts SET state='paused',report=?1,wait_reason=NULL,waiting_since_ms=NULL,
+             resume_at_ms=NULL
+         WHERE state='waiting' AND wait_reason IN ('question','dependency')",
+        [crate::application::session::RETIRED_WAIT],
+    )?;
+    Ok(())
+}
+
+/// The collected questions, answers and declines become ordinary discussion messages. An
+/// answer is the owner's only where a human action recorded it.
+fn restore_owner_messages(transaction: &Transaction<'_>) -> Result<()> {
+    transaction.execute_batch(
+        "INSERT INTO discussion_topics(task_id,title)
+             SELECT DISTINCT task,topic FROM ktask_v1_owner_messages ORDER BY task,topic;
+         INSERT INTO discussion_messages(task_id,topic_id,revision,author_kind,author,body,created_at_ms)
+             SELECT m.task,
+                    (SELECT max(id) FROM discussion_topics WHERE task_id=m.task AND title=m.topic),
+                    m.revision,
+                    CASE WHEN m.answer=1 AND EXISTS(SELECT 1 FROM owner_interventions i
+                             WHERE i.task_id=m.task AND i.action='answer' AND i.actor=m.author)
+                         THEN 'human' ELSE m.kind END,
+                    m.author,m.body,m.at
+             FROM ktask_v1_owner_messages m ORDER BY m.at,m.source,m.part;
+         DROP TABLE temp.ktask_v1_owner_messages;",
+    )?;
+    Ok(())
+}
+
 /// Translate an unfinished single-task run inside the schema transaction. The existing
 /// completion receipt, if any, already limits admission and needs no second marker.
 fn restore_session_intent(transaction: &Transaction<'_>, backup: &str) -> Result<()> {
@@ -270,6 +335,7 @@ fn restore_session_intent(transaction: &Transaction<'_>, backup: &str) -> Result
             "unrecognized execution session mode".into(),
         ));
     }
+    let retired = crate::application::session::RETIRED_WAIT;
     transaction.execute_batch(&format!(
         "UPDATE execution_sessions AS s
          SET state='waiting', reason='Intervention resolved; waiting for supervisor handoff'
@@ -277,10 +343,8 @@ fn restore_session_intent(transaction: &Transaction<'_>, backup: &str) -> Result
            AND s.state='stopped' AND s.reason='Intervention resolved; Run one awaits explicit Run or Resume'
            AND (s.stopped_after_task IS NULL OR s.completion_continuation_task IS NOT NULL)
            AND EXISTS (
-               SELECT 1 FROM current_tasks t JOIN questions q ON q.attempt_id=t.latest_attempt_id
-               WHERE t.project_id=s.project_id AND t.status='waiting' AND t.wait_reason='question'
-                 AND q.state='answered'
-                 AND NOT EXISTS (SELECT 1 FROM questions WHERE attempt_id=t.latest_attempt_id AND state='open')
+               SELECT 1 FROM current_tasks t JOIN attempts a ON a.id=t.latest_attempt_id
+               WHERE t.project_id=s.project_id AND a.report='{retired}'
            );
          UPDATE tasks SET stop_after_completion=1
          WHERE id IN (
@@ -380,6 +444,14 @@ fn reconcile_v1(transaction: &Transaction<'_>, recorded: &str, desired: &str) ->
             transaction.execute_batch(&format!("DROP {} IF EXISTS {}", kind, quote(name)))?;
         }
     }
+    let retiring_questions = old_tables.iter().any(|table| table == "questions")
+        && !new_tables.iter().any(|table| table == "questions");
+    if retiring_questions {
+        let declines = columns(&recorded_schema, "task_requirements")?
+            .iter()
+            .any(|name| name == "decline_reason");
+        collect_owner_channels(transaction, declines)?;
+    }
     for table in RETIRED_TABLES {
         if old_tables.iter().any(|old| old == table) && !new_tables.iter().any(|new| new == table) {
             transaction.execute_batch(&format!("DROP TABLE {}", quote(table)))?;
@@ -435,6 +507,9 @@ fn reconcile_v1(transaction: &Transaction<'_>, recorded: &str, desired: &str) ->
         } else {
             transaction.execute_batch(&format!("DROP TABLE temp.{backup}"))?;
         }
+    }
+    if retiring_questions {
+        restore_owner_messages(transaction)?;
     }
     if let Some(backup) = legacy_sessions {
         // The tasks table may have needed reconciliation too.

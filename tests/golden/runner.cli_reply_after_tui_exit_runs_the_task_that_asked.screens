@@ -2,13 +2,15 @@
  project : ! #1 Question before exit
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
-│Needs input · <t> · attempt 1 of 3                                                                │
-│✓ Setup <t> → – Baseline → ‖ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
+│Question for you                                                                                  │
+│‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
-│Why: The worker is waiting for your answer                                                        │
+│#1 asks you: Which content?                                                                       │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Question from the worker ──────────────────────╮
-│• Supervisor yielded this attempt for resume    ││Which content?                                  │
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• remediator codex/remediation asks: Which      ││Goal: Create result.txt containing verified     │
+│  content?                                      ││Proof: result.txt contains verified             │
+│• Asked the owner: Which content?               ││                                                │
 │• Current task attempt recorded                 ││                                                │
 │• Task created                                  ││                                                │
 │                                                ││                                                │
@@ -23,10 +25,8 @@
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Answer] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [a Add] [F8 More]
+[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [a Add] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWER AFTER EXIT · 100x30 · keyboard

@@ -10,7 +10,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 #[test]
-fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history() -> Result {
+fn a_question_lets_a_large_queue_go_on_and_the_reply_makes_the_task_ready() -> Result {
     use ktask_rs_mk3::application::dependency::Requirement;
     let fixture = super::runner::Fixture::new()?;
     let root = fixture.scratch.path();
@@ -38,7 +38,6 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
             "fixture history",
         )?;
     }
-    let executable = root.join("bin/fixture-rg");
     let requirement = Requirement {
         kind: "executable".into(),
         item: "fixture-rg".into(),
@@ -57,147 +56,59 @@ fn dependency_wait_rechecks_by_keyboard_and_mouse_with_large_queue_and_history()
         &requirement,
     )?;
     drop(service);
-    fixture.ok(&["stop-after", "111"])?;
+    fixture.planner()?;
+    fixture.ok(&["stop-after", "112"])?;
     fixture.ok(&["run"])?;
-    let blocked = fixture.scratch.snapshot()?;
+    fixture.question(111)?;
+    assert_eq!(fixture.ok(&["show", "112"])?["state"], "done");
+    let asked = fixture.scratch.snapshot()?;
     for mouse in [false, true] {
-        blocked.restore()?;
+        asked.restore()?;
+        let go = |t: &mut Terminal, label: &str, key: &str| -> Result {
+            if mouse {
+                t.click(label)?;
+            } else {
+                t.send(key)?;
+            }
+            Ok(())
+        };
         let mut t = terminal_at(root, 100, 28)?;
-        let current = t.screen("dependency current", |s| {
-            s.contains(" : ! #111 ") && s.contains("r Recheck")
+        let current = t.screen("the queue is past the question", |s| {
+            s.contains(" : ! #113 ") && s.contains("#111 asks you:") && s.contains("[w Reply]")
         })?;
-        crate::support::record("DEPENDENCY CURRENT", mouse, &current);
+        crate::support::record("QUESTION CURRENT", mouse, &current);
+        go(&mut t, "2 Queue", "2")?;
+        let queue = t.screen("the asking task keeps its place", |s| {
+            s.contains("Queue · 109 shown") && row_shows(s, "Dependency fixture 111", "Draft")
+        })?;
+        crate::support::record("QUESTION QUEUE", mouse, &queue);
+        go(&mut t, "3 History", "3")?;
+        let history = t.screen("question history", |s| {
+            s.contains("History ·") && s.contains("Dependency fixture 112")
+        })?;
+        crate::support::record("QUESTION HISTORY", mouse, &history);
+        go(&mut t, "1 Current", "1")?;
+        t.screen("back on Current", |s| s.contains("[w Reply]"))?;
         if mouse {
-            t.click_action("u Readiness")?;
+            t.click_action("w Reply")?;
         } else {
-            t.send("u")?;
+            t.send("w")?;
         }
-        let readiness = t.screen("dependency readiness", |s| {
-            support::dialog_text(s, "Execution readiness", None).contains("rg: command not found")
-        })?;
-        crate::support::record("dependency readiness", mouse, &readiness);
+        t.screen("reply form", |s| s.contains("[Save]"))?;
+        t.send("Installed")?;
+        go(&mut t, "[Save]", "\x13")?;
+        t.screen("replied", |s| s.contains("Task #111 · Discussion"))?;
         t.send("\x1b")?;
-        t.screen("readiness closed", |s| {
-            s.contains("r Recheck") && !s.contains("╭ Execution readiness")
+        // The stopped queue stays stopped; the revised task is simply ready to run.
+        let ready = t.screen("the task is ready again", |s| {
+            !s.contains("· Discussion")
+                && s.contains(" : ○ #111 ")
+                && !s.contains("asks you")
+                && s.contains("[r Run]")
         })?;
-        if mouse {
-            t.click("9 Config")?;
-        } else {
-            t.send("9")?;
-        }
-        let configuration = t.screen("dependency configuration", |s| {
-            s.contains("r Recheck") && s.contains("Dependency setup required")
-        })?;
-        crate::support::record("dependency config", mouse, &configuration);
-        if mouse {
-            t.click_action("r Recheck")?;
-        } else {
-            t.send("r")?;
-        }
-        t.screen("configuration recheck still missing", |s| {
-            s.contains("Dependency recheck started")
-        })?;
-        t.send("\x1b")?;
-        t.screen("return from configuration", |s| {
-            s.contains("#111 Dependency fixture 111") && s.contains("The fixture check needs it.")
-        })?;
-        if mouse {
-            t.click("2 Queue")?;
-        } else {
-            t.send("2")?;
-        }
-        let queue = t.screen("dependency queue", |s| {
-            s.contains("Queue · 110 shown") && s.contains("Dependency fixture 111")
-        })?;
-        crate::support::record("DEPENDENCY QUEUE", mouse, &queue);
-        if mouse {
-            t.click("3 History")?;
-        } else {
-            t.send("3")?;
-        }
-        let history = t.screen("dependency history", |s| {
-            s.contains("History ·") && s.contains("Dependency fixture 110")
-        })?;
-        crate::support::record("DEPENDENCY HISTORY", mouse, &history);
-        if mouse {
-            t.click("1 Current")?;
-        } else {
-            t.send("1")?;
-        }
-        t.screen("return to dependency current", |s| {
-            s.contains(" : ! #111 ") && s.contains("r Recheck")
-        })?;
-        support::write_executable(&executable, b"#!/bin/sh\necho 'ripgrep 14.1.1'\n")?;
-        if mouse {
-            t.click_action("r Recheck")?;
-        } else {
-            t.send("r")?;
-        }
-        t.screen("dependency rechecked", |s| s.contains(" : ○ #112 "))?;
+        crate::support::record("QUESTION ANSWERED", mouse, &ready);
         t.send("q")?;
         t.finish()?;
-    }
-    Ok(())
-}
-
-#[test]
-fn dependency_wait_stops_by_keyboard_and_mouse() -> Result {
-    use ktask_rs_mk3::application::dependency::Requirement;
-    for (cols, rows) in [(70, 22), (100, 28)] {
-        for mouse in [false, true] {
-            let scratch = support::sandbox()?;
-            let root = scratch.path();
-            support::empty_repository(&project(root))?;
-            let mut service = service(root)?;
-            let id = service.create(&[definition("Stop missing dependency")], None, true)?[0];
-            let declaration_target = target(&mut service, id)?;
-            service.declare_requirement(
-                declaration_target,
-                &Requirement {
-                    kind: "executable".into(),
-                    item: root.join("missing-tool").to_string_lossy().into_owned(),
-                    version: None,
-                    version_bound: Default::default(),
-                    version_reason: None,
-                    scope: "task".into(),
-                    stage: "execution".into(),
-                    reproduction: "missing-tool: command not found".into(),
-                },
-            )?;
-            drop(service);
-            let db = Database::open_in(&root.join("state/ktask-dev"))?;
-            db.connection().execute(
-                "UPDATE task_requirements SET state='waiting', observed='MISSING: missing-tool' WHERE task_id=?1",
-                [id],
-            )?;
-            drop(db);
-            let mut t = terminal_at(root, cols, rows)?;
-            let waiting = t.screen("setup dependency in the workflow", |s| {
-                s.contains(" : ! #1 ")
-                    && s.contains("‖ Setup")
-                    && s.contains("Make missing-tool executable")
-            })?;
-            crate::support::record("DEPENDENCY WORKFLOW WAIT", mouse, &waiting);
-            if mouse {
-                t.click_action("s Stop")?;
-            } else {
-                t.send("s")?;
-            }
-            t.screen("dependency Stop dialog", |s| {
-                s.contains("Stop #1 Stop missing dependency") && s.contains("[Apply]")
-            })?;
-            if mouse {
-                t.click("[Apply]")?;
-            } else {
-                t.send("\x13")?;
-            }
-            let stopped = t.screen("dependency after Stop", |s| {
-                s.contains(" : ○ #1 ") && !s.contains("Stop #1")
-            })?;
-            crate::support::record("dependency stop", mouse, &stopped);
-            t.send("q")?;
-            t.finish()?;
-        }
     }
     Ok(())
 }
@@ -472,24 +383,6 @@ fn copy_keeps_spent_attempt_in_history_and_waits_after_running_current() -> Resu
     Ok(())
 }
 
-/// Ends `run` with an open owner question: the task needs input.
-fn ask(
-    service: &mut Service,
-    run: &ktask_rs_mk3::application::execution::Run,
-    question: &str,
-) -> Result<i64> {
-    service.finish_run(run, "waiting", None, question, None)?;
-    Ok(service.open_question(run.task)?.unwrap().0)
-}
-
-fn question_state(db: &Database, question: i64) -> Result<(String, Option<String>, bool)> {
-    Ok(db.connection().query_row(
-        "SELECT state,answer,resolved_at_ms IS NOT NULL FROM questions WHERE id=?1",
-        [question],
-        |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
-    )?)
-}
-
 #[test]
 fn a_run_takes_review_validation_and_remediation_from_the_current_defaults() -> Result {
     let scratch = support::sandbox()?;
@@ -517,167 +410,6 @@ fn a_run_takes_review_validation_and_remediation_from_the_current_defaults() -> 
             .unwrap()
             .model,
         "fixture-judge-1"
-    );
-    Ok(())
-}
-
-#[test]
-fn stop_cancels_open_questions_and_later_runs_ask_new_ones_by_mouse_and_keyboard() -> Result {
-    let scratch = support::sandbox()?;
-    let root = scratch.path();
-    let mut writer = service(root)?;
-    let ids = writer.create(
-        &[runnable("Asks the owner"), runnable("Other asking task")],
-        None,
-        true,
-    )?;
-    let (id, other_id) = (ids[0], ids[1]);
-    let start = target(&mut writer, id)?;
-    let first = writer.begin_run(start, "first-attempt", "base", true)?;
-    let answered_question = ask(&mut writer, &first, "What was the earlier owner decision?")?;
-    let waiting = target(&mut writer, id)?;
-    writer.answer(waiting, "Keep the earlier behavior")?;
-    let resumed = target(&mut writer, id)?;
-    let resumed = writer.begin_run(resumed, "unused-token", "base", false)?;
-    assert_eq!(resumed.attempt, first.attempt);
-    let old_question = ask(
-        &mut writer,
-        &resumed,
-        "Which behavior should the first attempt use?",
-    )?;
-    let other = target(&mut writer, other_id)?;
-    writer.move_before(other, Some(id))?;
-    let other = target(&mut writer, other_id)?;
-    let other_run = writer.begin_run(other, "other-attempt", "base", true)?;
-    let other_question = ask(
-        &mut writer,
-        &other_run,
-        "Keep the other task question open?",
-    )?;
-    let other_before = writer.task(other_id)?.unwrap();
-    let other_attempt = |root: &Path| -> Result<Vec<String>> {
-        let row = format!("Integer({})|", other_run.attempt);
-        Ok(attempts_contents(root)?
-            .into_iter()
-            .filter(|r| r.starts_with(&row))
-            .collect())
-    };
-    let other_attempt_before = other_attempt(root)?;
-
-    let asking = target(&mut writer, id)?;
-    writer.stop_task(asking, "Start over")?;
-    assert!(writer.open_question(id)?.is_none());
-    assert_eq!(
-        writer.open_question(other_id)?.map(|q| q.0),
-        Some(other_question)
-    );
-    assert_eq!(
-        writer.task(other_id)?.unwrap().version,
-        other_before.version
-    );
-    assert_eq!(other_attempt(root)?, other_attempt_before);
-    let stopped = writer.task(id)?.unwrap();
-    assert_eq!(stopped.status, "ready");
-    assert_eq!(stopped.attempts[0].id, first.attempt);
-    assert_eq!(stopped.attempts[0].state, "interrupted");
-    assert_eq!(
-        stopped.attempts[0].outcome.as_deref(),
-        Some("Stopped: Start over")
-    );
-    let db = Database::open_in(&root.join("state/ktask-dev"))?;
-    assert_eq!(
-        question_state(&db, old_question)?,
-        ("cancelled".into(), None, true)
-    );
-    assert_eq!(
-        question_state(&db, answered_question)?,
-        (
-            "answered".into(),
-            Some("Keep the earlier behavior".into()),
-            true
-        )
-    );
-    let unchanged = storage_contents(root)?;
-    assert!(writer.stop_task(asking, "Stale request").is_err());
-    assert_eq!(storage_contents(root)?, unchanged);
-
-    let mut terminal = terminal_at(root, 120, 34)?;
-    let other_screen = terminal.screen("other task still asks", |screen| {
-        screen.contains(" : ! #2 ")
-            && screen.contains("Keep the other task question open?")
-            && !screen.contains("Which behavior should the first attempt use?")
-    })?;
-    crate::support::record("OTHER QUESTION STILL OPEN", false, &other_screen);
-    terminal.click_action("r Answer")?;
-    terminal.screen("mouse answer form", |screen| {
-        screen.contains("Answer AI question")
-    })?;
-    terminal.send("Keep it open no longer")?;
-    terminal.click("Apply")?;
-    let answered = terminal.screen("other question answered by mouse", |screen| {
-        !screen.contains("Answer AI question") && screen.contains("Saved")
-    })?;
-    crate::support::record("OTHER QUESTION ANSWERED", true, &answered);
-    terminal.send("2")?;
-    let queue = terminal.screen("stopped task waits in the queue", |screen| {
-        on_queue(screen) && row_shows(screen, "Asks the owner", "Pending")
-    })?;
-    crate::support::record("STOPPED TASK PENDING", true, &queue);
-    quit(&mut terminal)?;
-    assert!(writer.open_question(other_id)?.is_none());
-    assert_eq!(
-        question_state(&db, other_question)?,
-        (
-            "answered".into(),
-            Some("Keep it open no longer".into()),
-            true
-        )
-    );
-
-    let other = target(&mut writer, other_id)?;
-    let other_resumed = writer.begin_run(other, "unused-token", "base", false)?;
-    writer.finish_run(&other_resumed, "succeeded", None, "Other task done", None)?;
-    let retry_target = target(&mut writer, id)?;
-    let second = writer.begin_run(retry_target, "second-attempt", "base", true)?;
-    let new_question = ask(
-        &mut writer,
-        &second,
-        "Which behavior should the new attempt use?",
-    )?;
-    assert_ne!(new_question, old_question);
-    let mut terminal = terminal_at(root, 120, 34)?;
-    let question_screen = terminal.screen("new question", |screen| {
-        screen.contains(" : ! #1 ") && screen.contains("Which behavior should the new attempt use?")
-    })?;
-    crate::support::record("NEW QUESTION", false, &question_screen);
-    terminal.send("w")?;
-    terminal.screen("keyboard answer form", |screen| {
-        screen.contains("Answer AI question")
-    })?;
-    terminal.send("Use the updated behavior\x13")?;
-    let answered = terminal.screen("new question answered by keyboard", |screen| {
-        !screen.contains("Answer AI question") && screen.contains("Saved")
-    })?;
-    crate::support::record("NEW QUESTION ANSWERED", false, &answered);
-    quit(&mut terminal)?;
-    assert!(writer.open_question(id)?.is_none());
-    assert_eq!(
-        question_state(&db, new_question)?,
-        (
-            "answered".into(),
-            Some("Use the updated behavior".into()),
-            true
-        )
-    );
-    let final_target = target(&mut writer, id)?;
-    let third = writer.begin_run(final_target, "unused-token", "base", false)?;
-    assert_eq!(third.attempt, second.attempt);
-    writer.finish_run(&third, "succeeded", None, "Successful run", None)?;
-    let done = writer.task(id)?.unwrap();
-    assert_eq!(done.status, "succeeded");
-    assert_eq!(
-        done.attempts.iter().map(|a| a.id).collect::<Vec<_>>(),
-        [first.attempt, second.attempt]
     );
     Ok(())
 }
@@ -3365,7 +3097,7 @@ fn evidence_contents(root: &Path) -> Result<Vec<Vec<String>>> {
         "criterion_results",
         "model_calls",
         "ai_sessions",
-        "questions",
+        "escalations",
         "attempt_output",
         "artifacts",
         "events",
@@ -5341,9 +5073,7 @@ fn real_tui_saves_across_kill_restart_and_never_simulates_real_tasks() -> Result
         "REAL RUN PREFLIGHT",
         false,
         &t.screen("non-project workspace cannot run", |s| {
-            s.contains("Needs dependency")
-                && s.contains("not a Git repository root")
-                && s.contains("executable not found on PATH")
+            s.contains("#1 asks you:") && s.contains("not a Git repository root")
         })?,
     );
     t.kill()?;
@@ -5354,17 +5084,22 @@ fn real_tui_saves_across_kill_restart_and_never_simulates_real_tasks() -> Result
         &t.screen("persisted", |s| {
             s.contains("Real durable task")
                 && s.contains(" : ! #1 ")
-                && s.contains("executable not found on PATH")
+                && s.contains("not a Git repository root")
         })?,
     );
-    t.send("s")?;
-    t.screen("stop the setup-only attempt", |s| {
-        s.contains("Stop #1 Real durable task")
-    })?;
-    t.send("\x13")?;
+    // Rejecting the question's draft keeps the approved task, still without a workspace.
+    // The queue is paused first, so it does not run the task again at once.
+    t.send("p")?;
+    t.screen("queue paused", |s| !s.contains("[p Pause]"))?;
+    t.send("2")?;
+    t.screen("queue", |s| s.contains("[n Reject]"))?;
+    t.send("n")?;
+    t.screen("reject the question", |s| s.contains("Reject revision 3"))?;
+    t.send("No workspace yet\r")?;
     t.screen("returned to Pending without a workspace", |s| {
-        s.contains(" : ○ #1 ") && !s.contains("Stop #1")
+        s.contains("› #1   Pending") && !s.contains("Reject revision")
     })?;
+    t.send("1")?;
     t.send("c")?;
     t.screen("stored model", |s| {
         s.contains("Execution provider/model") && s.contains("codex/worker-v2")
@@ -5385,7 +5120,8 @@ fn real_tui_saves_across_kill_restart_and_never_simulates_real_tasks() -> Result
     quit(&mut t)?;
     let snapshot = service(scratch.path())?.snapshot()?;
     assert_eq!(snapshot.queue.len(), 1);
-    assert_eq!(snapshot.queue[0].revisions.len(), 3);
+    // Added, remodelled, the rejected question draft and the rename.
+    assert_eq!(snapshot.queue[0].revisions.len(), 4);
     assert_eq!(
         snapshot.queue[0].definition().definition.title,
         "Renamed durable task"

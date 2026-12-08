@@ -33,22 +33,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  demo workspace : ! #3 Choose the export format
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Needs input · <t> · attempt 1 of 3                                                                                    │
-│○ Setup → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review → ○ Validate → – Commit → – Push                         │
-│Why: The worker is waiting for your answer                                                                            │
+│Draft                                                                                                                 │
+│○ Setup → – Baseline → ▶ Implement   ? → ○ Verify → ○ Review → ○ Validate → – Commit → – Push                         │
+│#3 asks you: Which export format should be used?                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ──────────────────────────────────────[l Events]╮╭ Question from the worker ────────────────────────────────╮
-│• Current task needs your answer                          ││Which export format should be used?                       │
-│• Current running · ╭ Answer AI question ────────────────────────────────────────────────────────╮                    │
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• #3 asks you a ques╭ Question: Choose the export format ────────────────────────────────────────╮                    │
+│• Current running · │AI · remediator                                                             │                    │
 │• Workspace #3: owne│Which export format should be used?                                         │                    │
-│• Workspace #3: usef│The answer is saved and the task continues.                                 │                    │
-│  attempts retained │                                                                            │                    │
-│• #2 done · Marked d│                                                                            │                    │
-│• #1 done · Marked d│Answer                                                                      │                    │
+│• Workspace #3: usef│                                                                            │                    │
+│  attempts retained │Reply here: the planner revises the task from your answer and makes it      │                    │
+│• #2 done · Marked d│ready.                                                                      │                    │
+│• #1 done · Marked d│Message                                                                     │                    │
 │• Check failed · lat│▏                                                                           │                    │
-│• Current running · │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│• Current running · │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │                    │
 │• Workspace #1: reta│                                                                            │                    │
-│• #1 stopped · chang│[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│• #1 stopped · chang│[Copy] [Save] [Cancel] [Up] [Down]                                          │                    │
 │  fresh             │                                                                            │                    │
 │• Current paused · l╰────────────────────────────────────────────────────────────────────────────╯                    │
 │• Current running · simulation only                       ││                                                          │
@@ -57,8 +57,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Current running · simulation only                       ││                                                          │
 │• Workspace #1: retained for same-task retry/resume (mock)││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[r Answer] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [Enter Details] [c Models] [e Edit] [F8 More]
-Current task needs your answer
+[w Reply] [o Log] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [a Add] [S Stats] [? Help] [q Quit]
+#3 asks you a question · the queue goes on
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE COMPLETE · 120x30 · keyboard
  demo workspace : No current task

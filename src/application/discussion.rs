@@ -1,5 +1,6 @@
 //! A task's discussion: topics with plain messages, each attributed to its author's role.
 use super::{
+    escalation::Escalation,
     execution::Run,
     interventions::{self, Intervention},
     *,
@@ -169,7 +170,7 @@ fn require_topic(db: &Connection, task: i64, topic: i64) -> Result<()> {
     )
 }
 
-fn new_topic(db: &Connection, task: i64, title: &str) -> Result<i64> {
+pub(super) fn new_topic(db: &Connection, task: i64, title: &str) -> Result<i64> {
     db.execute(
         "INSERT INTO discussion_topics(task_id,title) VALUES (?1,?2)",
         params![task, title],
@@ -203,7 +204,7 @@ pub(super) fn dependency_reply(
     Ok(())
 }
 
-fn append(
+pub(super) fn append(
     db: &Connection,
     task: i64,
     topic: i64,
@@ -236,7 +237,7 @@ fn role(author_kind: &str, author: &str) -> &'static str {
 }
 
 /// What a message is about: its first line, shortened.
-fn subject(text: &str) -> String {
+pub(super) fn subject(text: &str) -> String {
     excerpt(
         text.lines()
             .map(str::trim)
@@ -364,8 +365,9 @@ impl Topic {
 }
 
 impl Service {
-    /// Review questions belong to the exact revision discussed. Publish all or none, and
-    /// reuse matching messages if the owner retries after losing the report.
+    /// A review question escalates its task: it returns to draft until the owner replies.
+    /// Work already started cannot return, so a question about it is only posted. Publish
+    /// all or none; a retry after losing the report finds the question already asked.
     pub(crate) fn finish_queue_review(
         &mut self,
         snapshot: super::queue_review::Snapshot,
@@ -373,7 +375,7 @@ impl Service {
         proposal: super::queue_review::Proposal,
         generation: Option<i64>,
     ) -> Result<super::queue_review::Review> {
-        use super::queue_review::{DiscussionReceipt, Snapshot};
+        use super::queue_review::Snapshot;
 
         snapshot.validate(&proposal)?;
         for question in &proposal.questions {
@@ -403,7 +405,6 @@ impl Service {
         let mut discussion = Vec::new();
         let mut prepared = Vec::new();
         if current_snapshot.is_some() {
-            let author_pattern = format!("{QUEUE_PLANNER_AUTHOR_PREFIX}%");
             let actor = Actor {
                 kind: ActorKind::Ai,
                 name: format!(
@@ -411,44 +412,23 @@ impl Service {
                     model.provider, model.model
                 ),
             };
-            for question in &proposal.questions {
-                let task = question.task_id;
-                let title = format!("Queue review: {}", subject(&question.question));
-                let topic = queue_review_topic(&tx, task, &title, &author_pattern)?;
-                let message = tx
-                    .query_row(
-                        "SELECT id FROM discussion_messages
-                     WHERE topic_id=?1 AND revision=?2
-                       AND author_kind='ai' AND author LIKE ?3 AND body=?4
-                     ORDER BY id LIMIT 1",
-                        params![
-                            topic,
-                            question.revision,
-                            author_pattern,
-                            question.question.trim()
-                        ],
-                        |row| row.get(0),
-                    )
-                    .optional()?;
-                let message_id = match message {
-                    Some(id) => id,
-                    None => append(
-                        &tx,
-                        task,
-                        topic,
-                        question.revision,
-                        &actor,
-                        &question.question,
-                    )?,
-                };
-                discussion.push(DiscussionReceipt {
-                    task_id: task,
-                    topic_id: topic,
-                    message_id,
-                });
-            }
+            // Drafts first: a question stays with the draft that is pending once it is asked.
             prepared = snapshot.prepare_drafts(&tx, &proposal, &actor)?;
-            if !prepared.is_empty() {
+            for question in &proposal.questions {
+                let escalation = Escalation {
+                    author: actor.name.clone(),
+                    concern: question.concern.clone(),
+                    question: question.question.clone(),
+                    setup_problem: None,
+                };
+                discussion.push(publish_question(
+                    &tx,
+                    self.project_id,
+                    question,
+                    &escalation,
+                )?);
+            }
+            if !prepared.is_empty() || !proposal.questions.is_empty() {
                 current_snapshot =
                     Some(Snapshot::read(&tx, self.project_id, generation.is_some())?.id());
             }
@@ -465,26 +445,59 @@ impl Service {
     }
 }
 
-fn queue_review_topic(
-    db: &Connection,
-    task: i64,
-    title: &str,
-    author_pattern: &str,
-) -> Result<i64> {
-    let existing = db
+fn publish_question(
+    tx: &Transaction<'_>,
+    project: i64,
+    question: &super::queue_review::Question,
+    escalation: &Escalation,
+) -> Result<super::queue_review::DiscussionReceipt> {
+    let task = question.task_id;
+    let line = escalation.line();
+    let asked: Option<(i64, i64)> = tx
         .query_row(
-            "SELECT t.id FROM discussion_topics t WHERE t.task_id=?1 AND t.title=?2
-          AND EXISTS(SELECT 1 FROM discussion_messages m WHERE m.topic_id=t.id
-                     AND m.author_kind='ai' AND m.author LIKE ?3)
-         ORDER BY t.id LIMIT 1",
-            params![task, title, author_pattern],
-            |row| row.get(0),
+            "SELECT m.topic_id,m.id FROM task_details t
+             JOIN discussion_messages m ON m.task_id=t.id
+             LEFT JOIN escalations e ON e.message_id=m.id
+             WHERE t.id=?1 AND (t.escalation IS NOT NULL AND e.revision=t.pending_revision
+                 OR m.author_kind='ai' AND m.author=?2 AND m.body=?3)
+             ORDER BY m.id DESC LIMIT 1",
+            params![task, escalation.author, line],
+            |row| Ok((row.get(0)?, row.get(1)?)),
         )
         .optional()?;
-    if let Some(topic) = existing {
-        return Ok(topic);
-    }
-    new_topic(db, task, title)
+    let startable: bool = tx.query_row(
+        "SELECT status IN ('new','ready') FROM task_details WHERE id=?1",
+        [task],
+        |row| row.get(0),
+    )?;
+    let (topic_id, message_id) = match asked {
+        Some(asked) => asked,
+        None if startable => {
+            let asked = super::escalation::ask(tx, project, task, escalation, None)?;
+            tx.execute(
+                "UPDATE tasks SET row_version=row_version+1,updated_at_ms=?2 WHERE id=?1",
+                params![task, now_ms()],
+            )?;
+            asked
+        }
+        None => {
+            let title = format!("Queue review: {}", subject(&line));
+            let topic = new_topic(tx, task, &title)?;
+            let author = Actor {
+                kind: ActorKind::Ai,
+                name: escalation.author.clone(),
+            };
+            (
+                topic,
+                append(tx, task, topic, question.revision, &author, &line)?,
+            )
+        }
+    };
+    Ok(super::queue_review::DiscussionReceipt {
+        task_id: task,
+        topic_id,
+        message_id,
+    })
 }
 
 #[cfg(test)]

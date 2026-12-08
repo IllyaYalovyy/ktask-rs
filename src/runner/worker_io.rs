@@ -206,10 +206,8 @@ struct Limit {
 impl Limit {
     /// Why the worker must stop now, if it must.
     fn reached(&self, service: &Service, run: &Run, ctx: &Context<'_>) -> Result<Option<Outcome>> {
-        if self.accepts_dependencies
-            && let Some(reason) = service.pending_dependency(run.attempt)?
-        {
-            return Ok(Some(Outcome::Dependency(reason)));
+        if self.accepts_dependencies && service.pending_dependency(run.attempt)?.is_some() {
+            return Ok(Some(Outcome::Dependency));
         }
         if ctx.interrupted(service, run)? {
             return Ok(Some(Outcome::Paused));

@@ -135,8 +135,9 @@ fn rate_limit_wait_reads_a_few_small_rows_instead_of_reloading_the_task() -> Res
     );
     assert!(elapsed >= Duration::from_secs(4), "{elapsed:?}");
     // The notice (about ten statements), then a cursor read and a task read per half second.
+    // That task read includes one page to pass over tasks that asked the owner.
     assert!(queries <= 40, "{queries} queries");
-    assert!(read < 500_000, "{read} bytes read; a reload reads {reload}");
+    assert!(read < 550_000, "{read} bytes read; a reload reads {reload}");
     eprintln!(
         "5 s wait: {queries} statements, {read} bytes; one task reload: {reload_queries} statements, {reload} bytes"
     );

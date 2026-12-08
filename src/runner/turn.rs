@@ -14,6 +14,7 @@ use crate::{
     application::{
         Filing, FollowUp, ModelConfig, ROLES, Service,
         direction::Call,
+        escalation::Escalation,
         execution::{AssessmentNote, Run, Step},
         knowledge::Audience,
         repair_round,
@@ -320,23 +321,11 @@ fn answered_turn(
     } else {
         String::new()
     };
-    let declines = if matches!(role, "execution" | "repair") {
-        service.decline_constraints(run.task)?
-    } else {
-        String::new()
-    };
     let prompt = if settled.is_empty() {
         prompt
     } else {
         format!(
             "{prompt}\nIndependent dependency findings for this task. Continue within the full original scope using the supported path and verified prerequisites. Do not resubmit unchanged requests as blockers or owner questions.\n{settled}"
-        )
-    };
-    let prompt = if declines.is_empty() {
-        prompt
-    } else {
-        format!(
-            "{prompt}\nDeclined dependencies are task constraints. The owner will not provide the prerequisites below. Finish without them. If that is impossible, report why using outcome not_caused so the remediator can decide. Do not request them again.\n{declines}"
         )
     };
     let mut stream = provider::Stream::new(turn.provider);
@@ -641,11 +630,10 @@ fn record_assessment(
             summary.push_str(&format!(" ({filed})"));
         }
     }
-    // A worker can refer an unrelated repair failure or an impossible decline constraint.
+    // A worker can refer an unrelated repair failure.
     let not_caused = assessment.outcome == agent::NOT_CAUSED
-        && (role == "repair" && ask.supervisor_repair.is_none()
-            || matches!(role, "execution" | "repair")
-                && !service.decline_constraints(run.task)?.is_empty());
+        && role == "repair"
+        && ask.supervisor_repair.is_none();
     let claim = assessment.summary.clone();
     let explanation = assessment
         .repair_summary
@@ -676,12 +664,17 @@ fn record_assessment(
         "step_id": step.id, "role": role, "assessment": assessment,
     })
     .to_string();
-    if let Some(question) = direction.and_then(|d| d.question) {
-        return Ok(Outcome::Question(question));
+    if let Some(direction) = direction
+        && let Some(question) = direction.question
+    {
+        return Ok(Outcome::Question(Box::new(Escalation::new(
+            "final judge",
+            role_model(run, "validation"),
+            &direction.evidence,
+            &question,
+        ))));
     }
-    Ok(if not_caused && ask.supervisor_repair.is_some() {
-        Outcome::Failed("agent", claim)
-    } else if not_caused {
+    Ok(if not_caused {
         Outcome::NotCaused(claim)
     } else if needs_work {
         Outcome::Changes { report }
@@ -716,7 +709,7 @@ pub(super) fn provider_turn(
         && let Some(reason) = service.pending_dependency(run.attempt)?
     {
         service.interrupt_step(step, &reason)?;
-        return Ok(Some(Outcome::Dependency(reason)));
+        return Ok(Some(Outcome::Dependency));
     }
     let outcome = match finish {
         Finish::Exited(_) if stream.rate_limited => Outcome::RateLimit(stream.reset_at_ms),

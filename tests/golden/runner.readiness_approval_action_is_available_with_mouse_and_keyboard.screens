@@ -6,9 +6,8 @@
 │‖ Setup → – Baseline╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
 │Why: Pending revisio│Run blocked · 2 blocker(s)                                                  │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-╭ Activity ──────────│BLOCK · Execution state: Approve a revision before Run → v Approve / w      │─────[Enter Details]╮
-│• Task created      │Answer / r Run                                                              │                    │
-│                    │OK · Project checks                                                         │                    │
+╭ Activity ──────────│BLOCK · Execution state: Approve a revision before Run → v Approve / r Run  │─────[Enter Details]╮
+│• Task created      │OK · Project checks                                                         │                    │
 │                    │BLOCK · Approval: Revision 1 needs approval → v Approve / n Reject          │                    │
 │                    │OK · Task                                                                   │                    │
 │                    │OK · execution model                                                        │                    │
@@ -31,6 +30,7 @@
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
 [v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
 

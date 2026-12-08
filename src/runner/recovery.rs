@@ -3,6 +3,7 @@ use super::{Context, Outcome, attempt, backoff, cycle, dependency, diagnosis, op
 use crate::{
     application::{
         Service,
+        escalation::Escalation,
         execution::{ObserverHandoff, Run},
         ops::digest,
         progress::REPAIR_ROUNDS,
@@ -95,7 +96,6 @@ pub(super) fn run(
             &reason,
             false,
         )?;
-        let answers = service.answers(run)?;
         let attempts_used = service
             .task(run.task)?
             .ok_or_else(|| Error::Conflict("Current task disappeared".into()))?
@@ -107,7 +107,7 @@ pub(super) fn run(
                 .attempt_limit
                 .is_none_or(|limit| attempts_used < limit);
         let mut instructions = format!(
-            "Task: {}. Goal: {}. Owner answers: {answers}\n{evidence}\nExecution would stop: {reason}\nPrevious recovery: {previous}\n{QUESTION} Workspace repair available within the attempt budget: {repair_available}. {BOUNDS}",
+            "Task: {}. Goal: {}.\n{evidence}\nExecution would stop: {reason}\nPrevious recovery: {previous}\n{QUESTION} Workspace repair available within the attempt budget: {repair_available}. {BOUNDS}",
             run.definition.title, run.definition.goal
         );
         let template = TemplateHash::of(&format!("{QUESTION}\n{BOUNDS}"));
@@ -201,7 +201,14 @@ pub(super) fn run(
                     Outcome::Failed(category, _) => {
                         Outcome::Failed(category, format!("{reason}\nRemediator: {why}"))
                     }
-                    Outcome::WorkerQuestion(question) => return Ok(Outcome::Question(question)),
+                    Outcome::WorkerQuestion(question) => {
+                        return Ok(Outcome::Question(Box::new(Escalation::new(
+                            "remediator",
+                            turn::role_model(run, "remediation"),
+                            &why,
+                            &question,
+                        ))));
+                    }
                     _ => Outcome::DeliveryBlocked(format!("{reason}\nRemediator: {why}")),
                 };
                 return Ok(Outcome::ObserverStop {
@@ -342,16 +349,13 @@ fn repair(
         if let Some(limit) = ctx.deadline_outcome(run) {
             return Ok(limit);
         }
-        if let Some((_, report)) = service.repeated_decline(run.attempt)? {
-            return Ok(Outcome::Failed("agent", report));
-        }
         if let Some(outcome) =
             dependency::resolve(service, run, ctx, ("Supervisor repair", prompt), &checks)?
         {
             return Ok(outcome);
         }
         match turn::supervisor_repair(service, run, ctx, prompt)? {
-            Outcome::Dependency(_) => continue,
+            Outcome::Dependency => continue,
             outcome => return Ok(outcome),
         }
     }

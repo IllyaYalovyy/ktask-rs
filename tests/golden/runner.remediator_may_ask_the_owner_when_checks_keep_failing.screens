@@ -2,13 +2,18 @@
  project : ! #1 Checks keep failing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
-│Needs input · <t> · attempt 1 of 3 · repair round 10 of 10                                        │
-│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×11 <t> → ‖ Repair!×11 <t> → ○ Review        │
+│Question for you                                                                                  │
+│‖ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×11 <t> → ✗ Repair×11 <t> → ○ Review         │
 │→ ○ Validate → ○ Commit → – Push                                                                  │
-│Why: The worker is waiting for your answer                                                        │
+│#1 asks you: Keep or drop the legacy export?                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Question from the worker ──────────────────────╮
-│• Supervisor yielded this attempt for resume    ││Keep or drop the legacy export?                 │
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• remediator codex/remediation asks: Keep or    ││Goal: Create result.txt containing verified     │
+│  drop the legacy export?                       ││Proof: result.txt contains verified             │
+│• Asked the owner: Keep or drop the legacy      ││                                                │
+│  export?                                       ││                                                │
+│• Uncommitted changes saved as git stash        ││                                                │
+│  "ktask: task #1 attempt #1"                   ││                                                │
 │• Entered Verify                                ││                                                │
 │• Entered Verify                                ││                                                │
 │• Entered Verify                                ││                                                │
@@ -20,67 +25,62 @@
 │• Entered Verify                                ││                                                │
 │• Entered Verify                                ││                                                │
 │• Entered Verify                                ││                                                │
-│• Entered Implement                             ││                                                │
-│• Current task attempt recorded                 ││                                                │
-│• Task created                                  ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Answer] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [a Add] [F8 More]
+[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [a Add] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REMEDIATOR QUESTION · 70x22 · keyboard+mouse
  project : ! #1 Checks keep failing
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
-│Needs input · <t> · attempt 1 of 3 · repair round 10 of 10          │
-│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×11 <t>        │
-│→ ‖ Repair!×11 <t> → ○ Review → ○ Validate → ○ Commit → – Push      │
-│Why: The worker is waiting for your answer                          │
+│Question for you                                                    │
+│‖ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×11 <t>        │
+│→ ✗ Repair×11 <t> → ○ Review → ○ Validate → ○ Commit → – Push       │
+│#1 asks you: Keep or drop the legacy export?                        │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Question from the worker ───────╮
-│• Supervisor yielded this        ││Keep or drop the legacy export?  │
-│  attempt for resume             ││                                 │
-│• Entered Verify                 ││                                 │
-│• Entered Verify                 ││                                 │
-│• Entered Verify                 ││                                 │
-│• Entered Verify                 ││                                 │
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• remediator codex/remediation   ││Goal: Create result.txt containi…│
+│  asks: Keep or drop the legacy… ││Proof: result.txt contains verif…│
+│• Asked the owner: Keep or drop  ││                                 │
+│  the legacy export?             ││                                 │
+│• Uncommitted changes saved as   ││                                 │
+│  git stash "ktask: task #1…     ││                                 │
 │• Entered Verify                 ││                                 │
 │• Entered Verify                 ││                                 │
 │• Entered Verify                 ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Answer] [p Pause] [s Stop] [o Results] [D Mark done] [F8 More]
+[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWER REMEDIATOR QUESTION · 100x30 · keyboard+mouse
  project : ! #1 Checks keep failing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
-│Needs input · <t> · attempt 1 of 3 · repair round 10 of 10                                        │
-│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×11 <t> → ‖ Repair!×11 <t> → ○ Review        │
+│Question for you                                                                                  │
+│‖ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×11 <t> → ✗ Repair×11 <t> → ○ Review         │
 │→ ○ Validate → ○ Commit → – Push                                                                  │
-│Why: The worker is waiting for your answer                                                        │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Question from the worker ──────────────────────╮
-│• Supervis╭ Answer AI question ────────────────────────────────────────────────────────╮          │
-│• Entered │Keep or drop the legacy export?                                             │          │
-│• Entered │                                                                            │          │
-│• Entered │                                                                            │          │
-│• Entered │                                                                            │          │
-│• Entered │Answer                                                                      │          │
+│#1 asks you: Keep or drop the legacy export?                                                      │
+╰──────────╭ Question: Keep or drop the legacy export? ─────────────────────────────────╮──────────╯
+╭ Activity │#1 · remediator (codex/remediation) · <date>                                │r Details]╮
+│• remediat│Both readings satisfy the criteria                                          │ified     │
+│  drop the│                                                                            │          │
+│• Asked th│Question: Keep or drop the legacy export?                                   │          │
+│  export? │                                                                            │          │
+│• Uncommit│Reply here: the planner revises the task from your answer and makes it      │          │
+│  "ktask: │ready.                                                                      │          │
+│• Entered │The unfinished work is kept as git stash "ktask: task #1 attempt #1".       │          │
+│• Entered │Message                                                                     │          │
 │• Entered │▏                                                                           │          │
-│• Entered │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│• Entered │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │          │
 │• Entered │                                                                            │          │
-│• Entered │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│• Entered │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
 │• Entered │                                                                            │          │
 │• Entered ╰────────────────────────────────────────────────────────────────────────────╯          │
-│• Entered Implement                             ││                                                │
-│• Current task attempt recorded                 ││                                                │
-│• Task created                                  ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│• Entered Verify                                ││                                                │
+│• Entered Verify                                ││                                                │
+│• Entered Verify                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Answer] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [a Add] [F8 More]
+[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [a Add] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWERED REMEDIATION COMPLETE · 100x30 · keyboard+mouse
@@ -112,5 +112,5 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
-Saved
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

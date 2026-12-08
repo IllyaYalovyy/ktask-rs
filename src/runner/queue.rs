@@ -3,7 +3,7 @@
 use super::{
     Options, Workspace,
     attempt::{self, Then},
-    control, cycle, evidence, process, provider,
+    control, cycle, escalation, evidence, process, provider,
     provider::Provider,
     queue_review,
     registration::Registration,
@@ -50,9 +50,6 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
     // Holding the lease proves no supervisor owns the project: a running attempt is orphaned.
     service.settle_orphan()?;
     control::finish_pending_with_workspace(service, &workspace)?;
-    if let Some(target) = options.dependency_recheck {
-        service.require_dependency_recheck(target)?;
-    }
     // Existing observed launches and storage offers must revalidate startup before consuming
     // their handoff. An explicit Run records missing setup on its own attempt instead.
     if options.storage_resume.is_some()
@@ -247,12 +244,12 @@ fn session_end(service: &mut Service, result: &Result<String>) -> Result<(&'stat
     Ok(match current {
         None => ("completed", message),
         Some(_) if service.launch_storage_pause()?.is_some() => ("waiting", message),
-        Some(task) if task.state() == State::NeedsDependency => ("waiting", message),
         Some(task) if task.status == "paused" => ("paused", message),
         Some(task)
             if task.status == "waiting"
                 || task.status == "failed"
-                || task.definition().lifecycle != "ready"
+                || task.state() == State::NeedsApproval
+                || message.starts_with(SETUP_ASKED)
                 || task.definition().definition.kind == Kind::Human =>
         {
             ("waiting", message)
@@ -275,7 +272,6 @@ fn run_inner(
         .as_ref()
         .map(|request| request.pause.task);
     let mut notified = false;
-    let mut recheck = options.dependency_recheck;
     // Only a run the owner started skips a provider-limit wait; continuations honour it.
     let mut owner_start = !options.continue_session;
     let mut unrecorded_start = owner_start && !options.restarted;
@@ -298,6 +294,12 @@ fn run_inner(
             service.reconcile_storage()?;
             return Ok("Queue complete".into());
         };
+        // A run that has started nothing tries the replies again before it can stop on a
+        // question; afterwards each boundary between tasks does. Current asks only once
+        // every unfinished task does.
+        if !notified && task.escalation.is_some() && act_on_replies(service, paths, stop) {
+            continue;
+        }
         let observed_opening = options
             .observed_launch
             .as_ref()
@@ -308,16 +310,10 @@ fn run_inner(
                 "Current task changed after the observer reserved its launch",
             )?;
         }
-        let rechecking = if let Some(target) = recheck.take() {
-            service.require_dependency_recheck(target)?;
-            true
-        } else {
-            false
-        };
         let start = std::mem::take(&mut unrecorded_start)
-            .then(|| Intervention::start(task.state(), rechecking))
+            .then(|| Intervention::start(task.state()))
             .flatten();
-        if let Some(stopped) = admit(service, &task, notified, rechecking)? {
+        if let Some(stopped) = admit(service, &task, notified)? {
             if !notified && task.state() == State::NeedsApproval {
                 draft_preparation.schedule(service, paths, workspace);
             }
@@ -330,21 +326,26 @@ fn run_inner(
             service.await_owner(task.id)?;
             return Ok(halt);
         }
-        let (task, revised) = if rechecking {
-            (task, false)
-        } else {
-            adopt_revision(service, task)?
-        };
+        if let Some(asking) = attempt::setup_already_asked(service, workspace, &task)? {
+            if !notified && act_on_replies(service, paths, stop) {
+                // The revised task may be current now: it is the one this run starts.
+                unrecorded_start = start.is_some();
+                observed_target = None;
+                continue;
+            }
+            return Ok(format!(
+                "{SETUP_ASKED}: reply to task #{asking}; no other task can run until the project setup is fixed"
+            ));
+        }
+        let (task, revised) = adopt_revision(service, task)?;
         require_expected_task(expected, Some(&task))?;
         // Incomplete approved revisions need an edit before the storage layer can
         // open an attempt. Allow the owner to fix them directly from Pending.
-        if !rechecking {
-            session::retry_startup_check(
-                service,
-                observed_opening,
-                configured_models(&task.definition().definition),
-            )?;
-        }
+        session::retry_startup_check(
+            service,
+            observed_opening,
+            configured_models(&task.definition().definition),
+        )?;
         let repair = std::mem::take(&mut repairing)
             || continuing_failed_revision(&task)
                 && (observed_target.is_some()
@@ -370,7 +371,7 @@ fn run_inner(
         if let Some(start) = start {
             service.record_start(task.id, start)?;
         }
-        let begun = match attempt::begin(service, workspace, &task, opening, rechecking) {
+        let begun = match attempt::begin(service, workspace, &task, opening) {
             Ok(begun) => begun,
             Err(error) => return completion_stop(service)?.ok_or(error),
         };
@@ -401,6 +402,8 @@ fn run_inner(
             Ok(Then::Return(_)) | Err(_) => true,
         };
         if between_tasks {
+            // A reply that arrived while this task ran, or that the planner could not act on.
+            act_on_replies(service, paths, stop);
             draft_preparation.schedule(service, paths, workspace);
         }
         match result? {
@@ -409,6 +412,14 @@ fn run_inner(
             Then::Return(message) => return Ok(completion_stop(service)?.unwrap_or(message)),
         }
     }
+}
+
+/// The planner acts on every reply, one it failed on before included. True when a task
+/// became ready.
+fn act_on_replies(service: &mut Service, paths: &Paths, stop: &AtomicBool) -> bool {
+    escalation::answer_replies(service, paths, escalation::Replies::All, || {
+        !stop.load(Ordering::Relaxed)
+    })
 }
 
 fn retains_task_work(service: &Service, task: &Task) -> Result<bool> {
@@ -462,6 +473,8 @@ fn open_session(service: &mut Service, options: &Options) -> Result<()> {
 }
 
 const PAUSED: &str = "Paused; no later task started";
+/// The queue stopped because the next task would only ask the owner the same setup question.
+const SETUP_ASKED: &str = "Waiting for your reply about the project setup";
 const STOPPED: &str = "Runner stopped; no next task started";
 
 fn session_paused(service: &Service) -> Result<bool> {
@@ -613,12 +626,10 @@ fn capacity_reached(storage: &Preview) -> String {
 /// Why the queue stops before `task`, or None when it can run: Human work and approvals
 /// wait for the owner, and only a state that moves forward by running is run, or this
 /// runner's own provider-limit wait once the limit lifts.
-fn admit(service: &Service, task: &Task, notified: bool, recheck: bool) -> Result<Option<String>> {
+fn admit(service: &Service, task: &Task, notified: bool) -> Result<Option<String>> {
     let human = task.definition().definition.kind == Kind::Human;
-    if !recheck {
-        // Human work, approvals and dependencies hold the queue for the owner.
-        service.await_owner(task.id)?;
-    }
+    // Human work and approvals hold the queue for the owner.
+    service.await_owner(task.id)?;
     if notified && human {
         return Ok(Some(format!("Human task #{} needs Mark done", task.id)));
     }
@@ -627,13 +638,12 @@ fn admit(service: &Service, task: &Task, notified: bool, recheck: bool) -> Resul
         "A Human task is done when you mark it done; there is nothing to run",
     )?;
     let state = task.state();
-    if state == State::NeedsDependency {
-        return Ok((!recheck).then(|| {
-            format!(
-                "Task #{} needs a dependency; use Recheck to ask the remediator again",
-                task.id
-            )
-        }));
+    // Current is a task that asks only once every unfinished task does.
+    if let Some(question) = &task.escalation {
+        return Ok(Some(format!(
+            "Stopped: every task left asks you a question; #{} asks: {question}",
+            task.id
+        )));
     }
     if state == State::NeedsApproval || notified && task.definition().lifecycle != "ready" {
         return Ok(Some(format!("Stopped: task #{} needs approval", task.id)));

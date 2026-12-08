@@ -42,6 +42,8 @@ struct QueueTask {
     draft_order_slot: bool,
     definition: Plan,
     pending_draft: Option<Plan>,
+    /// The question the task already asks the owner; it waits for their reply.
+    open_question: Option<String>,
     prerequisites: Vec<dependency::Dependency>,
     brief: Option<TaskBrief>,
 }
@@ -91,6 +93,9 @@ pub(crate) struct Finding {
 pub(crate) struct Question {
     pub task_id: i64,
     pub revision: i64,
+    /// Why the planner cannot decide it. Reports stored before it have none.
+    #[serde(default)]
+    pub concern: String,
     pub question: String,
 }
 
@@ -245,7 +250,7 @@ impl Snapshot {
             |row| row.get::<_, Vec<u8>>(0),
         )?;
         let mut statement = db.prepare_cached(&format!(
-            "SELECT id, row_version, status, stop_after_completion, order_key, wait_reason,
+            "SELECT id, row_version, status, stop_after_completion, order_key, escalation,
                     revision IS NOT NULL,
                     coalesce(CASE WHEN attempt_state IN ('running','paused','waiting')
                                   THEN attempt_revision END, revision, pending_revision,
@@ -279,7 +284,7 @@ impl Snapshot {
                 state,
                 stop_after_completion,
                 order_key,
-                wait,
+                open_question,
                 ready,
                 revision,
                 draft,
@@ -290,11 +295,12 @@ impl Snapshot {
                 .filter(|&draft| draft != revision)
                 .map(|draft| Plan::read(db, id, draft))
                 .transpose()?;
-            let lifecycle = State::of(&state, wait.as_deref());
+            let lifecycle = State::of(&state);
             source_in_use |= lifecycle == State::Running;
             let editable = lifecycle.allows(Action::Edit);
             let prepare_revision = draft
                 .filter(|_| editable && (!automatic || !ready && !origin_running))
+                .filter(|_| open_question.is_none())
                 .filter(|_| {
                     pending_draft
                         .as_ref()
@@ -322,6 +328,7 @@ impl Snapshot {
                 prepare_revision,
                 definition,
                 pending_draft,
+                open_question,
                 prerequisites: dependency::task_dependencies(db, project_id, id)?
                     .into_iter()
                     .filter(|dep| dep.confirmed)
@@ -464,6 +471,11 @@ impl Snapshot {
                 "Queue review finding needs known task IDs, a description and a recommendation",
             )?;
         }
+        let asked: BTreeSet<_> = proposal.questions.iter().map(|q| q.task_id).collect();
+        require(
+            asked.len() == proposal.questions.len(),
+            "Queue review asks at most one question about a task",
+        )?;
         for question in &proposal.questions {
             require(
                 self.tasks.iter().any(|task| {

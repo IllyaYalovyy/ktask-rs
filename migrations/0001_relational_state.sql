@@ -371,6 +371,25 @@ CREATE TABLE discussion_messages (
 CREATE INDEX ix_discussion_messages_topic ON discussion_messages(topic_id, id);
 CREATE INDEX ix_discussion_ai_messages ON discussion_messages(task_id, id) WHERE author_kind = 'ai';
 
+-- A question only the owner can answer is one message of the task's discussion. It is open
+-- while the draft it returned the task to is still that task's pending draft, so a reply the
+-- planner acts on, Approve, Edit, Reject or closing the task all end it by themselves.
+CREATE TABLE escalations (
+    message_id INTEGER PRIMARY KEY,
+    task_id INTEGER NOT NULL,
+    revision INTEGER NOT NULL,
+    question TEXT NOT NULL CHECK (length(trim(question)) > 0),
+    -- The project setup problem it asks about, so no other task runs into it and asks again.
+    setup_problem TEXT,
+    -- The newest owner reply the planner could not act on, and why.
+    failed_reply_id INTEGER,
+    note TEXT CHECK (length(trim(note)) > 0),
+    FOREIGN KEY (task_id, message_id) REFERENCES discussion_messages(task_id, id) ON DELETE CASCADE,
+    FOREIGN KEY (task_id, revision) REFERENCES task_revisions(task_id, revision),
+    CHECK ((failed_reply_id IS NULL) = (note IS NULL))
+) STRICT;
+CREATE INDEX ix_escalations_task ON escalations(task_id, revision);
+
 -- The owner's latest seen AI message for each task. An absent row means nothing was seen.
 CREATE TABLE discussion_reads (
     task_id INTEGER PRIMARY KEY REFERENCES tasks(id) ON DELETE CASCADE,
@@ -598,17 +617,11 @@ CREATE TABLE task_requirements (
     necessity TEXT CHECK (necessity IN ('confirmed', 'dismissed')),
     necessity_reason TEXT,
     install_tree TEXT,
-    decline_reason TEXT CHECK (length(trim(decline_reason)) BETWEEN 1 AND 2048),
-    declined_by_kind TEXT CHECK (declined_by_kind IN ('human', 'ai', 'system')),
-    declined_by TEXT CHECK (length(trim(declined_by)) > 0),
     created_at_ms INTEGER NOT NULL,
     FOREIGN KEY (task_id, project_id) REFERENCES tasks(id, project_id),
     FOREIGN KEY (attempt_id, task_id) REFERENCES attempts(id, task_id),
     CHECK (required_version IS NOT NULL OR (version_bound='minimum' AND version_reason IS NULL AND version_dropped=0)),
-    CHECK (version_bound='minimum' OR version_reason IS NOT NULL),
-    CHECK ((decline_reason IS NULL AND declined_by_kind IS NULL AND declined_by IS NULL)
-        OR (decline_reason IS NOT NULL AND declined_by_kind IS NOT NULL AND declined_by IS NOT NULL
-            AND necessity IS 'dismissed' AND state='satisfied'))
+    CHECK (version_bound='minimum' OR version_reason IS NOT NULL)
 ) STRICT;
 CREATE UNIQUE INDEX ux_task_requirement_identity ON task_requirements(task_id, kind, item, coalesce(required_version,''), version_bound, scope, stage);
 CREATE INDEX ix_task_requirements_pending ON task_requirements(task_id, state);
@@ -626,7 +639,7 @@ CREATE TABLE attempts (
     active_ms INTEGER NOT NULL DEFAULT 0 CHECK (active_ms >= 0),
     supervisor_repair_prompt TEXT,
     rate_waits INTEGER NOT NULL DEFAULT 0 CHECK (rate_waits BETWEEN 0 AND 3),
-    wait_reason TEXT CHECK (wait_reason IN ('question', 'rate_limit', 'provider_unavailable', 'dependency')),
+    wait_reason TEXT CHECK (wait_reason IN ('rate_limit', 'provider_unavailable')),
     waiting_since_ms INTEGER CHECK (waiting_since_ms >= started_at_ms),
     resume_at_ms INTEGER CHECK (resume_at_ms >= waiting_since_ms),
     outcome TEXT,
@@ -987,20 +1000,6 @@ CREATE TABLE model_calls (
             AND (finished_at_ms IS NOT NULL OR (state = 'interrupted' AND step_id IS NOT NULL))))
 ) STRICT;
 
-CREATE TABLE questions (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    attempt_id INTEGER NOT NULL REFERENCES attempts(id),
-    prompt TEXT NOT NULL CHECK (length(trim(prompt)) > 0),
-    state TEXT NOT NULL CHECK (state IN ('open', 'answered', 'cancelled')),
-    answer TEXT,
-    answered_by TEXT,
-    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
-    resolved_at_ms INTEGER CHECK (resolved_at_ms >= created_at_ms),
-    CHECK ((state = 'open' AND answer IS NULL AND answered_by IS NULL AND resolved_at_ms IS NULL)
-        OR (state = 'answered' AND answer IS NOT NULL AND length(trim(answer)) > 0 AND answered_by IS NOT NULL AND length(trim(answered_by)) > 0 AND resolved_at_ms IS NOT NULL)
-        OR (state = 'cancelled' AND answer IS NULL AND answered_by IS NULL AND resolved_at_ms IS NOT NULL))
-) STRICT;
-
 CREATE TABLE events (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     project_id INTEGER NOT NULL REFERENCES projects(id),
@@ -1018,7 +1017,8 @@ CREATE TABLE events (
 
 -- One row per action a human owner took on a task, written with the action itself.
 -- An action issued by an AI actor is never recorded here.
--- 'promote' remains only on rows recorded while topics could be promoted.
+-- 'promote', 'answer', 'recheck' and 'decline_dependency' remain only on rows recorded while
+-- those actions existed; a discussion reply replaced the last three.
 CREATE TABLE owner_interventions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     task_id INTEGER NOT NULL REFERENCES tasks(id),
@@ -1345,7 +1345,6 @@ CREATE INDEX ix_calls_project ON model_calls(project_id, id);
 CREATE INDEX ix_calls_task ON model_calls(task_id, revision, id);
 CREATE INDEX ix_calls_step ON model_calls(step_id);
 CREATE INDEX ix_calls_session ON model_calls(session_id);
-CREATE INDEX ix_questions_attempt ON questions(attempt_id, id);
 CREATE INDEX ix_events_project ON events(project_id, id);
 CREATE INDEX ix_events_task ON events(task_id, id);
 CREATE INDEX ix_events_attempt ON events(attempt_id, id);
@@ -1359,7 +1358,7 @@ BEGIN
         AND (new.state = 'running' OR new.wait_reason IN ('rate_limit', 'provider_unavailable'));
     INSERT OR IGNORE INTO owner_waits(task_id, attempt_id, started_at_ms)
         SELECT new.task_id, new.id, CAST(unixepoch('subsec') * 1000 AS INTEGER)
-        WHERE (new.state IN ('paused', 'failed') OR coalesce(new.wait_reason, '') IN ('question', 'dependency'))
+        WHERE new.state IN ('paused', 'failed')
           AND NOT EXISTS (SELECT 1 FROM pending_controls WHERE attempt_id = new.id AND state = 'requested');
 END;
 -- A wait still open when the next attempt starts was never ended by anyone: drop it.
@@ -1385,6 +1384,13 @@ CREATE INDEX ix_artifacts_content ON artifacts(checksum_sha256,size_bytes,needs_
 CREATE INDEX ix_artifacts_compaction ON artifacts(id) WHERE needs_compaction=1;
 CREATE INDEX ix_artifact_reservations_attempt ON artifact_reservations(attempt_id);
 
+-- A question is open while the draft it returned its task to is that task's pending draft.
+CREATE VIEW open_escalations AS
+SELECT e.task_id, e.message_id, e.question FROM escalations e
+JOIN tasks t ON t.id = e.task_id AND t.closed_at_ms IS NULL
+WHERE e.revision = (SELECT max(d.revision) FROM task_revisions d WHERE d.task_id = e.task_id
+    AND d.lifecycle = 'draft' AND d.revision > coalesce((SELECT max(r.revision) FROM task_revisions r
+        WHERE r.task_id = e.task_id AND r.lifecycle = 'ready'), 0));
 CREATE VIEW task_details AS
 SELECT t.*, r.revision, r.lifecycle AS revision_lifecycle,
     coalesce(r.kind, draft.kind) AS kind, coalesce(r.title, draft.title) AS title,
@@ -1395,14 +1401,12 @@ SELECT t.*, r.revision, r.lifecycle AS revision_lifecycle,
     -- The task state machine (docs/USECASES.md): live attempt, then approval, then failure.
     CASE WHEN t.lifecycle NOT IN ('new', 'ready') THEN t.lifecycle
          WHEN a.state IN ('running', 'paused', 'waiting') THEN a.state
-         WHEN EXISTS(SELECT 1 FROM task_requirements req WHERE req.task_id=t.id
-              AND req.state='waiting' AND (req.attempt_id IS NULL OR req.requested_by_kind<>'ai'
-              OR req.necessity IS 'confirmed')
-              AND NOT EXISTS (SELECT 1 FROM attempts ended WHERE ended.id=req.attempt_id
-                              AND ended.state='interrupted')) THEN 'dependency_wait'
          WHEN r.revision IS NULL OR draft.revision IS NOT NULL THEN 'new'
          WHEN a.state = 'failed' AND t.reset_pending = 0 THEN 'failed'
          ELSE 'ready' END AS status,
+    -- The open question to the owner, if any.
+    (SELECT e.question FROM open_escalations e WHERE e.task_id = t.id
+        ORDER BY e.message_id DESC LIMIT 1) AS escalation,
     (SELECT count(*) FROM attempts spent WHERE spent.task_id = t.id AND spent.number > t.counted_from
         AND (spent.state = 'succeeded' OR (spent.state = 'failed'
             AND spent.failure_category IN ('check', 'review', 'validation', 'agent', 'unknown')))) AS attempts_used,
@@ -1419,9 +1423,12 @@ LEFT JOIN task_revisions draft ON draft.task_id = t.id AND draft.revision =
 LEFT JOIN attempts a ON a.task_id = t.id AND a.number = (SELECT max(number) FROM attempts WHERE task_id = t.id);
 CREATE VIEW queue_tasks AS SELECT * FROM task_details WHERE closed_at_ms IS NULL;
 CREATE VIEW history_tasks AS SELECT * FROM task_details WHERE closed_at_ms IS NOT NULL;
--- Running work is pinned by its attempt, not a second mutable task-state field.
+-- Running work is pinned by its attempt, not a second mutable task-state field. A task that
+-- asked the owner is passed over, so later work goes on while it keeps its place.
 CREATE VIEW current_tasks AS
 SELECT * FROM queue_tasks q WHERE q.id = (
     SELECT candidate.id FROM queue_tasks candidate WHERE candidate.project_id = q.project_id
-    ORDER BY CASE WHEN candidate.attempt_state = 'running' THEN 0 ELSE 1 END, candidate.order_key LIMIT 1
+    ORDER BY CASE WHEN candidate.attempt_state = 'running' THEN 0
+        WHEN EXISTS (SELECT 1 FROM open_escalations e WHERE e.task_id = candidate.id) THEN 2
+        ELSE 1 END, candidate.order_key LIMIT 1
 );

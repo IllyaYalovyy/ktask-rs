@@ -157,8 +157,8 @@ fn available(app: &App) -> Vec<Control> {
         })
         .map(|(label, action)| {
             let task = match action {
-                Run | Answer | Pause | RaiseResume | Readiness | Output | Follow
-                | DeclineDependency => app.current(),
+                Run | Pause | RaiseResume | Readiness | Output | Follow => app.current(),
+                Reply => app.asking(),
                 Approve | Reject | MarkDone | SetStopAfter | CancelTask | Supersede | Models
                 | Edit | Move | Breakdown | Discussion | Inspect | InspectSection(_)
                 | CopyToQueue | Stop | Restart | Workflow => app.target(action),
@@ -219,7 +219,6 @@ pub(super) fn offered(app: &App, action: Action) -> bool {
     app.enabled(action)
         && match action {
             Action::Clear => app.catalog().filter != 0 || !app.catalog().query.is_empty(),
-            Action::Answer => !app.enabled(Action::Run),
             Action::Run if app.view == ScreenView::Queue => !app.enabled(Action::Pause),
             Action::Pause => app.view == ScreenView::Current,
             Action::Follow => app.enabled(Action::Output) && !app.follow,

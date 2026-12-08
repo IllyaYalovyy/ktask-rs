@@ -81,39 +81,20 @@ impl Readiness {
         }
     }
 
-    fn check_dependency(&mut self, dependency: Dependency) {
+    /// A prerequisite is the remediator's to settle during the run; it blocks nothing here.
+    fn list_dependency(&mut self, dependency: &Dependency) {
         let name = format!("{} · {}", dependency.label(), dependency.requirement.stage);
-        if let Some(action) = dependency.decline_restriction() {
-            if dependency.state == "satisfied" {
-                self.check(&name, Ok(()), "");
-            } else {
-                self.check(
-                    &name,
-                    Err(dependency
-                        .necessity_reason
-                        .unwrap_or(dependency.requirement.reproduction)),
-                    action,
-                );
-            }
-        } else if let Some(reason) = dependency.requirement.unsupported_probe() {
-            self.check(
-                &name,
-                Err(reason),
-                "decline or recheck to resolve the request",
-            );
-        } else if dependency.state == "satisfied" {
-            self.check(&name, Ok(()), "");
+        self.lines.push(if dependency.state == "satisfied" {
+            format!("OK · {name}")
         } else {
-            self.check(
-                &name,
-                Err(format!(
-                    "{} · {}",
-                    dependency.observed.as_deref().unwrap_or("Not checked"),
-                    dependency.requirement.reproduction
-                )),
-                "install/configure externally, then r Recheck",
-            );
-        }
+            format!(
+                "NEEDS · {name}: {} → the remediator settles it during the run",
+                dependency
+                    .observed
+                    .as_deref()
+                    .unwrap_or(&dependency.requirement.reproduction)
+            )
+        });
     }
 
     fn check_execution_state(&mut self, task: &Task) {
@@ -126,13 +107,21 @@ impl Readiness {
             );
             return;
         }
+        if let Some(question) = &task.escalation {
+            self.check(
+                "Execution state",
+                Err(format!("This task asks you: {question}")),
+                "w Reply",
+            );
+            return;
+        }
         let state = task.state();
         let result = match state.forward() {
             Some(TaskAction::Approve) => Err("Approve a revision before Run".into()),
             Some(_) => Ok(()),
             None => Err(state.refusal(TaskAction::Run)),
         };
-        self.check("Execution state", result, "v Approve / w Answer / r Run");
+        self.check("Execution state", result, "v Approve / r Run");
     }
 }
 
@@ -283,7 +272,7 @@ pub(crate) fn inspect(
                 .into_iter()
                 .filter(|dependency| dependency.probe_ready())
             {
-                report.check_dependency(dependency);
+                report.list_dependency(&dependency);
             }
         }
         Err(error) => return Readiness::refresh_error(&error.to_string()),

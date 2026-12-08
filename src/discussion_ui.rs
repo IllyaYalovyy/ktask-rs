@@ -17,7 +17,7 @@ use std::{collections::HashMap, fmt::Write};
 const TOPIC: &str = "Topic";
 const TITLE: &str = "Topic title";
 const ACTION: &str = "Action";
-const MESSAGE: &str = "Message";
+pub(crate) const MESSAGE: &str = "Message";
 const BODY: &str = "Body";
 const REPLY: &str = "Reply";
 const NEW_TOPIC: &str = "New topic";
@@ -49,6 +49,39 @@ pub(crate) fn show(
     let dialog = browser(task, selected, &topics, brief.as_ref());
     let marked = service.mark_discussion_seen(task, &topics).map_err(plain)?;
     Ok((dialog, marked))
+}
+
+/// The reply form for the question a task asks: the newest topic that asks one.
+pub(crate) fn reply(service: &Service, task: i64) -> Result<Dialog, String> {
+    let topics = service.discussion(task).map_err(plain)?;
+    let topic = service
+        .question_topic(task)
+        .map_err(plain)?
+        .ok_or("This task no longer asks a question")?;
+    let named = named(&topics);
+    let (name, topic) = named
+        .into_iter()
+        .find(|(_, candidate)| candidate.id == topic)
+        .ok_or("This task no longer asks a question")?;
+    service.mark_discussion_seen(task, &topics).map_err(plain)?;
+    let version = service.discussion_version(task).map_err(plain)?;
+    Ok(reply_form(task, version, &name, topic))
+}
+
+/// One text box under the whole thread, opened at its newest message.
+fn reply_form(task: i64, version: i64, name: &str, topic: &Topic) -> Dialog {
+    let mut dialog = Dialog::new(
+        DialogKind::DiscussionEdit {
+            task,
+            version,
+            topic: Some(topic.id),
+        },
+        name,
+        &thread(topic),
+        vec![Field::text(MESSAGE, "")],
+    );
+    dialog.scroll = usize::MAX;
+    dialog
 }
 
 /// The button that runs the chosen action.
@@ -159,21 +192,13 @@ pub(crate) fn apply(service: &mut Service, dialog: &mut Dialog) -> Result<bool, 
 /// The form for the chosen action: a reply to the chosen topic, or a new topic.
 fn editor(service: &Service, task: i64, browser: &Dialog) -> Result<Dialog, String> {
     let version = service.discussion_version(task).map_err(plain)?;
-    let form = |topic, title: &str, body: &str, fields| {
-        Dialog::new(
+    if browser.get(ACTION) != REPLY {
+        return Ok(Dialog::new(
             DialogKind::DiscussionEdit {
                 task,
                 version,
-                topic,
+                topic: None,
             },
-            title,
-            body,
-            fields,
-        )
-    };
-    if browser.get(ACTION) != REPLY {
-        return Ok(form(
-            None,
             NEW_TOPIC,
             "Start a discussion with a title and a message.",
             vec![Field::text(TITLE, ""), Field::multiline(BODY, "")],
@@ -184,14 +209,7 @@ fn editor(service: &Service, task: i64, browser: &Dialog) -> Result<Dialog, Stri
         .into_iter()
         .find(|(name, _)| name == browser.get(TOPIC))
         .ok_or("Choose a topic")?;
-    let mut dialog = form(
-        Some(topic.id),
-        &name,
-        &thread(topic),
-        vec![Field::text(MESSAGE, "")],
-    );
-    dialog.scroll = usize::MAX;
-    Ok(dialog)
+    Ok(reply_form(task, version, &name, topic))
 }
 
 /// Posts the form and returns its topic.

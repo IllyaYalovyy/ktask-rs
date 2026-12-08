@@ -84,13 +84,11 @@ pub fn settle(service: &mut Service, paths: &Paths) -> Result<bool> {
     if let Some(session) = session.as_ref().filter(|session| session.pause_pending()) {
         return settle_pause(service, paths, session.generation);
     }
-    // Only a running attempt can be orphaned. Legacy dependency waits also need the lease
-    // before they can be reopened for diagnosis.
+    // Only a running attempt can be orphaned.
     let current = service.current_task()?;
     if !current
         .as_ref()
         .is_some_and(|task| task.state() == State::Running)
-        && !service.has_legacy_worker_dependency_wait()?
     {
         return Ok(false);
     }
@@ -390,10 +388,7 @@ fn examine(service: &mut Service, target: VersionedTask) -> Result<Task> {
 
 /// Whether a task in `state` can have an attempt with uncommitted work.
 fn owns_changes(state: State) -> bool {
-    matches!(
-        state,
-        State::Running | State::Paused | State::NeedsInput | State::NeedsDependency | State::Failed
-    )
+    matches!(state, State::Running | State::Paused | State::Failed)
 }
 
 /// Settles an orphaned attempt and stashes the work it owns. The caller keeps any runner
@@ -409,26 +404,10 @@ fn save_task_work(service: &mut Service, root: &Path, id: i64) -> Result<(Versio
     {
         service.settle_orphan()?;
     }
+    let stash = stash_attempt(service, root, id)?;
     let task = service
         .task(id)?
         .ok_or_else(|| Error::Conflict("Task disappeared while stopping".into()))?;
-    let attempt = task.attempts.len();
-    // Starting or resuming another attempt transfers checkout ownership; queue edits do not.
-    let stash = if let Some(last) = task.attempts.last()
-        && !service.setup_only_attempt(last.id)?
-        && service.workspace_owner_attempt()? == Some(last.id)
-    {
-        save_changes(root, task.id, attempt)?
-    } else {
-        None
-    };
-    if let Some(label) = &stash {
-        service.record_stash_event(
-            task.id,
-            task.attempts.last().expect("active attempt").id,
-            label,
-        )?;
-    }
     Ok((
         VersionedTask {
             id: task.id,
@@ -436,6 +415,26 @@ fn save_task_work(service: &mut Service, root: &Path, id: i64) -> Result<(Versio
         },
         Saved { stash },
     ))
+}
+
+/// Stashes the uncommitted work the task's latest attempt owns, under its name. The caller
+/// keeps every worker out of the project folder.
+pub(super) fn stash_attempt(service: &mut Service, root: &Path, id: i64) -> Result<Option<String>> {
+    let task = service
+        .task(id)?
+        .ok_or_else(|| Error::Conflict("Task disappeared while stopping".into()))?;
+    let Some(last) = task.attempts.last() else {
+        return Ok(None);
+    };
+    // Starting or resuming another attempt transfers checkout ownership; queue edits do not.
+    if service.setup_only_attempt(last.id)? || service.workspace_owner_attempt()? != Some(last.id) {
+        return Ok(None);
+    }
+    let stash = save_changes(root, task.id, task.attempts.len())?;
+    if let Some(label) = &stash {
+        service.record_stash_event(task.id, last.id, label)?;
+    }
+    Ok(stash)
 }
 
 /// Git prefixes a named stash subject with `On <branch>: `. Compare the complete

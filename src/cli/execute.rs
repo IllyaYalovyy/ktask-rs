@@ -48,47 +48,6 @@ fn task_situation(
     Ok(initial)
 }
 
-fn dependency_recheck(
-    service: &mut Service,
-    paths: &crate::instance::Paths,
-    target: VersionedTask,
-) -> Result<Reply> {
-    crate::runner::dependency_recheck(service, paths, target)?;
-    // The child owns continuation. Wait for its decision so scripts still get the
-    // disposition of the recheck, without waiting for the task's remaining workflow.
-    let passed = loop {
-        let task = task(service, target.id)?;
-        let pending =
-            service.unresolved_dependencies(target.id, task.attempts.last().map(|a| a.id))?;
-        if pending.is_empty() {
-            break task.state() != app::lifecycle::State::Pending;
-        }
-        if task.state() != app::lifecycle::State::Running
-            || crate::runner::registration::active(paths, service.project_id)?.is_none()
-        {
-            break false;
-        }
-        std::thread::sleep(std::time::Duration::from_millis(40));
-    };
-    let mut text = if passed {
-        "Dependency recheck: continuing the task\n".to_owned()
-    } else {
-        "Dependency recheck: still waiting\n".to_owned()
-    };
-    let dependencies = service.dependencies(target.id)?;
-    if !passed {
-        let reply = task_with_dependencies(service, paths, target.id, false)?;
-        if let Some(explanation) = reply.data["explanation"].as_str() {
-            text.push_str(&output::safe(explanation));
-            text.push('\n');
-        }
-    }
-    Ok(Reply {
-        data: json!({"action":"dependency_rechecked","passed":passed,"dependencies":dependencies}),
-        text,
-    })
-}
-
 fn task_with_dependencies(
     service: &mut Service,
     paths: &crate::instance::Paths,
@@ -110,17 +69,9 @@ fn task_with_dependencies(
     reply.data["situation"] = situation.report();
     let dependencies = service.dependencies(id)?;
     let mut explanation = None;
-    app::explanation::Explanation::refresh(
-        &mut explanation,
-        &task,
-        &situation,
-        &dependencies,
-        || app::explanation::setup_source(service, &task),
-    );
+    app::explanation::Explanation::refresh(&mut explanation, &task, &situation);
     if let Some(explanation) = explanation {
-        let summary = explanation
-            .message
-            .summary(&format!("ktask dependency-recheck {id}"));
+        let summary = explanation.message.summary();
         let shown = task
             .attempts
             .last()
@@ -131,13 +82,6 @@ fn task_with_dependencies(
             .text
             .push_str(&format!("Execution: {}\n", output::safe(shown)));
         reply.data["explanation"] = json!(summary);
-        if let Some(setup) = explanation.setup {
-            for line in setup.lines() {
-                reply.text.push_str(&output::safe(line));
-                reply.text.push('\n');
-            }
-            reply.data["dependency_setup"] = json!(setup);
-        }
     } else if situation.label() != task.state().label() {
         reply.text.push_str(&format!(
             "Execution: {}{}\n",
@@ -147,15 +91,20 @@ fn task_with_dependencies(
                 .map_or(String::new(), |detail| format!(" · {detail}")),
         ));
     }
+    if let Some(question) = &task.escalation {
+        reply.text.push_str(&format!(
+            "Asks you: {}\nAnswer with: ktask discussion {id}\n",
+            output::safe(question)
+        ));
+    }
     if let Some(pause) = pause {
         reply.add_storage_pause(&pause);
     }
     reply.data["dependencies"] = json!(dependencies);
     for dependency in dependencies {
         let label = dependency.label();
-        let state = match dependency.decline {
-            Some(decline) => format!("declined ({})", output::safe(&decline.reason)),
-            None if dependency.necessity.as_deref() == Some("dismissed") => format!(
+        let state = match dependency.necessity.as_deref() {
+            Some("dismissed") => format!(
                 "relaxed ({})",
                 output::safe(
                     dependency
@@ -164,7 +113,7 @@ fn task_with_dependencies(
                         .unwrap_or("remediator decision")
                 )
             ),
-            None => dependency.state,
+            _ => dependency.state,
         };
         reply.text.push_str(&format!(
             "Dependency #{}: {} · {} · {} · {}\n",
@@ -913,14 +862,6 @@ pub(super) fn command(
                 text: format!("copied #{} to the queue as #{id}\n", target.id),
             })
         }
-        Command::Answer {
-            target: input,
-            text,
-        } => {
-            let (_, target) = target(service, input)?;
-            service.answer(target, text)?;
-            Ok(receipt("answered", target))
-        }
         Command::Require {
             target: input,
             requirement,
@@ -930,25 +871,6 @@ pub(super) fn command(
             Ok(Reply {
                 data: json!({"action":"required","id":id,"dependencies":service.dependencies(target.id)?}),
                 text: format!("requirement #{id} declared\n"),
-            })
-        }
-        Command::DependencyRecheck { target: input } => {
-            let (_, target) = target(service, input)?;
-            dependency_recheck(service, paths, target)
-        }
-        Command::DependencyDecline {
-            target: input,
-            requirement,
-            reason,
-        } => {
-            let (_, target) = target(service, input)?;
-            let decline = service.decline_dependency(target, *requirement, reason)?;
-            Ok(Reply {
-                data: json!({"action":"dependency_declined","task_id":target.id,"requirement_id":requirement,"decline":decline}),
-                text: format!(
-                    "Dependency #{requirement} declined for task #{}\n",
-                    target.id
-                ),
             })
         }
         Command::CheckSet {

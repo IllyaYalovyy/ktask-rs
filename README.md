@@ -25,13 +25,22 @@ Build profile, working directory, renaming the binary, and inherited environment
 Ordinary builds never update the installed executable. `--paths` shows the executable and
 config, state, data, cache, and runtime locations; the header identifies the instance.
 
-A blocked task goes to its remediator before it waits for the owner. The remediator inspects the
+A blocked task goes to its remediator before it asks the owner. The remediator inspects the
 machine and task discussion, then accepts an available prerequisite, removes or relaxes an
 unjustified requirement, installs and verifies without privileges using Git-ignored locations
 inside the project, or asks the owner for one exact command or step and explains which versions
-work. Host setup stays with the owner. Recheck asks the remediator again and continues the same
-attempt once it can run.
-A failed remediator call is shown in Current and can be retried there.
+work. Host setup stays with the owner. A failed remediator call pauses the attempt with the
+reason, and Resume asks it again.
+
+## Questions for you
+
+Nothing waits on you. An agent asks only what the code, History, knowledge, docs and the
+discussion cannot settle. Whether the worker, the final judge, the remediator or the planner
+asks, it is one message in the task's discussion with the concern and a single question. The
+task returns to Draft with its work saved as a git stash, and the queue goes on with the next
+task. Current shows `#N asks you:` with the question; press `w` or click **Reply**, or run
+`ktask discussion ID reply TOPIC 'TEXT'`. Your reply is all it needs: the planning model revises
+the task from it and marks it ready.
 
 Scratch files belong to one run and are removed on exit. After a crash or forced kill,
 the next launch reclaims abandoned scratch directories; ownership locks protect live runs.
@@ -66,8 +75,8 @@ Choose a command with its displayed shortcut, the arrows and Enter, or a click. 
 `F8` close the popup. You can also use shortcuts directly from the screen. `?` shows shortcuts.
 
 **Current Task** leads with the situation: one line says what is happening and which action it
-calls for, and the action bar lists that action first. An open question from the worker gets its
-own panel. The workflow shows the current stage, who acts next, and what sent work back for
+calls for, and the action bar lists that action first. An open question shows as one sentence,
+with Reply first. The workflow shows the current stage, who acts next, and what sent work back for
 repair. Press `g` or click **Path** in Current Task or History for stage timings, earlier attempts,
 and the source of any reused checks. Press `o` to open the log or report and switch between them.
 Press Enter for task details, including models and token usage. Activity shows events for the
@@ -82,7 +91,6 @@ before the actions that apply to it.
 | Pending | `r` Run, `e` Edit, `m` Move, `x` Cancel, `R` Supersede, `D` Mark done |
 | Running (also while waiting for a provider limit) | `p` Pause, `s` Stop, `D` Mark done |
 | Paused | `r` Resume, `e` Edit, `s` Stop, `D` Mark done |
-| Needs input | `r` Answer, `e` Edit, `s` Stop, `D` Mark done |
 | Failed | `r` Retry, `e` Edit, `s` Stop, `D` Mark done |
 | Done, Cancelled, Superseded | `C` Copy to queue (History) |
 
@@ -108,7 +116,7 @@ marked Stop after withdraw permission to continue.
 Workers do not get to ask for permission. Review and validation run in a read-only sandbox by
 design and are told so; every role is told that permissions, sandbox limits and tooling are never
 questions for the owner. A worker that still returns `blocked` is nudged once, in the same
-session, to decide on its own. Only a repeated product question reaches you; a reviewer that
+session, to decide on its own. Only a repeated product question reaches you, as above; a reviewer that
 refuses to decide twice stops the task as a protocol failure, which spends no budget.
 
 The judges hold a fixed bar. Review judges the diff against Clean Code: intention-revealing
@@ -153,7 +161,7 @@ round follows the plan and may delete or replace its earlier code, and the revie
 the new approach against the criteria. A redirect is an ordinary repair round: it costs a round
 and does not mark the task remediated. When the only better direction would change an explicit
 requirement, the judge asks you one question instead, naming the smaller alternative and its
-cost; the attempt waits and your answer resumes it. Calls are stored per round with the task,
+cost. Calls are stored per round with the task,
 so they carry across attempts, restarts and replans, and Current shows them: a redirect in the
 Workflow rail, every call in Activity, and the redirect rounds in the attempt's path.
 
@@ -184,7 +192,7 @@ with write access (it can read, build, run tests and edit) and returns one judgm
 (the goal is met; the task completes with the current worktree), **fixed** (it repaired the
 work itself; the supervisor reruns the checks and a pass completes the task), **repair** (back to the worker with a concrete plan and at least three more rounds), a
 rewritten task when the definition itself is wrong, prerequisite tasks inserted before it, or
-one clear question or action for the owner. A rewrite or insertion ends that attempt as
+one clear question for the owner. A rewrite or insertion ends that attempt as
 interrupted, spending no budget, and the queue continues on the new plan. Work the remediator
 accepts or fixes before the final judge has ruled on it, because the checks kept failing, is
 reviewed and judged before it completes. With any judgment the remediator may list out-of-scope
@@ -249,7 +257,8 @@ Implemented in the simulator: execution/pause/retry, stop, mark done, cancel, su
 queue, revision approval, per-role models/effort and limits, timed waits, workspace handoffs, AI
 questions, queue management, search/filter, history/attempts, statistics,
 settings, and import/export previews. Continue queue is the default: the supervisor keeps taking
-the next task and stops only for a question, an approval, Human work, or an exhausted budget.
+the next task, past one that asks a question, and stops only for an approval, Human work, or an
+exhausted budget.
 Insertion before current is allowed unless it is running.
 
 Try **r Retry**, **s Stop** and **D Mark done** on the initial failure. Configuration controls
@@ -568,7 +577,7 @@ work, which the owner does, has none. Existing tasks keep exactly that behavior.
 
 Placeholders, written `{{name}}` (see `ktask category placeholders`): `{{title}}`, `{{goal}}`,
 `{{criteria}}` (numbered from 1), `{{category}}` and `{{context}}`. Context is **runtime-only**:
-review scope, check results, evidence paths, earlier findings, repair plans and answers exist
+review scope, check results, evidence paths, earlier findings and repair plans exist
 only while a turn runs, and a preview shows a labelled stand-in. Values are inserted as typed
 and never scanned again, so a goal that mentions `{{context}}` reaches the model literally. A
 placeholder only chooses where content goes: a task field or the context that a template leaves
@@ -672,14 +681,14 @@ label every lens verdict and its findings.
 ## Ops: short summaries and plain requests
 
 The `ops` model makes the routine calls that need no strong model. It writes one sentence for
-each failure, fault, question or wait (`!` in the TUI or `--raw` shows the stored text), reads a
+each failure or fault (`!` in the TUI or `--raw` shows the stored text), reads a
 routine case before the remediator does, and carries out a plain request:
 
 ```sh
 ktask ops "stop the current task, I want to rewrite it"
 ```
 
-It can only stop, resume, retry or recheck, as far as the task's state allows. It never edits
+It can only stop, resume or retry, as far as the task's state allows. It never edits
 files, runs project commands, judges findings or changes a task. If its CLI is not installed,
 ktask works as without it.
 
@@ -726,7 +735,7 @@ while work is running. It follows the task when moved and survives pauses, retri
 restarts. Completion consumes it, including **Mark done**. Cancelling or superseding a task
 discards its marker. New tasks and copies start without a marker. Another Run can continue
 with the next task.
-Answering a question resumes that task. Approving current or marking Human work done
+Replying to a question makes that task ready again. Approving current or marking Human work done
 continues an active queue unless a stop took effect. A saved intervention stays saved if starting
 fails. The footer explains the blocker.
 **Pause** stops/reaps workers before recording paused state; **Run/resume** retains the attempt
@@ -753,8 +762,8 @@ without settling the task or replanned ten times, or the provider/environment fa
 attempts in a row
 (five failures of any kind when the budget is unlimited). Then Current shows a red
 **EXECUTION STOPPED** banner with the reason, why it was not resolved automatically, and what to
-do next. An unresolved failure never advances the queue. Human work/approval/questions stop
-automatic work.
+do next. An unresolved failure never advances the queue. Human work and approval stop
+automatic work; a question does not.
 
 Use `ktask stop-after ID` to mark any unfinished task and `ktask stop-after ID --clear`
 to remove the marker. `current`, `show` and `list` expose it as `stop_after_completion` in JSON.
@@ -763,7 +772,7 @@ marked task consumes its marker and ends the run before another task starts. `--
 detaches the supervisor.
 
 `pause` stops the runner and waits for it;
-`answer ID --text TEXT` saves an answer and the task continues. `stop ID` returns a live task to
+`discussion ID reply TOPIC TEXT` answers a question. `stop ID` returns a live task to
 Pending and prints the stash holding its changes; `done ID --reason TEXT` marks any unfinished task
 done. `cancel ID`, `supersede ID --by 3,4` and `copy ID [--before ID]` manage pending and finished
 work. A supervisor that died leaves its attempt to be settled as paused by the next `run` or TUI

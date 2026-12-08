@@ -53,7 +53,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Goal: Include every task on the final queue page.                   │
 │Acceptance check: All 240 tasks are reachable.                      │
 │Total cost: <cost> (simulated)                                      │
-│Answer: None                                                        │
 │                                                                    │
 │Attempt 1 / 1                                                       │
 │Failed: final row omitted                                           │
@@ -61,6 +60,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │PASS  queue fixture 02                                              │
 │PASS  queue fixture 03                                              │
 │PASS  queue fixture 04                                              │
+│PASS  queue fixture 05                                              │
 │[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
 │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
 │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
@@ -161,10 +161,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Why: Failed: final r│Goal: Include every task on the final queue page.                           │                    │
 ╰────────────────────│Acceptance check: All 240 tasks are reachable.                              │────────────────────╯
 ╭ Activity ──────────│Total cost: <cost> (simulated)                                              │─────[Enter Details]╮
-│• Check failed      │Answer: None                                                                │queue page.         │
-│• Execution stopped │                                                                            │                    │
-│• Stopped for a deci│Attempt 1 / 1                                                               │                    │
-│                    │Failed: final row omitted                                                   │                    │
+│• Check failed      │                                                                            │queue page.         │
+│• Execution stopped │Attempt 1 / 1                                                               │                    │
+│• Stopped for a deci│Failed: final row omitted                                                   │                    │
 │                    │PASS  queue fixture 01                                                      │                    │
 │                    │PASS  queue fixture 02                                                      │                    │
 │                    │PASS  queue fixture 03                                                      │                    │
@@ -177,6 +176,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │PASS  queue fixture 10                                                      │                    │
 │                    │PASS  queue fixture 11                                                      │                    │
 │                    │PASS  queue fixture 12                                                      │                    │
+│                    │PASS  queue fixture 13                                                      │                    │
 │                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
 │                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
 ╰────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │────────────────────╯

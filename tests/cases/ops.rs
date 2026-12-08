@@ -2,10 +2,11 @@
 //! fake `codex` of every other role.
 use super::*;
 
-const SENTENCE: &str = "missing-runtime-tool is not on PATH: install it, then press r to recheck.";
+const SENTENCE: &str =
+    "The remediator could not check missing-runtime-tool: resume when it answers.";
 const OUTAGE: &str = "The provider answered 503 three times; ktask starts a fresh attempt.";
-/// What the remediator itself wrote: the raw text behind the sentence.
-const RAW: &str = "The probe could not use it. The fixture check needs it.";
+/// The fault itself: the raw text behind the sentence.
+const RAW: &str = "remediator transport lost";
 
 const OPS: &str = r#"#!/bin/sh
 prompt=$(cat)
@@ -33,8 +34,11 @@ reply '{"action":"none","sentence":"That is not something ops does."}'
 /// The fixture's `codex`, keeping every prompt it is given and failing the executor while the
 /// provider is down.
 const CODEX: &str = r#"#!/bin/sh
-case "$*" in *"-m execution"*)
- if [ -f "$HOME/provider-is-down" ]; then echo 'upstream connect error: 503' >&2; exit 1; fi;;
+case "$*" in
+ *"-m execution"*)
+  if [ -f "$HOME/provider-is-down" ]; then echo 'upstream connect error: 503' >&2; exit 1; fi;;
+ *"-m remediation"*)
+  if [ -f "$HOME/remediator-is-down" ]; then echo 'remediator transport lost' >&2; exit 1; fi;;
 esac
 tee -a "$HOME/codex-prompts" | "$(dirname "$0")/codex-fixture" "$@"
 "#;
@@ -95,9 +99,10 @@ fn activity(f: &Fixture) -> Result<Vec<String>> {
     Ok(rows.collect::<rusqlite::Result<_>>()?)
 }
 
-/// A task waiting for a tool only the owner can install.
-fn waiting() -> Result<Fixture> {
+/// A task paused on a fault: nothing could check the tool it asked for.
+fn paused() -> Result<Fixture> {
     let f = project("dependency-request")?;
+    mark(&f, "remediator-is-down")?;
     f.add("Wait for a runtime tool")?;
     f.ok(&["run"])?;
     Ok(f)
@@ -143,9 +148,9 @@ fn ops_is_configured_like_any_role_and_starts_on_the_cheapest_model() -> Result 
 
 #[test]
 fn what_needs_the_owner_reads_as_one_sentence_with_the_raw_text_one_flag_away() -> Result {
-    let f = waiting()?;
+    let f = paused()?;
     let task = f.ok(&["show", "1"])?;
-    assert_eq!(task["state"], "needs_dependency", "{task}");
+    assert_eq!(task["state"], "paused", "{task}");
     assert_eq!(task["attempts"][0]["summary"], SENTENCE);
 
     for args in [&["show", "1"][..], &["current"]] {
@@ -320,13 +325,13 @@ fn ops_grants_a_progressing_check_its_one_bounded_raise() -> Result {
 
 #[test]
 fn an_owner_stop_request_is_carried_out_as_ops_and_nothing_else_is() -> Result {
-    let f = waiting()?;
+    let f = paused()?;
     let refused = f
         .process()
         .args(["ops", "Make the result prettier"])
         .output()?;
     assert_eq!(refused.status.code(), Some(4), "{refused:?}");
-    assert_eq!(f.ok(&["show", "1"])?["state"], "needs_dependency");
+    assert_eq!(f.ok(&["show", "1"])?["state"], "paused");
 
     let done = f.ok(&["ops", "Halt this one, please"])?;
     assert_eq!(done["action"], "stop", "{done}");
@@ -390,12 +395,12 @@ fn open_view(t: &mut Terminal, mouse: bool, tab: &str) -> Result {
 
 #[test]
 fn current_and_queue_show_the_sentence_and_ask_ops_stops_the_task() -> Result {
-    terminals(waiting, |t, mouse, wide| {
+    terminals(paused, |t, mouse, wide| {
         let screen = t.screen("summary on Current", |s| s.contains("(ops summary)"))?;
         support::record("OPS SUMMARY ON CURRENT", mouse, &screen);
         press(t, mouse, "! Full text", "!")?;
         let screen = t.screen("full text", |s| {
-            s.contains("Full text · #1") && s.contains("The fixture check")
+            s.contains("Full text · #1") && s.contains("transport lost")
         })?;
         support::record("OPS FULL TEXT", mouse, &screen);
         press(t, mouse, "Close", "\x1b")?;

@@ -18,6 +18,7 @@ mod cycle;
 pub(crate) mod delivery;
 mod dependency;
 mod diagnosis;
+pub(crate) mod escalation;
 pub(crate) mod evidence;
 mod judge;
 mod knowledge;
@@ -47,10 +48,7 @@ pub(crate) mod workspace;
 pub use backoff::wait_for_limit_reset;
 pub(crate) use log::rotate_log;
 pub use queue::{holds_own_work, run};
-pub(crate) use session::continue_pending_session;
-pub(crate) use session::{
-    TerminalLaunch, background_from_terminal, dependency_recheck, terminal_queue_start,
-};
+pub(crate) use session::{TerminalLaunch, background_from_terminal, terminal_queue_start};
 pub use session::{background, background_run, continue_after_intervention, supervisor_alive};
 pub(crate) use turn::provider_invocation;
 
@@ -71,7 +69,6 @@ pub struct Options {
     pub continue_session: bool,
     pub observed_launch: Option<crate::application::session::ObservedLaunch>,
     pub storage_resume: Option<StorageResume>,
-    pub dependency_recheck: Option<crate::application::VersionedTask>,
     /// This run finishes a Restart, already recorded as the owner's one action.
     pub restarted: bool,
     pub(crate) fixture_active_clock: bool,
@@ -116,9 +113,12 @@ enum Outcome {
     DeliveryBlocked(String),
     /// The shared storage budget refused work: the attempt pauses on it.
     StorageBlocked(Box<StorageRefusal>),
+    /// The worker cannot decide something: the remediator reads it before the owner does.
     WorkerQuestion(String),
-    Question(String),
-    Dependency(String),
+    /// Only the owner can decide: the task returns to draft with this question.
+    Question(Box<crate::application::escalation::Escalation>),
+    /// The worker declared a prerequisite: the remediator settles it before the next turn.
+    Dependency,
     /// The task's brief changed under a review or validation turn: the workflow picks the
     /// turn to give again.
     Rebriefed,

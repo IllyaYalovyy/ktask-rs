@@ -39,25 +39,21 @@
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESOLVED IDENTITY SCREEN · 160x38 · keyboard
  project : ! #1 Needs a commit identity
- 1 Current  2 Queue  3 History           ╭ Execution readiness ───────────────────────────────────────────────────────╮                    9 Config  0 Projects
-╭ Workflow ──────────────────────────────│Run blocked · 1 blocker(s)                                                  │────────────────────[g Path]─[o Results]╮
-│Needs dependency · <t> · attempt 1 of 3 │                                                                            │                                        │
-│✓ Setup <t> → – Baseline → ○ Implement →│Project execution setup. Git commit identity is missing. Checkpoints need   │                                        │
-│Why: Project execution setup. Git commit│it. Run git config user.name NAME && git config user.email EMAIL.           │t config user.email EMAIL. Acceptable   │
-│versions: Not versioned · Recheck asks t│Acceptable versions: Not versioned · Recheck asks the remediator to look    │                                        │
-╰────────────────────────────────────────│again                                                                       │────────────────────────────────────────╯
-╭ Activity ──────────────────────────────│BLOCK · registered_tool Project execution setup · baseline: Project         │─────────────────────────[Enter Details]╮
-│• Supervisor yielded this attempt for re│execution setup. Git commit identity is missing. Checkpoints need it. Run   │ified                                   │
-│• Project execution setup. Git commit id│git config user.name NAME && git config user.email EMAIL. Acceptable        │                                        │
-│  it. Run git config user.name NAME && g│versions: Not versioned → Fix the project setup and Recheck, or Stop        │                                        │
-│• Current task attempt recorded         │OK · Execution state                                                        │                                        │
-│• Task created                          │OK · Project checks                                                         │                                        │
-│                                        │OK · Approval                                                               │                                        │
-│                                        │OK · Task                                                                   │                                        │
-│                                        │OK · execution model                                                        │                                        │
-│                                        │OK · review model                                                           │                                        │
-│                                        │OK · validation model                                                       │                                        │
-│                                        │OK · remediation model                                                      │                                        │
+ 1 Current  2 Queue  3 History                                                                                                             9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+│Question for you                        ╭ Execution readiness ───────────────────────────────────────────────────────╮                                        │
+│‖ Setup <t> → – Baseline → ○ Implement →│Question for you · reply to continue                                        │                                        │
+│#1 asks you: Run git config user.name NA│                                                                            │                                        │
+╰────────────────────────────────────────│BLOCK · Execution state: This task asks you: Run git config user.name NAME  │────────────────────────────────────────╯
+╭ Activity ──────────────────────────────│&& git config user.email EMAIL. → w Reply                                   │─────────────────────────[Enter Details]╮
+│• remediator codex/remediation asks: Run│OK · Project checks                                                         │ified                                   │
+│  config user.email EMAIL.              │Ready revision 1 · Revision 2 needs approval                                │                                        │
+│• Asked the owner: Run git config user.n│Draft: Needs a commit identity                                              │                                        │
+│  EMAIL.                                │OK · Task                                                                   │                                        │
+│• registered_tool Project execution setu│OK · execution model                                                        │                                        │
+│  commit identity is missing. Checkpoint│OK · review model                                                           │                                        │
+│• Current task attempt recorded         │OK · validation model                                                       │                                        │
+│• Task created                          │OK · remediation model                                                      │                                        │
 │                                        │OK · Writable workers (execution and repair) · Agent network Off · Codex    │                                        │
 │                                        │OK · Codex CLI                                                              │                                        │
 │                                        │OK · Read-only sandbox                                                      │                                        │
@@ -66,13 +62,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        │OK · Worker ownership                                                       │                                        │
 │                                        │OK · Workspace baseline                                                     │                                        │
 │                                        │                                                                            │                                        │
-│                                        │Queue: waiting · Waiting for dependency: Project execution setup. Git       │                                        │
-│                                        │commit identity is missing. Checkpoints need it. Run git config user.name   │                                        │
-│                                        │NAME && git config user.email EMAIL. Acceptable versions: Not versioned     │                                        │
+│                                        │Queue: waiting · Stopped: every task left asks you a question; #1 asks: Run │                                        │
+│                                        │git config user.name NAME && git config user.email EMAIL.                   │                                        │
+│                                        │                                                                            │                                        │
+│                                        │Your reply is all it needs. Inspection creates no attempt.                  │                                        │
 │                                        │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                                        │
 │                                        │                                                                            │                                        │
-│                                        │[c Checks] [p Pause] [s Stop] [r Recheck] [u Refresh] [Close]               │                                        │
-╰────────────────────────────────────────│                                                                            │────────────────────────────────────────╯
-[r Recheck] [p Pause] [s Stop] [o Results│                                                                            │[? Help] [q Quit] [O Ask ops]
-                                         ╰────────────────────────────────────────────────────────────────────────────╯
+│                                        │[c Checks] [m Models] [w Reply] [p Pause] [u Refresh] [Close]               │                                        │
+│                                        │                                                                            │                                        │
+│                                        │                                                                            │                                        │
+│                                        ╰────────────────────────────────────────────────────────────────────────────╯                                        │
+╰──────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────╯
+[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [S Stats] [? Help] [q Quit]
+
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

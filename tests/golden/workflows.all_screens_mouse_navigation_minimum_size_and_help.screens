@@ -304,10 +304,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Cleanup: Success (mo│F2 selects a text pane; F2 again moves to the next pane.                    │                    │
 │                    │Shift-arrows extend selection; Enter copies; Esc clears.                    │                    │
 │Demo datasets: Large│F7 releases mouse capture for native terminal selection.                    │                    │
-│Configure edits thes│Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │                    │
+│Configure edits thes│Current: r Run / Resume / Retry, p pause, s stop (back to Pending)          │                    │
 │Keyboard remains ava│Current: D mark done, x cancel, R supersede pending, O ask ops              │                    │
 │                    │Current: c models/limits, e edit, b break down; v approve, n reject         │                    │
-│                    │Current: w answer, o results / raw log, u readiness, B stop after completion│                    │
+│                    │Current: w reply, o results / raw log, u readiness, B stop after completion │                    │
 │                    │Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
 │                    │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │                    │
 │                    │Queue: c models/limits, B stop after completion, v approve, n reject        │                    │
@@ -327,10 +327,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  ╭ Keyboard help ─────────────────────────────────────────────────────────────╮9 Config  0 Projects
                      │Shift-arrows extend selection; Enter copies; Esc clears.                    │            [h About]
                      │F7 releases mouse capture for native terminal selection.                    │
-╭ Config ────────────│Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │────────────────────╮
+╭ Config ────────────│Current: r Run / Resume / Retry, p pause, s stop (back to Pending)          │────────────────────╮
 │Mouse: Enabled      │Current: D mark done, x cancel, R supersede pending, O ask ops              │                    │
 │Simulation step dela│Current: c models/limits, e edit, b break down; v approve, n reject         │                    │
-│Planner approval: Au│Current: w answer, o results / raw log, u readiness, B stop after completion│                    │
+│Planner approval: Au│Current: w reply, o results / raw log, u readiness, B stop after completion │                    │
 │Same-task retry: Kee│Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
 │Cleanup: Success (mo│Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │                    │
 │                    │Queue: c models/limits, B stop after completion, v approve, n reject        │                    │

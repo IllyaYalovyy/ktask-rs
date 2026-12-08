@@ -14,6 +14,7 @@ use crate::{
     application::{
         Actor, ActorKind, Definition, Service, VersionedTask,
         delivery::Stage,
+        escalation::Escalation,
         execution::{Run, Step},
         preferences::PlannerApproval,
         progress::REMEDIATOR_TURNS,
@@ -99,14 +100,8 @@ fn remediate_once(
         &evidence,
         false,
     )?;
-    let declines = service.decline_constraints(run.task)?;
-    let declines = if declines.is_empty() {
-        String::new()
-    } else {
-        format!("\nThe owner will not provide these prerequisites:\n{declines}\n")
-    };
     let evidence = format!(
-        "{evidence}{notes}{declines}\nRead/search with '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT]; follow next_offset.\n",
+        "{evidence}{notes}\nRead/search with '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT]; follow next_offset.\n",
         ctx.paths.executable.display()
     );
     let (step, stream, outcome) = remediation_turn(
@@ -157,9 +152,14 @@ fn remediate_once(
         summary.push_str(&format!("\nDeferred: {} ({filed})", finding.title.trim()));
     }
     Ok(match judgment {
-        agent::Judgment::Ask { question, .. } => {
+        agent::Judgment::Ask { question, reason } => {
             service.finish_step(&step, false, &summary)?;
-            Outcome::Question(question)
+            Outcome::Question(Box::new(Escalation::new(
+                "remediator",
+                role_model(run, "remediation"),
+                &reason,
+                &question,
+            )))
         }
         agent::Judgment::Revise { .. } | agent::Judgment::Insert { .. } => {
             service.finish_step(&step, true, &summary)?;
@@ -192,7 +192,7 @@ pub(super) fn read_only_turn(
 }
 
 /// Dependency decisions carry their own fresh evidence and discussion. A broken
-/// provider session must not make subsequent Rechecks fail on the same session.
+/// provider session must not make a later decision fail on the same session.
 pub(super) fn dependency_turn(
     service: &mut Service,
     run: &Run,
@@ -313,9 +313,8 @@ fn evidence(
     turn: i64,
 ) -> Result<(String, String)> {
     let mut evidence = format!(
-        "{}\nRecorded answers for this attempt:\n{}\n{}",
+        "{}\n{}",
         service.attempt_evidence(failed, &ctx.paths.state)?,
-        service.answers(run)?,
         service.failure_decisions(run.task)?,
     );
     let mut notes = String::new();
@@ -333,7 +332,7 @@ fn evidence(
     notes.push_str(&format!(
         "This is remediator turn {turn} of {REMEDIATOR_TURNS} for this task.{}",
         if turn == REMEDIATOR_TURNS {
-            " It is the last: if you can neither accept nor fix the work now, ask the owner one clear question or name the one action they must take."
+            " It is the last: if you can neither accept nor fix the work now, ask the owner one clear question; the task returns to draft with it and later tasks go on."
         } else {
             ""
         }

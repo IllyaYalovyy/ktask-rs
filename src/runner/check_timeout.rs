@@ -75,7 +75,7 @@ pub(super) fn resolve(
         configured_cap.and_then(|cap| extension(ctx, run, timeout, cap))
     };
     let mut context = format!(
-        "{}\n{}\n{}\n{}\nRecorded owner answers:\n{}",
+        "{}\n{}\n{}\n{}",
         progress.context,
         report,
         if unchanged {
@@ -89,7 +89,6 @@ pub(super) fn resolve(
             || "No additional check time is available in this attempt.".into(),
             |limit| format!("The supervisor can raise the effective timeout to at most {limit} ms once for this check in this attempt."),
         ),
-        service.answers(run)?,
     );
     let mut settled = None;
     if max_extension.is_some() {

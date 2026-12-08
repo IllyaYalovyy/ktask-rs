@@ -2,28 +2,28 @@
  project : ! #1 Recover committed prerequisite request
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
-│Needs dependency · <t> · attempt 1 of 3 · stops after this task                                   │
-│✓ Setup <t> → ✗ Baseline <t> → ‖ Repair×2   ? → ○ Implement → ○ Verify → ○ Review → ○ Validate    │
+│Question for you                                                                                  │
+│‖ Setup <t> → ✗ Baseline <t> → ✓ Repair×2   ? → ○ Implement → ○ Verify → ○ Review → ○ Validate    │
 │→ ○ Commit → – Push                                                                               │
-│Why: fixture-rg. The probe could not use it. The fixture check needs it. Make the tool available  │
-│on PATH. Acceptable versions: 1.2.3 or newer · Recheck asks the remediator to look again          │
+│#1 asks you: Make the tool available on PATH.                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Supervisor yielded this attempt for resume    ││Goal: Create result.txt containing verified     │
-│• fixture-rg. The probe could not use it. The   ││Proof: result.txt contains verified             │
-│  fixture check needs it. Make the tool…        ││                                                │
+│• remediator codex/remediation asks: Make the   ││Goal: Create result.txt containing verified     │
+│  tool available on PATH.                       ││Proof: result.txt contains verified             │
+│• Asked the owner: Make the tool available on   ││                                                │
+│  PATH.                                         ││                                                │
+│• Uncommitted changes saved as git stash        ││                                                │
+│  "ktask: task #1 attempt #1"                   ││                                                │
+│• executable fixture-rg: fixture-rg. The probe  ││                                                │
+│  could not use it. The fixture check needs it.…││                                                │
 │• Existing attempt resumed                      ││                                                │
 │• The supervisor stopped unexpectedly; Resume   ││                                                │
 │  continues this attempt                        ││                                                │
 │• The supervisor stopped unexpectedly; Resume   ││                                                │
 │  continues this attempt                        ││                                                │
-│• Entered Baseline                              ││                                                │
-│• Current task attempt recorded                 ││                                                │
-│• Stop after completion set                     ││                                                │
-│• Task created                                  ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│• executable fixture-rg: The supervisor's       ││                                                │
+│  direct check reported the executable missing  ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Recheck] [p Pause] [X Decline] [s Stop] [o Results] [D Mark done] [B Clear stop after] [F8 More]
+[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

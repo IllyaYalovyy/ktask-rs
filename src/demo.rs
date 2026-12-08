@@ -7,7 +7,7 @@ use crate::{
     },
     backend::{Backend, Column, EvidenceAt},
     dialog::{Dialog, DialogKind, Field, InspectBody},
-    forms, mock,
+    discussion_ui, forms, mock,
     presentation::{
         Attempt, Kind, ROLES, RevisionState, Status, Task, TaskAction, badge, duration, money,
         settings_report, task_text::revision_text,
@@ -19,6 +19,8 @@ use std::{
     time::{Duration, Instant},
 };
 
+/// What the fixture task marked `needs_question` asks.
+const QUESTION: &str = "Which export format should be used?";
 const STEP_DELAY: &str = "Step delay (ms)";
 const DATASET: &str = "Demo dataset";
 const CLEANUP: &str = "Cleanup simulation";
@@ -28,6 +30,8 @@ pub(crate) struct DemoWorkspace {
     files: BTreeMap<String, String>,
     next_id: usize,
     tick_ms: u64,
+    /// A test's file that holds the simulation while it exists: from the step it names,
+    /// or at once when it names none.
     tick_hold: Option<PathBuf>,
     review_required: bool,
     cleanup_fail_once: bool,
@@ -93,7 +97,7 @@ impl DemoWorkspace {
         }
         self.last_workspace = Some(id);
         self.queue_running = true;
-        let task = screen.queue.first_mut().expect("current");
+        let task = current_mut(screen).expect("current");
         if resume {
             if let Some(attempt) = task.attempts.last_mut() {
                 attempt.state = Status::Running;
@@ -117,7 +121,9 @@ impl DemoWorkspace {
     }
 
     fn complete_current(&mut self, screen: &mut Screen, result: &str) {
-        let mut task = screen.queue.remove(0);
+        let id = screen.current().expect("current").id;
+        let position = screen.queue.iter().position(|task| task.id == id);
+        let mut task = screen.queue.remove(position.expect("current is queued"));
         let stopped = std::mem::take(&mut task.stop_after_completion);
         if stopped {
             self.queue_running = false;
@@ -165,12 +171,52 @@ impl DemoWorkspace {
         }
     }
 
-    fn answer_form(screen: &Screen) -> Option<Dialog> {
-        let id = screen.current()?.id;
-        Some(forms::answer(
-            id,
-            "Which export format should be used?\nThe answer is saved and the task continues.",
-        ))
+    /// The current task returns to draft with its question; the queue goes on.
+    fn escalate(&mut self, screen: &mut Screen) {
+        let task = current_mut(screen).expect("asking task");
+        let id = task.id;
+        task.needs_question = false;
+        let attempt = task.attempts.last_mut().expect("asking attempt");
+        attempt.state = Status::Pending;
+        attempt.outcome = format!("Asked you: {QUESTION}");
+        attempt.logs.push(format!("QUESTION: {QUESTION}"));
+        let mut draft = task.definition().clone();
+        draft.state = RevisionState::Draft;
+        draft.actor = "AI: remediator".into();
+        task.revise(draft);
+        task.escalation = Some(QUESTION.into());
+        screen.record(format!("#{id} asks you a question · the queue goes on"));
+        screen.reset_current_output();
+        self.continue_queue(screen);
+    }
+
+    fn continue_queue(&mut self, screen: &mut Screen) {
+        if self.queue_running
+            && screen
+                .current()
+                .is_some_and(|t| t.definition().kind.runs_ai() && t.status() == Status::Pending)
+        {
+            self.start_current(screen, false);
+        }
+    }
+
+    /// The reply is all the owner does: the simulated planner makes the task ready.
+    fn reply(&mut self, screen: &mut Screen, dialog: &Dialog, id: usize) -> Result<(), String> {
+        if dialog.get(discussion_ui::MESSAGE).is_empty() {
+            return Err("Write a message first".into());
+        }
+        let task = screen
+            .queue
+            .iter_mut()
+            .find(|task| task.id == id && task.escalation.is_some())
+            .ok_or("This task no longer asks a question")?;
+        let draft = task.revisions.last_mut().expect("question draft");
+        draft.state = RevisionState::Ready;
+        draft.actor = "AI: planner".into();
+        task.escalation = None;
+        screen.record(format!("Reply recorded · the planner made #{id} ready"));
+        self.continue_queue(screen);
+        Ok(())
     }
 
     fn approve_revision(
@@ -557,27 +603,6 @@ impl DemoWorkspace {
         Ok(())
     }
 
-    fn answer(screen: &mut Screen, dialog: &Dialog, id: usize) -> Result<(), String> {
-        let answer = dialog.get(forms::ANSWER);
-        if answer.is_empty() {
-            return Err("An answer is required".into());
-        }
-        let task = screen
-            .queue
-            .first_mut()
-            .filter(|t| t.id == id && t.status() == Status::NeedsInput)
-            .ok_or("Current is not waiting for an answer")?;
-        task.answer = answer.into();
-        if let Some(attempt) = task.attempts.last_mut() {
-            attempt.state = Status::Running;
-            attempt.logs.push(format!("User answer: {}", task.answer));
-            attempt.outcome = "Running".into();
-        }
-        screen.last_tick = Instant::now();
-        screen.record("Answer recorded · current continues");
-        Ok(())
-    }
-
     /// Export or overwrite a virtual file; Ok(false) asks to confirm an overwrite first.
     fn export(&mut self, screen: &mut Screen, dialog: &mut Dialog) -> Result<bool, String> {
         let path = dialog.get(forms::DESTINATION).to_owned();
@@ -751,9 +776,25 @@ impl DemoWorkspace {
         )
     }
 
+    fn held(&self, screen: &Screen) -> bool {
+        let Some(hold) = self.tick_hold.as_ref() else {
+            return false;
+        };
+        let Ok(text) = std::fs::read_to_string(hold) else {
+            return false;
+        };
+        let step = screen
+            .current()
+            .and_then(|task| task.attempts.last())
+            .map(|a| a.step);
+        text.trim()
+            .parse()
+            .map_or(true, |from: usize| step >= Some(from))
+    }
+
     /// One simulation step of the current task.
     fn simulate(&mut self, screen: &mut Screen) -> bool {
-        if let Some(task) = screen.queue.first_mut()
+        if let Some(task) = current_mut(screen)
             && task.waiting_for_limit()
         {
             let attempt = task.attempts.last_mut().expect("waiting attempt");
@@ -764,11 +805,7 @@ impl DemoWorkspace {
             }
             return true;
         }
-        let Some(task) = screen
-            .queue
-            .first_mut()
-            .filter(|t| t.status() == Status::Running)
-        else {
+        let Some(task) = current_mut(screen).filter(|t| t.status() == Status::Running) else {
             return false;
         };
         let attempt = task.attempts.last_mut().expect("running task has attempt");
@@ -793,14 +830,8 @@ impl DemoWorkspace {
             screen.record("Provider rate limit · scheduled resume in 3 seconds (mock)");
             return true;
         }
-        if task.needs_question && task.answer.is_empty() && attempt.step == 2 {
-            attempt.state = Status::NeedsInput;
-            attempt.outcome = "Waiting for answer".into();
-            attempt.question = Some("Which export format should be used?".into());
-            attempt
-                .logs
-                .push("QUESTION: Which export format should be used?".into());
-            screen.record("Current task needs your answer");
+        if task.needs_question && attempt.step == 2 {
+            self.escalate(screen);
             return true;
         }
         attempt.logs.push(
@@ -834,13 +865,6 @@ const STEP_TWO: &str = "Step 2 title";
 impl Backend for DemoWorkspace {
     fn act(&mut self, screen: &mut Screen, action: Action) {
         match action {
-            Action::Run
-                if screen
-                    .current()
-                    .is_some_and(|t| t.status() == Status::NeedsInput) =>
-            {
-                screen.dialog = Self::answer_form(screen);
-            }
             Action::Run => self.start_current(screen, true),
             Action::Approve => {
                 let task = screen.target(action).expect("enabled task");
@@ -866,7 +890,7 @@ impl Backend for DemoWorkspace {
             }
             Action::Pause => {
                 self.queue_running = false;
-                if let Some(task) = screen.queue.first_mut()
+                if let Some(task) = current_mut(screen)
                     && let Some(attempt) = task.attempts.last_mut()
                 {
                     attempt.state = Status::Paused;
@@ -926,7 +950,20 @@ impl Backend for DemoWorkspace {
                     ],
                 )
             }),
-            Action::Answer => Self::answer_form(screen),
+            Action::Reply => screen.asking().map(|task| {
+                Dialog::new(
+                    DialogKind::DiscussionEdit {
+                        task: task.id as i64,
+                        version: 0,
+                        topic: Some(0),
+                    },
+                    &format!("Question: {}", task.definition().title),
+                    &format!(
+                        "AI · remediator\n{QUESTION}\n\nReply here: the planner revises the task from your answer and makes it ready."
+                    ),
+                    vec![Field::text(discussion_ui::MESSAGE, "")],
+                )
+            }),
             Action::Help => Some(forms::help(
                 "All tasks, models, runs, and files are simulated.",
             )),
@@ -1000,7 +1037,7 @@ impl Backend for DemoWorkspace {
                 Self::reject_revision(screen, dialog, task, revision)?;
             }
             DialogKind::Breakdown(id) => self.accept_breakdown(screen, dialog, id)?,
-            DialogKind::Answer(id) => Self::answer(screen, dialog, id)?,
+            DialogKind::DiscussionEdit { task, .. } => self.reply(screen, dialog, task as usize)?,
             DialogKind::Import => {
                 let data = self
                     .files
@@ -1056,7 +1093,6 @@ impl Backend for DemoWorkspace {
             | DialogKind::DeleteProject
             | DialogKind::Inspect { .. } => {}
             DialogKind::Discussion { .. }
-            | DialogKind::DiscussionEdit { .. }
             | DialogKind::QueueReviewPending
             | DialogKind::QueueReview { .. }
             | DialogKind::BreakdownPending
@@ -1091,7 +1127,6 @@ impl Backend for DemoWorkspace {
             | DialogKind::SettingsPreview { .. } => {
                 return Err("Disk operations require SQLite mode".into());
             }
-            DialogKind::DeclineDependency(_) => return Err("No dependency request in demo".into()),
         }
         if screen.current().map(|task| task.id) != previous {
             screen.reset_current_output();
@@ -1134,9 +1169,7 @@ impl Backend for DemoWorkspace {
     }
 
     fn tick(&mut self, screen: &mut Screen) -> bool {
-        if screen.last_tick.elapsed() < Duration::from_millis(self.tick_ms)
-            || self.tick_hold.as_ref().is_some_and(|hold| hold.is_file())
-        {
+        if screen.last_tick.elapsed() < Duration::from_millis(self.tick_ms) || self.held(screen) {
             return false;
         }
         screen.last_tick = Instant::now();
@@ -1192,7 +1225,7 @@ impl Backend for DemoWorkspace {
             return evidence_body(task, attempt, section, step).into();
         }
         let body = format!(
-            "#{} {}\n{} · {}\n\nGoal: {}\nAcceptance check: {}\nTotal cost: {} (simulated)\nAnswer: {}\n\nAttempt {} / {}\n{}\n{}",
+            "#{} {}\n{} · {}\n\nGoal: {}\nAcceptance check: {}\nTotal cost: {} (simulated)\n\nAttempt {} / {}\n{}\n{}",
             task.id,
             task.definition().title,
             task.status().label(),
@@ -1200,11 +1233,6 @@ impl Backend for DemoWorkspace {
             task.definition().goal,
             task.definition().check,
             money(task.cost()),
-            if task.answer.is_empty() {
-                "None"
-            } else {
-                &task.answer
-            },
             if selected.is_some() { attempt + 1 } else { 0 },
             task.attempts.len(),
             selected.map_or("No attempts yet", |a| a.outcome.as_str()),
@@ -1417,12 +1445,11 @@ fn close(screen: &mut Screen, id: usize, status: Status, reason: &str) -> Result
         .position(|t| t.id == id && t.status().allows(action))
         .ok_or_else(|| format!("{} is no longer available for #{id}", action.label()))?;
     let mut task = screen.queue.remove(index);
-    if let Some(attempt) = task.attempts.last_mut().filter(|a| {
-        matches!(
-            a.state,
-            Status::Running | Status::Paused | Status::NeedsInput
-        )
-    }) {
+    if let Some(attempt) = task
+        .attempts
+        .last_mut()
+        .filter(|a| matches!(a.state, Status::Running | Status::Paused))
+    {
         attempt.state = Status::Pending;
         attempt.outcome = format!("Ended: {reason}");
     }
@@ -1433,6 +1460,11 @@ fn close(screen: &mut Screen, id: usize, status: Status, reason: &str) -> Result
     screen.history_catalog.selected = Some(id);
     screen.record(format!("#{id} {} · {reason}", badge(status).to_lowercase()));
     Ok(())
+}
+
+fn current_mut(screen: &mut Screen) -> Option<&mut Task> {
+    let id = screen.current()?.id;
+    screen.queue.iter_mut().find(|task| task.id == id)
 }
 
 fn limit(value: &str) -> Result<u64, String> {

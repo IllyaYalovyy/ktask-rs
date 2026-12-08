@@ -24,32 +24,29 @@ pub(super) fn legacy_orphan_report(report: &str) -> bool {
     )
 }
 
-/// The current task can be admitted by the scheduler, including an answered
-/// question or an attempt parked at a provider limit.
+/// The current task can be admitted by the scheduler, including an attempt parked
+/// at a provider limit.
 pub(super) fn current_can_launch(
     db: &rusqlite::Connection,
     project: i64,
     task: i64,
 ) -> Result<bool> {
     use lifecycle::State;
-    let eligible = db.query_row(
-        "SELECT t.status,t.wait_reason,EXISTS(
-            SELECT 1 FROM questions q JOIN attempts a ON a.id=q.attempt_id
-            WHERE a.task_id=t.id AND q.state='open'
-         ) FROM current_tasks t
-         WHERE t.project_id=?1 AND t.id=?2 AND t.kind IN ('ai','docs') AND t.revision_lifecycle='ready'",
-        params![project, task],
-        |row| {
-            let status: String = row.get(0)?;
-            let wait_reason: Option<String> = row.get(1)?;
-            let has_question: bool = row.get(2)?;
-            Ok(match State::of(&status, wait_reason.as_deref()) {
-                State::Failed | State::NeedsInput => !has_question,
-                State::Running => status == "waiting",
-                state => matches!(state.forward(), Some(Action::Run | Action::Resume)),
-            })
-        },
-    ).optional()?;
+    let eligible = db
+        .query_row(
+            "SELECT status FROM current_tasks
+         WHERE project_id=?1 AND id=?2 AND kind IN ('ai','docs') AND revision_lifecycle='ready'",
+            params![project, task],
+            |row| {
+                let status: String = row.get(0)?;
+                Ok(match State::of(&status) {
+                    State::Failed => true,
+                    State::Running => status == "waiting",
+                    state => matches!(state.forward(), Some(Action::Run | Action::Resume)),
+                })
+            },
+        )
+        .optional()?;
     Ok(eligible.unwrap_or(false))
 }
 
@@ -521,22 +518,17 @@ impl Service {
         Ok(())
     }
     /// A supervisor that died leaves its attempt marked running. Once the caller holds the
-    /// workspace lease (so no supervisor or worker owns it), it becomes Paused unless
-    /// a dependency has independent confirmation. A legacy wait based solely on a worker
-    /// request becomes Paused so Resume can diagnose it without accepting it first.
+    /// workspace lease (so no supervisor or worker owns it), it becomes Paused; Resume
+    /// settles any prerequisite it still needed.
     pub fn settle_orphan(&mut self) -> Result<bool> {
-        let legacy_dependency_wait = self.has_legacy_worker_dependency_wait()?;
         let tx = self
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
         let orphan: Option<(i64, i64)> = tx
             .query_row(
-                "SELECT a.id, a.task_id FROM attempts a WHERE a.project_id=?1
-                 AND (a.state='running' OR (a.state='waiting' AND
-                    (a.wait_reason NOT IN ('question','dependency') OR
-                     (?2 AND a.wait_reason='dependency'))))",
-                params![self.project_id, legacy_dependency_wait],
+                "SELECT id, task_id FROM attempts WHERE project_id=?1 AND state IN ('running','waiting')",
+                [self.project_id],
                 |r| Ok((r.get(0)?, r.get(1)?)),
             )
             .optional()?;
@@ -544,35 +536,7 @@ impl Service {
             return Ok(false);
         };
         let now = now_ms();
-        if let Some(reason) = super::dependency::confirmed_dependency_reason(&tx, attempt)? {
-            let reason = if super::dependency::interrupted_dependency_turn(&tx, attempt)? {
-                format!("{} {reason}", super::dependency::INTERRUPTED_RECHECK)
-            } else {
-                reason
-            };
-            super::dependency::settle_dependency_wait(
-                &tx,
-                self.project_id,
-                attempt,
-                task,
-                now,
-                &reason,
-                true,
-            )?;
-            tx.execute("UPDATE execution_sessions SET state='waiting',reason=?2,updated_at_ms=?3 WHERE project_id=?1 AND state IN ('running','waiting','resume_requested')",params![self.project_id,reason,now])?;
-            tx.commit()?;
-            return Ok(true);
-        }
-        let report = if legacy_dependency_wait {
-            tx.execute(
-                "UPDATE task_requirements SET state='unverified' WHERE attempt_id=?1
-                   AND requested_by_kind='ai' AND necessity IS NULL AND state='waiting'",
-                [attempt],
-            )?;
-            super::dependency::UNVERIFIED_RESUME
-        } else {
-            super::session::ORPHANED
-        };
+        let report = super::session::ORPHANED;
         tx.execute("UPDATE attempts SET state='paused',report=?2,wait_reason=NULL,waiting_since_ms=NULL,resume_at_ms=NULL,observer_handoff='retained',observer_blocker=NULL WHERE id=?1", params![attempt,report])?;
         // active_ms already contains the last supervisor heartbeat. Recovery can
         // record when the pause was discovered, but cannot date the interruption.
@@ -614,22 +578,7 @@ impl Service {
         let reason = labelled(reason, "Stopped", &self.actor);
         let attempt_id = attempt.as_ref().map(|(id, _)| *id);
         end_attempt(&tx, self.project_id, target.id, attempt, now, &reason)?;
-        // A recheck can put a prerequisite discovered in an older attempt back into wait.
-        tx.execute(
-            "DELETE FROM task_requirements WHERE task_id=?1 AND attempt_id IS NOT NULL
-               AND (state='waiting' OR (attempt_id=?2 AND state<>'satisfied'))",
-            params![target.id, attempt_id],
-        )?;
-        tx.execute(
-            "UPDATE task_requirements SET state='unverified',install_tree=NULL
-             WHERE task_id=?1 AND attempt_id IS NULL AND state='waiting'",
-            [target.id],
-        )?;
-        tx.execute("UPDATE ai_sessions SET state='closed' WHERE project_id=?1 AND task_id=?2 AND state='open'", params![self.project_id,target.id])?;
-        tx.execute(
-            "UPDATE tasks SET reset_pending=1, reset_worktree=NULL WHERE id=?1",
-            [target.id],
-        )?;
+        start_over(&tx, self.project_id, target.id, attempt_id)?;
         tx.execute("UPDATE execution_sessions SET state='stopped',reason=?2,updated_at_ms=?3,
             completion_continuation_task=NULL WHERE project_id=?1 AND EXISTS (SELECT 1 FROM current_tasks WHERE project_id=?1 AND id=?4)", params![self.project_id,reason,now,target.id])?;
         super::session::revoke_observer(&tx, self.project_id, Some(target.id))?;
@@ -901,7 +850,7 @@ impl Service {
         base: &str,
         restart_limits: bool,
     ) -> Result<Run> {
-        self.begin_run_for(target, token, Some(base), restart_limits, false)
+        self.begin_run_for(target, token, Some(base), restart_limits)
     }
 
     pub(crate) fn begin_run_for(
@@ -910,21 +859,13 @@ impl Service {
         token: &str,
         base: Option<&str>,
         restart_limits: bool,
-        recheck: bool,
     ) -> Result<Run> {
-        if recheck {
-            self.require_dependency_recheck(target)?;
-        }
         let task = self
             .current_task()?
             .ok_or_else(|| Error::Conflict("Queue is empty".into()))?;
         require(
             task.id == target.id && task.version == target.version,
             "Current task changed before execution",
-        )?;
-        require(
-            task.status != "failed" || self.open_question(task.id)?.is_none(),
-            "Answer the owner question before retrying",
         )?;
         let resume = matches!(task.status.as_str(), "paused" | "waiting");
         let effective =
@@ -951,15 +892,12 @@ impl Service {
         }
         let (attempt, revision, token, active_ms) = if resume {
             let (id, rev, saved, active) = self.db.connection().query_row("SELECT id,revision,execution_token,active_ms FROM attempts WHERE task_id=?1 AND state IN ('paused','waiting')", [task.id], |r| Ok((r.get(0)?,r.get(1)?,r.get::<_,String>(2)?,r.get(3)?)))?;
-            self.db.resume_attempt_for(
-                StartAttempt {
-                    task_id: task.id,
-                    expected_version: task.version,
-                    execution_token: &saved,
-                    now_ms: now_ms(),
-                },
-                recheck,
-            )?;
+            self.db.resume_attempt(StartAttempt {
+                task_id: task.id,
+                expected_version: task.version,
+                execution_token: &saved,
+                now_ms: now_ms(),
+            })?;
             self.clear_resource_pause(id)?;
             // The owner may have committed on top while the attempt was paused; its own
             // change, and so its review, starts at the current HEAD. Delivery keeps its base.
@@ -978,7 +916,6 @@ impl Service {
                 },
                 base,
                 restart_limits,
-                recheck,
                 base.is_none(),
             )?;
             (id, task.definition().number, token.to_owned(), 0)
@@ -1257,21 +1194,21 @@ impl Service {
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let current: Option<(i64, String, Option<String>, Option<i64>)> = tx
+        let current: Option<(i64, String, Option<i64>)> = tx
             .query_row(
-                "SELECT id,status,wait_reason,latest_attempt_id FROM current_tasks
+                "SELECT id,status,latest_attempt_id FROM current_tasks
              WHERE project_id=?1 AND (?2 IS NULL OR (id=?2 AND row_version=?3))",
                 params![
                     self.project_id,
                     target.map(|task| task.id),
                     target.map(|task| task.version)
                 ],
-                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
             )
             .optional()?;
-        let (id, status, wait_reason, latest) = match current {
-            Some((id, status, wait_reason, latest)) => (Some(id), status, wait_reason, latest),
-            None if target.is_none() => (None, String::new(), None, None),
+        let (id, status, latest) = match current {
+            Some((id, status, latest)) => (Some(id), status, latest),
+            None if target.is_none() => (None, String::new(), None),
             None => {
                 return Err(Error::Conflict(
                     "Current task changed; refresh before pausing".into(),
@@ -1303,8 +1240,7 @@ impl Service {
         )?;
         if let Some(((action, _), control_reason)) = control {
             require(
-                lifecycle::State::of(&status, wait_reason.as_deref()) == lifecycle::State::Running
-                    && attempt.is_some(),
+                lifecycle::State::of(&status) == lifecycle::State::Running && attempt.is_some(),
                 "Only a running task can defer a control",
             )?;
             let existing: Option<String> = tx
@@ -1367,12 +1303,6 @@ impl Service {
             params![attempt,pause_cursor], |row| row.get(0))?;
         Ok(paused && self.supervisor_released(attempt)?)
     }
-    pub fn open_question(&self, task: i64) -> Result<Option<(i64, String)>> {
-        Ok(self.db.connection().query_row("SELECT q.id,q.prompt FROM questions q JOIN attempts a ON a.id=q.attempt_id WHERE a.project_id=?1 AND a.task_id=?2 AND q.state='open' ORDER BY q.id DESC LIMIT 1", params![self.project_id,task], |r| Ok((r.get(0)?,r.get(1)?))).optional()?)
-    }
-    /// Park the attempt until the provider accepts work again. A named reset time is
-    /// honoured (plus a minute of margin); otherwise back off 1, 2, 4, then every 8 minutes.
-    /// Limits never fail the task or spend its budget.
     pub fn rate_wait(&mut self, run: &Run, reset_at_ms: Option<i64>) -> Result<()> {
         let tx = self
             .db
@@ -1452,36 +1382,6 @@ impl Service {
             params![run.attempt, run.token],
             |row| row.get(0),
         )?)
-    }
-    pub fn answer(&mut self, target: VersionedTask, answer: &str) -> Result<()> {
-        require(!answer.trim().is_empty(), "An answer is required")?;
-        let tx = self
-            .db
-            .connection_mut()
-            .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        allowed(&tx, self.project_id, target, Action::Answer)?;
-        require(tx.execute("UPDATE questions SET state='answered',answer=?4,answered_by=?5,resolved_at_ms=?6 WHERE state='open' AND attempt_id IN (SELECT latest_attempt_id FROM current_tasks WHERE project_id=?1 AND id=?2 AND row_version=?3)", params![self.project_id,target.id,target.version,answer,self.actor.name,now_ms()])? > 0, "Question changed or task is not current")?;
-        bump(&tx, target, now_ms())?;
-        event(
-            &tx,
-            self.project_id,
-            target.id,
-            now_ms(),
-            "question.answered",
-            "Answer saved; the task continues",
-        )?;
-        interventions::record(
-            &tx,
-            self.project_id,
-            target.id,
-            &self.actor,
-            Intervention::Answer,
-        )?;
-        tx.commit()?;
-        Ok(())
-    }
-    pub fn answers(&self, run: &Run) -> Result<String> {
-        Ok(self.db.connection().prepare("SELECT prompt || char(10) || answer FROM questions WHERE attempt_id=?1 AND state='answered' ORDER BY id")?.query_map([run.attempt], |r| r.get::<_,String>(0))?.collect::<rusqlite::Result<Vec<_>>>()?.join("\n"))
     }
     pub fn start_ai_step(
         &mut self,
@@ -2205,10 +2105,7 @@ impl Service {
         disposition: ObserverStop<'_>,
     ) -> Result<()> {
         require(
-            matches!(
-                state,
-                "succeeded" | "failed" | "interrupted" | "paused" | "waiting"
-            ),
+            matches!(state, "succeeded" | "failed" | "interrupted" | "paused"),
             "Invalid runner result",
         )?;
         let tx = self
@@ -2226,22 +2123,19 @@ impl Service {
         } else {
             state
         };
-        let live = matches!(state, "paused" | "waiting");
+        let live = state == "paused";
         let now = now_ms();
         require(tx.execute(
             "UPDATE attempts SET state=?2,finished_at_ms=?3,outcome=?4,failure_category=?5,report=?6,head_commit=?7,
-                 wait_reason=?8,waiting_since_ms=?9,observer_handoff=?11,observer_blocker=?12
-             WHERE id=?1 AND execution_token=?10 AND state='running'",
-            params![run.attempt,state,(!live).then_some(now),(!live).then_some(report),if live {None} else {category},report,head,(state=="waiting").then_some("question"),(state=="waiting").then_some(now),run.token,disposition.handoff,disposition.blocker],
+                 observer_handoff=?9,observer_blocker=?10
+             WHERE id=?1 AND execution_token=?8 AND state='running'",
+            params![run.attempt,state,(!live).then_some(now),(!live).then_some(report),if live {None} else {category},report,head,run.token,disposition.handoff,disposition.blocker],
         )? == 1, "Attempt is no longer owned by this runner")?;
         close_unfinished(&tx, run.attempt, Some(now), report, "interrupted")?;
         if matches!(state, "failed" | "interrupted") {
             // Claimable delivery ownership is committed with the terminal attempt state.
             // A later prerequisite insertion reroutes it in that same command's transaction.
             tx.execute("UPDATE attempt_delivery SET handoff_target=?2,repair_origin_task=coalesce(repair_origin_task,?2) WHERE attempt_id=?1 AND stage<>?3 AND handoff_claimed_by IS NULL",params![run.attempt,run.task,Stage::Work])?;
-        }
-        if state == "waiting" {
-            tx.execute("INSERT INTO questions(attempt_id,prompt,state,created_at_ms) VALUES (?1,?2,'open',?3)",params![run.attempt,report,now])?;
         }
         if state == "succeeded" {
             super::resource_limits::record_high_water(&tx, run.attempt)?;
@@ -2332,9 +2226,44 @@ fn latest_attempt(tx: &Transaction<'_>, task: i64) -> Result<Option<(i64, String
         .optional()?)
 }
 
-/// End a stopped attempt (paused, or waiting for an answer) without spending any budget;
-/// a finished attempt keeps its record. Open questions and unclaimed delivery work are
-/// retired so nothing carries into the task's next Run.
+/// What Stop and a question to the owner clear so the next attempt starts fresh.
+pub(super) fn start_over(
+    tx: &Transaction<'_>,
+    project: i64,
+    task: i64,
+    attempt: Option<i64>,
+) -> Result<()> {
+    // A prerequisite discovered in an older attempt can still wait.
+    tx.execute(
+        "DELETE FROM task_requirements WHERE task_id=?1 AND attempt_id IS NOT NULL
+           AND (state='waiting' OR (attempt_id=?2 AND state<>'satisfied'))",
+        params![task, attempt],
+    )?;
+    tx.execute(
+        "UPDATE task_requirements SET state='unverified',install_tree=NULL
+         WHERE task_id=?1 AND attempt_id IS NULL AND state='waiting'",
+        [task],
+    )?;
+    tx.execute(
+        "UPDATE ai_sessions SET state='closed' WHERE project_id=?1 AND task_id=?2 AND state='open'",
+        params![project, task],
+    )?;
+    tx.execute(
+        "UPDATE tasks SET reset_pending=1, reset_worktree=NULL WHERE id=?1",
+        [task],
+    )?;
+    Ok(())
+}
+
+/// Keep unclaimed verified delivery work of an ended attempt, but make its successor recheck
+/// it against the current source before publication.
+pub(super) fn hand_over_delivery(tx: &Transaction<'_>, task: i64, attempt: i64) -> Result<()> {
+    tx.execute("UPDATE attempt_delivery SET handoff_target=?2,repair_origin_task=coalesce(repair_origin_task,?2),restart_sync=1 WHERE attempt_id=?1 AND stage<>?3 AND handoff_claimed_by IS NULL", params![attempt,task,Stage::Work])?;
+    Ok(())
+}
+
+/// End a paused attempt without spending any budget; a finished attempt keeps its record.
+/// Unclaimed delivery work is handed on so nothing is lost with the task's next Run.
 fn end_attempt(
     tx: &Transaction<'_>,
     project: i64,
@@ -2351,9 +2280,5 @@ fn end_attempt(
         close_unfinished(tx, attempt, Some(now), reason, "interrupted")?;
         tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'attempt.interrupted','info',?5)", params![project,task,attempt,now,reason])?;
     }
-    tx.execute("UPDATE questions SET state='cancelled',resolved_at_ms=?2 WHERE attempt_id=?1 AND state='open'", params![attempt,now])?;
-    // Keep unclaimed verified delivery work, but make its successor recheck it against the
-    // current source before publication.
-    tx.execute("UPDATE attempt_delivery SET handoff_target=?2,repair_origin_task=coalesce(repair_origin_task,?2),restart_sync=1 WHERE attempt_id=?1 AND stage<>?3 AND handoff_claimed_by IS NULL", params![attempt,task,Stage::Work])?;
-    Ok(())
+    hand_over_delivery(tx, task, attempt)
 }

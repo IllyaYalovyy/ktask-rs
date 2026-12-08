@@ -82,8 +82,8 @@ pub(super) fn summaries(db: &Connection, task: i64) -> Result<Vec<Summary>> {
 }
 
 impl Attempt {
-    /// What the owner has to read about this attempt: why it failed, the fault it stopped
-    /// on, its open question or what it waits for. An owner's own pause is none of these.
+    /// What the owner has to read about this attempt: why it failed or the fault it stopped
+    /// on. An owner's own pause is neither, and a question is already one sentence.
     pub(crate) fn attention(&self) -> Option<&str> {
         let text = match self.state.as_str() {
             "failed" => self.outcome.as_deref(),
@@ -91,11 +91,6 @@ impl Attempt {
                 .report
                 .as_deref()
                 .filter(|report| !report.starts_with("Paused")),
-            "waiting" => self.question.as_deref().or_else(|| {
-                self.report
-                    .as_deref()
-                    .filter(|_| self.wait_reason.as_deref() == Some("dependency"))
-            }),
             _ => None,
         };
         text.map(str::trim).filter(|text| !text.is_empty())
@@ -220,8 +215,9 @@ impl Service {
         Ok(())
     }
 
-    /// One finished call, counted in the project's usage like every model call.
-    pub(crate) fn record_ops_call(&self, call: &Call<'_>) -> Result<()> {
+    /// One finished call of `role` about a task, counted in the project's usage like every
+    /// model call.
+    pub(crate) fn record_task_call(&self, role: &str, call: &Call<'_>) -> Result<()> {
         let now = now_ms();
         let (tokens, cost) = match &call.usage {
             Some((tokens, cost)) => (Some(tokens), *cost),
@@ -229,7 +225,7 @@ impl Service {
         };
         self.db.connection().execute(
             "INSERT INTO model_calls(project_id,task_id,revision,role,provider,model,effort,request_key,state,started_at_ms,finished_at_ms,input_tokens,cache_read_tokens,cache_write_tokens,output_tokens,cost_microusd,error)
-             VALUES (?1,?2,?3,'ops',?4,?5,?6,'ops:' || lower(hex(randomblob(16))),?7,?8,?9,?10,?11,?12,?13,?14,?15)",
+             VALUES (?1,?2,?3,?16,?4,?5,?6,?16 || ':' || lower(hex(randomblob(16))),?7,?8,?9,?10,?11,?12,?13,?14,?15)",
             params![
                 self.project_id,
                 call.task,
@@ -246,6 +242,7 @@ impl Service {
                 tokens.and_then(|t| t.output_tokens),
                 cost,
                 call.error,
+                role,
             ],
         )?;
         Ok(())

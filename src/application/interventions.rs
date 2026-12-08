@@ -25,23 +25,18 @@ stored_names! {
         Supersede => "supersede",
         Copy => "copy",
         Breakdown => "breakdown",
-        Answer => "answer",
         Reply => "reply",
         Require => "require",
-        Recheck => "recheck",
-        DeclineDependency => "decline_dependency",
     }
 }
 
 impl Intervention {
     /// What asking the queue to start means for a task in `state`; None when it runs nothing
-    /// there. A new runner is only admitted to a running or question state as a provider wait
-    /// cut short or an answered question.
-    pub(crate) fn start(state: State, recheck: bool) -> Option<Self> {
+    /// there. A new runner is only admitted to a running state as a provider wait cut short.
+    pub(crate) fn start(state: State) -> Option<Self> {
         match state {
-            _ if recheck => Some(Self::Recheck),
             State::Pending => Some(Self::Run),
-            State::Paused | State::Running | State::NeedsInput => Some(Self::Resume),
+            State::Paused | State::Running => Some(Self::Resume),
             State::Failed => Some(Self::Retry),
             _ => None,
         }
@@ -49,7 +44,7 @@ impl Intervention {
 
     /// Ends the wait although the task's recorded state only changes once work starts.
     fn starts_work(self) -> bool {
-        matches!(self, Self::Run | Self::Resume | Self::Retry | Self::Recheck)
+        matches!(self, Self::Run | Self::Resume | Self::Retry)
     }
 }
 
@@ -129,28 +124,33 @@ pub(super) fn drop_wait(db: &Connection, task: i64) -> Result<()> {
     Ok(())
 }
 
-/// Whether the task cannot go on without the owner. A draft, Human work and a storage
-/// reserve hold work up only while their task is current.
+/// Whether the task cannot go on without the owner. A question waits until the owner replies;
+/// any other draft, Human work and a storage reserve hold work up only while their task is
+/// current.
 fn needs_owner(db: &Connection, project: i64, task: i64) -> Result<bool> {
     let facts = db
         .query_row(
-            "SELECT status,wait_reason,kind,
-                 EXISTS(SELECT 1 FROM questions WHERE attempt_id=t.latest_attempt_id AND state='open'),
-                 EXISTS(SELECT 1 FROM launch_storage_pauses WHERE task_id=t.id)
-             FROM task_details t WHERE project_id=?1 AND id=?2",
+            &format!(
+                "SELECT status,kind,
+                     escalation IS NOT NULL,
+                     {replied},
+                     EXISTS(SELECT 1 FROM launch_storage_pauses WHERE task_id=t.id)
+                 FROM task_details t WHERE project_id=?1 AND id=?2",
+                replied = super::escalation::OWNER_REPLIED,
+            ),
             params![project, task],
             |row| {
                 Ok((
                     row.get::<_, String>(0)?,
-                    row.get::<_, Option<String>>(1)?,
-                    row.get::<_, String>(2)?,
+                    row.get::<_, String>(1)?,
+                    row.get::<_, bool>(2)?,
                     row.get::<_, bool>(3)?,
                     row.get::<_, bool>(4)?,
                 ))
             },
         )
         .optional()?;
-    let Some((status, wait, kind, question, storage)) = facts else {
+    let Some((status, kind, escalated, replied, storage)) = facts else {
         return Ok(false);
     };
     let current = || -> Result<bool> {
@@ -163,9 +163,9 @@ fn needs_owner(db: &Connection, project: i64, task: i64) -> Result<bool> {
             .optional()?;
         Ok(id == Some(task))
     };
-    Ok(match State::of(&status, wait.as_deref()) {
-        State::NeedsDependency | State::Paused | State::Failed => true,
-        State::NeedsInput => question,
+    Ok(match State::of(&status) {
+        State::Paused | State::Failed => true,
+        State::NeedsApproval if escalated => !replied,
         State::NeedsApproval => current()?,
         State::Pending => (kind == "human" || storage) && current()?,
         State::Running | State::Done | State::Cancelled | State::Superseded => false,

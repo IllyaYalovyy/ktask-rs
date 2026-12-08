@@ -497,7 +497,7 @@ fn configuration_stale_writes_pinned_revisions_and_scope() -> Result {
         if state != "running" {
             if state == "waiting" {
                 let task = a.task(id)?.unwrap();
-                a.begin_run(
+                let resumed = a.begin_run(
                     ktask_rs_mk3::application::VersionedTask {
                         id,
                         version: task.version,
@@ -506,8 +506,10 @@ fn configuration_stale_writes_pinned_revisions_and_scope() -> Result {
                     "base",
                     false,
                 )?;
+                a.rate_wait(&resumed, None)?;
+            } else {
+                a.finish_run(&run, state, None, "test state", None)?;
             }
-            a.finish_run(&run, state, None, "test state", None)?;
         }
         assert!(
             b.save_check(&checks, &check)

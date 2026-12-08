@@ -13,7 +13,7 @@ use std::{
 };
 
 /// Rows that belong to an attempt and carry no project of their own.
-const BY_ATTEMPT: [&str; 18] = [
+const BY_ATTEMPT: [&str; 17] = [
     "direction_calls",
     "resource_breaches",
     "resource_pauses",
@@ -25,7 +25,6 @@ const BY_ATTEMPT: [&str; 18] = [
     "attempt_progress",
     "lens_review_findings",
     "lens_reviews",
-    "questions",
     // Before its usage counters: deleting output updates them.
     "attempt_output",
     "attempt_output_usage",
@@ -36,7 +35,8 @@ const BY_ATTEMPT: [&str; 18] = [
     "artifact_reservations",
 ];
 /// Rows that belong to a task and carry no project of their own.
-const BY_TASK: [&str; 11] = [
+const BY_TASK: [&str; 12] = [
+    "escalations",
     "task_briefs",
     "owner_interventions",
     "owner_waits",

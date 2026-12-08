@@ -42,72 +42,33 @@ mod repair_summaries;
 mod repeat_checks;
 
 #[test]
-fn provider_denial_waits_until_the_executable_is_accessible_to_the_worker() -> Result {
-    for mouse in [false, true] {
-        let f = Fixture::new()?;
-        f.provider("dependency-request")?;
-        f.add("Use a worker-denied tool")?;
-        let forbidden = f.scratch.path().join("outside-worker-roots");
-        fs::create_dir_all(&forbidden)?;
-        // Present on the supervisor's PATH, yet unusable under the worker's restrictions.
-        let tool = f.scratch.path().join("bin/missing-runtime-tool");
-        support::write_executable(
-            &tool,
-            format!(
-                "#!/bin/sh\nset -e\nprintf used > '{}/used'\necho 'runtime-tool 1.2.3'\n",
-                forbidden.display()
-            ),
-        )?;
-        let run = f.process().args(["run"]).output()?;
-        assert!(
-            run.status.success(),
-            "{}",
-            String::from_utf8_lossy(&run.stderr)
-        );
-        let waiting = f.ok(&["current"])?;
-        assert_eq!(waiting["state"], "needs_dependency", "{waiting}");
-        let attempt = waiting["attempts"][0]["id"].clone();
-        let observed = |f: &Fixture| -> Result<(String, String)> {
-            Ok(f.db()?.connection().query_row(
-                "SELECT state,observed FROM task_requirements WHERE task_id=1",
-                [],
-                |r| Ok((r.get(0)?, r.get(1)?)),
-            )?)
-        };
-        assert!(observed(&f)?.1.starts_with("PROVIDER_DENIED|"));
-        let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, 110, 32)?;
-        terminal.screen("provider denial wait", |s| s.contains(" : ! #1 "))?;
-        press(&mut terminal, mouse, "r Recheck", "r")?;
-        terminal.screen("provider denial retained after recheck", |s| {
-            s.contains("Worker access is still denied") && s.contains("Dependency recheck started")
-        })?;
-        press(&mut terminal, mouse, "u Readiness", "u")?;
-        let waiting = terminal.screen("recheck details", |s| {
-            s.contains("Execution readiness")
-                && s.contains("Observed: FAILED: --version")
-                && s.contains("exited 1:")
-        })?;
-        crate::support::record("provider denial wait", mouse, &waiting);
-        press(&mut terminal, mouse, "Close", "\x1b")?;
-        terminal.screen("back to dependency wait", |s| {
-            !s.contains("Execution readiness")
-        })?;
-        let (state, denial) = observed(&f)?;
-        assert_eq!(state, "waiting");
-        assert!(denial.starts_with("PROVIDER_DENIED|Worker access is still denied"));
-        assert!(denial.contains("Read-only file system"), "{denial}");
-        support::write_executable(&tool, b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n")?;
-        press(&mut terminal, mouse, "r Recheck", "r")?;
-        let paused = terminal.screen("provider access repaired", |s| {
-            support::finished(s) && s.contains("Queue complete")
-        })?;
-        crate::support::record("provider denial repaired", mouse, &paused);
-        terminal.send("q")?;
-        terminal.finish()?;
-        assert_eq!(observed(&f)?.0, "satisfied");
-        assert!(!forbidden.join("used").exists());
-        assert_eq!(f.ok(&["show", "1"])?["attempts"][0]["id"], attempt);
-    }
+fn provider_denial_is_asked_about_until_the_worker_can_use_the_executable() -> Result {
+    let f = Fixture::new()?;
+    f.provider("dependency-request")?;
+    f.add("Use a worker-denied tool")?;
+    let forbidden = f.scratch.path().join("outside-worker-roots");
+    fs::create_dir_all(&forbidden)?;
+    // Present on the supervisor's PATH, yet unusable under the worker's restrictions.
+    let tool = f.scratch.path().join("bin/missing-runtime-tool");
+    support::write_executable(
+        &tool,
+        format!(
+            "#!/bin/sh\nset -e\nprintf used > '{}/used'\necho 'runtime-tool 1.2.3'\n",
+            forbidden.display()
+        ),
+    )?;
+    f.ok(&["run"])?;
+    f.question(1)?;
+    let message = f.question_topic(1)?["messages"][0].to_string();
+    assert!(
+        message.contains("Worker access is still denied"),
+        "{message}"
+    );
+    assert!(!forbidden.join("used").exists());
+    support::write_executable(&tool, b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n")?;
+    f.reply(1, "The worker can use the tool now")?;
+    let done = f.wait_task_state("done")?;
+    assert!(!forbidden.join("used").exists(), "{done}");
     Ok(())
 }
 
@@ -180,8 +141,7 @@ fn unrelated_dependency_is_dismissed_and_the_same_attempt_finishes() -> Result {
         "The fixture plugin version 7 starts",
     ])?;
     f.ok(&["run"])?;
-    let waiting = f.ok(&["show", "2"])?;
-    assert_eq!(waiting["state"], "needs_dependency", "{waiting}");
+    f.question(2)?;
     let prompt = fs::read_to_string(f.scratch.path().join("prompt-remediation"))?;
     assert!(prompt.contains("Earlier independent decisions for this exact tool"));
     assert!(prompt.contains("Verify a local text file without Android"));
@@ -234,10 +194,14 @@ fn an_unchecked_legacy_worker_dependency_is_verified_on_resume() -> Result {
          FROM attempts WHERE id=?1",
         [run.attempt],
     )?;
+            // What the storage upgrade makes of an earlier dependency wait.
             db.connection().execute(
-        "UPDATE attempts SET state='waiting',wait_reason='dependency',waiting_since_ms=started_at_ms WHERE id=?1",
-        [run.attempt],
-    )?;
+                "UPDATE attempts SET state='paused',report=?2 WHERE id=?1",
+                rusqlite::params![
+                    run.attempt,
+                    "The owner wait moved to the task discussion; Resume continues this attempt"
+                ],
+            )?;
             drop(db);
             fs::write(
                 f.scratch.path().join("dependency-requested"),
@@ -316,7 +280,7 @@ fn an_available_dependency_does_not_create_an_external_wait() -> Result {
 }
 
 #[test]
-fn worker_dependency_callback_waits_and_recheck_resumes_same_attempt() -> Result {
+fn a_worker_dependency_asks_and_the_reply_runs_the_task_again() -> Result {
     let f = Fixture::new()?;
     f.provider("dependency-request")?;
     f.add("Resume after missing tool")?;
@@ -326,16 +290,14 @@ fn worker_dependency_callback_waits_and_recheck_resumes_same_attempt() -> Result
         "{}",
         String::from_utf8_lossy(&first.stderr)
     );
-    assert!(String::from_utf8_lossy(&first.stdout).contains("Waiting for dependency"));
-    let waiting = f.ok(&["current"])?;
-    assert_eq!(waiting["state"], "needs_dependency");
-    assert_eq!(waiting["attempts"].as_array().unwrap().len(), 1);
-    let attempt = waiting["attempts"][0]["id"].as_i64().unwrap();
-    assert_eq!(waiting["attempts"][0]["wait_reason"], "dependency");
-    assert_eq!(waiting["attempts_used"], 0);
-    let db = f.db()?;
+    assert_eq!(f.question(1)?, "Make the tool available on PATH.");
+    let asked = f.ok(&["show", "1"])?;
+    assert_eq!(asked["attempts"].as_array().unwrap().len(), 1);
+    assert_eq!(asked["attempts"][0]["state"], "interrupted");
+    assert_eq!(asked["attempts_used"], 0);
+    let attempt = asked["attempts"][0]["id"].as_i64().unwrap();
     assert_eq!(
-        db.connection().query_row(
+        f.db()?.connection().query_row(
             "SELECT step.state, call.state FROM attempt_steps step
              JOIN model_calls call ON call.step_id=step.id
              WHERE step.attempt_id=?1 AND step.role='execution'",
@@ -344,13 +306,7 @@ fn worker_dependency_callback_waits_and_recheck_resumes_same_attempt() -> Result
         )?,
         ("interrupted".into(), "interrupted".into()),
     );
-    drop(db);
-    let mut stale = Service::find(f.db()?, &f.root)?.ok_or("fixture project missing")?;
-    assert!(!stale.settle_orphan()?);
-    assert_eq!(
-        stale.current_task()?.unwrap().state(),
-        ktask_rs_mk3::application::lifecycle::State::NeedsDependency
-    );
+    // The ended attempt accepts no further request, and its work is saved as Stop saves it.
     let replay = ktask_rs_mk3::application::dependency::Requirement {
         kind: "executable".into(),
         item: "missing-runtime-tool".into(),
@@ -361,295 +317,46 @@ fn worker_dependency_callback_waits_and_recheck_resumes_same_attempt() -> Result
         stage: "execution".into(),
         reproduction: "fixture tool: command not found".into(),
     };
+    let mut stale = Service::find(f.db()?, &f.root)?.ok_or("fixture project missing")?;
     assert!(
         stale
             .request_live_requirement(1, attempt, "wrong", &replay)
             .is_err()
     );
     drop(stale);
-    assert!(f.root.join("partial.txt").exists());
+    assert!(!f.root.join("partial.txt").exists());
+    assert!(
+        f.git(&["stash", "list"])?
+            .contains("ktask: task #1 attempt #1")
+    );
     assert!(
         !f.scratch
             .path()
             .join("dependency-natural-completion")
             .exists()
     );
-    let calls_before = fs::read_to_string(f.scratch.path().join("provider-invocations"))?;
-    let restart = f.process().args(["run"]).output()?;
-    assert!(
-        restart.status.success(),
-        "{}",
-        String::from_utf8_lossy(&restart.stderr)
-    );
-    assert_eq!(f.ok(&["current"])?["attempts"][0]["id"], attempt);
+    // Running again starts no provider: the queue holds only the question.
+    let calls = fs::read_to_string(f.scratch.path().join("provider-invocations"))?;
+    let again = f.process().args(["run"]).output()?;
+    assert!(again.status.success());
+    assert!(String::from_utf8_lossy(&again.stdout).contains("asks you"));
     assert_eq!(
         fs::read_to_string(f.scratch.path().join("provider-invocations"))?,
-        calls_before
+        calls
     );
-    f.recheck("needs_dependency")?;
-    let tool = f.scratch.path().join("bin/missing-runtime-tool");
-    support::write_executable(&tool, b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n")?;
-    f.recheck("done")?;
-    let done = f.ok(&["show", "1"])?;
-    assert_eq!(done["status"], "succeeded");
-    assert_eq!(done["attempts"].as_array().unwrap().len(), 1);
-    assert_eq!(done["attempts"][0]["id"], attempt);
-    Ok(())
-}
-
-const RETRO_REQUIREMENT: &str = "rust-std for x86_64-pc-windows-gnu";
-const RETRO_REASON: &str = "This project only targets Linux.";
-
-fn retro_work_dependency_wait(f: &Fixture) -> Result<(i64, String)> {
-    f.provider("dependency-request")?;
-    f.add("Build RetroWork for Linux")?;
-    f.ok(&["run"])?;
-    let waiting = f.ok(&["current"])?;
-    assert_eq!(waiting["state"], "needs_dependency");
-    let attempt = waiting["attempts"][0]["id"].as_i64().unwrap();
-    let id = waiting["dependencies"][0]["id"].as_i64().unwrap();
-    // Replay a confirmed row and its events from the earlier schema, including the
-    // unrelated probe result that was presented for the Windows Rust target.
-    let db = f.db()?;
-    db.connection().execute(
-        "UPDATE task_requirements SET kind='sdk_component',item=?2,required_version=NULL,version_reason=NULL,
-            reproduction='Rust target standard library unavailable',
-            necessity_reason='The Windows target was confirmed as necessary',
-            observed='MISSING: set ANDROID_SDK_ROOT or ANDROID_HOME to an installed SDK'
-         WHERE id=?1 AND necessity='confirmed'",
-        rusqlite::params![id, RETRO_REQUIREMENT],
+    support::write_executable(
+        &f.scratch.path().join("bin/missing-runtime-tool"),
+        b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n",
     )?;
-    db.connection().execute(
-        "UPDATE events SET message='sdk_component ' || ?2 || ': ' || CASE kind
-            WHEN 'dependency.owner_action' THEN 'The Windows target was confirmed as necessary'
-            ELSE 'Rust target standard library unavailable' END
-         WHERE attempt_id=?1 AND kind IN ('dependency.requested','dependency.owner_action','attempt.waiting')",
-        rusqlite::params![attempt, RETRO_REQUIREMENT],
-    )?;
-    Ok((attempt, id.to_string()))
-}
-
-fn finished_declined_attempt(f: &Fixture, attempt: i64) -> Result<Value> {
-    let task = support::eventually("declined dependency attempt finishes", || {
-        let task = f.ok(&["show", "1"])?;
-        Ok((task["status"] == "succeeded").then_some(task))
-    })?;
-    assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
-    assert_eq!(task["attempts"][0]["id"], attempt);
-    f.guardian_finished()?;
-    Ok(task)
-}
-
-#[test]
-fn sdk_dependency_decline_resumes_the_same_attempt_and_records_the_actor() -> Result {
-    let f = Fixture::new()?;
-    let (attempt, id) = retro_work_dependency_wait(&f)?;
-    let waiting = f.ok(&["current"])?;
-    let observed = waiting["dependencies"][0]["observed"].as_str().unwrap();
-    assert!(observed.contains("ANDROID_SDK_ROOT"));
-    let explanation = waiting["explanation"].as_str().unwrap();
-    assert!(explanation.contains("sdk_component") && explanation.contains("has no local probe"));
-    assert!(!explanation.contains("executable on PATH"));
-    let help = f.process().args(["edit", "--help"]).output()?;
-    let help = String::from_utf8(help.stdout)?;
-    assert!(help.contains("Needs dependency to Pending before editing"));
-    let edit = f
-        .process()
-        .args(["edit", "1", "--title", "Edit while waiting"])
-        .output()?;
-    assert_eq!(edit.status.code(), Some(4));
-
-    f.provider("normal")?;
-    let receipt = f.ok(&[
-        "--actor-kind",
-        "ai",
-        "--actor",
-        "fixture-agent",
-        "dependency-decline",
-        "1",
-        "--requirement",
-        &id,
-        "--reason",
-        RETRO_REASON,
-    ])?;
-    assert_eq!(receipt["action"], "dependency_declined");
-    assert_eq!(receipt["decline"]["actor_kind"], "ai");
-    assert_eq!(receipt["decline"]["actor"], "fixture-agent");
-    assert_eq!(receipt["decline"]["reason"], RETRO_REASON);
-    assert!(receipt.get("continuation_error").is_none(), "{receipt}");
-    let task = finished_declined_attempt(&f, attempt)?;
-    assert_eq!(task["revisions"].as_array().unwrap().len(), 1);
-    assert_eq!(task["dependencies"][0]["decline"], receipt["decline"]);
-    assert_eq!(task["dependencies"][0]["necessity"], "dismissed");
-    let history = task["dependency_history"].as_array().unwrap();
-    let feed = f.ok(&["events", "--after", "0"])?;
-    let events = feed["events"].as_array().unwrap();
-    for (kind, detail) in [
-        ("dependency.requested", RETRO_REQUIREMENT),
-        ("dependency.owner_action", "confirmed as necessary"),
-        ("dependency.declined", "declined by ai fixture-agent"),
-    ] {
-        let entry = history.iter().find(|e| e["kind"] == kind).unwrap();
-        assert_eq!(entry["attempt_id"], attempt);
-        assert!(
-            entry["message"].as_str().unwrap().contains(detail),
-            "{entry}"
-        );
-        assert!(events.iter().any(|event| event["id"] == entry["id"]));
-    }
-    assert_eq!(
-        events
-            .iter()
-            .filter(|e| e["kind"] == "attempt.waiting")
-            .count(),
-        1
-    );
-    assert!(
-        events
-            .iter()
-            .any(|e| e["kind"] == "attempt.resumed" && e["attempt_id"] == attempt)
-    );
-    let prompt = fs::read_to_string(f.scratch.path().join("prompt-execution"))?;
-    assert!(prompt.contains("The owner will not provide"));
-    assert!(prompt.contains(&format!("{RETRO_REQUIREMENT}: {RETRO_REASON}")));
+    assert_eq!(f.reply(1, "The tool is installed now")?["ready"], true);
+    let done = f.wait_task_state("done")?;
+    assert_eq!(done["attempts"].as_array().unwrap().len(), 2);
+    assert_eq!(done["revisions"].as_array().unwrap().len(), 3, "{done}");
     Ok(())
 }
 
 #[test]
-fn changed_dependency_request_after_interrupted_decline_routes_repeat_to_remediator() -> Result {
-    let f = Fixture::new()?;
-    f.provider("dependency-request")?;
-    f.add("Continue without the missing runtime tool")?;
-    f.ok(&["run"])?;
-    let waiting = f.ok(&["current"])?;
-    assert_eq!(waiting["state"], "needs_dependency");
-    let attempt = waiting["attempts"][0]["id"].as_i64().unwrap();
-    let id = waiting["dependencies"][0]["id"].as_i64().unwrap();
-    let mut service = Service::find(f.db()?, &f.root)?.ok_or("fixture project missing")?;
-    let current = service.current_task()?.unwrap();
-    let target = VersionedTask {
-        id: current.id,
-        version: current.version,
-    };
-    // Interrupt between committing the owner's decision and launching the continuation.
-    let reason = "Use the runtime already available in the project.";
-    service.decline_dependency(target, id, reason)?;
-    assert!(service.decline_dependency(target, id, reason).is_err());
-    assert_eq!(
-        service.execution_session()?.unwrap().state,
-        "resume_requested"
-    );
-    drop(service);
-    assert_eq!(f.ok(&["current"])?["state"], "paused");
-    f.provider("repeat-declined-dependency")?;
-    f.ok(&["run"])?;
-    let task = finished_declined_attempt(&f, attempt)?;
-    assert_eq!(task["dependencies"].as_array().unwrap().len(), 1);
-    assert_eq!(task["dependencies"][0]["id"], id);
-    assert_eq!(
-        task["dependencies"][0]["requirement"],
-        waiting["dependencies"][0]["requirement"]
-    );
-    let history = task["dependency_history"].as_array().unwrap();
-    assert_eq!(
-        history
-            .iter()
-            .filter(|e| e["kind"] == "dependency.declined")
-            .count(),
-        1
-    );
-    assert_eq!(
-        history
-            .iter()
-            .filter(|e| e["kind"] == "dependency.repeated")
-            .count(),
-        1
-    );
-    let events = f.ok(&["events", "--after", "0"])?;
-    assert_eq!(
-        events["events"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .filter(|e| e["kind"] == "attempt.waiting")
-            .count(),
-        1
-    );
-    let prompt = fs::read_to_string(f.scratch.path().join("prompt-judge"))?;
-    assert!(
-        prompt.contains("The worker requested a declined dependency"),
-        "{prompt}"
-    );
-    assert!(prompt.contains(&format!(
-        "executable missing-runtime-tool was declined: {reason}"
-    )));
-    Ok(())
-}
-
-fn wait_for_two_declared_dependencies(f: &Fixture) -> Result {
-    f.add("Continue without either optional tool")?;
-    for item in ["fixture-tool-one", "fixture-tool-two"] {
-        f.ok(&[
-            "require",
-            "1",
-            "--kind",
-            "executable",
-            "--item",
-            item,
-            "--scope",
-            "task",
-            "--stage",
-            "execution",
-            "--reproduction",
-            "Tool is unavailable",
-        ])?;
-    }
-    f.ok(&["run"])?;
-    Ok(())
-}
-
-#[test]
-fn declining_one_declared_dependency_keeps_the_other_waiting() -> Result {
-    let f = Fixture::new()?;
-    wait_for_two_declared_dependencies(&f)?;
-    for (id, reason, state) in [
-        ("1", "Use the existing command", "needs_dependency"),
-        ("2", "Use the existing libraries", "done"),
-    ] {
-        let receipt = f.ok(&[
-            "dependency-decline",
-            "1",
-            "--requirement",
-            id,
-            "--reason",
-            reason,
-        ])?;
-        assert!(receipt.get("continuation_error").is_none(), "{receipt}");
-        let current = f.wait_task_state(state)?;
-        assert_eq!(current["state"], state);
-        assert_eq!(current["attempts"].as_array().unwrap().len(), 1);
-        {
-            let output = f.process().args(["show", "1"]).output()?;
-            assert!(output.status.success(), "{output:?}");
-            let stdout = String::from_utf8(output.stdout)?;
-            let line = stdout
-                .lines()
-                .find(|line| line.starts_with(&format!("Dependency #{id}:")))
-                .ok_or_else(|| format!("missing declined dependency in {stdout}"))?;
-            assert!(
-                line.contains(&format!("· declined ({reason}) · MISSING:")),
-                "{line}"
-            );
-        }
-    }
-    let prompt = fs::read_to_string(f.scratch.path().join("prompt-execution"))?;
-    assert!(prompt.contains("fixture-tool-one: Use the existing command"));
-    assert!(prompt.contains("fixture-tool-two: Use the existing libraries"));
-    Ok(())
-}
-
-#[test]
-fn unsupported_dependency_kinds_are_dismissed_before_waiting_and_on_legacy_recheck() -> Result {
+fn unsupported_dependency_kinds_are_dismissed_before_asking() -> Result {
     for kind in ["sdk_component", "registered_tool"] {
         let f = Fixture::new()?;
         f.provider("unsupported-dependency")?;
@@ -664,7 +371,7 @@ fn unsupported_dependency_kinds_are_dismissed_before_waiting_and_on_legacy_reche
                 .as_array()
                 .unwrap()
                 .iter()
-                .any(|e| e["kind"] == "attempt.waiting")
+                .any(|e| e["kind"] == "task.escalated")
         );
         let history = task["dependency_history"].as_array().unwrap();
         let entry = history
@@ -682,150 +389,43 @@ fn unsupported_dependency_kinds_are_dismissed_before_waiting_and_on_legacy_reche
             format!("{kind} fixture-component: no supported local probe")
         );
     }
-    let f = Fixture::new()?;
-    retro_work_dependency_wait(&f)?;
-    f.provider("relax-exact-dependency")?;
-    let task = f.recheck("done")?;
-    let requirement = &task["dependencies"][0];
-    assert_eq!(
-        requirement["observed"],
-        format!("sdk_component {RETRO_REQUIREMENT}: no supported local probe")
-    );
-    assert_eq!(requirement["necessity"], "dismissed");
+    Ok(())
+}
+
+/// An attempt paused with its worker's prerequisite still undecided: the remediator's turn
+/// failed, which asks the owner nothing. The tool is then recorded as satisfied.
+fn paused_dependency_attempt(f: &Fixture) -> Result {
+    let failure = f.scratch.path().join("fail-dependency-turn");
+    fs::write(&failure, "")?;
+    let first = f.process().args(["run"]).output()?;
     assert!(
-        requirement["necessity_reason"]
-            .as_str()
-            .unwrap()
-            .contains("do not justify")
+        first.status.success(),
+        "{}",
+        String::from_utf8_lossy(&first.stderr)
     );
-    Ok(())
+    fs::remove_file(failure)?;
+    let paused = f.ok(&["show", "1"])?;
+    assert_eq!(paused["state"], "paused", "{paused}");
+    assert!(paused["escalation"].is_null(), "{paused}");
+    support::write_executable(
+        &f.scratch.path().join("bin/missing-runtime-tool"),
+        b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n",
+    )?;
+    fixture_satisfy_and_pause(f)
 }
 
 #[test]
-fn decline_dependency_by_keyboard_and_mouse_at_both_sizes() -> Result {
-    let f = Fixture::new()?;
-    let (attempt, id) = retro_work_dependency_wait(&f)?;
-    f.provider("normal")?;
-    let sdk_wait = f.scratch.snapshot()?;
-    for (width, height) in [(100, 28), (140, 45)] {
-        for mouse in [false, true] {
-            sdk_wait.restore()?;
-            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
-            let waiting = t.screen("SDK wait shows the kind and Decline", |s| {
-                s.contains(" : ! #1 ")
-                    && s.contains("[X Decline]")
-                    && s.contains("sdk_component")
-                    && !s.contains("executable on PATH")
-            })?;
-            support::record("SDK dependency wait", mouse, &waiting);
-            press(&mut t, mouse, "X Decline", "X")?;
-            let form = t.screen("Decline dependency form", |s| {
-                s.contains("Decline dependency")
-                    && s.contains(&format!(
-                        "Dependency #{id} sdk_component {RETRO_REQUIREMENT}"
-                    ))
-                    && s.contains("Reason")
-                    && s.contains("[Apply]")
-            })?;
-            support::record("Decline dependency form", mouse, &form);
-            press(&mut t, mouse, "Apply", "\x13")?;
-            let missing = t.screen("Decline requires a reason", |s| {
-                s.contains("Decline reason is required")
-            })?;
-            support::record("Decline requires a reason", mouse, &missing);
-            t.send(RETRO_REASON)?;
-            press(&mut t, mouse, "Apply", "\x13")?;
-            let completed = t.screen("Same attempt completed without the SDK", |s| {
-                support::finished(s)
-                    && s.contains("Queue complete")
-                    && !s.contains("Decline dependency")
-            })?;
-            support::record("Dependency declined and task complete", mouse, &completed);
-            let task = finished_declined_attempt(&f, attempt)?;
-            assert_eq!(task["dependencies"][0]["decline"]["reason"], RETRO_REASON);
-            t.send("q")?;
-            t.finish()?;
-        }
-    }
-    Ok(())
-}
-
-#[test]
-fn decline_form_selects_the_dependency_by_its_own_id() -> Result {
-    for (width, height) in [(100, 28), (140, 45)] {
-        for mouse in [false, true] {
-            let f = Fixture::new()?;
-            wait_for_two_declared_dependencies(&f)?;
-            f.db()?.connection().execute(
-                "UPDATE task_requirements SET state='waiting',observed='MISSING: fixture-tool-two' WHERE id=2", [],
-            )?;
-            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
-            t.screen("Task #1 waits for both dependencies", |s| {
-                s.contains(" : ! #1 ") && s.contains("[X Decline]")
-            })?;
-            press(&mut t, mouse, "X Decline", "X")?;
-            let form = t.screen("First dependency is selected", |s| {
-                s.contains("< Dependency #1 executable fixture-tool-one >")
-            })?;
-            support::record("Decline form with two dependencies", mouse, &form);
-            press(
-                &mut t,
-                mouse,
-                "Dependency #1 executable fixture-tool-one",
-                " ",
-            )?;
-            let second = t.screen("Dependency #2 is selected on task #1", |s| {
-                s.contains("< Dependency #2 executable fixture-tool-two >")
-            })?;
-            support::record("Second dependency selected for decline", mouse, &second);
-            press(&mut t, mouse, "Reason", "\t")?;
-            t.send("Use the existing libraries")?;
-            press(&mut t, mouse, "Apply", "\x13")?;
-            t.screen("Only the chosen dependency is declined", |s| {
-                s.contains("Dependency declined") && s.contains(" : ! #1 ")
-            })?;
-            let task = f.ok(&["current"])?;
-            assert_eq!(task["id"], 1);
-            assert_eq!(task["dependencies"][0]["state"], "waiting");
-            assert!(task["dependencies"][0]["decline"].is_null());
-            assert_eq!(task["dependencies"][1]["id"], 2);
-            assert_eq!(
-                task["dependencies"][1]["decline"]["reason"],
-                "Use the existing libraries"
-            );
-            t.send("q")?;
-            t.finish()?;
-        }
-    }
-    Ok(())
-}
-
-#[test]
-fn satisfied_requirements_allow_failed_rate_wait_and_answered_question_continuations() -> Result {
-    for continuation in ["failed", "rate_limit", "answered_question"] {
+fn satisfied_requirements_allow_failed_and_rate_wait_continuations() -> Result {
+    for continuation in ["failed", "rate_limit"] {
         let f = Fixture::new()?;
         f.provider("dependency-request")?;
         f.add("Continue after verified prerequisite")?;
-        let first = f.process().args(["run"]).output()?;
-        assert!(
-            first.status.success(),
-            "{continuation}: {}",
-            String::from_utf8_lossy(&first.stderr)
-        );
-        let tool = f.scratch.path().join("bin/missing-runtime-tool");
-        support::write_executable(&tool, b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n")?;
-        fixture_satisfy_and_pause(&f)?;
+        paused_dependency_attempt(&f)?;
         let db = f.db()?;
-        match continuation {
-            "failed" => {
-                db.connection().execute("UPDATE attempts SET state='failed',finished_at_ms=started_at_ms,outcome='fixture failure',failure_category='protocol' WHERE task_id=1", [])?;
-            }
-            "rate_limit" => {
-                db.connection().execute("UPDATE attempts SET state='waiting',wait_reason='rate_limit',waiting_since_ms=started_at_ms,resume_at_ms=started_at_ms WHERE task_id=1", [])?;
-            }
-            _ => {
-                db.connection().execute("UPDATE attempts SET state='waiting',wait_reason='question',waiting_since_ms=started_at_ms WHERE task_id=1", [])?;
-            }
+        if continuation == "failed" {
+            db.connection().execute("UPDATE attempts SET state='failed',finished_at_ms=started_at_ms,outcome='fixture failure',failure_category='protocol' WHERE task_id=1", [])?;
+        } else {
+            db.connection().execute("UPDATE attempts SET state='waiting',wait_reason='rate_limit',waiting_since_ms=started_at_ms,resume_at_ms=started_at_ms WHERE task_id=1", [])?;
         }
         drop(db);
         let resumed = f.process().args(["run"]).output()?;
@@ -880,8 +480,8 @@ fn a_concurrent_declaration_cannot_replace_a_requirement_being_diagnosed() -> Re
     assert!(!result.status.success());
     fs::remove_file(hold)?;
     assert!(supervisor.0.wait()?.success());
+    f.question(1)?;
     let waiting = f.ok(&["current"])?;
-    assert_eq!(waiting["state"], "needs_dependency");
     assert_eq!(waiting["dependencies"].as_array().unwrap().len(), 1);
     assert_eq!(
         waiting["dependencies"][0]["requirement"]["item"],
@@ -896,8 +496,8 @@ fn launch_diagnoses_a_declared_tool_before_the_executor_is_started() -> Result {
     f.add("Use a declared local tool")?;
     declare_blocker(&f, "executable", "admission-tool", "project")?;
     f.ok(&["run"])?;
+    f.question(1)?;
     let waiting = f.ok(&["current"])?;
-    assert_eq!(waiting["state"], "needs_dependency");
     assert_eq!(waiting["attempts"].as_array().unwrap().len(), 1);
     assert!(
         waiting["dependencies"][0]["observed"]
@@ -913,8 +513,9 @@ fn launch_diagnoses_a_declared_tool_before_the_executor_is_started() -> Result {
         &f.scratch.path().join("bin/admission-tool"),
         b"#!/bin/sh\necho 'admission-tool 1.2.3'\n",
     )?;
-    let done = f.recheck("done")?;
-    assert_eq!(done["attempts"][0]["id"], waiting["attempts"][0]["id"]);
+    f.reply(1, "Installed")?;
+    let done = f.wait_task_state("done")?;
+    assert_eq!(done["attempts"].as_array().unwrap().len(), 2);
     Ok(())
 }
 
@@ -924,9 +525,8 @@ fn launch_observes_a_replaced_version_and_the_remediator_accepts_it() -> Result 
     let f = Fixture::new()?;
     f.provider("dependency-request")?;
     f.add("Resume after local tool replacement")?;
-    f.ok(&["run"])?;
+    paused_dependency_attempt(&f)?;
     let attempt = f.ok(&["current"])?["attempts"][0]["id"].clone();
-    fixture_satisfy_and_pause(&f)?;
     support::write_executable(
         &f.scratch.path().join("bin/missing-runtime-tool"),
         b"#!/bin/sh\necho 'runtime-tool 9.9.9'\n",
@@ -944,26 +544,19 @@ fn launch_observes_a_replaced_version_and_the_remediator_accepts_it() -> Result 
 
 fn fixture_satisfy_and_pause(f: &Fixture) -> Result {
     f.db()?.connection().execute_batch(
-        "UPDATE task_requirements SET state='satisfied',observed='OK: runtime-tool 1.2.3';
+        "UPDATE task_requirements SET state='satisfied',necessity='confirmed',observed='OK: runtime-tool 1.2.3';
          UPDATE attempts SET state='paused',wait_reason=NULL,waiting_since_ms=NULL WHERE task_id=1;",
     )?;
     Ok(())
 }
 
 #[test]
-fn failed_retry_waits_for_a_changed_tool_without_rewriting_the_failed_attempt() -> Result {
+fn failed_retry_asks_about_a_changed_tool_without_rewriting_the_failed_attempt() -> Result {
     let f = Fixture::new()?;
     f.provider("dependency-request")?;
     f.add("Retry after a failed attempt")?;
-    let first = f.process().args(["run"]).output()?;
-    assert!(
-        first.status.success(),
-        "{}",
-        String::from_utf8_lossy(&first.stderr)
-    );
+    paused_dependency_attempt(&f)?;
     let tool = f.scratch.path().join("bin/missing-runtime-tool");
-    support::write_executable(&tool, b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n")?;
-    fixture_satisfy_and_pause(&f)?;
     f.db()?.connection().execute("UPDATE attempts SET state='failed',finished_at_ms=started_at_ms,outcome='fixture failure',failure_category='protocol' WHERE task_id=1", [])?;
     fs::remove_file(&tool)?;
     let retry = f.process().args(["run"]).output()?;
@@ -972,15 +565,15 @@ fn failed_retry_waits_for_a_changed_tool_without_rewriting_the_failed_attempt() 
         "{}",
         String::from_utf8_lossy(&retry.stderr)
     );
-    let waiting = f.ok(&["current"])?;
-    assert_eq!(waiting["state"], "needs_dependency");
-    assert_eq!(waiting["attempts"].as_array().unwrap().len(), 2);
-    assert_eq!(waiting["attempts"][0]["state"], "failed");
+    f.question(1)?;
+    let asked = f.ok(&["current"])?;
+    assert_eq!(asked["attempts"].as_array().unwrap().len(), 2);
+    assert_eq!(asked["attempts"][0]["state"], "failed");
+    assert_eq!(asked["attempts"][1]["state"], "interrupted");
     support::write_executable(&tool, b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n")?;
-    f.recheck("done")?;
-    let done = f.ok(&["show", "1"])?;
-    assert_eq!(done["status"], "succeeded");
-    assert_eq!(done["attempts"].as_array().unwrap().len(), 2);
+    f.reply(1, "Restored")?;
+    let done = f.wait_task_state("done")?;
+    assert_eq!(done["attempts"].as_array().unwrap().len(), 3);
     assert_eq!(done["attempts"][0]["state"], "failed");
     Ok(())
 }
@@ -1026,7 +619,7 @@ fn compound_check_does_not_confirm_its_optional_first_executable() -> Result {
 }
 
 #[test]
-fn unknown_baseline_tool_discovery_waits_without_spending_repair_round() -> Result {
+fn unknown_baseline_tool_discovery_asks_without_spending_repair_round() -> Result {
     let f = Fixture::new()?;
     f.provider("dependency-baseline")?;
     f.add("Baseline needs ripgrep")?;
@@ -1038,10 +631,9 @@ fn unknown_baseline_tool_discovery_waits_without_spending_repair_round() -> Resu
         "{}",
         String::from_utf8_lossy(&run.stderr)
     );
+    f.question(1)?;
     let current = f.ok(&["current"])?;
-    assert_eq!(current["state"], "needs_dependency");
     assert_eq!(current["attempts"].as_array().unwrap().len(), 1);
-    assert_eq!(current["attempts"][0]["wait_reason"], "dependency");
     assert_eq!(current["attempts_used"], 0);
     let db = f.db()?;
     let (round, context): (i64, String) = db.connection().query_row(
@@ -1054,25 +646,25 @@ fn unknown_baseline_tool_discovery_waits_without_spending_repair_round() -> Resu
         context.contains("fixture-rg: not found")
             || context.contains("fixture-rg: command not found")
     );
-    assert_eq!(
-        current["dependencies"][0]["requirement"]["item"],
-        "fixture-rg"
-    );
     drop(db);
+    assert!(
+        f.question_topic(1)?["messages"][0]["body"]
+            .as_str()
+            .unwrap()
+            .contains("fixture-rg")
+    );
     support::write_executable(
         &f.scratch.path().join("bin/fixture-rg"),
         b"#!/bin/sh\necho 'ripgrep 14.1.1'\n",
     )?;
-    f.recheck("done")?;
-    let done = f.ok(&["show", "1"])?;
-    assert_eq!(done["status"], "succeeded");
-    assert_eq!(done["attempts"].as_array().unwrap().len(), 1);
-    assert_eq!(done["attempts"][0]["id"], current["attempts"][0]["id"]);
+    f.reply(1, "ripgrep is installed")?;
+    let done = f.wait_task_state("done")?;
+    assert_eq!(done["attempts"].as_array().unwrap().len(), 2);
     Ok(())
 }
 
 #[test]
-fn duplicate_live_callback_and_supervisor_crash_restore_dependency_wait() -> Result {
+fn duplicate_live_callback_and_supervisor_crash_ask_once() -> Result {
     use nix::{
         sys::signal::{Signal, kill},
         unistd::Pid,
@@ -1080,8 +672,6 @@ fn duplicate_live_callback_and_supervisor_crash_restore_dependency_wait() -> Res
     let f = Fixture::with_observer()?;
     f.provider("dependency-crash")?;
     f.add("Recover committed prerequisite request")?;
-    f.add("Later task must stay queued")?;
-    f.ok(&["stop-after", "1"])?;
     f.ok(&["check-set", "build", "--command", "fixture-rg --version"])?;
     f.ok(&["init", "--check-before-task", "on"])?;
     let mut supervisor = Running(
@@ -1129,92 +719,55 @@ fn duplicate_live_callback_and_supervisor_crash_restore_dependency_wait() -> Res
             .open(f.root.join(".git/ktask-worker.lock"))?;
         Ok(lease.try_lock().ok().map(|_| ()))
     })?;
-    let first_calls = fs::read_to_string(f.scratch.path().join("provider-invocations"))?;
     let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 28)?;
-    let restored = terminal.screen("crash-restored dependency Current", |s| {
-        s.contains(" : ! #1 ") && s.contains("[r Recheck]")
+    let restored = terminal.screen("crash-restored dependency question", |s| {
+        s.contains(" : ! #1 ") && s.contains("#1 asks you:") && s.contains("[w Reply]")
     })?;
     crate::support::record("dependency crash restored", false, &restored);
     terminal.send("q")?;
     terminal.finish()?;
-    f.wait_task_state("needs_dependency")?;
-    let recovery = f.process().args(["run"]).output()?;
-    assert!(
-        recovery.status.success(),
-        "{}",
-        String::from_utf8_lossy(&recovery.stderr)
-    );
+    f.question(1)?;
     let current = f.ok(&["current"])?;
-    assert_eq!(current["state"], "needs_dependency", "{current}");
-    assert_eq!(current["id"], 1);
-    assert!(
-        f.ok(&["show", "2"])?["attempts"]
-            .as_array()
-            .unwrap()
-            .is_empty()
-    );
     assert_eq!(current["attempts"].as_array().unwrap().len(), 1);
-    assert_eq!(current["attempts"][0]["wait_reason"], "dependency");
     assert_eq!(current["attempts_used"], 0);
     let db = f.db()?;
-    assert_eq!(
-        db.connection().query_row(
-            "SELECT count(*) FROM task_requirements WHERE task_id=1",
-            [],
-            |r| r.get::<_, i64>(0)
-        )?,
-        1
-    );
-    assert_eq!(
-        db.connection().query_row(
-            "SELECT requested_by_kind FROM task_requirements WHERE task_id=1",
-            [],
-            |r| r.get::<_, String>(0)
-        )?,
-        "ai"
-    );
-    assert_eq!(
-        db.connection().query_row(
+    for (query, expected) in [
+        (
+            "SELECT count(*) FROM events WHERE kind='dependency.requested'",
+            1,
+        ),
+        ("SELECT count(*) FROM escalations", 1),
+        (
             "SELECT repair_round FROM attempt_progress WHERE attempt_id=1",
-            [],
-            |r| r.get::<_, i64>(0)
-        )?,
-        0
-    );
+            0,
+        ),
+    ] {
+        assert_eq!(
+            db.connection()
+                .query_row(query, [], |r| r.get::<_, i64>(0))?,
+            expected,
+            "{query}"
+        );
+    }
     assert_eq!(db.connection().query_row(
         "SELECT session_id FROM attempt_steps WHERE attempt_id=1 AND role='execution' ORDER BY ordinal DESC LIMIT 1",
         [],
         |r| r.get::<_, Option<i64>>(0)
     )?, Some(session));
     drop(db);
-    let repeated = f.process().args(["run"]).output()?;
-    assert!(repeated.status.success());
-    assert_eq!(
-        fs::read_to_string(f.scratch.path().join("provider-invocations"))?,
-        format!("{first_calls}remediation\n")
-    );
-    assert_eq!(
-        f.db()?.connection().query_row(
-            "SELECT count(*) FROM events WHERE task_id=1 AND kind='attempt.waiting'",
-            [],
-            |r| r.get::<_, i64>(0)
-        )?,
-        1
-    );
     support::write_executable(
         &f.scratch.path().join("bin/fixture-rg"),
         b"#!/bin/sh\necho 'ripgrep 14.1.1'\n",
     )?;
-    f.recheck("done")?;
-    let done = f.ok(&["show", "1"])?;
-    assert_eq!(done["status"], "succeeded");
-    assert_eq!(done["attempts"].as_array().unwrap().len(), 1);
+    f.reply(1, "ripgrep is installed")?;
+    let done = f.wait_task_state("done")?;
+    assert_eq!(done["attempts"].as_array().unwrap().len(), 2);
+    f.shutdown()?;
     Ok(())
 }
 
 #[test]
-
-fn dependency_wait_rechecks_and_resumes_same_attempt_in_real_terminal() -> Result {
+fn a_dependency_question_is_answered_in_current_and_the_task_runs_again() -> Result {
     let f = Fixture::new()?;
     f.provider("dependency-with-owner-update")?;
     let setup = f.root.join("ktask-dependencies.json");
@@ -1229,104 +782,75 @@ fn dependency_wait_rechecks_and_resumes_same_attempt_in_real_terminal() -> Resul
     f.git(&["add", "ktask-dependencies.json", "setup-runtime"])?;
     f.git(&["commit", "-qm", "Record owner setup instructions"])?;
     f.add("Resume dependency in Current")?;
+    f.planner()?;
     f.ok(&["run"])?;
-    let waiting = f.ok(&["current"])?;
-    assert_eq!(waiting["state"], "needs_dependency");
-    let explanation = waiting["explanation"].as_str().unwrap();
+    assert_eq!(f.question(1)?, "Run ./setup-runtime.");
     assert!(
-        explanation.contains("Missing from PATH. The fixture check needs it. Run ./setup-runtime.")
+        fs::read_to_string(f.scratch.path().join("version-without-reason"))?
+            .contains("Drop the version or give the reason")
     );
-    assert!(explanation.contains("Recheck asks the remediator to look again"));
-    assert_eq!(f.ok(&["show", "1"])?["explanation"], explanation);
-    let attempt = waiting["attempts"][0]["id"].clone();
-    let missing = f.scratch.snapshot()?;
+    let message = f.question_topic(1)?["messages"][0].clone();
+    assert_eq!(message["author_kind"], "ai", "{message}");
+    for text in [
+        "Missing from PATH. The fixture check needs it.",
+        "1.2.3 or newer",
+        "Question: Run ./setup-runtime.",
+    ] {
+        assert!(
+            message["body"].as_str().unwrap().contains(text),
+            "{message}"
+        );
+    }
+    support::write_executable(
+        &f.scratch.path().join("bin/missing-runtime-tool"),
+        b"#!/bin/sh\necho 'runtime-tool 2.0.0'\n",
+    )?;
+    let asked = f.scratch.snapshot()?;
     // Each terminal below gets an instance observer, as an owner's would.
     f.scratch.release_observer();
     for (cols, rows) in [(70, 22), (100, 28)] {
         for mouse in [false, true] {
-            missing.restore()?;
+            asked.restore()?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
-            let wait = t.screen("dependency Current wait", |s| {
-                s.contains("Needs dependency")
-                    && s.contains("Run ./setup-runtime.")
-                    && s.contains("Recheck asks the remediator to look again")
-                    && s.contains("Version ≥1.2.3")
-                    && s.contains("tool API in version 1.2.3")
+            let question = t.screen("the question in Current", |s| {
+                s.contains(" : ! #1 ")
+                    && s.contains("Question for you")
+                    && s.contains("#1 asks you: Run ./setup-runtime.")
+                    && s.contains("[w Reply]")
+                    && !s.contains("[v Approve]")
             })?;
-            support::record("dependency live wait", mouse, &wait);
-            press(&mut t, mouse, "Enter Details", "\r")?;
-            let details = t.screen("dependency version reason in Details", |s| {
-                s.contains("Prerequisites")
-                    && s.contains("The fixture requires")
-                    && s.contains("in version 1.2.3")
+            support::record("dependency question", mouse, &question);
+            press(&mut t, mouse, "w Reply", "w")?;
+            let form = t.screen("the reply form shows the question", |s| {
+                s.contains("Question: Run ./setup-runtime.")
+                    && s.contains("Reply here: the planner revises")
+                    && s.contains("[Save]")
             })?;
-            support::record("dependency version reason in Details", mouse, &details);
-            press(&mut t, mouse, "Close", "\x1b")?;
-            t.screen("Details closes before Recheck", |s| {
-                !s.contains("Task details / attempts") && s.contains("Version ≥1.2.3")
-            })?;
-            assert!(
-                fs::read_to_string(f.scratch.path().join("version-without-reason"))?
-                    .contains("Drop the version or give the reason")
-            );
-            assert_eq!(waiting["dependencies"].as_array().unwrap().len(), 1);
-
-            press(&mut t, mouse, "r Recheck", "r")?;
-            let still_waiting = t.screen("recheck still needs setup", |s| {
-                s.contains("Needs dependency")
-                    && s.contains("Run ./setup-runtime.")
-                    && s.contains("Dependency recheck started")
-            })?;
-            support::record(
-                "dependency still missing after recheck",
-                mouse,
-                &still_waiting,
-            );
-            f.wait_task_state("needs_dependency")?;
-
-            f.ok(&[
-                "discussion",
-                "1",
-                "topic",
-                "Setup update",
-                "I installed a newer version, use it",
-            ])?;
-            support::write_executable(
-                &f.scratch.path().join("bin/missing-runtime-tool"),
-                b"#!/bin/sh\necho 'runtime-tool 2.0.0'\n",
-            )?;
-            let hold = f.scratch.path().join("hold-dependency-turn");
+            support::record("dependency reply form", mouse, &form);
+            let hold = f.scratch.path().join("hold-planner");
             fs::write(&hold, "")?;
-            press(&mut t, mouse, "r Recheck", "r")?;
-            let rechecking = t.screen("remediator rechecking setup", |s| {
-                s.contains("Running ·")
-                    && s.contains("× Implement")
-                    && s.contains("▶ Repair")
-                    && s.contains("Dependency recheck started")
+            t.send("I installed a newer version, use it")?;
+            press(&mut t, mouse, "Save", "\x13")?;
+            t.screen("the reply is posted", |s| {
+                s.contains("Task #1 · Discussion") && s.contains("I installed a newer version")
             })?;
-            support::record("dependency rechecking", mouse, &rechecking);
+            press(&mut t, mouse, "Close", "\x1b")?;
             fs::remove_file(hold)?;
-            let done_screen = t.screen("dependency resumed completion", |s| {
+            let done = t.screen("the reply ran the task again", |s| {
                 support::finished(s) && s.contains("Queue complete")
             })?;
-            support::record("dependency live complete", mouse, &done_screen);
+            support::record("dependency question answered", mouse, &done);
             t.send("q")?;
             t.finish()?;
             let done = f.wait_task_state("done")?;
-            assert_eq!(done["attempts"].as_array().unwrap().len(), 1);
-            assert_eq!(done["attempts"][0]["id"], attempt);
-            assert_eq!(
-                done["dependencies"][0]["observed"],
-                "OK: runtime-tool 2.0.0"
-            );
-            let prompt = fs::read_to_string(f.scratch.path().join("prompt-remediation"))?;
-            assert!(prompt.contains("I installed a newer version, use it"));
-            assert!(prompt.contains("Current probe output: OK: runtime-tool 2.0.0"));
-            let discussion = f.ok(&["discussion", "1"])?.to_string();
-            assert!(
-                discussion.contains("I used your discussion update"),
-                "{discussion}"
-            );
+            assert_eq!(done["attempts"].as_array().unwrap().len(), 2);
+            // The unmet request went with the question; the next attempt asks again if it must.
+            assert_eq!(done["dependencies"], serde_json::json!([]));
+            f.assert_revised_from_reply(1)?;
+            for role in ["prompt-planner", "prompt-execution"] {
+                let prompt = fs::read_to_string(f.scratch.path().join(role))?;
+                assert!(prompt.contains("I installed a newer version, use it"));
+            }
             assert!(!f.root.join("setup-ran").exists());
             f.shutdown()?;
         }
@@ -1363,7 +887,7 @@ fn dependency_remediator_relaxes_an_unjustified_owner_pin() -> Result {
 }
 
 #[test]
-fn legacy_dependency_version_can_be_dropped_on_recheck() -> Result {
+fn legacy_dependency_version_can_be_dropped_after_a_reply() -> Result {
     let f = Fixture::new()?;
     f.provider("drop-legacy-version")?;
     f.add("Use a runtime with an old version requirement")?;
@@ -1374,8 +898,8 @@ fn legacy_dependency_version_can_be_dropped_on_recheck() -> Result {
                  'The project invokes legacy-runtime','human','owner','unverified',0);",
     )?;
     f.ok(&["run"])?;
+    f.question(1)?;
     let waiting = f.ok(&["current"])?;
-    assert_eq!(waiting["state"], "needs_dependency");
     assert_eq!(
         waiting["dependencies"][0]["requirement"]["version_bound"],
         "minimum"
@@ -1389,8 +913,8 @@ fn legacy_dependency_version_can_be_dropped_on_recheck() -> Result {
         &f.scratch.path().join("bin/legacy-runtime"),
         b"#!/bin/sh\necho 'legacy-runtime 6.0.0'\n",
     )?;
-    let done = f.recheck("done")?;
-    assert_eq!(done["attempts"][0]["id"], waiting["attempts"][0]["id"]);
+    f.reply(1, "Installed")?;
+    let done = f.wait_task_state("done")?;
     assert_eq!(done["dependencies"][0]["version_dropped"], true);
     assert_eq!(
         done["dependencies"][0]["observed"],
@@ -1443,7 +967,7 @@ chmod +x .tools/runtime
 }
 
 #[test]
-fn dependency_install_cannot_enter_the_checkpoint_after_recheck_or_interruption() -> Result {
+fn dependency_install_cannot_enter_the_checkpoint_even_when_interrupted() -> Result {
     for interrupted in [false, true] {
         let f = Fixture::new()?;
         f.provider("install-project-dependency")?;
@@ -1485,35 +1009,20 @@ fn dependency_install_cannot_enter_the_checkpoint_after_recheck_or_interruption(
         } else {
             f.ok(&["run"])?;
         }
-        let waiting = f.wait_task_state("needs_dependency")?;
-        if !interrupted {
-            let explanation = waiting["explanation"].as_str().unwrap();
-            assert!(explanation.contains(".tools/runtime"), "{waiting}");
-            assert!(explanation.contains("Git-ignored location"), "{waiting}");
-        }
-        f.provider("normal")?;
-        let still_waiting = f.recheck("needs_dependency")?;
-        let explanation = still_waiting["explanation"].as_str().unwrap();
-        assert!(explanation.contains(".tools/runtime"), "{still_waiting}");
-        assert!(
-            explanation.contains("Git-ignored location"),
-            "{still_waiting}"
-        );
-        assert!(
-            still_waiting["dependencies"][0]["observed"]
-                .as_str()
-                .unwrap()
-                .starts_with("OK:"),
-            "{still_waiting}"
-        );
-        assert_eq!(
-            waiting["attempts"][0]["id"],
-            still_waiting["attempts"][0]["id"]
-        );
+        f.question(1)?;
+        let message = f.question_topic(1)?["messages"][0]["body"].to_string();
+        assert!(message.contains(".tools/runtime"), "{message}");
+        assert!(message.contains("Git-ignored location"), "{message}");
+        // The question leaves a clean tree: what the install wrote is in the stash.
+        assert!(!runtime.exists());
+        assert!(!f.git(&["show", "stash@{0}^3:.tools/runtime"])?.is_empty());
         assert!(!f.root.join("result.txt").exists());
         fs::write(f.root.join(".git/info/exclude"), ".tools/\n")?;
-        let done = f.recheck("done")?;
-        assert_eq!(waiting["attempts"][0]["id"], done["attempts"][0]["id"]);
+        fs::create_dir_all(f.root.join(".tools"))?;
+        support::write_executable(&runtime, b"#!/bin/sh\necho 2.0.0\n")?;
+        f.provider("normal")?;
+        f.reply(1, "I installed it in the ignored folder")?;
+        f.wait_task_state("done")?;
         assert!(runtime.exists());
         assert_eq!(
             f.git(&["ls-tree", "-r", "--name-only", "HEAD", "--", ".tools"])?
@@ -1526,45 +1035,7 @@ fn dependency_install_cannot_enter_the_checkpoint_after_recheck_or_interruption(
 }
 
 #[test]
-fn a_fresh_dependency_recheck_respects_an_in_progress_git_operation() -> Result {
-    let f = Fixture::new()?;
-    f.add("Recheck a persisted requirement without an attempt")?;
-    declare_blocker(&f, "executable", "fixture-runtime", "host")?;
-    f.db()?.connection().execute(
-        "UPDATE task_requirements SET state='waiting' WHERE task_id=1",
-        [],
-    )?;
-    let rebase = f.root.join(".git/rebase-merge");
-    fs::create_dir(&rebase)?;
-    let owner_file = f.root.join("owner-only.txt");
-    fs::write(&owner_file, "Owner work\n")?;
-    let output = f.process().args(["dependency-recheck", "1"]).output()?;
-    let error = String::from_utf8_lossy(&output.stderr);
-    assert!(!output.status.success(), "{output:?}");
-    assert!(
-        error.contains("A Git operation is already in progress"),
-        "{error}"
-    );
-    let waiting = f.wait_task_state("needs_dependency")?;
-    assert!(waiting["attempts"].as_array().unwrap().is_empty());
-    assert!(!f.scratch.path().join("provider-invocations").exists());
-    assert_eq!(fs::read_to_string(&owner_file)?, "Owner work\n");
-    fs::remove_dir(rebase)?;
-    support::write_executable(
-        &f.scratch.path().join("bin/fixture-runtime"),
-        b"#!/bin/sh\necho 2.0.0\n",
-    )?;
-    assert_eq!(f.recheck("done")?["attempts"].as_array().unwrap().len(), 1);
-    assert_eq!(fs::read_to_string(owner_file)?, "Owner work\n");
-    assert!(
-        f.git(&["ls-tree", "HEAD", "--", "owner-only.txt"])?
-            .is_empty()
-    );
-    Ok(())
-}
-
-#[test]
-fn dependency_remediator_asks_the_owner_once_and_can_retry_after_provider_failure() -> Result {
+fn dependency_remediator_asks_the_owner_but_not_about_its_provider() -> Result {
     let f = Fixture::new()?;
     f.provider("ask-host-dependency")?;
     f.add("Run the license check")?;
@@ -1587,90 +1058,52 @@ fn dependency_remediator_asks_the_owner_once_and_can_retry_after_provider_failur
         "The license check uses the 0.7 report format",
     ])?;
     f.ok(&["run"])?;
-    let waiting = f.ok(&["current"])?;
-    let attempt = waiting["attempts"][0]["id"].clone();
-    assert_eq!(waiting["state"], "needs_dependency");
-    let explanation = waiting["explanation"].as_str().unwrap();
+    assert_eq!(f.question(1)?, "Run cargo install cargo-about.");
+    let message = f.question_topic(1)?["messages"][0]["body"].to_string();
     for text in [
         "Missing from PATH",
         "license check needs it",
-        "cargo install cargo-about",
         "0.7 or newer",
     ] {
-        assert!(explanation.contains(text), "{explanation}");
+        assert!(message.contains(text), "{message}");
     }
-    let limit = f.scratch.path().join("limit-dependency-turn");
-    fs::write(&limit, "")?;
-    let limited = f.recheck("needs_dependency")?;
-    assert!(
-        limited["explanation"]
-            .as_str()
-            .unwrap()
-            .contains("provider rate limit")
-    );
-    fs::remove_file(limit)?;
+    assert_eq!(f.ok(&["show", "1"])?["attempts_used"], 0);
+    f.reply(1, "Use the existing license report")?;
+    // A provider that cannot decide pauses the attempt; it is no question for the owner.
     let failure = f.scratch.path().join("fail-dependency-turn");
     fs::write(&failure, "")?;
-    let retryable = f.recheck("needs_dependency")?;
+    let paused = f.wait_task_state("paused")?;
+    assert!(paused["escalation"].is_null(), "{paused}");
     assert!(
-        retryable["explanation"]
+        paused["attempts"][1]["report"]
             .as_str()
             .unwrap()
-            .contains("Remediator failed")
-    );
-    assert!(
-        retryable["explanation"]
-            .as_str()
-            .unwrap()
-            .contains("Recheck asks the remediator")
+            .contains("Dependency diagnosis unavailable"),
+        "{paused}"
     );
     fs::remove_file(failure)?;
-    for _ in 0..4 {
-        let waiting = f.recheck("needs_dependency")?;
-        assert_eq!(waiting["attempts"][0]["id"], attempt);
-        assert_eq!(waiting["explanation"], explanation);
-    }
-    let db = f.db()?;
-    assert_eq!(
-        db.connection().query_row(
-            "SELECT count(*) FROM attempt_steps s JOIN ai_sessions a ON a.id=s.session_id
-          WHERE a.provider_scope LIKE '%#dependency-remediator'",
-            [],
-            |row| row.get::<_, i64>(0),
-        )?,
-        7
-    );
-    assert_eq!(f.ok(&["show", "1"])?["attempts_used"], 0);
-    f.ok(&[
-        "dependency-decline",
-        "1",
-        "--requirement",
-        "1",
-        "--reason",
-        "Use the existing license report",
-    ])?;
-    f.wait_task_state("done")?;
+    f.ok(&["run"])?;
+    let done = f.ok(&["show", "1"])?;
+    assert_eq!(done["status"], "succeeded", "{done}");
+    assert_eq!(done["dependencies"][0]["necessity"], "dismissed");
     Ok(())
 }
 
 #[test]
-fn interrupted_dependency_recheck_retains_the_attempt_and_remains_retryable() -> Result {
+fn interrupted_dependency_diagnosis_keeps_the_attempt_and_asks_once() -> Result {
     let f = Fixture::new()?;
-    f.add("Recover an interrupted Recheck")?;
+    f.add("Recover an interrupted diagnosis")?;
     declare_blocker(&f, "executable", "fixture-runtime", "host")?;
-    f.ok(&["run"])?;
-    let waiting = f.ok(&["current"])?;
     let hold = f.scratch.path().join("hold-dependency-turn");
     fs::write(&hold, "")?;
-    let target = serde_json::json!({"id": 1, "version": waiting["version"]}).to_string();
     let mut runner = Running(
         f.process()
-            .args(["run", "--notify", "--recheck-dependency", &target])
+            .arg("run")
             .stdout(Stdio::null())
             .stderr(Stdio::null())
             .spawn()?,
     );
-    support::eventually("Recheck entered the provider", || {
+    support::eventually("the diagnosis entered the provider", || {
         Ok(f.scratch
             .path()
             .join("dependency-turn-started")
@@ -1682,23 +1115,22 @@ fn interrupted_dependency_recheck_retains_the_attempt_and_remains_retryable() ->
     f.guardian_finished()?;
     fs::remove_file(hold)?;
     f.ok(&["run"])?;
-    let interrupted = f.wait_task_state("needs_dependency")?;
+    f.question(1)?;
+    let asked = f.ok(&["show", "1"])?;
+    assert_eq!(asked["attempts"].as_array().unwrap().len(), 1);
     assert_eq!(
-        interrupted["attempts"][0]["id"],
-        waiting["attempts"][0]["id"]
-    );
-    assert!(
-        interrupted["explanation"]
-            .as_str()
-            .unwrap()
-            .contains("remediator was interrupted")
+        f.db()?
+            .connection()
+            .query_row("SELECT count(*) FROM escalations", [], |r| r
+                .get::<_, i64>(0))?,
+        1
     );
     support::write_executable(
         &f.scratch.path().join("bin/fixture-runtime"),
         b"#!/bin/sh\necho 'fixture-runtime 2.0.0'\n",
     )?;
-    let done = f.recheck("done")?;
-    assert_eq!(done["attempts"][0]["id"], waiting["attempts"][0]["id"]);
+    f.reply(1, "Installed")?;
+    f.wait_task_state("done")?;
     Ok(())
 }
 
@@ -1730,109 +1162,54 @@ pub(super) fn declare_blocker(f: &Fixture, kind: &str, item: &str, scope: &str) 
 }
 
 #[test]
-fn live_dependency_wait_stops_and_stashes_by_mouse_and_keyboard() -> Result {
-    for mouse in [false, true] {
-        let f = Fixture::new()?;
-        f.provider("dependency-request")?;
-        f.add("Stop live dependency wait")?;
-        let run = f.process().args(["run"]).output()?;
-        assert!(
-            run.status.success(),
-            "{}",
-            String::from_utf8_lossy(&run.stderr)
-        );
-        assert!(f.root.join("partial.txt").exists());
-        let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 28)?;
-        t.screen("live dependency Stop offered", |s| {
-            s.contains(" : ! #1 ") && s.contains("Why: missing-runtime-tool.")
-        })?;
-        press(&mut t, mouse, "s Stop", "s")?;
-        t.screen("live dependency Stop dialog", |s| {
-            s.contains("Stop #1 Stop live dependency wait") && s.contains("[Apply]")
-        })?;
-        press(&mut t, mouse, "Apply", "\x13")?;
-        let stopped = t.screen("live dependency stopped", |s| {
-            s.contains(" : ○ #1 ") && !s.contains("Stop #1")
-        })?;
-        crate::support::record("dependency live stop", mouse, &stopped);
-        assert!(!f.root.join("partial.txt").exists());
-        assert!(
-            f.git(&["stash", "list"])?
-                .contains("ktask: task #1 attempt #1")
-        );
-        t.send("q")?;
-        t.finish()?;
-    }
-    Ok(())
-}
-
-#[test]
-fn stop_from_dependency_wait_stashes_partial_work_and_returns_pending() -> Result {
+fn a_question_stashes_partial_work_and_an_edit_runs_the_task_afresh() -> Result {
     let f = Fixture::new()?;
     f.provider("dependency-request")?;
-    f.add("Stop after dependency discovery")?;
-    let run = f.process().args(["run"]).output()?;
+    f.add("Ask after dependency discovery")?;
+    f.git(&["config", "status.showUntrackedFiles", "no"])?;
+    let run = f.process().arg("run").output()?;
     assert!(
         run.status.success(),
         "{}",
         String::from_utf8_lossy(&run.stderr)
     );
-    assert_eq!(f.ok(&["current"])?["state"], "needs_dependency");
-    // A previous attempt's prerequisite can regress and also block this attempt.
-    let db = f.db()?;
-    db.connection().execute_batch(
-        "UPDATE attempts SET number=2 WHERE task_id=1;
-         INSERT INTO attempts(project_id,task_id,revision,number,state,execution_token,
-                              started_at_ms,finished_at_ms,outcome,failure_category)
-         SELECT project_id,task_id,revision,1,'failed','previous',0,1,'Earlier failure','check'
-         FROM attempts WHERE task_id=1 AND number=2;
-         INSERT INTO task_requirements(project_id,task_id,attempt_id,kind,item,scope,stage,
-             reproduction,requested_by_kind,requested_by,state,necessity,created_at_ms)
-         SELECT project_id,task_id,id,'executable','earlier-tool','task','execution',
-             'Earlier tool is missing again','ai','fixture','waiting','confirmed',0
-         FROM attempts WHERE task_id=1 AND number=1;",
-    )?;
-    drop(db);
-    assert!(f.root.join("partial.txt").exists());
-    f.git(&["config", "status.showUntrackedFiles", "no"])?;
-    assert!(f.git(&["status", "--porcelain"])?.trim().is_empty());
-    let partial = fs::read_to_string(f.root.join("partial.txt"))?;
-    f.ok(&["stop", "1"])?;
-    assert_eq!(f.ok(&["current"])?["state"], "pending");
+    f.question(1)?;
     assert!(!f.root.join("partial.txt").exists());
     assert!(
         f.git(&["stash", "list"])?
-            .contains("ktask: task #1 attempt #2")
+            .contains("ktask: task #1 attempt #1")
     );
-    assert_eq!(f.git(&["show", "stash@{0}^3:partial.txt"])?, partial);
-    let pending = f.ok(&["current"])?;
-    assert_eq!(pending["dependencies"].as_array().unwrap().len(), 0);
+    assert_eq!(
+        f.git(&["show", "stash@{0}^3:partial.txt"])?,
+        "kept useful work\n"
+    );
+    let asked = f.ok(&["current"])?;
+    assert_eq!(asked["dependencies"].as_array().unwrap().len(), 0);
     assert!(
-        pending["dependency_history"]
+        asked["dependency_history"]
             .as_array()
             .unwrap()
             .iter()
             .any(|e| e["kind"] == "dependency.owner_action")
     );
+    // Editing the task is the owner's own answer: the question closes with the new revision.
     f.ok(&["edit", "1", "--goal", "Verify the revised goal after Stop"])?;
+    assert!(f.ok(&["show", "1"])?["escalation"].is_null());
     f.provider("normal")?;
     f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
-    assert_eq!(task["attempts"].as_array().unwrap().len(), 3);
-    assert_eq!(task["attempts"][0]["state"], "failed");
-    assert_eq!(task["attempts"][1]["state"], "interrupted");
-    assert_eq!(task["attempts"][2]["revision"], 2);
+    assert_eq!(task["attempts"].as_array().unwrap().len(), 2);
+    assert_eq!(task["attempts"][0]["state"], "interrupted");
     assert!(f.scratch.path().join("revised-prompt").exists());
     Ok(())
 }
 
 #[test]
-fn declared_rg_waits_before_execution_and_blocks_queue() -> Result {
+fn a_question_returns_its_task_to_draft_and_the_queue_goes_on() -> Result {
     let f = Fixture::new()?;
     f.add("Needs ripgrep")?;
     f.add("Later work")?;
-    f.ok(&["stop-after", "1"])?;
     f.ok(&[
         "require",
         "1",
@@ -1857,44 +1234,75 @@ fn declared_rg_waits_before_execution_and_blocks_queue() -> Result {
         "{}",
         String::from_utf8_lossy(&first.stderr)
     );
-    assert!(String::from_utf8_lossy(&first.stdout).contains("Waiting for dependency"));
+    // One run asked about the first task and finished the second without waiting.
+    let later = f.ok(&["show", "2"])?;
+    assert_eq!(later["status"], "succeeded", "{later}");
+    f.question(1)?;
     let current = f.ok(&["current"])?;
     assert_eq!(current["id"], 1);
-    assert_eq!(current["state"], "needs_dependency");
+    assert_eq!(current["attempts"][0]["state"], "interrupted");
+    let queue = f.ok(&["list"])?;
+    assert_eq!(queue["tasks"][0]["id"], 1, "{queue}");
+    assert!(queue["tasks"][0]["escalation"].is_string(), "{queue}");
     let reason = "The baseline requires rg 14.1.1 search behavior";
     for args in [&["current"][..], &["show", "1"]] {
         let output = f.process().args(args).output()?;
         assert!(output.status.success());
-        assert!(String::from_utf8_lossy(&output.stdout).contains(reason));
-        let json = f.ok(args)?;
-        assert_eq!(
-            json["dependencies"][0]["requirement"]["version_reason"],
-            reason
+        let text = String::from_utf8_lossy(&output.stdout);
+        assert!(
+            text.contains(reason) && text.contains("Asks you:"),
+            "{text}"
         );
     }
-    assert_eq!(current["stop_after_completion"], true);
-    assert_eq!(current["attempts"].as_array().unwrap().len(), 1);
-    assert!(
-        f.ok(&["show", "2"])?["attempts"]
-            .as_array()
-            .unwrap()
-            .is_empty()
-    );
     support::write_executable(
         &f.scratch.path().join("bin/fixture-rg"),
         b"#!/bin/sh\necho 'ripgrep 15.0.0'\n",
     )?;
-    let done = f.recheck("done")?;
-    assert_eq!(done["attempts"][0]["id"], current["attempts"][0]["id"]);
+    f.reply(1, "ripgrep is installed")?;
+    f.assert_revised_from_reply(1)?;
+    let done = f.wait_task_state("done")?;
     assert_eq!(done["dependencies"][0]["observed"], "OK: ripgrep 15.0.0");
-    assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
-    assert_eq!(f.ok(&["show", "1"])?["stop_after_completion"], false);
-    assert!(
-        f.ok(&["show", "2"])?["attempts"]
-            .as_array()
-            .unwrap()
-            .is_empty()
-    );
+    Ok(())
+}
+
+/// A setup question stops the run both when its task is all that is left and when later work
+/// would run into the same problem. Either way the next run asks the planner again.
+#[test]
+fn the_next_run_acts_on_a_reply_the_planner_failed_on() -> Result {
+    for later_work in [false, true] {
+        let f = Fixture::new()?;
+        f.add("Commit identity is missing")?;
+        if later_work {
+            f.add("Later work")?;
+        }
+        f.git(&["config", "user.name", ""])?;
+        f.ok(&["run"])?;
+        f.question(1)?;
+        f.git(&["config", "user.name", "Project Author"])?;
+        let failing = f.scratch.path().join("fail-planner");
+        fs::write(&failing, "")?;
+        assert_eq!(
+            f.reply(1, "Git has an identity now")?["ready"],
+            false,
+            "later work: {later_work}"
+        );
+        // A run the planner still fails asks it once and stops on the question.
+        let planner_turns = || -> Result<usize> {
+            let turns = fs::read_to_string(f.scratch.path().join("provider-invocations"))?;
+            Ok(turns.lines().filter(|model| *model == "planning").count())
+        };
+        let before = planner_turns()?;
+        f.ok(&["run"])?;
+        assert_eq!(planner_turns()?, before + 1, "later work: {later_work}");
+        f.question(1)?;
+        fs::remove_file(failing)?;
+        f.ok(&["run"])?;
+        f.assert_revised_from_reply(1)?;
+        for id in 1..=if later_work { 2 } else { 1 } {
+            let task = f.ok(&["show", &id.to_string()])?;
+            assert_eq!(task["state"], "done", "later work: {later_work}: {task}");
+        }
+    }
     Ok(())
 }
 
@@ -5595,6 +5003,10 @@ fn stop_current(t: &mut Terminal, mouse: bool, title: &str, reason: &str) -> Res
 /// Clicks the readiness dialog's forward button, which is labelled for the task's state
 /// and offers the same action as Current.
 fn click_readiness_forward(t: &mut Terminal) -> Result {
+    click_readiness_button(t, "[r ")
+}
+
+fn click_readiness_button(t: &mut Terminal, starting: &str) -> Result {
     let screen = t.current_screen();
     let (row, line) = screen
         .lines()
@@ -5608,8 +5020,8 @@ fn click_readiness_forward(t: &mut Terminal) -> Result {
         .ok_or_else(|| format!("readiness buttons missing:\n{screen}"))?;
     let button = dialog
         + line[dialog..]
-            .find("[r ")
-            .ok_or("readiness offers no forward button")?;
+            .find(starting)
+            .ok_or_else(|| format!("readiness offers no {starting} button:\n{screen}"))?;
     let (col, row) = (line[..button].chars().count() + 1, row + 1);
     t.send(&format!("\x1b[<0;{col};{row}M\x1b[<0;{col};{row}m"))
 }
@@ -5851,14 +5263,14 @@ fn verify_stopped_attempts(f: &Fixture, mouse: bool, evidence: StopEvidence) -> 
 }
 
 #[test]
-fn stop_needs_input_cancels_the_question_and_cli_changes_reach_the_open_tui() -> Result {
+fn cli_changes_to_a_task_that_asked_reach_the_open_tui() -> Result {
     for mouse in [false, true] {
         let f = Fixture::new()?;
         f.provider("question")?;
-        f.add("Stop waiting question")?;
+        f.add("Cancel a task that asked")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 140, 40)?;
-        t.screen("waiting fixture ready", |s| {
-            s.contains("Stop waiting question")
+        t.screen("asking fixture ready", |s| {
+            s.contains("Cancel a task that asked")
         })?;
         if mouse {
             t.click_action("r Run")?;
@@ -5866,44 +5278,25 @@ fn stop_needs_input_cancels_the_question_and_cli_changes_reach_the_open_tui() ->
             t.send("r")?;
         }
         crate::support::record(
-            "STOP WAITING",
+            "TASK ASKS",
             mouse,
-            &t.screen("real question waiting", |s| {
-                s.contains(" : ! #1 ") && s.contains("[r Answer]")
+            &t.screen("the worker asked", |s| {
+                s.contains(" : ! #1 ") && s.contains("#1 asks you: Which content?")
             })?,
         );
-        let old = f.ok(&["show", "1"])?;
-        assert_eq!(old["state"], "needs_input");
-        let pending = stop_current(
-            &mut t,
-            mouse,
-            "Stop waiting question",
-            "Asked the wrong thing",
-        )?;
-        assert!(!pending.contains("Question from the worker"), "{pending}");
-        crate::support::record("STOP WAITING NOW PENDING", mouse, &pending);
-        let after = f.ok(&["show", "1"])?;
-        assert_eq!(after["id"], old["id"]);
-        assert_eq!(after["attempts"][0]["id"], old["attempts"][0]["id"]);
-        assert_eq!(after["attempts"][0]["steps"], old["attempts"][0]["steps"]);
-        assert_eq!(after["attempts"][0]["state"], "interrupted");
-        assert_stop_outcome(
-            &after["attempts"][0]["outcome"],
-            mouse,
-            "Asked the wrong thing",
-        );
+        assert_eq!(f.question(1)?, "Which content?");
+        let refused = f.process().args(["--json", "stop", "1"]).output()?;
         assert_eq!(
-            f.db()?
-                .connection()
-                .query_row("SELECT prompt,state FROM questions", [], |r| Ok((
-                    r.get::<_, String>(0)?,
-                    r.get::<_, String>(1)?
-                )))?,
-            ("Which content?".into(), "cancelled".into())
+            refused.status.code(),
+            Some(4),
+            "a draft runs nothing to stop"
         );
+        // Rejecting the question's draft keeps the approved task, which is then cancelled.
+        f.ok(&["reject", "1", "--reason", "Asked the wrong thing"])?;
+        assert_eq!(f.ok(&["show", "1"])?["state"], "pending");
         f.ok(&["cancel", "1", "--reason", "Not needed now"])?;
         crate::support::record(
-            "STOPPED TASK CANCELLED",
+            "ASKING TASK CANCELLED",
             mouse,
             &t.screen("cancelled from queue", |s| {
                 s.contains(" : No current task") && s.contains("Queue complete.")
@@ -5913,7 +5306,7 @@ fn stop_needs_input_cancels_the_question_and_cli_changes_reach_the_open_tui() ->
         let copy = f.ok(&["copy", "1"])?;
         assert_eq!(copy["tasks"][0]["id"], 2, "{copy}");
         crate::support::record(
-            "STOPPED TASK COPIED",
+            "ASKING TASK COPIED",
             mouse,
             &t.screen("copy is current", |s| s.contains(" : ○ #2 "))?,
         );
@@ -5922,7 +5315,7 @@ fn stop_needs_input_cancels_the_question_and_cli_changes_reach_the_open_tui() ->
         let mut service = ktask_rs_mk3::application::Service::find(f.db()?, &f.root)?.unwrap();
         let copied = service.task(2)?.unwrap();
         let mut subtask = copied.definition().definition.clone();
-        subtask.title = "Replacement after stop".into();
+        subtask.title = "Replacement after cancel".into();
         service.apply_breakdown(
             ktask_rs_mk3::application::VersionedTask {
                 id: 2,
@@ -5932,7 +5325,7 @@ fn stop_needs_input_cancels_the_question_and_cli_changes_reach_the_open_tui() ->
                 definition: subtask,
                 requirements: vec![],
             }],
-            "Synthetic planner fixture after stop",
+            "Synthetic planner fixture after cancel",
             true,
         )?;
         t.still("the replacement is current", |s| s.contains(" : ○ #3 "))?;
@@ -5946,7 +5339,7 @@ fn stop_needs_input_cancels_the_question_and_cli_changes_reach_the_open_tui() ->
                 && s.lines()
                     .any(|line| line.contains("#2") && line.contains("Superseded"))
         })?;
-        crate::support::record("STOPPED COPY SUPERSEDED HISTORY", mouse, &history);
+        crate::support::record("ASKING COPY SUPERSEDED HISTORY", mouse, &history);
         assert!(
             history
                 .lines()
@@ -6362,30 +5755,36 @@ fn observer_restores_background_queue_after_runner_crash() -> Result {
 }
 
 #[test]
-fn observer_runs_dependency_remediation_before_waiting_for_project_setup() -> Result {
+fn observer_runs_dependency_remediation_before_asking_about_project_setup() -> Result {
     let f = Fixture::with_observer()?;
     f.add("Continue when Git identity is restored")?;
+    f.add("Wait for the same setup")?;
     f.git(&["config", "--unset", "user.name"])?;
     let mut service = Service::open(f.db()?, &f.root, None)?;
     service.start_execution_session()?;
-    let waiting = f.wait_task_state("needs_dependency")?;
+    f.wait_task_state("needs_approval")?;
     assert!(
-        waiting["explanation"]
+        f.question_topic(1)?["messages"][0]["body"]
             .as_str()
             .unwrap()
             .contains("Git commit identity is missing")
+    );
+    // The next task would meet the same setup problem, so it asks nothing again.
+    f.supervisor_stopped()?;
+    assert_eq!(
+        f.ok(&["show", "2"])?["attempts"].as_array().unwrap().len(),
+        0
     );
     assert_eq!(
         fs::read_to_string(f.scratch.path().join("provider-invocations"))?,
         "remediation\n"
     );
     f.git(&["config", "user.name", "Fixture Owner"])?;
-    let done = f.recheck("done")?;
-    assert_eq!(done["attempts"][0]["id"], waiting["attempts"][0]["id"]);
-    assert_eq!(
-        fs::read_to_string(f.scratch.path().join("provider-invocations"))?,
-        "remediation\nremediation\nexecution\nreview\nvalidation\n"
-    );
+    f.reply(1, "Git is configured now")?;
+    f.wait_task_state("done")?;
+    support::eventually("the queue finished", || {
+        Ok((f.ok(&["show", "2"])?["state"] == "done").then_some(()))
+    })?;
     f.supervisor_stopped()?;
     f.no_scratch()?;
     Ok(())
@@ -7081,76 +6480,6 @@ fn owner_pause_cancels_observer_second_look() -> Result {
     assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
     f.supervisor_stopped()?;
     f.no_scratch()?;
-    Ok(())
-}
-
-#[test]
-fn pause_settles_a_released_owner_question_even_after_git_is_removed() -> Result {
-    let f = Fixture::new()?;
-    f.provider("question")?;
-    f.add("Keep the question after losing Git metadata")?;
-    f.ok(&["run", "--background"])?;
-    f.state("waiting")?;
-    f.supervisor_stopped()?;
-    fs::rename(f.root.join(".git"), f.scratch.path().join("saved-git"))?;
-
-    f.ok(&["pause"])?;
-    let service = Service::open(f.db()?, &f.root, None)?;
-    let session = service.execution_session()?.unwrap();
-    assert_eq!(session.state, "paused");
-    assert!(session.reason.starts_with("Paused;"), "{}", session.reason);
-    assert!(f.db()?.connection().query_row(
-        "SELECT observer_enabled=0 FROM execution_sessions WHERE project_id=?1",
-        [service.project_id],
-        |row| row.get::<_, bool>(0),
-    )?);
-    let task = f.ok(&["show", "1"])?;
-    assert_eq!(task["status"], "waiting");
-    assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
-    // The original question still accepts its answer after settlement.
-    f.ok(&["answer", "1", "--text", "Human answer: verified"])?;
-    assert_eq!(f.ok(&["show", "1"])?["status"], "waiting");
-    f.no_scratch()
-}
-
-#[test]
-fn observer_queue_can_pause_during_an_owner_wait_in_the_terminal() -> Result {
-    for (width, height, mouse) in [
-        (90, 28, false),
-        (90, 28, true),
-        (110, 32, false),
-        (110, 32, true),
-    ] {
-        let f = Fixture::new()?;
-        f.provider("question")?;
-        f.add("Pause before an owner answer")?;
-        f.ok(&["run", "--background"])?;
-        f.state("waiting")?;
-        f.supervisor_stopped()?;
-        let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
-        let waiting = terminal.screen("intended queue waits for an answer", |screen| {
-            screen.contains(" : ! #1 ") && screen.contains("[r Answer]")
-        })?;
-        support::record("WAITING QUEUE CAN PAUSE", mouse, &waiting);
-        if mouse {
-            terminal.click_action("p Pause")?;
-        } else {
-            terminal.send("p")?;
-        }
-        let paused = terminal.screen("Pause disables automatic scheduling", |screen| {
-            screen.contains("│Needs input") && !screen.contains("[p Pause]")
-        })?;
-        support::record("QUEUE PAUSED WHILE WAITING", mouse, &paused);
-        f.ok(&["answer", "1", "--text", "Human answer: verified"])?;
-        let answered = terminal.screen("answer is kept without starting a run", |screen| {
-            screen.contains("│Answer saved")
-        })?;
-        support::record("ANSWER DOES NOT RESTART PAUSED QUEUE", mouse, &answered);
-        assert_eq!(f.ok(&["show", "1"])?["status"], "waiting");
-        terminal.send("q")?;
-        terminal.finish()?;
-        f.no_scratch()?;
-    }
     Ok(())
 }
 
@@ -8017,7 +7346,7 @@ fn age_attempt_timestamps(f: &Fixture) -> Result {
 }
 
 #[test]
-fn stop_accepts_needs_input_failed_and_paused_current_without_losing_history() -> Result {
+fn stop_accepts_waiting_failed_and_paused_current_without_losing_history() -> Result {
     use ktask_rs_mk3::storage::execution::StartAttempt;
     for state in ["waiting", "failed", "paused"] {
         let f = Fixture::new()?;
@@ -8034,8 +7363,7 @@ fn stop_accepts_needs_input_failed_and_paused_current_without_losing_history() -
         })?;
         match state {
             "waiting" => {
-                db.connection().execute("UPDATE attempts SET state='waiting',wait_reason='question',waiting_since_ms=?2 WHERE id=?1", rusqlite::params![attempt,started])?;
-                db.connection().execute("INSERT INTO questions(attempt_id,prompt,state,created_at_ms) VALUES (?1,'Which setting?','open',?2)", rusqlite::params![attempt,started])?;
+                db.connection().execute("UPDATE attempts SET state='waiting',wait_reason='rate_limit',waiting_since_ms=?2 WHERE id=?1", rusqlite::params![attempt,started])?;
             }
             "paused" => {
                 db.connection()
@@ -9347,10 +8675,13 @@ impl Fixture {
         self.scratch
             .without_observer_hold(|| self.ok(&["shutdown"]))?
     }
-    fn wait_task_state(&self, state: &str) -> Result<Value> {
+    pub(super) fn wait_task_state(&self, state: &str) -> Result<Value> {
+        self.wait_task_state_of(1, state)
+    }
+    fn wait_task_state_of(&self, id: i64, state: &str) -> Result<Value> {
         // A fixture can create execution intent through Service. The first CLI
         // read starts its observer, just as an ordinary command would.
-        let initial = self.ok(&["show", "1"])?;
+        let initial = self.ok(&["show", &id.to_string()])?;
         let mut service =
             Service::find(self.db()?, &self.root)?.ok_or("fixture project missing")?;
         if initial["state"] == state && !ktask_rs_mk3::runner::supervisor_alive(&service)? {
@@ -9360,13 +8691,13 @@ impl Fixture {
             if ktask_rs_mk3::runner::supervisor_alive(&service)? {
                 return Ok(None);
             }
-            let task = service.task(1)?.ok_or("fixture task missing")?;
+            let task = service.task(id)?.ok_or("fixture task missing")?;
             if serde_json::to_value(task.state())? != state {
                 return Ok(None);
             }
             // Callers still assert on the real CLI report. Polling needs only its
             // state and the lease, without rebuilding and serializing the report.
-            let report = self.ok(&["show", "1"])?;
+            let report = self.ok(&["show", &id.to_string()])?;
             Ok(
                 (report["state"] == state && !ktask_rs_mk3::runner::supervisor_alive(&service)?)
                     .then_some(report),
@@ -9374,11 +8705,73 @@ impl Fixture {
         })
     }
 
-    pub(super) fn recheck(&self, state: &str) -> Result<Value> {
-        let receipt = self.ok(&["dependency-recheck", "1"])?;
-        assert_eq!(receipt["action"], "dependency_rechecked");
-        assert_eq!(receipt["passed"], state == "done", "{receipt}");
-        self.wait_task_state(state)
+    /// The question task `id` asks: it is a draft until the owner replies.
+    pub(super) fn question(&self, id: i64) -> Result<String> {
+        let task = self.ok(&["show", &id.to_string()])?;
+        assert_eq!(task["state"], "needs_approval", "{task}");
+        task["escalation"]
+            .as_str()
+            .map(str::to_owned)
+            .ok_or_else(|| format!("task #{id} asks nothing: {task}").into())
+    }
+    /// The topic holding the latest question of task `id`.
+    pub(super) fn question_topic(&self, id: i64) -> Result<Value> {
+        let discussion = self.ok(&["discussion", &id.to_string()])?;
+        discussion["topics"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .rfind(|topic| {
+                topic["title"]
+                    .as_str()
+                    .is_some_and(|title| title.starts_with("Question: "))
+            })
+            .cloned()
+            .ok_or_else(|| format!("no question topic: {discussion}").into())
+    }
+    /// The model that revises a task from the owner's reply.
+    pub(super) fn planner(&self) -> Result {
+        self.ok(&[
+            "model-default",
+            "planning",
+            "--provider",
+            "codex",
+            "--model",
+            "planning",
+        ])?;
+        Ok(())
+    }
+    /// The task became ready by the planner's revision, which cites the owner's reply.
+    pub(super) fn assert_revised_from_reply(&self, id: i64) -> Result {
+        let (kind, actor, reason, lifecycle, reply): (String, String, String, String, i64) =
+            self.db()?.connection().query_row(
+                "SELECT r.created_by_kind,r.created_by,r.change_reason,r.lifecycle,m.id
+                 FROM task_revisions r
+                 JOIN discussion_messages m ON m.task_id=r.task_id AND m.author_kind='human'
+                 WHERE r.task_id=?1 AND r.change_reason LIKE 'Owner reply #' || m.id || ':%'",
+                [id],
+                |row| {
+                    Ok((
+                        row.get(0)?,
+                        row.get(1)?,
+                        row.get(2)?,
+                        row.get(3)?,
+                        row.get(4)?,
+                    ))
+                },
+            )?;
+        assert_eq!(
+            (kind.as_str(), actor.as_str(), lifecycle.as_str()),
+            ("ai", "planner codex/planning", "ready"),
+            "reply #{reply}: {reason}"
+        );
+        Ok(())
+    }
+    /// Answers the question of task `id`, which is all its owner does.
+    pub(super) fn reply(&self, id: i64, body: &str) -> Result<Value> {
+        self.planner()?;
+        let topic = self.question_topic(id)?["id"].to_string();
+        self.ok(&["discussion", &id.to_string(), "reply", &topic, body])
     }
 
     fn ok_in(&self, project: &Path, args: &[&str]) -> Result<Value> {
@@ -9389,6 +8782,19 @@ impl Fixture {
             String::from_utf8_lossy(&o.stderr)
         );
         Ok(serde_json::from_slice::<Value>(&o.stdout)?["data"].clone())
+    }
+    /// A task whose goal already holds an answer, so the "question" provider never asks.
+    fn add_answered(&self, title: &str) -> Result {
+        self.ok(&[
+            "add",
+            "--title",
+            title,
+            "--goal",
+            "Create result.txt containing verified. Human answer: none needed",
+            "--criterion",
+            "File is verified",
+        ])?;
+        Ok(())
     }
     pub(super) fn add(&self, title: &str) -> Result {
         self.ok(&[
@@ -9581,6 +8987,24 @@ esac
 [ -n "$session" ] || session="session-$model-$$"
 printf '{{"type":"thread.started","thread_id":"%s"}}\n' "$session"
 printf '%s\n' "$model" >> "$HOME/provider-invocations"
+case "$prompt" in *"This task asked its owner a question and the owner replied"*)
+ printf '%s' "$prompt" > "$HOME/prompt-planner"
+ if [ -f "$HOME/hold-planner" ]; then
+  touch "$HOME/planner-started"
+  while [ -f "$HOME/hold-planner" ]; do sleep 0.02; done
+ fi
+ if [ -f "$HOME/fail-planner" ]; then
+  echo 'API Error: 503 fixture transport unavailable' >&2
+  exit 1
+ fi
+ title=$(printf '%s\n' "$prompt" | sed -n 's/^Task #[0-9]*: //p' | head -n 1)
+ goal=$(printf '%s\n' "$prompt" | sed -n 's/^Goal: //p' | head -n 1)
+ criteria=$(printf '%s\n' "$prompt" | sed -n 's/^Criteria: //p' | head -n 1 | sed 's/"/\\"/g')
+ reply="{{\\\"title\\\":\\\"$title\\\",\\\"goal\\\":\\\"$goal\\\",\\\"criteria\\\":$criteria,\\\"reason\\\":\\\"The owner answered the question\\\"}}"
+ printf '%s%s%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"' "$reply" '"}}}}'
+ printf '%s\n' '{{"type":"turn.completed","usage":{{}}}}'
+ exit 0;;
+esac
 case "$prompt" in *"Resolve this execution blocker as the task's remediator"*)
  if [ -f "$HOME/hold-dependency-turn" ]; then
   touch "$HOME/dependency-turn-started"
@@ -9604,13 +9028,12 @@ case "$prompt" in *"Resolve this execution blocker as the task's remediator"*)
   reply='{{\"decision\":{{\"action\":\"relax\",\"reason\":\"The project checks do not justify that pin. Continue with the supported path.\"}}}}'
  elif [ '{mode}' = install-project-dependency ]; then
   reply='{{\"decision\":{{\"action\":\"install\",\"reason\":\"Run .tools/runtime in this checkout.\",\"command\":\"sh ./install-runtime\",\"verify\":\".tools/runtime --version | grep -qx 2.0.0\"}}}}'
+ elif [ '{mode}' = ask-host-dependency ] && printf '%s' "$prompt" | grep -q 'Use the existing license report'; then
+  reply='{{\"decision\":{{\"action\":\"relax\",\"reason\":\"The owner chose the existing license report.\"}}}}'
  elif [ '{mode}' = ask-host-dependency ]; then
   reply='{{\"decision\":{{\"action\":\"ask\",\"reason\":\"Missing from PATH. The license check needs it.\",\"step\":\"Run cargo install cargo-about.\",\"versions\":\"0.7 or newer\"}}}}'
  elif [ '{mode}' = drop-legacy-version ] && printf '%s\n' "$prompt" | grep -q '^Current probe output: VERSION MISMATCH:'; then
   reply='{{\"decision\":{{\"action\":\"drop_version\",\"reason\":\"The project invokes the runtime without using a version-specific API.\"}}}}'
- elif printf '%s\n' "$prompt" | grep -q '^Current probe output: OK: .*2.0.0' && [ '{mode}' = dependency-with-owner-update ]; then
-  printf '%s' "$prompt" | grep -q 'I installed a newer version, use it' || exit 74
-  reply='{{\"decision\":{{\"action\":\"met\",\"reason\":\"I found 2.0.0 and it supports the required command. I used your discussion update.\"}}}}'
  elif printf '%s\n' "$prompt" | grep -Eq '^Current probe output: (OK:|FOUND:|Project setup is now available)'; then
   reply='{{\"decision\":{{\"action\":\"met\",\"reason\":\"Verified in the worker environment.\"}}}}'
  elif printf '%s\n' "$prompt" | grep -q '^Current probe output: PROVIDER_DENIED|'; then
@@ -12824,21 +12247,19 @@ fn press(t: &mut Terminal, mouse: bool, label: &str, keys: &str) -> Result {
         t.send(keys)
     }
 }
-/// The question cost nothing: no failed attempt, one question, and only the expected turns.
-fn assert_remediator_turns(f: &Fixture, round: i64, executions: i64, remediations: i64) -> Result {
-    let db = f.db()?;
-    let count = |sql: &str| db.connection().query_row(sql, [], |r| r.get::<_, i64>(0));
-    assert_eq!(count("SELECT count(*) FROM attempts")?, 1);
-    assert_eq!(count("SELECT repair_round FROM attempt_progress")?, round);
-    assert_eq!(count("SELECT count(*) FROM questions")?, 1);
-    assert_eq!(
-        count("SELECT count(*) FROM attempt_steps WHERE role='execution'")?,
-        executions
-    );
-    assert_eq!(
-        count("SELECT count(*) FROM attempt_steps WHERE role='remediation'")?,
-        remediations
-    );
+/// Answers the question Current shows, which is all its owner does. The planner is held
+/// until the discussion has shown the posted reply.
+fn answer_in_current(f: &Fixture, t: &mut Terminal, mouse: bool, body: &str) -> Result {
+    let hold = f.scratch.path().join("hold-planner");
+    fs::write(&hold, "")?;
+    t.send(body)?;
+    t.screen("entered reply", |s| s.contains(body))?;
+    press(t, mouse, "Save", "\x13")?;
+    t.screen("the reply is posted", |s| {
+        s.contains("Task #1 · Discussion") && s.contains(body)
+    })?;
+    press(t, mouse, "Close", "\x1b")?;
+    fs::remove_file(hold)?;
     Ok(())
 }
 #[test]
@@ -12847,6 +12268,7 @@ fn remediator_may_ask_the_owner_when_checks_keep_failing() -> Result {
     for mouse in [false, true] {
         let f = Fixture::new()?;
         f.provider("judge-ask")?;
+        f.planner()?;
         // Only a worker given the answer passes the check.
         fs::write(f.scratch.path().join("change-source-each-turn"), "")?;
         f.add("Checks keep failing")?;
@@ -12854,22 +12276,36 @@ fn remediator_may_ask_the_owner_when_checks_keep_failing() -> Result {
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
         t.screen("current", |s| s.contains("Checks keep failing"))?;
         press(&mut t, mouse, "r Run", "r")?;
-        let needs_answer = |s: &str| {
-            s.contains("│Needs input ·") && s.contains("[r Answer]") && s.contains(QUESTION)
+        let asks = |s: &str| {
+            s.contains(" : ! #1 ")
+                && s.contains("[w Reply]")
+                && s.contains(&format!("#1 asks you: {QUESTION}"))
         };
-        let waiting = t.screen("remediator question", needs_answer)?;
-        crate::support::record("REMEDIATOR QUESTION", mouse, &waiting);
+        let asked = t.screen("remediator question", asks)?;
+        crate::support::record("REMEDIATOR QUESTION", mouse, &asked);
         t.resize(70, 22)?;
-        let small = t.screen("remediator question at minimum size", needs_answer)?;
+        let small = t.screen("remediator question at minimum size", asks)?;
         crate::support::record("REMEDIATOR QUESTION", mouse, &small);
         t.resize(100, 30)?;
-        t.screen("remediator question after resize", needs_answer)?;
+        t.screen("remediator question after resize", asks)?;
+        assert_eq!(f.question(1)?, QUESTION);
         let task = f.ok(&["show", "1"])?;
-        assert_eq!(task["status"], "waiting");
         let attempts = task["attempts"].as_array().unwrap();
         assert_eq!(attempts.len(), 1, "{task}");
-        assert_eq!(attempts[0]["question"], QUESTION);
-        assert_remediator_turns(&f, 10, 11, 1)?;
+        assert_eq!(attempts[0]["state"], "interrupted");
+        let message = f.question_topic(1)?["messages"][0].clone();
+        assert_eq!(message["author_kind"], "ai", "{message}");
+        assert!(
+            message["body"]
+                .as_str()
+                .unwrap()
+                .contains("Both readings satisfy the criteria"),
+            "{message}"
+        );
+        let db = f.db()?;
+        let count = |sql: &str| db.connection().query_row(sql, [], |r| r.get::<_, i64>(0));
+        assert_eq!(count("SELECT count(*) FROM escalations")?, 1);
+        assert_eq!(count("SELECT repair_round FROM attempt_progress")?, 10);
         let remediator = fs::read_to_string(f.scratch.path().join("prompt-judge"))?;
         for expected in [
             "Checks still fail after 10 repair rounds",
@@ -12878,29 +12314,20 @@ fn remediator_may_ask_the_owner_when_checks_keep_failing() -> Result {
         ] {
             assert!(remediator.contains(expected), "{expected}: {remediator}");
         }
-        press(&mut t, mouse, "r Answer", "r")?;
-        let form = t.screen("answer form", |s| {
-            s.contains("Answer AI question") && s.contains(QUESTION)
+        press(&mut t, mouse, "w Reply", "w")?;
+        let form = t.screen("reply form", |s| {
+            s.contains(&format!("Question: {QUESTION}")) && s.contains("[Save]")
         })?;
         crate::support::record("ANSWER REMEDIATOR QUESTION", mouse, &form);
-        t.send("Human answer: keep it")?;
-        t.screen("entered answer", |s| s.contains("Human answer: keep it"))?;
-        press(&mut t, mouse, "Apply", "\r")?;
+        answer_in_current(&f, &mut t, mouse, "Human answer: keep it")?;
         let complete = t.screen("complete", |s| {
             support::finished(s) && s.contains("Queue complete.")
         })?;
         crate::support::record("ANSWERED REMEDIATION COMPLETE", mouse, &complete);
         let done = f.ok(&["show", "1"])?;
         assert_eq!(done["status"], "succeeded", "{done}");
-        // The answer resumed the same attempt: the remediator's second turn sent the task
-        // back to the worker with three rounds, and a question is not one of its three
-        // decided turns.
-        assert_remediator_turns(&f, 7, 12, 2)?;
-        let answered = format!("{QUESTION}\nHuman answer: keep it");
-        for prompt in ["prompt-judge", "prompt-repair-worker"] {
-            let text = fs::read_to_string(f.scratch.path().join(prompt))?;
-            assert!(text.contains(&answered), "{prompt}: {text}");
-        }
+        let worker = fs::read_to_string(f.scratch.path().join("prompt-execution"))?;
+        assert!(worker.contains("Human answer: keep it"), "{worker}");
         t.send("q")?;
         t.finish()?;
         f.no_scratch()?;
@@ -13069,26 +12496,6 @@ fn resume_continues_the_paused_attempt_after_the_owner_commits_on_top() -> Resul
     Ok(())
 }
 #[test]
-fn questions_require_answer_and_reuse_attempt() -> Result {
-    let f = Fixture::new()?;
-    f.provider("question")?;
-    f.add("Question")?;
-    f.ok(&["run"])?;
-    f.state("waiting")?;
-    let failed = f.process().args(["--json", "resume"]).output()?;
-    assert_eq!(failed.status.code(), Some(4));
-    assert_eq!(f.ok(&["show", "1"])?["state"], "needs_input");
-    f.ok(&["answer", "1", "--text", "Human answer: verified"])?;
-    f.ok(&["resume"])?;
-    assert_eq!(
-        f.ok(&["show", "1"])?["attempts"].as_array().unwrap().len(),
-        1
-    );
-    f.no_scratch()?;
-    Ok(())
-}
-
-#[test]
 fn cli_show_exposes_attempt_wait_and_provider_elapsed_time() -> Result {
     let f = Fixture::new()?;
     f.add("Timing JSON")?;
@@ -13125,7 +12532,8 @@ fn permission_style_questions_are_nudged_away_without_asking_the_owner() -> Resu
     let db = f.db()?;
     assert_eq!(
         db.connection()
-            .query_row("SELECT count(*) FROM questions", [], |r| r.get::<_, i64>(0))?,
+            .query_row("SELECT count(*) FROM escalations", [], |r| r
+                .get::<_, i64>(0))?,
         0
     );
     assert_eq!(
@@ -13177,14 +12585,15 @@ fn reviewer_that_keeps_asking_stops_the_task_without_a_question_or_budget() -> R
     assert_eq!(
         f.db()?
             .connection()
-            .query_row("SELECT count(*) FROM questions", [], |r| r.get::<_, i64>(0))?,
+            .query_row("SELECT count(*) FROM escalations", [], |r| r
+                .get::<_, i64>(0))?,
         0
     );
     f.no_scratch()?;
     Ok(())
 }
 #[test]
-fn needs_input_is_stopped_then_cancelled_without_spending_budget() -> Result {
+fn a_task_that_asked_is_cancelled_without_spending_budget() -> Result {
     let f = Fixture::new()?;
     f.provider("question")?;
     f.add("Question")?;
@@ -13199,34 +12608,30 @@ fn needs_input_is_stopped_then_cancelled_without_spending_budget() -> Result {
             .contains("Stop is not available for a pending task")
     );
     f.ok(&["run"])?;
-    f.state("waiting")?;
-    let refused = f.process().args(["--json", "cancel", "1"]).output()?;
-    assert_eq!(refused.status.code(), Some(4), "live work is stopped first");
-    let stopped = f.ok(&["stop", "1", "--reason", "Owner stopped this attempt"])?;
-    assert_eq!(stopped["action"], "stopped");
+    assert_eq!(f.question(1)?, "Which content?");
+    // Rejecting the question's draft keeps the approved task, which is then cancelled.
+    f.ok(&["reject", "1", "--reason", "Asked the wrong thing"])?;
     f.state("ready")?;
-    let shown = f.ok(&["show", "1"])?;
-    assert_eq!(shown["attempts_used"], 0);
-    let attempt = &shown["attempts"].as_array().unwrap()[0];
-    assert_eq!(attempt["state"], "interrupted");
-    assert_eq!(attempt["outcome"], "Stopped: Owner stopped this attempt");
     f.ok(&["cancel", "1", "--reason", "Not worth another attempt"])?;
     let history = f.ok(&["list", "--scope", "history"])?;
     assert_eq!(history["count"], 1);
     assert_eq!(history["tasks"][0]["status"], "cancelled");
     let shown = f.ok(&["show", "1"])?;
     assert_eq!(shown["resolution_reason"], "Not worth another attempt");
+    assert!(shown["escalation"].is_null(), "{shown}");
+    assert_eq!(shown["attempts_used"], 0);
     assert_eq!(shown["attempts"].as_array().unwrap().len(), 1);
+    assert_eq!(shown["attempts"][0]["state"], "interrupted");
     f.no_scratch()?;
     Ok(())
 }
 #[test]
-fn needs_input_task_is_marked_done_in_one_command() -> Result {
+fn a_task_that_asked_is_marked_done_in_one_command() -> Result {
     let f = Fixture::new()?;
     f.provider("question")?;
     f.add("Question")?;
     f.ok(&["run"])?;
-    f.state("waiting")?;
+    assert_eq!(f.question(1)?, "Which content?");
     f.ok(&["done", "1", "--reason", "Settled by hand"])?;
     let shown = f.ok(&["show", "1"])?;
     assert_eq!(shown["state"], "done");
@@ -13238,37 +12643,34 @@ fn needs_input_task_is_marked_done_in_one_command() -> Result {
     Ok(())
 }
 #[test]
-fn real_tui_shows_the_open_question_and_stops_or_marks_done_by_keyboard_and_mouse() -> Result {
+fn real_tui_shows_the_question_and_marks_done_or_cancels_by_keyboard_and_mouse() -> Result {
     let f = Fixture::new()?;
     f.provider("question")?;
     f.add("Ask owner")?;
     f.ok(&["run"])?;
-    f.state("waiting")?;
+    assert_eq!(f.question(1)?, "Which content?");
     let asked = f.scratch.snapshot()?;
     for mouse in [false, true] {
         asked.restore()?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
         // The question itself is on the screen, before any dialog opens.
-        let waiting = t.screen("question panel", |s| {
-            s.contains("Question from the worker") && s.contains("Which content?")
+        let waiting = t.screen("the question", |s| {
+            s.contains("#1 asks you: Which content?") && s.contains("[w Reply]")
         })?;
         crate::support::record("QUESTION SCREEN", mouse, &waiting);
-        assert!(waiting.contains("Why: The worker is waiting for your answer"));
-        assert!(waiting.contains("attempt 1"));
-        assert!(waiting.contains("‖ Implement"));
-        assert!(waiting.contains("╭ Activity "));
-        assert!(waiting.contains("[r Answer]"));
+        assert!(waiting.contains(" : ! #1 "), "{waiting}");
+        assert!(waiting.contains("Question for you"), "{waiting}");
+        assert!(!waiting.contains("[r Run]"), "{waiting}");
+        assert!(!waiting.contains("[v Approve]"), "{waiting}");
         if mouse {
-            t.click("Which content?")?;
-            t.still("question remains on Current", |s| {
-                s.contains("Which content?") && !s.contains("Answer AI question")
+            t.click("asks you")?;
+            t.still("the question remains on Current", |s| {
+                s.contains("#1 asks you") && !s.contains("[Save]")
             })?;
-            t.click_action("r Answer")?;
-            t.screen("answer button opens the form", |s| {
-                s.contains("Answer AI question")
-            })?;
+            t.click_action("w Reply")?;
+            t.screen("the reply button opens the form", |s| s.contains("[Save]"))?;
             t.send("\x1b")?;
-            t.screen("closed", |s| !s.contains("Answer AI question"))?;
+            t.screen("closed", |s| !s.contains("[Save]"))?;
             t.click_action("D Mark done")?;
             let form = t.screen("mark done form", |s| {
                 s.contains("Mark done #1 Ask owner") && s.contains("Reason (optional)")
@@ -13287,24 +12689,15 @@ fn real_tui_shows_the_open_question_and_stops_or_marks_done_by_keyboard_and_mous
             crate::support::record("DONE IN HISTORY", mouse, &history);
             assert_eq!(f.ok(&["show", "1"])?["state"], "done");
         } else {
-            t.send("s")?;
-            t.screen("stop form", |s| s.contains("Stop #1 Ask owner"))?;
-            t.send("Not worth answering\r")?;
-            let stopped = t.screen("stopped", |s| {
-                s.contains(" : ○ #1 ") && s.contains("╭ Workflow")
-            })?;
-            crate::support::record("ATTEMPT STOPPED", mouse, &stopped);
-            t.send("o")?;
-            t.screen("stopped report", |s| {
-                s.contains("╭ Report ") && s.contains("Stopped: Not worth answering")
-            })?;
-            assert!(stopped.contains("[r Run]"));
-            assert!(!stopped.contains("Question from the worker"));
-            t.send("o")?;
-            t.screen("raw log", |s| s.contains("╭ Log · following"))?;
-            // Queue's Cancel on the stopped task moves it to History.
+            // Queue rejects the question's draft, keeping the approved task to cancel.
             t.send("2")?;
             t.screen("queue", |s| shows_view(s, "Queue"))?;
+            t.send("n")?;
+            t.screen("reject form", |s| s.contains("Reject revision 2 · task #1"))?;
+            t.send("Asked the wrong thing\r")?;
+            t.screen("approved again", |s| {
+                s.contains("[x Cancel]") && !s.contains("[n Reject]")
+            })?;
             t.send("x")?;
             t.screen("cancel form", |s| s.contains("Cancel #1 Ask owner"))?;
             t.send("Done by hand\r")?;
@@ -13651,76 +13044,6 @@ fn real_tui_shows_lost_paused_and_rate_wait_supervisors_as_paused() -> Result {
         t.finish()?;
         f.no_scratch()?;
     }
-    Ok(())
-}
-#[test]
-fn real_tui_lost_question_handoff_keeps_the_question_and_rejects_a_stale_stop() -> Result {
-    let f = Fixture::new()?;
-    f.provider("question")?;
-    f.add("Unanswered question")?;
-    f.ok(&["run"])?;
-    f.state("waiting")?;
-    let before = f.ok(&["show", "1"])?;
-    f.db()?.connection().execute(
-        "DELETE FROM events WHERE kind='supervisor.released' AND attempt_id=(SELECT id FROM attempts WHERE task_id=1)",
-        [],
-    )?;
-    let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 110, 32)?;
-    crate::support::record(
-        "LOST QUESTION HANDOFF",
-        false,
-        &t.screen("question still needs input", |s| {
-            s.contains(" : ! #1 ") && s.contains("Which content?")
-        })?,
-    );
-    t.send("s")?;
-    crate::support::record(
-        "QUESTION STOP DIALOG",
-        false,
-        &t.screen("stop dialog", |s| s.contains("Stop #1 Unanswered question"))?,
-    );
-    f.ok(&["answer", "1", "--text", "Human answer: verified"])?;
-    t.send("\r")?;
-    crate::support::record(
-        "STALE STOP REFUSED",
-        false,
-        &t.screen("stale stop", |s| {
-            s.contains("Task changed elsewhere; refresh the task")
-        })?,
-    );
-    assert_eq!(f.ok(&["show", "1"])?["status"], "waiting");
-    t.send("\x1b")?;
-    // The view refreshes once the dialog closes; the answered question then resumes.
-    t.screen("refreshed after the answer", |s| {
-        s.contains("│Answer saved") && !s.contains("Stop #1 Unanswered question")
-    })?;
-    t.send("s")?;
-    t.screen("fresh stop dialog", |s| {
-        s.contains("Stop #1 Unanswered question")
-    })?;
-    t.send("\r")?;
-    crate::support::record(
-        "STOPPED QUESTION",
-        false,
-        &t.screen("stopped question", |s| s.contains(" : ○ #1 "))?,
-    );
-    let after = f.ok(&["show", "1"])?;
-    assert_eq!(after["attempts"][0]["state"], "interrupted");
-    assert_eq!(
-        before["attempts"][0]["steps"],
-        after["attempts"][0]["steps"]
-    );
-    assert_eq!(
-        f.db()?.connection().query_row(
-            "SELECT state FROM questions WHERE attempt_id=(SELECT id FROM attempts WHERE task_id=1)",
-            [],
-            |r| r.get::<_, String>(0),
-        )?,
-        "answered"
-    );
-    t.send("q")?;
-    t.finish()?;
-    f.no_scratch()?;
     Ok(())
 }
 #[test]
@@ -14171,7 +13494,8 @@ fn rate_limit_keeps_same_attempt_and_stores_resume_time_without_spending_budget(
     let db = f.db()?;
     assert_eq!(
         db.connection()
-            .query_row("SELECT count(*) FROM questions", [], |r| r.get::<_, i64>(0))?,
+            .query_row("SELECT count(*) FROM escalations", [], |r| r
+                .get::<_, i64>(0))?,
         0
     );
     f.no_scratch()?;
@@ -14207,128 +13531,65 @@ fn escaped_descendants_are_stopped_and_duplicate_runners_are_rejected() -> Resul
     Ok(())
 }
 #[test]
-fn real_tui_question_answer_mouse_and_keyboard_automatically_resume() -> Result {
-    fn stable_evidence(mut attempts: Value) -> Value {
-        for attempt in attempts.as_array_mut().unwrap() {
-            let fields = attempt.as_object_mut().unwrap();
-            fields.remove("waiting_ms");
-            fields.remove("owner_wait_ms");
-            for role in attempt["role_usage"].as_array_mut().unwrap() {
-                role.as_object_mut().unwrap().remove("provider_elapsed_ms");
-            }
-        }
-        attempts
-    }
+fn real_tui_question_reply_by_mouse_and_keyboard_runs_the_task_again() -> Result {
     for mouse in [false, true] {
         let f = Fixture::new()?;
         f.provider("question")?;
+        f.planner()?;
         f.add("Ask owner")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
         t.screen("current", |s| s.contains("Ask owner"))?;
-        if mouse {
-            t.click_action("r Run")?;
-        } else {
-            t.send("r")?;
-        }
-        // The supervisor records the question, then releases the session and exits.
-        let waiting = t.screen("question", |s| {
-            s.contains(" : ! #1 ") && s.contains("[r Answer]")
-        })?;
-        crate::support::record("QUESTION CONTROLS", mouse, &waiting);
-        assert!(waiting.contains("[r Answer]"));
-        assert!(!waiting.contains("[r R"));
-        let waiting_task = f.ok(&["show", "1"])?;
-        let attempts = waiting_task["attempts"].as_array().unwrap();
-        assert_eq!(attempts.len(), 1);
-        let attempt_id = attempts[0]["id"].clone();
+        press(&mut t, mouse, "r Run", "r")?;
+        let asking = |s: &str| {
+            s.contains(" : ! #1 ")
+                && s.contains("#1 asks you: Which content?")
+                && s.contains("[w Reply]")
+        };
+        let asked = t.screen("question", asking)?;
+        crate::support::record("QUESTION CONTROLS", mouse, &asked);
+        assert!(!asked.contains("[r R"), "{asked}");
         let invocations = f.scratch.path().join("provider-invocations");
         let calls_before = fs::read_to_string(&invocations)?;
         // The worker is nudged once and the remediator confirms that owner input is necessary.
         assert_eq!(calls_before, "execution\nexecution\nremediation\n");
-        let log = f.scratch.path().join("state/ktask-dev/runner-1.log");
-        let log_before = fs::read(&log)?;
-        // The forward key asks for the answer; closing the form runs nothing.
-        if mouse {
-            t.click_action("r Answer")?;
-        } else {
-            t.send("r")?;
+        if !mouse {
+            // Neither Run nor Approve passes the question by.
+            t.send("v")?;
+            t.screen("approval points to the reply", |s| {
+                s.contains("This task asks you a question · w replies")
+            })?;
         }
-        let form = t.screen("forward opens the answer", |s| {
-            s.contains("Answer AI question") && s.contains("Which content?")
+        press(&mut t, mouse, "w Reply", "w")?;
+        let form = t.screen("reply form", |s| {
+            s.contains("Question: Which content?") && s.contains("[Save]")
         })?;
-        crate::support::record("FORWARD ASKS FOR THE ANSWER", mouse, &form);
+        crate::support::record("ANSWER FORM", mouse, &form);
         t.send("\x1b")?;
-        let still_waiting = t.screen("answer form closed", |s| {
-            !s.contains("Answer AI question") && s.contains("[r Answer]")
-        })?;
-        assert!(!still_waiting.contains("[r R"));
-        let after_rejected = f.ok(&["show", "1"])?;
-        assert!(
-            after_rejected["attempts"][0]["waiting_ms"]
-                .as_i64()
-                .unwrap()
-                >= waiting_task["attempts"][0]["waiting_ms"].as_i64().unwrap()
-        );
-        assert!(
-            after_rejected["attempts"][0]["owner_wait_ms"].as_i64()
-                > waiting_task["attempts"][0]["owner_wait_ms"].as_i64(),
-            "{after_rejected}"
-        );
-        for (before_role, after_role) in waiting_task["attempts"][0]["role_usage"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .zip(
-                after_rejected["attempts"][0]["role_usage"]
-                    .as_array()
-                    .unwrap(),
-            )
-        {
-            assert!(
-                after_role["provider_elapsed_ms"].as_i64().unwrap()
-                    >= before_role["provider_elapsed_ms"].as_i64().unwrap()
-            );
-        }
-        assert_eq!(
-            stable_evidence(after_rejected["attempts"].clone()),
-            stable_evidence(waiting_task["attempts"].clone())
-        );
+        t.screen("reply form closed", |s| asking(s) && !s.contains("[Save]"))?;
+        // Closing the form runs nothing.
+        assert_eq!(f.question(1)?, "Which content?");
         assert_eq!(fs::read_to_string(&invocations)?, calls_before);
-        assert_eq!(fs::read(&log)?, log_before);
-        if mouse {
-            t.click_action("r Answer")?;
-        } else {
-            t.send("w")?;
-        }
-        crate::support::record(
-            "ANSWER FORM",
-            mouse,
-            &t.screen("answer", |s| {
-                s.contains("Answer AI question") && s.contains("Which content?")
-            })?,
-        );
-        t.send("Human answer: verified")?;
-        t.screen("entered answer", |s| s.contains("Human answer: verified"))?;
-        if mouse {
-            t.click("Apply")?;
-        } else {
-            t.send("\r")?;
-        }
+        press(&mut t, mouse, "w Reply", "w")?;
+        t.screen("reply form again", |s| s.contains("[Save]"))?;
+        answer_in_current(&f, &mut t, mouse, "Human answer: verified")?;
         let complete = t.screen("complete", |s| {
             crate::support::finished(s) && s.contains("Queue complete.")
         })?;
-        crate::support::record("RESUMED SAME ATTEMPT", mouse, &complete);
+        crate::support::record("ANSWERED TASK COMPLETE", mouse, &complete);
         let completed = f.ok(&["show", "1"])?;
-        assert_eq!(completed["status"], "succeeded");
-        assert_eq!(completed["attempts"][0]["id"], attempt_id);
-        assert_eq!(completed["attempts"].as_array().unwrap().len(), 1);
+        assert_eq!(completed["status"], "succeeded", "{completed}");
+        assert_eq!(completed["attempts"].as_array().unwrap().len(), 2);
+        assert_eq!(completed["attempts"][0]["state"], "interrupted");
         assert_eq!(
             fs::read_to_string(&invocations)?,
-            "execution\nexecution\nremediation\nexecution\nreview\nvalidation\n"
+            format!("{calls_before}planning\nexecution\nreview\nvalidation\n")
         );
         for role in ["execution", "review", "validation"] {
             let prompt = fs::read_to_string(f.scratch.path().join(format!("prompt-{role}")))?;
-            assert!(prompt.contains("Which content?\nHuman answer: verified"));
+            assert!(
+                prompt.contains("Human answer: verified"),
+                "{role}: {prompt}"
+            );
         }
         t.send("q")?;
         t.finish()?;
@@ -15210,12 +14471,12 @@ fn real_tui_configuration_errors_and_live_check_guard() -> Result {
         "MISSING CHECKS",
         false,
         &t.screen("missing checks", |s| {
-            s.contains("ktask check-set") && s.contains("Needs dependency")
+            s.contains("#1 asks you:") && s.contains("ktask check-set")
         })?,
     );
-    f.wait_task_state("needs_dependency")?;
+    f.wait_task_state("needs_approval")?;
     service.save_check(&service.project_checks()?, &checks[0])?;
-    f.ok(&["stop", "1"])?;
+    f.ok(&["reject", "1", "--reason", "The checks are set up"])?;
     let mut missing = original.clone();
     missing.models[0] = None;
     let task = service.task(1)?.unwrap();
@@ -15310,46 +14571,40 @@ fn readiness_launch_failure_reopens_and_retries_with_mouse_and_keyboard() -> Res
             t.send("r")?;
         }
         let failed = t.screen("launch failure", |s| {
-            s.contains("Needs dependency")
-                && s.contains("Remediator failed")
+            s.contains("#1 asks you: Can you fix this project setup problem:")
                 && s.contains("codex executable not found")
         })?;
         crate::support::record("READINESS LAUNCH FAILED", mouse, &failed);
-        let waiting = f.wait_task_state("needs_dependency")?;
-        let attempts = waiting["attempts"].as_array().unwrap();
-        assert_eq!(attempts.len(), 1);
-        let attempt = attempts[0]["id"].clone();
+        f.wait_task_state("needs_approval")?;
         assert_eq!(fs::read(f.root.join("README.md"))?, original);
         t.send("q")?;
         t.finish()?;
 
         let mut reopened = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
         reopened.screen("reopened current", |s| s.contains("Readiness recovery"))?;
-        if mouse {
-            reopened.click_action("u Readiness")?;
-        } else {
-            reopened.send("u")?;
-        }
-        let retained = reopened.screen("retained startup error", |s| {
-            s.contains("Execution readiness") && s.contains("Remediator failed")
+        press(&mut reopened, mouse, "u Readiness", "u")?;
+        let retained = reopened.screen("retained question", |s| {
+            s.contains("Execution readiness") && s.contains("This task asks you:")
         })?;
-        assert!(retained.contains("codex executable not found on PATH"));
         crate::support::record("READINESS REOPENED", mouse, &retained);
         f.provider("normal")?;
+        f.planner()?;
         if mouse {
             reopened.click("u Refresh")?;
         } else {
             reopened.send("u")?;
         }
         let ready = reopened.screen("readiness refreshed", |s| {
-            s.contains("OK · Codex CLI") && s.contains("Recheck")
+            s.contains("OK · Codex CLI") && s.contains("[w Reply]")
         })?;
         crate::support::record("READINESS REPAIRED", mouse, &ready);
         if mouse {
-            click_readiness_forward(&mut reopened)?;
+            click_readiness_button(&mut reopened, "[w ")?;
         } else {
-            reopened.send("r")?;
+            reopened.send("w")?;
         }
+        reopened.screen("reply form", |s| s.contains("[Save]"))?;
+        answer_in_current(&f, &mut reopened, mouse, "Installed codex")?;
         let completed = reopened.screen("run after repair", |s| {
             support::finished(s) && s.contains("Queue complete.")
         })?;
@@ -15357,8 +14612,8 @@ fn readiness_launch_failure_reopens_and_retries_with_mouse_and_keyboard() -> Res
         reopened.send("q")?;
         reopened.finish()?;
         let done = f.wait_task_state("done")?;
-        assert_eq!(done["attempts"].as_array().unwrap().len(), 1);
-        assert_eq!(done["attempts"][0]["id"], attempt);
+        assert_eq!(done["attempts"].as_array().unwrap().len(), 2);
+        assert_eq!(done["attempts"][0]["state"], "interrupted");
         f.no_scratch()?;
     }
     Ok(())
@@ -15449,13 +14704,11 @@ fn missing_project_git_identity_reports_readiness_and_rechecks() -> Result {
     terminal.send("q")?;
     terminal.finish()?;
     f.ok(&["run"])?;
-    let waiting = f.wait_task_state("needs_dependency")?;
-    assert!(
-        waiting["explanation"]
-            .as_str()
-            .unwrap()
-            .contains("git config user.name NAME && git config user.email EMAIL")
+    assert_eq!(
+        f.question(1)?,
+        "Run git config user.name NAME && git config user.email EMAIL."
     );
+    let waiting = f.ok(&["show", "1"])?;
     assert_eq!(waiting["attempts"].as_array().unwrap().len(), 1);
     assert!(!f.root.join("result.txt").exists());
     f.git(&["config", "user.name", "Project Author"])?;
@@ -15472,8 +14725,9 @@ fn missing_project_git_identity_reports_readiness_and_rechecks() -> Result {
     terminal.screen("readiness closed", |s| !s.contains("Execution readiness"))?;
     terminal.send("q")?;
     terminal.finish()?;
-    let done = f.recheck("done")?;
-    assert_eq!(done["attempts"][0]["id"], waiting["attempts"][0]["id"]);
+    f.reply(1, "Git has an identity now")?;
+    let done = f.wait_task_state("done")?;
+    assert_eq!(done["attempts"].as_array().unwrap().len(), 2);
 
     Ok(())
 }
@@ -16186,41 +15440,32 @@ fn resume_from_paused_readiness(
 }
 
 #[test]
-fn readiness_offers_answer_and_the_answer_continues_the_attempt() -> Result {
+fn readiness_offers_the_reply_and_the_reply_runs_the_task_again() -> Result {
     for mouse in [false, true] {
         let f = Fixture::new()?;
         f.provider("question")?;
-        f.add("Answer then resume")?;
+        f.planner()?;
+        f.add("Reply from Readiness")?;
         f.ok(&["run"])?;
-        f.state("waiting")?;
-        let attempt = f.ok(&["show", "1"])?["attempts"][0]["id"].clone();
+        assert_eq!(f.question(1)?, "Which content?");
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
-        t.screen("question current", |s| s.contains("Answer then resume"))?;
-        if mouse {
-            t.click_action("u Readiness")?;
-        } else {
-            t.send("u")?;
-        }
-        // An open question's way forward is its answer.
-        let waiting = t.screen("open question asks for the answer", |s| {
-            s.contains("Needs input · answer to continue") && s.contains("[r Answer] [u Refresh]")
+        t.screen("question current", |s| s.contains("#1 asks you"))?;
+        press(&mut t, mouse, "u Readiness", "u")?;
+        let readiness = t.screen("an open question is answered by a reply", |s| {
+            s.contains("Question for you · reply to continue")
+                && s.contains("[m Models] [w Reply]")
+                && s.contains("Your reply is all it needs.")
         })?;
-        crate::support::record("READINESS QUESTION OPEN", mouse, &waiting);
+        crate::support::record("READINESS QUESTION OPEN", mouse, &readiness);
         if mouse {
-            click_readiness_forward(&mut t)?;
+            click_readiness_button(&mut t, "[w ")?;
         } else {
             t.send("w")?;
         }
-        t.screen("answer action", |s| s.contains("Answer AI question"))?;
-        t.send("Human answer: verified")?;
-        if mouse {
-            t.click("Apply")?;
-        } else {
-            t.send("\x13")?;
-        }
-        // The answer continues the same attempt at once; no second key is needed.
-        t.screen("same attempt resumes", |s| s.contains("Queue complete."))?;
-        assert_eq!(f.ok(&["show", "1"])?["attempts"][0]["id"], attempt);
+        t.screen("reply form", |s| s.contains("[Save]"))?;
+        answer_in_current(&f, &mut t, mouse, "Human answer: verified")?;
+        t.screen("the task runs again", |s| s.contains("Queue complete."))?;
+        assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
         t.send("q")?;
         t.finish()?;
         f.no_scratch()?;
@@ -16229,12 +15474,12 @@ fn readiness_offers_answer_and_the_answer_continues_the_attempt() -> Result {
 }
 
 #[test]
-fn cli_answer_while_browsing_queue_continues_and_current_refreshes() -> Result {
+fn cli_reply_while_browsing_queue_continues_and_current_refreshes() -> Result {
     let f = Fixture::new()?;
     f.provider("question")?;
     f.add("Question while browsing")?;
     f.ok(&["run"])?;
-    f.state("waiting")?;
+    assert_eq!(f.question(1)?, "Which content?");
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
     t.screen("question at Current", |s| {
         s.contains("Question while browsing")
@@ -16242,9 +15487,8 @@ fn cli_answer_while_browsing_queue_continues_and_current_refreshes() -> Result {
     t.send("2")?;
     let queue = t.screen("browsing queue", |s| s.contains("Queue · 1 shown"))?;
     crate::support::record("READINESS QUEUE BEFORE ANSWER", false, &queue);
-    f.provider("normal")?;
-    // An answer from the CLI continues the attempt; Current shows it when the owner returns.
-    f.ok(&["answer", "1", "--text", "Human answer: verified"])?;
+    // A reply from the CLI runs the task again; Current shows it when the owner returns.
+    f.reply(1, "Human answer: verified")?;
     t.send("1")?;
     let current = t.screen("answered task completes", |s| {
         crate::support::finished(s) && s.contains("Queue complete.")
@@ -16717,30 +15961,32 @@ exec /usr/bin/git "$@"
 }
 
 #[test]
-fn cli_answer_after_tui_exit_resumes_the_same_queue_attempt() -> Result {
+fn cli_reply_after_tui_exit_runs_the_task_that_asked() -> Result {
     let f = Fixture::new()?;
     f.provider("question")?;
     f.add("Question before exit")?;
-    f.add("Continue after answer")?;
+    f.add_answered("Runs while the question waits")?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
     t.send("r")?;
-    let question = t.screen("question waiting", |s| {
-        s.contains(" : ! #1 ") && s.contains("[r Answer]") && s.contains("│Needs input ·")
+    // The queue went on: the successor is finished while the first task still asks.
+    let question = t.screen("queue went on past the question", |s| {
+        s.contains(" : ! #1 ") && s.contains("#1 asks you: Which content?")
     })?;
     crate::support::record("QUESTION BEFORE EXIT", false, &question);
-    let attempt = f.ok(&["show", "1"])?["attempts"][0]["id"].clone();
+    f.wait_task_state_of(2, "done")?;
+    assert_eq!(f.question(1)?, "Which content?");
     t.send("q")?;
     t.finish()?;
-    f.provider("normal")?;
-    f.ok(&["answer", "1", "--text", "Human answer: verified"])?;
+    f.reply(1, "Human answer: verified")?;
     let mut reopened = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
-    let done = reopened.screen("automatic answer continuation", |s| {
+    let done = reopened.screen("the reply ran the first task", |s| {
         s.contains("Queue run · complete") && s.contains(" : No current task")
     })?;
     crate::support::record("ANSWER AFTER EXIT", false, &done);
-    let first = f.ok(&["show", "1"])?;
-    assert_eq!(first["attempts"].as_array().unwrap().len(), 1);
-    assert_eq!(first["attempts"][0]["id"], attempt);
+    assert_eq!(
+        f.ok(&["show", "1"])?["attempts"].as_array().unwrap().len(),
+        2
+    );
     assert_eq!(
         f.ok(&["show", "2"])?["attempts"].as_array().unwrap().len(),
         1
@@ -16883,41 +16129,29 @@ fn final_human_mark_done_completes_queue_session_with_mouse_and_keyboard() -> Re
 }
 
 #[test]
-fn marked_task_answer_continues_that_task_and_never_the_next() -> Result {
+fn a_marked_task_that_asked_keeps_its_marker_until_it_completes() -> Result {
     let f = Fixture::new()?;
     f.provider("question")?;
     f.add("Question on a marked task")?;
     f.ok(&["stop-after", "1"])?;
-    f.add("Must wait for another Run")?;
-    f.ok(&["run", "--background"])?;
-    let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 30)?;
-    t.screen("marked task waiting for an answer", |s| {
-        s.contains(" : ! #1 ") && s.contains("│Needs input")
-    })?;
-    t.send("q")?;
-    t.finish()?;
-    f.provider("normal")?;
-    let attempt = f.ok(&["show", "1"])?["attempts"][0]["id"].clone();
-    // An answer is the go-ahead for that task: its attempt continues at once.
-    f.ok(&["answer", "1", "--text", "Human answer: verified"])?;
-    let mut reopened = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 30)?;
-    let next = reopened.screen("answered task finished; marker stopped the run", |s| {
-        s.contains("Stopped after task #1 completed") && s.contains(" : ○ #2 ")
-    })?;
-    crate::support::record("MARKED TASK ANSWER CONTINUED", false, &next);
-    let done = f.ok(&["show", "1"])?;
-    assert_eq!(done["state"], "done");
-    assert_eq!(done["attempts"].as_array().unwrap().len(), 1);
-    assert_eq!(done["attempts"][0]["id"], attempt);
-    // The marker stops before the successor can start.
-    assert!(
-        f.ok(&["show", "2"])?["attempts"]
-            .as_array()
-            .unwrap()
-            .is_empty()
-    );
-    reopened.send("q")?;
-    reopened.finish()?;
+    f.add_answered("Runs while the question waits")?;
+    f.add_answered("Runs after the marked task")?;
+    f.ok(&["run"])?;
+    // The marker waits for completion, so the question stops nothing.
+    assert_eq!(f.question(1)?, "Which content?");
+    for id in ["2", "3"] {
+        assert_eq!(f.ok(&["show", id])?["state"], "done");
+    }
+    assert_eq!(f.ok(&["show", "1"])?["stop_after_completion"], true);
+    f.add_answered("Must wait for another Run")?;
+    f.reply(1, "Human answer: verified")?;
+    f.wait_task_state_of(1, "done")?;
+    f.supervisor_stopped()?;
+    let session = Service::open(f.db()?, &f.root, None)?
+        .execution_session()?
+        .unwrap();
+    assert_eq!(session.state, "stopped", "{}", session.reason);
+    assert_eq!(f.ok(&["show", "4"])?["attempts"], serde_json::json!([]));
     f.no_scratch()?;
     Ok(())
 }
@@ -17210,15 +16444,12 @@ fn cli_sets_and_clears_stop_after_in_every_unfinished_state() -> Result {
     }
     f.no_scratch()?;
 
-    for (provider, state) in [
-        ("question", "needs_input"),
-        ("dependency-request", "needs_dependency"),
-    ] {
+    for provider in ["question", "dependency-request"] {
         let f = Fixture::new()?;
         f.provider(provider)?;
-        f.add("Wait for the owner")?;
+        f.add("Ask the owner")?;
         f.ok(&["run"])?;
-        toggle(&f, "1", state)?;
+        toggle(&f, "1", "needs_approval")?;
         f.no_scratch()?;
     }
 
@@ -17353,37 +16584,6 @@ fn cli_marked_completion_allows_the_current_provider_wait_to_resume() -> Result 
 
     let completed = f.ok(&["show", "1"])?;
     assert_eq!(completed["status"], "succeeded");
-    assert_eq!(completed["attempts"].as_array().unwrap().len(), 1);
-    assert_eq!(completed["attempts"][0]["id"], attempt);
-    let session = service.execution_session()?.unwrap();
-    assert_eq!(session.state, "stopped");
-    assert_eq!(session.reason, "Stopped after task #3 completed");
-    assert_eq!(f.ok(&["show", "2"])?["attempts"], serde_json::json!([]));
-    f.no_scratch()?;
-    Ok(())
-}
-
-#[test]
-fn cli_marked_completion_allows_an_answer_to_resume_the_current_task() -> Result {
-    let f = Fixture::new()?;
-    for title in ["Waiting for answer", "Successor", "Already completed work"] {
-        f.add(title)?;
-    }
-    f.provider("question")?;
-    f.ok(&["run"])?;
-    f.state("waiting")?;
-    let attempt = f.ok(&["show", "1"])?["attempts"][0]["id"].clone();
-
-    f.ok(&["stop-after", "3"])?;
-    f.ok(&["done", "3"])?;
-    let service = Service::open(f.db()?, &f.root, None)?;
-    assert_eq!(service.execution_session()?.unwrap().state, "waiting");
-    let receipt = f.ok(&["answer", "1", "--text", "Human answer: verified"])?;
-    assert!(receipt["continuation_error"].is_null(), "{receipt}");
-    f.state("succeeded")?;
-    f.supervisor_stopped()?;
-
-    let completed = f.ok(&["show", "1"])?;
     assert_eq!(completed["attempts"].as_array().unwrap().len(), 1);
     assert_eq!(completed["attempts"][0]["id"], attempt);
     let session = service.execution_session()?.unwrap();
@@ -18713,64 +17913,27 @@ fn retry_reservation_preserves_revision_history_and_rejects_stale_edit() -> Resu
 }
 
 #[test]
-fn background_startup_reports_project_setup_in_cli_and_tui() -> Result {
+fn background_startup_asks_about_project_setup_in_cli_and_tui() -> Result {
     for (mouse, cols, rows) in [(false, 70, 22), (true, 120, 30)] {
         let f = Fixture::new()?;
         f.add("Commit identity is missing")?;
+        f.planner()?;
         f.git(&["config", "user.name", ""])?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         t.screen("pending", |s| s.contains("Commit identity is missing"))?;
         press(&mut t, mouse, "r Run", "r")?;
-        let waiting = t.screen("remediator's Git setup instructions", |s| {
-            s.contains("Needs dependency") && s.contains("git config user.name")
+        let asked = t.screen("remediator's Git setup question", |s| {
+            s.contains(" : ! #1 ") && s.contains("#1 asks you: Run git config user.name")
         })?;
-        assert!(!waiting.contains("[X Decline]"), "{waiting}");
-        support::record("STARTUP ERROR", mouse, &waiting);
-        let cli = f.wait_task_state("needs_dependency")?;
-        assert!(
-            cli["explanation"]
-                .as_str()
-                .unwrap()
-                .contains("Git commit identity")
-        );
-        let requirement = cli["dependencies"][0]["id"].to_string();
-        let decline = f
-            .process()
-            .args([
-                "dependency-decline",
-                "1",
-                "--requirement",
-                &requirement,
-                "--reason",
-                "Continue without Git identity",
-            ])
-            .output()?;
-        assert!(!decline.status.success(), "{decline:?}");
-        assert!(
-            String::from_utf8_lossy(&decline.stderr)
-                .contains("Fix the project setup and Recheck, or Stop"),
-            "{decline:?}"
-        );
-        if mouse {
-            let refusal = t.click_action("X Decline").unwrap_err();
-            assert!(
-                refusal.to_string().contains("action \"X Decline\" missing"),
-                "{refusal}"
-            );
-            assert!(t.current_screen().contains("╭ More actions "));
-            t.send("\x1b")?;
-        } else {
-            t.send("X")?;
-            t.screen("setup cannot be declined from the keyboard", |s| {
-                s.contains("Fix the project setup and Recheck, or Stop")
-                    && !s.contains("╭ Decline dependency")
-            })?;
-        }
-        let unchanged = f.wait_task_state("needs_dependency")?;
-        assert_eq!(unchanged["dependencies"], cli["dependencies"]);
-        assert_eq!(unchanged["attempts"][0]["id"], cli["attempts"][0]["id"]);
+        support::record("STARTUP ERROR", mouse, &asked);
+        assert!(f.question(1)?.contains("git config user.name"));
         f.git(&["config", "user.name", "Project Author"])?;
-        press(&mut t, mouse, "r Recheck", "r")?;
+        press(&mut t, mouse, "w Reply", "w")?;
+        t.screen("reply form", |s| s.contains("[Save]"))?;
+        t.send("Git has an identity now")?;
+        press(&mut t, mouse, "Save", "\x13")?;
+        t.screen("replied", |s| s.contains("Task #1 · Discussion"))?;
+        press(&mut t, mouse, "Close", "\x1b")?;
         t.screen("Git setup confirmed", |s| {
             support::finished(s) && s.contains("Queue complete")
         })?;
@@ -18783,52 +17946,46 @@ fn background_startup_reports_project_setup_in_cli_and_tui() -> Result {
 }
 
 #[test]
-fn dependency_remediator_rechecks_git_initialization_and_baseline_setup() -> Result {
+fn replies_walk_git_initialization_and_baseline_setup() -> Result {
     let f = Fixture::new()?;
     f.add("Wait until the repository has a baseline")?;
     fs::rename(f.root.join(".git"), f.scratch.path().join("original-git"))?;
     f.ok(&["run"])?;
-    let uninitialized = f.wait_task_state("needs_dependency")?;
-    assert!(
-        uninitialized["explanation"]
-            .as_str()
-            .unwrap()
-            .contains("git init")
-    );
-    let attempt = uninitialized["attempts"][0]["id"].clone();
+    assert!(f.question(1)?.contains("git init"));
     f.git(&["init", "-q", "-b", "master"])?;
-    let unborn = f.recheck("needs_dependency")?;
-    assert_eq!(unborn["attempts"][0]["id"], attempt);
-    assert!(unborn["explanation"].as_str().unwrap().contains("git add"));
+    f.reply(1, "The repository exists now")?;
+    support::eventually("the next setup question", || {
+        Ok(f.ok(&["show", "1"])?["escalation"]
+            .as_str()
+            .is_some_and(|question| question.contains("git add"))
+            .then_some(()))
+    })?;
+    f.supervisor_stopped()?;
     f.git(&["config", "user.name", "Fixture Author"])?;
     f.git(&["config", "user.email", "fixture@example.com"])?;
     f.git(&["add", "README.md"])?;
     f.git(&["commit", "-qm", "Initial baseline"])?;
-    let done = f.recheck("done")?;
-    assert_eq!(done["attempts"][0]["id"], attempt);
-    assert_eq!(done["attempts"].as_array().unwrap().len(), 1);
+    f.reply(1, "The baseline is committed")?;
+    let done = f.wait_task_state("done")?;
+    assert_eq!(done["attempts"].as_array().unwrap().len(), 3);
     Ok(())
 }
 
 #[test]
-fn dependency_remediator_rechecks_after_the_owner_configures_the_project_check() -> Result {
+fn a_reply_runs_the_task_after_the_owner_configures_the_project_check() -> Result {
     let f = Fixture::new()?;
     f.add("Work needs a check")?;
     f.db()?
         .connection()
         .execute("UPDATE project_checks SET enabled=0 WHERE project_id=1", [])?;
     f.ok(&["run"])?;
-    let waiting = f.ok(&["current"])?;
-    assert_eq!(waiting["state"], "needs_dependency");
     assert!(
-        waiting["explanation"]
-            .as_str()
-            .unwrap()
+        f.question(1)?
             .contains("ktask check-set build --command true")
     );
     f.ok(&["check-set", "build", "--command", "true"])?;
-    let done = f.recheck("done")?;
-    assert_eq!(done["attempts"][0]["id"], waiting["attempts"][0]["id"]);
+    f.reply(1, "The check is configured")?;
+    f.wait_task_state("done")?;
     Ok(())
 }
 

@@ -61,7 +61,8 @@ pub(crate) struct TaskFacts {
     pub phase: State,
     pub kind: Kind,
     pub wait: Option<Wait>,
-    pub question_open: bool,
+    /// The draft asks the owner a question.
+    pub escalated: bool,
     pub capacity: bool,
     pub orphaned: bool,
 }
@@ -80,7 +81,7 @@ impl TaskFacts {
                     .find_map(|step| step.provider.as_deref());
                 Wait::read(a.wait_reason.as_deref(), a.resume_at_ms, provider)
             }),
-            question_open: attempt.is_some_and(|a| a.question.is_some()),
+            escalated: task.escalation.is_some(),
             capacity: attempt.is_some_and(|a| a.resource_pause.is_some()),
             orphaned: attempt.and_then(|a| a.report.as_deref()) == Some(super::session::ORPHANED),
         }
@@ -95,11 +96,8 @@ impl TaskFacts {
             launch_capacity,
         } = runtime;
         match self.phase {
+            State::NeedsApproval if self.escalated => Situation::Question,
             State::NeedsApproval => Situation::Approval,
-            State::NeedsInput if self.question_open => Situation::Answer,
-            State::NeedsInput if supervisor => Situation::Starting,
-            State::NeedsInput => Situation::Answered,
-            State::NeedsDependency => Situation::Dependency,
             State::Paused if self.capacity => Situation::Capacity,
             State::Paused if self.orphaned => Situation::SupervisorMissing,
             State::Paused => Situation::Paused,
@@ -173,10 +171,8 @@ pub(crate) enum Situation {
     Provider(Wait),
     Paused,
     SupervisorMissing,
-    Answer,
-    Answered,
+    Question,
     Approval,
-    Dependency,
     Capacity,
     Failed,
     Human,
@@ -207,14 +203,11 @@ impl Situation {
             Self::Starting => Activity::Starting,
             Self::Executing => Activity::Executing,
             Self::Provider(_)
-            | Self::Answer
+            | Self::Question
             | Self::Approval
-            | Self::Dependency
             | Self::Capacity
             | Self::Setup(_) => Activity::Waiting,
-            Self::Paused | Self::SupervisorMissing | Self::Answered | Self::Failed => {
-                Activity::Stopped
-            }
+            Self::Paused | Self::SupervisorMissing | Self::Failed => Activity::Stopped,
             _ => Activity::Idle,
         }
     }
@@ -237,10 +230,8 @@ impl Situation {
             Self::Provider(wait) => wait.label(),
             Self::Paused => "Paused",
             Self::SupervisorMissing => "Runner stopped",
-            Self::Answer => "Needs input",
-            Self::Answered => "Answer saved",
+            Self::Question => "Question for you",
             Self::Approval => State::NeedsApproval.label(),
-            Self::Dependency => "Needs dependency",
             Self::Capacity => "Capacity limit",
             Self::Failed => "Failed",
             Self::Human => "Your task",
@@ -279,7 +270,7 @@ mod tests {
             phase: State::Running,
             kind: Kind::Ai,
             wait: Some(wait),
-            question_open: false,
+            escalated: false,
             capacity: false,
             orphaned: false,
         };
@@ -329,7 +320,7 @@ mod tests {
             phase: State::Pending,
             kind: Kind::Ai,
             wait: None,
-            question_open: false,
+            escalated: false,
             capacity: false,
             orphaned: false,
         };
@@ -360,15 +351,14 @@ mod tests {
             .situation(live, &missing),
             Situation::Executing
         );
-        for (phase, expected) in [
-            (State::NeedsInput, Situation::Answer),
-            (State::NeedsApproval, Situation::Approval),
-            (State::NeedsDependency, Situation::Dependency),
-            (State::Paused, Situation::Capacity),
+        for (phase, escalated, expected) in [
+            (State::NeedsApproval, true, Situation::Question),
+            (State::NeedsApproval, false, Situation::Approval),
+            (State::Paused, false, Situation::Capacity),
         ] {
             let facts = TaskFacts {
                 phase,
-                question_open: true,
+                escalated,
                 capacity: true,
                 ..facts
             };

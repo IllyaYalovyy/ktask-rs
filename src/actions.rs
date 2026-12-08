@@ -94,14 +94,12 @@ impl App {
                     })
             }
             Action::Run => {
-                (matches!(self.view, View::Current | View::Queue)
-                    || self.view == View::Config
-                        && current.is_some_and(|t| t.status() == Status::NeedsDependency))
+                matches!(self.view, View::Current | View::Queue)
                     && self
                         .forward_action()
                         .is_some_and(|step| step != TaskAction::Approve)
             }
-            Action::Answer => self.view == View::Current && allows(current, TaskAction::Answer),
+            Action::Reply => self.view == View::Current && self.asking().is_some(),
             Action::FullText => {
                 matches!(self.view, View::Current | View::Queue | View::History)
                     && selected.is_some_and(|task| !self.summarized(task.id).is_empty())
@@ -109,19 +107,9 @@ impl App {
             Action::AskOps => {
                 self.view == View::Current
                     && self.backend.discussion_available()
-                    && [
-                        TaskAction::Stop,
-                        TaskAction::Resume,
-                        TaskAction::Retry,
-                        TaskAction::Recheck,
-                    ]
-                    .into_iter()
-                    .any(|step| allows(current, step))
-            }
-            Action::DeclineDependency => {
-                self.view == View::Current
-                    && self.dependency_decline_restriction.is_none()
-                    && allows(current, TaskAction::DeclineDependency)
+                    && [TaskAction::Stop, TaskAction::Resume, TaskAction::Retry]
+                        .into_iter()
+                        .any(|step| allows(current, step))
             }
             // A live run can be paused from every screen, not only Current.
             Action::Pause => {
@@ -152,8 +140,13 @@ impl App {
             Action::CopyToQueue => {
                 self.view == View::History && allows(selected, TaskAction::CopyToQueue)
             }
+            // The reply is all a question asks of the owner: Current offers no approval of it.
             Action::Approve | Action::Reject => {
-                queue_or_current && selected.is_some_and(|t| t.approvable_draft().is_some())
+                queue_or_current
+                    && selected.is_some_and(|t| {
+                        t.approvable_draft().is_some()
+                            && (self.view != View::Current || t.escalation.is_none())
+                    })
             }
             Action::Models | Action::Edit => queue_or_current && allows(selected, TaskAction::Edit),
             Action::Move => self.view == View::Queue && allows(selected, TaskAction::Move),
@@ -216,15 +209,9 @@ impl App {
                 return "No ops summary here · Enter Details shows the stored text".into();
             }
             Action::AskOps => {
-                return "Ops acts on a current task that can stop, resume, retry or recheck".into();
+                return "Ops acts on a current task that can stop, resume or retry".into();
             }
-            Action::Answer => TaskAction::Answer,
-            Action::DeclineDependency => {
-                if let Some(reason) = self.dependency_decline_restriction {
-                    return reason.into();
-                }
-                TaskAction::DeclineDependency
-            }
+            Action::Reply => return "No task asks you a question · d opens Discussion".into(),
             Action::Pause => TaskAction::Pause,
             Action::Stop => TaskAction::Stop,
             Action::Restart => TaskAction::Restart,
@@ -248,10 +235,14 @@ impl App {
             }
             _ => return ELSEWHERE.into(),
         };
+        if matches!(action, Action::Approve | Action::Reject | Action::Run)
+            && self.view == View::Current
+            && self.current().is_some_and(|task| task.escalation.is_some())
+        {
+            return "This task asks you a question · w replies".into();
+        }
         let target = match action {
-            Action::Run | Action::Answer | Action::DeclineDependency | Action::Pause => {
-                self.current()
-            }
+            Action::Run | Action::Pause => self.current(),
             Action::Stop | Action::Restart => self.stop_target(),
             _ => self.selected_task(),
         };
@@ -323,7 +314,7 @@ impl App {
                     | Action::Models
                     | Action::Approve
                     | Action::Reject
-                    | Action::Answer
+                    | Action::Reply
                     | Action::Pause
                     | Action::Stop
                     | Action::Restart
@@ -525,9 +516,8 @@ impl App {
             | Action::Breakdown
             | Action::QueueReview
             | Action::Discussion
-            | Action::Answer
+            | Action::Reply
             | Action::AskOps
-            | Action::DeclineDependency
             | Action::Models
             | Action::Reject
             | Action::Stop

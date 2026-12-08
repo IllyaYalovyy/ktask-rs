@@ -1,12 +1,9 @@
 //! Durable local prerequisites and their resolution.
 use super::{
-    Service, VersionedTask, bump,
-    commands::allowed,
+    Service, VersionedTask,
     execution::Run,
     interventions::{self, Intervention},
-    lifecycle, now_ms,
-    progress::Decision,
-    require,
+    lifecycle, now_ms, require,
 };
 use crate::instance::Paths;
 use crate::storage::{Error, Result};
@@ -26,10 +23,8 @@ pub use version::VersionBound;
 pub(crate) const SETUP_AVAILABLE: &str = "Project setup is now available";
 pub(crate) const INTERRUPTED_RECHECK: &str = "Dependency remediator was interrupted.";
 pub(crate) const PROJECT_SETUP: &str = "Project execution setup";
-pub(crate) const SETUP_ACTION: &str = "Fix the project setup and Recheck, or Stop";
 pub(crate) const UNVERIFIED_RESUME: &str =
     "Unverified worker dependency request. Resume to verify it against the task";
-pub(crate) const DECLINED_RESUME: &str = "Dependency declined; continuing this attempt";
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -58,21 +53,12 @@ pub struct Dependency {
     pub necessity: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub necessity_reason: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub decline: Option<Decline>,
     #[serde(skip)]
     pub(super) attempt: Option<i64>,
     #[serde(skip)]
     pub(super) confirmed: bool,
     #[serde(skip)]
     pub(crate) install_tree: Option<String>,
-}
-
-#[derive(Clone, Debug, Serialize)]
-pub struct Decline {
-    pub reason: String,
-    pub actor_kind: String,
-    pub actor: String,
 }
 
 impl Dependency {
@@ -108,28 +94,8 @@ impl Dependency {
             && self.requirement.item == PROJECT_SETUP
     }
 
-    pub(crate) fn decline_restriction(&self) -> Option<&'static str> {
-        if self.is_project_setup() {
-            Some(SETUP_ACTION)
-        } else if self.install_tree.is_some() {
-            Some("Resolve the project-local install's Git changes and Recheck, or Stop")
-        } else {
-            None
-        }
-    }
-
-    pub(crate) fn can_decline(&self, attempt: Option<i64>) -> bool {
-        self.awaits_resolution(attempt) && self.decline_restriction().is_none()
-    }
-
     pub(crate) fn probe_ready(&self) -> bool {
         self.confirmed
-    }
-
-    pub(crate) fn awaits_resolution(&self, attempt: Option<i64>) -> bool {
-        self.probe_ready()
-            && (self.state == "waiting"
-                || self.state == "unverified" && attempt.is_some() && self.attempt == attempt)
     }
 }
 
@@ -143,8 +109,7 @@ pub(super) fn task_dependencies(
                 (q.necessity IS NOT 'dismissed'
                  AND (q.attempt_id IS NULL OR q.requested_by_kind<>'ai' OR q.necessity IS 'confirmed')
                  AND (a.state IS NOT 'interrupted' OR q.state='satisfied') OR q.install_tree IS NOT NULL),
-                q.attempt_id,q.decline_reason,q.declined_by_kind,q.declined_by,
-                q.necessity,q.necessity_reason,q.requested_by_kind,q.requested_by,q.install_tree,
+                q.attempt_id,q.necessity,q.necessity_reason,q.requested_by_kind,q.requested_by,q.install_tree,
                 q.version_bound,CASE WHEN q.required_version IS NOT NULL
                     THEN coalesce(q.version_reason,'no reason given') END,q.version_dropped
          FROM task_requirements q LEFT JOIN attempts a ON a.id=q.attempt_id
@@ -157,30 +122,22 @@ pub(super) fn task_dependencies(
                 kind: r.get(1)?,
                 item: r.get(2)?,
                 version: r.get(3)?,
-                version_bound: r.get(19)?,
-                version_reason: r.get(20)?,
+                version_bound: r.get(16)?,
+                version_reason: r.get(17)?,
                 scope: r.get(4)?,
                 stage: r.get(5)?,
                 reproduction: r.get(6)?,
             },
             state: r.get(7)?,
             observed: r.get(8)?,
-            version_dropped: r.get(21)?,
+            version_dropped: r.get(18)?,
             confirmed: r.get(9)?,
             attempt: r.get(10)?,
-            decline: match r.get(11)? {
-                Some(reason) => Some(Decline {
-                    reason,
-                    actor_kind: r.get(12)?,
-                    actor: r.get(13)?,
-                }),
-                None => None,
-            },
-            necessity: r.get(14)?,
-            necessity_reason: r.get(15)?,
-            requested_by_kind: r.get(16)?,
-            requested_by: r.get(17)?,
-            install_tree: r.get(18)?,
+            necessity: r.get(11)?,
+            necessity_reason: r.get(12)?,
+            requested_by_kind: r.get(13)?,
+            requested_by: r.get(14)?,
+            install_tree: r.get(15)?,
         };
         Ok(dependency)
     })?;
@@ -404,30 +361,6 @@ impl Service {
         if let Some(token) = token {
             require(tx.query_row("SELECT EXISTS(SELECT 1 FROM attempts a JOIN current_tasks c ON c.latest_attempt_id=a.id WHERE a.id=?1 AND a.task_id=?2 AND a.project_id=?3 AND a.execution_token=?4 AND a.state='running' AND c.id=?2)",params![attempt,task,self.project_id,token],|r|r.get::<_,bool>(0))?,"Worker requirement capability is stale")?;
         }
-        let declined: Option<(i64, String)> = tx
-            .query_row(
-                "SELECT id,decline_reason FROM task_requirements
-             WHERE task_id=?1 AND kind=?2 AND item=?3 AND decline_reason IS NOT NULL
-             ORDER BY id LIMIT 1",
-                params![task, req.kind, req.item],
-                |r| Ok((r.get(0)?, r.get(1)?)),
-            )
-            .optional()?;
-        if let Some((id, reason)) = declined {
-            let message = format!("{} {} was declined: {reason}", req.kind, req.item);
-            if let Some(attempt) = attempt {
-                tx.execute(
-                    "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message,workflow_key)
-                     SELECT ?1,?2,?3,?4,'dependency.repeated','error',?5,?6
-                     WHERE NOT EXISTS (
-                         SELECT 1 FROM events e WHERE e.attempt_id=?3
-                           AND e.kind='dependency.repeated' AND e.workflow_key=?6)",
-                    params![self.project_id, task, attempt, now_ms(), message, id.to_string()],
-                )?;
-            }
-            tx.commit()?;
-            return Err(Error::Conflict(message));
-        }
         if let Some(attempt) = attempt
             && let Some(id) = tx.query_row(
                 "SELECT q.id FROM task_requirements q
@@ -497,40 +430,7 @@ impl Service {
     }
 
     pub fn pending_dependency(&self, attempt: i64) -> Result<Option<String>> {
-        if let Some((_, message)) = self.repeated_decline(attempt)? {
-            return Ok(Some(message));
-        }
-        self.unmet_worker_dependency(attempt)
-    }
-
-    pub(crate) fn unmet_worker_dependency(&self, attempt: i64) -> Result<Option<String>> {
         pending_reason(self.db.connection(), attempt)
-    }
-
-    pub(crate) fn repeated_decline(&self, attempt: i64) -> Result<Option<(i64, String)>> {
-        Ok(self
-            .db
-            .connection()
-            .query_row(
-                "SELECT id,message FROM events WHERE attempt_id=?1 AND kind='dependency.repeated'
-               AND workflow_key IS NOT NULL ORDER BY id LIMIT 1",
-                [attempt],
-                |r| Ok((r.get(0)?, r.get(1)?)),
-            )
-            .optional()?)
-    }
-
-    pub(crate) fn has_legacy_worker_dependency_wait(&self) -> Result<bool> {
-        Ok(self.db.connection().query_row(
-            "SELECT EXISTS(SELECT 1 FROM attempts a JOIN current_tasks c ON c.latest_attempt_id=a.id
-             WHERE a.project_id=?1 AND a.state='waiting' AND a.wait_reason='dependency'
-               AND EXISTS(SELECT 1 FROM task_requirements q WHERE q.attempt_id=a.id
-                   AND q.requested_by_kind='ai' AND q.necessity IS NULL AND q.state<>'satisfied')
-               AND NOT EXISTS(SELECT 1 FROM task_requirements q WHERE q.task_id=a.task_id
-                   AND q.state='waiting' AND (q.attempt_id IS NULL OR q.requested_by_kind<>'ai' OR q.necessity IS 'confirmed')))",
-            [self.project_id],
-            |r| r.get(0),
-        )?)
     }
 
     /// Reopen a prior verdict only when fresh machine evidence differs. The new
@@ -728,14 +628,7 @@ impl Service {
                     reproduction,requested_by_kind,requested_by,state,created_at_ms)
                  VALUES (?1,?2,?3,'registered_tool',?4,'project','baseline',?5,'system','supervisor','unverified',?6)
                  ON CONFLICT DO UPDATE SET attempt_id=excluded.attempt_id,reproduction=excluded.reproduction,
-                    necessity=CASE WHEN task_requirements.decline_reason IS NOT NULL THEN NULL
-                                   ELSE task_requirements.necessity END,
-                    necessity_reason=CASE WHEN task_requirements.decline_reason IS NOT NULL THEN NULL
-                                          ELSE task_requirements.necessity_reason END,
-                    decline_reason=NULL,declined_by_kind=NULL,declined_by=NULL,
-                    state=CASE WHEN task_requirements.state='waiting' THEN 'waiting' ELSE 'unverified' END
-                 WHERE task_requirements.decline_reason IS NULL
-                    OR (task_requirements.requested_by_kind='system' AND task_requirements.requested_by='supervisor')",
+                    state=CASE WHEN task_requirements.state='waiting' THEN 'waiting' ELSE 'unverified' END",
                 params![self.project_id,run.task,run.attempt,item,problem,now],
             )?;
         } else {
@@ -755,7 +648,7 @@ impl Service {
                                   THEN '\nSupervisor probe: ' || q.observed ELSE '' END
              FROM task_requirements q LEFT JOIN attempts a ON a.id=q.attempt_id
              WHERE q.project_id=?1 AND q.task_id=?2 AND (a.revision=?3 OR q.attempt_id IS NULL)
-               AND q.necessity IS NOT NULL AND q.state='satisfied' AND q.decline_reason IS NULL
+               AND q.necessity IS NOT NULL AND q.state='satisfied'
              ORDER BY q.id",
         )?;
         Ok(statement
@@ -764,119 +657,6 @@ impl Service {
             })?
             .collect::<rusqlite::Result<Vec<_>>>()?
             .join("\n"))
-    }
-
-    pub(crate) fn decline_constraints(&self, task: i64) -> Result<String> {
-        Ok(self
-            .dependencies(task)?
-            .iter()
-            .filter_map(|d| Some(format!("{}: {}", d.label(), d.decline.as_ref()?.reason)))
-            .collect::<Vec<_>>()
-            .join("\n"))
-    }
-
-    /// The resolution and any continuation request commit together against the task version.
-    pub fn decline_dependency(
-        &mut self,
-        target: VersionedTask,
-        id: i64,
-        reason: &str,
-    ) -> Result<Decline> {
-        let reason = reason.trim();
-        require(
-            !reason.is_empty() && reason.chars().count() <= 2048 && !reason.contains('\0'),
-            "Decline reason is required and must be at most 2048 characters",
-        )?;
-        let decline = Decline {
-            reason: reason.into(),
-            actor_kind: self.actor.kind.as_str().into(),
-            actor: self.actor.name.clone(),
-        };
-        let tx = self
-            .db
-            .connection_mut()
-            .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        allowed(
-            &tx,
-            self.project_id,
-            target,
-            lifecycle::Action::DeclineDependency,
-        )?;
-        let attempt: Option<i64> = tx
-            .query_row(
-                "SELECT CASE WHEN attempt_state='waiting' THEN latest_attempt_id END
-             FROM current_tasks WHERE project_id=?1 AND id=?2",
-                params![self.project_id, target.id],
-                |r| r.get(0),
-            )
-            .optional()?
-            .ok_or_else(|| {
-                Error::Conflict("Only the current task can decline a dependency".into())
-            })?;
-        let dependency = task_dependencies(&tx, self.project_id, target.id)?
-            .into_iter()
-            .find(|d| d.id == id && d.awaits_resolution(attempt))
-            .ok_or_else(|| {
-                Error::Conflict("Dependency is not awaiting resolution for this task".into())
-            })?;
-        if let Some(reason) = dependency.decline_restriction() {
-            return Err(Error::Conflict(reason.into()));
-        }
-        let now = now_ms();
-        tx.execute(
-            "UPDATE task_requirements SET necessity='dismissed',state='satisfied',
-                decline_reason=?2,declined_by_kind=?3,declined_by=?4 WHERE id=?1",
-            params![id, decline.reason, decline.actor_kind, decline.actor],
-        )?;
-        tx.execute(
-            "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message)
-             VALUES (?1,?2,?3,?4,'dependency.declined','info',?5)",
-            params![
-                self.project_id,
-                target.id,
-                attempt,
-                now,
-                format!(
-                    "{} {}: Dependency #{id} declined by {} {}: {reason}",
-                    dependency.requirement.kind,
-                    dependency.requirement.item,
-                    decline.actor_kind,
-                    decline.actor
-                )
-            ],
-        )?;
-        if !task_dependencies(&tx, self.project_id, target.id)?
-            .iter()
-            .any(|d| d.awaits_resolution(attempt))
-        {
-            let paused = tx.execute(
-                "UPDATE attempts SET state='paused',wait_reason=NULL,waiting_since_ms=NULL,resume_at_ms=NULL,
-                    report=?2
-                 WHERE id=?1 AND state='waiting' AND wait_reason='dependency'",
-                params![attempt, DECLINED_RESUME],
-            )?;
-            // Without a continuing session the paused task still needs the owner.
-            if paused > 0
-                && super::session::request_dependency_continuation(
-                    &tx,
-                    self.project_id,
-                    target.id,
-                    now,
-                )?
-            {
-                interventions::end_wait(&tx, target.id, now)?;
-            }
-        }
-        bump(&tx, target, now)?;
-        interventions::record(
-            &tx,
-            self.project_id,
-            target.id,
-            &self.actor,
-            Intervention::DeclineDependency,
-        )?;
-        tx.commit()?;
-        Ok(decline)
     }
 
     /// Prior judgments for this exact tool can guide an independent decision about a new task.
@@ -909,36 +689,6 @@ impl Service {
         })?;
         entries.collect::<rusqlite::Result<_>>().map_err(Into::into)
     }
-
-    /// Called only after the guardian has stopped and reaped the worker. This freezes the
-    /// active clock and preserves the attempt phase, repair count and provider session.
-    pub fn wait_for_dependency(&mut self, attempt: i64, token: &str, reason: &str) -> Result<()> {
-        let tx = self
-            .db
-            .connection_mut()
-            .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let now = now_ms();
-        let task: i64 = tx.query_row(
-            "SELECT task_id FROM attempts WHERE id=?1 AND execution_token=?2 AND state='running'",
-            params![attempt, token],
-            |r| r.get(0),
-        )?;
-        settle_dependency_wait(&tx, self.project_id, attempt, task, now, reason, false)?;
-        tx.commit()?;
-        Ok(())
-    }
-
-    pub(crate) fn require_dependency_recheck(&self, target: VersionedTask) -> Result<()> {
-        let current = self.current_id()?;
-        require(
-            current == Some(target.id),
-            "Only the current task can recheck dependencies",
-        )?;
-        let tx = self.db.connection().unchecked_transaction()?;
-        allowed(&tx, self.project_id, target, lifecycle::Action::Recheck)?;
-        tx.commit()?;
-        Ok(())
-    }
 }
 
 #[derive(Clone, Copy)]
@@ -957,28 +707,10 @@ pub(crate) struct Resolution<'a> {
     pub model: Option<&'a super::ModelConfig>,
 }
 
-/// Consuming a repeated request and entering remediation must survive interruption together.
-pub(crate) struct RouteRepeatedDecline(pub i64);
-
-impl Decision for RouteRepeatedDecline {
-    fn record(&self, tx: &Transaction<'_>, run: &Run) -> Result<()> {
-        require(
-            tx.execute(
-                "UPDATE events SET workflow_key=NULL WHERE id=?1 AND attempt_id=?2
-                   AND kind='dependency.repeated' AND workflow_key IS NOT NULL",
-                params![self.0, run.attempt],
-            )? == 1,
-            "Repeated dependency request changed before remediation",
-        )
-    }
-}
-
 fn preserve_provider_denial(result: String, observed: Option<&str>) -> String {
     let denied = observed.is_some_and(|value| value.starts_with("PROVIDER_DENIED|"));
     if denied && !result.starts_with("OK:") {
-        format!(
-            "PROVIDER_DENIED|Worker access is still denied; repair the tool, then Recheck. Observed: {result}"
-        )
+        format!("PROVIDER_DENIED|Worker access is still denied. Observed: {result}")
     } else {
         result
     }
@@ -1042,76 +774,6 @@ fn pending_reason(db: &rusqlite::Connection, attempt: i64) -> Result<Option<Stri
     )
     .optional()
     .map_err(Into::into)
-}
-
-/// Shared by normal worker settlement and orphan recovery, both after workers are reaped.
-pub(super) fn settle_dependency_wait(
-    tx: &Transaction<'_>,
-    project: i64,
-    attempt: i64,
-    task: i64,
-    now: i64,
-    reason: &str,
-    orphaned: bool,
-) -> Result<()> {
-    require(
-        confirmed_dependency_reason(tx, attempt)?.is_some(),
-        "Confirmed dependency disappeared before settlement",
-    )?;
-    require(tx.execute("UPDATE attempts SET state='waiting',wait_reason='dependency',waiting_since_ms=?2,resume_at_ms=NULL,report=?3,observer_handoff='retained',observer_blocker=NULL WHERE id=?1 AND state='running'",params![attempt,now,reason])? == 1,"Attempt changed before dependency wait")?;
-    // A baseline failure provisionally opened round one before the worker could identify
-    // an undeclared tool. A wait settles that discovery, not a completed code repair.
-    let refunded = tx.execute(
-        "UPDATE attempt_progress SET repair_round=0,
-            context=replace(context,'Supervisor checks failed, repair round 1/10.',
-                'Supervisor checks failed before implementation; dependency wait recorded.')
-         WHERE attempt_id=?1 AND phase='fix' AND repair_round=1
-           AND instr(context,?2)>0",
-        params![attempt, super::progress::BASELINE_FAILURE_NOTE],
-    )?;
-    if refunded > 0 {
-        tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'workflow.progress','info','Dependency discovery returned the provisional baseline repair round; repair round 0/10')",params![project,task,attempt,now])?;
-    }
-    super::execution::close_unfinished(
-        tx,
-        attempt,
-        (!orphaned).then_some(now),
-        reason,
-        "interrupted",
-    )?;
-    tx.execute(
-        "UPDATE tasks SET row_version=row_version+1,updated_at_ms=?2 WHERE id=?1",
-        params![task, now],
-    )?;
-    let timing = orphaned.then_some(super::execution::ORPHANED_PAUSE);
-    tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message,workflow_key) VALUES (?1,?2,?3,?4,'attempt.waiting','warning',?5,?6)",params![project,task,attempt,now,reason,timing])?;
-    Ok(())
-}
-
-pub(super) fn confirmed_dependency_reason(
-    tx: &Transaction<'_>,
-    attempt: i64,
-) -> Result<Option<String>> {
-    tx.query_row(
-        "SELECT coalesce(necessity_reason, kind || ' ' || item || ': ' || reproduction)
-         FROM task_requirements
-         WHERE task_id=(SELECT task_id FROM attempts WHERE id=?1) AND state='waiting'
-           AND (attempt_id IS NULL OR requested_by_kind<>'ai' OR necessity IS 'confirmed')
-         ORDER BY checked_at_ms DESC,id LIMIT 1",
-        [attempt],
-        |row| row.get(0),
-    )
-    .optional()
-    .map_err(Into::into)
-}
-
-pub(super) fn interrupted_dependency_turn(tx: &Transaction<'_>, attempt: i64) -> Result<bool> {
-    Ok(tx.query_row(
-        "SELECT EXISTS(SELECT 1 FROM attempt_steps s JOIN ai_sessions a ON a.id=s.session_id
-            WHERE s.attempt_id=?1 AND s.state='running' AND a.provider_scope LIKE '%#dependency-remediator')",
-        [attempt],
-        |row| row.get(0),
-    )?)
 }
 
 fn probe(

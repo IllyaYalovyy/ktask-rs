@@ -1,0 +1,116 @@
+@@ QUESTION CURRENT · 100x28 · keyboard+mouse
+ project : ! #113 Dependency fixture 113
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                             │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+│#111 asks you: Make the tool available on PATH.                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Stopped after task #112 completed             ││Goal: Persist a real task                       │
+│• Task created                                  ││Proof: Survives restart                         │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+[r Run] [w Reply] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUESTION QUEUE · 100x28 · keyboard+mouse
+ project : ! #113 Dependency fixture 113
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Queue · 109 shown / 109 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 109 ───────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│› #111 Draft    Rev 2 · Dependency fixture 111                  2 +2││Dependency fixture 111      │
+│  #113 Pending  Dependency fixture 113                              ││#111 · Draft · AI           │
+│  #114 Pending  Dependency fixture 114                              ││                            │
+│  #115 Pending  Dependency fixture 115                              ││Discussion: 2 total · 2 new │
+│  #116 Pending  Dependency fixture 116                              ││                            │
+│  #117 Pending  Dependency fixture 117                              ││Goal: Persist a real task   │
+│  #118 Pending  Dependency fixture 118                              ││                            │
+│  #119 Pending  Dependency fixture 119                              ││Check: Survives restart     │
+│  #120 Pending  Dependency fixture 120                              ││                            │
+│  #121 Pending  Dependency fixture 121                              ││Attempts: 1 · ? new tokens  │
+│  #122 Pending  Dependency fixture 122                              ││                            │
+│  #123 Pending  Dependency fixture 123                              ││Execution: codex/execution /│
+│  #124 Pending  Dependency fixture 124                              ││none                        │
+│  #125 Pending  Dependency fixture 125                              ││Attempt 1 · Cancelled ·     │
+│  #126 Pending  Dependency fixture 126                              ││Active <t>                  │
+│  #127 Pending  Dependency fixture 127                              ││1 calls · uncached unknown ·│
+│  #128 Pending  Dependency fixture 128                              ││cache read unknown · cache  │
+│  #129 Pending  Dependency fixture 129                              ││write 0 · output unknown · ?│
+│  #130 Pending  Dependency fixture 130                              ││new tokens                  │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
+#111 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [a Add] #113 [r Run] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUESTION HISTORY · 100x28 · keyboard+mouse
+ project : ! #113 Dependency fixture 113
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ History · 111 shown / 111 total · closed tasks
+[f Filter: All] [/ Search: type to find] [Enter Details] [g Path]
+╭ History · 1 / 111 · Finished Attempts Time Usage ─────────────╮╭ Details ────────────────────────╮
+│› #112 Done     Dependency fixture 1… <date> 1 <t> 210 tkn     ││Dependency fixture 112           │
+│  #110 Done     Dependency fixture 1… <date> 0 <t> -           ││#112 · Verified AI success · AI ·│
+│  #109 Done     Dependency fixture 1… <date> 0 <t> -           ││finished <date>                  │
+│  #108 Done     Dependency fixture 1… <date> 0 <t> -           ││                                 │
+│  #107 Done     Dependency fixture 1… <date> 0 <t> -           ││Goal: Persist a real task        │
+│  #106 Done     Dependency fixture 1… <date> 0 <t> -           ││                                 │
+│  #105 Done     Dependency fixture 1… <date> 0 <t> -           ││Check: Survives restart          │
+│  #104 Done     Dependency fixture 1… <date> 0 <t> -           ││                                 │
+│  #103 Done     Dependency fixture 1… <date> 0 <t> -           ││Attempts: 1 · 210 new tokens     │
+│  #102 Done     Dependency fixture 1… <date> 0 <t> -           ││                                 │
+│  #101 Done     Dependency fixture 1… <date> 0 <t> -           ││Execution: codex/execution / none│
+│  #100 Done     Dependency fixture 1… <date> 0 <t> -           ││Attempt 1 · Done · Active <t>    │
+│  #99  Done     Dependency fixture 99 <date> 0 <t> -           ││3 calls · uncached 180 · cache   │
+│  #98  Done     Dependency fixture 98 <date> 0 <t> -           ││read 120 · cache write 0 · output│
+│  #97  Done     Dependency fixture 97 <date> 0 <t> -           ││30 · 210 new tokens              │
+│  #96  Done     Dependency fixture 96 <date> 0 <t> -           ││                                 │
+│  #95  Done     Dependency fixture 95 <date> 0 <t> -           ││                                 │
+│  #94  Done     Dependency fixture 94 <date> 0 <t> -           ││                                 │
+│  #93  Done     Dependency fixture 93 <date> 0 <t> -           ││                                 │
+╰───────────────────────────────────────────────────────────────╯╰─────────────────────────────────╯
+#112 [Enter Details] [C Copy to queue] [V Reviews] [d Discussion] [/ Search] [f Filter] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUESTION ANSWERED · 100x28 · keyboard+mouse
+ project : ○ #111 Dependency fixture 111
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+│Ready                                                                                             │
+│✓ Setup <t> → – Baseline → ○ Implement → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate          │
+│→ ○ Commit → – Push                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Stopped after task #112 completed             ││Goal: Persist a real task                       │
+│• revision 3 saved by planner codex/planning:   ││Proof: Survives restart                         │
+│  Owner reply #3: The owner answered the…       ││                                                │
+│• Brief v2 not updated: the ops model is        ││                                                │
+│  unavailable. The previous brief and the…      ││                                                │
+│• remediator codex/remediation asks: Make the   ││                                                │
+│  tool available on PATH.                       ││                                                │
+│• Asked the owner: Make the tool available on   ││                                                │
+│  PATH.                                         ││                                                │
+│• executable fixture-rg: fixture-rg. The probe  ││                                                │
+│  could not use it. The fixture check needs it.…││                                                │
+│• Current task attempt recorded                 ││                                                │
+│• executable fixture-rg ≥14.1.1 · The baseline  ││                                                │
+│  requires rg 14.1.1 search behavior required…  ││                                                │
+│• Task created                                  ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+[r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

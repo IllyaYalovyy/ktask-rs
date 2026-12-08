@@ -31,7 +31,7 @@ pub fn supervisor_alive(service: &Service) -> Result<bool> {
         || Workspace::live_lease(&service.setup_workspace()?)?.is_some())
 }
 
-/// Called after a committed answer, approval or Human acknowledgment. The
+/// Called after a committed reply revision, approval or Human acknowledgment. The
 /// conditional state change elects one window to launch the next supervisor.
 pub fn continue_after_intervention(service: &mut Service, paths: &Paths) -> Result<bool> {
     continue_session(service, paths, true)
@@ -85,7 +85,7 @@ fn continue_session_inner(
             task.status.as_str(),
             "ready" | "failed" | "waiting" | "paused"
         )
-        || service.open_question(task.id)?.is_some()
+        || task.escalation.is_some()
     {
         service.await_owner(task.id)?;
         return Ok(false);
@@ -98,11 +98,10 @@ fn continue_session_inner(
     }
     if matches!(task.status.as_str(), "waiting" | "paused")
         && let Some(attempt) = task.attempts.last()
-        && attempt.report.as_deref() != Some(crate::application::dependency::DECLINED_RESUME)
         && !service.supervisor_released(attempt.id)?
     {
         // A missing release event still requires explicit recovery, even after
-        // an answer arrives from another window.
+        // an intervention from another window.
         return Ok(false);
     }
     if !service.resume_execution_session()? {
@@ -199,22 +198,6 @@ pub(super) fn background_observed(
         &Options {
             continue_session: true,
             observed_launch: Some(claim.clone()),
-            ..Options::default()
-        },
-    )
-}
-
-pub(crate) fn dependency_recheck(
-    service: &mut Service,
-    paths: &Paths,
-    target: crate::application::VersionedTask,
-) -> Result<()> {
-    service.require_dependency_recheck(target)?;
-    launch_background(
-        service,
-        paths,
-        &Options {
-            dependency_recheck: Some(target),
             ..Options::default()
         },
     )
@@ -322,11 +305,6 @@ fn launch_background(service: &mut Service, paths: &Paths, options: &Options) ->
         command
             .arg("--observed-launch")
             .arg(serde_json::to_string(claim).expect("serializable launch reservation"));
-    }
-    if let Some(target) = options.dependency_recheck {
-        command
-            .arg("--recheck-dependency")
-            .arg(serde_json::to_string(&target).expect("serializable recheck target"));
     }
     if let Some(request) = &options.storage_resume {
         let payload = serde_json::to_string(request).map_err(std::io::Error::other)?;

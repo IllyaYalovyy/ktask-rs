@@ -44,10 +44,18 @@
   round follows the plan and may delete or replace its earlier code; reviewers judge the new
   approach against the criteria. A redirect is an ordinary repair round and never marks the task
   remediated. When the only better direction would change an explicit requirement, the judge asks
-  the owner one question with the smaller alternative and its cost; the attempt waits and the
-  answer resumes it. Calls are stored per round, carry across attempts, restarts and replans, and
+  the owner one question with the smaller alternative and its cost, as every question is asked
+  (below). Calls are stored per round, carry across attempts, restarts and replans, and
   show in Current's Workflow rail and Activity. REPAIR says to follow a redirect plan instead of
   repairing in place.
+- Nothing waits on the owner. An agent asks only what the code, History, knowledge, docs and the
+  discussion cannot settle; otherwise it decides and records the decision. Every such question
+  (worker, final judge, remediator, prerequisite or planner) is one message in the task's
+  discussion stating the concern and one question. The attempt ends with its work stashed as Stop
+  does, the task returns to draft, and the queue goes on with the next task. The owner's reply is
+  the only action needed: the planner revises the task from it and makes it ready, AI-attributed
+  and citing the reply, with no approval or acknowledgement. The header glyph and Current show
+  the one sentence. Add no other channel, dialog, field or wait for owner input.
 - A filed finding becomes a draft at the end of the queue, always a draft for the owner to
   approve, and always one task for one problem: never a list. Its title is `[finding #N]`
   (the task it was found in) and the problem in one actionable line; its description says
@@ -71,7 +79,7 @@
   failure, fault and item that needs the owner in one sentence, with the stored text one key or
   one CLI flag away. It reads a routine case before the remediator or a dependency turn and
   settles it on stated evidence, or passes it on unchanged with its reading. It carries out a
-  plain owner request to stop, resume, retry or recheck through the lifecycle state machine.
+  plain owner request to stop, resume or retry through the lifecycle state machine.
   It keeps each task's brief of its discussion (below).
   One rule says what is routine: the hand-over offers a settlement the supervisor applies by
   itself (a probed prerequisite is met, the one bounded limit raise, one repeat of a step that
@@ -88,7 +96,8 @@
   application commands. Keep deterministic execution/AI fixtures isolated behind `--demo`;
   never execute them against a real project or open its database in demo mode.
 - Follow the owner's `docs/USECASES.md`: Current Task opens at startup and shows the
-  first unfinished task in execution order, retaining it while running. An unresolved failure
+  first unfinished task in execution order, retaining it while running. A task that asked the
+  owner keeps its place and is passed over while there is other work. An unresolved failure
   blocks later work; remediation may be inserted before it when it is not running.
   Queue, History, Configuration, and Projects are separate screens. Projects lists
   every project of the instance and opens one at a time; queues, execution order and runners
@@ -168,16 +177,16 @@
 - Before a prerequisite can stop execution, the remediator reads its source, reproduction,
   current machine evidence, task discussion and owner answers. It decides whether it is met,
   relaxes or removes unjustified requirements, installs and verifies inside the project, or
-  gives the owner one exact action with the reason and acceptable versions. Only the remediator
+  asks the owner for one exact action with the reason and acceptable versions. Only the remediator
   may install, with writes confined to the project and its own tool directories and without
   privileges. Install and verification output goes in Git-ignored locations so it stays out
-  of task checkpoints. Host setup belongs to the owner. Recheck takes another remediator turn and
-  continues the same attempt when ready. Dependency turns do not spend the remediation budget.
+  of task checkpoints. Host setup belongs to the owner. Dependency turns do not spend the
+  remediation budget.
 - Reviewers and the final judge are read-only and never run anything: review holds the Clean
   Code bar on the diff, the final judge checks the evidence is complete. The remediator may
   build, test and edit. Carry the original task's round count across replans. Permission and
   sandbox limits are never questions for the owner; missing local prerequisites use the
-  dependency wait.
+  dependency request.
 - Normalize input_tokens to uncached input for every provider; cache read/write are disjoint.
 - Before switching tasks, preserve useful work, stop/reap workers, and clean owned scratch.
   Same-task retries may keep their workspace and reuse a compatible AI session. Never discard

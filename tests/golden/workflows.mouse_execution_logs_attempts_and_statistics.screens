@@ -71,46 +71,46 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  demo workspace : ! #3 Choose the export format
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
-│Needs input · <t> · attempt 1 of 3                                  │
-│○ Setup → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review        │
+│Draft                                                               │
+│○ Setup → – Baseline → ▶ Implement   ? → ○ Verify → ○ Review        │
 │→ ○ Validate → – Commit → – Push                                    │
-│Why: The worker is waiting for your answer                          │
+│#3 asks you: Which export format should be used?                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Question from the worker ───────╮
-│• Current task needs your answer ││Which export format should be    │
-│• Current running · simulation   ││used?                            │
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• #3 asks you a question · the   ││Goal: Make the requested change. │
+│  queue goes on                  ││Proof: Automated checks pass.    │
+│• Current running · simulation   ││                                 │
 │  only                           ││                                 │
 │• Workspace #3: owned scratch    ││                                 │
 │  cleaned (mock)                 ││                                 │
 │• Workspace #3: useful work      ││                                 │
 │  checkpointed (mock); existing… ││                                 │
 │• #2 done · Marked done by owner ││                                 │
-│• #1 done · Marked done by owner ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Answer] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
-Current task needs your answer
+[w Reply] [o Log] [D Mark done] [B Stop after] [c Models] [F8 More]
+#3 asks you a question · the queue goes on
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM QUESTION · 70x22 · mouse
  demo workspace : ! #3 Choose the export format
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
-│Needs input · <t> · attempt 1 of 3                                  │
-│○ Setup → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review        │
-╭ Answer AI question ────────────────────────────────────────────────╮
+│Draft                                                               │
+╭ Question: Choose the export format ────────────────────────────────╮
+│AI · remediator                                                     │
 │Which export format should be used?                                 │
-│The answer is saved and the task continues.                         │
 │                                                                    │
-│                                                                    │
-│Answer                                                              │
+│Reply here: the planner revises the task from your answer and makes │
+│it ready.                                                           │
+│Message                                                             │
 │▏                                                                   │
-│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
+│Enter / Ctrl-S: save · Tab: field · Esc: cancel                     │
 │                                                                    │
-│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
+│[Copy] [Save] [Cancel] [Up] [Down]                                  │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│• #1 done · Marked done by owner ││                                 │
+│• #2 done · Marked done by owner ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Answer] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
+[w Reply] [o Log] [D Mark done] [B Stop after] [c Models] [F8 More]
 Sent 19 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STATISTICS · 70x22 · mouse

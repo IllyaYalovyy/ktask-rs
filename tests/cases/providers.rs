@@ -199,25 +199,24 @@ impl Fixture {
 }
 
 #[test]
-fn claude_and_opencode_dependency_callbacks_resume_the_same_attempt() -> Result {
+fn claude_and_opencode_dependency_callbacks_ask_and_the_reply_runs_the_task() -> Result {
     for (provider, script) in [("claude", CLAUDE), ("opencode", OPENCODE)] {
         let f = Fixture::new()?;
         f.agent(provider, script, "dependency")?;
-        f.add("Provider dependency wait")?;
+        f.add("Provider dependency question")?;
         f.ok(&["run"])?;
-        let wait = f.ok(&["current"])?;
-        assert_eq!(wait["state"], "needs_dependency", "{provider}: {wait}");
-        let attempt = wait["attempts"][0]["id"].as_i64().unwrap();
-        assert_eq!(wait["attempts"][0]["wait_reason"], "dependency");
+        f.question(1)?;
         support::write_executable(
             &f.scratch.path().join("bin/missing-runtime-tool"),
             b"#!/bin/sh\necho 'runtime-tool 1.2.3'\n",
         )?;
-        f.recheck("done")?;
-        let done = f.ok(&["show", "1"])?;
-        assert_eq!(done["status"], "succeeded", "{provider}: {done}");
-        assert_eq!(done["attempts"].as_array().unwrap().len(), 1);
-        assert_eq!(done["attempts"][0]["id"], attempt);
+        f.reply(1, "The tool is installed")?;
+        let done = f.wait_task_state("done")?;
+        assert_eq!(
+            done["attempts"].as_array().unwrap().len(),
+            2,
+            "{provider}: {done}"
+        );
     }
     Ok(())
 }
@@ -331,23 +330,22 @@ fn claude_runs_every_role_with_read_only_judges_session_reuse_and_uncached_usage
 }
 
 #[test]
-fn claude_question_pause_and_resume_keep_one_attempt_and_its_session() -> Result {
+fn claude_asks_from_one_session_and_pause_and_resume_keep_it() -> Result {
     let f = Fixture::new()?;
     f.agent("claude", CLAUDE, "question")?;
     f.add("Ask then resume")?;
     f.ok(&["run"])?;
-    f.state("waiting")?;
-    let task = f.ok(&["show", "1"])?;
-    assert_eq!(task["attempts"][0]["question"], "Which content?");
-    assert_eq!(task["attempts_used"], 0);
-    f.ok(&["answer", "1", "--text", "Human answer: verified"])?;
-    f.state("succeeded")?;
+    assert_eq!(f.question(1)?, "Which content?");
+    assert_eq!(f.ok(&["show", "1"])?["attempts_used"], 0);
+    f.reply(1, "Human answer: verified")?;
+    f.wait_task_state("done")?;
     let calls = f.calls("claude")?;
-    // Asked, nudged once in the same session, then resumed after the answer.
+    // Asked, nudged once in the same session; the revised task starts a fresh one.
     let session = &calls[1].1;
     assert!(session.starts_with("claude-execution-"), "{calls:?}");
     assert_eq!(calls[2].0, "remediation");
-    assert_eq!(&calls[3].1, session, "{calls:?}");
+    assert_eq!(calls[3].0, "execution");
+    assert_ne!(&calls[3].1, session, "{calls:?}");
 
     let f = Fixture::new()?;
     f.agent("claude", CLAUDE, "slow")?;
@@ -571,20 +569,17 @@ fn offline_claude_is_blocked_and_explained_in_readiness_and_configuration() -> R
         t.send("\x03")?;
         t.finish()?;
         f.ok(&["run"])?;
-        let waiting = f.wait_task_state("needs_dependency")?;
-        let explanation = waiting["explanation"].as_str().unwrap();
+        f.question(1)?;
+        let message = f.question_topic(1)?["messages"][0].to_string();
         assert!(
-            explanation.contains("cannot enforce Agent network Off"),
-            "{waiting}"
+            message.contains("cannot enforce Agent network Off"),
+            "{message}"
         );
-        assert!(explanation.contains("ktask stop 1"), "{waiting}");
         let calls = f.calls("claude")?;
         assert_eq!(calls.len(), 1, "{calls:?}");
         assert_eq!(calls[0].0, "remediation");
         assert!(read_only(&calls[0].2));
         assert!(!f.root.join("result.txt").exists());
-        f.ok(&["stop", "1"])?;
-        f.wait_task_state("pending")?;
         f.no_scratch()?;
     }
     Ok(())

@@ -4,15 +4,15 @@
 ╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Paused · <t> · attempt 1 of 3                                                                     │
 │‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push     │
-│Why: Unverified worker dependency request.                                                        │
+│Why: The owner wait moved to the task discussion; Resume continues this attempt                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Unverified worker dependency request. Resume  ││Goal: Create result.txt containing verified     │
-│  to verify it against the task                 ││Proof: result.txt contains verified             │
-│• Current task attempt recorded                 ││                                                │
-│• executable /bin/sh required for baseline: The ││                                                │
+│• Current task attempt recorded                 ││Goal: Create result.txt containing verified     │
+│• executable /bin/sh required for baseline: The ││Proof: result.txt contains verified             │
 │  owner explicitly requires a shell for this…   ││                                                │
 │• Task created                                  ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -62,15 +62,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Paused · <t> · attempt 1 of 3                                                                                                             │
 │‖ Setup   ? → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                             │
-│Why: Unverified worker dependency request.                                                                                                │
+│Why: The owner wait moved to the task discussion; Resume continues this attempt                                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Unverified worker dependency request. Resume to verify it against ││Goal: Create result.txt containing verified                         │
-│  the task                                                          ││Proof: result.txt contains verified                                 │
-│• Current task attempt recorded                                     ││                                                                    │
-│• executable /bin/sh required for baseline: The owner explicitly    ││                                                                    │
+│• Current task attempt recorded                                     ││Goal: Create result.txt containing verified                         │
+│• executable /bin/sh required for baseline: The owner explicitly    ││Proof: result.txt contains verified                                 │
 │  requires a shell for this task                                    ││                                                                    │
 │• Task created                                                      ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │

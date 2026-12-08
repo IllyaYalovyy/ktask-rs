@@ -541,7 +541,7 @@ pub fn nudge(role: &str, question: &str) -> String {
     let rule = if matches!(role, "review" | "validation") {
         "Your sandbox is read-only by design; nobody will change it or grant permission, and that is not a reason to return blocked. Decide now from the supplied transcripts, screens and repository: pass the criteria the evidence supports and fail the rest, naming the missing evidence."
     } else {
-        "Permissions and sandbox limits are never questions for the owner. For a concrete missing local prerequisite, use the supplied dependency-request callback once with the observed failure and stop. Nobody installs, provisions or modifies dependencies on behalf of a task, and neither do you. Otherwise finish autonomously; return blocked only for a product decision."
+        "Permissions and sandbox limits are never questions for the owner. For a concrete missing local prerequisite, use the supplied dependency-request callback once with the observed failure and stop. Nobody installs, provisions or modifies dependencies on behalf of a task, and neither do you. Otherwise finish autonomously; return blocked only for a product decision that the code, History, knowledge, docs and the discussion cannot settle."
     };
     format!(
         "You returned blocked with the question: {question}

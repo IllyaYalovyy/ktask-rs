@@ -48,45 +48,45 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  project : ! #1 Real durable task
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
-│Needs dependency · <t> · attempt 1 of 3                             │
-│✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify    │
+│Question for you                                                    │
+│‖ Setup <t> → ○ Baseline → ○ Implement → × Repair <t> → ○ Verify    │
 │→ ○ Review → ○ Validate → ○ Commit → ○ Push                         │
-│Why: The registered project is not a Git repository root.           │
-│Remediator failed: claude executable not found on PATH · Recheck    │
-│asks the remediator to look again                                   │
+│#1 asks you: Can you fix this project setup problem: command        │
+│conflict: The registered project is not a Git repository root.      │
+│Initialize Git in the project or register the repository root?      │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Supervisor yielded this        ││Goal: Goal                       │
-│  attempt for resume             ││Proof: Check                     │
-│• The registered project is not  ││                                 │
-│  a Git repository root.…        ││                                 │
+│• remediator claude/fable asks:  ││Goal: Goal                       │
+│  Can you fix this project setup…││Proof: Check                     │
+│• Asked the owner: Can you fix   ││                                 │
+│  this project setup problem:…   ││                                 │
 │• Current task attempt recorded  ││                                 │
 │• revision 2 saved               ││                                 │
 │• Task created                   ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Recheck] [p Pause] [s Stop] [o Results] [D Mark done] [F8 More]
+[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL RESTART · 70x22 · keyboard
  project : ! #1 Real durable task
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
-│Needs dependency · <t> · attempt 1 of 3                             │
-│✓ Setup <t> → – Baseline → ○ Implement → ‖ Repair <t> → ○ Verify    │
+│Question for you                                                    │
+│‖ Setup <t> → ○ Baseline → ○ Implement → × Repair <t> → ○ Verify    │
 │→ ○ Review → ○ Validate → ○ Commit → ○ Push                         │
-│Why: The registered project is not a Git repository root.           │
-│Remediator failed: claude executable not found on PATH · Recheck    │
-│asks the remediator to look again                                   │
+│#1 asks you: Can you fix this project setup problem: command        │
+│conflict: The registered project is not a Git repository root.      │
+│Initialize Git in the project or register the repository root?      │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Supervisor yielded this        ││Goal: Goal                       │
-│  attempt for resume             ││Proof: Check                     │
-│• The registered project is not  ││                                 │
-│  a Git repository root.…        ││                                 │
+│• remediator claude/fable asks:  ││Goal: Goal                       │
+│  Can you fix this project setup…││Proof: Check                     │
+│• Asked the owner: Can you fix   ││                                 │
+│  this project setup problem:…   ││                                 │
 │• Current task attempt recorded  ││                                 │
 │• revision 2 saved               ││                                 │
 │• Task created                   ││                                 │
 ╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Recheck] [p Pause] [s Stop] [o Results] [D Mark done] [F8 More]
+[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

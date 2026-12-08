@@ -89,34 +89,38 @@ fn dependency_declaration_and_recheck_use_the_current_task_version() -> Result {
         .output()?;
     assert!(!invalid.status.success());
     assert!(String::from_utf8_lossy(&invalid.stderr).contains("absolute local path"));
-    let early = f.process().args(["dependency-recheck", "1"]).output()?;
-    assert!(!early.status.success());
+    // The question has one channel: no command beside the discussion answers or waives it.
+    for removed in [
+        &["answer", "1", "--text", "yes"][..],
+        &["dependency-recheck", "1"],
+        &[
+            "dependency-decline",
+            "1",
+            "--requirement",
+            "1",
+            "--reason",
+            "no",
+        ],
+    ] {
+        let output = f.process().args(removed).output()?;
+        assert_eq!(output.status.code(), Some(2), "{removed:?}: {output:?}");
+    }
 
     f.ok(&["run"])?;
-    let waiting = f.ok(&["current"])?;
-    assert_eq!(waiting["state"], "needs_dependency");
-    let old_version = waiting["version"].as_i64().unwrap().to_string();
-    let rechecked = f.recheck("needs_dependency")?;
-    assert_eq!(rechecked["attempts"][0]["id"], waiting["attempts"][0]["id"]);
-    let stale = f
-        .process()
-        .args(["dependency-recheck", "1", "--if-version", &old_version])
-        .output()?;
-    assert!(!stale.status.success());
-    f.ok(&["stop", "1"])?;
-    assert_eq!(f.ok(&["current"])?["state"], "pending");
+    f.question(1)?;
+    assert_eq!(f.ok(&["current"])?["state"], "needs_approval");
     Ok(())
 }
 
 #[test]
-fn dependency_recheck_detects_when_a_missing_capability_becomes_accessible() -> Result {
+fn a_reply_probes_a_missing_capability_that_became_accessible() -> Result {
     let f = Fixture::new()?;
     f.add("Uses a local capability")?;
     let capability = f.scratch.path().join("fixture-capability");
     declare_blocker(&f, "capability", capability.to_str().unwrap(), "host")?;
     f.ok(&["run"])?;
+    f.question(1)?;
     let missing = f.ok(&["current"])?;
-    assert_eq!(missing["state"], "needs_dependency");
     assert!(
         missing["dependencies"][0]["observed"]
             .as_str()
@@ -124,7 +128,8 @@ fn dependency_recheck_detects_when_a_missing_capability_becomes_accessible() -> 
             .starts_with("MISSING:")
     );
     std::fs::write(capability, "fixture capability")?;
-    let present = f.recheck("done")?;
+    f.reply(1, "The capability is there now")?;
+    let present = f.wait_task_state("done")?;
     assert_eq!(
         present["dependencies"][0]["observed"],
         "OK: local capability is accessible"
@@ -169,7 +174,8 @@ fn dependency_probe_keeps_cargo_plugin_and_bare_version_observations() -> Result
     assert!(observed(1).starts_with("FOUND:"), "{current}");
     assert!(observed(2).starts_with("FAILED:"), "{current}");
     support::write_executable(&wrapper, b"#!/bin/sh\necho 'wrapper 1'\n")?;
-    f.recheck("done")?;
+    f.reply(1, "The wrapper works now")?;
+    f.wait_task_state("done")?;
     Ok(())
 }
 
@@ -287,7 +293,7 @@ fn dependency_probes_bound_fifo_and_detached_version_descendants() -> Result {
                 "detached probe child survived cleanup: {pid}"
             );
         } else {
-            assert_eq!(reply["state"], "needs_dependency", "{observed}");
+            assert_eq!(reply["state"], "needs_approval", "{observed}");
             assert!(
                 observed.starts_with("FAILED:")
                     || observed.starts_with("TRANSIENT:")
@@ -366,7 +372,7 @@ int fstatat(int dirfd, const char *path, struct stat *buf, int flags) {
     let reply = f.ok(&["current"])?;
     let observed = reply["dependencies"][0]["observed"].as_str().unwrap();
     assert!(observed.contains(PROBE_TIMEOUT), "{observed}");
-    assert_eq!(reply["state"], "needs_dependency");
+    assert_eq!(reply["state"], "needs_approval");
     Ok(())
 }
 

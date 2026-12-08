@@ -72,20 +72,6 @@ fn phases(
         if ctx.interrupted(service, run)? {
             return Ok(Outcome::Paused);
         }
-        if let Some((id, report)) = service.repeated_decline(run.attempt)? {
-            escalate(
-                service,
-                run,
-                progress,
-                "The worker requested a declined dependency",
-                &report,
-            )?;
-            service.save_decision(
-                run,
-                progress,
-                &crate::application::dependency::RouteRepeatedDecline(id),
-            )?;
-        }
         // Reviewers are given complete evidence, or the fact that it is truncated.
         evidence::finish(service, ctx.workspace, &ctx.scratch_root())?;
         refresh_verified_proof(service, run, ctx, progress)?;
@@ -145,7 +131,6 @@ fn phases(
         )? {
             return Ok(outcome);
         }
-        let answers = service.answers(run)?;
         let attempts_used = service
             .task(run.task)?
             .ok_or_else(|| Error::Conflict("Current task disappeared during execution".into()))?
@@ -161,7 +146,7 @@ fn phases(
                 } else {
                     "execution"
                 },
-                &format!("{}\nRecorded answers:\n{answers}{}", progress.context,
+                &format!("{}{}", progress.context,
                     service.artifact_manifest(run.attempt, &ctx.paths.state)?),
             )?,
             Phase::Integrate => super::delivery::continue_integration(service, run, ctx)?,
@@ -221,7 +206,7 @@ fn phases(
         };
         if matches!(
             outcome,
-            Outcome::CheckTimedOut | Outcome::Dependency(_) | Outcome::Rebriefed
+            Outcome::CheckTimedOut | Outcome::Dependency | Outcome::Rebriefed
         ) {
             continue;
         }
@@ -250,7 +235,7 @@ fn phases(
             Outcome::Passed(report) => match progress.phase {
                 Phase::Implement | Phase::Fix => {
                     progress.evidence = format!(
-                        "{}\nRecorded answers:\n{answers}\nCurrent attempt executor assessment (not independent evidence):\n{report}",
+                        "{}\nCurrent attempt executor assessment (not independent evidence):\n{report}",
                         progress.context
                     );
                     progress.verified_tree.clear();
@@ -564,12 +549,6 @@ fn final_judge_notes(service: &Service, run: &Run, progress: &Progress) -> Resul
         }
     }
     notes.push_str(&service.direction_digest(run)?);
-    let answers = service.answers(run)?;
-    if !answers.is_empty() {
-        notes.push_str(&format!(
-            "\nOwner questions and answers of this attempt:\n{answers}"
-        ));
-    }
     notes.push_str(&service.queue_digest(run.task)?);
     Ok(notes)
 }

@@ -597,6 +597,7 @@ fn readiness_controls(app: &App) -> Vec<(&'static str, Action)> {
         ("m Models", Action::Models),
         ("v Approve", Action::Approve),
         ("n Reject", Action::Reject),
+        ("w Reply", Action::Reply),
         ("p Pause", Action::Pause),
         ("s Stop", Action::Stop),
         (run_label(app), Action::Run),

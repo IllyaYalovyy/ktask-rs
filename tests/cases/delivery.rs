@@ -2853,17 +2853,11 @@ fn a_dependency_claim_during_delivery_repair_resumes_the_authorized_plan() -> Re
         }
         f.ok(&["run"])?;
         if scenario == "missing" {
-            let waiting = f.ok(&["show", "1"])?;
-            assert_eq!(waiting["state"], "needs_dependency", "{waiting}");
+            f.question(1)?;
             assert!(!f.root.join("release-manifest").exists());
-            let pending: String = f.db()?.connection().query_row(
-                "SELECT supervisor_repair_prompt FROM attempts WHERE task_id=1",
-                [],
-                |row| row.get(0),
-            )?;
-            assert!(pending.contains("Write the approved release manifest"));
             tool()?;
-            f.recheck("done")?;
+            f.reply(1, "The release tool is installed")?;
+            f.wait_task_state("done")?;
         }
 
         let task = f.ok(&["show", "1"])?;
@@ -2878,6 +2872,10 @@ fn a_dependency_claim_during_delivery_repair_resumes_the_authorized_plan() -> Re
         );
         let prompt = fs::read_to_string(f.scratch.path().join("delivery-repair-worker-prompt"))?;
         assert!(prompt.contains("Write the approved release manifest"));
+        // A question ends its attempt; the next one authorizes its own repair.
+        if scenario == "missing" {
+            continue;
+        }
         assert!(prompt.contains("Independent dependency findings for this task"));
         let db = f.db()?;
         let decisions: (String, i64, i64) = db.connection().query_row(

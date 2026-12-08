@@ -39,10 +39,12 @@ supply the display title. Attempts always retain their exact revision.
 The displayed status combines task readiness/resolution with attempt state; it is a view, not
 a second stored lifecycle. Running is pinned by the attempt. Otherwise current is the first
 unfinished task in execution order: failure blocks later work, but insertion before non-running
-current can make remediation current. New/unapproved current is never silently skipped.
+current can make remediation current. A task that asked the owner a question (below) keeps its
+place in the queue and is passed over while there is other work; any other new/unapproved current
+is never silently skipped.
 The task states shown to owners (`application::lifecycle::State`) derive from this view and
-the live attempt's wait reason: new → Draft; ready → Pending; running, or waiting for a
-provider limit → Running; paused → Paused; waiting on a question → Needs input; failed → Failed;
+the live attempt's state: new → Draft; ready → Pending; running, or waiting for a
+provider limit → Running; paused → Paused; failed → Failed;
 succeeded/succeeded_override → Done; superseded → Superseded; cancelled (and older deleted or
 failed_skipped rows) → Cancelled. Each state offers a fixed set of actions; every command
 checks it in the same transaction that changes the task.
@@ -55,7 +57,7 @@ the attempt limit, the task time limit and the stop rules count only later attem
 For a running attempt, `pending_controls` stores Stop or Mark done with its reason and actor
 before the runner pauses. The runner finishes it under the workspace lease; its receipt records
 the named stash, so the request survives the issuing CLI or TUI. Stashing only applies when
-the target owns the checkout; a paused prerequisite keeps its work and attempt.
+the target owns the checkout.
 A runner that died leaves its attempt running; whoever next holds the workspace lease (the
 TUI's refresh or `run`) settles it to paused with its work kept.
 
@@ -138,10 +140,19 @@ tree; a rebase clears earlier proof and regenerates it. Delivery pauses retain t
 History shares the last dated remote PR observation across a project's attempts with the same
 recorded PR URL. An unavailable remote leaves the stored observation intact.
 
-attempts.wait_reason distinguishes question, dependency, rate_limit, and provider_unavailable. A wait
+attempts.wait_reason distinguishes rate_limit and provider_unavailable. A wait
 records waiting_since_ms and optional resume_at_ms (earliest UTC resume time). A rate limit
-normally suspends the same attempt; it is not a failed coding attempt. Question waits require
-answers before resumption. Wait events retain the history after the current wait fields clear.
+normally suspends the same attempt; it is not a failed coding attempt. Wait events retain the
+history after the current wait fields clear. No attempt waits for the owner.
+
+A question only the owner can answer ends its attempt as `interrupted` with the changes
+stashed, as Stop does, and in one transaction writes one discussion message, a draft revision
+and an `escalations` row. The question is open while that draft is the task's pending draft and
+the task is not closed; `task_details.escalation` exposes it. A human reply in the same topic
+lets the planner write a ready revision, attributed to the planner and citing the reply, which
+retires the draft. A reply the planner could not act on is kept with the reason and tried again
+by the next run. Opening an older database turns its open and answered questions into
+discussion messages.
 The `task_requirements` table stores bounded local prerequisites independently of attempts.
 An owner declaration establishes a prerequisite before the first
 baseline, without opening an attempt. A live worker request carries its attempt and authenticated
@@ -149,12 +160,11 @@ guardian token. The supervisor records an independent necessity decision from ch
 or read-only diagnosis before it honors a worker's request. A previous failed probe only
 records availability. Legacy waits based solely on a worker claim reopen for diagnosis.
 
-Probes run from the project root under the managed worker guardian. An explicit successful
-local recheck clears a confirmed dependency wait. Every Run or Resume probes applicable
-prerequisites in its launching environment. A changed path or version returns to the wait
-before baseline checks or AI. After a supervisor crash, a confirmed request restores the wait
-without another AI turn or a provisional baseline repair charge. Stop leaves the prerequisite
-unverified for the next Run and retains its necessity decision.
+Probes run from the project root under the managed worker guardian. Every Run or Resume probes
+applicable prerequisites in its launching environment, and the remediator settles an unmet one
+before baseline checks or AI. When only the owner can provide it, the task asks that one
+question. Stop and a question leave a declared prerequisite unverified for the next Run, with
+its necessity decision, and drop the unmet requests of the ended attempt.
 CLI `show` exposes `waiting_ms` on each attempt and `provider_elapsed_ms` on each role usage
 record. Open wait and provider intervals advance on fresh reads; completed intervals stay fixed.
 An open wait interval ends at the attempt's recorded finish time if the attempt has ended.
@@ -310,6 +320,8 @@ erDiagram
     tasks ||--o{ discussion_topics : "task_id"
     tasks ||--o| discussion_reads : "task_id"
     discussion_topics ||--o{ discussion_messages : "task_id, topic_id"
+    discussion_messages ||--o| escalations : "task_id, message_id"
+    task_revisions ||--o{ escalations : "task_id, revision"
     task_revisions ||--o{ discussion_messages : "task_id, revision"
     tasks ||--o{ task_briefs : "task_id"
 ```
@@ -340,7 +352,6 @@ erDiagram
     task_revisions o|--o{ model_calls : "task_id, revision"
     tasks o|--o{ model_calls : "task_id, project_id"
     projects ||--o{ model_calls : "project_id"
-    attempts ||--o{ questions : "attempt_id"
     tasks ||--o{ owner_interventions : "task_id"
     attempts o|--o{ owner_interventions : "attempt_id, task_id"
     tasks ||--o{ ops_records : "task_id, project_id"
@@ -668,9 +679,9 @@ One execution against an exact revision; retry creates another row. This is the 
 | `started_at_ms` | INTEGER | no | Start time. |
 | `finished_at_ms` | INTEGER | yes | Finish time; NULL while active. |
 | `active_ms` | INTEGER | no | Accumulated active duration, nonnegative; default 0. |
-| `supervisor_repair_prompt` | TEXT | yes | Authorized supervisor repair plan awaiting the worker. Pause and dependency waits retain it for the same attempt. |
+| `supervisor_repair_prompt` | TEXT | yes | Authorized supervisor repair plan awaiting the worker. A pause retains it for the same attempt. |
 | `rate_waits` | INTEGER | no | Rate-limit waits since the last completed provider turn, capped at three; sets the backoff. |
-| `wait_reason` | TEXT | yes | question, dependency, rate_limit, provider_unavailable; required only while waiting. |
+| `wait_reason` | TEXT | yes | rate_limit, provider_unavailable; required only while waiting. |
 | `waiting_since_ms` | INTEGER | yes | Start of the current wait; required only while waiting. |
 | `resume_at_ms` | INTEGER | yes | Earliest resume time for a timed wait; NULL means no scheduled time. |
 | `outcome` | TEXT | yes | Nonblank terminal attempt outcome. |
@@ -831,6 +842,27 @@ The owner decides whether to approve or reject the draft.
 - PK `(task_id, revision)`.
 - FK `(task_id, revision)` → `task_revisions(task_id, revision)` ON DELETE CASCADE.
 - FK `(merge_task_id)` → `tasks(id)`.
+
+### escalations
+
+One question a task asks its owner: the discussion message that states it, and the draft
+revision it returned the task to. It is open only while that revision is the task's pending
+draft, so the planner's revision, Approve, Edit, Reject or closing the task all end it.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `message_id` | INTEGER | no | The message that asks. |
+| `task_id` | INTEGER | no | Task that asks. |
+| `revision` | INTEGER | no | Draft revision the task returned to. |
+| `question` | TEXT | no | The one nonblank sentence shown in the header and Current. |
+| `setup_problem` | TEXT | yes | Project setup problem asked about, so no other task runs into it and asks again. |
+| `failed_reply_id` | INTEGER | yes | Newest owner reply the planner could not act on. |
+| `note` | TEXT | yes | Why it could not; set exactly with `failed_reply_id`. |
+
+- PK `(message_id)`.
+- FK `(task_id, message_id)` → `discussion_messages(task_id, id)` ON DELETE CASCADE.
+- FK `(task_id, revision)` → `task_revisions(task_id, revision)`.
+- Index `ix_escalations_task` on `(task_id, revision)`.
 
 ### events
 
@@ -1397,8 +1429,8 @@ also carries an eligible attempt across batches after its last artifact is prune
 
 One row per action a human owner took on a task, written with the action: approve, reject,
 edit, move, run, resume, retry, restart, pause, stop, mark done, stop after, cancel, supersede,
-copy, breakdown, answer, reply, require, recheck and decline of a prerequisite (`promote` remains
-on rows recorded while topics could be promoted). An AI
+copy, breakdown, reply and require (`promote`, `answer`, `recheck` and `decline_dependency`
+remain on rows recorded while those actions existed). An AI
 actor's action is never recorded, and neither is an automatic continuation. One action is one
 row, including a Restart (stop, then start) and a Stop completed later by a running worker.
 Indexed by `ix_owner_interventions_task`.
@@ -1419,10 +1451,11 @@ Indexed by `ix_owner_interventions_task`.
 ### owner_waits
 
 Intervals in which work waited on the owner, apart from an attempt's active and provider-wait
-time. An interval opens when an attempt pauses, fails, asks a question or waits for a
-prerequisite (the `owner_wait_attempt_*` triggers record this; they change no task state), or
-when the queue reaches a draft, Human work or a storage reserve. It ends with the action that
-resolves it; an edit, a move or a reply leaves it open. An interval the supervisor resolves by
+time. An interval opens when an attempt pauses or fails (the `owner_wait_attempt_*` triggers
+record this; they change no task state), when a task asks the owner a question, or when the
+queue reaches a draft, Human work or a storage reserve. It ends with the action that resolves
+it, which for a question is the planner's revision from the reply; an edit, a move or a reply
+by itself leaves it open. An interval the supervisor resolves by
 itself (automatic recovery, a provider wait, inserted prerequisites) is deleted. A task has at
 most one open interval (`ux_owner_waits_open`); reads by task and attempt use
 `ix_owner_waits_task`.
@@ -1780,25 +1813,6 @@ a merge or replace an observation from a newer request with an older non-merged 
 - PK `(project_id, url)`.
 - FK `(project_id)` → `projects(id)`.
 
-### questions
-
-Human intervention requested during an attempt. Open has no answer/resolution; answered requires answer, actor, and resolution time; cancelled has resolution time only.
-
-| Column | Type | Nullable | Definition |
-| --- | --- | --- | --- |
-| `id` | INTEGER | no | Stable row ID. |
-| `attempt_id` | INTEGER | no | Owning attempt. |
-| `prompt` | TEXT | no | Nonblank question. |
-| `state` | TEXT | no | open, answered, cancelled. |
-| `answer` | TEXT | yes | Nonblank answer for answered state only. |
-| `answered_by` | TEXT | yes | Answering actor identifier. |
-| `created_at_ms` | INTEGER | no | Creation time. |
-| `resolved_at_ms` | INTEGER | yes | Answer/cancellation time, not before creation. |
-
-- PK `(id)`.
-- FK `(attempt_id)` → `attempts(id)`.
-- Index `ix_questions_attempt`: `INDEX ix_questions_attempt ON questions(attempt_id, id)`.
-
 ### recovery_repairs
 
 The supervisor and observer share this history of authorized repairs. The key binds the
@@ -2035,10 +2049,7 @@ Bounded local prerequisites and their latest deterministic probe result. A task 
 | `checked_at_ms` | INTEGER | yes | Latest probe time. |
 | `necessity` | TEXT | yes | Decision about whether the requirement can block the task. Values are confirmed and dismissed. Null means the request has no independent decision. Explicit declarations and system bindings carry their own authority. |
 | `necessity_reason` | TEXT | yes | Evidence-backed reason for the independent necessity decision. |
-| `install_tree` | TEXT | yes | Git tree of files a task checkpoint would include before project-local installation or verification can write. Retained across interruption and Recheck until those files match the saved tree or Stop preserves the attempt's work. |
-| `decline_reason` | TEXT | yes | Reason the actor declined to provide the prerequisite. A decline is durable across attempts and revisions. |
-| `declined_by_kind` | TEXT | yes | human, ai, or system when declined. |
-| `declined_by` | TEXT | yes | Explicit actor who declined the prerequisite. |
+| `install_tree` | TEXT | yes | Git tree of files a task checkpoint would include before project-local installation or verification can write. Retained across interruption until those files match the saved tree or Stop preserves the attempt's work. |
 | `created_at_ms` | INTEGER | no | Request time. |
 
 - PK `(id)`.
@@ -2160,10 +2171,11 @@ User-scope (`project_id` NULL) and project-scope work categories: how to execute
 
 | View | Definition |
 | --- | --- |
-| `task_details` | Task + newest ready revision + newer pending draft + latest attempt. Derives status, attempts_used, discussion_messages, and new_discussion_messages. |
+| `open_escalations` | The questions still open: an `escalations` row whose revision is its unclosed task's pending draft |
+| `task_details` | Task + newest ready revision + newer pending draft + latest attempt. Derives status, the open escalation, attempts_used, discussion_messages, and new_discussion_messages. |
 | `queue_tasks` | task_details with NULL closed_at_ms |
 | `history_tasks` | task_details with non-NULL closed_at_ms |
-| `current_tasks` | One queue row per project: running attempt first, otherwise smallest order_key |
+| `current_tasks` | One queue row per project: running attempt first, otherwise smallest order_key among tasks with no open question, otherwise the first that asks |
 
 revision is NULL if none is ready. pending_revision/title/goal show unapproved work separately.
 attempt_revision identifies the actual running/historical inputs, even if a newer revision is
@@ -2320,7 +2332,7 @@ COMMIT;
 ```
 
 Ordinary completion also requires actual automated check evidence, independent review, goal
-validation, resolved questions, and current supervisor ownership. After those checks, finish
+validation, and current supervisor ownership. After those checks, finish
 the attempt and task and append the event in ONE transaction. Do not treat an agent's report
 as permission to skip these checks. Failure finishes only the attempt; the view reports failure without copying it onto tasks.
 
@@ -2442,7 +2454,8 @@ WHERE attempt_id = :attempt_id AND sequence > :after_sequence ORDER BY sequence 
 
 ```sql
 -- name: open-questions
-SELECT id, prompt FROM questions WHERE attempt_id = :attempt_id AND state = 'open' ORDER BY id;
+SELECT id, escalation FROM queue_tasks
+WHERE project_id = :project_id AND escalation IS NOT NULL ORDER BY order_key;
 ```
 
 ```sql
@@ -2509,7 +2522,7 @@ Never reset/delete user work to satisfy cleanup. Installed production supervises
 development and tests use independent application roots/private test checkouts.
 
 Codex sessions are reused only for matching project/task/role/provider/scope/model/effort. Attempts
-pin revisions; pause/question/rate-limit resumption retains the attempt. Rate limits wait for the
+pin revisions; pause and rate-limit resumption retain the attempt. Rate limits wait for the
 provider's named reset time, else a capped backoff; queue mode automatically resumes when eligible.
 Waiting time is excluded from active time. Infrastructure failures do not spend the coding budget.
 Execution/remediation, supervisor checks, independent review and validation create separate steps.

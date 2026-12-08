@@ -1,13 +1,14 @@
 //! One attempt of the current task: begun on a verified workspace, driven through its
 //! workflow and Git delivery, and settled into what the queue does next.
 use super::{
-    Context, Outcome, Workspace, backoff, cycle, delivery, holds_own_work, judge, maintenance,
-    record_pause, resource_limit, worker_io::producer_notice, workspace,
+    Context, Outcome, Workspace, backoff, control, cycle, delivery, holds_own_work, judge,
+    maintenance, record_pause, resource_limit, worker_io::producer_notice, workspace,
 };
 use crate::{
     application::{
-        Service, Task, VersionedTask,
+        Definition, Service, Task, VersionedTask,
         delivery::Stage,
+        escalation::Escalation,
         execution::{ObserverHandoff, ObserverStop, Run},
         now_ms, require,
         stop::unresolvable,
@@ -59,7 +60,6 @@ pub(super) fn begin(
     workspace: &Workspace,
     task: &Task,
     opening: cycle::Opening,
-    recheck: bool,
 ) -> Result<Begun> {
     let base = if workspace.setup_problem.is_none() {
         let base = workspace.head()?;
@@ -84,8 +84,7 @@ pub(super) fn begin(
         },
         &token,
         base.as_deref(),
-        opening != cycle::Opening::Repair && !recheck,
-        recheck,
+        opening != cycle::Opening::Repair,
     )?;
     // A live attempt blocks configuration changes before settings are read or Git mutates.
     let delivery = if base.is_some() {
@@ -267,7 +266,7 @@ pub(super) fn run(service: &mut Service, launch: &Launch<'_>, begun: Begun) -> R
         match resolve_dependencies(service, &run, &mut context) {
             Ok(Some(outcome)) => Ok(outcome),
             Ok(None) => Err(Error::Conflict(
-                "Git setup changed during launch; recheck it".into(),
+                "Git setup changed during launch; Resume checks it again".into(),
             )),
             Err(error) => Err(error),
         }
@@ -417,27 +416,51 @@ fn outdated_before_delivery(service: &mut Service, run: &Run, ctx: &Context<'_>)
         .is_some())
 }
 
+/// What keeps any attempt of this definition from running in this project.
+fn check_setup(
+    service: &mut Service,
+    workspace: &Workspace,
+    definition: &Definition,
+    runs_checks: bool,
+) -> Result<()> {
+    match workspace.setup_problem {
+        Some(problem) => Err(Error::Conflict(problem.into())),
+        None => workspace::git_identity(&workspace.root).map(|_| ()),
+    }?;
+    require(
+        !runs_checks || !service.checks()?.is_empty(),
+        "No enabled check. Configure one with ktask check-set NAME --command COMMAND",
+    )?;
+    super::queue::preflight(service, definition)
+}
+
+/// A setup problem as its prerequisite and its question to the owner record it.
+fn setup_problem(error: &Error) -> String {
+    error.to_string().chars().take(400).collect()
+}
+
+/// The task already asking the owner about the setup problem the next attempt would meet.
+pub(super) fn setup_already_asked(
+    service: &mut Service,
+    workspace: &Workspace,
+    task: &Task,
+) -> Result<Option<i64>> {
+    let revision = task.definition();
+    let definition = service.inheriting_oversight(&revision.definition)?;
+    match check_setup(service, workspace, &definition, revision.runs_checks()) {
+        Ok(()) => Ok(None),
+        Err(error) => service.asked_about_setup(&setup_problem(&error)),
+    }
+}
+
 fn resolve_dependencies(
     service: &mut Service,
     run: &Run,
     ctx: &mut Context<'_>,
 ) -> Result<Option<Outcome>> {
+    let setup = check_setup(service, ctx.workspace, &run.definition, run.runs_checks());
     let checks = service.checks()?;
-    let setup = match ctx.workspace.setup_problem {
-        Some(problem) => Err(Error::Conflict(problem.into())),
-        None => workspace::git_identity(&ctx.workspace.root).map(|_| ()),
-    }
-    .and_then(|_| {
-        require(
-            !run.runs_checks() || !checks.is_empty(),
-            "No enabled check. Configure one with ktask check-set NAME --command COMMAND",
-        )
-    })
-    .and_then(|_| super::queue::preflight(service, &run.definition));
-    let problem = setup
-        .as_ref()
-        .err()
-        .map(|error| error.to_string().chars().take(400).collect::<String>());
+    let problem = setup.as_ref().err().map(setup_problem);
     service.dependency_setup(
         run,
         crate::application::dependency::PROJECT_SETUP,
@@ -659,14 +682,15 @@ fn settle(
             service.record_storage_pause(run.attempt, &refusal)?;
             Ok(Then::Return(format!("Paused: {}", refusal.reason)))
         }
-        Outcome::Question(question) | Outcome::WorkerQuestion(question) => {
-            release(service, run, "waiting", &question)?;
-            Ok(Then::Return(format!("Waiting for answer: {question}")))
-        }
-        Outcome::Dependency(reason) => {
-            service.wait_for_dependency(run.attempt, &run.token, &reason)?;
-            service.release_supervisor(run)?;
-            Ok(Then::Return(format!("Waiting for dependency: {reason}")))
+        Outcome::Question(question) => escalate(service, run, ctx, &question),
+        Outcome::WorkerQuestion(question) => {
+            let question = Escalation::new(
+                "worker",
+                super::turn::role_model(run, "execution"),
+                "The worker cannot finish this task without your decision.",
+                question,
+            );
+            escalate(service, run, ctx, &question)
         }
         Outcome::Replanned(judgment) => replan(service, launch, run, judgment),
         Outcome::Failed(category, message) => {
@@ -682,9 +706,43 @@ fn settle(
         | Outcome::VerificationFailed { .. }
         | Outcome::NotCaused(_)
         | Outcome::CheckTimedOut
+        | Outcome::Dependency
         | Outcome::Rebriefed
         | Outcome::Diagnosis(_) => unreachable!(),
     }
+}
+
+/// The task returns to draft with its question and its work stashed, and the queue goes on.
+fn escalate(
+    service: &mut Service,
+    run: &Run,
+    ctx: &Context<'_>,
+    question: &Escalation,
+) -> Result<Then> {
+    // A Stop or Mark done the owner asked for meanwhile decides what happens instead.
+    if service
+        .pending_control()?
+        .is_some_and(|control| control.attempt == run.attempt && !control.completed)
+    {
+        release(
+            service,
+            run,
+            "paused",
+            "Paused; useful work and session retained",
+        )?;
+        return Ok(Then::Return("Paused".into()));
+    }
+    let stash = match control::stash_attempt(service, &ctx.workspace.root, run.task) {
+        Ok(stash) => stash,
+        Err(error) => {
+            let reason = format!(
+                "The work could not be saved before asking the owner: {error}. Then Resume"
+            );
+            return pause_blocked(service, run, &reason, ObserverStop::RETAINED);
+        }
+    };
+    service.escalate(run, question, stash.as_deref())?;
+    Ok(Then::Continue)
 }
 
 fn pause_blocked(

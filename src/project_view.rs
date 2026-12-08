@@ -187,19 +187,7 @@ fn activity(task: &model::Task, events: &[domain::Event]) -> Vec<String> {
                         format!("Follow-up #{id} filed")
                     }
                 }),
-                "attempt.waiting"
-                    if live
-                        && attempt.and_then(|a| a.question.as_deref())
-                            == Some(event.message.as_str()) =>
-                {
-                    None
-                }
                 "attempt.waiting" if live && task.waiting_for_limit() => None,
-                kind if kind.starts_with("dependency.")
-                    && task.status() == model::Status::NeedsDependency =>
-                {
-                    None
-                }
                 "attempt.failed" if live && task.status() == model::Status::Failed => None,
                 "attempt.paused" if live && task.status() == model::Status::Paused => None,
                 "evidence.truncated" if live => truncated.take().map(|evidence| {
@@ -238,7 +226,9 @@ pub(crate) fn readiness_dialog(screen: &Screen, launch_issue: Option<&str>) -> D
     }
     let heading = match screen.current_situation {
         Some(domain::situation::Situation::Capacity) => "Capacity limit".into(),
-        Some(domain::situation::Situation::Answer) => "Needs input · answer to continue".into(),
+        Some(domain::situation::Situation::Question) => {
+            "Question for you · reply to continue".into()
+        }
         _ if report.blockers == 0 => "Can run · 0 blocker(s)".into(),
         _ => format!("Run blocked · {} blocker(s)", report.blockers),
     };
@@ -258,7 +248,12 @@ pub(crate) fn readiness_dialog(screen: &Screen, launch_issue: Option<&str>) -> D
             body.push_str(&format!(" · {}", session.reason));
         }
     }
-    body.push_str("\n\nAfter fixing setup, Refresh here or press r on Current. Inspection creates no attempt.");
+    let next = if screen.current_situation == Some(domain::situation::Situation::Question) {
+        "Your reply is all it needs."
+    } else {
+        "After fixing setup, Refresh here or press r on Current."
+    };
+    body.push_str(&format!("\n\n{next} Inspection creates no attempt."));
     Dialog::new(DialogKind::Readiness, "Execution readiness", &body, vec![])
 }
 

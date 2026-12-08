@@ -1,14 +1,19 @@
 //! Reconcile persisted queue intent independently of open terminals.
 use super::{
-    control, observer_diagnosis, process, queue::STORAGE_RESERVE, registration, session, workspace,
+    control,
+    escalation::{self, Replies},
+    observer_diagnosis, process,
+    queue::STORAGE_RESERVE,
+    registration, session, workspace,
 };
 use crate::{
     application::{
         Attempt, Service, Task, VersionedTask,
+        dependency::UNVERIFIED_RESUME,
         execution::ObserverHandoff,
         lifecycle::State,
         now_ms,
-        session::{ExecutionSession, ORPHANED, ObservedProject},
+        session::{ExecutionSession, ORPHANED, ObservedProject, RETIRED_WAIT},
         stop::unresolvable,
     },
     instance::{Instance, Paths},
@@ -251,6 +256,13 @@ fn reconcile(paths: &Paths, state: &mut ProjectState, stop: &AtomicBool) -> Resu
     if session::supervisor_alive(service)? {
         return Ok(());
     }
+    // A reply no other process could act on, such as one whose poster has already exited.
+    if escalation::answer_replies(service, paths, Replies::Untried, || {
+        !stop.load(Ordering::Relaxed)
+    }) {
+        session::continue_after_intervention(service, paths)?;
+        return Ok(());
+    }
     control::finish_pending(service)?;
     let settling_pause = service
         .execution_session()?
@@ -405,7 +417,7 @@ fn candidate(
             .observer_plan_key(task.id, task.definition().number)?
             .map(plan));
     }
-    eligible(service, task)
+    eligible(task)
 }
 
 fn unresolved_evidence<'a>(task: &Task, attempt: &'a Attempt) -> Option<&'a str> {
@@ -462,8 +474,11 @@ fn orphaned(task: &Task, attempt: Option<&Attempt>) -> bool {
     task.state() == State::Paused && attempt.and_then(|a| a.report.as_deref()) == Some(ORPHANED)
 }
 
-fn eligible(service: &Service, task: &Task) -> Result<Option<Candidate>> {
-    if !task.definition().definition.kind.runs_ai() || task.definition().lifecycle != "ready" {
+fn eligible(task: &Task) -> Result<Option<Candidate>> {
+    if !task.definition().definition.kind.runs_ai()
+        || task.definition().lifecycle != "ready"
+        || task.escalation.is_some()
+    {
         return Ok(None);
     }
     let state = task.state();
@@ -471,8 +486,9 @@ fn eligible(service: &Service, task: &Task) -> Result<Option<Candidate>> {
     let changed_revision = attempt.is_some_and(|a| a.revision != task.definition().number);
     let orphan = orphaned(task, attempt)
         || state == State::Paused
-            && attempt.and_then(|a| a.report.as_deref())
-                == Some(crate::application::dependency::UNVERIFIED_RESUME);
+            && attempt
+                .and_then(|a| a.report.as_deref())
+                .is_some_and(|report| report == UNVERIFIED_RESUME || report == RETIRED_WAIT);
     let network = matches!(state, State::Failed | State::Paused)
         && attempt.is_some_and(|a| {
             if a.resource_pause
@@ -498,13 +514,6 @@ fn eligible(service: &Service, task: &Task) -> Result<Option<Candidate>> {
     let actionable = match state {
         State::Pending => true,
         State::Paused => orphan || changed_revision || network,
-        State::NeedsInput => match attempt {
-            Some(attempt) => {
-                service.open_question(task.id)?.is_none()
-                    && service.supervisor_released(attempt.id)?
-            }
-            None => false,
-        },
         State::Failed => {
             changed_revision
                 || attempt.is_some_and(|a| a.observer_handoff != Some(ObserverHandoff::Final))

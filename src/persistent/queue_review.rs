@@ -81,12 +81,11 @@ impl StoredWorkspace {
                     }
                 }
                 let body = queue_review_text::review(&reviewed);
-                if !reviewed.prepared_drafts.is_empty()
+                // Prepared drafts and posted questions change the queue behind the report.
+                if (!reviewed.prepared_drafts.is_empty() || !reviewed.discussion.is_empty())
                     && let Err(error) = self.reload(screen)
                 {
-                    screen.message(format!(
-                        "Drafts prepared, but queue refresh failed: {error}"
-                    ));
+                    screen.message(format!("Review applied, but queue refresh failed: {error}"));
                 }
                 Ok(Dialog::new(
                     DialogKind::QueueReview {

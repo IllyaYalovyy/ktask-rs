@@ -37,7 +37,7 @@ fn waiting(f: &Fixture, id: &str) -> Result<Value> {
 }
 
 #[test]
-fn cli_actions_are_counted_for_the_owner_only_and_a_question_wait_ends_with_the_answer() -> Result {
+fn cli_actions_are_counted_for_the_owner_only_and_a_question_wait_ends_with_the_reply() -> Result {
     let f = Fixture::new()?;
     f.provider("question")?;
     f.add("Question")?;
@@ -46,13 +46,13 @@ fn cli_actions_are_counted_for_the_owner_only_and_a_question_wait_ends_with_the_
     assert_eq!(owner_wait(&new), 0);
 
     f.ok(&["run"])?;
-    f.state("waiting")?;
+    f.question(1)?;
     let asked = waiting(&f, "1")?;
     assert_eq!(asked["interventions"], 1, "{asked}");
     assert!(owner_wait(&asked["attempts"][0]) > 0, "{asked}");
 
     // An AI actor's action is no intervention; the owner's, which answers nothing, is one
-    // and leaves the work waiting.
+    // and leaves the question waiting.
     f.ok(&[
         "--actor-kind",
         "ai",
@@ -66,12 +66,12 @@ fn cli_actions_are_counted_for_the_owner_only_and_a_question_wait_ends_with_the_
     assert_eq!(still["interventions"], 2, "{still}");
     assert_eq!(still["attempts"][0]["interventions"], 1, "{still}");
 
-    f.ok(&["answer", "1", "--text", "Human answer: verified"])?;
+    f.reply(1, "Human answer: verified")?;
     let answered = f.wait_task_state("done")?;
     let after = settled(&f, "1")?;
     assert_eq!(
         actions(&f, 1)?,
-        ["run", "stop_after", "answer"],
+        ["run", "stop_after", "reply"],
         "{answered}"
     );
     assert_eq!(after["interventions"], 3);
@@ -230,25 +230,28 @@ fn tui_actions_are_counted_by_keyboard_and_mouse() -> Result {
     let f = Fixture::new()?;
     f.provider("question")?;
     f.add("Ask owner")?;
+    f.planner()?;
     f.ok(&["run"])?;
-    f.state("waiting")?;
+    f.question(1)?;
     let asked = f.scratch.snapshot()?;
     for mouse in [false, true] {
         asked.restore()?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
-        t.screen("question", |s| s.contains("[r Answer]"))?;
-        press(&mut t, mouse, "r Answer", "r")?;
-        t.screen("answer form", |s| s.contains("Answer AI question"))?;
+        t.screen("question", |s| s.contains("[w Reply]"))?;
+        press(&mut t, mouse, "w Reply", "w")?;
+        t.screen("reply form", |s| s.contains("[Save]"))?;
         t.send("Human answer: verified")?;
-        t.screen("answer typed", |s| s.contains("Human answer: verified"))?;
-        press(&mut t, mouse, "Apply", "\r")?;
-        t.screen("answered and finished", |s| {
+        t.screen("reply typed", |s| s.contains("Human answer: verified"))?;
+        press(&mut t, mouse, "Save", "\x13")?;
+        t.screen("replied", |s| s.contains("Task #1 · Discussion"))?;
+        press(&mut t, mouse, "Close", "\x1b")?;
+        t.screen("replied and finished", |s| {
             support::finished(s) && s.contains("No current task")
         })?;
         t.send("q")?;
         t.finish()?;
         let done = f.wait_task_state("done")?;
-        assert_eq!(actions(&f, 1)?, ["run", "answer"], "mouse={mouse}");
+        assert_eq!(actions(&f, 1)?, ["run", "reply"], "mouse={mouse}");
         assert_eq!(done["interventions"], 2, "{done}");
         assert!(owner_wait(&done["attempts"][0]) > 0, "{done}");
     }
@@ -256,23 +259,14 @@ fn tui_actions_are_counted_by_keyboard_and_mouse() -> Result {
     for mouse in [false, true] {
         asked.restore()?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
-        t.screen("question", |s| s.contains("[r Answer]"))?;
-        press(&mut t, mouse, "s Stop", "s")?;
-        t.screen("stop form", |s| s.contains("Stop #1 Ask owner"))?;
+        t.screen("question", |s| s.contains("[w Reply]"))?;
+        press(&mut t, mouse, "D Mark done", "D")?;
+        t.screen("mark done form", |s| s.contains("Mark done #1 Ask owner"))?;
         press(&mut t, mouse, "Apply", "\r")?;
-        t.screen("stopped", |s| {
-            s.contains(" : ○ #1 ") && s.contains("[r Run]")
-        })?;
-        f.provider("normal")?;
-        press(&mut t, mouse, "r Run", "r")?;
-        t.screen("finished", |s| {
-            support::finished(s) && s.contains("No current task")
-        })?;
+        t.screen("done by hand", |s| s.contains("Queue complete."))?;
         t.send("q")?;
         t.finish()?;
-        f.wait_task_state("done")?;
-        assert_eq!(actions(&f, 1)?, ["run", "stop", "run"], "mouse={mouse}");
-        f.provider("question")?;
+        assert_eq!(actions(&f, 1)?, ["run", "mark_done"], "mouse={mouse}");
     }
     Ok(())
 }
@@ -281,13 +275,13 @@ fn tui_actions_are_counted_by_keyboard_and_mouse() -> Result {
 fn tui_restart_is_one_intervention_and_so_is_approval_by_keyboard_and_mouse() -> Result {
     for mouse in [false, true] {
         let f = Fixture::new()?;
-        f.provider("question")?;
+        f.provider("fail")?;
         f.add("Ask owner")?;
-        f.ok(&["run"])?;
-        f.state("waiting")?;
+        f.process().arg("run").output()?;
+        f.state("failed")?;
         f.provider("normal")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
-        t.screen("question", |s| s.contains("[r Answer]"))?;
+        t.screen("failed", |s| s.contains("[r Retry]"))?;
         press(&mut t, mouse, "T Restart", "T")?;
         t.screen("restart form", |s| s.contains("Restart #1 Ask owner"))?;
         press(&mut t, mouse, "Apply", "\r")?;
@@ -320,7 +314,7 @@ fn tui_restart_is_one_intervention_and_so_is_approval_by_keyboard_and_mouse() ->
 }
 
 #[test]
-fn dependency_decisions_are_interventions_and_declining_ends_the_prerequisite_wait() -> Result {
+fn a_dependency_question_waits_for_the_reply_and_counts_it_once() -> Result {
     let f = Fixture::new()?;
     f.provider("dependency-request")?;
     f.add("Needs a tool")?;
@@ -339,40 +333,15 @@ fn dependency_decisions_are_interventions_and_declining_ends_the_prerequisite_wa
         "The task needs a shell",
     ])?;
     f.ok(&["run"])?;
+    f.question(1)?;
     let blocked = waiting(&f, "1")?;
-    assert_eq!(blocked["state"], "needs_dependency", "{blocked}");
-    let unmet = blocked["dependencies"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .find(|dependency| dependency["state"] == "waiting")
-        .expect("unmet prerequisite")["id"]
-        .to_string();
-
-    f.ok(&["dependency-recheck", "1"])?;
-    f.guardian_finished()?;
-    let rechecked = waiting(&f, "1")?;
-    assert!(owner_wait(&rechecked) > owner_wait(&blocked), "{rechecked}");
 
     f.provider("normal")?;
-    f.ok(&[
-        "dependency-decline",
-        "1",
-        "--requirement",
-        &unmet,
-        "--reason",
-        "It will not be provided",
-    ])?;
-    support::eventually("declined prerequisite finishes", || {
-        Ok((f.ok(&["show", "1"])?["status"] == "succeeded").then_some(()))
-    })?;
+    f.reply(1, "Continue without it")?;
+    let done = f.wait_task_state("done")?;
     f.guardian_finished()?;
-    let done = settled(&f, "1")?;
-    assert_eq!(
-        actions(&f, 1)?,
-        ["require", "run", "recheck", "decline_dependency"],
-        "{done}"
-    );
-    assert!(owner_wait(&done) >= owner_wait(&rechecked), "{done}");
+    let settled = settled(&f, "1")?;
+    assert_eq!(actions(&f, 1)?, ["require", "run", "reply"], "{done}");
+    assert!(owner_wait(&settled) >= owner_wait(&blocked), "{settled}");
     Ok(())
 }

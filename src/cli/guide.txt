@@ -41,7 +41,7 @@ CONCEPTS
              ops (project default only; claude/haiku until set) writes the one-sentence
              summary of each failure and owner-needed item (show --raw gives the full
              text), reads routine cases before a stronger model does, carries out
-             ktask ops "stop it" and the like (stop, resume, retry, recheck), and briefs
+             ktask ops "stop it" and the like (stop, resume, retry), and briefs
              task discussions. Models are written
              PROVIDER/MODEL: codex/gpt-6-sol, claude/sonnet, opencode/VENDOR/MODEL. A bare
              "claude" means claude/sonnet. Providers: codex, claude or opencode.
@@ -62,12 +62,8 @@ BEFORE THE FIRST RUN
     --check-command CMD sets the check; --agent-network on lets agents that change the
     project use the network for its work. The project and its owner own every dependency
     and toolchain: ktask installs nothing. A worker reports a missing local prerequisite
-    once through its callback, and the task waits for the owner's setup only when its
-    necessity for this work has been verified.
-    Declare known prerequisites with require. dependency-recheck starts the remediator
-    again with fresh machine evidence and the task discussion. It continues when ready.
-    Recheck exits 0 when the probe completed; JSON passed=false means setup remains missing.
-    Use dependency-decline ID --requirement ID --reason REASON to continue without a prerequisite.
+    once through its callback. The remediator settles it, installs it inside the project, or
+    asks the owner one question. Declare known prerequisites with require.
   - The provider CLI (codex, claude or opencode) is on PATH and logged in, and bubblewrap
     (bwrap) is installed: review, validation and judges run in a sandbox where the project
     and ktask's own records are read-only, whatever the provider allows.
@@ -134,6 +130,15 @@ MOVING A PROJECT TO ANOTHER COMPUTER
   repeating it changes nothing. Exit 4: malformed or newer file, not a Git repository root,
   an invalid value, or a live runner or attempt using what would change (ktask pause).
 
+QUESTIONS FOR YOU
+  An agent asks only what the code, History, knowledge, docs and discussion cannot settle.
+  The question is one message in the task's discussion; "escalation" in list, show and
+  current holds it. The task returns to Draft with its work stashed and the queue goes on
+  with the next task. Reply and nothing else:
+      ktask discussion ID                       read the question and its topic number
+      ktask discussion ID reply TOPIC '...'
+  The planner revises the task from your reply and makes it ready.
+
 STATES ("state" in list, show and current; "actions" lists what each offers)
   Draft           no approved revision, or a newer draft: approve, reject, edit, move, done
                   The JSON "state" value is needs_approval.
@@ -142,7 +147,6 @@ STATES ("state" in list, show and current; "actions" lists what each offers)
                   wait_reason "rate_limit", resume_at_ms; it resumes by itself):
                   pause, stop, restart, done
   paused          run resumes the same attempt; edit, stop, restart, done
-  needs_input     the agent asked a question: answer ID --text '...'; edit, stop, restart, done
   failed          the last attempt failed and automatic repair stopped (see below):
                   run retries from the checks with restarted limits; edit, stop, restart, done
   done  cancelled  superseded

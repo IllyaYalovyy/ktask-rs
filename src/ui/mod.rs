@@ -39,9 +39,7 @@ fn status_color(status: Status) -> Color {
         Status::Running => ACCENT,
         Status::Done => OK,
         Status::Failed | Status::Cancelled => BAD,
-        Status::NeedsInput | Status::NeedsDependency | Status::NeedsApproval | Status::Paused => {
-            WARN
-        }
+        Status::NeedsApproval | Status::Paused => WARN,
         Status::Pending | Status::Superseded => MUTED,
     }
 }
@@ -132,19 +130,20 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
     app.selection.finish_frame(frame.buffer_mut());
 }
 
-fn run_glyph(situation: Option<&Situation>, task: &Task) -> (&'static str, Color) {
+/// `asking`: a task has an open question, which an idle queue shows before its own state.
+fn run_glyph(situation: Option<&Situation>, task: &Task, asking: bool) -> (&'static str, Color) {
     match situation {
         Some(Situation::Starting | Situation::Executing) => ("▶", ACCENT),
         Some(Situation::Provider(_)) => ("◷", ACCENT),
+        _ if asking && task.status() != Status::Running => ("!", WARN),
         Some(Situation::Paused | Situation::SupervisorMissing) => ("‖", WARN),
-        Some(Situation::Answer | Situation::Approval | Situation::Dependency) => ("!", WARN),
-        Some(Situation::Answered) => ("‖", WARN),
+        Some(Situation::Question | Situation::Approval) => ("!", WARN),
         Some(Situation::Capacity) if task.status() == Status::Pending => ("!", WARN),
         _ => match task.status() {
             Status::Running if task.waiting_for_limit() => ("◷", ACCENT),
             Status::Running => ("▶", ACCENT),
             Status::Paused => ("‖", WARN),
-            Status::NeedsInput | Status::NeedsDependency | Status::NeedsApproval => ("!", WARN),
+            Status::NeedsApproval => ("!", WARN),
             Status::Failed => ("✗", BAD),
             _ => ("○", MUTED),
         },
@@ -162,7 +161,8 @@ fn draw_header(frame: &mut Frame, app: &mut App, identity: Rect, navigation: Rec
     ];
     let title = match app.current() {
         Some(task) => {
-            let (glyph, color) = run_glyph(app.current_situation.as_ref(), task);
+            let (glyph, color) =
+                run_glyph(app.current_situation.as_ref(), task, app.asking().is_some());
             spans.push(Span::styled(glyph, Style::new().fg(color).bold()));
             spans.push(Span::raw(format!(" #{} ", task.id)));
             task.definition().title.replace(['\r', '\n', '\t'], " ")
@@ -224,11 +224,7 @@ fn stop_error(reason: &str) -> Option<&str> {
 fn run_label(app: &App) -> &'static str {
     use crate::presentation::TaskAction;
     match app.forward_action() {
-        Some(TaskAction::Answer) if app.current().is_some_and(|task| task.awaits_answer()) => {
-            "r Answer"
-        }
-        Some(TaskAction::Recheck) => "r Recheck",
-        Some(TaskAction::Resume | TaskAction::Answer) => "r Resume",
+        Some(TaskAction::Resume) => "r Resume",
         Some(TaskAction::Retry) => "r Retry",
         _ => "r Run",
     }

@@ -1035,15 +1035,15 @@ fn allowed_with_conflict(
     action: Action,
     stale: &str,
 ) -> Result<State> {
-    let (status, wait): (String, Option<String>) = tx
+    let status: String = tx
         .query_row(
-            "SELECT status, wait_reason FROM task_details WHERE project_id=?1 AND id=?2 AND row_version=?3",
+            "SELECT status FROM task_details WHERE project_id=?1 AND id=?2 AND row_version=?3",
             params![project, target.id, target.version],
-            |r| Ok((r.get(0)?, r.get(1)?)),
+            |r| r.get(0),
         )
         .optional()?
         .ok_or_else(|| Error::Conflict(stale.into()))?;
-    let state = State::of(&status, wait.as_deref());
+    let state = State::of(&status);
     require(state.allows(action), &state.refusal(action))?;
     Ok(state)
 }

@@ -19,7 +19,7 @@ fn planner_subtasks_need_approval_only_by_policy() -> Result {
 }
 
 #[test]
-fn automatic_queue_continues_but_stops_for_human_and_questions() -> Result {
+fn automatic_queue_stops_for_human_work_and_goes_on_past_a_question() -> Result {
     let mut t = open()?;
     // Waits: #1 succeeds after a provider wait, #2 is Human work, #3 asks a question.
     dataset(&mut t, "    ", "< Waits >")?;
@@ -36,9 +36,12 @@ fn automatic_queue_continues_but_stops_for_human_and_questions() -> Result {
     // Marking Human work done does not start the next task; Run does.
     key(&mut t, "D\r", " : ○ #3 ")?;
     key(&mut t, "r", " : ▶ #3 ")?;
-    t.screen("question blocks", |s| s.contains(" : ! #3 "))?;
-    key(&mut t, "wTSV\r", "Answer recorded")?;
-    t.screen("queue continues after the answer", |s| {
+    // The follow-up runs while #3 asks, and is gone from the queue when Current returns to it.
+    t.screen("queue goes on past the question", |s| {
+        s.contains(" : ! #3 ") && s.contains("#3 asks you:")
+    })?;
+    key(&mut t, "wTSV\r", "Reply recorded")?;
+    t.screen("queue continues after the reply", |s| {
         s.contains("Queue complete.")
     })?;
     key(&mut t, "3", "History · 4 shown")?;

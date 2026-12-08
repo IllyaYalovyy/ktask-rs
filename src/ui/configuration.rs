@@ -57,12 +57,10 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
 
     let [hint, open] = Layout::horizontal([Constraint::Min(0), Constraint::Length(12)])
         .areas(Rect::new(toolbar.x, toolbar.y + 1, toolbar.width, 1));
-    let guidance = if app.enabled(Action::Run) {
-        "Dependency setup required · r Recheck"
-    } else {
-        "← → Scope · ↑ ↓ Setting · PgUp/PgDn"
-    };
-    frame.render_widget(Paragraph::new(guidance).style(Style::new().fg(MUTED)), hint);
+    frame.render_widget(
+        Paragraph::new("← → Scope · ↑ ↓ Setting · PgUp/PgDn").style(Style::new().fg(MUTED)),
+        hint,
+    );
     buttons(
         frame,
         app,

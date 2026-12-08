@@ -167,7 +167,7 @@ fn context(
     extension: Option<u64>,
 ) -> Result<String> {
     Ok(format!(
-        "{}\nResource limit breach: {} was {} against a limit of {}. {} Cause key: {}.\nPrior observations with this cause in this project (newest first):\n{}\nCurrent evidence:\n{}\n{}\n{}\n{}\nRecorded owner answers:\n{}",
+        "{}\nResource limit breach: {} was {} against a limit of {}. {} Cause key: {}.\nPrior observations with this cause in this project (newest first):\n{}\nCurrent evidence:\n{}\n{}\n{}\n{}",
         progress.context,
         breach.limit,
         breach.limit.show(breach.measured),
@@ -198,7 +198,6 @@ fn context(
                 breach.limit.show(limit)
             ),
         ),
-        service.answers(run)?,
     ))
 }
 

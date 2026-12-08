@@ -214,7 +214,12 @@ fn v1_reconciliation_preserves_a_requirement_without_a_version_reason() -> Resul
             "CREATE UNIQUE INDEX ux_task_requirement_identity ON task_requirements(task_id, kind, item, coalesce(required_version,''), scope, stage);"
         } else { line })
         .collect::<Vec<_>>()
-        .join("\n");
+        .join("\n")
+        // The removed checks ended the table: the line before them now ends it.
+        .replace(
+            "REFERENCES attempts(id, task_id),\n) STRICT;",
+            "REFERENCES attempts(id, task_id)\n) STRICT;",
+        );
     let mut db = Connection::open_in_memory()?;
     apply(
         &mut db,
@@ -675,6 +680,84 @@ fn v1_keeps_every_message_when_kinds_requests_and_promotion_are_removed() -> Res
     // Reopening the upgraded database changes nothing.
     apply(db, ALL)?;
     assert_eq!(count(db, "discussion_messages"), 2);
+    Ok(())
+}
+
+#[test]
+fn v1_turns_owner_questions_and_declines_into_discussion_messages() -> Result {
+    let waits = "wait_reason IN ('rate_limit', 'provider_unavailable')),";
+    assert_eq!(ALL[0].sql.matches(waits).count(), 1);
+    let old: &str = Box::leak(
+        format!(
+            "{}\n{}",
+            ALL[0].sql.replace(
+                waits,
+                "wait_reason IN ('question', 'rate_limit', 'provider_unavailable', 'dependency')),",
+            ),
+            include_str!("../../tests/fixtures/retired_questions.sql")
+        )
+        .into_boxed_str(),
+    );
+    let db = &mut Connection::open_in_memory()?;
+    apply(
+        db,
+        &[Migration {
+            name: ALL[0].name,
+            sql: old,
+        }],
+    )?;
+    db.pragma_update(None, "foreign_keys", true)?;
+    db.execute_batch(
+        "INSERT INTO projects(name,root_path,created_at_ms) VALUES ('kept',x'2f776f726b',1);
+         INSERT INTO tasks(id,project_id,order_key,lifecycle,origin,created_at_ms,updated_at_ms)
+             VALUES (1,1,'8','ready','human',1,1);
+         INSERT INTO task_revisions(task_id,revision,lifecycle,kind,title,goal,created_by_kind,created_by,created_at_ms,decided_at_ms,decided_by_kind,decided_by)
+             VALUES (1,1,'ready','ai','Task','Goal','human','owner',1,1,'human','owner');
+         INSERT INTO attempts(id,project_id,task_id,revision,number,state,wait_reason,waiting_since_ms,execution_token,started_at_ms)
+             VALUES (1,1,1,1,1,'waiting','question',3,'token',1);
+         INSERT INTO questions(attempt_id,prompt,state,answer,answered_by,created_at_ms,resolved_at_ms)
+             VALUES (1,'Which path?','answered','The cache','owner',1,2);
+         INSERT INTO questions(attempt_id,prompt,state,created_at_ms) VALUES (1,'Which size?','open',3);
+         INSERT INTO owner_interventions(task_id,action,actor,occurred_at_ms) VALUES (1,'answer','owner',2);
+         INSERT INTO task_requirements(project_id,task_id,kind,item,scope,stage,reproduction,requested_by_kind,requested_by,state,necessity,created_at_ms,decline_reason,declined_by_kind,declined_by)
+             VALUES (1,1,'executable','rg','task','execution','rg: not found','ai','worker','satisfied','dismissed',4,'Use grep','human','owner');",
+    )?;
+
+    apply(db, ALL)?;
+    let rows = db
+        .prepare(
+            "SELECT t.title || ' | ' || m.author_kind || ' ' || m.author || ': ' || m.body
+             FROM discussion_topics t JOIN discussion_messages m ON m.topic_id=t.id
+             ORDER BY m.id",
+        )?
+        .query_map([], |row| row.get::<_, String>(0))?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    assert_eq!(
+        rows,
+        [
+            "Owner questions | ai ktask: Which path?",
+            "Owner questions | human owner: The cache",
+            "Owner questions | ai ktask: Which size?",
+            "Declined dependencies | human owner: Declined executable rg: Use grep",
+        ]
+    );
+    let attempt: (String, Option<String>, String) =
+        db.query_row("SELECT state,wait_reason,report FROM attempts", [], |row| {
+            Ok((row.get(0)?, row.get(1)?, row.get(2)?))
+        })?;
+    assert_eq!(
+        attempt,
+        (
+            "paused".into(),
+            None,
+            crate::application::session::RETIRED_WAIT.into()
+        )
+    );
+    assert_eq!(count(db, "task_requirements"), 1);
+    assert!(db.prepare("SELECT * FROM questions").is_err());
+    // Reopening the upgraded database changes nothing.
+    apply(db, ALL)?;
+    assert_eq!(count(db, "discussion_messages"), 4);
     Ok(())
 }
 

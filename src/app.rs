@@ -58,11 +58,11 @@ pub enum Action {
     About,
     MoreActions,
     Copy,
-    /// The current task's forward move: Run, Resume, Retry, or Answer when it needs input.
+    /// The current task's forward move: Run, Resume or Retry.
     Run,
     /// The stored text behind the ops summaries of the selected task.
     FullText,
-    /// Ask ops, in plain words, to stop, resume, retry or recheck the current task.
+    /// Ask ops, in plain words, to stop, resume or retry the current task.
     AskOps,
     Readiness,
     Pause,
@@ -103,8 +103,8 @@ pub enum Action {
     Breakdown,
     QueueReview,
     Discussion,
-    Answer,
-    DeclineDependency,
+    /// Reply to the question a task asks the owner.
+    Reply,
     Output,
     Workflow,
     Stats,
@@ -309,7 +309,6 @@ pub struct Screen {
     pub readiness: Option<crate::readiness::Readiness>,
     pub(crate) current_situation: Option<crate::application::situation::Situation>,
     pub(crate) current_explanation: Option<crate::application::explanation::Explanation>,
-    pub(crate) dependency_decline_restriction: Option<&'static str>,
     pub hits: Vec<(Rect, Action)>,
     pub list_rect: Rect,
     pub(crate) configuration: crate::config_browser::Browser,
@@ -439,7 +438,6 @@ impl Screen {
             readiness: None,
             current_situation: None,
             current_explanation: None,
-            dependency_decline_restriction: None,
             hits: Vec::new(),
             list_rect: Rect::default(),
             configuration: Default::default(),
@@ -464,8 +462,18 @@ impl Screen {
             last_tick: Instant::now(),
         }
     }
+    /// The first unfinished task in execution order. A task that asked the owner is passed
+    /// over while there is other work.
     pub fn current(&self) -> Option<&Task> {
-        self.queue.first()
+        self.queue
+            .iter()
+            .find(|task| task.escalation.is_none())
+            .or_else(|| self.queue.first())
+    }
+
+    /// The task whose question Current shows: the first one in execution order.
+    pub(crate) fn asking(&self) -> Option<&Task> {
+        self.queue.iter().find(|task| task.escalation.is_some())
     }
 
     pub(crate) fn reset_current_output(&mut self) {
@@ -786,8 +794,7 @@ impl App {
                 KeyCode::Char('v') => Some(Action::Approve),
                 KeyCode::Char('n') => Some(Action::Reject),
                 KeyCode::Char('c') => Some(Action::Models),
-                KeyCode::Char('w') => Some(Action::Answer),
-                KeyCode::Char('X') => Some(Action::DeclineDependency),
+                KeyCode::Char('w') => Some(Action::Reply),
                 KeyCode::Char('o') => Some(Action::Output),
                 KeyCode::Char('g') => Some(Action::Workflow),
                 KeyCode::Char('e') => Some(Action::Edit),
@@ -915,7 +922,7 @@ impl App {
                 KeyCode::Char('m') => Some(Action::Models),
                 KeyCode::Char('v') => Some(Action::Approve),
                 KeyCode::Char('n') => Some(Action::Reject),
-                KeyCode::Char('w') => Some(Action::Answer),
+                KeyCode::Char('w') => Some(Action::Reply),
                 KeyCode::Char('p') => Some(Action::Pause),
                 KeyCode::Char('s') if self.enabled(Action::Stop) => Some(Action::Stop),
                 KeyCode::Char('r') => Some(Action::Run),

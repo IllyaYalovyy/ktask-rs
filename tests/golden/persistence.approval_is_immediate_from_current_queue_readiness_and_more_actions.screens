@@ -188,7 +188,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Run blocked · 9 blocker(s)                                          │
 │                                                                    │
 │BLOCK · Execution state: Approve a revision before Run → v Approve  │
-│/ w Answer / r Run                                                  │
+│/ r Run                                                             │
 │BLOCK · Project checks: No enabled check → c Checks                 │
 │BLOCK · Approval: Revision 1 needs approval → v Approve / n Reject  │
 │OK · Task                                                           │
@@ -234,7 +234,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Run blocked · 8 blocker(s)                                          │
 │                                                                    │
 │BLOCK · Execution state: Approve a revision before Run → v Approve  │
-│/ w Answer / r Run                                                  │
+│/ r Run                                                             │
 │BLOCK · Project checks: No enabled check → c Checks                 │
 │Ready revision 1 · Revision 2 needs approval                        │
 │Draft: Draft to approve                                             │
@@ -651,12 +651,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  ╭ Execution readiness ───────────────────────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Run blocked · 9 blocker(s)                                                  │────────────────────╮
 │Draft               │                                                                            │                    │
-│‖ Setup → ○ Baseline│BLOCK · Execution state: Approve a revision before Run → v Approve / w      │                    │
-│Why: Pending revisio│Answer / r Run                                                              │                    │
-╰────────────────────│BLOCK · Project checks: No enabled check → c Checks                         │────────────────────╯
-╭ Activity ──────────│BLOCK · Approval: Revision 1 needs approval → v Approve / n Reject          │─────[Enter Details]╮
-│• Task created      │OK · Task                                                                   │                    │
-│                    │BLOCK · execution model: No model selected → m Models                       │                    │
+│‖ Setup → ○ Baseline│BLOCK · Execution state: Approve a revision before Run → v Approve / r Run  │                    │
+│Why: Pending revisio│BLOCK · Project checks: No enabled check → c Checks                         │                    │
+╰────────────────────│BLOCK · Approval: Revision 1 needs approval → v Approve / n Reject          │────────────────────╯
+╭ Activity ──────────│OK · Task                                                                   │─────[Enter Details]╮
+│• Task created      │BLOCK · execution model: No model selected → m Models                       │                    │
 │                    │OK · review model                                                           │                    │
 │                    │OK · validation model                                                       │                    │
 │                    │OK · remediation model                                                      │                    │
@@ -674,6 +673,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Git worktree                                                                │                    │
 │                    │BLOCK · Workspace baseline: git rev-parse --show-toplevel: fatal: not a git │                    │
 │                    │repository (or any of the parent directories): .git → inspect Git worktree  │                    │
+│                    │                                                                            │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 │                    │[c Checks] [m Models] [v Approve] [n Reject] [u Refresh] [Close]            │                    │
@@ -721,13 +721,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  ╭ Execution readiness ───────────────────────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Run blocked · 8 blocker(s)                                                  │────────────────────╮
 │Draft               │                                                                            │                    │
-│‖ Setup → ○ Baseline│BLOCK · Execution state: Approve a revision before Run → v Approve / w      │                    │
-│Why: Pending revisio│Answer / r Run                                                              │                    │
-╰────────────────────│BLOCK · Project checks: No enabled check → c Checks                         │────────────────────╯
-╭ Activity ──────────│Ready revision 1 · Revision 2 needs approval                                │─────[Enter Details]╮
-│• revision 2 saved  │Draft: Draft to approve                                                     │                    │
-│• Task created      │OK · Task                                                                   │                    │
-│                    │BLOCK · execution model: No model selected → m Models                       │                    │
+│‖ Setup → ○ Baseline│BLOCK · Execution state: Approve a revision before Run → v Approve / r Run  │                    │
+│Why: Pending revisio│BLOCK · Project checks: No enabled check → c Checks                         │                    │
+╰────────────────────│Ready revision 1 · Revision 2 needs approval                                │────────────────────╯
+╭ Activity ──────────│Draft: Draft to approve                                                     │─────[Enter Details]╮
+│• revision 2 saved  │OK · Task                                                                   │                    │
+│• Task created      │BLOCK · execution model: No model selected → m Models                       │                    │
 │                    │OK · review model                                                           │                    │
 │                    │OK · validation model                                                       │                    │
 │                    │OK · remediation model                                                      │                    │
@@ -744,6 +743,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │BLOCK · Worker ownership: Registered folder has no Git checkout → inspect   │                    │
 │                    │Git worktree                                                                │                    │
 │                    │BLOCK · Workspace baseline: git rev-parse --show-toplevel: fatal: not a git │                    │
+│                    │repository (or any of the parent directories): .git → inspect Git worktree  │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 │                    │[c Checks] [m Models] [v Approve] [n Reject] [u Refresh] [Close]            │                    │

@@ -17,7 +17,7 @@ mod tests {
     fn finds_id_label_and_title_ignoring_case() {
         assert!(matches(7, State::Done, "Fix", "DONE"));
         assert!(matches(7, State::Cancelled, "Fix", "cancelled"));
-        assert!(matches(7, State::NeedsInput, "Fix", "needs input"));
+        assert!(matches(7, State::NeedsApproval, "Fix", "draft"));
         assert!(matches(7, State::Pending, "Fix bug", "#7"));
         assert!(matches(7, State::Pending, "Fix bug", "bug"));
         assert!(matches(7, State::Pending, "Fix bug", ""));

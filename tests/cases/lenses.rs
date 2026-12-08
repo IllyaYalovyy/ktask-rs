@@ -661,7 +661,7 @@ fn every_lens_reviews_alone_and_one_repair_covers_all_of_them() -> Result {
         "{validation}"
     );
     // No question or approval gate appeared for any lens.
-    assert_eq!(query::<i64>(&f, "SELECT count(*) FROM questions")?, 0);
+    assert_eq!(query::<i64>(&f, "SELECT count(*) FROM escalations")?, 0);
     f.no_scratch()?;
     Ok(())
 }
@@ -919,7 +919,7 @@ fn several_critical_lenses_share_the_ten_repair_rounds_without_asking_the_owner(
         )?,
         2
     );
-    assert_eq!(query::<i64>(&f, "SELECT count(*) FROM questions")?, 0);
+    assert_eq!(query::<i64>(&f, "SELECT count(*) FROM escalations")?, 0);
     assert_eq!(query::<i64>(&f, "SELECT count(*) FROM attempts")?, 1);
     // The owner can read which lenses still object: the final round's reviews name each.
     let last: Vec<_> = task["attempts"][0]["lens_reviews"]

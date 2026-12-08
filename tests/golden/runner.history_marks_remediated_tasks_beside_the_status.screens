@@ -34,10 +34,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │F2 selects a text pane; F2 again moves to the next pane.            │
 │Shift-arrows extend selection; Enter copies; Esc clears.            │
 │F7 releases mouse capture for native terminal selection.            │
-│Current: r Run / Resume / Retry / Answer, p pause, s stop (back to  │
-│Pending)                                                            │
+│Current: r Run / Resume / Retry, p pause, s stop (back to Pending)  │
 │Current: D mark done, x cancel, R supersede pending, O ask ops      │
 │Current: c models/limits, e edit, b break down; v approve, n reject │
+│Current: w reply, o results / raw log, u readiness, B stop after    │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │
@@ -93,10 +93,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │F2 selects a text pane; F2 again moves to the next pane.                    │                    │
 │                    │Shift-arrows extend selection; Enter copies; Esc clears.                    │txt containing      │
 │                    │F7 releases mouse capture for native terminal selection.                    │                    │
-│                    │Current: r Run / Resume / Retry / Answer, p pause, s stop (back to Pending) │                    │
+│                    │Current: r Run / Resume / Retry, p pause, s stop (back to Pending)          │                    │
 │                    │Current: D mark done, x cancel, R supersede pending, O ask ops              │ntains verified     │
 │                    │Current: c models/limits, e edit, b break down; v approve, n reject         │                    │
-│                    │Current: w answer, o results / raw log, u readiness, B stop after completion│w tokens            │
+│                    │Current: w reply, o results / raw log, u readiness, B stop after completion │w tokens            │
 │                    │Queue: a add, i insert, e edit, m move, b break down, r run current         │                    │
 │                    │Queue: s stop, D mark done, x cancel, R supersede, o import, E export       │cution / none       │
 │                    │Queue: c models/limits, B stop after completion, v approve, n reject        │ctive <t>           │

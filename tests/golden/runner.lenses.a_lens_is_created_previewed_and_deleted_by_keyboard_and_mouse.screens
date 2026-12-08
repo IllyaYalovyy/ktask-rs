@@ -103,8 +103,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project checks: 1 │2. Second example criterion                                                 │                    │
 │  Project profile: N│Context:                                                                    │                    │
 │  Default review len│[runtime-only context: the supervisor fills this in when the turn starts:   │                    │
-│  Planning model: cl│review scope, check results, evidence paths, earlier findings, the repair   │                    │
-│  Execution model: c│plan and answered questions]                                                │                    │
+│  Planning model: cl│review scope, check results, evidence paths, earlier findings and the       │                    │
+│  Execution model: c│repair plan]                                                                │                    │
 │  Review model: code│                                                                            │                    │
 │  Validation model: │                                                                            │                    │
 │  Remediation model:│== Supervisor rules: fixed, not editable by the lens ==                     │                    │
@@ -238,8 +238,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project checks: 1 │2. Second example criterion                                                 │                    │
 │  Project profile: N│Context:                                                                    │                    │
 │  Default review len│[runtime-only context: the supervisor fills this in when the turn starts:   │                    │
-│  Planning model: cl│review scope, check results, evidence paths, earlier findings, the repair   │                    │
-│  Execution model: c│plan and answered questions]                                                │                    │
+│  Planning model: cl│review scope, check results, evidence paths, earlier findings and the       │                    │
+│  Execution model: c│repair plan]                                                                │                    │
 │  Review model: code│                                                                            │                    │
 │  Validation model: │                                                                            │                    │
 │  Remediation model:│== Supervisor rules: fixed, not editable by the lens ==                     │                    │

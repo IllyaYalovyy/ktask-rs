@@ -47,7 +47,8 @@ const TASK_COLUMNS: &str = "id, row_version, lifecycle, status, order_key, resol
     counted_from, closed_at_ms, stop_after_completion, discussion_messages, new_discussion_messages,
     EXISTS(SELECT 1 FROM attempts a
         JOIN attempt_steps s ON s.attempt_id=a.id JOIN ai_sessions ai ON ai.id=s.session_id
-        WHERE a.task_id=t.id AND s.role='remediation' AND ai.provider_scope LIKE '%#remediator')";
+        WHERE a.task_id=t.id AND s.role='remediation' AND ai.provider_scope LIKE '%#remediator'),
+    escalation";
 pub(super) const TASK_ORDER: &str = "CASE WHEN closed_at_ms IS NULL THEN 0 ELSE 1 END, CASE WHEN attempt_state = 'running' THEN 0 ELSE 1 END, closed_at_ms DESC, CASE WHEN closed_at_ms IS NOT NULL THEN id END DESC, order_key";
 pub struct WaitingResume {
     pub resume_at_ms: Option<i64>,
@@ -85,9 +86,10 @@ fn task_row(r: &rusqlite::Row<'_>) -> rusqlite::Result<Task> {
             new: r.get(14)?,
         },
         remediated: r.get(15)?,
+        escalation: r.get(16)?,
         owner: super::interventions::OwnerEffort {
-            interventions: r.get(16)?,
-            owner_wait_ms: r.get(17)?,
+            interventions: r.get(17)?,
+            owner_wait_ms: r.get(18)?,
         },
     })
 }
@@ -855,15 +857,6 @@ impl Service {
         })? {
             evidence.push_str(&format!("\nInteractive failure judgment:\n{}", message?));
         }
-        let mut stmt = self.db.connection().prepare(
-            "SELECT q.prompt,q.answer FROM questions q JOIN attempts a ON a.id=q.attempt_id WHERE a.project_id=?1 AND a.task_id=?2 AND q.state='answered' ORDER BY q.id DESC LIMIT 10",
-        )?;
-        for answer in stmt.query_map(params![self.project_id, task], |row| {
-            Ok((row.get::<_, String>(0)?, row.get::<_, String>(1)?))
-        })? {
-            let (question, answer) = answer?;
-            evidence.push_str(&format!("\nOwner answer to '{question}': {answer}"));
-        }
         Ok(evidence)
     }
     /// The remediator uses the structured review bundle, never raw output tails.
@@ -953,6 +946,7 @@ impl Service {
         let mut queue = Vec::new();
         let mut history = Vec::new();
         {
+            let current = super::overview::current_id(&tx, self.project_id)?;
             let mut stmt = tx.prepare_cached(&format!(
                 "SELECT {} FROM task_details t WHERE project_id = ?1 ORDER BY {TASK_ORDER}",
                 task_columns()
@@ -966,7 +960,7 @@ impl Service {
                     !task.revisions.is_empty(),
                     "Stored task has no revision; database needs repair",
                 )?;
-                let live_logs = closed.is_none() && queue.is_empty();
+                let live_logs = current == Some(task.id);
                 let live = live_logs.then_some(&mut self.live_output);
                 task.attempts = attempts(&tx, task.id, historical_logs, live)?;
                 task.apply_summaries(super::ops::summaries(&tx, task.id)?);
@@ -1207,7 +1201,7 @@ fn attempts(
     historical_logs: bool,
     mut live: Option<&mut LiveOutput>,
 ) -> Result<Vec<Attempt>> {
-    let mut stmt = db.prepare_cached(&format!("SELECT a.id, a.revision, a.state, a.outcome, a.active_ms, a.wait_reason, a.resume_at_ms, (SELECT session_id FROM attempt_steps WHERE attempt_id = a.id AND role = 'execution' ORDER BY ordinal DESC LIMIT 1), (SELECT sum(cost_microusd) FROM model_calls WHERE step_id IN (SELECT id FROM attempt_steps WHERE attempt_id = a.id)), a.report, (SELECT prompt FROM questions WHERE attempt_id = a.id AND state = 'open' ORDER BY id DESC LIMIT 1), EXISTS(SELECT 1 FROM output_pruning WHERE attempt_id=a.id), a.failure_category, coalesce((SELECT size_bytes FROM output_pruning_progress WHERE attempt_id=a.id),0), coalesce((SELECT removed_records FROM output_pruning_progress WHERE attempt_id=a.id),0), a.observer_handoff, a.observer_blocker, {} FROM attempts a WHERE task_id = ?1 ORDER BY number", super::interventions::effort_columns("task_id=a.task_id AND attempt_id=a.id")))?;
+    let mut stmt = db.prepare_cached(&format!("SELECT a.id, a.revision, a.state, a.outcome, a.active_ms, a.wait_reason, a.resume_at_ms, (SELECT session_id FROM attempt_steps WHERE attempt_id = a.id AND role = 'execution' ORDER BY ordinal DESC LIMIT 1), (SELECT sum(cost_microusd) FROM model_calls WHERE step_id IN (SELECT id FROM attempt_steps WHERE attempt_id = a.id)), a.report, EXISTS(SELECT 1 FROM output_pruning WHERE attempt_id=a.id), a.failure_category, coalesce((SELECT size_bytes FROM output_pruning_progress WHERE attempt_id=a.id),0), coalesce((SELECT removed_records FROM output_pruning_progress WHERE attempt_id=a.id),0), a.observer_handoff, a.observer_blocker, {} FROM attempts a WHERE task_id = ?1 ORDER BY number", super::interventions::effort_columns("task_id=a.task_id AND attempt_id=a.id")))?;
     let mut attempts = stmt
         .query_map([task], |r| {
             Ok(Attempt {
@@ -1215,12 +1209,12 @@ fn attempts(
                 revision: r.get(1)?,
                 state: r.get(2)?,
                 outcome: r.get(3)?,
-                failure_category: r.get(12)?,
+                failure_category: r.get(11)?,
                 active_ms: r.get(4)?,
                 waiting_ms: 0,
                 owner: super::interventions::OwnerEffort {
-                    interventions: r.get(17)?,
-                    owner_wait_ms: r.get(18)?,
+                    interventions: r.get(16)?,
+                    owner_wait_ms: r.get(17)?,
                 },
                 usage: Default::default(),
                 role_usage: Vec::new(),
@@ -1229,20 +1223,19 @@ fn attempts(
                 session: r.get(7)?,
                 cost_microusd: r.get(8)?,
                 logs: Vec::new(),
-                output_pruned: r.get(11)?,
-                output_pruning_bytes: r.get(13)?,
-                output_pruning_records: r.get(14)?,
+                output_pruned: r.get(10)?,
+                output_pruning_bytes: r.get(12)?,
+                output_pruning_records: r.get(13)?,
                 report: r
                     .get::<_, Option<String>>(9)?
                     .map(|report| super::progress::display_label(&report).into_owned()),
                 repair: None,
-                observer_handoff: r.get(15)?,
-                observer_blocker: r.get(16)?,
+                observer_handoff: r.get(14)?,
+                observer_blocker: r.get(15)?,
                 workflow: None,
                 repair_rounds: Vec::new(),
                 direction_calls: Vec::new(),
                 worker_claim: None,
-                question: r.get(10)?,
                 summary: None,
                 steps: Vec::new(),
                 lens_reviews: Vec::new(),

@@ -386,8 +386,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_r│2. Second                                                                   │          │
 │  runner_l│Context:                                                                    │          │
 │          │[runtime-only context: the supervisor fills this in when the turn starts:   │          │
-│          │review scope, check results, evidence paths, earlier findings, the repair   │          │
-│          │plan and answered questions]                                                │          │
+│          │review scope, check results, evidence paths, earlier findings and the       │          │
+│          │repair plan]                                                                │          │
 │          │                                                                            │          │
 │          │== Supervisor rules: fixed, not editable by the category ==                 │          │
 │          │Your sandbox is read-only by design: you cannot build, run tests, or edit   │          │
@@ -457,8 +457,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_r│2. Second                                                                   │          │
 │  runner_l│Context:                                                                    │          │
 │          │[runtime-only context: the supervisor fills this in when the turn starts:   │          │
-│          │review scope, check results, evidence paths, earlier findings, the repair   │          │
-│          │plan and answered questions]                                                │          │
+│          │review scope, check results, evidence paths, earlier findings and the       │          │
+│          │repair plan]                                                                │          │
 │          │                                                                            │          │
 │          │== Supervisor rules: fixed, not editable by the category ==                 │          │
 │          │Your sandbox is read-only by design: you cannot build, run tests, or edit   │          │
@@ -528,8 +528,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_r│2. Second                                                                   │          │
 │  runner_l│Context:                                                                    │          │
 │          │[runtime-only context: the supervisor fills this in when the turn starts:   │          │
-│          │review scope, check results, evidence paths, earlier findings, the repair   │          │
-│          │plan and answered questions]                                                │          │
+│          │review scope, check results, evidence paths, earlier findings and the       │          │
+│          │repair plan]                                                                │          │
 │          │                                                                            │          │
 │          │== Supervisor rules: fixed, not editable by the category ==                 │          │
 │          │Your sandbox is read-only by design: you cannot build, run tests, or edit   │          │
@@ -599,8 +599,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  output_r│2. Second                                                                   │          │
 │  runner_l│Context:                                                                    │          │
 │          │[runtime-only context: the supervisor fills this in when the turn starts:   │          │
-│          │review scope, check results, evidence paths, earlier findings, the repair   │          │
-│          │plan and answered questions]                                                │          │
+│          │review scope, check results, evidence paths, earlier findings and the       │          │
+│          │repair plan]                                                                │          │
 │          │                                                                            │          │
 │          │== Supervisor rules: fixed, not editable by the category ==                 │          │
 │          │Your sandbox is read-only by design: you cannot build, run tests, or edit   │          │

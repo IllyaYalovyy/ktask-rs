@@ -1,29 +1,31 @@
-@@ dependency live stop · 100x28 · keyboard+mouse
- project : ○ #1 Stop live dependency wait
+@@ DIRECTION QUESTION · 100x30 · keyboard+mouse
+ project : ! #1 Export every edge case
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
-│Ready                                                                                             │
-│✓ Setup <t> → – Baseline → × Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
+│Question for you                                                                                  │
+│‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✓ Review <t> → ✗ Validate <t>         │
 │→ ○ Commit → – Push                                                                               │
+│#1 asks you: Keep the legacy export format? The smaller alternative is the csv crate's default    │
+│format, which costs one migration of the saved exports.                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Back to Pending; the next Run starts fresh    ││Goal: Create result.txt containing verified     │
-│• Stopped by owner                              ││Proof: result.txt contains verified             │
+│• final judge codex/validation asks: Keep the   ││Goal: Create result.txt containing verified     │
+│  legacy export format? The smaller alternative…││Proof: result.txt contains verified             │
+│• Asked the owner: Keep the legacy export       ││                                                │
+│  format? The smaller alternative is the csv…   ││                                                │
 │• Uncommitted changes saved as git stash        ││                                                │
 │  "ktask: task #1 attempt #1"                   ││                                                │
-│• Supervisor yielded this attempt for resume    ││                                                │
-│• missing-runtime-tool. The probe could not use ││                                                │
-│  it. The fixture check needs it. Make the tool…││                                                │
-│• executable missing-runtime-tool:              ││                                                │
-│  missing-runtime-tool. The probe could not use…││                                                │
-│• executable missing-runtime-tool ≥1.2.3 · The  ││                                                │
-│  fixture requires the tool API in version…     ││                                                │
+│• Direction · round 0 · question for the owner: ││                                                │
+│  Criterion 1 was blocked again in every round,…││                                                │
+│• Entered Review                                ││                                                │
+│• Entered Verify                                ││                                                │
+│• Entered Implement                             ││                                                │
 │• Current task attempt recorded                 ││                                                │
 │• Task created                                  ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
-#1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
+[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [a Add] [F8 More]
+Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

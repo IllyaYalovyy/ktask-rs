@@ -86,7 +86,7 @@ fn attempt_path(attempt: &Attempt) -> Cow<'_, Workflow> {
                 match attempt.state {
                     Status::Failed => State::Failed,
                     Status::Cancelled => State::Interrupted,
-                    Status::Paused | Status::NeedsInput => State::Waiting,
+                    Status::Paused => State::Waiting,
                     _ if attempt.resume_at.is_some() => State::Waiting,
                     _ => State::Active,
                 }
@@ -285,8 +285,7 @@ pub(super) fn lines(
     let overlay = match app.current_situation.as_ref() {
         _ if status == "Runner stopped" => Some(State::Waiting),
         Some(
-            Situation::Dependency
-            | Situation::Answer
+            Situation::Question
             | Situation::Provider(_)
             | Situation::Paused
             | Situation::Capacity
@@ -379,55 +378,27 @@ pub(super) fn lines(
             reason.split_whitespace().collect::<Vec<_>>().join(" ")
         )
     });
-    let dependency = status == "Needs dependency"
-        && matches!(
-            app.current_explanation.as_ref().map(|item| &item.message),
-            Some(crate::application::explanation::Message::DependencyDecision(_))
-        );
     // An ops sentence is written once for its text, so it can wrap in full.
     let summarized = super::current::ops_reason(app, task).is_some();
-    if !dependency
-        && !summarized
-        && app.output != Output::Hidden
-        && active.is_none()
-        && review.is_none()
-    {
+    if !summarized && app.output != Output::Hidden && active.is_none() && review.is_none() {
         // A changing cause must not move the open log and its selected cells.
         lines.push(reason.map_or_else(Line::default, |reason| {
             Line::styled(shortened(&reason, columns), Style::new().fg(tone))
         }));
     } else if let Some(reason) = reason {
-        use crate::application::explanation::RECHECK_HINT;
         let columns = columns.max(1);
         let mut rows = wrapped(&reason, columns);
-        let limit = if dependency || summarized { 4 } else { 2 };
+        let limit = if summarized { 4 } else { 2 };
         if rows.len() > limit {
-            let message_limit = if dependency {
-                let reason = reason.strip_suffix(RECHECK_HINT).unwrap_or(&reason);
-                rows = wrapped(reason.trim_end_matches(" · "), columns);
-                limit - 1
-            } else {
-                limit
-            };
-            rows.truncate(message_limit);
+            rows.truncate(limit);
             if let Some(last) = rows.last_mut() {
                 *last = shortened(&format!("{last}…"), columns);
-            }
-            if dependency {
-                rows.push(RECHECK_HINT.to_owned());
             }
         }
         lines.extend(
             rows.into_iter()
                 .map(|line| Line::styled(line, Style::new().fg(tone))),
         );
-    }
-    if let Some(version) = app
-        .current_explanation
-        .as_ref()
-        .and_then(|item| item.version_text())
-    {
-        append_summary(&mut lines, &format!("Version {version}"), columns, tone);
     }
     lines
 }

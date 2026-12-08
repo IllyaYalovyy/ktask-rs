@@ -134,7 +134,18 @@ const CURRENT_ID: &str = "coalesce(
             AND a.number = (SELECT max(number) FROM attempts WHERE task_id = t.id)
         ORDER BY t.order_key LIMIT 1),
     (SELECT t.id FROM tasks t WHERE t.project_id = p.id AND t.closed_at_ms IS NULL
-        ORDER BY t.order_key LIMIT 1))";
+        ORDER BY EXISTS(SELECT 1 FROM escalations e WHERE e.task_id = t.id AND e.revision =
+            (SELECT max(d.revision) FROM task_revisions d WHERE d.task_id = t.id AND d.lifecycle = 'draft'
+                AND d.revision > coalesce((SELECT max(revision) FROM task_revisions
+                    WHERE task_id = t.id AND lifecycle = 'ready'), 0))), t.order_key LIMIT 1))";
+
+pub(super) fn current_id(db: &rusqlite::Connection, project: i64) -> Result<Option<i64>> {
+    Ok(db.query_row(
+        &format!("SELECT {CURRENT_ID} FROM projects p WHERE p.id = ?1"),
+        [project],
+        |row| row.get(0),
+    )?)
+}
 
 /// Every registered project by name, with its queue size and current task.
 pub fn projects(db: &Database) -> Result<Vec<Project>> {
@@ -161,7 +172,7 @@ pub fn projects(db: &Database) -> Result<Vec<Project>> {
     })?;
     let mut current = db.prepare(
         "SELECT t.title,t.kind,t.status,t.attempt_state,t.wait_reason,t.resume_at_ms,
-                EXISTS(SELECT 1 FROM questions WHERE attempt_id=t.latest_attempt_id AND state='open'),
+                t.escalation IS NOT NULL,
                 EXISTS(SELECT 1 FROM resource_pauses WHERE attempt_id=t.latest_attempt_id),
                 (SELECT report FROM attempts WHERE id=t.latest_attempt_id),
                 coalesce(s.state='paused',false),
@@ -222,13 +233,13 @@ pub fn projects(db: &Database) -> Result<Vec<Project>> {
                         },
                         facts: TaskFacts {
                             kind: kind.as_deref().and_then(Kind::parse).unwrap_or(Kind::Ai),
-                            phase: State::of(&status, wait),
+                            phase: State::of(&status),
                             wait: Wait::read(
                                 wait,
                                 row.get(5)?,
                                 row.get::<_, Option<String>>(12)?.as_deref(),
                             ),
-                            question_open: row.get(6)?,
+                            escalated: row.get(6)?,
                             capacity: row.get(7)?,
                             orphaned: report.as_deref() == Some(super::session::ORPHANED),
                         },

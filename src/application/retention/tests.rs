@@ -652,7 +652,14 @@ fn paused_and_waiting_attempts_keep_output_while_closed_history_is_cleaned() -> 
             false,
         )?;
         service.output(&run, "system", "keep current proof")?;
-        service.finish_run(&run, state, None, "Waiting for continuation", None)?;
+        if state == "waiting" {
+            service.db.connection().execute(
+                "UPDATE attempts SET state='waiting',wait_reason='rate_limit',waiting_since_ms=started_at_ms WHERE id=?1",
+                [run.attempt],
+            )?;
+        } else {
+            service.finish_run(&run, state, None, "Waiting for continuation", None)?;
+        }
         service.db.connection().execute("INSERT INTO attempt_output(attempt_id,sequence,stream,recorded_at_ms,content) VALUES (?1,1,'system',1,'closed proof')", [fixture.first_attempt])?;
         let preview = service.storage_preview()?;
         assert!(!preview.deferred_for_live_work, "{state}");

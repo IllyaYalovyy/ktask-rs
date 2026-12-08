@@ -30,7 +30,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Goal: Include every task on the final queue page.                   │
 │Acceptance check: All 240 tasks are reachable.                      │
 │Total cost: <cost> (simulated)                                      │
-│Answer: None                                                        │
 │                                                                    │
 │Attempt 1 / 1                                                       │
 │Failed: final row omitted                                           │
@@ -38,6 +37,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │PASS  queue fixture 02                                              │
 │PASS  queue fixture 03                                              │
 │PASS  queue fixture 04                                              │
+│PASS  queue fixture 05                                              │
 │←/→ section · PgUp/PgDn · Esc close                                 │
 │[Overview] [Summary] [Failures] [Results] [Down] [Close] [Copy]     │
 │                                                                    │

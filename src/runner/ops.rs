@@ -2,11 +2,7 @@
 //! read a routine case before a stronger model does, turn a plain owner request into a
 //! lifecycle command, and brief a task's discussion (see `brief`). It never edits files, runs
 //! project commands, judges a finding or changes a task, and no work depends on it answering.
-use super::{
-    Context, agent, control,
-    provider::Provider,
-    session::{background_run, dependency_recheck},
-};
+use super::{Context, agent, control, provider::Provider, session::background_run};
 use crate::{
     application::{
         Actor, ActorKind, ModelConfig, Service, Task, VersionedTask,
@@ -131,14 +127,17 @@ pub(super) fn count_call<T: DeserializeOwned>(
             .map_err(|error| Error::Conflict(format!("ops reply is not usable: {error}")))
     });
     let error = parsed.as_ref().err().map(ToString::to_string);
-    service.record_ops_call(&Call {
-        task,
-        revision,
-        model,
-        started_at_ms: answered.started_at_ms,
-        error: error.as_deref(),
-        usage: answered.usage,
-    })?;
+    service.record_task_call(
+        "ops",
+        &Call {
+            task,
+            revision,
+            model,
+            started_at_ms: answered.started_at_ms,
+            error: error.as_deref(),
+            usage: answered.usage,
+        },
+    )?;
     Ok(parsed)
 }
 
@@ -365,11 +364,10 @@ pub(super) fn first(
 }
 
 /// What an owner may ask ops to do, each the lifecycle action of the same name.
-const REQUESTS: [(&str, Action); 4] = [
+const REQUESTS: [(&str, Action); 3] = [
     ("stop", Action::Stop),
     ("resume", Action::Resume),
     ("retry", Action::Retry),
-    ("recheck", Action::Recheck),
 ];
 
 /// A plain request about the current task, ready to be read by the ops model.
@@ -412,7 +410,7 @@ pub(crate) fn request(service: &mut Service, words: &str) -> Result<Request> {
         .and_then(|attempt| attempt.attention())
         .unwrap_or("nothing recorded");
     let prompt = format!(
-        "The owner asks something about the current task. Pick the one action that does exactly what they ask: stop (end the attempt and return the task to Pending, stashing its changes), resume (continue a paused task), retry (run a failed task again) or recheck (look at a missing dependency again). Pick none when the request asks for anything else, asks for several things or is unclear. In sentence, say in one plain sentence what was asked and why the action fits or why nothing does.\n\nTask #{}: {}\nState: {} · available now: {}\nLatest: {}\n\nOwner's request:\n{}",
+        "The owner asks something about the current task. Pick the one action that does exactly what they ask: stop (end the attempt and return the task to Pending, stashing its changes), resume (continue a paused task) or retry (run a failed task again). Pick none when the request asks for anything else, asks for several things or is unclear. In sentence, say in one plain sentence what was asked and why the action fits or why nothing does.\n\nTask #{}: {}\nState: {} · available now: {}\nLatest: {}\n\nOwner's request:\n{}",
         task.id,
         task.definition().definition.title,
         state.label(),
@@ -458,7 +456,7 @@ impl Request {
 pub(crate) struct Order {
     pub target: VersionedTask,
     pub action: Action,
-    /// The request's word for the action: stop, resume, retry or recheck.
+    /// The request's word for the action: stop, resume or retry.
     pub name: &'static str,
     /// The command's recorded reason: the owner's own words.
     pub reason: String,
@@ -621,10 +619,6 @@ fn execute(service: &mut Service, paths: &Paths, order: &Order) -> Result<String
             .map_or_else(String::new, |stash| {
                 format!(" · changes saved as stash '{stash}'")
             }),
-        Action::Recheck => {
-            dependency_recheck(service, paths, order.target)?;
-            " · rechecking".into()
-        }
         _ => {
             background_run(service, paths, &super::Options::default())?;
             " · runner started".into()
