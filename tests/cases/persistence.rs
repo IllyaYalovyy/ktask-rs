@@ -4328,7 +4328,7 @@ fn provider_fixture(root: &Path, proposal: serde_json::Value, fail: bool) -> Res
         fixture.display()
     );
     let executable = bin.join("codex");
-    support::write_executable(&executable, script)?;
+    support::write_planner(&executable, script)?;
     Ok(())
 }
 

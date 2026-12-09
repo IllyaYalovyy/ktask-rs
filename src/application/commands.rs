@@ -85,7 +85,7 @@ pub(super) fn write_revision(
             tx.execute("INSERT INTO revision_models(task_id, revision, role, provider, model, effort) VALUES (?1, ?2, ?3, ?4, ?5, ?6)", params![task, number, role, model.provider, model.model, model.effort])?;
         }
     }
-    Ok(())
+    reversal::open(tx, task, number)
 }
 
 /// What became of a finding that was to be filed as a task.
@@ -150,13 +150,67 @@ impl FollowUp {
     }
 }
 
-/// The problem a finding's title states, without the tag that names its source task.
+/// The problem a finding's title states, without the tag that names its source: a task
+/// (`#N`) or a commit.
 fn stated_problem(title: &str) -> &str {
     title
-        .strip_prefix("[finding #")
+        .strip_prefix("[finding ")
         .and_then(|rest| rest.split_once("] "))
-        .filter(|(task, _)| !task.is_empty() && task.bytes().all(|b| b.is_ascii_digit()))
+        .filter(|(source, _)| {
+            let digits = source.strip_prefix('#').unwrap_or(source);
+            !digits.is_empty() && digits.bytes().all(|b| b.is_ascii_hexdigit())
+        })
         .map_or(title, |(_, problem)| problem)
+}
+
+/// Appends the draft that reconciles a decision commit made outside ktask.
+pub(super) fn file_reconciliation(
+    tx: &Transaction<'_>,
+    project: i64,
+    defaults: &[Option<ModelConfig>; 4],
+    commit: &str,
+    finding: &FollowUp,
+    actor: &Actor,
+) -> Result<Filing> {
+    let Some(problem) = finding.line() else {
+        return Ok(Filing::Unstated);
+    };
+    if let Some(id) = open_task_stating(tx, project, problem)? {
+        return Ok(Filing::Queued(id));
+    }
+    let definition = Definition {
+        title: format!("[finding {commit}] {problem}"),
+        goal: finding.goal(),
+        kind: Kind::Ai,
+        category: None,
+        lenses: None,
+        criteria: vec![format!(
+            "The decision documents, knowledge and code state one decision about what commit {commit} changed, or it is shown with evidence to contradict nothing."
+        )],
+        models: defaults.clone(),
+        attempt_limit: Some(3),
+        timeout_ms: None,
+        stage_timeout_ms: None,
+        check_runs: 1,
+    };
+    let key = ordering::keys_before(tx, project, None, 1)?.remove(0);
+    let now = now_ms();
+    tx.execute("INSERT INTO tasks(project_id,order_key,lifecycle,origin,created_at_ms,updated_at_ms) VALUES (?1,?2,'new','planner',?3,?3)",
+        params![project, key, now])?;
+    let id = tx.last_insert_rowid();
+    insert_revision(tx, id, 1, &definition, false, now, actor)?;
+    event(
+        tx,
+        project,
+        id,
+        now,
+        "task.created",
+        &format!(
+            "#{id} draft to reconcile commit {commit}: {}",
+            definition.title
+        ),
+    )?;
+    Ok(Filing::Filed(id))
 }
 
 /// The oldest open task that states the problem `title` states, whichever task filed it.

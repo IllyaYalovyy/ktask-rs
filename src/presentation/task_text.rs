@@ -52,7 +52,7 @@ pub fn revision(revision: &Revision, escape: fn(&str) -> String) -> String {
     } else {
         String::new()
     };
-    let preparation = preparation_text(revision, escape);
+    let preparation = preparation_text(revision, escape) + &reversal_text(revision, escape);
     format!(
         "Revision {} · {}\nApproval: {} · {}{category}{lenses}\n{preparation}Goal: {}\nAcceptance: {}\n{models}\n{limits}{repeat_checks}",
         revision.number,
@@ -80,6 +80,21 @@ fn preparation_text(revision: &Revision, escape: fn(&str) -> String) -> String {
                 prep.label(),
                 escape(&prep.planner),
                 escape(&prep.reason)
+            )
+        })
+}
+
+/// "Intended change of direction · planner codex/x", then the evidence behind it.
+fn reversal_text(revision: &Revision, escape: fn(&str) -> String) -> String {
+    revision
+        .reversal
+        .as_ref()
+        .map_or_else(String::new, |record| {
+            format!(
+                "{} · {}\nEvidence: {}\n",
+                record.label(),
+                escape(&record.planner),
+                escape(&record.evidence)
             )
         })
 }
@@ -175,7 +190,8 @@ pub(crate) fn revision_decision(draft: &Revision, ready: Option<&Revision>) -> S
     };
     let mut text = section("Proposed", draft);
     if let Some((heading, _)) = text.split_once('\n') {
-        text.insert_str(heading.len() + 1, &preparation_text(draft, str::to_owned));
+        let decided = preparation_text(draft, str::to_owned) + &reversal_text(draft, str::to_owned);
+        text.insert_str(heading.len() + 1, &decided);
     }
     let show_check_runs =
         draft.definition.check_runs > 1 || ready.is_some_and(|r| r.definition.check_runs > 1);
@@ -545,6 +561,7 @@ mod tests {
             category: None,
             lenses: Vec::new(),
             preparation: None,
+            reversal: None,
             definition: Definition {
                 title: title.into(),
                 goal: format!("{title} goal"),

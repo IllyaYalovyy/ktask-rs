@@ -51,7 +51,7 @@ pub(crate) struct StoredWorkspace {
     pending_queue_launch: Option<ExecutionSession>,
     pr_check: Option<Job<(usize, String), crate::storage::Result<domain::delivery::PrObservation>>>,
     ops_job: Option<Job<(), (crate::runner::ops::Request, crate::runner::ops::Understood)>>,
-    brief_jobs: Vec<Job<(), ()>>,
+    background_jobs: Vec<Job<(), ()>>,
     /// Shown instead of "Saved" once the saved form's change is committed.
     saved_notice: Option<String>,
     launch_issue: Option<String>,
@@ -110,7 +110,7 @@ impl StoredWorkspace {
             pending_queue_launch: None,
             pr_check: None,
             ops_job: None,
-            brief_jobs: Vec::new(),
+            background_jobs: Vec::new(),
             saved_notice: None,
             launch_issue: None,
             review_required: false,
@@ -302,29 +302,61 @@ impl StoredWorkspace {
     /// screen stays usable; both show when they arrive. What closing the terminal cuts
     /// short, the runner or the observer completes.
     fn brief_in_background(&mut self, screen: &Screen, task: i64) -> Result<(), String> {
-        let paths = screen.instance.paths().map_err(|e| e.to_string())?;
-        let project = self.service.project_id;
-        let name = self.service.project_name.clone();
-        self.brief_jobs.retain(|job| !job.is_finished());
-        self.brief_jobs.push(Job::spawn((), move |stop| {
-            let Ok(Some(db)) = crate::storage::Database::open_existing(&paths) else {
-                return;
-            };
-            let mut service = Service::for_inspection(db, project, name);
+        self.in_background(screen, move |service, paths, stop| {
             // The screen has no place for a storage failure; the brief stays behind and the
             // next caller tries again.
-            let _ = crate::runner::brief::update(&mut service, &paths, task, |_| {
+            let _ = crate::runner::brief::update(service, paths, task, |_| {
                 Ok(!stop.load(Ordering::Relaxed))
             });
             if crate::runner::escalation::answer_replies(
-                &mut service,
-                &paths,
+                service,
+                paths,
                 crate::runner::escalation::Replies::Untried,
                 || !stop.load(Ordering::Relaxed),
             ) {
                 // A refused continuation is recorded for Current to show.
-                let _ = crate::runner::continue_after_intervention(&mut service, &paths);
+                let _ = crate::runner::continue_after_intervention(service, paths);
             }
+        })
+    }
+
+    /// What was just added or edited is checked against earlier decisions while the screen
+    /// stays usable. What closing the terminal cuts short, the runner completes.
+    fn check_reversals_in_background(&mut self, screen: &Screen) -> Result<(), String> {
+        if self
+            .service
+            .reversal_checks_due()
+            .map_err(|e| e.to_string())?
+            .is_empty()
+        {
+            return Ok(());
+        }
+        self.in_background(screen, |service, paths, stop| {
+            // One that cannot be checked here stays due for the runner.
+            let _ = crate::runner::reversal::check_due(service, paths, |_| {
+                !stop.load(Ordering::Relaxed)
+            });
+        })
+    }
+
+    /// A job with its own connection, stopped when the terminal closes.
+    fn in_background(
+        &mut self,
+        screen: &Screen,
+        job: impl FnOnce(&mut Service, &crate::instance::Paths, &std::sync::atomic::AtomicBool)
+        + Send
+        + 'static,
+    ) -> Result<(), String> {
+        let paths = screen.instance.paths().map_err(|e| e.to_string())?;
+        let project = self.service.project_id;
+        let name = self.service.project_name.clone();
+        self.background_jobs.retain(|job| !job.is_finished());
+        self.background_jobs.push(Job::spawn((), move |stop| {
+            let Ok(Some(db)) = crate::storage::Database::open_existing(&paths) else {
+                return;
+            };
+            let mut service = Service::for_inspection(db, project, name);
+            job(&mut service, &paths, stop);
         }));
         Ok(())
     }
@@ -716,6 +748,7 @@ impl StoredWorkspace {
             .map_err(|e| e.to_string())?;
         self.committed(screen, "Saved");
         screen.reveal(ids[0] as usize);
+        self.check_reversals_in_background(screen)?;
         Ok(true)
     }
 
@@ -1471,6 +1504,9 @@ impl Backend for StoredWorkspace {
             );
             if let Some(notice) = self.saved_notice.take() {
                 screen.message(notice);
+            }
+            if let Err(error) = self.check_reversals_in_background(screen) {
+                screen.message(error);
             }
             if matches!(dialog.kind, DialogKind::MarkDone(_)) && self.pending_control.is_none() {
                 self.continue_execution(screen, crate::runner::continue_after_intervention);

@@ -42,6 +42,16 @@ task. Current shows `#N asks you:` with the question; press `w` or click **Reply
 `ktask discussion ID reply TOPIC 'TEXT'`. Your reply is all it needs: the planning model revises
 the task from it and marks it ready.
 
+## Earlier decisions
+
+Before a task runs, the planning model checks it against done work, `AGENTS.md`,
+`docs/USECASES.md`, knowledge and the task's discussion. A deliberate change of direction gains
+a criterion to update everything that states the old behaviour, a reversal by mistake is revised
+away, and only what the agents cannot tell becomes a question. Task Details shows the decision
+and its evidence. Queue review does the same for commits to those two documents made outside
+ktask and files a draft to reconcile each contradiction
+([user flows](docs/USECASES.md#earlier-decisions)).
+
 Scratch files belong to one run and are removed on exit. After a crash or forced kill,
 the next launch reclaims abandoned scratch directories; ownership locks protect live runs.
 Tests use private homes and app roots under `$TMPDIR/ktask-test-scratch/` (system temporary

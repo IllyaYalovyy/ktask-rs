@@ -1,6 +1,6 @@
 //! Queue review publishes advice and prepares drafts only while the reviewed queue still matches.
 use super::{
-    brief, dependency,
+    brief, commands, dependency,
     lifecycle::{Action, State},
     queries::{TASK_ORDER, revision_at},
     *,
@@ -12,6 +12,42 @@ use std::{
     collections::{BTreeMap, BTreeSet},
     path::PathBuf,
 };
+
+/// A commit outside ktask that changed a decision document.
+#[derive(Clone, Debug, Serialize)]
+pub(crate) struct DecisionCommit {
+    pub commit: String,
+    pub date: String,
+    pub subject: String,
+}
+
+/// What the review reads of the decision documents' history. Not part of the queue
+/// snapshot: a commit made meanwhile is the next review's.
+#[derive(Default)]
+pub(crate) struct Decisions {
+    /// The commit read through; None when the review reads no history.
+    pub head: Option<String>,
+    pub commits: Vec<DecisionCommit>,
+}
+
+/// A commit that contradicts an earlier decision, and the task that reconciles it.
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct Reversal {
+    pub commit: String,
+    pub task: FollowUp,
+}
+
+#[derive(Serialize)]
+pub(crate) struct ReportedReversal {
+    pub commit: String,
+    pub subject: String,
+    pub problem: String,
+    pub impact: String,
+    /// The draft filed for it, or the open task that already states it.
+    pub filed: Option<i64>,
+    pub queued: Option<i64>,
+}
 
 #[derive(Serialize)]
 pub(crate) struct Snapshot {
@@ -78,6 +114,8 @@ pub(crate) struct Proposal {
     pub draft_decisions: Vec<DraftDecision>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub draft_order: Option<ProposedOrder>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub reversals: Vec<Reversal>,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -221,6 +259,16 @@ pub(crate) struct Review {
     pub discussion: Vec<DiscussionReceipt>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub prepared_drafts: Vec<PreparedDraft>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub reversals: Vec<ReportedReversal>,
+}
+
+/// What a finished review changed; nothing when its snapshot went stale.
+#[derive(Default)]
+pub(super) struct Published {
+    pub discussion: Vec<DiscussionReceipt>,
+    pub prepared_drafts: Vec<PreparedDraft>,
+    pub reversals: Vec<ReportedReversal>,
 }
 
 #[derive(Serialize)]
@@ -429,8 +477,7 @@ impl Snapshot {
         model: ModelConfig,
         proposal: Proposal,
         current_snapshot: Option<String>,
-        discussion: Vec<DiscussionReceipt>,
-        prepared_drafts: Vec<PreparedDraft>,
+        published: Published,
     ) -> Review {
         let stale = current_snapshot.is_none();
         Review {
@@ -451,8 +498,9 @@ impl Snapshot {
             model,
             stale,
             proposal,
-            discussion,
-            prepared_drafts,
+            discussion: published.discussion,
+            prepared_drafts: published.prepared_drafts,
+            reversals: published.reversals,
         }
     }
 
@@ -748,6 +796,19 @@ impl Plan {
 }
 
 impl Service {
+    /// The commit the decision documents were last reviewed through.
+    pub(crate) fn decisions_reviewed(&self) -> Result<Option<String>> {
+        Ok(self
+            .db
+            .connection()
+            .query_row(
+                "SELECT commit_oid FROM decision_reviews WHERE project_id=?1",
+                [self.project_id],
+                |row| row.get(0),
+            )
+            .optional()?)
+    }
+
     pub(crate) fn queue_review_snapshot(&self) -> Result<Snapshot> {
         self.read_queue_review(false)
     }
@@ -829,6 +890,56 @@ impl Service {
         )?;
         Ok(())
     }
+}
+
+impl Decisions {
+    /// Each reversal with the supplied commit it names.
+    pub(super) fn named<'a>(
+        &'a self,
+        reversals: &'a [Reversal],
+    ) -> Result<Vec<(&'a DecisionCommit, &'a Reversal)>> {
+        reversals
+            .iter()
+            .map(|reversal| {
+                let named = reversal.commit.trim();
+                let commit = self
+                    .commits
+                    .iter()
+                    .find(|commit| named.len() >= 7 && commit.commit.starts_with(named))
+                    .ok_or_else(|| {
+                        Error::Conflict("Queue review named a commit it was not given".into())
+                    })?;
+                Ok((commit, reversal))
+            })
+            .collect()
+    }
+}
+
+/// Files the task that reconciles a commit with the decision it contradicts: a draft at the
+/// end of the queue, once for one problem.
+pub(super) fn file_reconciliation(
+    tx: &Transaction<'_>,
+    project: i64,
+    defaults: &[Option<ModelConfig>; 4],
+    commit: &DecisionCommit,
+    finding: &FollowUp,
+    actor: &Actor,
+) -> Result<ReportedReversal> {
+    let short: String = commit.commit.chars().take(7).collect();
+    let filing = commands::file_reconciliation(tx, project, defaults, &short, finding, actor)?;
+    let (filed, queued) = match filing {
+        Filing::Filed(id) => (Some(id), None),
+        Filing::Queued(id) => (None, Some(id)),
+        Filing::Unstated => (None, None),
+    };
+    Ok(ReportedReversal {
+        commit: short,
+        subject: commit.subject.clone(),
+        problem: finding.title.trim().into(),
+        impact: finding.impact.trim().into(),
+        filed,
+        queued,
+    })
 }
 
 pub(super) fn preparation_allowed(

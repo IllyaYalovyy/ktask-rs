@@ -64,6 +64,19 @@ Nothing waits on you. An agent asks only what the code, History, knowledge, docs
   the owner can provide is asked as a question (above).
 - The TUI and the CLI offer exactly these actions; a refused action names the state and what it offers.
 
+## Earlier decisions
+
+The planning model checks every task against what was already decided: the criteria and commits of recent History, `AGENTS.md`, `docs/USECASES.md`, active knowledge and the task's discussion. It does so when a task is added, edited, broken down or revised, and before the baseline of one not yet checked. It settles a reversal or conflict itself:
+
+- A task that reverses nothing runs as it is, with no note.
+- An intended change of direction gains one criterion naming the documents, knowledge entries and code that still state the old behaviour, so the task carries the change through. The knowledge entries are archived when the task is accepted.
+- A reversal by mistake is revised away, and the task runs as revised.
+- Only what the agents cannot tell is a question for you (above). It is asked once; there is nothing to acknowledge.
+
+Task Details, `ktask show` and the command that wrote the task show each decision with its evidence, recorded on the revision as the AI planner's. A planner that cannot answer holds no work: the revision says it was not checked, and the next start tries again. Without a planning model nothing is checked.
+
+Queue review also reads the commits to `AGENTS.md` and `docs/USECASES.md` that ktask did not make since its last review. It reports each that contradicts an earlier decision and files one draft to reconcile it.
+
 ## Flows
 
 - Define a high-level goal, constraints, and observable success criteria → a capable execution model investigates, designs, implements, and verifies within the task → separate review and remediation models check and repair the result; separate planning or breakdown is optional.

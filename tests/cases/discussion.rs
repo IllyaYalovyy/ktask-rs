@@ -27,7 +27,7 @@ reply '{\"outcome\":\"complete\",\"summary\":\"Verified result\",\"question\":nu
 
 fn setup() -> Result<Fixture> {
     let f = Fixture::new()?;
-    support::write_executable(&f.scratch.path().join("bin/codex"), PROVIDER)?;
+    support::write_planner(&f.scratch.path().join("bin/codex"), PROVIDER)?;
     f.add("Discuss the result")?;
     Ok(f)
 }

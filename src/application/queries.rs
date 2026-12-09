@@ -1092,6 +1092,7 @@ fn read_revisions(
                 category: None,
                 lenses: Vec::new(),
                 preparation: None,
+                reversal: None,
                 definition: Definition {
                     title: r.get(2)?,
                     goal: r.get(3)?,
@@ -1110,6 +1111,7 @@ fn read_revisions(
         .collect::<rusqlite::Result<Vec<_>>>()?;
     for revision in &mut revisions {
         revision.preparation = super::queue_review::Preparation::read(db, task, revision.number)?;
+        revision.reversal = super::reversal::Record::read(db, task, revision.number)?;
         let pin = categories::pinned(db, task, revision.number, revision.definition.kind)?;
         revision.definition.category = pin.as_ref().map(|c| c.name.clone());
         revision.category = pin;

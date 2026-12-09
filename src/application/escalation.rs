@@ -201,6 +201,7 @@ impl Service {
             "UPDATE task_revisions SET change_reason=?3 WHERE task_id=?1 AND revision=?2",
             params![task, next, source],
         )?;
+        super::reversal::reopen_answered(&tx, task, next)?;
         tx.execute(
             "UPDATE task_revisions SET lifecycle='retired',
                  decided_at_ms=max(created_at_ms,?3),decided_by_kind=?4,decided_by=?5

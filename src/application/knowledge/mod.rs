@@ -887,6 +887,59 @@ fn propose_from_discussion(
     )
 }
 
+/// The project's active entries, newest first, one line each: what the planner holds a task
+/// against.
+pub(super) fn active_lines(db: &Connection, project: i64, limit: usize) -> Result<Vec<String>> {
+    Ok(db
+        .prepare(
+            "SELECT id, title, applicability, guidance FROM knowledge_entries
+             WHERE project_id=?1 AND status='active' ORDER BY created_at_ms DESC, id LIMIT ?2",
+        )?
+        .query_map(params![project, limit as i64], |row| {
+            Ok(format!(
+                "{} · {} (applies: {}): {}",
+                row.get::<_, String>(0)?,
+                row.get::<_, String>(1)?,
+                row.get::<_, String>(2)?,
+                row.get::<_, String>(3)?
+            ))
+        })?
+        .collect::<rusqlite::Result<_>>()?)
+}
+
+/// The title of an active entry of the project.
+pub(super) fn active_title(db: &Connection, project: i64, id: &str) -> Result<Option<String>> {
+    Ok(db
+        .query_row(
+            "SELECT title FROM knowledge_entries
+             WHERE project_id=?1 AND id=?2 AND status='active'",
+            params![project, id],
+            |row| row.get(0),
+        )
+        .optional()?)
+}
+
+/// Delivered work changed the direction an active entry states: it moves to history.
+pub(super) fn supersede(
+    db: &Connection,
+    project: i64,
+    id: &str,
+    actor: &Actor,
+    reason: &str,
+) -> Result<()> {
+    if active_title(db, project, id)?.is_none() {
+        return Ok(());
+    }
+    let audit = Audit {
+        db,
+        project,
+        actor,
+        now: now_ms(),
+    };
+    audit.status(id, Status::Archived, reason, None)?;
+    generation_changed(db, project)
+}
+
 /// The owner said how the project works: ops' wording of it is active at once, with that
 /// message as its source. Guidance on the same topic is archived in the same step and named
 /// in the history, so [`Service::revert_knowledge`] can restore it. None when this wording

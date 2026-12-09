@@ -266,6 +266,9 @@ erDiagram
     task_revisions ||--o{ revision_lenses : "task_id, revision"
     task_revisions ||--o| draft_preparations : "task_id, revision"
     tasks o|--o{ draft_preparations : "merge_task_id"
+    task_revisions ||--o| reversal_checks : "task_id, revision"
+    tasks ||--o{ superseded_knowledge : "task_id"
+    projects ||--o| decision_reviews : "project_id"
     task_revisions ||--o{ acceptance_criteria : "task_id, revision"
     tasks ||--o{ task_links : "related_task_id, project_id"
     tasks ||--o{ task_links : "task_id, project_id"
@@ -822,6 +825,54 @@ Independent threads attached to a task.
 - FK `(task_id)` → `tasks(id)` ON DELETE CASCADE.
 - UQ `(task_id, id)`.
 - Index `ix_discussion_topics_task` on `(task_id, id)`.
+
+### decision_reviews
+
+The commit through which queue review has read `AGENTS.md` and `docs/USECASES.md`. A later
+commit to either that ktask did not make is checked by the next review; with no row, by the
+latest 20. The row moves only when a review that was given those commits is published.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `project_id` | INTEGER | no | Project whose repository was read. |
+| `commit_oid` | TEXT | no | Full object ID of the head that review saw. |
+
+- PK `(project_id)`.
+- FK `(project_id)` → `projects(id)` ON DELETE CASCADE.
+
+### reversal_checks
+
+The planner's check of a revision against earlier decisions. Every written revision starts
+`due`; one repeating the title, goal and criteria of a checked revision carries its verdict.
+The verdict, its evidence and the revision it writes or the question it asks are committed in
+one transaction, only while the task and its brief are what the planner read. An interrupted
+check leaves the row `due`.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `task_id` | INTEGER | no | Task whose revision is checked. |
+| `revision` | INTEGER | no | The checked revision. |
+| `verdict` | TEXT | no | `due`, `clear`, `intended`, `mistake`, `undecidable`, or `unavailable` (the planner could not answer; the next start tries again). |
+| `evidence` | TEXT | yes | Why; NULL exactly for `due` and `clear`. |
+| `planner` | TEXT | yes | AI planner attribution; NULL exactly for `due`. |
+| `brief_version` | INTEGER | yes | Version of the task brief the planner read; NULL when there was none. |
+
+- PK `(task_id, revision)`.
+- FK `(task_id, revision)` → `task_revisions(task_id, revision)` ON DELETE CASCADE.
+
+### superseded_knowledge
+
+Knowledge entries an intended change of direction supersedes. Accepting work whose revision
+still carries the named criterion archives them in the same transaction.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `task_id` | INTEGER | no | Task that changes the direction. |
+| `entry_id` | TEXT | no | Knowledge entry stating the old behaviour. |
+| `criterion` | TEXT | no | The propagation criterion that names it. |
+
+- PK `(task_id, entry_id)`.
+- FK `(task_id)` → `tasks(id)` ON DELETE CASCADE.
 
 ### draft_preparations
 

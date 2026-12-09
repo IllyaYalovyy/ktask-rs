@@ -7,7 +7,7 @@ use super::{
     provider::Provider,
     queue_review,
     registration::Registration,
-    sandbox, session, workspace,
+    reversal, sandbox, session, workspace,
 };
 use crate::{
     application::{
@@ -272,6 +272,10 @@ fn run_inner(
         .as_ref()
         .map(|request| request.pause.task);
     let mut notified = false;
+    // The launcher is told once that the run has begun.
+    let mut announced = false;
+    // The revision this run has already had checked against earlier decisions.
+    let mut checked = None;
     // Only a run the owner started skips a provider-limit wait; continuations honour it.
     let mut owner_start = !options.continue_session;
     let mut unrecorded_start = owner_start && !options.restarted;
@@ -337,6 +341,22 @@ fn run_inner(
                 "{SETUP_ASKED}: reply to task #{asking}; no other task can run until the project setup is fixed"
             ));
         }
+        // Before the revision is adopted: a changed task is read and admitted again.
+        let revision = (task.id, task.definition().number);
+        if checked != Some(revision) && reversal::needed_before_start(service, &task)? {
+            checked = Some(revision);
+            // The planner's turn can outlast the launcher's wait.
+            announce(service, options, &mut announced, task.id)?;
+            let changed =
+                reversal::before_start(service, paths, &workspace.root, task.id, |service| {
+                    !stop.load(Ordering::Relaxed) && !session_paused(service).unwrap_or(false)
+                })?;
+            if changed {
+                observed_target = None;
+            }
+            unrecorded_start = start.is_some();
+            continue;
+        }
         let (task, revised) = adopt_revision(service, task)?;
         require_expected_task(expected, Some(&task))?;
         // Incomplete approved revisions need an edit before the storage layer can
@@ -377,18 +397,7 @@ fn run_inner(
         };
         expected = None;
         observed_target = None;
-        let announce = options.notify && !notified;
-        service.supervisor_continuing_queue_with_launch(announce.then_some(task.id))?;
-        if announce {
-            // The durable receipt always precedes confirmation to the launcher.
-            // The launcher may have closed its end of this pipe already: a detached
-            // runner never depends on it, so a failed notification is no failure.
-            let mut stdout = std::io::stdout();
-            let _ = writeln!(stdout, "ready").and_then(|()| stdout.flush());
-            // The launcher is done with this pipe. Nothing later writes to it, and
-            // the descriptor is not kept open on the launching command's behalf.
-            detach_stdout();
-        }
+        announce(service, options, &mut announced, task.id)?;
         notified = true;
         let result = attempt::run(service, launch, begun);
         super::ops::summarize(service, paths, task.id, None, stop);
@@ -412,6 +421,28 @@ fn run_inner(
             Then::Return(message) => return Ok(completion_stop(service)?.unwrap_or(message)),
         }
     }
+}
+
+/// Records that the queue goes on and, once, confirms the launch to whoever waits for it.
+fn announce(
+    service: &mut Service,
+    options: &Options,
+    announced: &mut bool,
+    task: i64,
+) -> Result<()> {
+    let notify = options.notify && !std::mem::replace(announced, true);
+    service.supervisor_continuing_queue_with_launch(notify.then_some(task))?;
+    if notify {
+        // The durable receipt always precedes confirmation to the launcher.
+        // The launcher may have closed its end of this pipe already: a detached
+        // runner never depends on it, so a failed notification is no failure.
+        let mut stdout = std::io::stdout();
+        let _ = writeln!(stdout, "ready").and_then(|()| stdout.flush());
+        // The launcher is done with this pipe. Nothing later writes to it, and
+        // the descriptor is not kept open on the launching command's behalf.
+        detach_stdout();
+    }
+    Ok(())
 }
 
 /// The planner acts on every reply, one it failed on before included. True when a task

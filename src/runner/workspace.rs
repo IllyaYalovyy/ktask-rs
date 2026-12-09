@@ -1,4 +1,7 @@
-use crate::storage::{Error, Result};
+use crate::{
+    application::queue_review::DecisionCommit,
+    storage::{Error, Result},
+};
 use std::{
     collections::{BTreeSet, HashSet},
     fs::File,
@@ -12,6 +15,7 @@ use std::{
 /// committed without review so another task can build on it.
 const CHECKPOINT: Subject = Subject("ktask: task #", "");
 const PRESERVED: Subject = Subject("ktask: preserve unfinished task #", " for remediation");
+const RESTORED_HISTORY: &str = "ktask: restore local owner history";
 const MAX_LISTED_CHANGES: usize = 200;
 const OWNER_WORK: &str = "refs/worktree/ktask/owner-work";
 const OWNER_TIPS: &str = "refs/worktree/ktask/owner-tips";
@@ -178,6 +182,54 @@ pub fn git(root: &Path, args: &[&str]) -> Result<String> {
         .map_err(std::io::Error::other)?
         .trim()
         .into())
+}
+
+/// The documents that state the project's decisions.
+const DECISION_DOCUMENTS: [&str; 2] = ["AGENTS.md", "docs/USECASES.md"];
+
+/// The commits up to `head` that changed a decision document and that ktask did not make,
+/// newest first: all of those after `reviewed`, or the latest `unreviewed` of them when
+/// nothing was reviewed or that commit is gone.
+pub(crate) fn outside_decision_commits(
+    root: &Path,
+    reviewed: Option<&str>,
+    head: &str,
+    unreviewed: usize,
+) -> Result<Vec<DecisionCommit>> {
+    let log = |range: &str| {
+        let mut args = vec![
+            "log",
+            "--no-merges",
+            "--date=short",
+            "--format=%H%x09%ad%x09%s",
+            range,
+            "--",
+        ];
+        args.extend(DECISION_DOCUMENTS);
+        git(root, &args)
+    };
+    let since = reviewed.and_then(|reviewed| log(&format!("{reviewed}..{head}")).ok());
+    let (history, limit) = match since {
+        Some(since) => (since, usize::MAX),
+        None => (log(head)?, unreviewed),
+    };
+    Ok(history
+        .lines()
+        .filter_map(|line| {
+            let mut fields = line.splitn(3, '\t');
+            Some(DecisionCommit {
+                commit: fields.next()?.to_owned(),
+                date: fields.next()?.to_owned(),
+                subject: fields.next()?.to_owned(),
+            })
+        })
+        .filter(|commit| {
+            !CHECKPOINT.matches(&commit.subject)
+                && !PRESERVED.matches(&commit.subject)
+                && commit.subject != RESTORED_HISTORY
+        })
+        .take(limit)
+        .collect())
 }
 
 /// Admission and stashing must see files even when the owner's Git status display hides them.
@@ -460,7 +512,7 @@ impl Workspace {
                         "-p",
                         &owner,
                         "-m",
-                        "ktask: restore local owner history",
+                        RESTORED_HISTORY,
                     ],
                 )?
             };

@@ -125,6 +125,9 @@ pub fn task_value(task: &Task) -> Value {
                     if let Some(preparation) = &revision.preparation {
                         value["preparation"] = json!(preparation);
                     }
+                    if let Some(reversal) = &revision.reversal {
+                        value["reversal"] = json!(reversal);
+                    }
                     value
                 })
                 .collect(),

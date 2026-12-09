@@ -46,6 +46,19 @@ pub(crate) fn review(review: &Review) -> String {
         )
         .unwrap();
     }
+    for reversal in &review.reversals {
+        let filed = match (reversal.filed, reversal.queued) {
+            (Some(id), _) => format!("Filed draft #{id} to reconcile it"),
+            (None, Some(id)) => format!("Already queued as #{id}"),
+            (None, None) => "Not filed: the problem is not stated in one line".into(),
+        };
+        writeln!(
+            text,
+            "\nCommit {} · {}\nContradicts an earlier decision: {}\n{}\n{filed}",
+            reversal.commit, reversal.subject, reversal.problem, reversal.impact,
+        )
+        .unwrap();
+    }
     for finding in &review.proposal.findings {
         writeln!(
             text,

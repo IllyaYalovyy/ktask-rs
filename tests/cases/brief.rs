@@ -54,6 +54,7 @@ fn project() -> Result<Fixture> {
     fs::rename(bin.join("codex"), bin.join("codex-fixture"))?;
     support::write_executable(&bin.join("codex"), CODEX)?;
     support::write_executable(&bin.join("claude"), OPS)?;
+    f.no_planner()?;
     f.add("Follow what the owner says")?;
     Ok(f)
 }

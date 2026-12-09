@@ -40,6 +40,8 @@ mod queue_review;
 mod repair_summaries;
 #[path = "repeat_checks.rs"]
 mod repeat_checks;
+#[path = "reversal.rs"]
+mod reversal;
 
 #[test]
 fn provider_denial_is_asked_about_until_the_worker_can_use_the_executable() -> Result {
@@ -8741,6 +8743,19 @@ impl Fixture {
         ])?;
         Ok(())
     }
+    /// Gives the planning model a provider that is not installed, for a test whose fake CLIs
+    /// answer other roles only.
+    pub(super) fn no_planner(&self) -> Result {
+        self.ok(&[
+            "model-default",
+            "planning",
+            "--provider",
+            "opencode",
+            "--model",
+            "test/planning",
+        ])?;
+        Ok(())
+    }
     /// The task became ready by the planner's revision, which cites the owner's reply.
     pub(super) fn assert_revised_from_reply(&self, id: i64) -> Result {
         let (kind, actor, reason, lifecycle, reply): (String, String, String, String, i64) =
@@ -9529,7 +9544,7 @@ fi
 printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"Verified result\",\"question\":null,\"direction\":{{\"call\":\"improving\",\"evidence\":\"The work is closer to done.\",\"plan\":null,\"question\":null}},\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"Inspected result.txt\"}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'
 "##
         );
-        support::write_executable(&self.scratch.path().join("bin/codex"), script)?;
+        support::write_planner(&self.scratch.path().join("bin/codex"), script)?;
         if !self.scratch.path().join("breach-judge-reply").exists() {
             self.breach_judgment(serde_json::json!({
                 "action": "escalate",

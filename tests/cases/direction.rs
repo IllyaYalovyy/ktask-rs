@@ -89,7 +89,7 @@ fn configure(f: &Fixture, third: Value) -> Result {
     for (name, content) in events {
         provider_event(f, name, &content)?;
     }
-    support::write_executable(
+    support::write_planner(
         &f.scratch.path().join("bin/codex"),
         br#"#!/bin/sh
 set -eu

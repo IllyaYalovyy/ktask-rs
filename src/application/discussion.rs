@@ -374,10 +374,13 @@ impl Service {
         model: ModelConfig,
         proposal: super::queue_review::Proposal,
         generation: Option<i64>,
+        decisions: &super::queue_review::Decisions,
     ) -> Result<super::queue_review::Review> {
         use super::queue_review::Snapshot;
 
         snapshot.validate(&proposal)?;
+        let reversals = decisions.named(&proposal.reversals)?;
+        let defaults = self.defaults()?;
         for question in &proposal.questions {
             checked_text(&question.question, 4000, "Queue review question")?;
         }
@@ -402,8 +405,7 @@ impl Service {
             current.id() == snapshot_id
         };
         let mut current_snapshot = matches.then(|| current.id());
-        let mut discussion = Vec::new();
-        let mut prepared = Vec::new();
+        let mut published = super::queue_review::Published::default();
         if current_snapshot.is_some() {
             let actor = Actor {
                 kind: ActorKind::Ai,
@@ -413,7 +415,7 @@ impl Service {
                 ),
             };
             // Drafts first: a question stays with the draft that is pending once it is asked.
-            prepared = snapshot.prepare_drafts(&tx, &proposal, &actor)?;
+            published.prepared_drafts = snapshot.prepare_drafts(&tx, &proposal, &actor)?;
             for question in &proposal.questions {
                 let escalation = Escalation {
                     author: actor.name.clone(),
@@ -421,27 +423,42 @@ impl Service {
                     question: question.question.clone(),
                     setup_problem: None,
                 };
-                discussion.push(publish_question(
+                published.discussion.push(publish_question(
                     &tx,
                     self.project_id,
                     question,
                     &escalation,
                 )?);
             }
-            if !prepared.is_empty() || !proposal.questions.is_empty() {
+            for (commit, reversal) in reversals {
+                published
+                    .reversals
+                    .push(super::queue_review::file_reconciliation(
+                        &tx,
+                        self.project_id,
+                        &defaults,
+                        commit,
+                        &reversal.task,
+                        &actor,
+                    )?);
+            }
+            if let Some(head) = &decisions.head {
+                tx.execute(
+                    "INSERT INTO decision_reviews(project_id,commit_oid) VALUES (?1,?2)
+                     ON CONFLICT(project_id) DO UPDATE SET commit_oid=excluded.commit_oid",
+                    params![self.project_id, head],
+                )?;
+            }
+            if !published.prepared_drafts.is_empty()
+                || !proposal.questions.is_empty()
+                || !published.reversals.is_empty()
+            {
                 current_snapshot =
                     Some(Snapshot::read(&tx, self.project_id, generation.is_some())?.id());
             }
         }
         tx.commit()?;
-        Ok(snapshot.finish(
-            snapshot_id,
-            model,
-            proposal,
-            current_snapshot,
-            discussion,
-            prepared,
-        ))
+        Ok(snapshot.finish(snapshot_id, model, proposal, current_snapshot, published))
     }
 }
 

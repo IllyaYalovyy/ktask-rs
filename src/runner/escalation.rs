@@ -3,7 +3,7 @@
 //! the reply is the only thing the owner does.
 use super::{
     agent::{self, ReadOnlyTurn},
-    brief, process,
+    brief, process, reversal,
 };
 use crate::{
     application::{
@@ -89,7 +89,11 @@ fn answer(
             return Ok(false);
         }
         match revise(service, paths, &asked, go_on) {
-            Ok(Some(true)) => return Ok(true),
+            Ok(Some(true)) => {
+                // One that cannot be checked here stays due for the runner.
+                let _ = reversal::check_due(service, paths, |_| go_on());
+                return Ok(true);
+            }
             Ok(Some(false)) => continue,
             Ok(None) => return Ok(false),
             Err(error) => {

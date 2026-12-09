@@ -532,14 +532,13 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         for receipt in &review.discussion {
             crate::runner::brief::refresh(&mut service, &paths, receipt.task_id, |_| Ok(true));
         }
+        let mut reply = output::Reply {
+            text: crate::presentation::queue_review_text::review(&review),
+            data: json!(review),
+        };
+        check_written(&mut service, &paths, Some(&session), &mut reply)?;
         session.close()?;
-        return emit(
-            output::Reply {
-                text: crate::presentation::queue_review_text::review(&review),
-                data: json!(review),
-            },
-            cli.json,
-        );
+        return emit(reply, cli.json);
     }
     if service
         .pending_control()?
@@ -727,13 +726,14 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             )?;
         }
         let data = json!({"proposal":proposal,"applied":apply,"receipts":receipts});
-        return emit(
-            output::Reply {
-                text: format!("{}\n", serde_json::to_string(&data).unwrap()),
-                data,
-            },
-            cli.json,
-        );
+        let mut reply = output::Reply {
+            text: format!("{}\n", serde_json::to_string(&data).unwrap()),
+            data,
+        };
+        if *apply {
+            check_written(&mut service, &paths, None, &mut reply)?;
+        }
+        return emit(reply, cli.json);
     }
     if let Command::Retention {
         days,
@@ -867,6 +867,12 @@ fn execute_project_command(
     } else {
         Ok(false)
     };
+    if matches!(
+        command,
+        Command::Add(_) | Command::Edit { .. } | Command::Import { .. } | Command::Copy { .. }
+    ) {
+        check_written(service, paths, None, &mut reply)?;
+    }
     // The intervention is committed. Report any continuation failure alongside its receipt.
     if let Err(error) = continuation {
         let message = error.to_string();
@@ -881,6 +887,56 @@ fn execute_project_command(
     emit(reply, json_output)?;
     if let Some((task, topics)) = viewed_discussion {
         service.mark_discussion_seen(task, &topics)?;
+    }
+    Ok(())
+}
+
+/// What this command added or revised is checked against earlier decisions before it
+/// returns. A verdict worth reading is reported with the receipt.
+fn check_written(
+    service: &mut Service,
+    paths: &crate::instance::Paths,
+    session: Option<&crate::instance::Session>,
+    reply: &mut output::Reply,
+) -> Result<()> {
+    if service.reversal_checks_due()?.is_empty() {
+        return Ok(());
+    }
+    // The planner's turn makes this a long-lived process, which shutdown has to reach.
+    let own = match session {
+        Some(_) => None,
+        None => Some(crate::instance::Session::register(paths)?),
+    };
+    let session = session.or(own.as_ref()).expect("a registered session");
+    let stopped = crate::runner::process::stopped()?;
+    let checked = crate::runner::reversal::check_due(service, paths, |_| {
+        !stopped.load(std::sync::atomic::Ordering::Relaxed)
+            && !session.close_requested().unwrap_or(true)
+    });
+    if let Some(own) = own {
+        own.close()?;
+    }
+    // The command is committed: a check that cannot run leaves the task due for the runner.
+    let checked = checked.unwrap_or_else(|error| {
+        note!("Not checked against earlier decisions yet: {error}");
+        Vec::new()
+    });
+    let mut reversals = Vec::new();
+    for task in checked {
+        if let Some((revision, record)) = service.reversal_record(task)? {
+            reply.text.push_str(&format!(
+                "#{task} revision {revision} · {}: {}\n",
+                record.label(),
+                output::safe(&record.evidence)
+            ));
+            reversals.push(
+                json!({"task":task,"revision":revision,"verdict":record.verdict,
+                "evidence":record.evidence,"planner":record.planner}),
+            );
+        }
+    }
+    if !reversals.is_empty() {
+        reply.data["reversals"] = json!(reversals);
     }
     Ok(())
 }

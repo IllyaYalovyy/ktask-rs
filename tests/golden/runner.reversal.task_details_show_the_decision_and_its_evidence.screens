@@ -1,0 +1,54 @@
+@@ REVERSAL DECISION DETAILS · 70x22 · keyboard+mouse
+ project : ○ #1 Write the result
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#1 v2 · Pending · ai                                                │
+│Write the result                                                    │
+│Actions: Run, Edit, Move, Cancel, Supersede, Mark done, Set or      │
+│clear stop after completion                                         │
+│Current Revision 2 · Write the result                               │
+│Approval: ready · ai: planner codex/planning · Category: code       │
+│(built-in, checks apply)                                            │
+│Reversal by mistake, revised · planner codex/planning               │
+│Evidence: README.md still promises the initial text and nothing     │
+│asks to drop it.                                                    │
+│Goal: Create result.txt containing verified                         │
+│Acceptance: 1: result.txt contains verified                         │
+│Find output                                                         │
+│▏                                                                   │
+│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
+│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
+│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ REVERSAL DECISION DETAILS · 120x30 · keyboard+mouse
+ project : ○ #1 Write the result
+ 1 Current  2 Queue  ╭ Task details / attempts ───────────────────────────────────────────────────╮9 Config  0 Projects
+ Queue · 1 shown / 1 │#1 v2 · Pending · ai                                                        │
+[f Filter: All] [/ Se│Write the result                                                            │
+╭ Queue · 1 / 1 · Mod│Actions: Run, Edit, Move, Cancel, Supersede, Mark done, Set or clear stop   │────────────────────╮
+│› #1   Pending  Writ│after completion                                                            │lt                  │
+│                    │Current Revision 2 · Write the result                                       │I                   │
+│                    │Approval: ready · ai: planner codex/planning · Category: code (built-in,    │                    │
+│                    │checks apply)                                                               │esult.txt containing│
+│                    │Reversal by mistake, revised · planner codex/planning                       │                    │
+│                    │Evidence: README.md still promises the initial text and nothing asks to     │                    │
+│                    │drop it.                                                                    │txt contains        │
+│                    │Goal: Create result.txt containing verified                                 │                    │
+│                    │Acceptance: 1: result.txt contains verified                                 │                    │
+│                    │execution: codex/execution / none                                           │none yet            │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                    │
+│                    │Task usage: none yet                                                        │ex/execution / none │
+│                    │Earlier Revision 1 · Write the result                                       │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+│                    │Goal: Create result.txt containing verified and delete the README           │                    │
+│                    │Acceptance: 1: result.txt contains verified                                 │                    │
+│                    │execution: codex/execution / none                                           │                    │
+│                    │Find output                                                                 │                    │
+│                    │▏                                                                           │                    │
+│                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
+│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
+╰────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │────────────────────╯
+#1 [Enter Details] [e│[Refresh] [Up] [Down] [Close] [Copy]                                        │ert] [F8 More]
+                     ╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

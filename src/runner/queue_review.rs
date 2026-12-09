@@ -2,12 +2,12 @@
 use super::{
     agent::{ReadOnlyTurn, readonly_proposal_observed},
     process::{self, Invocation},
-    registration,
+    registration, reversal, workspace,
 };
 use crate::{
     application::{
         ModelConfig, Service,
-        queue_review::{Proposal, Review, Snapshot},
+        queue_review::{Decisions, Proposal, Review, Snapshot},
     },
     instance::Paths,
     scratch::Scratch,
@@ -33,6 +33,9 @@ pub(crate) struct Request {
     model: ModelConfig,
     snapshot: Snapshot,
     generation: Option<i64>,
+    decisions: Decisions,
+    /// What the project decided before, for judging the decision commits.
+    decided: String,
 }
 
 pub(crate) struct Response {
@@ -43,13 +46,18 @@ pub(crate) struct Response {
 impl Request {
     pub(crate) fn prepare(service: &Service) -> Result<Self> {
         let snapshot = service.queue_review_snapshot()?;
-        if snapshot.is_empty() {
+        let head = workspace::git(&snapshot.root, &["rev-parse", "HEAD"]).ok();
+        let decisions = match head {
+            Some(head) => decisions_through(service, &snapshot.root, head)?,
+            None => Decisions::default(),
+        };
+        if snapshot.is_empty() && decisions.commits.is_empty() {
             return Err(Error::Conflict("The project queue is empty".into()));
         }
         let model = service.project_defaults()?[0]
             .clone()
             .ok_or_else(|| Error::Conflict("Configure a planning model first".into()))?;
-        Self::with_snapshot(service, model, snapshot, None)
+        Self::with_snapshot(service, model, snapshot, None, decisions)
     }
 
     fn with_snapshot(
@@ -57,13 +65,38 @@ impl Request {
         model: ModelConfig,
         snapshot: Snapshot,
         generation: Option<i64>,
+        decisions: Decisions,
     ) -> Result<Self> {
         service.validate_model("planning", &model)?;
+        let decided = if decisions.commits.is_empty() {
+            String::new()
+        } else {
+            service.decided_before()?
+        };
         Ok(Self {
             model,
             snapshot,
             generation,
+            decisions,
+            decided,
         })
+    }
+
+    /// The decision commits the planner is to judge, or nothing.
+    fn decision_instruction(&self) -> String {
+        if self.decisions.commits.is_empty() {
+            return "Return an empty reversals list.".into();
+        }
+        let commits: String = self
+            .decisions
+            .commits
+            .iter()
+            .map(|commit| format!("\n{} {} {}", commit.commit, commit.date, commit.subject))
+            .collect();
+        format!(
+            "These commits changed AGENTS.md or docs/USECASES.md outside ktask since the last review. Read each with git show. For every one that contradicts an earlier decision (a rule those documents stated before it, a criterion done work met, or active knowledge), add one entry to reversals: the commit and a task to reconcile it, with the problem in one line as title, where it is, the impact of leaving it and the options. A later commit or task that already settled it needs no entry.{commits}\n{}",
+            self.decided
+        )
     }
 
     pub(crate) fn progress(&self) -> String {
@@ -106,9 +139,11 @@ impl Request {
              If the order should change, give every task ID exactly once in proposed execution order, with a reason naming the dependencies or trade-offs. Keep running work first. Otherwise return null for proposed_order. If the queue is sound, say so and return empty findings and questions.\n\
              Prepare exactly the drafts marked prepare_revision, using that revision number. Trace each draft against current source and the open queue. Return one decision and a specific reason for each. Revise with a short title, a standalone goal, observable criteria, and fitting lenses from available_lenses (empty for ordinary review or Human work). Preserve every applicable part of the finding and explain any part that no longer applies. Merge when a named open task covers the whole finding or a companion draft revision absorbs it, and explain how. To propose_rejection, cite current files, behavior or other verifiable evidence that the finding no longer applies. Keep every result pending the owner's decision.\n\
              To reorder drafts, return draft_order with every task marked draft_order_slot exactly once and a reason, or return null. These IDs only exchange positions with each other. proposed_order remains advisory.\n\
+             {}\n\
              Queue snapshot {}\n{}",
             crate::application::prompt::VERSION_REQUIREMENT,
             crate::application::prompt::ESCALATION_BAR,
+            self.decision_instruction(),
             self.snapshot.id(),
             self.snapshot.json(),
         );
@@ -238,6 +273,27 @@ impl Drop for Background {
     }
 }
 
+/// How many decision commits one review reads.
+const DECISION_COMMITS: usize = 20;
+
+/// The decision documents' history that no review has read, up to `head`.
+fn decisions_through(service: &Service, root: &Path, head: String) -> Result<Decisions> {
+    let reviewed = service.decisions_reviewed()?;
+    let commits =
+        workspace::outside_decision_commits(root, reviewed.as_deref(), &head, DECISION_COMMITS)?;
+    Ok(Decisions {
+        head: Some(head),
+        commits,
+    })
+}
+
+/// What a background preparation already tried and does not repeat.
+#[derive(Default)]
+struct Tried {
+    drafts: BTreeSet<(i64, i64)>,
+    commits: BTreeSet<String>,
+}
+
 fn prepare_pending(
     service: &mut Service,
     paths: &Paths,
@@ -245,7 +301,7 @@ fn prepare_pending(
     commits: Receiver<String>,
     alive: impl Fn() -> bool,
 ) -> Result<()> {
-    let mut tried = BTreeSet::new();
+    let mut tried = Tried::default();
     while let Ok(commit) = commits.recv() {
         let commit = commits.try_iter().last().unwrap_or(commit);
         if let Err(error) = prepare_at(service, paths, generation, &commit, &alive, &mut tried) {
@@ -270,7 +326,7 @@ fn prepare_at(
     generation: i64,
     commit: &str,
     alive: &impl Fn() -> bool,
-    tried: &mut BTreeSet<(i64, i64)>,
+    tried: &mut Tried,
 ) -> Result<()> {
     let can_continue = |service: &Service| {
         Ok::<_, Error>(alive() && service.draft_preparation_allowed(generation)?)
@@ -281,11 +337,16 @@ fn prepare_at(
     let Some(model) = service.project_defaults()?[0].clone() else {
         return Ok(());
     };
-    if !service
+    let root = service.project_root()?;
+    let unprepared = service
         .read_queue_review(true)?
         .drafts()
-        .any(|draft| !tried.contains(&draft))
-    {
+        .any(|draft| !tried.drafts.contains(&draft));
+    let commits_due = !tried.commits.contains(commit)
+        && !decisions_through(service, &root, commit.to_owned())?
+            .commits
+            .is_empty();
+    if !unprepared && !commits_due && service.reversal_checks_due()?.is_empty() {
         return Ok(());
     }
     let _lease = loop {
@@ -307,13 +368,36 @@ fn prepare_at(
     if !can_continue(service)? {
         return Ok(());
     }
+    // A task the runner or a judge filed is checked here, off the queue's path.
+    reversal::check_due(service, paths, |service| {
+        alive()
+            && service
+                .draft_preparation_allowed(generation)
+                .unwrap_or(false)
+    })?;
+    if !can_continue(service)? {
+        return Ok(());
+    }
     // Another preparation may have finished while this one acquired the lease.
     let snapshot = service.read_queue_review(true)?;
     let drafts: Vec<_> = snapshot.drafts().collect();
-    if drafts.iter().all(|draft| tried.contains(draft)) {
+    // Nothing is read through a head already tried: only a published answer on its commits
+    // records it as reviewed.
+    let decisions = if tried.commits.contains(commit) {
+        Decisions::default()
+    } else {
+        decisions_through(service, &root, commit.to_owned())?
+    };
+    if drafts.iter().all(|draft| tried.drafts.contains(draft)) && decisions.commits.is_empty() {
         return Ok(());
     }
-    let request = Request::with_snapshot(service, model.clone(), snapshot, Some(generation))?;
+    let request = Request::with_snapshot(
+        service,
+        model.clone(),
+        snapshot,
+        Some(generation),
+        decisions,
+    )?;
     progress(service, &request.progress());
     let preparation = (|| {
         let source = CommittedSource::open(
@@ -362,7 +446,10 @@ fn prepare_at(
     })();
     match preparation {
         Ok(false) => return Ok(()),
-        Ok(true) | Err(_) => tried.extend(drafts),
+        Ok(true) | Err(_) => {
+            tried.drafts.extend(drafts);
+            tried.commits.insert(commit.to_owned());
+        }
     }
     preparation.map(drop)
 }
@@ -475,6 +562,7 @@ impl Response {
             self.request.model,
             self.proposal,
             self.request.generation,
+            &self.request.decisions,
         )
     }
 }
@@ -492,7 +580,7 @@ fn schema() -> Value {
     json!({
         "type": "object",
         "additionalProperties": false,
-        "required": ["summary", "findings", "questions", "proposed_order", "draft_decisions", "draft_order"],
+        "required": ["summary", "findings", "questions", "proposed_order", "draft_decisions", "draft_order", "reversals"],
         "properties": {
             "summary": {"type": "string"},
             "findings": {"type": "array", "items": {
@@ -518,6 +606,15 @@ fn schema() -> Value {
             }},
             "proposed_order": order,
             "draft_order": order,
+            "reversals": {"type": "array", "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["commit", "task"],
+                "properties": {
+                    "commit": {"type": "string"},
+                    "task": super::agent::follow_up_schema(),
+                },
+            }},
             "draft_decisions": {"type": "array", "items": {
                 "type": "object",
                 "additionalProperties": false,

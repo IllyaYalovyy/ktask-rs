@@ -54,7 +54,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Project checks: 1 enabled of│Agent network applies to execution and repair workers. On permits network   │                              │
 │  Project profile: None       │access with Codex, Claude Code and OpenCode. Off is enforced by Codex;      │                              │
 │  Default review lenses: None │Claude Code and OpenCode cannot enforce Off, so their writable turns are    │                              │
-│  Planning model: claude/opus │blocked.                                                                    │                              │
+│  Planning model: opencode/tes│blocked.                                                                    │                              │
 │  Execution model: claude/exec│Check before task runs the project checks on a task's clean starting        │                              │
 │  Review model: claude/review │commit; a red start enters bounded automatic repair with the original task  │                              │
 │  Validation model: claude/val│goal.                                                                       │                              │

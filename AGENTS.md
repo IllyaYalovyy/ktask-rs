@@ -72,6 +72,15 @@
   the only action needed: the planner revises the task from it and makes it ready, AI-attributed
   and citing the reply, with no approval or acknowledgement. The header glyph and Current show
   the one sentence. Add no other channel, dialog, field or wait for owner input.
+- The planner checks every task against earlier decisions (History criteria and commits,
+  AGENTS.md, docs/USECASES.md, knowledge, the discussion) when it is added, edited, broken down
+  or revised, and before its baseline if not yet checked (`application::reversal`). It settles a
+  reversal itself: an intended change of direction gains a criterion to carry it through
+  everything that states the old behaviour, a mistake is revised away, and only what cannot be
+  told is asked, once, as every question is. A task that reverses nothing gets no note. Each
+  verdict is recorded on the revision with its evidence. Add no acknowledgement or gate. Queue
+  review does the same for commits to AGENTS.md or docs/USECASES.md made outside ktask and
+  files a draft to reconcile each.
 - A filed finding becomes a draft at the end of the queue, always a draft for the owner to
   approve, and always one task for one problem: never a list. Its title is `[finding #N]`
   (the task it was found in) and the problem in one actionable line; its description says

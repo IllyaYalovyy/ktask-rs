@@ -80,9 +80,15 @@ impl StoredWorkspace {
                         screen.message(error);
                     }
                 }
+                if let Err(error) = self.check_reversals_in_background(screen) {
+                    screen.message(error);
+                }
                 let body = queue_review_text::review(&reviewed);
-                // Prepared drafts and posted questions change the queue behind the report.
-                if (!reviewed.prepared_drafts.is_empty() || !reviewed.discussion.is_empty())
+                // Prepared drafts, filed tasks and posted questions change the queue behind
+                // the report.
+                if (!reviewed.prepared_drafts.is_empty()
+                    || !reviewed.reversals.is_empty()
+                    || !reviewed.discussion.is_empty())
                     && let Err(error) = self.reload(screen)
                 {
                     screen.message(format!("Review applied, but queue refresh failed: {error}"));

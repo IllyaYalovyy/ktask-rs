@@ -141,6 +141,36 @@ pub fn write_executable(to: &Path, script: impl AsRef<[u8]>) -> Result {
     install_executable(to, Stdio::piped(), Some(script.as_ref()))
 }
 
+/// Before a fake `codex` does anything else, it answers the planner's check of a task against
+/// earlier decisions: with the events in `$HOME/reversal-reply`, or else "clear". Each check
+/// is counted in `$HOME/reversal-checks` and its prompt kept in `$HOME/prompt-reversal`.
+const ANSWER_CHECKS: &str = r#"prompt_file=$(mktemp -p "$HOME" prompt.XXXXXX) || exit 70
+cat > "$prompt_file"
+if grep -q 'Check this task against what was already decided' "$prompt_file"; then
+ mv "$prompt_file" "$HOME/prompt-reversal"
+ printf 'check\n' >> "$HOME/reversal-checks"
+ if [ -f "$HOME/reversal-reply" ]; then
+  cat "$HOME/reversal-reply"
+ else
+  printf '%s\n' '{"type":"item.completed","item":{"type":"agent_message","text":"{\"decision\":{\"verdict\":\"clear\"}}"}}'
+ fi
+ printf '%s\n' '{"type":"turn.completed","usage":{}}'
+ exit 0
+fi
+# The script reads the prompt as it was sent.
+exec < "$prompt_file"
+rm "$prompt_file"
+"#;
+
+/// Writes a fake `codex` that also serves as the planning model.
+pub fn write_planner(to: &Path, script: impl AsRef<[u8]>) -> Result {
+    let script = std::str::from_utf8(script.as_ref())?;
+    let (interpreter, body) = script
+        .split_once('\n')
+        .ok_or("a script with a shebang line")?;
+    write_executable(to, format!("{interpreter}\n{ANSWER_CHECKS}{body}"))
+}
+
 /// Holds the instance observer's lease of the instance whose state is in `state`, so that
 /// no observer starts there until the returned file is dropped.
 fn hold_observer(state: &Path) -> Result<std::fs::File> {

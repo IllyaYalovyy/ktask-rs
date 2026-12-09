@@ -147,16 +147,18 @@ impl Fixture {
             ])?;
         }
         if provider == "claude" {
-            // Ops has its own tests; here its provider is absent, so every recorded call is
-            // one of these roles' turns.
-            self.ok(&[
-                "model-default",
-                "ops",
-                "--provider",
-                "opencode",
-                "--model",
-                "test/ops",
-            ])?;
+            // Ops and the planner have their own tests; here their provider is absent, so every
+            // recorded call is one of these roles' turns.
+            for role in ["ops", "planning"] {
+                self.ok(&[
+                    "model-default",
+                    role,
+                    "--provider",
+                    "opencode",
+                    "--model",
+                    &format!("test/{role}"),
+                ])?;
+            }
         }
         Ok(())
     }

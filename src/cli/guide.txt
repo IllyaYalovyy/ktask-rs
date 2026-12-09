@@ -139,6 +139,13 @@ QUESTIONS FOR YOU
       ktask discussion ID reply TOPIC '...'
   The planner revises the task from your reply and makes it ready.
 
+EARLIER DECISIONS
+  With a planning model set, add, edit, import, copy and breakdown --apply check what they
+  wrote against History, AGENTS.md, docs/USECASES.md, knowledge and the discussion, and the
+  runner checks an unchecked task before its baseline. An intended reversal gains a criterion
+  to carry it through, a mistake is revised, and only an undecidable one asks a question.
+  "reversals" in the reply and "reversal" on a revision in show give the verdict and evidence.
+
 STATES ("state" in list, show and current; "actions" lists what each offers)
   Draft           no approved revision, or a newer draft: approve, reject, edit, move, done
                   The JSON "state" value is needs_approval.

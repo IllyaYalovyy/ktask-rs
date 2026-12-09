@@ -94,6 +94,7 @@ pub(crate) mod queue_review;
 pub mod registry;
 pub(crate) mod repair_round;
 pub mod retention;
+pub(crate) mod reversal;
 pub(crate) mod scoped;
 pub mod search;
 pub mod session;
@@ -297,6 +298,8 @@ pub struct Revision {
     /// single review.
     pub lenses: Vec<lenses::Lens>,
     pub(crate) preparation: Option<queue_review::Preparation>,
+    /// What the planner found against earlier decisions, when it found something.
+    pub(crate) reversal: Option<reversal::Record>,
 }
 impl Revision {
     /// Whether the project's checks gate this revision's work.

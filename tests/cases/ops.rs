@@ -53,6 +53,7 @@ fn project(mode: &str) -> Result<Fixture> {
         &bin.join("claude"),
         OPS.replace("SENTENCE", SENTENCE).replace("OUTAGE", OUTAGE),
     )?;
+    f.no_planner()?;
     Ok(f)
 }
 

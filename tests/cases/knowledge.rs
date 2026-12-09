@@ -1,6 +1,6 @@
 use super::*;
 
-fn propose(f: &Fixture, kind: &str, source: &str, guidance: &str) -> Result<String> {
+pub(super) fn propose(f: &Fixture, kind: &str, source: &str, guidance: &str) -> Result<String> {
     let proposal = f.ok(&[
         "knowledge",
         "propose",
@@ -24,7 +24,7 @@ fn propose(f: &Fixture, kind: &str, source: &str, guidance: &str) -> Result<Stri
     Ok(proposal["id"].as_str().unwrap().to_owned())
 }
 
-fn approve(f: &Fixture, id: &str) -> Result<Value> {
+pub(super) fn approve(f: &Fixture, id: &str) -> Result<Value> {
     f.ok(&[
         "knowledge",
         "approve",

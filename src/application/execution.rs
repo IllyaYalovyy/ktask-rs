@@ -2150,6 +2150,7 @@ impl Service {
                 report,
                 now,
             )?;
+            super::reversal::retire_superseded(&tx, self.project_id, run.task, run.revision)?;
         }
         tx.execute(
             "UPDATE tasks SET row_version=row_version+1,updated_at_ms=?2 WHERE id=?1",
@@ -2216,7 +2217,7 @@ pub(super) fn close_unfinished(
     Ok(())
 }
 
-fn latest_attempt(tx: &Transaction<'_>, task: i64) -> Result<Option<(i64, String)>> {
+pub(super) fn latest_attempt(tx: &Transaction<'_>, task: i64) -> Result<Option<(i64, String)>> {
     Ok(tx
         .query_row(
             "SELECT id, state FROM attempts WHERE task_id=?1 ORDER BY number DESC LIMIT 1",
@@ -2264,7 +2265,7 @@ pub(super) fn hand_over_delivery(tx: &Transaction<'_>, task: i64, attempt: i64) 
 
 /// End a paused attempt without spending any budget; a finished attempt keeps its record.
 /// Unclaimed delivery work is handed on so nothing is lost with the task's next Run.
-fn end_attempt(
+pub(super) fn end_attempt(
     tx: &Transaction<'_>,
     project: i64,
     task: i64,

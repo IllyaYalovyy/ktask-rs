@@ -211,7 +211,7 @@ pub struct Remediation {
 }
 
 /// The form of a finding that becomes a task: see `FollowUp`.
-fn follow_up_schema() -> Value {
+pub(super) fn follow_up_schema() -> Value {
     json!({"type":"object","additionalProperties":false,"required":["title","where","impact","options"],"properties":{"title":{"type":"string"},"where":{"type":"string"},"impact":{"type":"string"},"options":{"type":"array","minItems":1,"items":{"type":"string"}}}})
 }
 
@@ -838,6 +838,7 @@ mod tests {
         assert_strict("judge", &judge_schema());
         assert_strict("assessment", &schema());
         assert_strict("breakdown", &breakdown_schema());
+        assert_strict("reversal check", &crate::runner::reversal::schema());
     }
 
     #[test]

@@ -38,6 +38,7 @@ pub(crate) mod registration;
 pub mod remediation;
 mod reset;
 mod resource_breach;
+pub(crate) mod reversal;
 pub(crate) mod sandbox;
 mod session;
 pub mod setup;

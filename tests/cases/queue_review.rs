@@ -28,7 +28,7 @@ cat "$HOME/queue-review-reply"
 
 fn setup() -> Result<Fixture> {
     let f = Fixture::new()?;
-    support::write_executable(&f.scratch.path().join("bin/codex"), PROVIDER)?;
+    support::write_planner(&f.scratch.path().join("bin/codex"), PROVIDER)?;
     configure_planner(&f)?;
     Ok(f)
 }
@@ -905,7 +905,7 @@ pub(super) fn refuse_runner_planning(f: &Fixture) -> Result {
 fn install_runner_planner(f: &Fixture) -> Result {
     let bin = file(f, "bin");
     fs::rename(bin.join("codex"), bin.join("workflow-codex"))?;
-    support::write_executable(&bin.join("queue-planner"), PROVIDER)?;
+    support::write_planner(&bin.join("queue-planner"), PROVIDER)?;
     support::write_executable(
         &bin.join("codex"),
         r#"#!/bin/sh
@@ -1250,4 +1250,146 @@ fn queue_review_pty_shows_background_draft_preparation() -> Result {
         }
     }
     Ok(())
+}
+
+fn commit_decision(f: &Fixture, path: &str, text: &str, subject: &str) -> Result<String> {
+    let path = f.root.join(path);
+    fs::create_dir_all(path.parent().expect("a file in the project"))?;
+    fs::write(path, text)?;
+    f.git(&["add", "-A"])?;
+    f.git(&["commit", "-qm", subject])?;
+    Ok(f.git(&["rev-parse", "--short=12", "HEAD"])?.trim().into())
+}
+
+#[test]
+fn queue_review_files_a_task_for_a_decision_commit_made_outside_ktask() -> Result {
+    let f = setup()?;
+    add(
+        &f,
+        "Define the schema",
+        "Specify the columns",
+        "The named columns are ordered",
+    )?;
+    commit_decision(
+        &f,
+        "docs/USECASES.md",
+        "The judge drops edge-case findings\n",
+        "ktask: task #7, attempt #3",
+    )?;
+    let outside = commit_decision(
+        &f,
+        "AGENTS.md",
+        "The judge blocks on edge-case findings\n",
+        "Block on edge cases",
+    )?;
+    reply(
+        &f,
+        json!({
+            "summary": "One commit reverses an earlier decision.",
+            "findings": [], "questions": [], "proposed_order": null,
+            "reversals": [{"commit": outside, "task": {
+                "title": "AGENTS.md reverses the judge's rule on edge-case findings",
+                "where": "AGENTS.md and docs/USECASES.md",
+                "impact": "Tasks are blocked on what the rules drop.",
+                "options": ["Restore the earlier rule", "Carry the new rule through"],
+            }}],
+        }),
+    )?;
+
+    let report = f.ok(&["queue-review"])?;
+    let prompt = fs::read_to_string(file(&f, "queue-review-prompt"))?;
+    assert!(prompt.contains("Block on edge cases"), "{prompt}");
+    assert!(
+        !prompt.contains("ktask: task #7"),
+        "ktask's own commits passed its checks: {prompt}"
+    );
+    let reversal = &report["reversals"][0];
+    assert_eq!(reversal["subject"], "Block on edge cases", "{report}");
+    let filed = reversal["filed"].as_i64().expect("a filed draft");
+    let draft = f.ok(&["show", &filed.to_string()])?;
+    assert_eq!(draft["state"], "needs_approval", "{draft}");
+    assert_eq!(
+        draft["definition"]["title"],
+        format!(
+            "[finding {}] AGENTS.md reverses the judge's rule on edge-case findings",
+            &outside[..7]
+        )
+    );
+    assert!(
+        draft["definition"]["goal"]
+            .as_str()
+            .unwrap()
+            .contains("AGENTS.md and docs/USECASES.md"),
+        "{draft}"
+    );
+
+    // A reviewed commit is not reported again; the filed draft is prepared like any other.
+    reply(
+        &f,
+        review_with_decisions(vec![json!({
+            "task_id": filed, "revision": 1, "reason": "AGENTS.md:1 already states the rule.",
+            "action": {"decision": "propose_rejection"},
+        })]),
+    )?;
+    let again = f.ok(&["queue-review"])?;
+    assert!(again.get("reversals").is_none(), "{again}");
+    let prompt = fs::read_to_string(file(&f, "queue-review-prompt"))?;
+    assert!(!prompt.contains("Block on edge cases"), "{prompt}");
+    Ok(())
+}
+
+#[test]
+fn queue_review_runner_keeps_outside_commits_unread_after_a_failed_review() -> Result {
+    let f = Fixture::new()?;
+    // Only a task whose goal lacks an answer asks, which ends it without a commit. The queue
+    // goes on to the task after it and offers the same head to the reviewer again.
+    f.provider("question")?;
+    install_runner_planner(&f)?;
+    commit_decision(
+        &f,
+        "AGENTS.md",
+        "The judge blocks on edge-case findings\n",
+        "Block on edge cases",
+    )?;
+    f.add_answered("Answered work")?;
+    f.add("Next approved work")?;
+    f.add("Work after the question")?;
+    // No draft exists when the first review starts, so it refuses this reply; the review of
+    // the later draft, at the same commit, accepts it.
+    reply(&f, review_with_decisions(vec![cleanup_revision(4)]))?;
+    pending_review(&f)?;
+    fs::write(file(&f, "hold-next-worker"), "")?;
+
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
+    support::eventually("the first review reads the outside commit", || {
+        Ok(file(&f, "queue-review-started").exists().then_some(()))
+    })?;
+    let prompt = fs::read_to_string(file(&f, "queue-review-prompt"))?;
+    assert!(prompt.contains("Block on edge cases"), "{prompt}");
+    fs::remove_file(file(&f, "hold-next-worker"))?;
+    f.supervisor_stopped()?;
+    assert_eq!(
+        fs::read_to_string(file(&f, "queue-review-source"))?,
+        f.git(&["rev-parse", "HEAD"])?,
+        "the later tasks left the head where the review reads it"
+    );
+    add_draft(&f, "Later draft", "Make cleanup reliable")?;
+    release_review(&f)?;
+    support::eventually("both reviews end", || Ok(runner.0.try_wait()?))?;
+    assert!(runner.0.wait()?.success());
+    assert_eq!(
+        fs::read_to_string(file(&f, "queue-review-calls"))?,
+        "review\nreview\n"
+    );
+    assert_eq!(
+        f.ok(&["show", "4"])?["revisions"][1]["preparation"]["decision"],
+        "revise"
+    );
+
+    // No published answer judged the commit, so the next review is still given it.
+    reply(&f, review_with_decisions(vec![]))?;
+    f.ok(&["queue-review"])?;
+    let prompt = fs::read_to_string(file(&f, "queue-review-prompt"))?;
+    assert!(prompt.contains("Block on edge cases"), "{prompt}");
+    f.no_scratch()
 }

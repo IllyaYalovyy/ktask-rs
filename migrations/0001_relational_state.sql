@@ -345,6 +345,36 @@ CREATE TABLE draft_preparations (
     CHECK (merge_task_id <> task_id)
 ) STRICT;
 
+-- The planner's check of a revision against what was already decided. Every written revision
+-- is due for it; one that only repeats the text of a checked revision carries its verdict.
+CREATE TABLE reversal_checks (
+    task_id INTEGER NOT NULL,
+    revision INTEGER NOT NULL,
+    verdict TEXT NOT NULL CHECK (verdict IN ('due', 'clear', 'intended', 'mistake', 'undecidable', 'unavailable')),
+    evidence TEXT CHECK (length(trim(evidence)) > 0),
+    planner TEXT CHECK (length(trim(planner)) > 0),
+    brief_version INTEGER CHECK (brief_version > 0),
+    PRIMARY KEY (task_id, revision),
+    FOREIGN KEY (task_id, revision) REFERENCES task_revisions(task_id, revision) ON DELETE CASCADE,
+    CHECK ((verdict IN ('due', 'clear')) = (evidence IS NULL)),
+    CHECK ((verdict = 'due') = (planner IS NULL))
+) STRICT;
+
+-- Knowledge entries an intended change of direction supersedes. They are archived when work
+-- carrying the criterion that names them is accepted.
+CREATE TABLE superseded_knowledge (
+    task_id INTEGER NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
+    entry_id TEXT NOT NULL,
+    criterion TEXT NOT NULL,
+    PRIMARY KEY (task_id, entry_id)
+) STRICT;
+
+-- The commit through which queue review has read the decision documents.
+CREATE TABLE decision_reviews (
+    project_id INTEGER PRIMARY KEY REFERENCES projects(id) ON DELETE CASCADE,
+    commit_oid TEXT NOT NULL CHECK (length(commit_oid) >= 40)
+) STRICT;
+
 -- A task's discussion is topics with plain messages. The author's role is derived from
 -- the recorded actor.
 CREATE TABLE discussion_topics (
