@@ -2,8 +2,6 @@
 //! owner acts through the real CLI and TUI.
 use super::*;
 
-const PAUSE: Duration = Duration::from_millis(120);
-
 /// Actions the owner took on task `id`, oldest first.
 fn actions(f: &Fixture, id: i64) -> Result<Vec<String>> {
     let db = f.db()?;
@@ -18,23 +16,37 @@ fn owner_wait(value: &Value) -> i64 {
     value["owner_wait_ms"].as_i64().expect("owner wait")
 }
 
-/// Task `id` after its owner wait stopped advancing.
-fn settled(f: &Fixture, id: &str) -> Result<Value> {
-    let first = f.ok(&["show", id])?;
-    thread::sleep(PAUSE);
-    let second = f.ok(&["show", id])?;
-    assert_eq!(owner_wait(&first), owner_wait(&second), "{second}");
-    Ok(second)
+/// Open owner waits of task `id`: the wait advances while one is open and is fixed once none is.
+fn open_waits(f: &Fixture, id: &str) -> Result<i64> {
+    Ok(f.db()?.connection().query_row(
+        "SELECT count(*) FROM owner_waits WHERE task_id=?1 AND ended_at_ms IS NULL",
+        [id.parse::<i64>()?],
+        |row| row.get(0),
+    )?)
 }
 
-/// Task `id` while its owner wait is still advancing.
-fn waiting(f: &Fixture, id: &str) -> Result<Value> {
-    let first = f.ok(&["show", id])?;
-    thread::sleep(PAUSE);
-    let second = f.ok(&["show", id])?;
-    assert!(owner_wait(&second) > owner_wait(&first), "{second}");
-    Ok(second)
+/// Task `id` after its owner wait ended: no wait is open, so the value cannot advance.
+fn settled(f: &Fixture, id: &str) -> Result<Value> {
+    assert_eq!(open_waits(f, id)?, 0, "an owner wait is still open");
+    f.ok(&["show", id])
 }
+
+/// Task `id` while its owner wait is open and advancing. The wait is dated back by a known
+/// time, so that the value the report shows no longer depends on how long the test took.
+fn waiting(f: &Fixture, id: &str) -> Result<Value> {
+    let waiting = open_waits(f, id)?;
+    assert_eq!(waiting, 1, "the owner wait is not open");
+    f.db()?.connection().execute(
+        "UPDATE owner_waits SET started_at_ms=started_at_ms-?2 WHERE task_id=?1 AND ended_at_ms IS NULL",
+        [id.parse::<i64>()?, BACKDATED_MS],
+    )?;
+    let shown = f.ok(&["show", id])?;
+    assert!(owner_wait(&shown) >= BACKDATED_MS, "{shown}");
+    Ok(shown)
+}
+
+/// How far `waiting` dates an open wait back.
+const BACKDATED_MS: i64 = 10_000;
 
 #[test]
 fn cli_actions_are_counted_for_the_owner_only_and_a_question_wait_ends_with_the_reply() -> Result {
@@ -178,10 +190,12 @@ fn a_provider_limit_wait_is_not_an_owner_wait_until_the_owner_pauses_it() -> Res
     assert_eq!(owner_wait(&limited), 0, "{limited}");
 
     f.pause_runner(run)?;
-    let paused = waiting(&f, "1")?;
+    assert_eq!(open_waits(&f, "1")?, 1);
+    let paused = f.ok(&["show", "1"])?;
     assert_eq!(actions(&f, 1)?, ["run", "pause"]);
+    // The provider wait began before the owner's.
     assert!(
-        paused["attempts"][0]["waiting_ms"].as_i64().unwrap() > owner_wait(&paused),
+        paused["attempts"][0]["waiting_ms"].as_i64().unwrap() >= owner_wait(&paused),
         "{paused}"
     );
 
@@ -240,11 +254,16 @@ fn tui_actions_are_counted_by_keyboard_and_mouse() -> Result {
         t.screen("question", |s| s.contains("[w Reply]"))?;
         press(&mut t, mouse, "w Reply", "w")?;
         t.screen("reply form", |s| s.contains("[Save]"))?;
+        // The planner answers the reply in the background; held until Close is clicked, it
+        // cannot move the dialog's buttons between the frame that finds Close and the click.
+        let hold = f.scratch.path().join("hold-planner");
+        std::fs::write(&hold, "")?;
         t.send("Human answer: verified")?;
         t.screen("reply typed", |s| s.contains("Human answer: verified"))?;
         press(&mut t, mouse, "Save", "\x13")?;
         t.screen("replied", |s| s.contains("Task #1 · Discussion"))?;
         press(&mut t, mouse, "Close", "\x1b")?;
+        std::fs::remove_file(hold)?;
         t.screen("replied and finished", |s| {
             support::finished(s) && s.contains("No current task")
         })?;

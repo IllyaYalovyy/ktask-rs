@@ -41,6 +41,7 @@ pub mod scratch;
 mod selection;
 mod settings_ui;
 pub mod storage;
+mod sync;
 mod ui;
 
 use std::io;
@@ -243,6 +244,9 @@ fn run(
     session: &instance::Session,
 ) -> io::Result<()> {
     let mut captured = false;
+    let synchronised = sync::enabled();
+    // The request whose answer follows the next frame.
+    let mut answer: Option<String> = None;
     loop {
         if captured != app.mouse_enabled {
             if app.mouse_enabled {
@@ -266,6 +270,13 @@ fn run(
                 .write_all(format!("\x1b]52;c;{encoded}\x07").as_bytes())?;
             terminal.backend_mut().flush()?;
         }
+        if let Some(id) = answer.take() {
+            use std::io::Write;
+            terminal.backend_mut().write_all(
+                sync::acknowledgement(&id, (drawn_size.width, drawn_size.height)).as_bytes(),
+            )?;
+            terminal.backend_mut().flush()?;
+        }
         loop {
             let has_event = event::poll(std::time::Duration::from_millis(40))?;
             if session.close_requested()? {
@@ -278,25 +289,37 @@ fn run(
                     Event::Mouse(mouse) if mouse.kind == event::MouseEventKind::Moved => {
                         // Hover does not change the UI, but must not starve live
                         // state refresh or resize handling during continuous motion.
-                        if app.tick() || terminal.size()? != drawn_size {
+                        if (!synchronised && app.tick()) || terminal.size()? != drawn_size {
                             break;
                         }
                         continue;
                     }
                     Event::Mouse(mouse) => app.mouse(mouse, fits),
-                    Event::Paste(text) => app.paste(&text, fits),
+                    Event::Paste(text) => {
+                        match synchronised.then(|| sync::request(&text)).flatten() {
+                            Some(request) => {
+                                app.synchronise(request.time);
+                                answer = Some(request.id);
+                            }
+                            None => app.paste(&text, fits),
+                        }
+                    }
                     _ => {}
                 }
                 break;
             }
             // Resize notifications can be lost (e.g. a sandbox blocks the signal wakeup).
-            if app.tick() || terminal.size()? != drawn_size {
+            if (!synchronised && app.tick()) || terminal.size()? != drawn_size {
                 break;
             }
         }
         if app.quit {
             return Ok(());
         }
-        app.tick();
+        // A synchronised UI reads and advances only when asked, so that nothing on the
+        // screen moves between a request's answer and the input that follows it.
+        if !synchronised {
+            app.tick();
+        }
     }
 }

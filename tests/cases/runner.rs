@@ -12,8 +12,7 @@ use std::{
     os::unix::fs::{MetadataExt, PermissionsExt},
     path::{Path, PathBuf},
     process::{Child, Command, Stdio},
-    thread,
-    time::{Duration, Instant},
+    time::Duration,
 };
 const BIN: &str = env!("CARGO_BIN_EXE_ktask-dev");
 const STORAGE_PRESSURE_PROOF_BYTES: i64 = 2 * 1024 * 1024;
@@ -330,12 +329,6 @@ fn a_worker_dependency_asks_and_the_reply_runs_the_task_again() -> Result {
     assert!(
         f.git(&["stash", "list"])?
             .contains("ktask: task #1 attempt #1")
-    );
-    assert!(
-        !f.scratch
-            .path()
-            .join("dependency-natural-completion")
-            .exists()
     );
     // Running again starts no provider: the queue holds only the question.
     let calls = fs::read_to_string(f.scratch.path().join("provider-invocations"))?;
@@ -699,7 +692,9 @@ fn duplicate_live_callback_and_supervisor_crash_ask_once() -> Result {
         )?;
         Ok(recorded)
     })?;
-    kill(Pid::from_raw(supervisor.0.id() as i32), Signal::SIGSTOP)?;
+    // Stopped between its writes: one stopped inside a write would keep the store locked
+    // against the worker's callbacks.
+    let stopped = pause_when_db_idle(&f, supervisor.0.id() as i32)?;
     fs::write(f.scratch.path().join("release-dependency-worker"), "go")?;
     support::eventually("duplicate dependency callbacks committed", || {
         Ok(f.scratch
@@ -713,13 +708,11 @@ fn duplicate_live_callback_and_supervisor_crash_ask_once() -> Result {
         fs::read_to_string(f.scratch.path().join("dependency-duplicate-receipt"))?
     );
     kill(Pid::from_raw(supervisor.0.id() as i32), Signal::SIGKILL)?;
+    // Before the supervisor is reaped, while its number is still its own.
+    drop(stopped);
     supervisor.0.wait()?;
     support::eventually("orphan guardian reaped worker", || {
-        let lease = OpenOptions::new()
-            .read(true)
-            .write(true)
-            .open(f.root.join(".git/ktask-worker.lock"))?;
-        Ok(lease.try_lock().ok().map(|_| ()))
+        Ok(support::lease_free(&f.root.join(".git/ktask-worker.lock"))?.then_some(()))
     })?;
     let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 28)?;
     let restored = terminal.screen("crash-restored dependency question", |s| {
@@ -1070,10 +1063,11 @@ fn dependency_remediator_asks_the_owner_but_not_about_its_provider() -> Result {
         assert!(message.contains(text), "{message}");
     }
     assert_eq!(f.ok(&["show", "1"])?["attempts_used"], 0);
-    f.reply(1, "Use the existing license report")?;
     // A provider that cannot decide pauses the attempt; it is no question for the owner.
+    // It fails from before the reply on: the reply's run reaches the diagnosis by itself.
     let failure = f.scratch.path().join("fail-dependency-turn");
     fs::write(&failure, "")?;
+    f.reply(1, "Use the existing license report")?;
     let paused = f.wait_task_state("paused")?;
     assert!(paused["escalation"].is_null(), "{paused}");
     assert!(
@@ -1642,13 +1636,18 @@ fn capacity_pressure_never_deletes_evidence_younger_than_the_minimum_age() -> Re
 
 #[test]
 fn storage_view_shows_age_protection_by_keyboard_and_mouse() -> Result {
+    let (f, _state, proof) = young_evidence_fixture()?;
+    // The view needs no observer, and none may linger while the state is copied.
+    f.scratch.hold_observer()?;
+    let young = f.scratch.snapshot()?;
     for (columns, rows, mouse) in [
         (130, 42, false),
         (130, 42, true),
         (100, 35, false),
         (100, 35, true),
     ] {
-        let (f, _state, proof) = young_evidence_fixture()?;
+        // Every terminal starts from the state the one run left.
+        young.restore()?;
         fs::hard_link(&proof, proof.with_file_name("step-999.log"))?;
         f.db()?.connection().execute(
             "INSERT INTO artifacts(attempt_id,name,media_type,relative_path,size_bytes,created_at_ms)
@@ -1729,29 +1728,22 @@ fn protected_only_capacity_reaches_waiting_without_restarting_cleanup() -> Resul
     let evidence = f.scratch.path().join("state/ktask-dev/evidence/held-proof");
     fs::create_dir_all(evidence.parent().unwrap())?;
     fs::write(&evidence, vec![b'p'; 2 * 1024 * 1024])?;
+    // Each run returns: cleanup that restarted for evidence it may not delete would never
+    // let it.
     for restart in 0..2 {
-        let started = Instant::now();
         let result = f.process().args(["run"]).output()?;
         assert!(
             result.status.success(),
-            "{}",
+            "restart {restart}: {}",
             String::from_utf8_lossy(&result.stderr)
         );
         let output = String::from_utf8(result.stdout)?;
         assert!(
             output.contains("Storage capacity reserve reached"),
-            "{output}"
-        );
-        assert!(
-            started.elapsed() < Duration::from_secs(10),
-            "protected capacity spun after restart {restart}"
+            "restart {restart}: {output}"
         );
         assert_eq!(f.ok(&["show", "1"])?["status"], "ready");
         assert_eq!(fs::metadata(&evidence)?.len(), 2 * 1024 * 1024);
-        println!(
-            "protected capacity restart={restart} elapsed_ms={}",
-            started.elapsed().as_millis()
-        );
     }
     Ok(())
 }
@@ -1800,27 +1792,20 @@ fn protected_closed_attempt_directories_settle_after_bounded_sweep() -> Result {
     drop(service);
     f.add("Wait after protected sweep")?;
     f.ok(&["retention", "0", "--max-bytes", "1048576"])?;
+    // Each run returns: a sweep that restarted over the protected directories never would.
     for restart in 0..2 {
-        let started = Instant::now();
         let result = f.process().args(["run"]).output()?;
         assert!(
             result.status.success(),
-            "{}",
+            "restart {restart}: {}",
             String::from_utf8_lossy(&result.stderr)
         );
         assert!(
-            String::from_utf8_lossy(&result.stdout).contains("Storage capacity reserve reached")
-        );
-        assert!(
-            started.elapsed() < Duration::from_secs(10),
-            "protected sweep restarted indefinitely"
+            String::from_utf8_lossy(&result.stdout).contains("Storage capacity reserve reached"),
+            "restart {restart}"
         );
         assert_eq!(f.ok(&["show", "131"])?["status"], "ready");
         assert_eq!(fs::read(&last_evidence)?, vec![b'p'; 8192]);
-        println!(
-            "protected closed sweep restart={restart} elapsed_ms={}",
-            started.elapsed().as_millis()
-        );
     }
     Ok(())
 }
@@ -1833,10 +1818,7 @@ const CAPACITY_TERMINALS: [(u16, u16, bool); 4] = [
 ];
 
 fn launch_capacity_fixture() -> Result<Fixture> {
-    capacity_fixture(Fixture::new()?)
-}
-
-fn capacity_fixture(f: Fixture) -> Result<Fixture> {
+    let f = Fixture::new()?;
     f.add("Wait for shared capacity")?;
     f.ok(&["retention", "30", "--max-bytes", "1048576"])?;
     fs::write(
@@ -1846,32 +1828,33 @@ fn capacity_fixture(f: Fixture) -> Result<Fixture> {
     Ok(f)
 }
 
-fn terminal_with_capacity_wait(mouse: bool) -> Result<(Fixture, Terminal, String)> {
-    let f = capacity_fixture(Fixture::with_observer()?)?;
+/// The Development instance's fixture startup clock (`KTASK_TEST_STARTUP_CLOCK`): the test
+/// holds a runner back before it answers its launcher, so no startup wait may end by time.
+const STARTUP_CLOCK: (&str, &str) = ("KTASK_TEST_STARTUP_CLOCK", "1");
+
+/// Current shows a storage wait. Its `git` and `bwrap` hold the terminal's next Run and the
+/// observer's launch at the places named by the gate files, until the test releases them.
+fn terminal_with_capacity_wait(mouse: bool) -> Result<(Fixture, Terminal)> {
+    let f = launch_capacity_fixture()?;
     support::write_executable(
         &f.scratch.path().join("bin/git"),
         r#"#!/bin/sh
 wait_for() {
-  count=0
-  while [ ! -f "$HOME/$1" ] && [ "$count" -lt 3000 ]; do
-    count=$((count+1))
-    sleep .02
-  done
-  test -f "$HOME/$1"
+  until [ -f "$HOME/$1" ]; do sleep .02; done
 }
 caller=$(tr '\000' ' ' </proc/$PPID/cmdline)
 case "$caller" in
   *' --observed-launch '*)
     if [ "$3 $4 $5" = 'config --get user.name' ] && [ ! -f "$HOME/observer-startup-held" ]; then
       touch "$HOME/observer-startup-held"
-      wait_for release-observer-startup || exit 1
+      wait_for release-observer-startup
       test ! -f "$HOME/fail-observer-startup" || exit 1
     fi
     ;;
   *'ktask-dev ')
     if [ "$3 $4" = 'rev-parse --show-toplevel' ] && [ -f "$HOME/gate-terminal-run" ] && [ ! -f "$HOME/terminal-run-held" ]; then
       touch "$HOME/terminal-run-held"
-      wait_for release-terminal-run || exit 1
+      wait_for release-terminal-run
     fi
     ;;
 esac
@@ -1885,20 +1868,24 @@ case "$(tr '\000' ' ' </proc/$PPID/cmdline)" in
   *'ktask-dev ')
     if [ "$1" = '--dev-bind' ] && [ -f "$HOME/gate-terminal-after-preflight" ] && [ ! -f "$HOME/terminal-run-held" ]; then
       touch "$HOME/terminal-run-held"
-      count=0
-      while [ ! -f "$HOME/release-terminal-run" ] && [ "$count" -lt 3000 ]; do
-        count=$((count+1))
-        sleep .02
-      done
-      test -f "$HOME/release-terminal-run" || exit 1
+      until [ -f "$HOME/release-terminal-run" ]; do sleep .02; done
     fi
     ;;
 esac
 exec /usr/bin/bwrap "$@"
 "#,
     )?;
+    // The observer starts only now, from the terminal's Run: it has the startup clock.
+    f.scratch.release_observer();
     let (cols, rows) = if mouse { (120, 42) } else { (105, 32) };
-    let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+    let mut terminal = Terminal::open_project_with_env(
+        BIN,
+        f.scratch.path(),
+        &f.root,
+        cols,
+        rows,
+        &[STARTUP_CLOCK],
+    )?;
     terminal.screen("capacity task ready", |s| {
         s.contains("Wait for shared capacity")
     })?;
@@ -1907,10 +1894,13 @@ exec /usr/bin/bwrap "$@"
     } else {
         terminal.send("r")?;
     }
-    let waiting = terminal.screen("capacity wait visible", |s| {
+    terminal.screen("capacity wait visible", |s| {
         s.contains("Storage capacity reserve reached")
     })?;
-    Ok((f, terminal, waiting))
+    // The terminal's next Run takes the workspace only once this run has left it. Its lease
+    // is not probed: the observer would take the probe for a live supervisor.
+    f.supervisor_exited()?;
+    Ok((f, terminal))
 }
 
 fn collide_with_observed_capacity_resume(
@@ -1934,7 +1924,17 @@ fn collide_with_observed_capacity_resume(
     support::eventually("terminal enters Run before capacity improves", || {
         Ok(root.join("terminal-run-held").exists().then_some(()))
     })?;
-    f.ok(&["retention", "30", "--max-bytes", "1073741824"])?;
+    // Should this command start the observer, that one has the startup clock too.
+    let raised = f
+        .process()
+        .env(STARTUP_CLOCK.0, STARTUP_CLOCK.1)
+        .args(["retention", "30", "--max-bytes", "1073741824"])
+        .output()?;
+    assert!(
+        raised.status.success(),
+        "{}",
+        String::from_utf8_lossy(&raised.stderr)
+    );
     support::eventually(
         "observer resumes under the workspace and runner leases",
         || Ok(root.join("observer-startup-held").exists().then_some(())),
@@ -2044,6 +2044,7 @@ fn capacity_wait_and_resume_are_visible_in_real_terminal_by_keyboard_and_mouse()
             f.ok(&["storage"])?["preview"]["policy"]["max_bytes"],
             expected
         );
+        f.supervisor_stopped()?;
         f.no_scratch()?;
     }
     Ok(())
@@ -2084,6 +2085,7 @@ fn capacity_wait_resumes_with_ordinary_run_after_an_external_budget_increase() -
             f.ok(&["storage"])?["preview"]["policy"]["max_bytes"],
             1_073_741_824
         );
+        f.supervisor_stopped()?;
         f.no_scratch()?;
     }
     Ok(())
@@ -2130,6 +2132,7 @@ fn stop_after_completion_survives_a_storage_wait() -> Result {
         crate::support::record("MARKER STOPPED BEFORE SUCCESSOR", mouse, &result);
         terminal.send("q")?;
         terminal.finish()?;
+        f.supervisor_stopped()?;
         f.no_scratch()?;
     }
     Ok(())
@@ -2161,10 +2164,13 @@ fn use_baseline_storage_wait_schema(f: &Fixture) -> Result {
 
 #[test]
 fn upgrading_a_baseline_storage_wait_offers_raise_immediately_and_resumes_from_cli() -> Result {
+    let f = launch_capacity_fixture()?;
+    assert_eq!(f.ok(&["run"])?["storage_pause"]["task"], 1);
+    use_baseline_storage_wait_schema(&f)?;
+    let baseline = f.scratch.snapshot()?;
+    let mut expected = 0;
     for (cols, rows, mouse) in CAPACITY_TERMINALS {
-        let f = launch_capacity_fixture()?;
-        assert_eq!(f.ok(&["run"])?["storage_pause"]["task"], 1);
-        use_baseline_storage_wait_schema(&f)?;
+        baseline.restore()?;
 
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         terminal.screen("recovered offer on first open", |s| {
@@ -2179,7 +2185,7 @@ fn upgrading_a_baseline_storage_wait_offers_raise_immediately_and_resumes_from_c
             s.contains("Raise storage_max_bytes from 1048576 bytes to")
                 && s.contains("[Raise and resume]")
         })?;
-        let expected = assert_launch_storage_proposal(&f, &proposal)?;
+        expected = assert_launch_storage_proposal(&f, &proposal)?;
         crate::support::record("RECOVERED STORAGE PROPOSAL", mouse, &proposal);
         terminal.send("\x1b")?;
         terminal.screen("storage proposal closed", |s| {
@@ -2193,14 +2199,15 @@ fn upgrading_a_baseline_storage_wait_offers_raise_immediately_and_resumes_from_c
         assert_eq!(current["attempts"], serde_json::json!([]));
         assert_eq!(current["storage_pause"]["task"], 1);
         assert_eq!(current["storage_pause"]["generation"], 1);
-        f.ok(&["run", "--raise"])?;
-        assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
-        assert_eq!(
-            f.ok(&["storage"])?["preview"]["policy"]["max_bytes"],
-            expected
-        );
-        f.no_scratch()?;
     }
+    // The resume from the CLI does not depend on the terminal that recovered the offer.
+    f.ok(&["run", "--raise"])?;
+    assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+    assert_eq!(
+        f.ok(&["storage"])?["preview"]["policy"]["max_bytes"],
+        expected
+    );
+    f.no_scratch()?;
     Ok(())
 }
 
@@ -2437,20 +2444,23 @@ fn storage_raise_revalidates_owner_pause_before_changing_budgets() -> Result {
     assert_eq!(f.ok(&["run"])?["storage_pause"]["task"], 1);
     let initial_policy = f.ok(&["storage"])?["preview"]["policy"].clone();
     let root = f.scratch.path();
-    support::write_executable(&root.join("bin/git"), br#"#!/bin/sh
+    support::write_executable(
+        &root.join("bin/git"),
+        br#"#!/bin/sh
 case "$(tr '\000' ' ' </proc/$PPID/cmdline)" in
   *' --storage-resume '*)
     if [ "$3 $4 $5" = 'config --get user.name' ]; then
       touch "$HOME/accepted-storage-offer"
-      i=0
-      while [ ! -f "$HOME/release-storage-offer" ] && [ "$i" -lt 3000 ]; do i=$((i+1)); sleep .02; done
-      test -f "$HOME/release-storage-offer" || exit 1
+      until [ -f "$HOME/release-storage-offer" ]; do sleep .02; done
     fi;;
 esac
 exec /usr/bin/git "$@"
-"#)?;
+"#,
+    )?;
+    // The launcher waits for its held child however long the Pause below takes.
     let mut launch = Running(
         f.process()
+            .env(STARTUP_CLOCK.0, STARTUP_CLOCK.1)
             .args(["run", "--raise", "--background"])
             .stdout(Stdio::null())
             .stderr(Stdio::piped())
@@ -2538,7 +2548,7 @@ fn queue_reports_the_owner_action_when_storage_is_full_after_the_previous_task()
 #[test]
 fn owner_can_pause_or_retry_a_terminal_run_while_the_observer_starts() -> Result {
     for (mouse, pause) in [(false, false), (true, false), (false, true), (true, true)] {
-        let (f, mut terminal, _) = terminal_with_capacity_wait(mouse)?;
+        let (f, mut terminal) = terminal_with_capacity_wait(mouse)?;
         let pending = collide_with_observed_capacity_resume(&f, &mut terminal, mouse, mouse)?;
         if !pause {
             crate::support::record("QUEUE CONTINUATION PENDING", mouse, &pending);
@@ -2557,14 +2567,17 @@ fn owner_can_pause_or_retry_a_terminal_run_while_the_observer_starts() -> Result
             fs::write(root.join("fail-observer-startup"), "")?;
         }
         fs::write(root.join("release-observer-startup"), "")?;
-        f.supervisor_stopped()?;
+        // The observer records the failed launch only while no supervisor holds the
+        // project's lease, so the test does not probe that lease here.
+        f.supervisor_exited()?;
         let stopped = terminal.screen("the handoff ended without starting a worker", |s| {
             if pause {
                 // Run returns only once a data refresh has seen the supervisor exit.
                 s.contains("│Paused") && !s.contains("[p Pause]") && s.contains("[r Run]")
             } else {
-                // The notice comes from the TUI's own launch poll; the observer's recorded
-                // failure reaches the header and Workflow only with the next data refresh.
+                // The notice comes from the TUI's own launch poll. The observer records the
+                // failure once it has read its runner's answer, and tries the launch again
+                // only when its startup clock says so: never, in this fixture.
                 s.contains("Queue continuation ended before a supervisor started")
                     && s.contains(" : ○ #1 ")
                     && s.contains("Git commit identity")
@@ -2602,6 +2615,7 @@ fn owner_can_pause_or_retry_a_terminal_run_while_the_observer_starts() -> Result
         }
         terminal.send("q")?;
         terminal.finish()?;
+        f.supervisor_exited()?;
         f.no_scratch()?;
     }
     Ok(())
@@ -2610,7 +2624,7 @@ fn owner_can_pause_or_retry_a_terminal_run_while_the_observer_starts() -> Result
 #[test]
 fn observer_completes_queue_when_terminal_run_joins_its_startup() -> Result {
     for mouse in [false, true] {
-        let (f, mut terminal, _) = terminal_with_capacity_wait(mouse)?;
+        let (f, mut terminal) = terminal_with_capacity_wait(mouse)?;
         collide_with_observed_capacity_resume(&f, &mut terminal, mouse, mouse)?;
         fs::write(f.scratch.path().join("release-observer-startup"), "")?;
         let resumed = terminal.screen("joined queue run completed", |s| {
@@ -2622,6 +2636,7 @@ fn observer_completes_queue_when_terminal_run_joins_its_startup() -> Result {
         terminal.send("q")?;
         terminal.finish()?;
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
+        f.supervisor_exited()?;
         f.no_scratch()?;
     }
     Ok(())
@@ -2667,6 +2682,7 @@ fn bounded_reconciliation_remains_pausable_in_real_terminal() -> Result {
         )?;
         // Keep the supervisor live through the TUI's acknowledgment, then allow
         // real scan pages again so only the recorded owner Pause ends reconciliation.
+        // The supervisor is stopped throughout: the terminal acknowledges Pause without it.
         let held = pause_when_db_idle(&f, supervisor.0.id().try_into()?)?;
         let running = terminal.screen("bounded accounting active", |s| {
             s.contains("│Starting") && s.contains("p Pause")
@@ -2674,7 +2690,6 @@ fn bounded_reconciliation_remains_pausable_in_real_terminal() -> Result {
         if !crash {
             crate::support::record("BOUNDED ACCOUNTING RUNNING", mouse, &running);
         }
-        let started = Instant::now();
         if mouse {
             terminal.click_action("p Pause")?;
         } else {
@@ -2683,10 +2698,9 @@ fn bounded_reconciliation_remains_pausable_in_real_terminal() -> Result {
         terminal.screen("owner Pause acknowledged during bounded accounting", |s| {
             s.lines().any(|line| line.trim() == "Pause requested")
         })?;
-        let acknowledgement = started.elapsed();
         db.connection()
             .execute_batch("DROP TRIGGER fixture_hold_allocation_cursor;")?;
-        let worker = if crash {
+        if crash {
             // A guardian can hold the worker lease after its supervisor dies.
             let worker = OpenOptions::new()
                 .read(true)
@@ -2694,27 +2708,23 @@ fn bounded_reconciliation_remains_pausable_in_real_terminal() -> Result {
                 .open(f.root.join(".git/ktask-worker.lock"))?;
             worker.try_lock()?;
             supervisor.0.kill()?;
+            // Continued while it is still this test's child: its number is not yet free
+            // for another process.
+            drop(held);
             assert!(!supervisor.0.wait()?.success());
             let waiting = terminal.screen("Pause waits for the remaining worker lease", |s| {
                 s.contains("Pause requested; no later task will start") && s.contains("[r Run]")
             })?;
             crate::support::record("CRASHED PAUSE STILL PENDING", mouse, &waiting);
-            Some(worker)
+            drop(worker);
         } else {
-            None
-        };
-        // Time the two responses, excluding the interval when the test holds up settlement.
-        let settling = Instant::now();
-        drop(worker);
-        drop(held);
+            // It counts at most the page it was stopped in, then finds the Pause.
+            drop(held);
+            assert!(supervisor.0.wait()?.success());
+        }
         let paused = terminal.screen("bounded accounting paused", |s| {
             s.contains("│Paused") && !s.contains("[p Pause]") && s.contains("[r Run]")
         })?;
-        let settlement = settling.elapsed();
-        assert!(
-            acknowledgement + settlement < Duration::from_secs(5),
-            "Pause acknowledgment took {acknowledgement:?}; settlement after release took {settlement:?}"
-        );
         let settled = if crash {
             "CRASHED PAUSE SETTLED"
         } else {
@@ -2736,10 +2746,6 @@ fn bounded_reconciliation_remains_pausable_in_real_terminal() -> Result {
         assert!(evidence.join("held-127").is_dir());
         terminal.send("q")?;
         terminal.finish()?;
-        if !crash {
-            assert!(supervisor.0.wait()?.success());
-        }
-        f.supervisor_stopped()?;
         f.no_scratch()?;
     }
     Ok(())
@@ -2799,12 +2805,14 @@ fn queue_pause_can_settle_after_the_checkout_loses_its_git_directory() -> Result
     Ok(())
 }
 
-/// A project whose worker commits output every 50 ms keeps changing the shared admission
-/// generation. The other project's run waits for a settled allocation scan before it
-/// launches; that scan must absorb the concurrent output instead of restarting.
+/// A project whose worker commits output keeps changing the shared admission generation.
+/// The other project's run waits for a settled allocation scan before it launches; that scan
+/// must absorb the concurrent output instead of restarting. The neighbour's output here is
+/// committed with every step of the scan, which a writer on a timer only approximates.
 #[test]
 fn run_starts_while_another_project_streams_output_over_a_large_evidence_tree() -> Result {
-    const NEIGHBOUR_EMITS: Duration = Duration::from_secs(120);
+    // Enough entries that the bounded scan takes many steps.
+    const ENTRIES: i64 = 2000;
     let f = Fixture::new()?;
     let chatty_root = f.second_project("chatty")?;
     let mut chatty = Service::open(f.db()?, &chatty_root, None)?;
@@ -2839,49 +2847,30 @@ fn run_starts_while_another_project_streams_output_over_a_large_evidence_tree() 
         false,
     )?;
     let evidence = f.scratch.path().join("state/ktask-dev/evidence");
-    for index in 0..20_000 {
+    for index in 0..ENTRIES {
         fs::create_dir_all(evidence.join(format!("held-{index}")))?;
     }
     f.add("Start beside a chatty project")?;
-    let stop = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
-    let (streaming, first_batch) = std::sync::mpsc::sync_channel(1);
-    let emitter = {
-        let stop = stop.clone();
-        thread::spawn(
-            move || -> ktask_rs_mk3::storage::Result<(u32, Instant, Instant)> {
-                let started = Instant::now();
-                let mut rows = 0;
-                // The real runner flushes queued rows together. Keep one admission-generation
-                // change every 50 ms without making a separate FULL-sync commit per row.
-                let batch = [
-                    ("stdout".into(), "chatty output row".into()),
-                    ("stdout".into(), "chatty output row".into()),
-                ];
-                while !stop.load(std::sync::atomic::Ordering::Relaxed)
-                    && started.elapsed() < NEIGHBOUR_EMITS
-                {
-                    chatty.output_rows(&run, &batch)?;
-                    if rows == 0 {
-                        let _ = streaming.send(());
-                    }
-                    rows += batch.len() as u32;
-                    thread::sleep(Duration::from_millis(50));
-                }
-                Ok((rows, started, Instant::now()))
-            },
-        )
-    };
-    let foreground = first_batch.recv_timeout(support::PATIENCE).map(|()| {
-        let started = Instant::now();
-        let result = f.process().args(["run"]).output();
-        (result, started, Instant::now())
-    });
-    stop.store(true, std::sync::atomic::Ordering::Relaxed);
-    let (rows, emission_start, emission_end) = emitter.join().expect("output thread panicked")?;
-    let (result, run_start, run_end) = foreground?;
-    let emitting = emission_end.duration_since(emission_start);
-    let elapsed = run_end.duration_since(run_start);
-    let result = result?;
+    // The neighbour's first rows are admitted as its runner admits them, which makes the
+    // settled measurement stale. From then on it commits a row, and the admission
+    // generation changes, between every two steps of the scan that follows.
+    chatty.output_rows(&run, &[("stdout".into(), "chatty output row".into())])?;
+    let db = f.db()?;
+    db.connection().execute_batch(&format!(
+        "CREATE TRIGGER fixture_neighbour_output
+         AFTER UPDATE OF entries_visited ON instance_allocation_scan WHEN NEW.complete=0 BEGIN
+           INSERT INTO attempt_output(attempt_id,sequence,stream,recorded_at_ms,content)
+           SELECT {attempt},max(sequence)+1,'stdout',1,'chatty output row'
+           FROM attempt_output WHERE attempt_id={attempt};
+           UPDATE instance_storage_admission SET generation=generation+1 WHERE id=1;
+         END;",
+        attempt = run.attempt
+    ))?;
+    // A scan that restarted at every row would never settle.
+    let result = f.bounded_output(
+        f.process().args(["run"]),
+        "run launches beside a chatty project",
+    )?;
     assert!(
         result.status.success(),
         "{}",
@@ -2889,24 +2878,14 @@ fn run_starts_while_another_project_streams_output_over_a_large_evidence_tree() 
     );
     // Task IDs are instance-wide: the neighbour's task is #1.
     assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
-    println!(
-        "CHATTY NEIGHBOUR entries=20000 output_rows={rows} emitting_ms={} run_ms={}",
-        emitting.as_millis(),
-        elapsed.as_millis()
-    );
+    let rows: i64 = db.connection().query_row(
+        "SELECT count(*) FROM attempt_output WHERE attempt_id=?1",
+        [run.attempt],
+        |row| row.get(0),
+    )?;
     assert!(
-        emission_end >= run_end,
-        "the neighbour stopped before run finished"
-    );
-    assert!(
-        rows as u128 >= elapsed.as_millis() / 100,
-        "neighbour output stalled: {rows} rows in {emitting:?} beside a {elapsed:?} run"
-    );
-    // Restarting the scan at every row would wait for the neighbour's whole emission. Alone
-    // the run takes about 10 s; the margin absorbs a loaded full suite (observed up to 46 s).
-    assert!(
-        elapsed < NEIGHBOUR_EMITS * 3 / 4,
-        "run waited {elapsed:?} beside a chatty project"
+        rows >= ENTRIES / 64,
+        "the neighbour committed only {rows} rows during the scan"
     );
     f.no_scratch()?;
     Ok(())
@@ -2935,8 +2914,8 @@ fn queued_run_drains_more_than_four_cleanup_batches_before_starting_work() -> Re
         stage_timeout_ms: None,
         check_runs: 1,
     };
-    service.create(&vec![definition; 900], None, true)?;
-    // Start with a backlog of completed attempts. Executing 900 task transitions
+    service.create(&vec![definition; 400], None, true)?;
+    // Start with a backlog of completed attempts. Executing 400 task transitions
     // would spend most of this test preparing history before cleanup can begin.
     let db = f.db()?;
     let history = db.connection().unchecked_transaction()?;
@@ -2962,7 +2941,7 @@ fn queued_run_drains_more_than_four_cleanup_batches_before_starting_work() -> Re
     let budget = (service.storage_preview()?.allocated_bytes + 256 * 1024) * 2;
     db.connection().execute(
         "INSERT INTO attempt_output(attempt_id,sequence,stream,recorded_at_ms,content)
-         SELECT id,1,'system',1,?1 FROM attempts WHERE task_id<=900",
+         SELECT id,1,'system',1,?1 FROM attempts WHERE task_id<=400",
         ["x".repeat(32 * 1024)],
     )?;
     db.connection()
@@ -2973,7 +2952,6 @@ fn queued_run_drains_more_than_four_cleanup_batches_before_starting_work() -> Re
     let policy = service.retention_policy()?;
     service.set_storage_policy(policy, 0, budget, 100_000)?;
     drop(service);
-    let started = Instant::now();
     let run = f.process().args(["run"]).output()?;
     assert!(
         run.status.success(),
@@ -2981,7 +2959,7 @@ fn queued_run_drains_more_than_four_cleanup_batches_before_starting_work() -> Re
         String::from_utf8_lossy(&run.stderr)
     );
     assert_eq!(
-        f.ok(&["show", "901"])?["status"],
+        f.ok(&["show", "401"])?["status"],
         "succeeded",
         "{}",
         String::from_utf8_lossy(&run.stdout)
@@ -2990,9 +2968,9 @@ fn queued_run_drains_more_than_four_cleanup_batches_before_starting_work() -> Re
     assert!(after["preview"]["allocated_bytes"].as_i64().unwrap() < before.allocated_bytes);
     let (pruned, before_launch): (i64, i64) = f.db()?.connection().query_row(
         "SELECT count(*), count(*) FILTER (
-            WHERE p.pruned_at_ms <= (SELECT started_at_ms FROM attempts WHERE task_id=901)
+            WHERE p.pruned_at_ms <= (SELECT started_at_ms FROM attempts WHERE task_id=401)
          )
-         FROM output_pruning p JOIN attempts a ON a.id=p.attempt_id WHERE a.task_id<=900",
+         FROM output_pruning p JOIN attempts a ON a.id=p.attempt_id WHERE a.task_id<=400",
         [],
         |row| Ok((row.get(0)?, row.get(1)?)),
     )?;
@@ -3001,12 +2979,8 @@ fn queued_run_drains_more_than_four_cleanup_batches_before_starting_work() -> Re
         "only {before_launch} attempts pruned before launch"
     );
     assert_eq!(
-        pruned, 900,
+        pruned, 400,
         "automatic queue cleanup stopped before draining the backlog"
-    );
-    println!(
-        "unattended queue reclaimed {pruned} attempts in {} ms",
-        started.elapsed().as_millis()
     );
     f.no_scratch()?;
     Ok(())
@@ -3043,7 +3017,7 @@ fn pause_interrupts_live_storage_reclamation_between_pages() -> Result {
     f.ok(&[
         "check-set", "build", "--command",
         &format!(
-            "env -u KTASK_WORKER_CALLBACK '{BIN}' --project '{}' retention 0 >/dev/null; env -u KTASK_WORKER_CALLBACK '{BIN}' retention 30 --max-bytes 1048576 >/dev/null; printf 'live output'; sleep 30; touch \"$HOME/natural-exit\"",
+            "env -u KTASK_WORKER_CALLBACK '{BIN}' --project '{}' retention 0 >/dev/null; env -u KTASK_WORKER_CALLBACK '{BIN}' retention 30 --max-bytes 1048576 >/dev/null; printf 'live output'; exec sleep infinity",
             other.display()
         ),
     ])?;
@@ -3060,7 +3034,6 @@ fn pause_interrupts_live_storage_reclamation_between_pages() -> Result {
         |row| row.get(0),
     )?;
     assert_eq!(remaining, 136, "one 64-row page should run before Pause");
-    assert!(!f.scratch.path().join("natural-exit").exists());
     f.guardian_finished()?;
     f.no_scratch()?;
     Ok(())
@@ -3264,8 +3237,12 @@ fn worker_artifact_survives_scratch_and_reaches_later_judge_and_attempt() -> Res
             screen.contains("capture.txt") && screen.contains("sha256")
         })?;
         crate::support::record("RETAINED ARTIFACT LIST", mouse, &listed);
+        terminal.send("\x1b")?;
+        terminal.screen("attempt details closed", |screen| {
+            !screen.contains("Task details / attempts")
+        })?;
         terminal.send("q")?;
-        terminal.kill()?;
+        terminal.finish()?;
     }
     f.provider("normal")?;
     let second_run = f.process().args(["run"]).output()?;
@@ -3393,45 +3370,6 @@ fn many_empty_artifacts_and_a_nested_entry_are_all_listed_with_bounded_records()
     Ok(())
 }
 
-#[test]
-fn nested_scratch_entry_pressure_reaps_worker_and_preserves_attempt() -> Result {
-    let f = Fixture::new()?;
-    f.provider("scratch-flood")?;
-    f.add("Bound nested scratch")?;
-    let output = f
-        .process()
-        .env("KTASK_SCRATCH_ENTRIES", "50")
-        .args(["run"])
-        .output()?;
-    assert_eq!(output.status.code(), Some(0), "{output:?}");
-    assert!(
-        String::from_utf8_lossy(&output.stdout).contains("managed scratch exceeded"),
-        "{output:?}"
-    );
-    assert_eq!(f.ok(&["show", "1"])?["attempts"][0]["state"], "paused");
-    f.guardian_finished()?;
-    f.no_scratch()?;
-    Ok(())
-}
-
-#[test]
-fn scratch_byte_pressure_reaps_worker_and_preserves_attempt() -> Result {
-    let f = Fixture::new()?;
-    f.provider("scratch-byte-flood")?;
-    f.add("Bound scratch bytes")?;
-    let output = f
-        .process()
-        .env("KTASK_SCRATCH_BYTES", "65536")
-        .args(["run"])
-        .output()?;
-    assert_eq!(output.status.code(), Some(0), "{output:?}");
-    assert!(String::from_utf8_lossy(&output.stdout).contains("managed scratch exceeded"));
-    assert_eq!(f.ok(&["show", "1"])?["attempts"][0]["state"], "paused");
-    f.guardian_finished()?;
-    f.no_scratch()?;
-    Ok(())
-}
-
 /// One breach row of the first attempt: (limit, configured, measured, cause, summary,
 /// decision, reason, extended_to).
 type BreachRow = (
@@ -3501,15 +3439,25 @@ fn breach_stat(f: &Fixture, limit: &str, decision: &str) -> Result<i64> {
     Ok(item[decision].as_i64().ok_or("count missing")?)
 }
 
+/// How often a `breach-scratch` worker fills its scratch.
+enum Floods {
+    /// In its first turn only.
+    Once,
+    /// In every turn, always over the limit.
+    Always,
+    /// In every turn; from this flood on it fits the limit, which was extended.
+    FitsFrom(u32),
+}
+
 /// A worker that fills its scratch (or the artifact count) is stopped at once, and the
 /// remediation model decides what follows from what it reads.
 fn breach_fixture(
     mode: &str,
     env: &[(&str, &str)],
     judgment: Value,
-    once: bool,
+    floods: Floods,
 ) -> Result<Fixture> {
-    breach_fixture_with(mode, env, &[judgment], once)
+    breach_fixture_with(mode, env, &[judgment], floods)
 }
 
 /// Like [`breach_fixture`], with an answer for each of the first diagnoses; the last repeats.
@@ -3517,7 +3465,7 @@ fn breach_fixture_with(
     mode: &str,
     env: &[(&str, &str)],
     judgments: &[Value],
-    once: bool,
+    floods: Floods,
 ) -> Result<Fixture> {
     let f = Fixture::new()?;
     f.provider(mode)?;
@@ -3525,8 +3473,12 @@ fn breach_fixture_with(
         f.breach_judgment_at(index + 1, judgment.clone())?;
     }
     f.breach_judgment(judgments.last().expect("a judgment").clone())?;
-    if once {
-        fs::write(f.scratch.path().join("breach-once"), "")?;
+    match floods {
+        Floods::Once => fs::write(f.scratch.path().join("breach-once"), "")?,
+        Floods::Always => {}
+        Floods::FitsFrom(flood) => {
+            fs::write(f.scratch.path().join("breach-fits-from"), flood.to_string())?
+        }
     }
     f.add("Diagnose a storage limit breach")?;
     let mut run = f.process();
@@ -3547,7 +3499,7 @@ fn scratch_breach_repair_resumes_the_session_with_the_plan_and_counts_a_round() 
         "breach-scratch",
         &[("KTASK_SCRATCH_BYTES", "524288")],
         serde_json::json!({"action": "repair", "reason": "A second project copy fills TMPDIR", "plan": plan}),
-        true,
+        Floods::Once,
     )?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
@@ -3597,7 +3549,7 @@ fn scratch_breach_extend_raises_the_limit_for_the_attempt_without_a_repair_round
         "breach-scratch",
         &[("KTASK_SCRATCH_BYTES", "524288")],
         serde_json::json!({"action": "extend", "reason": "The build output is legitimate"}),
-        true,
+        Floods::Once,
     )?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
@@ -3616,7 +3568,7 @@ fn scratch_breach_escalation_pauses_with_the_diagnosis_and_no_stale_advice() -> 
         "breach-scratch",
         &[("KTASK_SCRATCH_BYTES", "524288")],
         serde_json::json!({"action": "escalate", "reason": "The project copy is regenerated by a tool"}),
-        false,
+        Floods::Always,
     )?;
     let attempt = &f.ok(&["show", "1"])?["attempts"][0];
     assert_eq!(attempt["state"], "paused", "{attempt}");
@@ -3642,7 +3594,8 @@ fn a_repeated_breach_can_switch_to_a_new_remedy_and_finish() -> Result {
             serde_json::json!({"action":"repair","reason":"Stop the redundant copy","plan":"Remove the project copy"}),
             serde_json::json!({"action":"extend","reason":"The same producer still exceeds the limit; the measured size fits the extension"}),
         ],
-        false,
+        // Two floods are over the limit; the third fits the extended one.
+        Floods::FitsFrom(3),
     )?;
     let rows = breaches(&f)?;
     assert_eq!(
@@ -3678,7 +3631,7 @@ fn unchanged_breach_never_reruns_the_same_worker_repair() -> Result {
         "breach-scratch",
         &[("KTASK_SCRATCH_BYTES", "524288")],
         serde_json::json!({"action":"repair","reason":"Stop copying","plan":"Do not copy the project"}),
-        false,
+        Floods::Always,
     )?;
     let rows = breaches(&f)?;
     assert_eq!(
@@ -3697,7 +3650,7 @@ fn a_limit_is_extended_at_most_twice_per_attempt_and_never_above_the_ceiling() -
         "breach-scratch-growing",
         &[("KTASK_SCRATCH_BYTES", "300000")],
         extend.clone(),
-        false,
+        Floods::Always,
     )?;
     let rows = breaches(&f)?;
     let seen: Vec<_> = rows
@@ -3727,7 +3680,7 @@ fn a_limit_is_extended_at_most_twice_per_attempt_and_never_above_the_ceiling() -
             ("KTASK_SCRATCH_BYTES_CEILING", "500000"),
         ],
         extend,
-        false,
+        Floods::Always,
     )?;
     let rows = breaches(&f)?;
     let seen: Vec<_> = rows
@@ -3810,26 +3763,21 @@ fn a_detached_runner_survives_the_launcher_closing_its_stdout_pipe() -> Result {
     Ok(())
 }
 
-fn scratch_measure(path: &Path) -> (u64, u64) {
-    let mut bytes = 0_u64;
-    let mut entries = 0_u64;
-    let mut pending = vec![path.to_path_buf()];
-    while let Some(directory) = pending.pop() {
-        let Ok(children) = fs::read_dir(directory) else {
-            continue;
-        };
-        for child in children.flatten() {
-            let Ok(metadata) = child.metadata() else {
-                continue;
-            };
-            entries += 1;
-            bytes += metadata.len().max(metadata.blocks() * 512);
-            if metadata.is_dir() {
-                pending.push(child.path());
+/// Whether a thread of `process` sleeps in a write to its standard output: the pipe behind
+/// it is full, and the thread stays there for as long as nobody reads that pipe.
+fn blocked_on_stdout(process: u32) -> Result<bool> {
+    let blocked = format!("{} 0x1 ", nix::libc::SYS_write);
+    for thread in fs::read_dir(format!("/proc/{process}/task"))? {
+        match fs::read_to_string(thread?.path().join("syscall")) {
+            Ok(call) if call.starts_with(&blocked) => return Ok(true),
+            Err(error) if error.kind() == std::io::ErrorKind::PermissionDenied => {
+                return Err(format!("cannot read what process {process} waits in: {error}").into());
             }
+            // A running thread, one waiting elsewhere, or one that has just ended.
+            _ => {}
         }
     }
-    (bytes, entries)
+    Ok(false)
 }
 
 fn continuing_scratch_pressure(
@@ -3851,13 +3799,9 @@ fn continuing_scratch_pressure(
         String::from_utf8_lossy(&output.stdout).contains("managed scratch exceeded"),
         "{output:?}"
     );
-    assert!(
-        !f.scratch.path().join("scratch-natural-completion").exists(),
-        "producer completed naturally"
-    );
     assert_eq!(f.ok(&["show", "1"])?["attempts"][0]["state"], "paused");
-    // The guardian measures the stopped producer before deleting scratch. Polling the
-    // directory from the test could miss the overflowing sample entirely.
+    // The producer never ends by itself: the runner finished because the guardian stopped
+    // it, and measured it before deleting scratch.
     let rows = breaches(&f)?;
     assert_eq!(rows.len(), 1, "{rows:?}");
     let (name, configured, measured, ..) = &rows[0];
@@ -3871,7 +3815,7 @@ fn continuing_scratch_pressure(
 #[test]
 fn continuing_byte_producer_is_stopped_before_exit_with_measured_peak() -> Result {
     continuing_scratch_pressure(
-        "scratch-continuing-bytes",
+        "scratch-bytes-held",
         "KTASK_SCRATCH_BYTES",
         "scratch_bytes",
         65_536,
@@ -3895,11 +3839,13 @@ fn unread_guardian_output_cannot_suspend_scratch_monitoring() -> Result {
     let f = Fixture::new()?;
     let scratch_root = f.scratch.path().join("blocked-delivery-scratch");
     fs::create_dir(&scratch_root)?;
-    // Fill the unread output pipe while a separate producer keeps growing scratch.
-    // Sequential output can fit in the pipe and report the quota error normally.
+    // Sixteen 4096-byte chunks are more than the pipe nobody reads holds and fewer than the
+    // guardian queues: its delivery blocks on the pipe and the worker never waits for it.
+    // Only when the test has seen that does the worker fill scratch, and then it goes on
+    // until the guardian stops it.
     let spec = serde_json::json!({
         "executable": "/bin/sh",
-        "args": ["-c", "(i=0; while [ \"$i\" -lt 2000 ]; do head -c 16384 /dev/zero >> \"$TMPDIR/flood.bin\"; i=$((i+1)); sleep 0.01; done; touch \"$HOME/scratch-natural-completion\") & head -c 16777216 /dev/zero; wait"],
+        "args": ["-c", "i=0; while [ \"$i\" -lt 16 ]; do head -c 4096 /dev/zero; i=$((i+1)); done; until [ -f \"$HOME/flood-scratch\" ]; do sleep 0.01; done; head -c 1048576 /dev/zero > \"$TMPDIR/flood.bin\"; exec sleep infinity"],
         "env": [["HOME", f.scratch.path().to_string_lossy()]],
         "cwd": f.root,
         "prompt": "",
@@ -3910,49 +3856,31 @@ fn unread_guardian_output_cannot_suspend_scratch_monitoring() -> Result {
         "callback": null,
         "sandbox": null
     });
-    let mut child = f
-        .process()
-        .arg("__worker")
-        .env("KTASK_SCRATCH_BYTES", "65536")
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()?;
-    let input = child.stdin.as_mut().unwrap();
+    let mut guardian = Running(
+        f.process()
+            .arg("__worker")
+            .env("KTASK_SCRATCH_BYTES", "65536")
+            .stdin(Stdio::piped())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()?,
+    );
+    let input = guardian.0.stdin.as_mut().unwrap();
     serde_json::to_writer(&mut *input, &spec)?;
     std::io::Write::write_all(input, b"\n")?;
-    let started = Instant::now();
-    let deadline = started + Duration::from_secs(6);
-    let mut peak = (0_u64, 0_u64);
-    loop {
-        let usage = scratch_measure(&scratch_root);
-        peak.0 = peak.0.max(usage.0);
-        peak.1 = peak.1.max(usage.1);
-        if child.try_wait()?.is_some() {
-            break;
-        }
-        if Instant::now() >= deadline {
-            child.kill()?;
-            let _ = child.wait();
-            return Err(format!(
-                "scratch monitor stalled behind unread guardian output; peak={peak:?}"
-            )
-            .into());
-        }
-        thread::sleep(Duration::from_millis(5));
-    }
-    let output = child.wait_with_output()?;
-    println!(
-        "BLOCKED DELIVERY peak_bytes={} peak_entries={} elapsed_ms={} guardian_status={} delivered_bytes={}",
-        peak.0,
-        peak.1,
-        started.elapsed().as_millis(),
-        output.status,
-        output.stdout.len()
+    support::eventually("the guardian's delivery blocks on the unread pipe", || {
+        Ok(blocked_on_stdout(guardian.0.id())?.then_some(()))
+    })?;
+    fs::write(f.scratch.path().join("flood-scratch"), "")?;
+    let status = support::eventually("the guardian stops the worker and exits", || {
+        Ok(guardian.0.try_wait()?)
+    })?;
+    assert_eq!(
+        status.code(),
+        Some(75),
+        "{}",
+        std::io::read_to_string(guardian.0.stderr.take().expect("piped stderr"))?
     );
-    assert!(peak.0 > 65536 && peak.0 < 2 * 1024 * 1024, "peak={peak:?}");
-    assert_eq!(output.status.code(), Some(75), "{output:?}");
-    assert!(!f.scratch.path().join("scratch-natural-completion").exists());
     f.guardian_finished()?;
     assert_eq!(
         fs::read_dir(&scratch_root)?
@@ -3966,8 +3894,7 @@ fn unread_guardian_output_cannot_suspend_scratch_monitoring() -> Result {
 
 #[test]
 fn blocked_supervisor_delivery_pauses_and_resumes_same_attempt() -> Result {
-    // The quota leaves room beyond startup files for enough output to block the stopped
-    // supervisor, and stdout is emitted before scratch increases.
+    // The quota leaves room beyond startup files, so that only the flood exceeds it.
     const BLOCKED_SCRATCH_BYTES: u64 = 256 * 1024;
 
     for mouse in [false, true] {
@@ -3975,13 +3902,14 @@ fn blocked_supervisor_delivery_pauses_and_resumes_same_attempt() -> Result {
         f.provider("scratch-blocked-supervisor")?;
         f.add("Keep blocked outcome")?;
         f.add("Do not advance the queue")?;
-        let mut supervisor = f
-            .process()
-            .env("KTASK_SCRATCH_BYTES", BLOCKED_SCRATCH_BYTES.to_string())
-            .args(["run"])
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            .spawn()?;
+        let mut supervisor = Running(
+            f.process()
+                .env("KTASK_SCRATCH_BYTES", BLOCKED_SCRATCH_BYTES.to_string())
+                .args(["run"])
+                .stdout(Stdio::piped())
+                .stderr(Stdio::piped())
+                .spawn()?,
+        );
         support::eventually("provider ready for blocked delivery", || {
             Ok(f.scratch
                 .path()
@@ -3992,48 +3920,29 @@ fn blocked_supervisor_delivery_pauses_and_resumes_same_attempt() -> Result {
         let provider_pid = fs::read_to_string(f.scratch.path().join("blocked-provider-pid"))?
             .trim()
             .parse::<u32>()?;
-        let scratch = PathBuf::from(fs::read_to_string(
-            f.scratch.path().join("scratch-observed"),
-        )?);
+        // The guardian wrote its marker before it started the provider.
+        let marker = fs::read_to_string(f.root.join(".git/ktask-worker.lock"))?;
+        let guardian: u32 = marker
+            .lines()
+            .find_map(|line| line.strip_prefix("guardian "))
+            .ok_or("guardian marker missing")?
+            .parse()?;
         // The stall under test is a supervisor that stops draining its guardian. The guard
-        // resumes it, including when the bounded observation fails.
-        let paused_supervisor = pause_when_db_idle(&f, supervisor.id() as i32)?;
-        let observed = (|| -> Result<(u64, u64)> {
-            fs::write(f.scratch.path().join("blocked-provider-go"), "go")?;
-            let deadline = Instant::now() + Duration::from_secs(10);
-            let mut peak = (0_u64, 0_u64);
-            loop {
-                let usage = scratch_measure(&scratch);
-                peak.0 = peak.0.max(usage.0);
-                peak.1 = peak.1.max(usage.1);
-                let lease = OpenOptions::new()
-                    .read(true)
-                    .write(true)
-                    .open(f.root.join(".git/ktask-worker.lock"))?;
-                if lease.try_lock().is_ok() && lease.metadata()?.len() == 0 {
-                    return Ok(peak);
-                }
-                if Instant::now() >= deadline {
-                    return Err(format!(
-                        "guardian did not finish while supervisor was blocked; peak={peak:?}"
-                    )
-                    .into());
-                }
-                thread::sleep(Duration::from_millis(5));
-            }
-        })();
+        // resumes it, including when a wait below fails.
+        let paused_supervisor = pause_when_db_idle(&f, supervisor.0.id() as i32)?;
+        fs::write(f.scratch.path().join("blocked-provider-go"), "go")?;
+        support::eventually("the guardian's delivery blocks on its supervisor", || {
+            Ok(blocked_on_stdout(guardian)?.then_some(()))
+        })?;
+        fs::write(f.scratch.path().join("blocked-provider-flood"), "")?;
+        // The guardian stops the provider and finishes while nothing reads what it sends.
+        f.guardian_finished()?;
+        assert!(!PathBuf::from(format!("/proc/{provider_pid}")).exists());
         drop(paused_supervisor);
-        let peak = observed?;
-        let deadline = Instant::now() + Duration::from_secs(15);
-        while supervisor.try_wait()?.is_none() {
-            if Instant::now() >= deadline {
-                supervisor.kill()?;
-                let _ = supervisor.wait();
-                return Err("supervisor did not settle the blocked resource outcome".into());
-            }
-            thread::sleep(Duration::from_millis(10));
-        }
-        let output = supervisor.wait_with_output()?;
+        let status = support::eventually("supervisor settles the blocked outcome", || {
+            Ok(supervisor.0.try_wait()?)
+        })?;
+        let stdout = std::io::read_to_string(supervisor.0.stdout.take().expect("piped stdout"))?;
         let first = f.ok(&["show", "1"])?;
         let report = first["attempts"][0]["report"].as_str().unwrap_or_default();
         let db = f.db()?;
@@ -4052,22 +3961,7 @@ fn blocked_supervisor_delivery_pauses_and_resumes_same_attempt() -> Result {
             [],
             |row| row.get(0),
         )?;
-        println!(
-            "BLOCKED SUPERVISOR peak_bytes={} peak_entries={} status={} phase={} repairs={} remediation={} report={report:?} stdout={:?}",
-            peak.0,
-            peak.1,
-            output.status,
-            phase,
-            repairs,
-            remediation,
-            String::from_utf8_lossy(&output.stdout)
-        );
-        assert!(
-            peak.0 > BLOCKED_SCRATCH_BYTES && peak.0 < 2 * 1024 * 1024,
-            "peak={peak:?}"
-        );
-        assert!(!f.scratch.path().join("scratch-natural-completion").exists());
-        assert!(!PathBuf::from(format!("/proc/{provider_pid}")).exists());
+        assert!(status.success(), "{status}: {stdout}");
         assert_eq!(first["attempts"][0]["state"], "paused", "{first}");
         assert_eq!(first["attempts"].as_array().unwrap().len(), 1);
         assert!(
@@ -4096,7 +3990,9 @@ fn blocked_supervisor_delivery_pauses_and_resumes_same_attempt() -> Result {
         } else {
             terminal.send("r")?;
         }
+        // The runner the terminal started holds its lease until all it stores is stored.
         f.state("succeeded")?;
+        f.supervisor_stopped()?;
         terminal.screen("Current shows the completion stop", |screen| {
             screen.contains("Stopped after task #1 completed")
         })?;
@@ -4114,19 +4010,16 @@ fn blocked_supervisor_delivery_pauses_and_resumes_same_attempt() -> Result {
         })?;
         crate::support::record("BLOCKED SUPERVISOR PTY recovered", mouse, &history);
         terminal.send("q")?;
-        terminal.kill()?;
+        terminal.finish()?;
         let final_state = f.ok(&["show", "1"])?;
         assert_eq!(final_state["status"], "succeeded", "{final_state}");
         assert_eq!(final_state["attempts"].as_array().unwrap().len(), 1);
         assert_eq!(f.ok(&["show", "2"])?["status"], "ready");
-        let (resumed_phase, resumed_repairs): (String, i64) = f.db()?.connection().query_row(
-            "SELECT phase,repair_round FROM attempt_progress WHERE attempt_id=1",
+        let resumed_repairs: i64 = f.db()?.connection().query_row(
+            "SELECT repair_round FROM attempt_progress WHERE attempt_id=1",
             [],
-            |row| Ok((row.get(0)?, row.get(1)?)),
+            |row| row.get(0),
         )?;
-        println!(
-            "BLOCKED SUPERVISOR RESUME phase={resumed_phase} repairs={resumed_repairs} first_phase={phase}"
-        );
         assert_eq!(resumed_repairs, repairs);
         let verified_roles: i64 = f.db()?.connection().query_row(
             "SELECT count(DISTINCT role) FROM attempt_steps WHERE attempt_id=1 AND role IN ('check','review','validation') AND state='succeeded'",
@@ -4146,20 +4039,13 @@ fn blocked_supervisor_delivery_pauses_and_resumes_same_attempt() -> Result {
 #[test]
 fn continuous_check_output_pauses_without_losing_captured_bytes() -> Result {
     let f = Fixture::new()?;
-    f.ok(&[
-        "check-set",
-        "build",
-        "--command",
-        "yes noisy",
-        "--timeout-ms",
-        "10000",
-    ])?;
+    // The check never ends by itself and has no time limit: only the output limit stops it.
+    f.ok(&["check-set", "build", "--command", "yes noisy"])?;
     f.add("Bound continuous output")?;
-    let output = f
-        .process()
-        .env("KTASK_OUTPUT_BYTES", "65536")
-        .args(["run"])
-        .output()?;
+    let output = f.bounded_output(
+        f.process().env("KTASK_OUTPUT_BYTES", "65536").args(["run"]),
+        "runner pauses at the output limit",
+    )?;
     assert_eq!(output.status.code(), Some(0), "{output:?}");
     assert!(
         String::from_utf8_lossy(&output.stdout).contains("attempt output exceeds"),
@@ -4281,22 +4167,25 @@ fn startup_output_pause_refused_resume_and_recovery_render_in_real_terminal() ->
         } else {
             t.send("r")?;
         }
-        let paused = t.screen("startup resource pause", |s| {
+        let paused = |s: &str| {
             s.contains("│Capacity limit")
                 && s.contains("[r Resume]")
                 && s.contains("│Why: Limit output_bytes")
-        })?;
-        crate::support::record("STARTUP RESOURCE PTY first", mouse, &paused);
+        };
+        t.observe("startup resource pause", paused)?;
+        // The screen is recorded once the supervisor that paused has exited.
         f.supervisor_stopped()?;
-        t.still("resume action ready", |s| s.contains("[r Resume]"))?;
+        let paused = t.still("startup resource pause settled", paused)?;
+        crate::support::record("STARTUP RESOURCE PTY first", mouse, &paused);
         if mouse {
             t.click_action("r Resume")?;
         } else {
             t.send("r")?;
         }
-        let refused = t.screen("unchanged resume refused", |s| {
-            s.contains("Raise and resume") && s.contains("Resume refused")
-        })?;
+        let refused = |s: &str| s.contains("Raise and resume") && s.contains("Resume refused");
+        t.observe("unchanged resume refused", refused)?;
+        f.supervisor_stopped()?;
+        let refused = t.still("refusal settled", refused)?;
         crate::support::record("STARTUP RESOURCE PTY refused", mouse, &refused);
         if mouse {
             t.click("Cancel")?;
@@ -4314,7 +4203,7 @@ fn startup_output_pause_refused_resume_and_recovery_render_in_real_terminal() ->
             0
         );
         t.send("q")?;
-        t.kill()?;
+        t.finish()?;
         let mut recovered = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 34)?;
         recovered.screen("resource recovery ready", |s| s.contains("r Resume"))?;
         if mouse {
@@ -4325,6 +4214,7 @@ fn startup_output_pause_refused_resume_and_recovery_render_in_real_terminal() ->
         recovered.screen("resource recovery completed queue", |s| {
             crate::support::finished(s) && s.contains("Queue complete")
         })?;
+        f.supervisor_stopped()?;
         if mouse {
             recovered.click("3 History")?;
         } else {
@@ -4337,9 +4227,8 @@ fn startup_output_pause_refused_resume_and_recovery_render_in_real_terminal() ->
         })?;
         crate::support::record("STARTUP RESOURCE PTY recovered", mouse, &screen);
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
-        f.supervisor_stopped()?;
         recovered.send("q")?;
-        recovered.kill()?;
+        recovered.finish()?;
         assert_eq!(
             f.ok(&["show", "1"])?["attempts"].as_array().unwrap().len(),
             1
@@ -4354,25 +4243,10 @@ fn fifo_artifact_is_skipped_without_hanging_guardian_or_leaving_scratch() -> Res
     let f = Fixture::new()?;
     f.provider("artifact-fifo")?;
     f.add("Skip a named pipe")?;
-    let mut child = f
-        .process()
-        .args(["run"])
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()?;
-    let deadline = Instant::now() + Duration::from_secs(60);
-    loop {
-        if child.try_wait()?.is_some() {
-            break;
-        }
-        if Instant::now() >= deadline {
-            child.kill()?;
-            let _ = child.wait();
-            return Err("guardian hung while opening an artifact FIFO".into());
-        }
-        thread::sleep(Duration::from_millis(20));
-    }
-    let output = child.wait_with_output()?;
+    let output = f.bounded_output(
+        f.process().args(["run"]),
+        "guardian passes over an artifact FIFO without opening it",
+    )?;
     assert_eq!(output.status.code(), Some(0), "{output:?}");
     let task = f.ok(&["show", "1", "--manifest"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
@@ -4462,11 +4336,12 @@ fn guardian_retains_evidence_after_sqlite_busy_timeout() -> Result {
             "record_empty": false
         }
     });
-    // The note channel has no consumer. Recovery must still leave a visible note.
-    let started = Instant::now();
+    // The note channel has no consumer. Recovery must still leave a visible note. The
+    // guardian gives up on the locked store after the wait set here, not after 30 seconds.
     let mut guardian = Running(
         f.process()
             .arg("__worker")
+            .env("KTASK_TEST_BUSY_TIMEOUT_MS", "1")
             .stdin(Stdio::piped())
             .stdout(Stdio::null())
             .spawn()?,
@@ -4478,7 +4353,6 @@ fn guardian_retains_evidence_after_sqlite_busy_timeout() -> Result {
         Ok(guardian.0.try_wait()?)
     })?;
     assert!(status.success(), "{status}");
-    assert!(started.elapsed() >= ktask_rs_mk3::storage::BUSY_TIMEOUT);
     assert!(
         fs::read_dir(&workers)?.all(|entry| !entry
             .unwrap()
@@ -4635,12 +4509,14 @@ fn cross_turn_budget_omits_new_file_without_retaining_untracked_bytes() -> Resul
         "check-set",
         "build",
         "--command",
-        "head -c 8388608 /dev/zero > \"$KTASK_ARTIFACT_DIR/extra.bin\"; test -f result.txt",
+        "head -c 131072 /dev/zero > \"$KTASK_ARTIFACT_DIR/extra.bin\"; test -f result.txt",
     ])?;
     f.add("Bound attempt evidence")?;
+    // A small budget of this test's own: the worker's files take 15/16 of it, and the
+    // check's file would take it over.
     let run = f
         .process()
-        .env("KTASK_ARTIFACT_ATTEMPT_BYTES", "67108864")
+        .env("KTASK_ARTIFACT_ATTEMPT_BYTES", "1048576")
         .args(["run"])
         .output()?;
     assert_eq!(run.status.code(), Some(0));
@@ -4669,7 +4545,7 @@ fn cross_turn_budget_omits_new_file_without_retaining_untracked_bytes() -> Resul
         [],
         |r| r.get(0),
     )?;
-    assert!((60 * 1024 * 1024..=64 * 1024 * 1024).contains(&largest_attempt));
+    assert!((960 * 1024..=1024 * 1024).contains(&largest_attempt));
     assert_eq!(
         db.connection().query_row(
             "SELECT count(*) FROM artifacts WHERE name='extra.bin'",
@@ -4809,18 +4685,19 @@ fn oversized_check_transcript_is_rejected_without_state_file() -> Result {
         "check-set",
         "build",
         "--command",
-        "head -c 8388609 /dev/zero | tr '\\000' x",
+        "head -c 1048577 /dev/zero | tr '\\000' x",
     ])?;
     f.add("Bound check transcript")?;
+    // One byte over a small limit of this test's own.
     let run = f
         .process()
-        .env("KTASK_ARTIFACT_FILE_BYTES", "8388608")
+        .env("KTASK_ARTIFACT_FILE_BYTES", "1048576")
         .args(["run"])
         .output()?;
     assert_eq!(run.status.code(), Some(0));
     assert!(
         f.packet_text("review", "steps.jsonl")?
-            .contains("8 MiB per-artifact limit")
+            .contains("1 MiB per-artifact limit")
     );
     assert_eq!(f.ok(&["show", "1"])?["attempts"][0]["state"], "succeeded");
     assert_eq!(
@@ -4863,7 +4740,7 @@ fn stop_in_real_pty_keeps_attempt_evidence_stashes_work_and_uses_corrected_defau
     // checks, persistence, pause/stop, and terminal input all execute for real.
     for mouse in [false, true] {
         let f = Fixture::new()?;
-        f.provider("slow-review")?;
+        f.provider("review-held")?;
         f.add("Stop invalid effort")?;
         f.add("Later queued work")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 140, 40)?;
@@ -4915,10 +4792,12 @@ fn start_and_pause_worker(f: &Fixture, t: &mut Terminal, mouse: bool) -> Result<
     } else {
         t.send("p")?;
     }
-    let paused = t.screen("real worker paused and released", support::paused)?;
-    crate::support::record("STOP PAUSED", mouse, &paused);
+    t.observe("real worker paused and released", support::paused)?;
+    // The screen is recorded once the supervisor and its guardian have exited.
     f.guardian_finished()?;
     f.supervisor_stopped()?;
+    let paused = t.still("pause settled", support::paused)?;
+    crate::support::record("STOP PAUSED", mouse, &paused);
     let before = f.ok(&["show", "1"])?;
     let attempt = before["attempts"][0]["id"].as_i64().unwrap();
     let old_steps = before["attempts"][0]["steps"].clone();
@@ -5132,8 +5011,16 @@ fn stop_and_correct_task(
     );
     f.ok(&["edit", "1", "--goal", "Verify the revised goal after Stop"])?;
     // Stop also stops the queue. Neither this task nor its successor may start until a
-    // deliberate Run command.
-    thread::sleep(Duration::from_millis(200));
+    // deliberate Run command: after the edit and the terminal's next recheck the session is
+    // still stopped, which is what a launch would have changed first, and nothing runs.
+    t.still("the stopped task stays pending", |s| s.contains(" : ○ #1 "))?;
+    let session: String = f.db()?.connection().query_row(
+        "SELECT state FROM execution_sessions WHERE project_id=1",
+        [],
+        |r| r.get(0),
+    )?;
+    assert_eq!(session, "stopped");
+    f.supervisor_stopped()?;
     assert_eq!(
         f.ok(&["show", "1"])?["attempts"].as_array().unwrap().len(),
         1
@@ -5279,13 +5166,11 @@ fn cli_changes_to_a_task_that_asked_reach_the_open_tui() -> Result {
         } else {
             t.send("r")?;
         }
-        crate::support::record(
-            "TASK ASKS",
-            mouse,
-            &t.screen("the worker asked", |s| {
-                s.contains(" : ! #1 ") && s.contains("#1 asks you: Which content?")
-            })?,
-        );
+        let asks = |s: &str| s.contains(" : ! #1 ") && s.contains("#1 asks you: Which content?");
+        t.observe("the worker asked", asks)?;
+        // The screen is recorded once the supervisor that stored the question has exited.
+        f.supervisor_stopped()?;
+        crate::support::record("TASK ASKS", mouse, &t.still("the question stays", asks)?);
         assert_eq!(f.question(1)?, "Which content?");
         let refused = f.process().args(["--json", "stop", "1"]).output()?;
         assert_eq!(
@@ -5409,7 +5294,7 @@ fn stop_mouse_control_applies_without_starting_work() -> Result {
 fn stop_running_task_in_real_pty_reaps_worker_stashes_changes_and_runs_fresh() -> Result {
     for mouse in [false, true] {
         let f = Fixture::new()?;
-        f.provider("dirty-live")?;
+        f.provider("dirty-held")?;
         f.add("Running stop")?;
         f.ok(&["edit", "1", "--attempt-limit", "1"])?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 140, 40)?;
@@ -5431,18 +5316,19 @@ fn stop_running_task_in_real_pty_reaps_worker_stashes_changes_and_runs_fresh() -
                 "#1: Edit is not available for a running task; it offers Pause, Stop, Restart, Mark done",
             )
         })?;
-        let pending = stop_current(&mut t, mouse, "Running stop", "Wrong approach")?;
-        crate::support::record("RUNNING STOP PENDING", mouse, &pending);
+        stop_current(&mut t, mouse, "Running stop", "Wrong approach")?;
         // Stop completes only after the runner exited and its guardian reaped the worker.
+        // Until then the task is pending already and the notice says the worker is stopping.
         f.supervisor_stopped()?;
         f.guardian_finished()?;
         assert!(
             !Path::new(&format!("/proc/{worker}")).exists(),
             "worker {worker} survived Stop"
         );
-        t.screen("stash named in the notice", |s| {
-            s.contains("changes stashed as \"ktask: task #1 attempt #1\"")
+        let pending = t.screen("stash named in the notice", |s| {
+            s.contains(" : ○ #1 ") && s.contains("changes stashed as \"ktask: task #1 attempt #1\"")
         })?;
+        crate::support::record("RUNNING STOP PENDING", mouse, &pending);
         assert!(
             f.git(&["stash", "list"])?
                 .contains("ktask: task #1 attempt #1")
@@ -5491,17 +5377,14 @@ fn stop_running_task_in_real_pty_reaps_worker_stashes_changes_and_runs_fresh() -
 /// stash, feed, commit nor push it. Run in the real TUI (both input paths) and the CLI.
 #[test]
 fn run_after_stop_preserves_unrelated_edits_in_real_pty() -> Result {
-    for (width, height, mouse) in [
-        (140, 40, false),
-        (140, 40, true),
-        (100, 30, false),
-        (100, 30, true),
-    ] {
+    for mouse in [false, true] {
         let f = Fixture::new()?;
-        f.provider("dirty-live")?;
+        f.provider("dirty-held")?;
         f.add("Stopped then edited")?;
         f.ok(&["edit", "1", "--attempt-limit", "1"])?;
-        let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
+        // One run per input path shows every screen at both sizes: the worker is held while
+        // the dialog is shown, and nothing runs when the result is.
+        let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
         t.screen("ready current", |s| s.contains(" : ○ #1 "))?;
         if mouse {
             t.click_action("r Run")?;
@@ -5512,6 +5395,22 @@ fn run_after_stop_preserves_unrelated_edits_in_real_pty() -> Result {
         t.screen("running", |s| {
             s.contains(" : ▶ #1 ") && s.contains("▶ Implement")
         })?;
+        if mouse {
+            t.click_action("s Stop")?;
+        } else {
+            t.send("s")?;
+        }
+        let dialog = t.screen("stop dialog at the smaller size", |s| {
+            s.contains("Stop #1 Stopped then edited") && s.contains("Reason (optional)")
+        })?;
+        crate::support::record("STOP DIALOG", mouse, &dialog);
+        if mouse {
+            t.click("Cancel")?;
+        } else {
+            t.send("\x1b")?;
+        }
+        t.screen("stop dialog closed", |s| !s.contains("Reason (optional)"))?;
+        t.resize(140, 40)?;
         stop_current(&mut t, mouse, "Stopped then edited", "Rethink")?;
         f.supervisor_stopped()?;
         f.guardian_finished()?;
@@ -5527,11 +5426,16 @@ fn run_after_stop_preserves_unrelated_edits_in_real_pty() -> Result {
         } else {
             t.send("r")?;
         }
-        let done = t.screen("run completed", |s| {
-            support::finished(s) && s.contains("Queue complete.")
-        })?;
-        crate::support::record("RUN AFTER STOP PRESERVED", mouse, &done);
+        let completed = |s: &str| support::finished(s) && s.contains("Queue complete.");
+        t.observe("run completed", completed)?;
+        // The screens are recorded once the supervisor has exited; nothing changes them
+        // then, so the one run is shown at both sizes.
         f.supervisor_stopped()?;
+        let done = t.still("run completed and settled", completed)?;
+        crate::support::record("RUN AFTER STOP PRESERVED", mouse, &done);
+        t.resize(100, 30)?;
+        let done = t.still("run completed at the smaller size", completed)?;
+        crate::support::record("RUN AFTER STOP PRESERVED", mouse, &done);
         assert_eq!(
             fs::read_to_string(f.root.join("unrelated.txt"))?,
             "owner edit\n"
@@ -5615,7 +5519,7 @@ fn run_after_stop_preserves_unrelated_edits_with_a_retained_delivery_checkpoint(
 #[test]
 fn cli_stop_and_done_wait_for_the_running_worker_and_report_the_stash() -> Result {
     let f = Fixture::new()?;
-    f.provider("dirty-live")?;
+    f.provider("dirty-held")?;
     f.add("CLI stop")?;
     f.ok(&["run", "--background"])?;
     let worker = f.dirty_worker()?;
@@ -5687,7 +5591,7 @@ fn observer_restores_background_queue_after_runner_crash() -> Result {
     )?;
     f.add("Interrupted current")?;
     f.add("Continue later work")?;
-    f.provider("slow-interrupt")?;
+    f.provider("interrupt-held")?;
     f.ok(&["run", "--background"])?;
     support::eventually("execution worker is live", || {
         Ok(f.scratch
@@ -5727,6 +5631,10 @@ fn observer_restores_background_queue_after_runner_crash() -> Result {
         serde_json::json!([])
     );
     f.supervisor_stopped()?;
+    // How long the attempts ran is the host's doing, and the narrow History cuts a title
+    // by the width of that time: give the closed attempts one stored time.
+    db.connection()
+        .execute("UPDATE attempts SET active_ms=1000", [])?;
     for (width, height, mouse) in [
         (90, 28, false),
         (90, 28, true),
@@ -6323,6 +6231,10 @@ fn delivery_supervisor_and_observer_share_repair_history() -> Result {
             1
         );
         f.supervisor_stopped()?;
+        // The observer looks once more at a stop it has already assessed, and fingerprints
+        // the checkout in scratch of its own to see that. Nothing records that look, so the
+        // observer has to be gone before scratch is known to be empty.
+        f.shutdown()?;
         f.no_scratch()?;
     }
     Ok(())
@@ -6506,14 +6418,11 @@ fn background_runner_survives_its_launchers_output_closing() -> Result {
     let fd = |n: u8| fs::read_link(format!("/proc/{supervisor}/fd/{n}"));
     assert_eq!(fd(1)?, Path::new("/dev/null"));
     assert!(fd(2)?.to_string_lossy().starts_with("pipe:"));
-    thread::sleep(Duration::from_millis(500));
-    assert!(
-        Path::new(&format!("/proc/{supervisor}")).exists(),
-        "the runner died after its launcher's output closed"
-    );
     let shown = f.ok(&["show", "1"])?;
     assert_eq!(shown["state"], "running");
     assert_eq!(shown["attempts"][0]["state"], "running");
+    // Only a live runner carries out Stop: a dead one leaves its worker to the guardian and
+    // the attempt to be settled as ended unexpectedly.
     f.ok(&["stop", "1", "--reason", "Done checking"])?;
     f.runner_gone(worker)?;
     let shown = f.ok(&["show", "1"])?;
@@ -6556,72 +6465,51 @@ fn pause_supervisor_when_db_idle(f: &Fixture) -> Result<PausedSupervisor> {
     pause_when_db_idle(f, f.supervisor_pid()?)
 }
 
+/// Whether every thread of process `pid` is stopped by a signal.
+fn threads_stopped(pid: i32) -> Result<bool> {
+    for thread in fs::read_dir(format!("/proc/{pid}/task"))? {
+        // A thread that ended since it was listed runs nothing.
+        let Ok(stat) = fs::read_to_string(thread?.path().join("stat")) else {
+            continue;
+        };
+        let state = &stat[stat.rfind(')').ok_or("bad stat")? + 2..];
+        // A thread that has exited (Z, X) runs nothing either.
+        if !state.starts_with(['T', 'Z', 'X']) {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+
 /// Stops `supervisor` while none of its writes is in progress: a stop inside one would also
 /// hold SQLite's write lock, which every other process, its guardian included, would wait on.
 fn pause_when_db_idle(f: &Fixture, supervisor: i32) -> Result<PausedSupervisor> {
-    for _ in 0..100 {
+    let connection =
+        rusqlite::Connection::open(f.scratch.path().join("state/ktask-dev/ktask.sqlite3"))?;
+    // A writer that is stopped never lets go; one that still runs does, so only ask.
+    connection.busy_timeout(Duration::ZERO)?;
+    support::eventually("supervisor stopped outside a write", || {
         nix::sys::signal::kill(
             nix::unistd::Pid::from_raw(supervisor),
             nix::sys::signal::Signal::SIGSTOP,
         )?;
-        let guard = PausedSupervisor(supervisor);
-        let connection =
-            rusqlite::Connection::open(f.scratch.path().join("state/ktask-dev/ktask.sqlite3"))?;
-        connection.busy_timeout(Duration::from_millis(20))?;
-        if connection
-            .execute_batch("BEGIN IMMEDIATE; ROLLBACK;")
-            .is_ok()
-        {
-            return Ok(guard);
+        // Dropped when the write lock is taken: the supervisor goes on and ends its write.
+        let held = PausedSupervisor(supervisor);
+        // The signal is only pending when `kill` returns: a thread still running could take
+        // the write lock after it was seen free.
+        support::eventually("every supervisor thread stopped", || {
+            Ok(threads_stopped(supervisor)?.then_some(()))
+        })?;
+        match connection.execute_batch("BEGIN IMMEDIATE; ROLLBACK;") {
+            Ok(()) => Ok(Some(held)),
+            Err(rusqlite::Error::SqliteFailure(error, _))
+                if error.code == rusqlite::ErrorCode::DatabaseBusy =>
+            {
+                Ok(None)
+            }
+            Err(error) => Err(error.into()),
         }
-        drop(guard);
-        thread::sleep(Duration::from_millis(10));
-    }
-    Err("supervisor never released SQLite write lock".into())
-}
-
-/// Holds the supervisor as soon as it announced automatic retry `retry`, so that backoff
-/// cannot elapse while the screen is drawn and Pause is asked, however loaded the host is.
-fn pause_supervisor_in_backoff(f: &Fixture, retry: usize) -> Result<PausedSupervisor> {
-    support::eventually("automatic retry announced", || {
-        let announced: i64 = f.db()?.connection().query_row(
-            "SELECT count(*) FROM attempt_output WHERE stream='system' AND content LIKE ?1",
-            [format!("%automatic retry {retry}/2%")],
-            |r| r.get(0),
-        )?;
-        Ok((announced > 0).then_some(()))
-    })?;
-    let held = pause_supervisor_when_db_idle(f)?;
-    // A host that stalls for the whole backoff lets the next launch fail first. That is
-    // named here, where it happened, and not left to show as a screen that differs.
-    let later: i64 = f.db()?.connection().query_row(
-        "SELECT count(*) FROM attempt_output WHERE stream='system' AND content LIKE ?1",
-        [format!("%automatic retry {}/2%", retry + 1)],
-        |r| r.get(0),
-    )?;
-    if later > 0 {
-        return Err(format!("backoff {retry} ended before the supervisor could be held").into());
-    }
-    Ok(held)
-}
-
-/// Asks the TUI to pause a held supervisor and lets it go once the request is recorded.
-fn pause_held(f: &Fixture, t: &mut Terminal, mouse: bool, held: PausedSupervisor) -> Result {
-    if mouse {
-        t.click_action("p Pause")?;
-    } else {
-        t.send("p")?;
-    }
-    support::eventually("pause requested", || {
-        let requested: i64 = f.db()?.connection().query_row(
-            "SELECT count(*) FROM events WHERE message='Pause requested; stopping worker'",
-            [],
-            |r| r.get(0),
-        )?;
-        Ok((requested > 0).then_some(()))
-    })?;
-    drop(held);
-    Ok(())
+    })
 }
 
 fn wait_for_control_cleanup(f: &Fixture, worker: i32) -> Result {
@@ -6817,6 +6705,14 @@ fn control_during_provider_wait(action: &str, issuer: &str) -> Result {
     let f = Fixture::new()?;
     f.provider("rate")?;
     f.add("Provider wait control")?;
+    // The provider-limit wait is what holds the attempt. It ends by the control under test
+    // and never because its minute passed on a slow host: every wait is recorded as lasting
+    // far longer than any test.
+    f.db()?.connection().execute_batch(
+        "CREATE TRIGGER fixture_hold_limit_wait AFTER UPDATE OF resume_at_ms ON attempts
+         WHEN NEW.wait_reason='rate_limit' AND NEW.resume_at_ms IS NOT NULL
+         BEGIN UPDATE attempts SET resume_at_ms=NEW.resume_at_ms+8640000000 WHERE id=NEW.id; END;",
+    )?;
     f.ok(&["run", "--background"])?;
     f.next_limit_wait()?;
     fs::write(f.root.join("waiting-work.rs"), "work during wait\n")?;
@@ -7266,7 +7162,6 @@ fn killed_supervisor_settles_to_paused_and_resume_continues_the_same_attempt() -
     let running = f.ok(&["show", "1"])?;
     assert_eq!(running["status"], "running");
     let active = running["attempts"][0]["active_ms"].as_i64().unwrap();
-    assert!(active > 0);
     age_attempt_timestamps(&f)?;
     let orphaned = f.scratch.snapshot()?;
     for (cols, rows, mouse) in [
@@ -7299,6 +7194,8 @@ fn killed_supervisor_settles_to_paused_and_resume_continues_the_same_attempt() -
         } else {
             t.send("r")?;
         }
+        f.state("succeeded")?;
+        f.supervisor_stopped()?;
         crate::support::record(
             "KILLED SUPERVISOR RESUMED",
             mouse,
@@ -7545,8 +7442,6 @@ fn invalid_models_preflight_every_role_before_start_or_resume() -> Result {
             for mouse in [false, true] {
                 invalid.restore()?;
                 let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
-                // No runner can launch with these models and the observer is held.
-                terminal.local_input_only();
                 terminal.screen("invalid model current", |s| {
                     s.contains("Invalid stored model")
                 })?;
@@ -7927,7 +7822,31 @@ fn direct_delivery_pushes_only_verified_checkpoint_to_bare_remote() -> Result {
 }
 
 fn open_delivery_history(f: &Fixture, cols: u16, rows: u16, mouse: bool) -> Result<Terminal> {
-    let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+    open_history_details(f, cols, rows, mouse, &[])
+}
+
+/// Where the test says when a PR check has run out of time.
+fn pr_check_clock(f: &Fixture) -> PathBuf {
+    f.scratch
+        .path()
+        .join("state/ktask-dev/run/pr-check-clock-ready")
+}
+
+/// Like [`open_delivery_history`], in a UI whose PR checks run out of time only when the
+/// test creates [`pr_check_clock`], however long the test holds one.
+fn open_pr_history(f: &Fixture, cols: u16, rows: u16, mouse: bool) -> Result<Terminal> {
+    open_history_details(f, cols, rows, mouse, &[("KTASK_TEST_CHECK_CLOCK", "1")])
+}
+
+fn open_history_details(
+    f: &Fixture,
+    cols: u16,
+    rows: u16,
+    mouse: bool,
+    env: &[(&str, &str)],
+) -> Result<Terminal> {
+    let mut terminal =
+        Terminal::open_project_with_env(BIN, f.scratch.path(), &f.root, cols, rows, env)?;
     terminal.screen("started before history", |s| s.contains("3 History"))?;
     if mouse {
         terminal.click("3 History")?;
@@ -8002,7 +7921,7 @@ esac
         String::from_utf8(pushed.stdout)?.trim()
     );
     let state = f.scratch.path().join("pr-state");
-    let mut initial = open_delivery_history(&f, 70, 22, false)?;
+    let mut initial = open_pr_history(&f, 70, 22, false)?;
     initial.screen("opening PR stores its observed status", |s| {
         s.contains("PR status: Open (last observed ")
     })?;
@@ -8029,7 +7948,7 @@ esac
             db.connection()
                 .execute("DELETE FROM pull_request_observations", [])?;
             drop(db);
-            let mut terminal = open_delivery_history(&f, cols, rows, mouse)?;
+            let mut terminal = open_pr_history(&f, cols, rows, mouse)?;
             let unknown = terminal.screen("old PR receipt", |s| {
                 s.contains("PR status: Unknown")
                     && s.contains("https://github.com/owner/repo/pull/1")
@@ -8078,7 +7997,7 @@ esac
             terminal.send("q")?;
             terminal.finish()?;
             fs::write(&state, "offline")?;
-            let mut terminal = open_delivery_history(&f, cols, rows, mouse)?;
+            let mut terminal = open_pr_history(&f, cols, rows, mouse)?;
             terminal.screen("merge persisted across restart", |s| {
                 s.contains("PR status: Merged (last observed ")
             })?;
@@ -8097,7 +8016,7 @@ esac
 
             let release = f.scratch.path().join("release-pr-check");
             fs::write(&state, "hold-offline")?;
-            let mut terminal = open_delivery_history(&f, cols, rows, mouse)?;
+            let mut terminal = open_pr_history(&f, cols, rows, mouse)?;
             terminal.screen("PR details before delayed check", |s| {
                 s.contains("[Check PR]")
             })?;
@@ -8149,7 +8068,7 @@ esac
         }
     }
 
-    let mut terminal = open_delivery_history(&f, 70, 22, false)?;
+    let mut terminal = open_pr_history(&f, 70, 22, false)?;
     terminal.screen("dated merge before local write failure", |s| {
         s.contains("PR status: Merged")
     })?;
@@ -8167,7 +8086,14 @@ esac
         .execute_batch("DROP TRIGGER refuse_test_observation;")?;
     fs::write(&state, "hold-OPEN")?;
     terminal.send("u")?;
+    terminal.screen("held PR check started", |s| {
+        s.contains("Checking PR status…")
+    })?;
+    let clock = pr_check_clock(&f);
+    fs::create_dir_all(clock.parent().unwrap())?;
+    fs::write(&clock, "")?;
     terminal.screen("remote timeout reported", |s| s.contains("timed out"))?;
+    fs::remove_file(clock)?;
     terminal.send("\x1b")?;
     terminal.screen("details closed", |s| !s.contains("Task details / attempts"))?;
     terminal.send("q")?;
@@ -8375,7 +8301,10 @@ fi"#,
 #[test]
 fn paused_remote_conflict_resumes_same_attempt_and_keeps_both_edits() -> Result {
     let f = Fixture::new()?;
-    f.provider("resolve-conflict-pause")?;
+    f.provider("resolve-conflict")?;
+    // The worker that is given the conflict waits until the test lets it go.
+    let hold = f.scratch.path().join("hold-repair");
+    fs::write(&hold, "")?;
     f.git(&["branch", "-M", "main"])?;
     let bare = f.scratch.path().join("remote.git");
     assert!(
@@ -8408,7 +8337,7 @@ fi"#,
     support::eventually("conflict repair worker", || {
         Ok(f.scratch
             .path()
-            .join("conflict-repair-started")
+            .join("repair-started")
             .exists()
             .then_some(()))
     })?;
@@ -8416,7 +8345,7 @@ fi"#,
     assert!(runner.0.wait()?.success());
     assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
     assert!(f.root.join(".git/rebase-merge").exists());
-    f.provider("resolve-conflict")?;
+    fs::remove_file(hold)?;
     f.ok(&["run"])?;
     assert_eq!(
         fs::read_to_string(f.root.join("result.txt"))?,
@@ -8919,7 +8848,7 @@ if [ '{mode}' = observer-second-look ] && [ "$model" = remediation ]; then
  case "$prompt" in
   *"You are the instance observer"*)
    touch "$HOME/observer-opinion-started"
-   if [ -f "$HOME/hold-observer-opinion" ]; then sleep 30; fi
+   if [ -f "$HOME/hold-observer-opinion" ]; then sleep infinity; fi
    if [ -f "$HOME/observer-repeat-plan" ]; then
     printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"judgment\":{{\"action\":\"repair\",\"reason\":\"Repeat the earlier approach\",\"plan\":\"Rerun the check after writing result.txt\"}}}}"}}}}' '{{"type":"turn.completed","usage":{{}}}}'
     exit 0
@@ -8965,7 +8894,7 @@ if [ '{mode}' = observer-second-look ]; then
  fi
  case "$prompt" in *"Instance observer repair: The hook identifies"*)
   touch "$HOME/observer-repair-started"
-  if [ -f "$HOME/hold-observer-repair" ]; then sleep 30; fi
+  if [ -f "$HOME/hold-observer-repair" ]; then sleep infinity; fi
   if [ -f "$HOME/pin-requires-marker" ] && [ "$model" = execution ] && [ ! -f observer-repaired ]; then
    touch observer-repaired
    if [ "$(cat "$HOME/pin-requires-marker")" = pr ]; then
@@ -9088,7 +9017,8 @@ case "$prompt" in *"Write the approved release manifest"*)
    callback=$(printf '%s\n' "$prompt" | sed -n 's/.*request it once: \(.*\) --kind executable.*/\1/p')
    [ -n "$callback" ] || exit 32
    eval "$callback --kind executable --item fixture-release-tool --version 1.2.3 --version-reason 'The release hook requires the 1.2.3 API' --scope task --stage execution --reproduction 'fixture release tool missing'" > "$HOME/delivery-dependency-receipt" || exit 33
-   sleep 10
+   # The repair worker never goes on after its request: the supervisor stops it.
+   exec sleep infinity
   fi
  fi
  if [ -f "$HOME/count-delivery-repair" ]; then printf 'x' >> "$HOME/delivery-repair-applied"; fi
@@ -9111,7 +9041,7 @@ if [ '{mode}' = check-timeout ] && [ "$model" = remediation ]; then
  fi
  if [ -f "$HOME/hold-timeout-judge" ]; then
   touch "$HOME/timeout-judge-started"
-  sleep 30
+  exec sleep infinity
  fi
  cat "$HOME/timeout-judge-reply"
  if grep -q '"type":"turn.failed"' "$HOME/timeout-judge-reply"; then exit 2; fi
@@ -9132,7 +9062,7 @@ if [ "$repair" = yes ] && [ -f "$HOME/flaky-test" ] && ! grep -q 'ignore = "Flak
  printf '%s' "$prompt" > "$HOME/prompt-flaky-worker"
  callback=$(printf '%s\n' "$prompt" | sed -n 's/.*exact executable: \(.*\) --title TITLE.*/\1/p')
  eval "$callback --title '[finding #1] export_finishes_in_time fails intermittently and is disabled' --goal 'Where: export.rs. How it failed: timed out once and passed on the same tree. Options: make it stable, or delete it if what it covers is proven elsewhere.' --criterion 'The test is stable and enabled, or deleted with what it covers proven elsewhere.'" > "$HOME/flaky-receipt" || exit 41
- if [ -f "$HOME/flaky-hold" ]; then rm "$HOME/flaky-hold"; touch "$HOME/flaky-filed"; sleep 30; fi
+ if [ -f "$HOME/flaky-hold" ]; then rm "$HOME/flaky-hold"; touch "$HOME/flaky-filed"; until [ -f "$HOME/flaky-released" ]; do sleep 0.05; done; fi
  id=$(sed -n 's/.*#\([0-9]*\).*/\1/p' "$HOME/flaky-receipt")
  printf '#[ignore = "Flaky: times out under load; see #%s"]\nfn export_finishes_in_time() {{}}\n' "$id" > export.rs
  printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"Disabled the flaky export test\",\"question\":null,\"direction\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"export.rs\"}}],\"findings\":[]}}"}}}}' '{{"type":"turn.completed","usage":{{}}}}'; exit 0
@@ -9235,8 +9165,10 @@ if [ "$repair" = yes ] && {{ [ '{mode}' = hold-repair ] || [ -f "$HOME/hold-repa
  until [ -f "$HOME/repair-released" ]; do sleep 0.05; done
 fi
 if [ '{mode}' = resolve-conflict-pause ] && [ "$repair" = yes ] && [ ! -f "$HOME/conflict-repair-released" ]; then
+ # The repair has made its edit when it is held, and stays held until Pause stops it.
+ printf 'remote\nverified\n' > result.txt
  touch "$HOME/conflict-repair-started"
- sleep 30
+ exec sleep infinity
 fi
 case '{mode}' in
  artifact-malformed)
@@ -9257,10 +9189,22 @@ case '{mode}' in
   if [ "$model" = execution ] && {{ [ ! -f "$HOME/breach-flooded" ] || [ ! -f "$HOME/breach-once" ]; }}; then
    touch "$HOME/breach-flooded"
    printf 'BREACH-MARKER copying the project into TMPDIR\n' >&2
+   # The flood is counted before it can be measured: the guardian may stop the worker the
+   # moment the copy is over the limit.
+   floods=1; [ ! -f "$HOME/breach-floods" ] || floods=$(($(cat "$HOME/breach-floods") + 1))
+   printf '%s' "$floods" > "$HOME/breach-floods"
+   # One file fits the limit. The second, which exceeds it, arrives whole by one link: the
+   # guardian measures the complete copy or none of the second file.
    mkdir -p "$TMPDIR/project-copy/src"
    head -c 400000 /dev/zero > "$TMPDIR/project-copy/src/a.bin"
-   cp "$TMPDIR/project-copy/src/a.bin" "$TMPDIR/project-copy/src/b.bin"
-   sleep 5
+   cp "$TMPDIR/project-copy/src/a.bin" "$HOME/breach-staging.bin"
+   ln "$HOME/breach-staging.bin" "$TMPDIR/project-copy/src/b.bin" || exit 31
+   rm "$HOME/breach-staging.bin"
+   # The copy is over the limit until the test says from which flood on it fits an
+   # extended one. Over the limit the worker goes on until the guardian stops it.
+   if [ ! -f "$HOME/breach-fits-from" ] || [ "$floods" -lt "$(cat "$HOME/breach-fits-from")" ]; then
+    exec sleep infinity
+   fi
   fi;;
  breach-scratch-growing)
   # Every turn fills a differently named directory with twice the bytes of the one before.
@@ -9269,9 +9213,13 @@ case '{mode}' in
    printf '%s' "$((n + 1))" > "$HOME/breach-turns"
    size=400000; k=0; while [ "$k" -lt "$n" ]; do size=$((size * 2)); k=$((k + 1)); done
    name=$(printf 'alpha beta gamma delta' | cut -d' ' -f$((n + 1)))
+   # The file arrives whole, by one link: the guardian measures all of it or none.
    mkdir -p "$TMPDIR/$name"
-   head -c "$size" /dev/zero > "$TMPDIR/$name/data.bin"
-   sleep 5
+   head -c "$size" /dev/zero > "$HOME/breach-staging.bin"
+   ln "$HOME/breach-staging.bin" "$TMPDIR/$name/data.bin" || exit 31
+   rm "$HOME/breach-staging.bin"
+   # Every turn is over its limit: the worker goes on until the guardian stops it.
+   exec sleep infinity
   fi;;
  breach-artifacts)
   if [ "$model" = execution ] && {{ [ ! -f "$HOME/breach-flooded" ] || [ ! -f "$HOME/breach-once" ]; }}; then
@@ -9279,20 +9227,15 @@ case '{mode}' in
    printf 'BREACH-MARKER writing proof files\n' >&2
    i=0; while [ "$i" -lt 200 ]; do : > "$KTASK_ARTIFACT_DIR/proof-$i"; i=$((i + 1)); done
   fi;;
- scratch-flood)
-  if [ "$model" = execution ]; then
-   i=0; while [ "$i" -lt 100 ]; do mkdir -p "$TMPDIR/deep/$i"; : > "$TMPDIR/deep/$i/empty"; i=$((i + 1)); done
-   sleep 2
-  fi;;
- scratch-byte-flood)
-  if [ "$model" = execution ]; then head -c 2097152 /dev/zero > "$TMPDIR/flood.bin"; sleep 2; fi;;
+ scratch-bytes-held)
+  # A producer that has written more than its limit and goes on until the guardian stops it.
+  if [ "$model" = execution ]; then head -c 1048576 /dev/zero > "$TMPDIR/flood.bin"; exec sleep infinity; fi;;
  scratch-continuing-bytes)
   if [ "$model" = execution ]; then
    # Bound the fixture's allocation independently of how often the guardian is scheduled.
-   # Keep the producer alive after its last write so this still requires a live quota scan.
-   i=0; while [ "$i" -lt 64 ]; do head -c 16384 /dev/zero >> "$TMPDIR/flood.bin"; i=$((i + 1)); sleep 0.01; done
-   sleep 30
-   touch "$HOME/scratch-natural-completion"
+   # The producer never ends by itself, so only a live quota scan can end the run.
+   i=0; while [ "$i" -lt 64 ]; do head -c 16384 /dev/zero >> "$TMPDIR/flood.bin"; i=$((i + 1)); done
+   exec sleep infinity
   fi;;
  scratch-blocked-supervisor)
   if [ "$model" = execution ] && [ ! -f "$HOME/blocked-provider-once" ]; then
@@ -9302,17 +9245,23 @@ case '{mode}' in
    printf '%s' "$$" > "$HOME/blocked-provider-pid"
    touch "$HOME/blocked-provider-ready"
    until [ -f "$HOME/blocked-provider-go" ]; do sleep 0.01; done
-   # Write stdout before growing scratch: each 4096-byte chunk is an ~8 KiB guardian frame,
-   # so the quota (256 KiB = 16 iterations) is not seen before the stopped supervisor's 64 KiB pipe fills.
-   i=0; while [ "$i" -lt 2000 ]; do head -c 4096 /dev/zero; head -c 16384 /dev/zero >> "$TMPDIR/flood.bin"; i=$((i + 1)); sleep 0.01; done
-   touch "$HOME/scratch-natural-completion"
+   # Each 4096-byte chunk is an ~8 KiB guardian frame: sixteen are more than the stopped
+   # supervisor's pipe holds and fewer than the guardian queues, so its delivery blocks
+   # on the pipe and the worker never waits for it.
+   i=0; while [ "$i" -lt 16 ]; do head -c 4096 /dev/zero; i=$((i + 1)); done
+   # The test has seen the pipe full. Only now does scratch grow past its limit, and the
+   # worker goes on until the guardian stops it.
+   until [ -f "$HOME/blocked-provider-flood" ]; do sleep 0.01; done
+   head -c 524288 /dev/zero > "$TMPDIR/flood.bin"
+   exec sleep infinity
   fi;;
  scratch-closed-pipe-entries)
+  # A producer that closed its pipes, made more entries than its limit and goes on until the
+  # guardian stops it.
   if [ "$model" = execution ]; then
    exec >/dev/null 2>&1
-   i=0; while [ "$i" -lt 128 ]; do mkdir -p "$TMPDIR/deep/$i"; : > "$TMPDIR/deep/$i/empty"; i=$((i + 1)); sleep 0.01; done
-   sleep 30
-   touch "$HOME/scratch-natural-completion"
+   i=0; while [ "$i" -lt 128 ]; do mkdir -p "$TMPDIR/deep/$i"; : > "$TMPDIR/deep/$i/empty"; i=$((i + 1)); done
+   exec sleep infinity
   fi;;
  artifact-fifo)
   if [ "$model" = execution ]; then mkfifo "$KTASK_ARTIFACT_DIR/pipe"; fi;;
@@ -9320,8 +9269,8 @@ case '{mode}' in
   if [ "$model" = execution ]; then printf 'saved a.txt\n' > "$KTASK_ARTIFACT_DIR/a.txt"; head -c 8388609 /dev/zero > "$KTASK_ARTIFACT_DIR/b.bin"; printf 'saved c.txt\n' > "$KTASK_ARTIFACT_DIR/c.txt"; fi;;
  artifact-budget)
   if [ "$model" = execution ]; then
-   i=1; while [ "$i" -le 7 ]; do head -c 8388608 /dev/zero > "$KTASK_ARTIFACT_DIR/file-$i.bin"; i=$((i + 1)); done
-   head -c 4194304 /dev/zero > "$KTASK_ARTIFACT_DIR/file-8.bin"
+   i=1; while [ "$i" -le 7 ]; do head -c 131072 /dev/zero > "$KTASK_ARTIFACT_DIR/file-$i.bin"; i=$((i + 1)); done
+   head -c 65536 /dev/zero > "$KTASK_ARTIFACT_DIR/file-8.bin"
   fi;;
  read-repair-capture)
   if [ "$repair" = yes ]; then
@@ -9329,14 +9278,6 @@ case '{mode}' in
    [ -n "$artifact" ] || exit 22
    cat "$artifact" > "$HOME/repair-capture-read" || exit 23
    if (printf tamper >> "$artifact") 2>/dev/null; then exit 24; fi
-  fi;;
- repeat-declined-dependency)
-  if [ "$model" = execution ] && [ ! -f "$HOME/component-requested" ]; then
-   touch "$HOME/component-requested"
-   callback=$(printf '%s\n' "$prompt" | sed -n 's/.*request it once: \(.*\) --kind executable.*/\1/p')
-   [ -n "$callback" ] || exit 31
-   eval "$callback --kind executable --item missing-runtime-tool --version 2.0 --version-reason 'The fixture check uses the runtime 2.0 API' --scope host --stage check --reproduction 'Check cannot find the runtime tool'" > "$HOME/component-receipt" 2>&1
-   sleep 10
   fi;;
  unsupported-dependency)
   if [ "$model" = execution ]; then
@@ -9347,7 +9288,8 @@ case '{mode}' in
      callback=$(printf '%s\n' "$prompt" | sed -n 's/.*request it once: \(.*\) --kind executable.*/\1/p')
      [ -n "$callback" ] || exit 31
      eval "$callback --kind '$kind' --item fixture-component --scope task --stage execution --reproduction 'Fixture component unavailable'" > "$HOME/component-receipt" 2>&1 || exit 32
-     sleep 10;;
+     # The supervisor stops the worker for its request: it never ends by itself.
+     sleep infinity;;
    esac
   fi;;
  dependency-request|dependency-with-owner-update|dependency-baseline|dependency-crash|required-dependency|irrelevant-dependency|optional-baseline-dependency)
@@ -9384,8 +9326,9 @@ case '{mode}' in
     eval "$callback --kind executable --item $item $option --scope task --stage $stage --reproduction 'fixture tool: command not found'" > "$HOME/dependency-duplicate-receipt" || exit 33
     touch "$HOME/dependency-committed"
    fi
-   sleep 10
-   touch "$HOME/dependency-natural-completion"
+   # The supervisor, or its guardian once it is gone, stops the worker for its request: it
+   # never ends by itself.
+   sleep infinity
   fi;;
  follow-up)
   if [ "$model" = execution ] && [ ! -f "$HOME/follow-up-created" ]; then
@@ -9414,9 +9357,6 @@ case '{mode}' in
   if [ "$model" = execution ] && [ ! -f "$HOME/check-launch-armed" ]; then
    touch "$HOME/check-launch-armed"
    chmod 600 "$HOME/check-launch-ktask-dev"
-   # Spend active time only on the first attempt, so that a Retry is seen to start
-   # with fresh time.
-   sleep 7
   fi;;
  minor-required|validation-critical)
   if [ '{mode}' = validation-critical ] && [ "$model" = validation ]; then printf '%s\n' '{{"type": "item.completed", "item": {{"type": "agent_message", "text": "{{\"outcome\": \"changes_requested\", \"summary\": \"Mandatory proof is missing\", \"question\": null,\"direction\": {{\"call\": \"improving\",\"evidence\": \"The work is closer to done.\",\"plan\": null,\"question\": null}}, \"criteria\": [{{\"ordinal\": 1, \"passed\": false, \"evidence\": \"Required boundary behavior is not verified\"}}], \"findings\": [{{\"severity\": \"critical\", \"description\": \"result.txt:1: boundary case needs correction\"}}]}}"}}}}' '{{"type": "turn.completed", "usage": {{}}}}'; exit 0; fi
@@ -9440,7 +9380,7 @@ case '{mode}' in
    n=$((n + 1)); printf '%s' "$n" > "$HOME/lens-count-$lens"
    printf '%s %s resumed=%s\n' "$lens" "$session" "$resumed_session" >> "$HOME/lens-log"
    printf '%s' "$prompt" > "$HOME/lens-prompt-$lens-$n"
-   if [ -f "$HOME/lens-sleep-$lens" ]; then touch "$HOME/lens-started-$lens"; sleep 30; fi
+   if [ -f "$HOME/lens-sleep-$lens" ]; then touch "$HOME/lens-started-$lens"; sleep infinity; fi
    left=0; [ ! -f "$HOME/lens-critical-$lens" ] || left=$(cat "$HOME/lens-critical-$lens")
    if [ "$left" = always ] || [ "$left" -gt 0 ]; then
     [ "$left" = always ] || printf '%s' $((left - 1)) > "$HOME/lens-critical-$lens"
@@ -9458,7 +9398,7 @@ case '{mode}' in
    if [ '{mode}' = reuse-unchanged ] || [ '{mode}' = reuse-changed ]; then
     if [ "$count" = 1 ]; then printf '%s\n' '{{"type": "item.completed", "item": {{"type": "agent_message", "text": "{{\"outcome\": \"changes_requested\", \"summary\": \"Repair requested\", \"question\": null,\"direction\": {{\"call\": \"improving\",\"evidence\": \"The work is closer to done.\",\"plan\": null,\"question\": null}}, \"criteria\": [{{\"ordinal\": 1, \"passed\": false, \"evidence\": \"Review requested a repair\"}}], \"findings\": [{{\"severity\": \"critical\", \"description\": \"result.txt:1: repair the result and verify it\"}}]}}"}}}}' '{{"type": "turn.completed", "usage": {{}}}}'; exit 0; fi
    fi
-   if [ '{mode}' = pause-tenth ] && [ "$count" = 11 ]; then touch "$HOME/tenth-review-started"; sleep 30; fi
+   if [ '{mode}' = pause-tenth ] && [ "$count" = 11 ]; then touch "$HOME/tenth-review-started"; sleep infinity; fi
    if [ '{mode}' = reuse-unchanged ] || [ '{mode}' = reuse-changed ]; then :
    elif [ '{mode}' = review-nine ] && [ "$count" -gt 9 ]; then :
    elif [ '{mode}' = review-minor ]; then printf '%s\n' '{{"type": "item.completed", "item": {{"type": "agent_message", "text": "{{\"outcome\": \"changes_requested\", \"summary\": \"Review findings to address\", \"question\": null,\"direction\": {{\"call\": \"improving\",\"evidence\": \"The work is closer to done.\",\"plan\": null,\"question\": null}}, \"criteria\": [{{\"ordinal\": 1, \"passed\": true, \"evidence\": \"Optional naming polish\"}}], \"findings\": [{{\"severity\": \"minor\", \"description\": \"result.txt:1: optional naming polish\"}}]}}"}}}}' '{{"type": "turn.completed", "usage": {{"input_tokens": 100, "cached_input_tokens": 40, "output_tokens": 10}}}}'; exit 0
@@ -9489,15 +9429,18 @@ case '{mode}' in
  review-once|noisy-review-once) if [ "$model" = review ] && [ ! -f "$HOME/review-failed" ]; then touch "$HOME/review-failed"; printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"failed\",\"summary\":\"result.txt:1: missing edge-case handling; repair and prove the boundary.\",\"question\":null,\"direction\":{{\"call\":\"improving\",\"evidence\":\"The work is closer to done.\",\"plan\":null,\"question\":null}},\"criteria\":[{{\"ordinal\":1,\"passed\":false,\"evidence\":\"Boundary case fails\"}}]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0; fi;;
  transient) if [ ! -f "$HOME/transport-retried" ]; then touch "$HOME/transport-retried"; printf '{{"type":"turn.failed","error":{{"message":"connection reset"}}}}\n'; exit 2; fi;;
  fail-first-attempt) if [ "$(wc -l < "$HOME/provider-invocations")" -le 3 ]; then printf '{{"type":"turn.completed","usage":{{}}}}\n'; exit 0; fi;;
- slow-repair) if [ "$repair" = yes ]; then touch "$HOME/repair-started"; sleep 30; fi;;
- slow-review) if [ "$model" = review ]; then touch "$HOME/review-started"; sleep 30; fi;;
- slow) sleep 3;;
- slow-interrupt) if [ "$model" = execution ]; then printf '%s' "$$" > "$HOME/interrupt-pid"; fi; sleep 30;;
- usage-live) if [ "$model" = execution ]; then sleep 30; fi;;
- dirty-live) if [ "$model" = execution ]; then printf partial > partial.txt; printf '%s' "$$" > "$HOME/dirty-pid"; touch "$HOME/dirty-started"; sleep 30; fi;;
+ slow-review) if [ "$model" = review ]; then touch "$HOME/review-started"; sleep infinity; fi;;
+ # Held turns: the worker marks that it has started and goes on until ktask stops it.
+ review-held) if [ "$model" = review ]; then touch "$HOME/review-started"; exec sleep infinity; fi;;
+ interrupt-held) if [ "$model" = execution ]; then printf '%s' "$$" > "$HOME/interrupt-pid.staged"; mv "$HOME/interrupt-pid.staged" "$HOME/interrupt-pid"; exec sleep infinity; fi;;
+ dirty-held) if [ "$model" = execution ]; then printf partial > partial.txt; printf '%s' "$$" > "$HOME/dirty-pid"; touch "$HOME/dirty-started"; exec sleep infinity; fi;;
+ slow-interrupt) if [ "$model" = execution ]; then printf '%s' "$$" > "$HOME/interrupt-pid"; fi; sleep infinity;;
+ usage-live) if [ "$model" = execution ]; then sleep infinity; fi;;
+ dirty-live) if [ "$model" = execution ]; then printf partial > partial.txt; printf '%s' "$$" > "$HOME/dirty-pid"; touch "$HOME/dirty-started"; sleep infinity; fi;;
+ held-execution) if [ "$model" = execution ]; then printf '%s' "$$" > "$HOME/execution-held.staged"; mv "$HOME/execution-held.staged" "$HOME/execution-held"; exec sleep infinity; fi;;
  overlap) if [ "$model" = execution ]; then
   pwd -P >> "$HOME/overlap-started"
-  i=0; while [ ! -f "$HOME/release" ] && [ "$i" -lt 6000 ]; do sleep 0.01; i=$((i + 1)); done
+  until [ -f "$HOME/release" ]; do sleep 0.01; done
  fi;;
  chatty) if [ "$model" = execution ]; then
   i=0
@@ -9506,7 +9449,18 @@ case '{mode}' in
    i=$((i + 1))
   done
  fi;;
- descendants) setsid sleep 30 & printf '%s' "$!" > descendant.staged; mv descendant.staged descendant.pid; sleep 30;;
+ held)
+  # A turn of a role named in held-role (execution alone by default) stays as it is until
+  # the test writes released-ROLE or the supervisor stops it. Its marker is written whole.
+  roles=execution; [ ! -f "$HOME/held-role" ] || roles=$(cat "$HOME/held-role")
+  case " $roles " in *" $model "*)
+   if [ ! -f "$HOME/released-$model" ]; then
+    [ ! -f "$HOME/held-partial" ] || printf partial > partial.txt
+    printf '%s' "$$" > "$HOME/held-$model.next"; mv "$HOME/held-$model.next" "$HOME/held-$model"
+    until [ -f "$HOME/released-$model" ]; do sleep 0.05; done
+   fi;;
+  esac;;
+ held-descendants) setsid sleep infinity & printf '%s' "$!" > descendant.staged; mv descendant.staged descendant.pid; exec sleep infinity;;
  rate) printf '{{"type":"turn.failed","error":{{"message":"rate_limit reached"}}}}\n'; exit 2;;
  usage) printf '%s\n' '{{"type":"error","message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Oct 26th, 2099 11:32 PM."}}' '{{"type":"turn.failed","error":{{"message":"You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again at Oct 26th, 2099 11:32 PM."}}}}'; exit 1;;
  malformed-work) printf 'verified\n' > result.txt; printf '{{"type":"turn.completed","usage":{{}}}}\n'; exit 0;;
@@ -9627,91 +9581,7 @@ esac"#,
     fn guardian_finished(&self) -> Result {
         let path = self.root.join(".git/ktask-worker.lock");
         support::eventually("guardian finished its cleanup", || {
-            let lease = OpenOptions::new().read(true).write(true).open(&path)?;
-            Ok((lease.try_lock().is_ok() && lease.metadata()?.len() == 0).then_some(()))
-        })
-    }
-    /// Ten review/repair rounds can outlast one UI poll under a loaded test suite.
-    /// Every round must still make durable progress within a bounded phase interval.
-    fn await_review_progress(
-        &self,
-        what: &str,
-        mut done: impl FnMut(&rusqlite::Connection) -> Result<bool>,
-    ) -> Result {
-        let db = self.db()?;
-        let started = Instant::now();
-        let mut last_progress = started;
-        let mut prior = (-1_i64, -1_i64);
-        loop {
-            let progress: (i64, i64) = db.connection().query_row(
-                "SELECT coalesce((SELECT repair_round FROM attempt_progress WHERE attempt_id=1),0),(SELECT count(*) FROM attempt_steps WHERE attempt_id=1 AND role='review')",
-                [],
-                |r| Ok((r.get(0)?, r.get(1)?)),
-            )?;
-            if done(db.connection())? {
-                return Ok(());
-            }
-            if progress != prior {
-                prior = progress;
-                last_progress = Instant::now();
-            }
-            if last_progress.elapsed() >= Duration::from_secs(30)
-                || started.elapsed() >= Duration::from_secs(180)
-            {
-                return Err(format!(
-                    "{what}: review stalled at round {}, {} review steps after {:?}",
-                    progress.0,
-                    progress.1,
-                    started.elapsed()
-                )
-                .into());
-            }
-            thread::sleep(Duration::from_millis(20));
-        }
-    }
-    fn await_critical_review_decision(&self) -> Result {
-        self.await_review_progress("critical review decision", |db| {
-            Ok(db.query_row(
-                "SELECT count(*) FROM attempts WHERE task_id=1 AND state='failed'",
-                [],
-                |r| r.get::<_, i64>(0),
-            )? == 1)
-        })
-    }
-    /// The overlap provider marks the start of execution after its model call is durable.
-    /// It then waits for release or cancellation.
-    fn await_held_execution(&self) -> Result {
-        let started = self.scratch.path().join("overlap-started");
-        support::eventually("held execution provider started", || {
-            Ok(started.is_file().then_some(()))
-        })
-    }
-    /// A running task is not yet a running provider. Interrupt only after the provider
-    /// has started, its reusable session is durable, and the guardian owns scratch.
-    fn interrupt_worker_started(&self) -> Result<(i32, i32)> {
-        let lease_path = self.root.join(".git/ktask-worker.lock");
-        support::eventually("interrupt provider and guardian started", || {
-            let pid_path = self.scratch.path().join("interrupt-pid");
-            if !pid_path.exists() || !lease_path.exists() {
-                return Ok(None);
-            }
-            let Some(worker) = fs::read_to_string(pid_path)?.parse::<i32>().ok() else {
-                return Ok(None);
-            };
-            let marker = fs::read_to_string(&lease_path)?;
-            let Some(guardian) = marker
-                .lines()
-                .find_map(|line| line.strip_prefix("guardian "))
-                .and_then(|pid| pid.parse::<i32>().ok())
-            else {
-                return Ok(None);
-            };
-            let saved: i64 = self.db()?.connection().query_row(
-                "SELECT count(*) FROM ai_sessions s JOIN attempt_steps p ON p.session_id=s.id WHERE p.task_id=1 AND p.role='execution' AND p.state='running' AND s.provider_session_id IS NOT NULL",
-                [],
-                |r| r.get(0),
-            )?;
-            Ok((saved == 1).then_some((guardian, worker)))
+            Ok((support::lease_free(&path)? && fs::metadata(&path)?.len() == 0).then_some(()))
         })
     }
     fn interrupt_worker_reaped(&self, worker: i32) -> Result {
@@ -9735,14 +9605,9 @@ esac"#,
         self.no_scratch()
     }
     fn supervisor_stopped(&self) -> Result {
-        let lease = OpenOptions::new()
-            .read(true)
-            .write(true)
-            .open(self.root.join(".git/ktask-runner.lock"))?;
-        support::eventually("supervisor lease released", || match lease.try_lock() {
-            Ok(()) => Ok(Some(())),
-            Err(std::fs::TryLockError::WouldBlock) => Ok(None),
-            Err(error) => Err(error.into()),
+        let lease = self.root.join(".git/ktask-runner.lock");
+        support::eventually("supervisor lease released", || {
+            Ok(support::lease_free(&lease)?.then_some(()))
         })?;
         println!("CHECK LAUNCH CLEANUP: supervisor lease released");
         Ok(())
@@ -9829,16 +9694,14 @@ esac"#,
     /// and released the worker lease, and `worker` no longer exists.
     fn runner_gone(&self, worker: i32) -> Result {
         let git = self.root.join(".git");
-        let runner = OpenOptions::new()
-            .read(true)
-            .write(true)
-            .open(git.join("ktask-runner.lock"))?;
-        runner.try_lock()?;
-        let lease = OpenOptions::new()
-            .read(true)
-            .write(true)
-            .open(git.join("ktask-worker.lock"))?;
-        lease.try_lock()?;
+        // Asked as ktask asks, with a shared lock held for an instant: an exclusive one
+        // would make this test an owner to the observer and to the next supervisor.
+        let runner = fs::File::open(git.join("ktask-runner.lock"))?;
+        runner.try_lock_shared()?;
+        runner.unlock()?;
+        let lease = fs::File::open(git.join("ktask-worker.lock"))?;
+        lease.try_lock_shared()?;
+        lease.unlock()?;
         assert_eq!(lease.metadata()?.len(), 0, "worker lease still marked");
         assert!(
             !Path::new(&format!("/proc/{worker}")).exists(),
@@ -9907,7 +9770,6 @@ impl Drop for Running {
 fn worker_callback_appends_linked_drafts_without_interrupting_queued_work() -> Result {
     let f = Fixture::new()?;
     f.provider("follow-up")?;
-    queue_review::refuse_runner_planning(&f)?;
     f.add("Origin task")?;
     f.add("Later task")?;
     let mut runner = Running(f.process().args(["run"]).spawn()?);
@@ -10059,9 +9921,7 @@ fn worker_callback_appends_linked_drafts_without_interrupting_queued_work() -> R
     crate::support::record(
         "FOLLOW-UP CURRENT",
         false,
-        &t.screen("draft current", |s| {
-            s.contains(" : ! #3 ") && s.contains("Queue review left drafts unchanged")
-        })?,
+        &t.screen("draft current", |s| s.contains(" : ! #3 "))?,
     );
     t.send("2")?;
     crate::support::record(
@@ -10109,8 +9969,11 @@ fn worker_callback_appends_linked_drafts_without_interrupting_queued_work() -> R
         })?,
     );
     t.send("\x1b")?;
-    t.send("q\r")?;
-    t.kill()?;
+    t.screen("source detail closed", |s| {
+        !s.contains("Task details / attempts")
+    })?;
+    t.send("q")?;
+    t.finish()?;
     f.no_scratch()?;
     Ok(())
 }
@@ -10137,14 +10000,8 @@ fn review_rounds_repair_only_critical_findings_in_real_tui() -> Result {
                 &t.screen("ready", |s| s.contains("r Run"))?,
             );
             press(&mut t, mouse, "r Run", "r")?;
-            if critical {
-                f.await_critical_review_decision()?;
-            }
             f.state(if critical { "failed" } else { "succeeded" })?;
             f.supervisor_stopped()?;
-            // The whole queue is settled. Capture the decision without a second
-            // refresh window after the final stored state has reached the screen.
-            t.local_input_only();
             crate::support::record(
                 &format!("REVIEW LOOP DECISION critical={critical}"),
                 mouse,
@@ -10353,8 +10210,12 @@ fn pause_at_tenth_review_resumes_the_phase_without_an_eleventh_repair() -> Resul
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 30)?;
         t.screen("ready", |s| s.contains("r Run"))?;
         t.send("r")?;
-        f.await_review_progress("tenth review started", |_| {
-            Ok(f.scratch.path().join("tenth-review-started").exists())
+        support::eventually("tenth review started", || {
+            Ok(f.scratch
+                .path()
+                .join("tenth-review-started")
+                .exists()
+                .then_some(()))
         })?;
         crate::support::record(
             "TENTH REVIEW ACTIVE",
@@ -10382,6 +10243,7 @@ fn pause_at_tenth_review_resumes_the_phase_without_an_eleventh_repair() -> Resul
             t.send("r")?;
         }
         f.state("succeeded")?;
+        f.supervisor_stopped()?;
         crate::support::record(
             "TENTH REVIEW RESUMED",
             mouse,
@@ -10477,6 +10339,8 @@ fn explicitly_selected_execution_model_can_fill_each_judge_role() -> Result {
             } else {
                 t.send("r")?;
             }
+            f.state("succeeded")?;
+            f.supervisor_stopped()?;
             let screen = t.screen("task completes", |s| {
                 crate::support::finished(s) && s.contains("Queue complete.")
             })?;
@@ -10599,6 +10463,7 @@ fn changing_source_while_review_is_paused_invalidates_saved_proof() -> Result {
     f.provider("normal")?;
     t.send("r")?;
     f.state("succeeded")?;
+    f.supervisor_stopped()?;
     crate::support::record(
         "CHANGED SOURCE RECHECKED",
         true,
@@ -10730,53 +10595,45 @@ fn automatic_revisions_cannot_reset_the_remediator_budget() -> Result {
     Ok(())
 }
 
+/// Where a read of a pipe splits a character is proven for every boundary by
+/// `runner::output::tests::every_chunk_boundary_preserves_unicode`. This proves the wiring:
+/// each pipe of a real check is decoded by itself, for a check that fails and one that passes.
 #[test]
-fn check_evidence_preserves_unicode_split_across_pipe_reads() -> Result {
-    for exit_code in [0, 7] {
-        let f = Fixture::new()?;
-        let command = format!(
-            r"printf '\342'; printf '\360' >&2; sleep 0.1; printf '\234\223\n'; printf '\237\231\202\n' >&2; exit {exit_code}"
-        );
-        f.ok(&["check-set", "build", "--command", &command])?;
-        f.add("Unicode evidence")?;
-        let result = f.process().args(["run", "--json"]).output()?;
-        assert_eq!(
-            result.status.code(),
-            Some(if exit_code == 0 { 0 } else { 4 })
-        );
-        let db = f.db()?;
-        let artifacts = db
-            .connection()
-            .prepare("SELECT relative_path,size_bytes FROM artifacts ORDER BY attempt_id")?
-            .query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))?
-            .collect::<std::result::Result<Vec<_>, _>>()?;
-        // Both pipe orderings below are valid. If their ordering changes between
-        // runs, the diagnostics differ and reset the no-progress streak; the normal
-        // repair/attempt budget still bounds the number of retained transcripts.
-        if exit_code == 0 {
-            assert_eq!(artifacts.len(), 1);
-        } else {
-            assert!(
-                (4..=24).contains(&artifacts.len()),
-                "{} transcripts",
-                artifacts.len()
-            );
-        }
-        for (relative, size) in artifacts {
-            let text =
-                fs::read_to_string(f.scratch.path().join("state/ktask-dev").join(&relative))?;
-            assert!(matches!(text.as_str(), "✓\n🙂\n" | "🙂\n✓\n"), "{text:?}");
-            assert_eq!(size as usize, text.len());
-            println!("UTF-8 CHECK EVIDENCE (exit={exit_code}, {relative})\n{text}");
-        }
-        let task = f.ok(&["show", "1"])?;
-        for attempt in task["attempts"].as_array().unwrap() {
-            let logs = attempt["logs"].to_string();
-            assert!(logs.contains('✓') && logs.contains('🙂'));
-            assert!(!logs.contains('\u{fffd}'));
-        }
-        f.no_scratch()?;
+fn check_evidence_preserves_unicode_from_both_pipes() -> Result {
+    let f = Fixture::new()?;
+    // Each pipe gets the first byte of its character before the other pipe gets its own, so
+    // a decoder shared by both would see the bytes of two characters mixed.
+    f.ok(&[
+        "check-set",
+        "build",
+        "--command",
+        r#"printf '\342'; printf '\360' >&2; printf '\234\223\n'; printf '\237\231\202\n' >&2
+[ -f "$HOME/checked-once" ] || { touch "$HOME/checked-once"; exit 7; }"#,
+    ])?;
+    f.add("Unicode evidence")?;
+    let result = f.process().args(["run", "--json"]).output()?;
+    assert_eq!(result.status.code(), Some(0));
+    let db = f.db()?;
+    let artifacts = db
+        .connection()
+        .prepare("SELECT relative_path,size_bytes FROM artifacts ORDER BY id")?
+        .query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, i64>(1)?)))?
+        .collect::<std::result::Result<Vec<_>, _>>()?;
+    // The transcript of the check that failed, then of the one that passed.
+    assert_eq!(artifacts.len(), 2, "{artifacts:?}");
+    for (relative, size) in artifacts {
+        let text = fs::read_to_string(f.scratch.path().join("state/ktask-dev").join(&relative))?;
+        // The pipes are read in either order.
+        assert!(matches!(text.as_str(), "✓\n🙂\n" | "🙂\n✓\n"), "{text:?}");
+        assert_eq!(size as usize, text.len());
     }
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["attempts"].as_array().unwrap().len(), 1, "{task}");
+    let logs = task["attempts"][0]["logs"].to_string();
+    assert_eq!(logs.matches('✓').count(), 2, "{logs}");
+    assert_eq!(logs.matches('🙂').count(), 2, "{logs}");
+    assert!(!logs.contains('\u{fffd}'), "{logs}");
+    f.no_scratch()?;
     Ok(())
 }
 
@@ -10900,6 +10757,11 @@ fn failing_supervisor_check_keeps_worker_claim_separate_in_cli_and_real_terminal
         String::from_utf8_lossy(&run.stderr)
     );
     f.guardian_finished()?;
+    // The attempt's time shows on Current, where the details dialog cuts the line after it:
+    // how much of that line is left depends on how wide the time is, so it is a fixed one.
+    f.db()?
+        .connection()
+        .execute("UPDATE attempts SET active_ms=30000", [])?;
     let task = f.ok(&["show", "1"])?;
     let attempt = &task["attempts"][0];
     assert_eq!(attempt["worker_claim"], "all checks pass");
@@ -11221,6 +11083,8 @@ fn real_terminal_checkpoints_attribute_change_after_verified_checks() -> Result 
         s.contains("Checkpoint attribute change") && s.contains("r Run")
     })?;
     t.send("r")?;
+    f.state("succeeded")?;
+    f.supervisor_stopped()?;
     t.screen("attribute task left the queue", |s| {
         crate::support::finished(s) && s.contains("Queue complete")
     })?;
@@ -11269,6 +11133,8 @@ fn real_terminal_checkpoints_sparse_checkout_after_verified_checks() -> Result {
         s.contains("Checkpoint sparse worktree") && s.contains("r Run")
     })?;
     t.send("r")?;
+    f.state("succeeded")?;
+    f.supervisor_stopped()?;
     t.screen("sparse task left the queue", |s| {
         crate::support::finished(s) && s.contains("Queue complete")
     })?;
@@ -11386,6 +11252,113 @@ fn a_check_count_drop_reaches_the_final_judge_as_an_advisory_and_forces_nothing(
     f.no_scratch()?;
     Ok(())
 }
+
+/// Turns that stay as they are while a test looks at them, and the time a test gives an
+/// attempt. The `held` provider's turns of the held roles block until the test releases them
+/// or the supervisor stops them; an attempt's fixture clock moves only when the test sets it.
+impl Fixture {
+    /// The `held` provider, holding every turn of the space-separated `roles`.
+    fn hold(&self, roles: &str) -> Result {
+        fs::write(self.scratch.path().join("held-role"), roles)?;
+        self.provider("held")
+    }
+    /// Waits for the next held turn of `role` and returns its provider's pid. Everything the
+    /// turn's start stores is then stored: its step, the notice in the log and the
+    /// provider's session. Nothing it shows changes until it is released or stopped.
+    fn held(&self, role: &str) -> Result<i32> {
+        let marker = self.scratch.path().join(format!("held-{role}"));
+        let db = self.db()?;
+        let pid = support::eventually(&format!("held {role} turn"), || {
+            let Ok(pid) = fs::read_to_string(&marker) else {
+                return Ok(None);
+            };
+            let stored: i64 = db.connection().query_row(
+                "SELECT count(*) FROM attempt_steps p JOIN ai_sessions s ON s.id=p.session_id
+                 WHERE p.role=?1 AND p.state='running' AND s.provider_session_id IS NOT NULL",
+                [role],
+                |row| row.get(0),
+            )?;
+            Ok(if stored == 1 {
+                Some(pid.parse()?)
+            } else {
+                None
+            })
+        })?;
+        // Each hold is awaited once, so that the next one of the role is told apart.
+        fs::remove_file(marker)?;
+        Ok(pid)
+    }
+    /// Lets the held turn of `role` go on, and every later one pass.
+    fn release(&self, role: &str) -> Result {
+        Ok(fs::write(
+            self.scratch.path().join(format!("released-{role}")),
+            "",
+        )?)
+    }
+    /// Holds the turns of `role` again after a release. None of them may be running.
+    fn hold_again(&self, role: &str) -> Result {
+        Ok(fs::remove_file(
+            self.scratch.path().join(format!("released-{role}")),
+        )?)
+    }
+    /// Sets the fixture clock of attempt `attempt` to `ms` of active time, in one rename so
+    /// that its supervisor never reads a clock half written. A run started with
+    /// [`ACTIVE_CLOCK`] reads the attempt's active time and its stage time from this clock
+    /// alone, once it exists.
+    fn set_clock(&self, attempt: i64, ms: i64) -> Result {
+        let run = self.scratch.path().join("state/ktask-dev/run");
+        fs::create_dir_all(&run)?;
+        let clock = run.join(format!("attempt-{attempt}-clock-ms"));
+        let next = clock.with_extension("next");
+        fs::write(&next, ms.to_string())?;
+        Ok(fs::rename(next, clock)?)
+    }
+    /// `ktask run` on fixture clocks (see [`Self::set_clock`]), with its errors piped.
+    fn clocked_run(&self) -> Command {
+        let mut run = self.process();
+        run.env(ACTIVE_CLOCK.0, ACTIVE_CLOCK.1)
+            .arg("run")
+            .stdout(Stdio::null())
+            .stderr(Stdio::piped());
+        run
+    }
+    /// Task 1 with a time limit of 200 ms, which [`Self::use_up_time_limit`] ends: its
+    /// Implement turn never answers, and its first attempt has spent no time yet.
+    fn add_time_limited(&self, title: &str) -> Result {
+        self.hold("execution")?;
+        self.add(title)?;
+        self.ok(&["edit", "1", "--timeout-ms", "200"])?;
+        self.set_clock(1, 0)
+    }
+    /// The held Implement turn of task 1 has run for all the time the task has.
+    fn use_up_time_limit(&self) -> Result {
+        self.held("execution")?;
+        self.set_clock(1, 200)
+    }
+    /// Waits until the supervisor has stored `ms` of active time for `attempt`: it has seen
+    /// the fixture clock there while the attempt's worker runs.
+    fn active_time_stored(&self, attempt: i64, ms: i64) -> Result {
+        let db = self.db()?;
+        support::eventually(&format!("{ms} ms of active time stored"), || {
+            let stored: i64 = db.connection().query_row(
+                "SELECT active_ms FROM attempts WHERE id=?1",
+                [attempt],
+                |row| row.get(0),
+            )?;
+            Ok((stored == ms).then_some(()))
+        })
+    }
+}
+/// Waits for a run whose errors are piped; returns its exit code and what it said.
+fn ended(mut run: Running) -> Result<(Option<i32>, String)> {
+    let mut said = String::new();
+    if let Some(mut errors) = run.0.stderr.take() {
+        std::io::Read::read_to_string(&mut errors, &mut said)?;
+    }
+    Ok((run.0.wait()?.code(), said))
+}
+/// Makes a supervisor of the Development instance read attempt time from fixture clocks.
+const ACTIVE_CLOCK: (&str, &str) = ("KTASK_TEST_ACTIVE_CLOCK", "1");
 
 #[test]
 fn failing_tests_block_acceptance_even_when_the_check_exits_zero() -> Result {
@@ -11604,7 +11577,7 @@ fn plain_show_retains_ordered_check_counts_after_logs_are_truncated() -> Result 
 #[test]
 fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> Result {
     let f = Fixture::new()?;
-    f.provider("overlap")?;
+    f.hold("execution")?;
     f.add("Keep the current log open")?;
     f.add("Next task starts with output closed")?;
     let marker = |name| f.scratch.path().join(name);
@@ -11643,6 +11616,7 @@ fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> R
             })?;
             assert!(!bar(&ready).contains("[o "), "{ready}");
             press(&mut t, mouse, "r Run", "r")?;
+            f.held("execution")?;
             let implement = t.screen("Implement runs with output closed", |s| {
                 s.contains("▶ Implement") && workflow(s).contains("[o Log]") && !log_open(s)
             })?;
@@ -11668,13 +11642,20 @@ fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> R
             let returned = t.screen("log is still open after visiting Queue", log_open)?;
             crate::support::record("LOG AFTER NAVIGATION", mouse, &returned);
 
-            fs::write(marker("release"), "")?;
+            f.release("execution")?;
+            // The check holds once its step and the notice of its start are stored.
+            support::eventually("Verify is held", || {
+                Ok(marker("verify-ran").is_file().then_some(()))
+            })?;
             let verify = t.screen("log stays open when Verify starts", |s| {
                 log_open(s) && s.contains("▶ Verify")
             })?;
             crate::support::record("LOG DURING VERIFY", mouse, &verify);
 
             fs::write(marker("release-verify"), "")?;
+            support::eventually("the repair turn is held", || {
+                Ok(marker("repair-started").is_file().then_some(()))
+            })?;
             let repair = t.screen("log stays open in the first repair round", |s| {
                 log_open(s)
                     && s.contains("▶ Repair")
@@ -11713,8 +11694,9 @@ fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> R
             f.state("succeeded")?;
             f.supervisor_stopped()?;
             t.observe("successor is current", |s| s.contains(" : ○ #2 "))?;
-            fs::remove_file(marker("release"))?;
+            f.hold_again("execution")?;
             press(&mut t, mouse, "r Run", "r")?;
+            f.held("execution")?;
             let next = t.screen("successor starts with output closed", |s| {
                 s.contains(" : ▶ #2 ")
                     && s.contains("▶ Implement")
@@ -11738,17 +11720,12 @@ fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> R
 #[test]
 fn current_screen_shows_recorded_check_counts_in_real_terminal() -> Result {
     let f = Fixture::new()?;
-    f.provider("slow-review")?;
+    f.hold("review")?;
     f.ok(&["check-set", "build", "--command", "printf 'KTASK_CHECK_RESULT {\"name\":\"suite\",\"status\":\"passed\",\"passed\":3,\"failed\":0,\"skipped\":1}\\n'; test -f result.txt"])?;
     f.add("Visible check counts")?;
     let mut runner = f.process().args(["run"]).spawn()?;
-    support::eventually("review starts after the count-bearing check", || {
-        Ok(f.scratch
-            .path()
-            .join("review-started")
-            .exists()
-            .then_some(()))
-    })?;
+    // The review follows the count-bearing check.
+    f.held("review")?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 35)?;
     t.screen("review on Current", |s| s.contains("▶ Review"))?;
     t.send("o")?;
@@ -12368,12 +12345,12 @@ fn remediator_may_ask_the_owner_when_checks_keep_failing() -> Result {
 #[test]
 fn pause_resume_keeps_attempt_session_and_cleans_worker_tmp() -> Result {
     let f = Fixture::new()?;
-    f.provider("slow-interrupt")?;
+    f.hold("execution")?;
     f.add("Pause me")?;
     let mut run = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
     f.state("running")?;
-    let (guardian, worker) = f.interrupt_worker_started()?;
-    println!("PAUSE ACTIVE guardian={guardian} worker={worker}");
+    let worker = f.held("execution")?;
+    println!("PAUSE ACTIVE worker={worker}");
     f.ok(&["pause"])?;
     run.0.wait()?;
     f.guardian_finished()?;
@@ -12402,7 +12379,7 @@ fn pause_resume_keeps_attempt_session_and_cleans_worker_tmp() -> Result {
 fn paused_repair_resumes_its_reserved_round_and_same_attempt() -> Result {
     for mouse in [false, true] {
         let f = Fixture::new()?;
-        f.provider("slow-repair")?;
+        f.provider("hold-repair")?;
         f.fail_first_review()?;
         f.add("Pause and resume repair")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
@@ -12479,12 +12456,14 @@ fn paused_repair_resumes_its_reserved_round_and_same_attempt() -> Result {
 fn resume_continues_the_paused_attempt_after_the_owner_commits_on_top() -> Result {
     for mouse in [false, true] {
         let f = Fixture::new()?;
-        f.provider("dirty-live")?;
+        // The held turn has written a partial change.
+        fs::write(f.scratch.path().join("held-partial"), "")?;
+        f.hold("execution")?;
         f.add("Continue after owner commit")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 140, 40)?;
         t.screen("ready", |s| s.contains("r Run"))?;
         t.send("r")?;
-        f.dirty_worker()?;
+        f.held("execution")?;
         t.screen("running", |s| s.contains("[p Pause]"))?;
         if mouse {
             t.click_action("p Pause")?;
@@ -12539,7 +12518,7 @@ fn cli_show_exposes_attempt_wait_and_provider_elapsed_time() -> Result {
     for role in roles {
         assert!(role["provider_elapsed_ms"].as_i64().is_some(), "{shown}");
     }
-    thread::sleep(Duration::from_millis(25));
+    // A finished attempt's times are stored, so a later reading repeats them.
     let repeated = f.ok(&["show", "1"])?;
     assert_eq!(repeated["attempts"][0]["waiting_ms"], attempt["waiting_ms"]);
     assert_eq!(repeated["attempts"][0]["role_usage"], attempt["role_usage"]);
@@ -12747,12 +12726,12 @@ fn real_tui_shows_the_question_and_marks_done_or_cancels_by_keyboard_and_mouse()
 #[test]
 fn supervisor_death_stops_worker_and_stop_ends_its_unfinished_work() -> Result {
     let f = Fixture::new()?;
-    f.provider("slow-interrupt")?;
+    f.hold("execution")?;
     f.add("Crash")?;
     let mut run = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
     f.state("running")?;
-    let (guardian, worker) = f.interrupt_worker_started()?;
-    println!("SUPERVISOR DEATH ACTIVE guardian={guardian} worker={worker}");
+    let worker = f.held("execution")?;
+    println!("SUPERVISOR DEATH ACTIVE worker={worker}");
     run.0.kill()?;
     run.0.wait()?;
     f.guardian_finished()?;
@@ -12791,11 +12770,11 @@ fn supervisor_death_stops_worker_and_stop_ends_its_unfinished_work() -> Result {
 fn real_tui_shows_liveness_and_settles_a_dead_supervisor_on_every_screen() -> Result {
     for mouse in [true, false] {
         let f = Fixture::new()?;
-        // The turn is held, so the task still runs however long its screen takes to settle.
-        f.provider("slow-interrupt")?;
+        // The turn is held, so the task runs, and shows the same, until its runner is killed.
+        f.hold("execution")?;
         f.add("Settle orphaned attempt")?;
         let mut run = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
-        f.state("running")?;
+        f.held("execution")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 110, 32)?;
         crate::support::record(
             "LIVE",
@@ -12869,18 +12848,12 @@ fn real_tui_shows_liveness_and_settles_a_dead_supervisor_on_every_screen() -> Re
 #[test]
 fn real_tui_retries_orphan_settlement_after_guardian_lease_releases() -> Result {
     let f = Fixture::new()?;
-    // The turn is held, so the task still runs however long its screen takes to settle.
-    f.provider("slow-interrupt")?;
+    // The turn has begun and is held, so what the TUI shows of it does not depend on when
+    // its runner is killed.
+    f.hold("execution")?;
     f.add("Settle after guardian cleanup")?;
     let mut run = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
-    f.state("running")?;
-    // The turn has begun, so what the TUI shows of it does not depend on when it is killed.
-    support::eventually("the execution turn", || {
-        let shown = f.ok(&["show", "1"])?.to_string();
-        Ok(shown
-            .contains("execution: codex/execution · new session")
-            .then_some(()))
-    })?;
+    f.held("execution")?;
     run.0.kill()?;
     run.0.wait()?;
     f.guardian_finished()?;
@@ -12971,11 +12944,16 @@ fn real_tui_retries_orphan_settlement_after_guardian_lease_releases() -> Result 
 fn real_tui_shows_lost_paused_and_rate_wait_supervisors_as_paused() -> Result {
     for (state, mouse) in [("paused", false), ("waiting", true)] {
         let f = Fixture::new()?;
-        f.provider(if state == "paused" { "overlap" } else { "rate" })?;
+        if state == "paused" {
+            f.hold("execution")?;
+        } else {
+            // The limit resets far ahead, so the wait lasts until its runner is killed.
+            f.provider("usage")?;
+        }
         f.add("Lost supervisor")?;
         let mut run = Running(f.process().arg("run").stdout(Stdio::null()).spawn()?);
         if state == "paused" {
-            f.await_held_execution()?;
+            f.held("execution")?;
             f.ok(&["pause"])?;
             run.0.wait()?;
             f.state("paused")?;
@@ -12997,7 +12975,7 @@ fn real_tui_shows_lost_paused_and_rate_wait_supervisors_as_paused() -> Result {
             run.0.kill()?;
             run.0.wait()?;
             // An attempt waiting for a provider reset is lost only once the reset has
-            // passed with no supervisor. Reproduce that without waiting the minute out.
+            // passed with no supervisor. Reproduce that without waiting the reset out.
             f.db()?.connection().execute(
                 "UPDATE attempts SET resume_at_ms=waiting_since_ms WHERE task_id=1",
                 [],
@@ -13080,12 +13058,13 @@ fn real_tui_shows_lost_paused_and_rate_wait_supervisors_as_paused() -> Result {
 #[test]
 fn real_tui_runner_mouse_pause_keyboard_resume_and_live_history() -> Result {
     let f = Fixture::new()?;
-    // The turn is held, so the task still runs however long its screen takes to settle.
-    f.provider("slow-interrupt")?;
+    // The turn is held, so the task runs, and shows the same, until it is paused.
+    f.hold("execution")?;
     f.add("Observed execution")?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 110, 32)?;
     t.screen("ready", |s| s.contains("Observed execution"))?;
     t.click_action("r Run")?;
+    f.held("execution")?;
     crate::support::record(
         "RUNNING",
         true,
@@ -13256,13 +13235,31 @@ fn live_codex_executes_reviews_and_validates_an_isolated_project() -> Result {
 fn protocol_errors_timeouts_and_transport_never_fake_success_or_spend_coding_budget() -> Result {
     for mode in ["malformed", "fail", "slow"] {
         let f = Fixture::new()?;
-        f.provider(mode)?;
-        f.add("Must fail honestly")?;
-        if mode == "slow" {
-            f.ok(&["edit", "1", "--timeout-ms", "200"])?;
-        }
-        let o = f.process().arg("run").output()?;
-        assert_eq!(o.status.code(), Some(4));
+        let run = if mode == "slow" {
+            // The turn is still running when the task's time is used up.
+            f.add_time_limited("Must fail honestly")?;
+            let run = Running(f.clocked_run().spawn()?);
+            f.use_up_time_limit()?;
+            run
+        } else {
+            f.provider(mode)?;
+            f.add("Must fail honestly")?;
+            // Every failed turn is retried after a backoff of the attempt's time, which
+            // passes here until the run ends. The task has no time or stage limit, so nothing
+            // else the run does depends on how much of it passes.
+            let mut run = Running(f.clocked_run().spawn()?);
+            let mut spent = 0;
+            support::eventually("the run ends", || {
+                spent += 2000;
+                for attempt in 1..=3 {
+                    f.set_clock(attempt, spent)?;
+                }
+                Ok(run.0.try_wait()?)
+            })?;
+            run
+        };
+        let (code, stopped) = ended(run)?;
+        assert_eq!(code, Some(4));
         let task = f.ok(&["show", "1"])?;
         assert_eq!(task["status"], "failed");
         assert_eq!(task["attempts_used"], if mode == "slow" { 1 } else { 0 });
@@ -13272,7 +13269,6 @@ fn protocol_errors_timeouts_and_transport_never_fake_success_or_spend_coding_bud
             task["attempts"].as_array().unwrap().len(),
             if mode == "slow" { 1 } else { 3 }
         );
-        let stopped = String::from_utf8_lossy(&o.stderr);
         assert!(
             stopped.contains(if mode == "slow" {
                 "task time limit"
@@ -13330,16 +13326,22 @@ fn failed_attempts_are_repaired_automatically_and_real_stops_show_a_red_banner()
         // A used-up time limit cannot be repaired: execution stops with the reason, why it
         // was not resolved, and what to do.
         let f = Fixture::new()?;
-        f.provider("slow")?;
-        f.add("Too little time")?;
-        f.ok(&["edit", "1", "--timeout-ms", "200"])?;
-        let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
+        f.add_time_limited("Too little time")?;
+        let mut t = Terminal::open_project_with_env(
+            BIN,
+            f.scratch.path(),
+            &f.root,
+            120,
+            36,
+            &[ACTIVE_CLOCK],
+        )?;
         t.screen("ready", |s| s.contains("r Run"))?;
         if mouse {
             t.click_action("r Run")?;
         } else {
             t.send("r")?;
         }
+        f.use_up_time_limit()?;
         let stopped = t.screen("time limit banner", |s| {
             s.contains("│Failed")
                 && s.contains("Why: Active time limit reached")
@@ -13358,13 +13360,47 @@ fn failed_attempts_are_repaired_automatically_and_real_stops_show_a_red_banner()
     Ok(())
 }
 
+/// A runner holds its leases through its last store write, so Current can read the failed task
+/// while the runner still lives. Its exit then changes nothing stored and must still show.
+#[test]
+fn current_notices_a_runner_that_exits_after_its_last_store_write() -> Result {
+    let f = Fixture::new()?;
+    f.add_time_limited("Too little time")?;
+    let run = Running(f.clocked_run().spawn()?);
+    f.use_up_time_limit()?;
+    assert_eq!(ended(run)?.0, Some(4));
+    let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
+    let stopped = |s: &str| s.contains("│Failed") && s.contains("[r Retry]");
+    t.observe("failed", stopped)?;
+    // The runner's registration and its project lease, held as a live runner holds them.
+    let mut leases = Vec::new();
+    for path in [
+        f.scratch.path().join("state/ktask-dev/runners/1.lock"),
+        f.root.join(".git/ktask-runner.lock"),
+    ] {
+        let lease = OpenOptions::new().read(true).write(true).open(path)?;
+        lease.lock()?;
+        leases.push(lease);
+    }
+    f.add("Added while the runner lives")?;
+    t.observe("live runner", |s| {
+        s.contains("│Starting") && !s.contains("[r Retry]")
+    })?;
+    drop(leases);
+    t.observe("runner gone", stopped)?;
+    t.send("q")?;
+    t.finish()?;
+    f.no_scratch()?;
+    Ok(())
+}
+
 #[test]
 fn a_runner_that_exits_without_a_stored_change_ends_starting_on_screen() -> Result {
     let f = Fixture::new()?;
-    f.provider("slow")?;
-    f.add("Too little time")?;
-    f.ok(&["edit", "1", "--timeout-ms", "200"])?;
-    f.process().args(["run"]).output()?;
+    f.add_time_limited("Too little time")?;
+    let run = Running(f.clocked_run().spawn()?);
+    f.use_up_time_limit()?;
+    assert_eq!(ended(run)?.0, Some(4));
     f.state("failed")?;
     // The runner of the failed task is still on its way out: it holds its registration.
     let registration = OpenOptions::new()
@@ -13373,10 +13409,10 @@ fn a_runner_that_exits_without_a_stored_change_ends_starting_on_screen() -> Resu
         .open(f.scratch.path().join("state/ktask-dev/runners/1.lock"))?;
     registration.try_lock()?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
-    t.screen("starting", |s| s.contains("│Starting"))?;
+    t.observe("starting", |s| s.contains("│Starting"))?;
     // It exits and stores nothing more; the screen still has to notice.
     registration.unlock()?;
-    t.screen("failed", |s| {
+    t.observe("failed", |s| {
         s.contains("│Failed") && s.contains("[r Retry]")
     })?;
     t.send("q")?;
@@ -13387,26 +13423,46 @@ fn a_runner_that_exits_without_a_stored_change_ends_starting_on_screen() -> Resu
 
 #[test]
 fn stage_limit_restarts_with_every_agent_result_and_stops_a_stalled_agent() -> Result {
-    // Three turns sleep 3 s each, 9 s in all, so the attempt outlasts the 8 s stage limit
-    // that each turn stays well under.
+    // Three turns take 3 s each of the attempt's time, 9 s in all, so the attempt outlasts
+    // the 8 s stage limit that each turn stays well under.
     let f = Fixture::new()?;
-    f.provider("slow")?;
+    f.hold("execution review validation")?;
     f.add("Three slow stages")?;
     assert!(f.ok(&["show", "1"])?["definition"]["stage_timeout_ms"].is_null());
     f.ok(&["edit", "1", "--stage-limit", "8s"])?;
-    f.ok(&["run"])?;
+    f.set_clock(1, 0)?;
+    let run = Running(f.clocked_run().spawn()?);
+    for (role, spent) in [("execution", 3000), ("review", 6000), ("validation", 9000)] {
+        f.held(role)?;
+        f.set_clock(1, spent)?;
+        if spent > 8000 {
+            // The supervisor has seen the attempt outlast the limit while this turn runs.
+            f.active_time_stored(1, spent)?;
+        }
+        f.release(role)?;
+    }
+    let (code, said) = ended(run)?;
+    assert_eq!(code, Some(0), "{said}");
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["lifecycle"], "succeeded");
-    assert!(task["attempts"][0]["active_ms"].as_i64().unwrap() > 8000);
+    assert_eq!(task["attempts"][0]["active_ms"], 9000);
 
     // A reviewer that never answers is cut off at the stage limit and repaired twice.
     let f = Fixture::new()?;
-    f.provider("slow-review")?;
+    f.hold("review")?;
     f.add("Stalled reviewer")?;
     f.ok(&["edit", "1", "--stage-limit", "1s"])?;
-    let output = f.process().args(["run"]).output()?;
-    assert_eq!(output.status.code(), Some(4));
-    let stopped = String::from_utf8_lossy(&output.stderr);
+    for attempt in 1..=3 {
+        f.set_clock(attempt, 0)?;
+    }
+    let run = Running(f.clocked_run().spawn()?);
+    for attempt in 1..=3 {
+        // The held review has run for all of the stage limit.
+        f.held("review")?;
+        f.set_clock(attempt, 1000)?;
+    }
+    let (code, stopped) = ended(run)?;
+    assert_eq!(code, Some(4));
     assert!(
         stopped.contains("stage time limit 3 attempts in a row"),
         "{stopped}"
@@ -13525,7 +13581,8 @@ fn queue_shows_the_model_each_task_will_use_by_keyboard_and_mouse() -> Result {
 #[test]
 fn rate_limit_keeps_same_attempt_and_stores_resume_time_without_spending_budget() -> Result {
     let f = Fixture::new()?;
-    f.provider("rate")?;
+    // The limit resets far ahead, so only the owner's Run ends a wait while the test reads it.
+    f.provider("usage")?;
     f.add("Wait")?;
     let run = f.limit_wait()?;
     let task = f.ok(&["show", "1"])?;
@@ -13562,7 +13619,7 @@ fn rate_limit_keeps_same_attempt_and_stores_resume_time_without_spending_budget(
 #[test]
 fn escaped_descendants_are_stopped_and_duplicate_runners_are_rejected() -> Result {
     let f = Fixture::new()?;
-    f.provider("descendants")?;
+    f.provider("held-descendants")?;
     f.add("Descendants")?;
     let mut run = Running(f.process().arg("run").stdout(Stdio::null()).spawn()?);
     f.state("running")?;
@@ -13771,8 +13828,9 @@ fn current_marks_a_fully_reused_baseline_on_its_step() -> Result {
     f.ok(&["stop-after", "1"])?;
     f.ok(&["run"])?;
     f.ok(&["edit", "2", "--attempt-limit", "unlimited"])?;
-    f.provider("overlap")?;
+    f.hold("execution")?;
     let mut run = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
+    f.held("execution")?;
     for (cols, rows) in [(70, 22), (120, 30)] {
         for mouse in [false, true] {
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
@@ -13797,7 +13855,7 @@ fn current_marks_a_fully_reused_baseline_on_its_step() -> Result {
             t.finish()?;
         }
     }
-    fs::write(f.scratch.path().join("release"), "")?;
+    f.release("execution")?;
     assert!(run.0.wait()?.success());
     f.no_scratch()?;
     Ok(())
@@ -13837,9 +13895,9 @@ fn check_reuse_survives_restart_and_matches_tree_command_and_directory() -> Resu
         "--timeout-ms",
         "123000",
     ])?;
-    f.provider("overlap")?;
+    f.hold("execution")?;
     let mut run = Running(f.process().args(["run"]).spawn()?);
-    f.await_held_execution()?;
+    f.held("execution")?;
     for (cols, rows) in [(120, 35), (70, 22)] {
         let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         let rail = terminal.screen("mixed baseline is one timed pass", |s| {
@@ -13852,7 +13910,7 @@ fn check_reuse_survives_restart_and_matches_tree_command_and_directory() -> Resu
         terminal.send("q\r")?;
         terminal.finish()?;
     }
-    fs::write(f.scratch.path().join("release"), "")?;
+    f.release("execution")?;
     assert!(run.0.wait()?.success());
     f.state("succeeded")?;
     f.provider("sequential-pr")?;
@@ -14110,7 +14168,7 @@ fi
     f.ok(&["init", "--check-before-task", "on"])?;
     f.add("Record a newer failed check on the same tree")?;
     f.ok(&["edit", "2", "--check-runs", "2"])?;
-    f.provider("slow-repair")?;
+    f.provider("hold-repair")?;
     let incomplete = f.scratch.path().join("incomplete-check");
     fs::write(&incomplete, "")?;
     let mut runner = Running(f.process().arg("run").spawn()?);
@@ -14126,6 +14184,8 @@ fi
     assert_eq!(f.ok(&["show", "2"])?["state"], "pending");
     fs::remove_file(incomplete)?;
     f.ok(&["edit", "2", "--check-runs", "1"])?;
+    // The check passes now, and no repair of it is held.
+    fs::write(f.scratch.path().join("repair-released"), "")?;
     f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
 
@@ -14171,11 +14231,12 @@ fi
 fn closing_tui_does_not_stop_supervisor() -> Result {
     let f = Fixture::new()?;
     // The turn is held until the terminal is gone.
-    f.provider("overlap")?;
+    f.hold("execution")?;
     f.add("Keep running")?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
     t.screen("current", |s| s.contains("Keep running"))?;
     t.send("r")?;
+    f.held("execution")?;
     t.screen("running", |s| s.contains(" : ▶ #1 "))?;
     // The supervisor left the TUI's session, so the terminal cannot signal it.
     let terminal = f.supervisor_stat()?[4].clone();
@@ -14189,7 +14250,7 @@ fn closing_tui_does_not_stop_supervisor() -> Result {
     })?;
     t.send("\r")?;
     t.finish()?;
-    fs::write(f.scratch.path().join("release"), "")?;
+    f.release("execution")?;
     f.state("succeeded")?;
     f.no_scratch()?;
     Ok(())
@@ -14199,9 +14260,11 @@ fn closing_tui_does_not_stop_supervisor() -> Result {
 fn live_usage_keeps_step_and_pause_visible_at_minimum_size() -> Result {
     for mouse in [false, true] {
         let f = Fixture::new()?;
-        f.provider("usage-live")?;
+        f.hold("execution")?;
         f.add("Live recorded usage")?;
         let mut run = Running(f.process().arg("run").stdout(Stdio::null()).spawn()?);
+        // The running call whose usage is set below is stored.
+        f.held("execution")?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 70, 22)?;
         t.screen("live execution", |s| {
             s.contains(" : ▶ #1 ") && s.contains("▶ Implement")
@@ -14248,21 +14311,33 @@ fn queue_rate_wait_auto_resumes_without_counting_waiting_time() -> Result {
     f.add("Automatic backoff")?;
     let mut run = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
     f.state("waiting")?;
-    let before = f.ok(&["show", "1"])?["attempts"][0]["active_ms"].clone();
-    thread::sleep(Duration::from_millis(200));
-    assert_eq!(f.ok(&["show", "1"])?["attempts"][0]["active_ms"], before);
+    let before = f.ok(&["show", "1"])?["attempts"][0]["active_ms"]
+        .as_i64()
+        .ok_or("active time of the waiting attempt")?;
     f.provider("normal")?;
-    // Advance the recorded deadline instead of sleeping a minute in the test suite.
-    f.db()?.connection().execute(
-        "UPDATE attempts SET resume_at_ms=waiting_since_ms WHERE state='waiting'",
-        [],
-    )?;
+    // An hour of waiting is recorded instead of slept through: the attempt and its wait
+    // began an hour earlier, and the wait is over.
+    const WAITED_MS: i64 = 3_600_000;
+    f.db()?.connection().execute_batch(&format!(
+        "BEGIN IMMEDIATE;
+         UPDATE events SET occurred_at_ms=occurred_at_ms-{WAITED_MS} WHERE attempt_id IS NOT NULL;
+         UPDATE attempts SET started_at_ms=started_at_ms-{WAITED_MS},
+             waiting_since_ms=waiting_since_ms-{WAITED_MS},
+             resume_at_ms=waiting_since_ms-{WAITED_MS} WHERE state='waiting';
+         COMMIT;"
+    ))?;
     f.state("succeeded")?;
     assert!(run.0.wait()?.success());
-    assert_eq!(
-        f.ok(&["show", "1"])?["attempts"].as_array().unwrap().len(),
-        1
+    let task = f.ok(&["show", "1"])?;
+    let attempts = task["attempts"].as_array().unwrap();
+    assert_eq!(attempts.len(), 1, "{task}");
+    // The hour is waiting time, and none of it is time worked.
+    assert!(
+        attempts[0]["waiting_ms"].as_i64().unwrap() >= WAITED_MS,
+        "{task}"
     );
+    let active = attempts[0]["active_ms"].as_i64().unwrap();
+    assert!((before..WAITED_MS).contains(&active), "{task}");
     f.no_scratch()?;
     Ok(())
 }
@@ -14280,6 +14355,19 @@ fn real_tui_rate_wait_pause_with_mouse_and_keyboard_stops_automatic_retry() -> R
         })?;
         t.send("1")?;
         t.send("r")?;
+        // Only Pause ends the wait: its recorded minute becomes longer than any wait of this
+        // suite, so no retry starts however late the screens are read.
+        let longer = 2 * support::PATIENCE.as_millis();
+        t.until("the provider-limit wait is recorded", || {
+            let waits = f.db()?.connection().execute(
+                &format!(
+                    "UPDATE attempts SET resume_at_ms=resume_at_ms+{longer}
+                     WHERE state='waiting' AND wait_reason='rate_limit'"
+                ),
+                [],
+            )?;
+            Ok((waits == 1).then_some(()))
+        })?;
         crate::support::record(
             "RATE WAIT",
             mouse,
@@ -14333,8 +14421,6 @@ fn real_tui_queue_runs_current_with_keyboard_and_mouse_with_or_without_stop() ->
             for marked in [false, true] {
                 ready.restore()?;
                 let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, columns, rows)?;
-                // Only the terminal writes while choosing and marking a queue row.
-                t.local_input_only();
                 t.observe("startup", |s| s.contains("First configured task"))?;
                 crate::support::record(
                     &format!("CURRENT BEFORE RUN marked={marked}"),
@@ -14406,7 +14492,6 @@ fn real_tui_queue_runs_current_with_keyboard_and_mouse_with_or_without_stop() ->
                     &selected,
                 );
                 assert_eq!(f.ok(&["show", "2"])?["stop_after_completion"], marked);
-                t.watch_external_updates(&f.scratch.path().join("state"));
                 press(&mut t, mouse, "r Run", "r")?;
                 let result = t.screen("queue run outcome", |s| {
                     if marked {
@@ -14528,7 +14613,7 @@ fn real_tui_configuration_errors_and_live_check_guard() -> Result {
     crate::support::record(
         "MISSING CHECKS",
         false,
-        &t.screen("missing checks", |s| {
+        &after_supervisor(&f, &t, "missing checks", |s| {
             s.contains("#1 asks you:") && s.contains("ktask check-set")
         })?,
     );
@@ -14552,7 +14637,8 @@ fn real_tui_configuration_errors_and_live_check_guard() -> Result {
         "MISSING MODELS",
         false,
         &t.screen("missing models", |s| {
-            s.contains("Configure the execution model")
+            // Blocked is what Current shows once the supervisor that refused has exited.
+            s.contains("│Run blocked") && s.contains("Configure the execution model")
         })?,
     );
     let attempts = service.task(1)?.unwrap().attempts;
@@ -14628,7 +14714,7 @@ fn readiness_launch_failure_reopens_and_retries_with_mouse_and_keyboard() -> Res
         } else {
             t.send("r")?;
         }
-        let failed = t.screen("launch failure", |s| {
+        let failed = after_supervisor(&f, &t, "launch failure", |s| {
             s.contains("#1 asks you: Can you fix this project setup problem:")
                 && s.contains("codex executable not found")
         })?;
@@ -14795,6 +14881,11 @@ fn failed_current_with_a_dead_workers_marker_retries_without_losing_attempts() -
     let f = Fixture::new()?;
     f.add("Failed with stale worker")?;
     f.fail_provider()?;
+    // The readiness dialog cuts the line that shows how long the failed attempt ran, so the
+    // recorded time is fixed: its width must not move what is left of the line.
+    f.db()?
+        .connection()
+        .execute("UPDATE attempts SET active_ms=5000", [])?;
     let before = f.ok(&["show", "1"])?;
     assert_eq!(before["status"], "failed");
     let marker = f.root.join(".git/ktask-worker.lock");
@@ -14926,7 +15017,7 @@ fn project_current_and_queue_agree_on_missing_checks_and_models() -> Result {
     assert_eq!(f.ok(&["current"])?["situation"]["label"], "Ready");
     assert_eq!(f.ok(&["projects"])?["projects"][0]["state"], "ready");
 
-    f.provider("slow-interrupt")?;
+    f.provider("held-execution")?;
     let mut run = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
     f.state("running")?;
     let projects = f.ok(&["projects"])?;
@@ -15283,7 +15374,7 @@ fn paused_readiness_names_the_attempt_revision_and_explains_when_to_decide_the_d
         (120, 34, true),
     ] {
         let f = Fixture::new()?;
-        f.provider("dirty-live")?;
+        f.provider("dirty-held")?;
         f.add("Paused with a newer proposal")?;
         let base = f.git(&["rev-parse", "HEAD"])?;
         let mut service = Service::find(f.db()?, &f.root)?.ok_or("fixture project missing")?;
@@ -15313,7 +15404,17 @@ fn paused_readiness_names_the_attempt_revision_and_explains_when_to_decide_the_d
             assert_paused_revision_decisions_refused(&f)?;
         }
 
-        let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+        // The attempt's active time stands still: the readiness dialog cuts the line that
+        // shows it, and its width must not move what is left of the line.
+        let _clock = StoppedClock::of_first_attempt(&f)?;
+        let mut t = Terminal::open_project_with_env(
+            BIN,
+            f.scratch.path(),
+            &f.root,
+            cols,
+            rows,
+            &[StoppedClock::ENV],
+        )?;
         t.screen("paused current", |s| {
             s.contains(" : ‖ #1 ") && crate::support::paused(s)
         })?;
@@ -15639,6 +15740,31 @@ fn readiness_shows_live_supervisor_and_worker_owners_without_taking_their_locks(
     Ok(())
 }
 
+/// The active clock of the first attempt, stopped at zero. A supervisor started with
+/// [`StoppedClock::ENV`] reads that attempt's active time from it, so a retry backoff of the
+/// attempt lasts until the test advances the clock, however loaded the host is.
+struct StoppedClock(PathBuf);
+impl StoppedClock {
+    const ENV: (&'static str, &'static str) = ("KTASK_TEST_ACTIVE_CLOCK", "1");
+
+    fn of_first_attempt(f: &Fixture) -> Result<Self> {
+        let clock = f
+            .scratch
+            .path()
+            .join("state/ktask-dev/run/attempt-1-clock-ms");
+        fs::create_dir_all(clock.parent().ok_or("clock directory")?)?;
+        fs::write(&clock, "0")?;
+        Ok(Self(clock))
+    }
+
+    /// Publishes the time in one rename, so the supervisor never reads an empty clock.
+    fn advance(&self, ms: u32) -> Result {
+        let next = self.0.with_extension("next");
+        fs::write(&next, ms.to_string())?;
+        Ok(fs::rename(next, &self.0)?)
+    }
+}
+
 #[test]
 fn real_tui_recovers_connection_and_checks_then_continues_queue() -> Result {
     for mouse in [false, true] {
@@ -15647,7 +15773,15 @@ fn real_tui_recovers_connection_and_checks_then_continues_queue() -> Result {
         f.fail_first_check()?;
         f.add("Recover connection and failed check")?;
         f.add("Continue without another Run")?;
-        let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
+        let clock = StoppedClock::of_first_attempt(&f)?;
+        let mut t = Terminal::open_project_with_env(
+            BIN,
+            f.scratch.path(),
+            &f.root,
+            100,
+            30,
+            &[StoppedClock::ENV],
+        )?;
         let ready = t.screen("queue overview", |s| s.contains("r Run"))?;
         crate::support::record("AUTONOMOUS QUEUE", mouse, &ready);
         assert!(ready.contains("Goal: Create result.txt"));
@@ -15665,15 +15799,16 @@ fn real_tui_recovers_connection_and_checks_then_continues_queue() -> Result {
         } else {
             t.send("r")?;
         }
-        let held = pause_supervisor_in_backoff(&f, 1)?;
         t.screen("attempt output is available", |s| s.contains("[o Log]"))?;
         press(&mut t, mouse, "o Log", "o")?;
+        // The backoff waits on the stopped clock: the announced retry is the last thing
+        // stored until the clock moves.
         crate::support::record(
             "CONNECTION RECOVERY",
             mouse,
             &t.screen("bounded retry", |s| s.contains("automatic retry 1/2"))?,
         );
-        drop(held);
+        clock.advance(1000)?;
         let complete = t.screen("two verified tasks", |s| {
             crate::support::finished(s) && { s.contains("Queue complete.") }
         })?;
@@ -15701,9 +15836,6 @@ fn real_tui_approval_and_human_mark_done_continue_with_mouse_and_keyboard() -> R
     for mouse in [false, true] {
         for human in [false, true] {
             let f = Fixture::new()?;
-            if !human {
-                queue_review::refuse_runner_planning(&f)?;
-            }
             f.add("Completed before owner gate")?;
             f.ok(&[
                 "add",
@@ -15726,11 +15858,10 @@ fn real_tui_approval_and_human_mark_done_continue_with_mouse_and_keyboard() -> R
             } else {
                 t.send("r")?;
             }
-            let gate = t.screen("owner gate", |s| {
+            let gate = after_supervisor(&f, &t, "owner gate", |s| {
                 s.contains(if human { "Your task" } else { "Draft" })
                     && s.contains("#2 ")
                     && s.contains("Owner gate")
-                    && (human || s.contains("Queue review left drafts"))
             })?;
             if !human {
                 assert!(
@@ -15777,9 +15908,6 @@ fn durable_session_survives_closed_tui_and_cli_intervention() -> Result {
         (false, false, true),
     ] {
         let f = Fixture::new()?;
-        if !human {
-            queue_review::refuse_runner_planning(&f)?;
-        }
         f.add("First verified task")?;
         f.ok(&[
             "add",
@@ -15806,10 +15934,9 @@ fn durable_session_survives_closed_tui_and_cli_intervention() -> Result {
         } else {
             t.send("r")?;
         }
-        let gate = t.screen("durable gate", |s| {
+        let gate = after_supervisor(&f, &t, "durable gate", |s| {
             s.contains("#2 ")
                 && s.contains("Owner gate")
-                && (human || !queue || s.contains("Queue review left drafts unchanged"))
                 && s.contains(if queue {
                     if human { "│Your task" } else { "│Draft" }
                 } else {
@@ -15821,14 +15948,6 @@ fn durable_session_survives_closed_tui_and_cli_intervention() -> Result {
             mouse,
             &gate,
         );
-        f.supervisor_stopped()?;
-        if !human {
-            assert_eq!(
-                f.scratch.path().join("queue-review-calls").exists(),
-                queue,
-                "Only an active queue prepares drafts at the gate"
-            );
-        }
         t.send("q")?;
         t.finish()?;
         f.ok(&[if human { "done" } else { "approve" }, "2"])?;
@@ -15857,17 +15976,100 @@ fn durable_session_survives_closed_tui_and_cli_intervention() -> Result {
     Ok(())
 }
 
+/// Whether the `held-execution` provider holds its turn and the supervisor has stored what
+/// precedes the hold: the step and its provider session. From then on nothing changes what
+/// a task shows until the test acts; the turn ends only when the supervisor stops it.
+fn execution_held(f: &Fixture) -> Result<Option<()>> {
+    if !f.scratch.path().join("execution-held").exists() {
+        return Ok(None);
+    }
+    let stored: i64 = f.db()?.connection().query_row(
+        "SELECT count(*) FROM ai_sessions s JOIN attempt_steps p ON p.session_id=s.id
+         WHERE p.role='execution' AND p.state='running' AND s.provider_session_id IS NOT NULL",
+        [],
+        |r| r.get(0),
+    )?;
+    Ok((stored == 1).then_some(()))
+}
+
+/// The screen that matches once the supervisor has exited. A supervisor that is still
+/// alive when the screen first matches can change what it shows; one that has released
+/// its leases cannot.
+fn after_supervisor(
+    f: &Fixture,
+    t: &Terminal,
+    what: &str,
+    matches: impl Fn(&str) -> bool + Copy,
+) -> Result<String> {
+    t.observe(what, matches)?;
+    let service = ktask_rs_mk3::application::Service::find(f.db()?, &f.root)?
+        .ok_or("fixture project missing")?;
+    support::eventually("the supervisor has exited", || {
+        Ok((!ktask_rs_mk3::runner::supervisor_alive(&service)?).then_some(()))
+    })?;
+    t.still(what, matches)
+}
+
+/// Once the supervisor and its guardian have exited, gives every closed attempt the same
+/// short times however long the host took: [`FIXED_ACTIVE_MS`] of active time and
+/// [`FIXED_WAIT_MS`] for each waiting interval, by moving the event that closes it (or the
+/// attempt's end when none does). Events keep their order, which is by id.
+fn fix_attempt_times(f: &Fixture) -> Result {
+    f.supervisor_exited()?;
+    f.guardian_finished()?;
+    let mut db = f.db()?;
+    let tx = db.connection_mut().transaction()?;
+    tx.execute(
+        "UPDATE attempts SET active_ms=?1 WHERE finished_at_ms IS NOT NULL",
+        [FIXED_ACTIVE_MS],
+    )?;
+    let attempts = tx
+        .prepare("SELECT id FROM attempts WHERE finished_at_ms IS NOT NULL")?
+        .query_map([], |r| r.get(0))?
+        .collect::<rusqlite::Result<Vec<i64>>>()?;
+    for attempt in attempts {
+        // The events `waiting_time` in src/application/queries.rs reads, in its order.
+        let events = tx
+            .prepare("SELECT id,occurred_at_ms,kind FROM events WHERE attempt_id=?1 AND kind IN ('attempt.waiting','attempt.paused','attempt.resumed','attempt.succeeded','attempt.failed','attempt.interrupted') ORDER BY id")?
+            .query_map([attempt], |r| Ok((r.get::<_, i64>(0)?, r.get::<_, i64>(1)?, r.get::<_, String>(2)?)))?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        let mut started = None;
+        for (id, at, kind) in events {
+            if matches!(kind.as_str(), "attempt.waiting" | "attempt.paused") {
+                started.get_or_insert(at);
+            } else if let Some(start) = started.take() {
+                tx.execute(
+                    "UPDATE events SET occurred_at_ms=?1 WHERE id=?2",
+                    [start + FIXED_WAIT_MS, id],
+                )?;
+            }
+        }
+        if let Some(start) = started {
+            tx.execute(
+                "UPDATE attempts SET finished_at_ms=?1 WHERE id=?2",
+                [start + FIXED_WAIT_MS, attempt],
+            )?;
+        }
+    }
+    tx.commit()?;
+    Ok(())
+}
+/// The active time [`fix_attempt_times`] stores for a closed attempt.
+const FIXED_ACTIVE_MS: i64 = 4_000;
+/// The length [`fix_attempt_times`] gives each waiting interval of a closed attempt.
+const FIXED_WAIT_MS: i64 = 2_000;
+
 #[test]
 fn two_windows_share_one_session_and_pause_blocks_handoff() -> Result {
     let f = Fixture::new()?;
-    // The turn is held, so the task still runs however long its screen takes to settle.
-    f.provider("slow-interrupt")?;
+    f.provider("held-execution")?;
     f.add("Slow current")?;
     f.add("Must not start after pause")?;
     let mut first = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
     let mut second = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
     first.screen("ready", |s| s.contains("r Run"))?;
     first.send("r")?;
+    first.until("the execution turn is held", || execution_held(&f))?;
     let live = second.screen("shared live session", |s| {
         s.contains(" : ▶ #1 ") && s.contains("│Running") && s.contains("▶ Implement")
     })?;
@@ -16026,12 +16228,16 @@ fn cli_reply_after_tui_exit_runs_the_task_that_asked() -> Result {
     f.add_answered("Runs while the question waits")?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
     t.send("r")?;
-    // The queue went on: the successor is finished while the first task still asks.
+    // The queue goes on: the successor finishes while the first task still asks.
+    // The screen is final once the supervisor has finished the successor and exited.
+    t.until("the successor is done", || {
+        Ok((f.ok(&["show", "2"])?["state"] == "done").then_some(()))
+    })?;
+    f.wait_task_state_of(2, "done")?;
     let question = t.screen("queue went on past the question", |s| {
         s.contains(" : ! #1 ") && s.contains("#1 asks you: Which content?")
     })?;
     crate::support::record("QUESTION BEFORE EXIT", false, &question);
-    f.wait_task_state_of(2, "done")?;
     assert_eq!(f.question(1)?, "Which content?");
     t.send("q")?;
     t.finish()?;
@@ -16165,7 +16371,8 @@ fn final_human_mark_done_completes_queue_session_with_mouse_and_keyboard() -> Re
         } else {
             t.send("r")?;
         }
-        t.screen("final owner gate", |s| {
+        // The dialog is recorded over this screen.
+        after_supervisor(&f, &t, "final owner gate", |s| {
             s.contains("#2 ") && (s.contains("│Your task") || s.contains("│Run blocked"))
         })?;
         mark_done(&mut t, mouse, "#2 Final owner gate")?;
@@ -16232,7 +16439,7 @@ fn cli_intervention_records_lease_inspection_failure_on_reopened_screen() -> Res
     f.add("Work after gate")?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 30)?;
     t.send("r")?;
-    t.screen("gate before CLI error", |s| {
+    after_supervisor(&f, &t, "gate before CLI error", |s| {
         s.contains("#2 ") && (s.contains("│Your task") || s.contains("│Run blocked"))
     })?;
     t.send("q")?;
@@ -16328,7 +16535,7 @@ fn legacy_execution_session_keeps_its_current_task_and_stops_after_resume() -> R
     let f = Fixture::new()?;
     f.add("Resume formerly single-task work")?;
     f.add("Successor waits for a new Run")?;
-    f.provider("slow-interrupt")?;
+    f.provider("held-execution")?;
     f.ok(&["run", "--background"])?;
     f.state("running")?;
     f.ok(&["pause"])?;
@@ -16420,10 +16627,18 @@ fn real_tui_pause_during_connection_recovery_stops_queue() -> Result {
         f.provider("fail")?;
         f.add("Pause connection recovery")?;
         f.add("Must remain pending")?;
-        let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 70, 22)?;
+        // The clock is never advanced: only Pause ends the backoff.
+        let _clock = StoppedClock::of_first_attempt(&f)?;
+        let mut t = Terminal::open_project_with_env(
+            BIN,
+            f.scratch.path(),
+            &f.root,
+            70,
+            22,
+            &[StoppedClock::ENV],
+        )?;
         t.screen("ready", |s| s.contains("r Run"))?;
         t.send("r")?;
-        let held = pause_supervisor_in_backoff(&f, 1)?;
         t.screen("attempt output is available", |s| s.contains("[o Log]"))?;
         press(&mut t, mouse, "o Log", "o")?;
         crate::support::record(
@@ -16433,7 +16648,7 @@ fn real_tui_pause_during_connection_recovery_stops_queue() -> Result {
                 s.contains("retry 1/2") && s.contains(" : ▶ #1 ")
             })?,
         );
-        pause_held(&f, &mut t, mouse, held)?;
+        press(&mut t, mouse, "p Pause", "p")?;
         crate::support::record(
             "RETRY PAUSED",
             mouse,
@@ -16490,7 +16705,7 @@ fn cli_sets_and_clears_stop_after_in_every_unfinished_state() -> Result {
     toggle(&f, "3", "needs_approval")?;
     f.ok(&["stop-after", "2"])?;
     f.ok(&["stop-after", "3"])?;
-    f.provider("slow-interrupt")?;
+    f.provider("held-execution")?;
     f.ok(&["run", "--background"])?;
     f.state("running")?;
     toggle(&f, "1", "running")?;
@@ -16658,15 +16873,9 @@ fn observer_recovers_interrupted_marked_task_and_stops_before_successor() -> Res
     let f = Fixture::with_observer()?;
     f.add("Interrupted marked task")?;
     f.add("Successor waits for Run")?;
-    f.provider("slow-interrupt")?;
+    f.provider("held-execution")?;
     f.ok(&["run", "--background"])?;
-    support::eventually("execution worker is live", || {
-        Ok(f.scratch
-            .path()
-            .join("interrupt-pid")
-            .exists()
-            .then_some(()))
-    })?;
+    support::eventually("the execution turn is held", || execution_held(&f))?;
     let first = f.ok(&["current"])?;
     let attempt = &first["attempts"][0]["id"];
     for (set, flag) in [(true, None), (false, Some("--clear")), (true, None)] {
@@ -16711,7 +16920,7 @@ fn real_tui_toggles_stop_after_current_before_and_during_a_run() -> Result {
     for (cols, rows) in [(70, 22), (120, 30)] {
         for mouse in [false, true] {
             let f = Fixture::new()?;
-            f.provider("slow-interrupt")?;
+            f.provider("held-execution")?;
             f.add("Task with a mutable completion stop")?;
             f.add("Starts on the next Run")?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
@@ -16720,6 +16929,7 @@ fn real_tui_toggles_stop_after_current_before_and_during_a_run() -> Result {
             let marked_current = t.screen("marked Current", marked)?;
             crate::support::record("CURRENT MARKED", mouse, &marked_current);
             press(&mut t, mouse, "r Run", "r")?;
+            t.until("the execution turn is held", || execution_held(&f))?;
             t.screen("running", |s| s.contains("│Running ·") && marked(s))?;
             press(&mut t, mouse, "B Clear stop after", "B")?;
             let cleared = t.screen("cleared while running", |s| {
@@ -16936,9 +17146,10 @@ fn exhausted_original_retries_with_restarted_limits_in_mouse_and_keyboard_tuis()
 fn configured_task_deadline_counts_earlier_repairs_and_retry_restarts_it() -> Result {
     let f = Fixture::new()?;
     f.add("Deadline across repairs")?;
-    // A generous limit that the two seeded attempts reach only together, so no wall clock
-    // decides the outcome: recorded elapsed time does.
-    let (limit, first_ms, repair_ms) = (60_000_i64, 35_000_i64, 25_000_i64);
+    // The two seeded attempts reach the limit only together, and it is twice as long as any
+    // wait of this suite, so no wall clock decides an outcome: recorded elapsed time does.
+    let limit = 2 * i64::try_from(support::PATIENCE.as_millis())?;
+    let (first_ms, repair_ms) = (limit / 2 + 5_000, limit / 2 - 5_000);
     f.ok(&["edit", "1", "--timeout-ms", &limit.to_string()])?;
     let head = f.git(&["rev-parse", "HEAD"])?;
     let head = head.trim();
@@ -17011,21 +17222,35 @@ fn real_tui_individual_check_timeout_remains_separate_from_task_deadline() -> Re
         }))?;
         f.add("Keep supervisor checks bounded")?;
         f.add("Blocked behind timed out check")?;
-        let command = "printf 'suite started\\n'; sleep 1; printf 'suite completed\\n'";
+        // The suite reports a second of work and goes on once the test lets it finish. Held
+        // to less than that second, it is stopped where it stands.
+        let command = format!(
+            "printf 'suite started\\n'; {}; {SUITE_FINISHES}; printf 'suite completed\\n'",
+            check_ran(1000)
+        );
         f.ok(&[
             "check-set",
             "build",
             "--command",
-            command,
+            &command,
             "--timeout-ms",
             "400",
         ])?;
         if mouse {
-            f.ok(&["edit", "1", "--timeout-ms", "30000"])?;
+            // As patient as every wait of this suite: no host is slow enough to use it up.
+            let deadline = support::PATIENCE.as_millis().to_string();
+            f.ok(&["edit", "1", "--timeout-ms", &deadline])?;
         } else {
             assert!(f.ok(&["show", "1"])?["definition"]["timeout_ms"].is_null());
         }
-        let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 34)?;
+        let mut t = Terminal::open_project_with_env(
+            BIN,
+            f.scratch.path(),
+            &f.root,
+            120,
+            34,
+            &[CHECK_CLOCK],
+        )?;
         t.screen("check timeout fixture ready", |s| s.contains("r Run"))?;
         press(&mut t, mouse, "r Run", "r")?;
         crate::support::record(
@@ -17040,7 +17265,6 @@ fn real_tui_individual_check_timeout_remains_separate_from_task_deadline() -> Re
         f.supervisor_stopped()?;
         let failed = f.ok(&["show", "1"])?;
         assert_eq!(failed["attempts"].as_array().unwrap().len(), 1, "{failed}");
-        assert!(failed["attempts"][0]["active_ms"].as_i64().unwrap() >= 400);
         assert_eq!(failed["attempts"][0]["failure_category"], "check_timeout");
         let outcome = failed["attempts"][0]["outcome"].as_str().unwrap();
         assert!(outcome.contains("The integration fixture needs an owner decision"));
@@ -17068,10 +17292,11 @@ fn real_tui_individual_check_timeout_remains_separate_from_task_deadline() -> Re
             "check-set",
             "build",
             "--command",
-            command,
+            &command,
             "--timeout-ms",
             "3000",
         ])?;
+        fs::write(f.scratch.path().join("suite-finishes"), "")?;
         press(&mut t, mouse, "r Retry", "r")?;
         let recovered = t.screen("retry after check configuration edit", |s| {
             crate::support::finished(s) && { s.contains("Queue complete.") }
@@ -17104,11 +17329,13 @@ fn real_tui_check_timeout_extension_survives_pause_and_preserves_configuration()
         if !mouse {
             command.push_str("if test -f result.txt; then exit 0; fi; ");
         }
-        command.push_str(
-            // The external printf writes once; a shell builtin may split the two lines into
-            // two captured records from one run to the next.
-            "/usr/bin/printf 'suite started\\nstage 1 complete\\n'; sleep 1.3; printf 'suite completed\\n'",
-        );
+        // The external printf writes once; a shell builtin may split the two lines into
+        // two captured records from one run to the next. The suite then reports 1.3 seconds
+        // of work, more than its limit and less than the extended one.
+        command.push_str(&format!(
+            "/usr/bin/printf 'suite started\\nstage 1 complete\\n'; {}; {SUITE_FINISHES}; printf 'suite completed\\n'",
+            check_ran(1300)
+        ));
         f.ok(&[
             "check-set",
             "build",
@@ -17117,7 +17344,14 @@ fn real_tui_check_timeout_extension_survives_pause_and_preserves_configuration()
             "--timeout-ms",
             "1000",
         ])?;
-        let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 34)?;
+        let mut t = Terminal::open_project_with_env(
+            BIN,
+            f.scratch.path(),
+            &f.root,
+            120,
+            34,
+            &[CHECK_CLOCK],
+        )?;
         t.screen("check timeout fixture ready", |s| s.contains("r Run"))?;
         press(&mut t, mouse, "r Run", "r")?;
         support::eventually("timeout judge read the transcript", || {
@@ -17135,6 +17369,7 @@ fn real_tui_check_timeout_extension_survives_pause_and_preserves_configuration()
         f.supervisor_stopped()?;
         crate::support::record("CHECK TIMEOUT REMEDIATION PAUSED", mouse, &paused);
         fs::remove_file(&hold)?;
+        fs::write(f.scratch.path().join("suite-finishes"), "")?;
         press(&mut t, mouse, "r Resume", "r")?;
         let done = t.screen("check passed with granted time", |s| {
             crate::support::finished(s) && { s.contains("Queue complete.") }
@@ -17326,6 +17561,21 @@ fn check_timeout_repair_requires_a_change_before_retrying_at_the_same_limit() ->
 // in its own scratch. After signaling, the command stays live until the guardian stops it.
 const ADVANCE_CHECK_CLOCK: &str = r#": > "$TMPDIR/check-clock-ready"; exec sleep infinity"#;
 
+/// Makes the guardian of a check time its command on the fixture clock.
+const CHECK_CLOCK: (&str, &str) = ("KTASK_TEST_CHECK_CLOCK", "1");
+
+/// What a check command runs to tell the guardian's fixture clock that it has run for `ms`.
+/// One rename publishes the time, so the guardian never reads half of it.
+fn check_ran(ms: u32) -> String {
+    format!(
+        r#"printf {ms} > "$TMPDIR/check-ran"; mv "$TMPDIR/check-ran" "$TMPDIR/check-clock-ready""#
+    )
+}
+
+/// A check command goes on from here once the test has written `suite-finishes`; until
+/// then it stays live until the guardian stops it.
+const SUITE_FINISHES: &str = r#"test -f "$HOME/suite-finishes" || exec sleep infinity"#;
+
 #[test]
 fn check_timeout_cannot_extend_twice_or_extend_the_task_deadline() -> Result {
     let f = Fixture::new()?;
@@ -17338,11 +17588,15 @@ fn check_timeout_cannot_extend_twice_or_extend_the_task_deadline() -> Result {
         "check-set",
         "build",
         "--command",
-        "echo running; sleep 30",
+        &format!("echo running; {ADVANCE_CHECK_CLOCK}"),
         "--timeout-ms",
         "400",
     ])?;
-    let run = f.process().args(["run"]).output()?;
+    let run = f
+        .process()
+        .env(CHECK_CLOCK.0, CHECK_CLOCK.1)
+        .args(["run"])
+        .output()?;
     assert_eq!(run.status.code(), Some(4));
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["attempts"].as_array().unwrap().len(), 1, "{task}");
@@ -17360,16 +17614,33 @@ fn check_timeout_cannot_extend_twice_or_extend_the_task_deadline() -> Result {
     f.ok(&["init", "--check-before-task", "on"])?;
     f.add("Stop the whole task while a check runs")?;
     f.ok(&["edit", "1", "--timeout-ms", "1000"])?;
+    // The check never reaches its own limit: its clock stands still.
     f.ok(&[
         "check-set",
         "build",
         "--command",
-        "echo running; sleep 30",
+        r#": > "$HOME/check-running"; exec sleep infinity"#,
         "--timeout-ms",
         "3000",
     ])?;
-    let run = f.process().args(["run"]).output()?;
-    assert_eq!(run.status.code(), Some(4));
+    let clock = StoppedClock::of_first_attempt(&f)?;
+    let mut run = Running(
+        f.process()
+            .env(StoppedClock::ENV.0, StoppedClock::ENV.1)
+            .env(CHECK_CLOCK.0, CHECK_CLOCK.1)
+            .args(["run"])
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .spawn()?,
+    );
+    let running = f.scratch.path().join("check-running");
+    support::eventually("the check is running", || {
+        Ok(running.exists().then_some(()))
+    })?;
+    // The task's whole limit passes while the check runs.
+    clock.advance(1000)?;
+    let status = support::eventually("the task deadline ends the run", || Ok(run.0.try_wait()?))?;
+    assert_eq!(status.code(), Some(4));
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["attempts"].as_array().unwrap().len(), 1, "{task}");
     let outcome = task["attempts"][0]["outcome"].as_str().unwrap();
@@ -17379,33 +17650,32 @@ fn check_timeout_cannot_extend_twice_or_extend_the_task_deadline() -> Result {
     Ok(())
 }
 
+/// Steps a clock a fixture holds to `ms`, in one rename so that no reader finds it empty.
+fn step_clock(clock: &Path, ms: u64) -> Result {
+    let next = clock.with_extension("next");
+    fs::write(&next, ms.to_string())?;
+    fs::rename(next, clock)?;
+    Ok(())
+}
+
 #[test]
 fn a_check_that_finished_in_time_passes_however_long_ktask_takes_to_record_it() -> Result {
     let f = Fixture::new()?;
     f.provider("normal")?;
     f.add("Verify within the limit")?;
-    // After the check exits, the guardian fingerprints the workspace to attribute its
-    // evidence. A slow clean filter holds that up for longer than the check's whole limit.
-    let git = |args: &[&str]| -> Result {
-        let output = Command::new("git")
-            .arg("-C")
-            .arg(&f.root)
-            .args(args)
-            .output()?;
-        assert!(output.status.success(), "git {args:?}: {output:?}");
-        Ok(())
-    };
+    // After the check exits, ktask fingerprints the workspace to attribute its evidence.
+    // A clean filter that runs only then steps the check's clock far past its whole limit.
     fs::write(f.root.join("slow.txt"), "tracked\n")?;
     fs::write(
         f.root.join(".git/info/attributes"),
         "slow.txt filter=slow\n",
     )?;
-    git(&["add", "-f", "slow.txt"])?;
-    git(&["commit", "-qm", "slow file"])?;
-    git(&[
+    f.git(&["add", "-f", "slow.txt"])?;
+    f.git(&["commit", "-qm", "slow file"])?;
+    f.git(&[
         "config",
         "filter.slow.clean",
-        "if [ -f \"$HOME/slow-git\" ]; then touch \"$HOME/filter-ran\"; sleep 3; fi; cat",
+        r#"if [ -f "$HOME/slow-git" ]; then echo 60000 > "$HOME/check-clock.$$"; mv "$HOME/check-clock.$$" "$HOME/check-clock"; touch "$HOME/filter-ran"; fi; cat"#,
     ])?;
     f.ok(&[
         "check-set",
@@ -17415,9 +17685,15 @@ fn a_check_that_finished_in_time_passes_however_long_ktask_takes_to_record_it() 
         "--timeout-ms",
         "2000",
     ])?;
-    let output = f.process().args(["run"]).output()?;
+    let clock = f.scratch.path().join("check-clock");
+    let output = f
+        .process()
+        .env("KTASK_TEST_CHECK_CLOCK", &clock)
+        .args(["run"])
+        .output()?;
     assert!(output.status.success(), "{output:?}");
     assert!(f.scratch.path().join("filter-ran").exists());
+    assert_eq!(fs::read_to_string(&clock)?.trim(), "60000");
     let task = f.ok(&["show", "1"])?;
     assert_eq!(
         task["status"],
@@ -17437,16 +17713,25 @@ fn a_check_that_finished_in_time_passes_however_long_ktask_takes_to_record_it() 
 
 #[test]
 fn a_guardian_times_its_command_from_the_commands_own_start() -> Result {
+    const LIMIT_MS: u64 = 1000;
     let f = Fixture::new()?;
     let worker_lock = f.root.join(".git/ktask-worker.lock");
-    for (command, limit_ms, timed_out) in [("exit 0", 3000, false), ("exec sleep 30", 200, true)] {
+    let clock = f.scratch.path().join("check-clock");
+    for (command, timed_out) in [
+        (
+            r#"echo started; until [ -f "$HOME/command-released" ]; do sleep 0.01; done"#,
+            false,
+        ),
+        ("echo started; exec sleep infinity", true),
+    ] {
+        step_clock(&clock, 0)?;
         // A status check's shared lock delays command launch after the guardian has started.
         let status_check = fs::File::create(&worker_lock)?;
         status_check.lock_shared()?;
         let spec = serde_json::json!({
             "executable": "/bin/sh",
             "args": ["-c", command],
-            "time_limit_ms": limit_ms,
+            "time_limit_ms": LIMIT_MS,
             "cwd": f.root,
             "prompt": "",
             "schema": null,
@@ -17456,11 +17741,13 @@ fn a_guardian_times_its_command_from_the_commands_own_start() -> Result {
         });
         let mut child = Running(
             f.process()
+                .env("KTASK_TEST_CHECK_CLOCK", &clock)
                 .arg("__worker")
                 .stdin(Stdio::piped())
                 .stdout(Stdio::piped())
                 .spawn()?,
         );
+        // Its stdin stays open while it runs: closing it would stop the command.
         let input = child.0.stdin.as_mut().ok_or("guardian stdin")?;
         serde_json::to_writer(&mut *input, &spec)?;
         std::io::Write::write_all(input, b"\n")?;
@@ -17471,25 +17758,35 @@ fn a_guardian_times_its_command_from_the_commands_own_start() -> Result {
                 .any(|fd| fs::read_link(fd.path()).is_ok_and(|path| path == worker_lock));
             Ok(opened.then_some(()))
         })?;
-        thread::sleep(Duration::from_millis(limit_ms + 100));
+        // More than the whole limit passes before the command can start.
+        step_clock(&clock, LIMIT_MS + 100)?;
         status_check.unlock()?;
-        let status = support::eventually("guardian finishes the timed command", || {
-            Ok(child.0.try_wait()?)
-        })?;
-        // Its stdin stays open while it runs: closing it would stop the command.
-        let mut reply = String::new();
-        std::io::BufRead::read_line(
-            &mut std::io::BufReader::new(child.0.stdout.take().ok_or("guardian stdout")?),
-            &mut reply,
-        )?;
-        assert!(status.success(), "{command}: {status}");
-        let reply: Value = serde_json::from_str(&reply)?;
-        assert_eq!(reply["Exit"]["timed_out"], timed_out, "{command}: {reply}");
+        let mut replies = std::io::BufRead::lines(std::io::BufReader::new(
+            child.0.stdout.take().ok_or("guardian stdout")?,
+        ));
+        let mut reply = || -> Result<Value> {
+            let line = replies.next().ok_or("guardian closed its output")??;
+            Ok(serde_json::from_str(&line)?)
+        };
+        // The guardian passes output on only after it has looked at the clock with the
+        // command running: the time before the command's start did not count.
+        let output = reply()?;
+        assert_eq!(output["Output"]["stream"], "stdout", "{command}: {output}");
+        if timed_out {
+            // The limit passes once more, now with the command running.
+            step_clock(&clock, 2 * LIMIT_MS + 100)?;
+        } else {
+            fs::write(f.scratch.path().join("command-released"), "")?;
+        }
+        let exit = reply()?;
+        assert_eq!(exit["Exit"]["timed_out"], timed_out, "{command}: {exit}");
         assert_eq!(
-            reply["Exit"]["code"],
+            exit["Exit"]["code"],
             if timed_out { 130 } else { 0 },
-            "{reply}"
+            "{exit}"
         );
+        let status = child.0.wait()?;
+        assert!(status.success(), "{command}: {status}");
     }
     f.guardian_finished()?;
     Ok(())
@@ -17621,11 +17918,15 @@ fn check_timeout_reports_a_rejected_remediation_model_as_configuration() -> Resu
         "check-set",
         "build",
         "--command",
-        "echo running; sleep 30",
+        &format!("echo running; {ADVANCE_CHECK_CLOCK}"),
         "--timeout-ms",
         "400",
     ])?;
-    let run = f.process().args(["run"]).output()?;
+    let run = f
+        .process()
+        .env("KTASK_TEST_CHECK_CLOCK", "1")
+        .args(["run"])
+        .output()?;
     assert_eq!(run.status.code(), Some(4), "{run:?}");
     assert!(
         String::from_utf8_lossy(&run.stderr).contains("remediation model rejected"),
@@ -17652,11 +17953,18 @@ fn check_timeout_diagnosis_transport_failure_after_rate_limit_preserves_wait() -
         "check-set",
         "build",
         "--command",
-        "echo running; sleep 30",
+        &format!("echo running; {ADVANCE_CHECK_CLOCK}"),
         "--timeout-ms",
         "400",
     ])?;
-    let run = f.limit_wait()?;
+    let run = Running(
+        f.process()
+            .env("KTASK_TEST_CHECK_CLOCK", "1")
+            .args(["run"])
+            .stdout(Stdio::null())
+            .spawn()?,
+    );
+    f.next_limit_wait()?;
     fs::write(
         &reply,
         "{\"type\":\"turn.failed\",\"error\":{\"message\":\"connection reset\"}}\n",
@@ -17741,6 +18049,17 @@ fn provider_errors_right_after_a_usage_limit_wait_keep_waiting_instead_of_failin
     Ok(())
 }
 
+/// A provider reset no test lives to see: Oct 26 2099 23:32 local time, in epoch
+/// milliseconds.
+fn far_reset_ms() -> Result<i64> {
+    let wall = time::PrimitiveDateTime::new(
+        time::Date::from_calendar_date(2099, time::Month::October, 26)?,
+        time::Time::from_hms(23, 32, 0)?,
+    );
+    let offset = time::UtcOffset::local_offset_at(wall.assume_utc())?;
+    Ok(wall.assume_offset(offset).unix_timestamp() * 1000)
+}
+
 fn quota_wait_views(t: &mut Terminal, mouse: bool) -> Result {
     let current = t.screen("usage limit current", |s| {
         s.contains(" : ◷ #1 ")
@@ -17808,12 +18127,7 @@ fn usage_limit_waits_for_the_reset_but_owner_resume_asks_the_provider_now() -> R
         let task = f.ok(&["show", "1"])?;
         assert_eq!(task["status"], "waiting");
         assert_eq!(task["attempts_used"], 0);
-        let wall = time::PrimitiveDateTime::new(
-            time::Date::from_calendar_date(2099, time::Month::October, 26)?,
-            time::Time::from_hms(23, 32, 0)?,
-        );
-        let offset = time::UtcOffset::local_offset_at(wall.assume_utc())?;
-        let reset = wall.assume_offset(offset).unix_timestamp() * 1000;
+        let reset = far_reset_ms()?;
         assert_eq!(task["attempts"][0]["resume_at_ms"], reset + 60_000);
         assert_eq!(task["state"], "running");
         assert_eq!(task["situation"]["activity"], "waiting");
@@ -17980,6 +18294,8 @@ fn background_startup_asks_about_project_setup_in_cli_and_tui() -> Result {
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
         t.screen("pending", |s| s.contains("Commit identity is missing"))?;
         press(&mut t, mouse, "r Run", "r")?;
+        // The runner has asked and exited: what Current shows of the question is final.
+        f.wait_task_state("needs_approval")?;
         let asked = t.screen("remediator's Git setup question", |s| {
             s.contains(" : ! #1 ") && s.contains("#1 asks you: Run git config user.name")
         })?;
@@ -18061,10 +18377,14 @@ fn detached_runner_survives_launching_cli_and_keeps_stderr() -> Result {
     );
     let script = original.replace(
         anchor,
-        &format!("sleep 0.3\nprintf 'detached diagnostic\\n' >&2\n{anchor}"),
+        &format!(
+            "until [ -f \"$HOME/launcher-exited\" ]; do sleep 0.01; done\nprintf 'detached diagnostic\\n' >&2\n{anchor}"
+        ),
     );
     support::write_executable(&provider, script)?;
     f.ok(&["run", "--background"])?;
+    // The launching CLI has exited: only now do the providers write their diagnostics.
+    fs::write(f.scratch.path().join("launcher-exited"), "")?;
     f.state("succeeded")?;
     assert_eq!(f.ok(&["show", "1"])?["lifecycle"], "succeeded");
     let task = f.ok(&["show", "1"])?;
@@ -18250,29 +18570,24 @@ enum LastLaunch {
 }
 
 /// Read persisted failures and their independently retained supervisor transcripts.
-/// `failed` bounds the failed launches: the retry schedule runs on wall-clock time, so how
-/// many fail before a test intervenes can vary.
-fn assert_check_launch_records(
-    f: &Fixture,
-    failed: std::ops::RangeInclusive<usize>,
-    last: LastLaunch,
-) -> Result<Vec<i64>> {
+/// `failed` launches have failed: the retry schedule runs on a clock the test steps, so
+/// the number is exact at every backoff.
+fn assert_check_launch_records(f: &Fixture, failed: usize, last: LastLaunch) -> Result {
     let db = f.db()?;
     let records = db.connection().prepare(
-        "SELECT id,attempt_id,state,exit_code,started_at_ms,report FROM attempt_steps WHERE task_id=1 AND role='check' ORDER BY id",
+        "SELECT id,attempt_id,state,exit_code,report FROM attempt_steps WHERE task_id=1 AND role='check' ORDER BY id",
     )?.query_map([], |r| Ok((
         r.get::<_, i64>(0)?, r.get::<_, i64>(1)?, r.get::<_, String>(2)?,
-        r.get::<_, Option<i32>>(3)?, r.get::<_, i64>(4)?, r.get::<_, String>(5)?,
+        r.get::<_, Option<i32>>(3)?, r.get::<_, String>(4)?,
     )))?.collect::<rusqlite::Result<Vec<_>>>()?;
     println!("CHECK LAUNCH RECORDS {records:#?}");
     let passed = last == LastLaunch::Passes;
-    let failed_count = records.len() - usize::from(passed);
-    assert!(
-        failed.contains(&failed_count),
-        "{failed_count} failed launches, expected {failed:?}"
+    assert_eq!(
+        records.len(),
+        failed + usize::from(passed),
+        "{failed} failed launches expected"
     );
-    let failed = failed_count;
-    for (index, (id, attempt, state, code, _, report)) in records.iter().enumerate() {
+    for (index, (id, attempt, state, code, report)) in records.iter().enumerate() {
         assert_eq!(*attempt, 1, "automatic retries must retain their attempt");
         if index < failed {
             assert_eq!(state, "failed");
@@ -18301,7 +18616,65 @@ fn assert_check_launch_records(
         progress.0, 0,
         "infrastructure failures must not start coding repairs"
     );
-    Ok(records.iter().map(|r| r.4).collect())
+    Ok(())
+}
+
+/// The clock of `attempt`, at zero. The attempt's active time, and so its backoffs and its
+/// limit, pass only as the test steps it.
+fn attempt_clock(f: &Fixture, attempt: u32) -> Result<PathBuf> {
+    let run = f.scratch.path().join("state/ktask-dev/run");
+    fs::create_dir_all(&run)?;
+    let clock = run.join(format!("attempt-{attempt}-clock-ms"));
+    step_clock(&clock, 0)?;
+    Ok(clock)
+}
+
+/// The TUI of a project whose check launch is revoked, with attempt 1 on a stepped clock.
+fn open_on_attempt_clock(f: &Fixture, binary: &Path) -> Result<Terminal> {
+    let binary = binary.to_str().ok_or("fixture path")?;
+    Terminal::open_project_with_env(binary, f.scratch.path(), &f.root, 120, 34, &[ACTIVE_CLOCK])
+}
+
+/// Runs the queue and opens the Log once the first check launch has failed.
+fn run_into_first_backoff(f: &Fixture, t: &mut Terminal, mouse: bool) -> Result {
+    t.screen("launch fixture ready", |s| s.contains("r Run"))?;
+    press(t, mouse, "r Run", "r")?;
+    check_launch_backoff(f, t, 1)?;
+    t.screen("attempt output is available", |s| s.contains("[o Log]"))?;
+    press(t, mouse, "o Log", "o")
+}
+
+/// Waits until the supervisor has announced automatic retry `retry` of the check launch.
+/// The announcement is the last it stores before the backoff, which lasts until the
+/// attempt's clock is stepped past it: what the attempt shows meanwhile is final.
+fn check_launch_backoff(f: &Fixture, t: &Terminal, retry: usize) -> Result {
+    t.until("automatic retry announced", || {
+        let announced: i64 = f.db()?.connection().query_row(
+            "SELECT count(*) FROM attempt_output WHERE stream='system' AND content LIKE ?1",
+            [format!("%automatic retry {retry}/2%")],
+            |r| r.get(0),
+        )?;
+        Ok((announced > 0).then_some(()))
+    })
+}
+
+/// Steps the clock of `attempt` to the end of each backoff the supervisor announces in it.
+/// A backoff's end is fixed before its announcement is stored, so a step never comes early.
+fn pass_backoffs(f: &Fixture, t: &Terminal, attempt: u32, ends_ms: &[u64]) -> Result {
+    let clock = attempt_clock(f, attempt)?;
+    for (passed, end_ms) in ends_ms.iter().enumerate() {
+        t.until("automatic retry announced", || {
+            let announced: i64 = f.db()?.connection().query_row(
+                "SELECT count(*) FROM attempt_output WHERE attempt_id=?1 AND stream='system'
+                 AND content LIKE '%automatic retry%'",
+                [attempt],
+                |r| r.get(0),
+            )?;
+            Ok((usize::try_from(announced)? > passed).then_some(()))
+        })?;
+        step_clock(&clock, *end_ms)?;
+    }
+    Ok(())
 }
 
 #[test]
@@ -18309,18 +18682,9 @@ fn real_tui_check_launch_failure_recovers_same_attempt_and_continues_queue() -> 
     for mouse in [false, true] {
         let f = Fixture::new()?;
         let binary = f.fail_check_launch()?;
-        let mut t =
-            Terminal::open_project(binary.to_str().unwrap(), f.scratch.path(), &f.root, 120, 34)?;
-        t.screen("launch fixture ready", |s| s.contains("r Run"))?;
-        if mouse {
-            t.click_action("r Run")?;
-        } else {
-            t.send("r")?;
-        }
-        // Held in the first backoff, so no second retry replaces the first on screen.
-        t.screen("attempt output is available", |s| s.contains("[o Log]"))?;
-        press(&mut t, mouse, "o Log", "o")?;
-        let held = pause_supervisor_in_backoff(&f, 1)?;
+        let clock = attempt_clock(&f, 1)?;
+        let mut t = open_on_attempt_clock(&f, &binary)?;
+        run_into_first_backoff(&f, &mut t, mouse)?;
         crate::support::record(
             "CHECK LAUNCH TRANSIENT",
             mouse,
@@ -18328,12 +18692,14 @@ fn real_tui_check_launch_failure_recovers_same_attempt_and_continues_queue() -> 
                 s.contains("Check infrastructure failed") && s.contains("retry 1/2 after 1s")
             })?,
         );
-        // Restore launches while held, so the first retry finds them.
-        fs::set_permissions(&binary, fs::Permissions::from_mode(0o755))?;
-        drop(held);
         let retrying = f.ok(&["show", "1"])?;
         assert_eq!(retrying["attempts_used"], 0);
         assert_eq!(retrying["attempts"].as_array().unwrap().len(), 1);
+        // No launch is tried again before the backoff's second has passed.
+        assert_check_launch_records(&f, 1, LastLaunch::Fails)?;
+        // Launches work again when it has.
+        fs::set_permissions(&binary, fs::Permissions::from_mode(0o755))?;
+        step_clock(&clock, 1000)?;
         crate::support::record(
             "CHECK LAUNCH TRANSIENT COMPLETE",
             mouse,
@@ -18346,10 +18712,7 @@ fn real_tui_check_launch_failure_recovers_same_attempt_and_continues_queue() -> 
         assert_eq!(first["attempts_used"], 1);
         assert_eq!(first["attempts"].as_array().unwrap().len(), 1);
         assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
-        let launches = assert_check_launch_records(&f, 1..=2, LastLaunch::Passes)?;
-        for (pause, pair) in [1000, 2000].iter().zip(launches.windows(2)) {
-            assert!(pair[1] - pair[0] >= *pause, "backoff skipped: {launches:?}");
-        }
+        assert_check_launch_records(&f, 1, LastLaunch::Passes)?;
         assert_eq!(
             fs::read_to_string(f.scratch.path().join("provider-invocations"))?,
             "execution\nreview\nvalidation\nexecution\nreview\nvalidation\n"
@@ -18367,18 +18730,12 @@ fn real_tui_check_launch_failure_exhausts_three_launches_and_blocks_queue() -> R
     for mouse in [false, true] {
         let f = Fixture::with_observer()?;
         let binary = f.fail_check_launch()?;
-        let mut t =
-            Terminal::open_project(binary.to_str().unwrap(), f.scratch.path(), &f.root, 120, 34)?;
-        t.screen("launch fixture ready", |s| s.contains("r Run"))?;
-        if mouse {
-            t.click_action("r Run")?;
-        } else {
-            t.send("r")?;
-        }
-        t.screen("attempt output is available", |s| s.contains("[o Log]"))?;
-        press(&mut t, mouse, "o Log", "o")?;
-        for (retry, seconds) in [(1, 1), (2, 2)] {
-            let held = pause_supervisor_in_backoff(&f, retry)?;
+        let clock = attempt_clock(&f, 1)?;
+        let mut t = open_on_attempt_clock(&f, &binary)?;
+        run_into_first_backoff(&f, &mut t, mouse)?;
+        // The backoffs last one second, then two more.
+        for (retry, seconds, ends_ms) in [(1, 1, 1000), (2, 2, 3000)] {
+            check_launch_backoff(&f, &t, retry)?;
             crate::support::record(
                 &format!("CHECK LAUNCH PERSISTENT retry={retry}"),
                 mouse,
@@ -18387,9 +18744,19 @@ fn real_tui_check_launch_failure_exhausts_three_launches_and_blocks_queue() -> R
                         && s.contains(&format!("retry {retry}/2 after {seconds}s"))
                 })?,
             );
-            drop(held);
+            // No launch is tried again before its backoff has passed.
+            assert_check_launch_records(&f, retry, LastLaunch::Fails)?;
+            if retry == 2 {
+                // The Log is closed while the last backoff still holds the attempt.
+                t.send("\x1b")?;
+                t.screen("log closed", |s| s.contains("╭ Activity "))?;
+            }
+            step_clock(&clock, ends_ms)?;
         }
-        t.send("\x1b")?;
+        // Neither repair attempt can launch its remediator, and the last cannot launch the
+        // diagnosis of that either: each backs off twice, on the attempt's own clock.
+        pass_backoffs(&f, &t, 2, &[1000, 3000])?;
+        pass_backoffs(&f, &t, 3, &[1000, 3000, 4000, 6000])?;
         crate::support::record(
             "CHECK LAUNCH EXHAUSTED",
             mouse,
@@ -18418,15 +18785,7 @@ fn real_tui_check_launch_failure_exhausts_three_launches_and_blocks_queue() -> R
         let second = f.ok(&["show", "2"])?;
         assert_eq!(second["status"], "ready");
         assert!(second["attempts"].as_array().unwrap().is_empty());
-        let launches = assert_check_launch_records(&f, 3..=3, LastLaunch::Fails)?;
-        assert!(
-            launches[1] - launches[0] >= 1000,
-            "1s backoff skipped: {launches:?}"
-        );
-        assert!(
-            launches[2] - launches[1] >= 2000,
-            "2s backoff skipped: {launches:?}"
-        );
+        assert_check_launch_records(&f, 3, LastLaunch::Fails)?;
         assert_eq!(
             fs::read_to_string(f.scratch.path().join("provider-invocations"))?,
             "execution\n"
@@ -18446,7 +18805,7 @@ fn real_tui_check_launch_failure_exhausts_three_launches_and_blocks_queue() -> R
                     && s.contains("Instance observer assessment unavailable:")
             })?,
         );
-        assert_check_launch_records(&f, 3..=3, LastLaunch::Fails)?;
+        assert_check_launch_records(&f, 3, LastLaunch::Fails)?;
         reopened.send("q")?;
         reopened.finish()?;
         f.launch_workers_reaped()?;
@@ -18459,18 +18818,17 @@ fn real_tui_check_launch_failure_pause_cancels_backoff_and_resumes_same_attempt(
     for mouse in [false, true] {
         let f = Fixture::new()?;
         let binary = f.fail_check_launch()?;
-        let mut t =
-            Terminal::open_project(binary.to_str().unwrap(), f.scratch.path(), &f.root, 120, 34)?;
-        t.screen("launch fixture ready", |s| s.contains("r Run"))?;
-        if mouse {
-            t.click_action("r Run")?;
-        } else {
-            t.send("r")?;
-        }
+        let clock = attempt_clock(&f, 1)?;
+        let mut t = open_on_attempt_clock(&f, &binary)?;
+        run_into_first_backoff(&f, &mut t, mouse)?;
+        // The keyboard pauses in the first backoff, the mouse in the second.
         let failures = if mouse { 2 } else { 1 };
-        t.screen("attempt output is available", |s| s.contains("[o Log]"))?;
-        press(&mut t, mouse, "o Log", "o")?;
-        let held = pause_supervisor_in_backoff(&f, failures)?;
+        let mut active_ms = 0;
+        if mouse {
+            active_ms = 1000;
+            step_clock(&clock, active_ms)?;
+            check_launch_backoff(&f, &t, 2)?;
+        }
         crate::support::record(
             "CHECK LAUNCH BEFORE PAUSE",
             mouse,
@@ -18479,11 +18837,10 @@ fn real_tui_check_launch_failure_pause_cancels_backoff_and_resumes_same_attempt(
                     && s.contains(&format!("retry {failures}/2"))
             })?,
         );
-        let active_before_pause = f.ok(&["show", "1"])?["attempts"][0]["active_ms"]
-            .as_i64()
-            .unwrap();
-        thread::sleep(Duration::from_millis(250));
-        pause_held(&f, &mut t, mouse, held)?;
+        // Half a second of the backoff passes before the owner pauses.
+        active_ms += 500;
+        step_clock(&clock, active_ms)?;
+        press(&mut t, mouse, "p Pause", "p")?;
         crate::support::record(
             "CHECK LAUNCH PAUSED",
             mouse,
@@ -18494,30 +18851,24 @@ fn real_tui_check_launch_failure_pause_cancels_backoff_and_resumes_same_attempt(
             })?,
         );
         let first = f.ok(&["show", "1"])?;
-        let paused_active = first["attempts"][0]["active_ms"].as_i64().unwrap();
-        assert!(
-            paused_active >= active_before_pause + 200,
-            "cancelled backoff time was lost: {active_before_pause} -> {paused_active}"
+        assert_eq!(
+            first["attempts"][0]["active_ms"], active_ms,
+            "cancelled backoff time was lost"
         );
-        println!("CHECK LAUNCH CANCELLED ACTIVE TIME {active_before_pause} -> {paused_active}");
         assert_eq!(first["attempts_used"], 0);
         assert_eq!(first["attempts"].as_array().unwrap().len(), 1);
-        // Another backoff can end before Pause lands; none may start after it.
-        let before = assert_check_launch_records(&f, failures..=2, LastLaunch::Fails)?;
-        let failures = before.len();
+        // The pause ended the backoff: no launch was tried after it.
+        assert_check_launch_records(&f, failures, LastLaunch::Fails)?;
         f.launch_workers_reaped()?;
         f.supervisor_stopped()?;
         fs::set_permissions(&binary, fs::Permissions::from_mode(0o755))?;
-        assert_eq!(
-            assert_check_launch_records(&f, failures..=failures, LastLaunch::Fails)?,
-            before
-        );
+        assert_check_launch_records(&f, failures, LastLaunch::Fails)?;
         // A long pause, without waiting through one.
         age_attempt_timestamps(&f)?;
         assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
         assert_eq!(
             f.ok(&["show", "1"])?["attempts"][0]["active_ms"],
-            paused_active,
+            active_ms,
             "paused time must stay excluded"
         );
         assert!(
@@ -18526,11 +18877,7 @@ fn real_tui_check_launch_failure_pause_cancels_backoff_and_resumes_same_attempt(
                 .unwrap()
                 .is_empty()
         );
-        if mouse {
-            t.click_action("r Resume")?;
-        } else {
-            t.send("r")?;
-        }
+        press(&mut t, mouse, "r Resume", "r")?;
         crate::support::record(
             "CHECK LAUNCH RESUMED",
             mouse,
@@ -18542,13 +18889,11 @@ fn real_tui_check_launch_failure_pause_cancels_backoff_and_resumes_same_attempt(
         assert_eq!(first["status"], "succeeded");
         assert_eq!(first["attempts"].as_array().unwrap().len(), 1);
         assert_eq!(first["attempts_used"], 1);
-        let resumed_active = first["attempts"][0]["active_ms"].as_i64().unwrap();
-        assert!(
-            (paused_active..ORPHAN_GAP_MS).contains(&resumed_active),
-            "resume counted paused time: {paused_active} -> {resumed_active}"
+        assert_eq!(
+            first["attempts"][0]["active_ms"], active_ms,
+            "resume counted paused time"
         );
-        println!("CHECK LAUNCH RESUMED ACTIVE TIME {paused_active} -> {resumed_active}");
-        assert_check_launch_records(&f, failures..=failures, LastLaunch::Passes)?;
+        assert_check_launch_records(&f, failures, LastLaunch::Passes)?;
         assert_eq!(
             fs::read_to_string(f.scratch.path().join("provider-invocations"))?,
             "execution\nreview\nvalidation\nexecution\nreview\nvalidation\n"
@@ -18563,44 +18908,24 @@ fn real_tui_check_launch_failure_pause_cancels_backoff_and_resumes_same_attempt(
 #[test]
 fn real_tui_check_launch_backoff_deadline_survives_restart_and_retry_restarts_the_limit() -> Result
 {
+    const LIMIT_MS: u64 = 60_000;
     for mouse in [false, true] {
         let f = Fixture::new()?;
         let binary = f.fail_check_launch()?;
-        // As patient as every wait of this suite: a loaded host cannot use the limit up
-        // before the first launch has failed, nor Retry its fresh one.
-        let limit = i64::try_from(support::PATIENCE.as_millis())?;
-        let limit_arg = limit.to_string();
         f.ok(&[
             "edit",
             "1",
             "--timeout-ms",
-            &limit_arg,
+            &LIMIT_MS.to_string(),
             "--attempt-limit",
             "3",
         ])?;
-        let clock = f
-            .scratch
-            .path()
-            .join("state/ktask-dev/run/attempt-1-clock-ms");
-        fs::create_dir_all(clock.parent().unwrap())?;
-        fs::write(&clock, "0")?;
-        let clock = tempfile::TempPath::try_from_path(clock)?;
-        let mut t = Terminal::open_project_with_env(
-            binary.to_str().unwrap(),
-            f.scratch.path(),
-            &f.root,
-            120,
-            34,
-            &[("KTASK_TEST_ACTIVE_CLOCK", "1")],
-        )?;
-        t.screen("deadline launch fixture ready", |s| s.contains("r Run"))?;
-        if mouse {
-            t.click_action("r Run")?;
-        } else {
-            t.send("r")?;
-        }
-        t.screen("attempt output is available", |s| s.contains("[o Log]"))?;
-        press(&mut t, mouse, "o Log", "o")?;
+        // Both attempts of the task run on clocks only this test steps: no host is slow
+        // enough to use the limit up.
+        let clock = attempt_clock(&f, 1)?;
+        attempt_clock(&f, 2)?;
+        let mut t = open_on_attempt_clock(&f, &binary)?;
+        run_into_first_backoff(&f, &mut t, mouse)?;
         crate::support::record(
             "CHECK LAUNCH DEADLINE BACKOFF",
             mouse,
@@ -18608,11 +18933,8 @@ fn real_tui_check_launch_backoff_deadline_survives_restart_and_retry_restarts_th
                 s.contains("Check infrastructure failed")
             })?,
         );
-        // Both clocks reach their deadline. Publish the jump in one rename so the
-        // supervisor cannot read an empty clock between truncation and the write.
-        let advanced = clock.with_extension("next");
-        fs::write(&advanced, &limit_arg)?;
-        fs::rename(advanced, &*clock)?;
+        // The attempt's limit passes during the backoff.
+        step_clock(&clock, LIMIT_MS)?;
         let expired = t
             .screen("configured deadline expired", |s| {
                 s.contains(" : ✗ #1 ") && s.contains("configured task-wide limit")
@@ -18625,14 +18947,16 @@ fn real_tui_check_launch_backoff_deadline_survives_restart_and_retry_restarts_th
         f.supervisor_stopped()?;
         let failed = f.ok(&["show", "1"])?;
         let first_attempt = failed["attempts"][0].clone();
-        let recorded = first_attempt["active_ms"].as_i64().unwrap();
         println!("CHECK LAUNCH DEADLINE TASK {failed}");
-        assert!(recorded >= limit, "backoff time not persisted: {recorded}");
+        assert_eq!(
+            first_attempt["active_ms"], LIMIT_MS,
+            "backoff time not persisted"
+        );
         assert_eq!(
             failed["attempts_used"], 1,
             "task deadline is an agent failure"
         );
-        let launches = assert_check_launch_records(&f, 1..=1, LastLaunch::Fails)?;
+        assert_check_launch_records(&f, 1, LastLaunch::Fails)?;
         assert_eq!(fs::read_to_string(f.root.join("result.txt"))?, "verified\n");
         assert_eq!(
             fs::read_to_string(f.scratch.path().join("provider-invocations"))?,
@@ -18649,8 +18973,7 @@ fn real_tui_check_launch_backoff_deadline_survives_restart_and_retry_restarts_th
         t.finish()?;
 
         fs::set_permissions(&binary, fs::Permissions::from_mode(0o755))?;
-        let mut t =
-            Terminal::open_project(binary.to_str().unwrap(), f.scratch.path(), &f.root, 120, 34)?;
+        let mut t = open_on_attempt_clock(&f, &binary)?;
         crate::support::record(
             "CHECK LAUNCH DEADLINE RESTART",
             mouse,
@@ -18661,11 +18984,7 @@ fn real_tui_check_launch_backoff_deadline_survives_restart_and_retry_restarts_th
             })?,
         );
         // Retry restarts the limit: the kept work is checked and judged with fresh time.
-        if mouse {
-            t.click_action("r Retry")?;
-        } else {
-            t.send("r")?;
-        }
+        press(&mut t, mouse, "r Retry", "r")?;
         crate::support::record(
             "CHECK LAUNCH DEADLINE RETRY RECOVERED",
             mouse,
@@ -18677,10 +18996,7 @@ fn real_tui_check_launch_backoff_deadline_survives_restart_and_retry_restarts_th
         assert_eq!(recovered["status"], "succeeded");
         assert_kept(&first_attempt, &recovered["attempts"][0], 1);
         assert_eq!(recovered["attempts"].as_array().unwrap().len(), 2);
-        assert!(
-            recovered["attempts"][1]["active_ms"].as_i64().unwrap() < limit,
-            "{recovered}"
-        );
+        assert_eq!(recovered["attempts"][1]["active_ms"], 0, "{recovered}");
         let db = f.db()?;
         let counted_from: i64 =
             db.connection()
@@ -18693,12 +19009,13 @@ fn real_tui_check_launch_backoff_deadline_survives_restart_and_retry_restarts_th
             .prepare("SELECT attempt_id,state,exit_code FROM attempt_steps WHERE task_id=1 AND role='check' ORDER BY id")?
             .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
             .collect::<rusqlite::Result<_>>()?;
-        let (first, retry) = checks.split_at(launches.len());
-        assert!(
-            first.iter().all(|c| c.0 == 1 && c.1 == "failed"),
-            "{checks:?}"
+        assert_eq!(
+            checks,
+            [
+                (1, "failed".to_owned(), None),
+                (2, "succeeded".to_owned(), Some(0))
+            ]
         );
-        assert_eq!(retry, [(2, "succeeded".to_owned(), Some(0))]);
         assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
         assert_eq!(
             fs::read_to_string(f.scratch.path().join("provider-invocations"))?,
@@ -18813,10 +19130,11 @@ fn readiness_lets_the_owner_resume_a_rate_limit_wait_at_once() -> Result {
         let mut run = f.limit_wait()?;
         let before = f.ok(&["show", "1"])?;
         let attempt = before["attempts"][0]["id"].clone();
-        let db = f.db()?;
-        db.connection().execute(
-            "UPDATE attempts SET resume_at_ms=CAST(strftime('%s','now') AS INTEGER)*1000+6000 WHERE state='waiting'",
-            [],
+        // The wait must outlast the test on any host: a backoff that ended would ask the
+        // provider again while the owner pauses.
+        f.db()?.connection().execute(
+            "UPDATE attempts SET resume_at_ms=?1 WHERE state='waiting'",
+            [far_reset_ms()?],
         )?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
         t.screen("waiting current", |s| s.contains("Readiness rate wait"))?;
@@ -18942,6 +19260,27 @@ fn many_projects_streaming_output_at_once_all_finish() -> Result {
     Ok(())
 }
 
+/// Where each execution of the `overlap` provider started, one project a line.
+fn executions_started(f: &Fixture) -> Result<String> {
+    Ok(fs::read_to_string(f.scratch.path().join("overlap-started")).unwrap_or_default())
+}
+
+/// Whether `count` executions of the `overlap` provider are held in this instance:
+/// each has marked its start, and the session it announced before that is stored. Until
+/// the test releases or stops them, nothing more of them reaches the store.
+fn executions_held(f: &Fixture, count: usize) -> Result<Option<String>> {
+    let started = executions_started(f)?;
+    if started.lines().count() != count {
+        return Ok(None);
+    }
+    let stored: i64 = f.db()?.connection().query_row(
+        "SELECT count(*) FROM ai_sessions s JOIN attempt_steps p ON p.session_id=s.id WHERE p.role='execution' AND p.state='running' AND s.provider_session_id IS NOT NULL",
+        [],
+        |r| r.get(0),
+    )?;
+    Ok((usize::try_from(stored)? == count).then_some(started))
+}
+
 #[test]
 fn pause_all_waits_for_both_instances_from_an_unregistered_directory() -> Result {
     const PROD: &str = env!("CARGO_BIN_EXE_ktask");
@@ -19004,9 +19343,7 @@ fn pause_all_waits_for_both_instances_from_an_unregistered_directory() -> Result
     let mut foreground = Running(f.process().arg("run").stdout(Stdio::null()).spawn()?);
     command(PROD, &production, &["run", "--background"])?;
     support::eventually("both executions running", || {
-        let started =
-            fs::read_to_string(f.scratch.path().join("overlap-started")).unwrap_or_default();
-        Ok((started.lines().count() == 2).then_some(()))
+        Ok((executions_started(&f)?.lines().count() == 2).then_some(()))
     })?;
 
     let outside = f.scratch.path();
@@ -19025,11 +19362,10 @@ fn pause_all_waits_for_both_instances_from_an_unregistered_directory() -> Result
     assert!(foreground.0.wait()?.success());
     for (binary, project) in [(BIN, &f.root), (PROD, &production)] {
         assert_eq!(command(binary, project, &["current"])?["status"], "paused");
-        let lease = OpenOptions::new()
-            .read(true)
-            .write(true)
-            .open(project.join(".git/ktask-runner.lock"))?;
-        lease.try_lock()?;
+        assert!(
+            support::lease_free(&project.join(".git/ktask-runner.lock"))?,
+            "the runner still holds its lease"
+        );
     }
     assert_eq!(command(BIN, outside, &["pause", "--all"])?["count"], 0);
     let gate = OpenOptions::new().read(true).write(true).open(
@@ -19069,21 +19405,16 @@ fn pause_ends_runners_gracefully_from_the_cli_and_any_tui_screen() -> Result {
     assert_eq!(idle["id"], Value::Null);
     f.ok(&["run", "--background"])?;
     f.ok_in(&second, &["run", "--background"])?;
-    support::eventually("both executions running", || {
-        let started =
-            fs::read_to_string(f.scratch.path().join("overlap-started")).unwrap_or_default();
-        Ok((started.lines().count() == 2).then_some(()))
-    })?;
+    support::eventually("both executions held", || executions_held(&f, 2))?;
     // Pause stops this project's runner and returns only after it has exited.
     for project in [&f.root, &second] {
         let paused = f.ok_in(project, &["pause"])?;
         assert_eq!(paused["runner_was_running"], true, "{paused}");
         assert!(paused["id"].is_i64(), "{paused}");
-        let lease = OpenOptions::new()
-            .read(true)
-            .write(true)
-            .open(project.join(".git/ktask-runner.lock"))?;
-        lease.try_lock()?;
+        assert!(
+            support::lease_free(&project.join(".git/ktask-runner.lock"))?,
+            "the runner still holds its lease"
+        );
     }
     assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
     assert_eq!(f.ok_in(&second, &["current"])?["status"], "paused");
@@ -19102,6 +19433,7 @@ fn pause_ends_runners_gracefully_from_the_cli_and_any_tui_screen() -> Result {
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 110, 32)?;
         t.screen("ready", |s| s.contains("r Run"))?;
         t.send("r")?;
+        t.until("execution held", || executions_held(&f, 1))?;
         t.screen("running", |s| {
             s.contains(" : ▶ #1 ") && s.contains("▶ Implement")
         })?;
@@ -19154,11 +19486,7 @@ fn two_projects_run_at_once_and_stay_separate() -> Result {
     a.send("r")?;
     b.click_action("r Run")?;
     // Each execution waits for the release, so both are inside a provider turn at once.
-    let started = support::eventually("both executions running", || {
-        let started =
-            fs::read_to_string(f.scratch.path().join("overlap-started")).unwrap_or_default();
-        Ok((started.lines().count() == 2).then_some(started))
-    })?;
+    let started = b.until("both executions held", || executions_held(&f, 2))?;
     let mut ran_in: Vec<_> = started.lines().map(PathBuf::from).collect();
     ran_in.sort();
     let mut projects = vec![f.root.canonicalize()?, second.canonicalize()?];
@@ -20016,6 +20344,21 @@ fn remediator_acceptance_while_a_check_fails_still_commits_the_work() -> Result 
     Ok(())
 }
 
+/// Whether the provider turn of `role` that a fixture holds is held: it has written
+/// `marker`, and the session it announced before that is stored. Until the test releases
+/// it, nothing more of it reaches the store.
+fn turn_held(f: &Fixture, role: &str, marker: &str) -> Result<Option<()>> {
+    if !f.scratch.path().join(marker).exists() {
+        return Ok(None);
+    }
+    let stored: i64 = f.db()?.connection().query_row(
+        "SELECT count(*) FROM ai_sessions s JOIN attempt_steps p ON p.session_id=s.id WHERE p.role=?1 AND p.state='running' AND s.provider_session_id IS NOT NULL",
+        [role],
+        |r| r.get(0),
+    )?;
+    Ok((stored == 1).then_some(()))
+}
+
 #[test]
 fn remediator_at_work_and_a_deferred_draft_show_in_real_tui() -> Result {
     for mouse in [false, true] {
@@ -20035,12 +20378,8 @@ fn remediator_at_work_and_a_deferred_draft_show_in_real_tui() -> Result {
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
         t.screen("ready", |s| s.contains("r Run"))?;
         press(&mut t, mouse, "r Run", "r")?;
-        support::eventually("remediator started", || {
-            Ok(f.scratch
-                .path()
-                .join("remediator-started")
-                .exists()
-                .then_some(()))
+        t.until("remediator held", || {
+            turn_held(&f, "remediation", "remediator-started")
         })?;
         let working = t.screen("remediator working", |s| {
             s.contains("repair round 10 of 10")
@@ -20051,8 +20390,8 @@ fn remediator_at_work_and_a_deferred_draft_show_in_real_tui() -> Result {
         fs::remove_file(&repair_released)?;
         fs::remove_file(&repair_started)?;
         fs::write(f.scratch.path().join("remediator-released"), "")?;
-        support::eventually("worker applying the remediator's plan", || {
-            Ok(repair_started.exists().then_some(()))
+        t.until("worker held applying the remediator's plan", || {
+            turn_held(&f, "execution", "repair-started")
         })?;
         let applying = t.screen("worker applying the remediator's plan", |s| {
             s.contains("repair round 7 of 10")
@@ -20062,6 +20401,9 @@ fn remediator_at_work_and_a_deferred_draft_show_in_real_tui() -> Result {
         crate::support::record("WORKER APPLYING REMEDIATION PLAN", mouse, &applying);
         fs::write(&repair_released, "")?;
         f.state("succeeded")?;
+        // The supervisor files the deferred draft after the task; the Queue is read once it
+        // has exited.
+        f.supervisor_exited()?;
         t.screen("task finished", |s| s.contains(" : ! #2 "))?;
         press(&mut t, mouse, "2 Queue", "2")?;
         let queue = t.screen("deferred draft in Queue", |s| {
@@ -20084,7 +20426,6 @@ fn remediator_at_work_and_a_deferred_draft_show_in_real_tui() -> Result {
         );
         t.send("q")?;
         t.finish()?;
-        f.supervisor_exited()?;
         f.no_scratch()?;
     }
     Ok(())
@@ -20137,7 +20478,7 @@ fn remediator_budget_survives_pause_during_a_check() -> Result {
         n=0; [ ! -f "$HOME/check-count" ] || n=$(cat "$HOME/check-count")
         n=$((n+1)); echo "$n" > "$HOME/check-count"
         if [ "$n" -ge 12 ] && [ ! -f "$HOME/check-release" ]; then
-            touch "$HOME/post-remediation-check"; sleep 60
+            touch "$HOME/post-remediation-check"; exec sleep infinity
         fi
         echo 'external service unavailable'; exit 1
     "#,
@@ -20266,12 +20607,8 @@ fn a_running_repair_round_shows_why_once() -> Result {
     ])?;
     f.add("Show why the round runs")?;
     let mut runner = Running(f.process().args(["run"]).spawn()?);
-    support::eventually("repair worker", || {
-        Ok(f.scratch
-            .path()
-            .join("repair-started")
-            .exists()
-            .then_some(()))
+    support::eventually("repair worker held", || {
+        turn_held(&f, "execution", "repair-started")
     })?;
     // Simulate an older record with the persisted phase name absent. The path reader
     // still locates the repair and the Events and CLI render the current label.

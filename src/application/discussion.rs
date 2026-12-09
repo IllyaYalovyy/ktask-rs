@@ -3,6 +3,7 @@ use super::{
     escalation::Escalation,
     execution::Run,
     interventions::{self, Intervention},
+    lifecycle::{Action, State},
     *,
 };
 use std::fmt::Write;
@@ -367,13 +368,15 @@ impl Topic {
 impl Service {
     /// A review question escalates its task: it returns to draft until the owner replies.
     /// Work already started cannot return, so a question about it is only posted. Publish
-    /// all or none; a retry after losing the report finds the question already asked.
+    /// all outcomes and questions or none; a retry after losing the report finds a question
+    /// already asked.
     pub(crate) fn finish_queue_review(
         &mut self,
         snapshot: super::queue_review::Snapshot,
         model: ModelConfig,
         proposal: super::queue_review::Proposal,
-        generation: Option<i64>,
+        due: bool,
+        may_approve: bool,
         decisions: &super::queue_review::Decisions,
     ) -> Result<super::queue_review::Review> {
         use super::queue_review::Snapshot;
@@ -389,22 +392,8 @@ impl Service {
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        if let Some(generation) = generation {
-            require(
-                super::queue_review::preparation_allowed(
-                    super::session::read_session(&tx, self.project_id)?,
-                    generation,
-                ),
-                "Queue review cancelled",
-            )?;
-        }
-        let current = Snapshot::read(&tx, self.project_id, generation.is_some())?;
-        let matches = if generation.is_some() {
-            snapshot.matches_preparation(&current, &proposal)
-        } else {
-            current.id() == snapshot_id
-        };
-        let mut current_snapshot = matches.then(|| current.id());
+        let current = Snapshot::read(&tx, self.project_id, due, may_approve)?;
+        let mut current_snapshot = snapshot.matches(&current, &proposal).then(|| current.id());
         let mut published = super::queue_review::Published::default();
         if current_snapshot.is_some() {
             let actor = Actor {
@@ -414,8 +403,6 @@ impl Service {
                     model.provider, model.model
                 ),
             };
-            // Drafts first: a question stays with the draft that is pending once it is asked.
-            published.prepared_drafts = snapshot.prepare_drafts(&tx, &proposal, &actor)?;
             for question in &proposal.questions {
                 let escalation = Escalation {
                     author: actor.name.clone(),
@@ -430,6 +417,7 @@ impl Service {
                     &escalation,
                 )?);
             }
+            published.outcomes = snapshot.apply(&tx, &proposal, &actor)?;
             for (commit, reversal) in reversals {
                 published
                     .reversals
@@ -449,13 +437,7 @@ impl Service {
                     params![self.project_id, head],
                 )?;
             }
-            if !published.prepared_drafts.is_empty()
-                || !proposal.questions.is_empty()
-                || !published.reversals.is_empty()
-            {
-                current_snapshot =
-                    Some(Snapshot::read(&tx, self.project_id, generation.is_some())?.id());
-            }
+            current_snapshot = Some(Snapshot::read(&tx, self.project_id, due, may_approve)?.id());
         }
         tx.commit()?;
         Ok(snapshot.finish(snapshot_id, model, proposal, current_snapshot, published))
@@ -482,11 +464,15 @@ fn publish_question(
             |row| Ok((row.get(0)?, row.get(1)?)),
         )
         .optional()?;
-    let startable: bool = tx.query_row(
-        "SELECT status IN ('new','ready') FROM task_details WHERE id=?1",
+    // The state machine says whether the task can wait as a draft: one already is, and
+    // pending work returns to draft. Work that has started only gets the question posted.
+    let state: String = tx.query_row(
+        "SELECT status FROM task_details WHERE id=?1",
         [task],
         |row| row.get(0),
     )?;
+    let state = State::of(&state);
+    let startable = state == State::NeedsApproval || state.planner_allows(Action::ReturnToDraft);
     let (topic_id, message_id) = match asked {
         Some(asked) => asked,
         None if startable => {

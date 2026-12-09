@@ -77,6 +77,8 @@ pub(super) fn write_revision(
         categories::write_pin(tx, task, number, category)?;
     }
     lenses::write_pin(tx, task, number, lenses)?;
+    // Every add and edit, by anyone, is for the planner to review. Its own revisions clear it.
+    tx.execute("UPDATE tasks SET planner_review=1 WHERE id=?1", [task])?;
     for (index, criterion) in definition.criteria.iter().enumerate() {
         tx.execute("INSERT INTO acceptance_criteria(task_id, revision, ordinal, description) VALUES (?1, ?2, ?3, ?4)", params![task, number, index as i64 + 1, criterion])?;
     }
@@ -804,75 +806,15 @@ impl Service {
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let action = if approve {
-            Action::Approve
-        } else {
-            Action::Reject
-        };
-        let stale = if expected_revision.is_some() && !approve {
-            REOPEN_FORM
-        } else {
-            REFRESH_TASK
-        };
-        allowed_with_conflict(&tx, self.project_id, target, action, stale)?;
-        let revision: Option<i64> = tx.query_row(
-            "SELECT pending_revision FROM task_details WHERE id = ?1",
-            [target.id],
-            |r| r.get(0),
-        )?;
-        let revision = revision.ok_or_else(|| Error::Conflict("No pending revision".into()))?;
-        if expected_revision.is_some_and(|expected| expected != revision) {
-            let message = if approve {
-                "Pending revision changed; review the current draft"
-            } else {
-                "Pending revision changed; cancel and reopen this form"
-            };
-            return Err(Error::Conflict(message.into()));
-        }
-        require(approve || !reason.trim().is_empty(), "A reason is required")?;
-        let now = now_ms();
-        tx.execute("UPDATE task_revisions SET lifecycle = ?3, decided_at_ms = max(created_at_ms, ?4), decided_by_kind = ?6, decided_by = ?7, change_reason = ?5 WHERE task_id = ?1 AND revision = ?2",
-            params![target.id, revision, if approve { "ready" } else { "rejected" }, now, reason, self.actor.kind.as_str(), self.actor.name])?;
-        let has_ready: bool = tx.query_row("SELECT EXISTS(SELECT 1 FROM task_revisions WHERE task_id = ?1 AND lifecycle = 'ready')", [target.id], |r| r.get(0))?;
-        if has_ready {
-            // A decided revision makes a stopped task Pending: the next Run starts fresh.
-            tx.execute(
-                "UPDATE tasks SET lifecycle = 'ready', reset_pending = CASE WHEN EXISTS(SELECT 1 FROM attempts WHERE task_id = ?1 AND state IN ('running','paused','waiting')) THEN reset_pending ELSE 1 END WHERE id = ?1",
-                [target.id],
-            )?;
-        } else {
-            tx.execute("UPDATE tasks SET lifecycle = 'cancelled', stop_after_completion=0, closed_at_ms = max(created_at_ms, ?2), resolution_reason = ?3, resolved_by_kind = ?4, resolved_by = ?5 WHERE id = ?1", params![target.id, now, reason, self.actor.kind.as_str(), self.actor.name])?;
-            lifecycle_event(
-                &tx,
-                target.id,
-                "closed",
-                Some("cancelled"),
-                (self.actor.kind.as_str(), &self.actor.name),
-                reason,
-                now,
-            )?;
-        }
-        bump(&tx, target, now)?;
-        event(
+        decide_in(
             &tx,
             self.project_id,
-            target.id,
-            now,
-            "revision.decided",
-            &format!(
-                "#{} revision {revision} {} by {}: {}",
-                target.id,
-                if approve { "approved" } else { "rejected" },
-                self.actor.kind.as_str(),
-                self.actor.name
-            ),
+            &self.actor,
+            target,
+            expected_revision,
+            approve,
+            reason,
         )?;
-        let decision = if approve {
-            Intervention::Approve
-        } else {
-            Intervention::Reject
-        };
-        interventions::record(&tx, self.project_id, target.id, &self.actor, decision)?;
         tx.commit()?;
         Ok(())
     }
@@ -1091,6 +1033,103 @@ impl Service {
     }
 }
 
+/// Approves or rejects the pending revision, for the owner and for the planner alike.
+pub(super) fn decide_in(
+    tx: &Transaction<'_>,
+    project: i64,
+    actor: &Actor,
+    target: VersionedTask,
+    expected_revision: Option<i64>,
+    approve: bool,
+    reason: &str,
+) -> Result<()> {
+    let action = if approve {
+        Action::Approve
+    } else {
+        Action::Reject
+    };
+    let stale = if expected_revision.is_some() && !approve {
+        REOPEN_FORM
+    } else {
+        REFRESH_TASK
+    };
+    allowed_with_conflict(tx, project, target, action, stale)?;
+    let revision: Option<i64> = tx.query_row(
+        "SELECT pending_revision FROM task_details WHERE id = ?1",
+        [target.id],
+        |r| r.get(0),
+    )?;
+    let revision = revision.ok_or_else(|| Error::Conflict("No pending revision".into()))?;
+    if expected_revision.is_some_and(|expected| expected != revision) {
+        let message = if approve {
+            "Pending revision changed; review the current draft"
+        } else {
+            "Pending revision changed; cancel and reopen this form"
+        };
+        return Err(Error::Conflict(message.into()));
+    }
+    require(approve || !reason.trim().is_empty(), "A reason is required")?;
+    let now = now_ms();
+    tx.execute("UPDATE task_revisions SET lifecycle = ?3, decided_at_ms = max(created_at_ms, ?4), decided_by_kind = ?6, decided_by = ?7, change_reason = ?5 WHERE task_id = ?1 AND revision = ?2",
+        params![target.id, revision, if approve { "ready" } else { "rejected" }, now, reason, actor.kind.as_str(), actor.name])?;
+    let has_ready: bool = tx.query_row(
+        "SELECT EXISTS(SELECT 1 FROM task_revisions WHERE task_id = ?1 AND lifecycle = 'ready')",
+        [target.id],
+        |r| r.get(0),
+    )?;
+    if has_ready {
+        // A decided revision makes a stopped task Pending: the next Run starts fresh.
+        tx.execute(
+            "UPDATE tasks SET lifecycle = 'ready', reset_pending = CASE WHEN EXISTS(SELECT 1 FROM attempts WHERE task_id = ?1 AND state IN ('running','paused','waiting')) THEN reset_pending ELSE 1 END WHERE id = ?1",
+            [target.id],
+        )?;
+    } else {
+        tx.execute("UPDATE tasks SET lifecycle = 'cancelled', stop_after_completion=0, closed_at_ms = max(created_at_ms, ?2), resolution_reason = ?3, resolved_by_kind = ?4, resolved_by = ?5 WHERE id = ?1", params![target.id, now, reason, actor.kind.as_str(), actor.name])?;
+        lifecycle_event(
+            tx,
+            target.id,
+            "closed",
+            Some("cancelled"),
+            (actor.kind.as_str(), &actor.name),
+            reason,
+            now,
+        )?;
+    }
+    bump(tx, target, now)?;
+    event(
+        tx,
+        project,
+        target.id,
+        now,
+        "revision.decided",
+        &format!(
+            "#{} revision {revision} {} by {}: {}",
+            target.id,
+            if approve { "approved" } else { "rejected" },
+            actor.kind.as_str(),
+            actor.name
+        ),
+    )?;
+    let decision = if approve {
+        Intervention::Approve
+    } else {
+        Intervention::Reject
+    };
+    interventions::record(tx, project, target.id, actor, decision)?;
+    Ok(())
+}
+
+/// Refuse the planner's `action` unless this exact task version's state allows it.
+pub(super) fn planner_allowed(
+    tx: &Transaction<'_>,
+    project: i64,
+    target: VersionedTask,
+    action: Action,
+) -> Result<()> {
+    let state = state_of(tx, project, target, REFRESH_TASK)?;
+    require(state.planner_allows(action), &state.refusal(action))
+}
+
 /// Refuse `action` unless this exact task version's state offers it.
 pub(super) fn allowed(
     tx: &Transaction<'_>,
@@ -1108,6 +1147,17 @@ fn allowed_with_conflict(
     action: Action,
     stale: &str,
 ) -> Result<State> {
+    let state = state_of(tx, project, target, stale)?;
+    require(state.allows(action), &state.refusal(action))?;
+    Ok(state)
+}
+
+fn state_of(
+    tx: &Transaction<'_>,
+    project: i64,
+    target: VersionedTask,
+    stale: &str,
+) -> Result<State> {
     let status: String = tx
         .query_row(
             "SELECT status FROM task_details WHERE project_id=?1 AND id=?2 AND row_version=?3",
@@ -1116,9 +1166,7 @@ fn allowed_with_conflict(
         )
         .optional()?
         .ok_or_else(|| Error::Conflict(stale.into()))?;
-    let state = State::of(&status);
-    require(state.allows(action), &state.refusal(action))?;
-    Ok(state)
+    Ok(State::of(&status))
 }
 
 /// The owner's reason, or who did it when none was given.

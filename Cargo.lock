@@ -318,6 +318,7 @@ dependencies = [
  "crossterm_winapi",
  "derive_more",
  "document-features",
+ "filedescriptor",
  "mio",
  "parking_lot",
  "rustix",
@@ -750,9 +751,10 @@ dependencies = [
 
 [[package]]
 name = "ktask-rs-mk3"
-version = "0.102.0"
+version = "0.103.0"
 dependencies = [
  "clap",
+ "crossterm",
  "nix 0.31.3",
  "portable-pty",
  "ratatui",

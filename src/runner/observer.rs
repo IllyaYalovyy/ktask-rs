@@ -4,7 +4,7 @@ use super::{
     escalation::{self, Replies},
     observer_diagnosis, process,
     queue::STORAGE_RESERVE,
-    registration, session, workspace,
+    queue_review, registration, session, workspace,
 };
 use crate::{
     application::{
@@ -33,6 +33,8 @@ use std::{
 };
 
 const POLL: Duration = Duration::from_secs(2);
+/// How long a waiting observer goes without looking whether it was told to stop.
+const STOP_CHECK: Duration = Duration::from_millis(25);
 const PARALLEL_PROJECTS: usize = 4;
 pub(super) const NETWORK_RECHECK_MS: i64 = 5 * 60 * 1000;
 
@@ -95,13 +97,30 @@ fn watch(instance: Instance) -> Result<()> {
     let Some(db) = Database::open_existing(&paths)? else {
         return Ok(());
     };
-    let mut projects = Projects::default();
+    let mut projects = Projects {
+        fixture_startup_clock: super::Options::fixture_startup_clock(instance),
+        ..Projects::default()
+    };
     let result = projects.watch(&paths, &db, &stopped);
     stopped.store(true, Ordering::Relaxed);
     for (_, job) in projects.running {
         let _ = job.join();
     }
+    for (_, job) in projects.reviewing {
+        let _ = job.join();
+    }
     result
+}
+
+/// Waits until the next poll is due, or less once the observer is told to stop: whoever
+/// ends an instance, `ktask shutdown` included, waits for it to leave.
+fn wait_for_poll(stop: &AtomicBool, mut sleep: impl FnMut(Duration)) {
+    let mut left = POLL;
+    while !left.is_zero() && !stop.load(Ordering::Relaxed) {
+        let step = left.min(STOP_CHECK);
+        sleep(step);
+        left -= step;
+    }
 }
 
 type Reconciliation = thread::JoinHandle<(ProjectState, Result<()>)>;
@@ -123,8 +142,12 @@ impl ProjectState {
 #[derive(Default)]
 struct Projects {
     running: BTreeMap<i64, Reconciliation>,
+    /// Planner reviews, which run whether or not the project has a runner.
+    reviewing: BTreeMap<i64, thread::JoinHandle<()>>,
     available: BTreeMap<i64, ProjectState>,
     last_dispatched: i64,
+    /// Whether launches run on a fixture's startup clock (`Options::fixture_startup_clock`).
+    fixture_startup_clock: bool,
 }
 
 impl Projects {
@@ -143,20 +166,52 @@ impl Projects {
                 Ok(projects) => {
                     self.available
                         .retain(|id, _| projects.iter().any(|project| project.id == *id));
-                    if projects.is_empty() && idle && self.running.is_empty() {
+                    if projects.is_empty()
+                        && idle
+                        && self.running.is_empty()
+                        && self.reviewing.is_empty()
+                    {
                         return Ok(());
                     }
                     idle = projects.is_empty();
+                    self.review(paths, &projects, stop);
                     self.dispatch(paths, projects, stop);
                 }
                 Err(error) => note!("Instance observer could not scan run intent: {error}"),
             }
-            thread::sleep(POLL);
+            wait_for_poll(stop, thread::sleep);
         }
         Ok(())
     }
 
+    fn review(&mut self, paths: &Paths, projects: &[ObservedProject], stop: &Arc<AtomicBool>) {
+        for project in projects.iter().filter(|project| project.review_due) {
+            if self.reviewing.len() >= PARALLEL_PROJECTS {
+                break;
+            }
+            let (id, name) = (project.id, project.name.clone());
+            if self.reviewing.contains_key(&id) {
+                continue;
+            }
+            let (paths, stop) = (paths.clone(), Arc::clone(stop));
+            self.reviewing.insert(
+                id,
+                thread::spawn(move || {
+                    let result = Database::open_existing(&paths).and_then(|db| {
+                        let Some(db) = db else { return Ok(()) };
+                        let mut service = Service::registered(db, id, name)?;
+                        queue_review::review_due(&mut service, &paths, &stop)
+                    });
+                    if let Err(error) = result {
+                        note!("Observer could not review project #{id}: {error}");
+                    }
+                }),
+            );
+        }
+    }
+
     fn reap(&mut self) {
+        self.reviewing.retain(|_, job| !job.is_finished());
         let finished: Vec<_> = self
             .running
             .iter()
@@ -190,6 +245,7 @@ impl Projects {
             name,
             queue,
             knowledge_due,
+            ..
         } in projects
         {
             if !queue && !knowledge_due {
@@ -228,13 +284,14 @@ impl Projects {
             };
             let stop = Arc::clone(stop);
             let paths = paths.clone();
+            let fixture_startup_clock = self.fixture_startup_clock;
             self.running.insert(
                 id,
                 thread::spawn(move || {
                     let result = if knowledge_due {
                         super::knowledge::review_next(&mut service.service, &paths, &stop)
                     } else {
-                        reconcile(&paths, &mut service, &stop)
+                        reconcile(&paths, &mut service, &stop, fixture_startup_clock)
                     };
                     (service, result)
                 }),
@@ -244,7 +301,12 @@ impl Projects {
     }
 }
 
-fn reconcile(paths: &Paths, state: &mut ProjectState, stop: &AtomicBool) -> Result<()> {
+fn reconcile(
+    paths: &Paths,
+    state: &mut ProjectState,
+    stop: &AtomicBool,
+    fixture_startup_clock: bool,
+) -> Result<()> {
     let ProjectState {
         service,
         reconsider_after,
@@ -315,9 +377,9 @@ fn reconcile(paths: &Paths, state: &mut ProjectState, stop: &AtomicBool) -> Resu
     let preflight = session::check_observed_start(service, &task);
     let recheck_at = preflight
         .is_err()
-        .then(|| now_ms() + session::STARTUP_RECHECK_MS);
-    if let Err(error) =
-        preflight.and_then(|()| session::background_observed(service, paths, &claim))
+        .then(|| session::startup_recheck_at(fixture_startup_clock));
+    if let Err(error) = preflight
+        .and_then(|()| session::background_observed(service, paths, &claim, fixture_startup_clock))
         && !matches!(&error, Error::Io(error) if error.kind() == std::io::ErrorKind::Interrupted)
         && registration::active(paths, project)?.is_none()
         && !session::supervisor_alive(service)?
@@ -599,6 +661,25 @@ mod tests {
         ));
         assert!(!recovery_network_error("git identity needs a user name"));
         assert!(!recovery_network_error("stage time limit reached"));
+    }
+
+    #[test]
+    fn a_waiting_observer_leaves_once_it_is_told_to_stop() {
+        let stop = AtomicBool::new(false);
+        let mut slept = Vec::new();
+        wait_for_poll(&stop, |step| slept.push(step));
+        assert_eq!(slept.iter().sum::<Duration>(), POLL);
+        assert!(slept.iter().all(|step| *step <= STOP_CHECK));
+
+        let mut steps = 0;
+        wait_for_poll(&stop, |_| {
+            steps += 1;
+            stop.store(steps == 3, Ordering::Relaxed);
+        });
+        assert_eq!(steps, 3);
+        wait_for_poll(&stop, |_| {
+            unreachable!("a stopped observer waits no longer")
+        });
     }
 
     #[test]

@@ -880,15 +880,16 @@ still carries the named criterion archives them in the same transaction.
 
 ### draft_preparations
 
-The queue planner's decision for an exact draft revision. A revision or merge records the
-reason for the change. A proposed rejection records the supporting evidence in its reason.
-The owner decides whether to approve or reject the draft.
+The planner's latest review outcome for an exact revision. A revision it wrote or returned
+the task to carries the outcome itself. A kept, merged or rejection-proposed draft still
+waits for the owner. A later review of the same revision replaces the row; Activity keeps
+every outcome.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
-| `task_id` | INTEGER | no | Task whose draft was prepared. |
-| `revision` | INTEGER | no | Draft revision that carries the decision. |
-| `decision` | TEXT | no | `revise`, `merge`, or `propose_rejection`. |
+| `task_id` | INTEGER | no | Task that was reviewed. |
+| `revision` | INTEGER | no | Revision that carries the outcome. |
+| `decision` | TEXT | no | `approve`, `keep`, `revise`, `return`, `merge`, or `propose_rejection`. |
 | `reason` | TEXT | no | Nonblank explanation of the decision. |
 | `merge_task_id` | INTEGER | yes | Required for a merge and must identify a different task. |
 | `planner` | TEXT | no | Nonblank AI planner attribution. |
@@ -2207,6 +2208,7 @@ Stable task identity, readiness, and final resolution. Execution status exists o
 | `automatic_replans` | INTEGER | no | Number of automatic remediator replans for the recovery root, at most ten. |
 | `reset_pending` | INTEGER | no | Stop returned the task to Pending; the next Run starts fresh. Cleared when a new attempt starts. |
 | `reset_worktree` | TEXT | yes | Unused; always NULL. Kept because V1 reconciliation cannot drop columns. |
+| `planner_review` | INTEGER | no | Whether the planner still has to review the newest revision: 0 no, 1 due, 2 the review failed and is due again at the owner's next Run. Writing a revision sets 1. |
 | `counted_from` | INTEGER | no | Attempts that existed when Run from Pending or Retry last restarted the limits; only later attempts count. Default 0. |
 | `row_version` | INTEGER | no | Positive optimistic concurrency version, default 1. |
 | `created_at_ms` | INTEGER | no | Creation time. |

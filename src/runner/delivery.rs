@@ -59,8 +59,8 @@ pub(super) fn retry(
         return Ok(Some(Outcome::Failed("agent", error.to_string())));
     }
     if matches!(error, DeliveryError::Retry(_)) && *retries < 3 {
-        service.note(run, &format!("Git delivery retry: {error}"))?;
-        let outcome = backoff::operational_backoff(service, run, ctx, *retries)?;
+        let notice = format!("Git delivery retry: {error}");
+        let outcome = backoff::announced_backoff(service, run, ctx, *retries, &notice)?;
         *retries += 1;
         Ok(outcome)
     } else {
@@ -1327,6 +1327,7 @@ fn matches_pr(url: &str, repo: &str) -> bool {
 
 /// Read the recorded PR by URL, even when the Git branch is gone or settings have changed.
 pub(crate) fn observe_pr(
+    instance: crate::instance::Instance,
     paths: &crate::instance::Paths,
     destination: &str,
     url: &str,
@@ -1356,11 +1357,14 @@ pub(crate) fn observe_pr(
     );
     command.env.push(("GH_PROMPT_DISABLED".into(), "1".into()));
     let observed_at_ms = crate::application::now_ms();
+    let fixture_clock = super::process::fixture_clock(instance)
+        .then(|| paths.state.join("run").join("pr-check-clock-ready"));
     let (code, output, stderr) = super::process::capture_readonly(
         &paths.executable,
         &command,
         cancelled,
         Duration::from_secs(8),
+        fixture_clock,
     )?;
     if code != 0 {
         let stderr = String::from_utf8_lossy(&stderr);

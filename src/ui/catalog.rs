@@ -286,9 +286,7 @@ pub(super) fn draw(
                 visible.len(),
                 app.source().len(),
                 if app.view == View::Queue {
-                    app.draft_preparation
-                        .as_deref()
-                        .unwrap_or("execution order")
+                    app.planner_review.as_deref().unwrap_or("execution order")
                 } else {
                     app.backend.history_scope()
                 }

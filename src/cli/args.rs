@@ -269,7 +269,8 @@ pub enum Command {
         /// Time allowed for one run of a check.
         #[arg(long, value_parser=positive)]
         check_timeout_ms: Option<i64>,
-        /// Whether the planner's and remediator's tasks need the owner's approval.
+        /// Whether the planner's and remediator's tasks need the owner's approval. With
+        /// review-required the planner approves nothing itself.
         #[arg(long, value_parser=["automatic", "review-required"])]
         planner_approval: Option<String>,
         /// Local commits only, direct push to the base branch, or one pull request.
@@ -727,11 +728,12 @@ pub enum Command {
         #[arg(long, value_parser = nonempty)]
         reason: String,
     },
-    /// Ask the planning model to review the project's unfinished tasks.
+    /// Ask the planner to review every unfinished task of the project.
     ///
-    /// Prepares pending drafts, returns recommendations and posts questions to task
-    /// discussions while the snapshot is current. Drafts still need owner approval; a task
-    /// it asks about returns to draft until you reply.
+    /// Gives each task one recorded outcome (approve, keep, revise, return to draft, or a
+    /// merge or rejection proposal for a draft), returns recommendations and posts questions
+    /// to task discussions while the snapshot is current. A task it asks about returns to
+    /// draft until you reply. Every add and edit is also reviewed in the background.
     QueueReview,
     /// Ask the planning model to split a task into ordered subtasks.
     ///

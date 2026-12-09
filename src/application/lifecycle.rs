@@ -34,6 +34,8 @@ pub enum Action {
     CopyToQueue,
     Edit,
     Move,
+    /// The planner's alone: no owner surface offers it.
+    ReturnToDraft,
 }
 
 impl State {
@@ -88,6 +90,16 @@ impl State {
         self.actions().contains(&action)
     }
 
+    /// What the planner's review may do: approve a draft, and revise or return to draft
+    /// work that has not started.
+    pub fn planner_allows(self, action: Action) -> bool {
+        matches!(
+            (self, action),
+            (Self::NeedsApproval, Action::Approve | Action::Edit)
+                | (Self::Pending, Action::Edit | Action::ReturnToDraft)
+        )
+    }
+
     /// The one action that moves this state forward, if any.
     pub fn forward(self) -> Option<Action> {
         match self {
@@ -133,6 +145,7 @@ impl Action {
             Self::CopyToQueue => "Copy to queue",
             Self::Edit => "Edit",
             Self::Move => "Move",
+            Self::ReturnToDraft => "Return to draft",
         }
     }
 }
@@ -172,6 +185,32 @@ mod tests {
             State::Failed,
         ] {
             assert!(state.allows(Action::MarkDone), "{state:?}");
+        }
+    }
+
+    #[test]
+    fn the_planner_approves_drafts_and_returns_only_work_that_has_not_started() {
+        for state in [
+            State::NeedsApproval,
+            State::Pending,
+            State::Running,
+            State::Paused,
+            State::Failed,
+            State::Done,
+            State::Cancelled,
+            State::Superseded,
+        ] {
+            assert_eq!(
+                state.planner_allows(Action::Approve),
+                state == State::NeedsApproval,
+                "{state:?}"
+            );
+            assert_eq!(
+                state.planner_allows(Action::ReturnToDraft),
+                state == State::Pending,
+                "{state:?}"
+            );
+            assert!(!state.allows(Action::ReturnToDraft), "{state:?}");
         }
     }
 

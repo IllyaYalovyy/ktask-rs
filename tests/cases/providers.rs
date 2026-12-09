@@ -26,12 +26,12 @@ if [ "$mode" = dependency ] && [ "$model" = execution ] && [ ! -f "$HOME/depende
  [ -n "$callback" ] || exit 31
  touch "$HOME/dependency-requested"
  eval "$callback --kind executable --item missing-runtime-tool --version 1.2.3 --version-reason 'Fixture check requires runtime API 1.2.3' --scope task --stage execution --reproduction 'tool: command not found'" > "$HOME/dependency-receipt" || exit 32
- sleep 10
+ exec sleep infinity
 fi
 case "$mode" in
  rate) printf '%s\n' '{"type":"rate_limit_event","rate_limit_info":{"status":"rejected","resetsAt":4102444800}}' '{"type":"result","subtype":"success","is_error":true,"api_error_status":429,"result":"You have hit your limit"}'; exit 1;;
  fail) echo 'API Error: 500 upstream' >&2; exit 1;;
- slow) if [ "$model" = execution ]; then sleep 30; fi;;
+ held) if [ "$model" = execution ]; then exec sleep infinity; fi;;
 esac
 reply() {
  printf '{"type":"result","subtype":"success","is_error":false,"result":"","structured_output":%s,"total_cost_usd":0.0123,"usage":{"input_tokens":100,"cache_read_input_tokens":40,"cache_creation_input_tokens":7,"output_tokens":10}}\n' "$1"
@@ -103,7 +103,7 @@ if [ "$mode" = dependency ] && [ "$model" = execution ] && [ ! -f "$HOME/depende
  [ -n "$callback" ] || exit 31
  touch "$HOME/dependency-requested"
  eval "$callback --kind executable --item missing-runtime-tool --version 1.2.3 --version-reason 'Fixture check requires runtime API 1.2.3' --scope task --stage execution --reproduction 'tool: command not found'" > "$HOME/dependency-receipt" || exit 32
- sleep 10
+ exec sleep infinity
 fi
 case "$prompt" in *"Resolve this execution blocker as the task's remediator"*)
  if printf '%s\n' "$prompt" | grep -q '^Current probe output: OK:'; then
@@ -350,7 +350,8 @@ fn claude_asks_from_one_session_and_pause_and_resume_keep_it() -> Result {
     assert_ne!(&calls[3].1, session, "{calls:?}");
 
     let f = Fixture::new()?;
-    f.agent("claude", CLAUDE, "slow")?;
+    // The Implement turn never answers: it lasts until Pause stops it.
+    f.agent("claude", CLAUDE, "held")?;
     f.add("Pause me")?;
     let mut run = Running(f.process().arg("run").stdout(Stdio::null()).spawn()?);
     // A resume has a session to reuse only once the supervisor has recorded it.
@@ -402,7 +403,7 @@ fn claude_limits_wait_for_the_reset_and_failures_spend_no_budget() -> Result {
     let f = Fixture::new()?;
     f.agent("claude", CLAUDE, "fail")?;
     f.add("Broken provider")?;
-    assert_eq!(f.process().args(["run"]).output()?.status.code(), Some(4));
+    assert_eq!(f.run_past_backoffs()?.0, Some(4));
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "failed");
     assert_eq!(task["attempts_used"], 0);
@@ -466,14 +467,17 @@ fn opencode_runs_every_role_read_only_where_required_and_sums_step_usage() -> Re
     let f = Fixture::new()?;
     f.agent("opencode", OPENCODE, "rate")?;
     f.add("Limited")?;
+    // The wait ends 600 s and a minute after the moment the limit was read, which lies
+    // between these two readings of the same clock however long the run took to get there.
     let before = support_now();
     let run = f.limit_wait()?;
+    let after = support_now();
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "waiting");
     let resume = task["attempts"][0]["resume_at_ms"].as_i64().unwrap();
     assert!(
-        resume >= before + 660_000 && resume < before + 700_000,
-        "retry-after 600s plus a minute"
+        (before + 660_000..=after + 660_000).contains(&resume),
+        "retry-after 600s plus a minute: {resume} is not {before}..={after} + 660000"
     );
     f.pause_runner(run)?;
     f.no_scratch()?;
@@ -511,7 +515,7 @@ fn real_tui_runs_a_claude_task_by_keyboard_and_mouse() -> Result {
         } else {
             t.send("r")?;
         }
-        let done = t.screen("claude complete", |s| {
+        let done = after_supervisor(&f, &t, "claude complete", |s| {
             support::finished(s) && s.contains("Queue complete.")
         })?;
         crate::support::record("CLAUDE COMPLETE", mouse, &done);

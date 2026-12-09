@@ -1,5 +1,86 @@
 //! Real Git fixtures; only provider and gh responses are deterministic mocks.
+//!
+//! A `git` wrapper or a hook that holds a command where a test wants it never lets it return
+//! (`exec sleep infinity`): the command lasts until the supervisor stops it or, after a crash,
+//! its guardian does. Only a command that runs outside a guardian waits for a file instead.
 use super::*;
+
+impl Fixture {
+    /// Replaces `before` in the provider script with `after`, for a test that needs one
+    /// line of a shared mode to behave differently. The line must be there.
+    pub(super) fn patch_provider(&self, before: &str, after: &str) -> Result {
+        let path = self.scratch.path().join("bin/codex");
+        let script = fs::read_to_string(&path)?;
+        assert!(
+            script.contains(before),
+            "the provider script has no {before:?}"
+        );
+        support::write_executable(&path, script.replace(before, after))
+    }
+    /// Passes every retry backoff the first three attempts have announced, on their fixture
+    /// clocks (see [`Self::set_clock`]). A backoff is at most four seconds and its end is
+    /// fixed before its announcement is stored, so a clock that stands at four seconds for
+    /// each announcement of its attempt has passed all of them, and it moves for nothing
+    /// else. A probe that waits for what follows a backoff calls this first.
+    pub(super) fn pass_announced_backoffs(&self) -> Result {
+        let db = self.db()?;
+        for attempt in 1..=3 {
+            let announced: i64 = db.connection().query_row(
+                "SELECT count(*) FROM attempt_output WHERE attempt_id=?1 AND stream='system'
+                 AND (content LIKE '%automatic retry%' OR content LIKE 'Git delivery retry:%')",
+                [attempt],
+                |row| row.get(0),
+            )?;
+            self.set_clock(attempt, announced * 4000)?;
+        }
+        Ok(())
+    }
+    /// `ktask run` on the fixture clocks, with its retry backoffs passed instead of waited
+    /// for.
+    pub(super) fn start_past_backoffs(&self) -> Result<Running> {
+        self.pass_announced_backoffs()?;
+        Ok(Running(self.clocked_run().spawn()?))
+    }
+    /// [`Self::start_past_backoffs`] to its end: the exit code and what the run said.
+    pub(super) fn run_past_backoffs(&self) -> Result<(Option<i32>, String)> {
+        let mut run = self.start_past_backoffs()?;
+        support::eventually("the run ends", || {
+            self.pass_announced_backoffs()?;
+            Ok(run.0.try_wait()?)
+        })?;
+        ended(run)
+    }
+    /// [`Self::run_past_backoffs`] of a run that succeeds.
+    pub(super) fn ok_past_backoffs(&self) -> Result {
+        let (code, said) = self.run_past_backoffs()?;
+        assert_eq!(code, Some(0), "{said}");
+        Ok(())
+    }
+    /// `ktask run --background` on the fixture clocks until task 1 is `state`, with its
+    /// retry backoffs passed instead of waited for.
+    fn background_past_backoffs(&self, state: &str) -> Result {
+        self.pass_announced_backoffs()?;
+        let run = self
+            .process()
+            .env(ACTIVE_CLOCK.0, ACTIVE_CLOCK.1)
+            .args(["run", "--background"])
+            .output()?;
+        assert!(run.status.success(), "{run:?}");
+        support::eventually(&format!("task 1 {state}"), || {
+            self.pass_announced_backoffs()?;
+            let status: String = self.db()?.connection().query_row(
+                "SELECT status FROM task_details WHERE id=1",
+                [],
+                |row| row.get(0),
+            )?;
+            Ok((status == state).then_some(()))
+        })
+    }
+    /// Whether the marker a fixture touches when it holds a command exists.
+    fn marked(&self, marker: &str) -> Result<Option<()>> {
+        Ok(self.scratch.path().join(marker).exists().then_some(()))
+    }
+}
 
 /// A verified tree was ready, but Git moved HEAD before checkpoint could commit it.
 fn checkpoint_intent(f: &Fixture, advance: bool) -> Result<(String, String)> {
@@ -65,6 +146,7 @@ exec /usr/bin/git "$@"
         f.add("Restore local preparation and deliver the original work")?;
         f.ok(&["run", "--background"])?;
         f.state("succeeded")?;
+        f.supervisor_stopped()?;
         let branch = f.git(&["branch", "--show-current"])?;
         let branch = branch.trim();
         if mode == "pr" {
@@ -92,7 +174,6 @@ exec /usr/bin/git "$@"
         )?;
         assert_eq!(row, (1, 1, true, i64::from(mode == "pr")));
         one_attempt(&f)?;
-        f.supervisor_stopped()?;
         f.no_scratch()?;
     }
     Ok(())
@@ -133,8 +214,8 @@ fi
 exec /usr/bin/git "$@"
 "#,
         )?;
-        f.ok(&["run", "--background"])?;
-        f.state("succeeded")?;
+        f.background_past_backoffs("succeeded")?;
+        f.supervisor_stopped()?;
         assert!(f.root.join("observer-repaired").is_file(), "{gate}");
         assert_eq!(f.git(&["rev-parse", "HEAD"])?, checkpoint, "{gate}");
         assert_eq!(f.git(&["show", "HEAD:result.txt"])?, "verified\n");
@@ -154,7 +235,6 @@ exec /usr/bin/git "$@"
             |r| Ok((r.get(0)?,r.get(1)?,r.get(2)?,r.get(3)?)),
         )?;
         assert_eq!(row, (1, 1, 1, true), "{gate}");
-        f.supervisor_stopped()?;
         f.no_scratch()?;
     }
     Ok(())
@@ -782,7 +862,7 @@ fn real_tui_restart_recovers_stale_checkpoint_by_keyboard_and_mouse() -> Result 
         } else {
             t.send("\r")?;
         }
-        let after = t.screen("restart completed", |s| {
+        let after = after_supervisor(&f, &t, "restart completed", |s| {
             crate::support::finished(s) && s.contains("Queue complete.")
         })?;
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
@@ -844,7 +924,7 @@ fn stopped_checkpoint(f: &Fixture) -> Result<String> {
         &f.scratch.path().join("bin/git"),
         r#"#!/bin/sh
 case " $* " in
- *" push "*) touch "$HOME/push-waiting"; sleep 30;;
+ *" push "*) touch "$HOME/push-waiting"; exec sleep infinity;;
 esac
 exec /usr/bin/git "$@"
 "#,
@@ -852,9 +932,7 @@ exec /usr/bin/git "$@"
     f.ok(&["delivery", "--mode", "direct"])?;
     f.add("Retain verified checkpoint")?;
     let mut runner = Running(f.process().args(["run"]).spawn()?);
-    support::eventually("checkpoint before push", || {
-        Ok(f.scratch.path().join("push-waiting").exists().then_some(()))
-    })?;
+    support::eventually("checkpoint before push", || f.marked("push-waiting"))?;
     let checkpoint = f.git(&["rev-parse", "HEAD"])?;
     f.ok(&["pause"])?;
     assert!(runner.0.wait()?.success());
@@ -969,13 +1047,13 @@ fn stopped_retarget_keeps_its_branch_intent_on_an_unchanged_next_run() -> Result
     support::write_executable(
         &f.scratch.path().join("bin/git"),
         r#"#!/bin/sh
-case " $* " in *" push "*) touch "$HOME/push-waiting"; sleep 30;; esac
+case " $* " in *" push "*) touch "$HOME/push-waiting"; exec sleep infinity;; esac
 exec /usr/bin/git "$@"
 "#,
     )?;
     let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("retargeted checkpoint before push", || {
-        Ok(f.scratch.path().join("push-waiting").exists().then_some(()))
+        f.marked("push-waiting")
     })?;
     f.ok(&["pause"])?;
     assert!(runner.0.wait()?.success());
@@ -1076,8 +1154,8 @@ fn retargeted_direct_branch_serves_the_next_queued_task_in_real_pty() -> Result 
         s.contains(" : ○ #1 ") && s.contains("[r Run]")
     })?;
     t.send("r")?;
-    let done = t.screen("queue completed", |s| {
-        crate::support::finished(s) && { s.contains("No current task") }
+    let done = after_supervisor(&f, &t, "queue completed", |s| {
+        crate::support::finished(s) && s.contains("No current task")
     })?;
     t.send("3")?;
     let history = t.screen("both delivered tasks", |s| {
@@ -1109,22 +1187,16 @@ fn retargeted_direct_repair_edits_survive_pause_and_resume_in_real_pty() -> Resu
     let checkpoint = stopped_checkpoint(&f)?;
     let main = remote_alternate_conflict(&f)?;
     f.provider("resolve-conflict-pause")?;
-    let script = f.scratch.path().join("bin/codex");
-    let source = fs::read_to_string(&script)?;
-    let before = "touch \"$HOME/conflict-repair-started\"\n sleep 30";
-    assert!(source.contains(before));
-    support::write_executable(&script, source.replace(before, "printf 'remote\\nverified\\n' > result.txt\n touch \"$HOME/conflict-repair-started\"\n sleep 30"))?;
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 130, 36)?;
     t.screen("retargeted task ready", |s| s.contains("r Run"))?;
     t.send("r")?;
-    support::eventually("edited conflict repair", || {
-        Ok((f.scratch.path().join("conflict-repair-started").exists()
-            && fs::read_to_string(f.root.join("result.txt"))
-                .ok()
-                .as_deref()
-                == Some("remote\nverified\n"))
-        .then_some(()))
+    t.until("the conflict repair is held after its edit", || {
+        turn_held(&f, "execution", "conflict-repair-started")
     })?;
+    assert_eq!(
+        fs::read_to_string(f.root.join("result.txt"))?,
+        "remote\nverified\n"
+    );
     let running = t.screen("repair running", |s| {
         s.contains("▶ Repair") && s.contains("p Pause") && s.contains("Why: Remote rebase conflict")
     })?;
@@ -1145,7 +1217,7 @@ fn retargeted_direct_repair_edits_survive_pause_and_resume_in_real_pty() -> Resu
     );
     f.provider("resolve-conflict")?;
     t.send("r")?;
-    let done = t.screen("repair completed", |s| {
+    let done = after_supervisor(&f, &t, "repair completed", |s| {
         crate::support::finished(s) && s.contains("No current task")
     })?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
@@ -1218,18 +1290,14 @@ fn interrupted_branch_adoption_reconciles_its_completed_switch() -> Result {
         &f.scratch.path().join("bin/git"),
         r#"#!/bin/sh
 case " $* " in
- *" switch "*" -c alternate "*) /usr/bin/git "$@" || exit $?; touch "$HOME/switch-completed"; sleep 30; exit 0;;
+ *" switch "*" -c alternate "*) /usr/bin/git "$@" || exit $?; touch "$HOME/switch-completed"; exec sleep infinity;;
 esac
 exec /usr/bin/git "$@"
 "#,
     )?;
     let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("branch switched before acknowledgement", || {
-        Ok(f.scratch
-            .path()
-            .join("switch-completed")
-            .exists()
-            .then_some(()))
+        f.marked("switch-completed")
     })?;
     f.ok(&["pause"])?;
     assert!(runner.0.wait()?.success());
@@ -1299,7 +1367,7 @@ fn stopped_checkpoint_delivery_change_runs_from_real_pty_with_keyboard_and_mouse
         } else {
             t.send("1r")?;
         }
-        let done = t.screen("local completion", |s| {
+        let done = after_supervisor(&f, &t, "local completion", |s| {
             crate::support::finished(s) && s.contains("No current task")
         })?;
         crate::support::record("RECONFIGURED DELIVERY", mouse, &done);
@@ -1327,7 +1395,7 @@ exec /usr/bin/git "$@"
     )?;
     f.ok(&["delivery", "--mode", "direct"])?;
     f.add("Retry preparation fetch")?;
-    f.ok(&["run"])?;
+    f.ok_past_backoffs()?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     one_attempt(&f)
 }
@@ -1339,7 +1407,7 @@ fn real_delivery_preflight_pause_and_resume_both_inputs() -> Result {
         support::write_executable(
             &f.scratch.path().join("bin/git"),
             r#"#!/bin/sh
-case " $* " in *" fetch "*) if [ ! -f "$HOME/release-fetch" ]; then touch "$HOME/fetch-started"; sleep 30; fi;; esac
+case " $* " in *" fetch "*) if [ ! -f "$HOME/release-fetch" ]; then touch "$HOME/fetch-started"; exec sleep infinity; fi;; esac
 exec /usr/bin/git "$@"
 "#,
         )?;
@@ -1352,6 +1420,8 @@ exec /usr/bin/git "$@"
         } else {
             t.send("r")?;
         }
+        // The held fetch is the last thing the run starts: what Current shows stays.
+        t.until("the fetch is held", || f.marked("fetch-started"))?;
         let preparing = t.screen("preparing", |s| {
             s.contains("│Running ·") && s.contains("▶ Setup")
         })?;
@@ -1373,7 +1443,8 @@ exec /usr/bin/git "$@"
         } else {
             t.send("r")?;
         }
-        t.screen("queue completed", |s| s.contains("No current task"))?;
+        after_supervisor(&f, &t, "queue completed", |s| s.contains("No current task"))?;
+        fix_attempt_times(&f)?;
         if mouse {
             t.click("3 History")?;
         } else {
@@ -1400,7 +1471,7 @@ fn push_clock_distinguishes_a_crash_from_an_owner_pause() -> Result {
         &f.scratch.path().join("bin/git"),
         br#"#!/bin/sh
 case " $* " in
- *" push "*) if [ ! -f "$HOME/release-push" ]; then touch "$HOME/push-waiting"; sleep 30; fi;;
+ *" push "*) if [ ! -f "$HOME/release-push" ]; then touch "$HOME/push-waiting"; exec sleep infinity; fi;;
 esac
 exec /usr/bin/git "$@"
 "#,
@@ -1427,9 +1498,7 @@ exec /usr/bin/git "$@"
 /// Holds a run at its push, then ends its supervisor by a crash or by the owner's pause.
 fn interrupt_push(f: &Fixture, crashed: bool) -> Result {
     f.ok(&["run", "--background"])?;
-    support::eventually("push held", || {
-        Ok(f.scratch.path().join("push-waiting").exists().then_some(()))
-    })?;
+    support::eventually("push held", || f.marked("push-waiting"))?;
     if crashed {
         nix::sys::signal::kill(
             nix::unistd::Pid::from_raw(f.supervisor_pid()?),
@@ -1497,6 +1566,7 @@ fn assert_push_clock(
     one_attempt(f)?;
 
     if crashed {
+        fix_attempt_times(f)?;
         press(&mut t, mouse, "3 History", "3")?;
         t.observe("delivered task in history", |s| {
             shows_view(s, "History") && s.contains("Recover push timing")
@@ -1547,7 +1617,7 @@ fn pr_creation_ack_loss_is_reconciled_without_duplicate_and_url_is_visible() -> 
     let f = pr_fixture()?;
     gh(&f, true)?;
     f.add("Publish useful PR description")?;
-    f.ok(&["run"])?;
+    f.ok_past_backoffs()?;
     let calls = fs::read_to_string(f.scratch.path().join("gh-calls"))?;
     assert_eq!(calls.matches("pr create").count(), 1, "{calls}");
     assert!(calls.contains("--repo github.com/owner/repo"), "{calls}");
@@ -1614,8 +1684,7 @@ case " $* " in
  *" push "*) if [ ! -f "$HOME/push-done" ]; then
    /usr/bin/git "$@" || exit $?
    touch "$HOME/push-done"
-   sleep 30
-   exit 0
+   exec sleep infinity
  fi;;
 esac
 exec /usr/bin/git "$@"
@@ -1624,7 +1693,7 @@ exec /usr/bin/git "$@"
     f.add("Keep credit for the delivered commit")?;
     let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("direct push landed before acknowledgement", || {
-        Ok(f.scratch.path().join("push-done").exists().then_some(()))
+        f.marked("push-done")
     })?;
     f.ok(&["pause"])?;
     assert!(runner.0.wait()?.success());
@@ -1644,6 +1713,7 @@ exec /usr/bin/git "$@"
     f.ok(&["run"])?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     one_attempt(&f)?;
+    fix_attempt_times(&f)?;
     let commit = format!("Commit: {head}");
     for (cols, rows) in [(70, 22), (120, 34)] {
         for mouse in [false, true] {
@@ -1676,7 +1746,7 @@ fn history_credits_a_direct_push_after_a_crash_and_remote_advance() -> Result {
         &f.scratch.path().join("bin/git"),
         br#"#!/bin/sh
 case " $* " in
- *" push "*) /usr/bin/git "$@" || exit $?; touch "$HOME/push-done"; sleep 30; exit 0;;
+ *" push "*) /usr/bin/git "$@" || exit $?; touch "$HOME/push-done"; exec sleep infinity;;
 esac
 exec /usr/bin/git "$@"
 "#,
@@ -1684,7 +1754,7 @@ exec /usr/bin/git "$@"
     f.add("Recover direct push receipt")?;
     let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("direct push landed before acknowledgement", || {
-        Ok(f.scratch.path().join("push-done").exists().then_some(()))
+        f.marked("push-done")
     })?;
     runner.0.kill()?;
     assert!(!runner.0.wait()?.success());
@@ -1736,7 +1806,10 @@ fn resume_advanced_push(
     let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
     t.screen("interrupted push can resume", |s| s.contains("r Resume"))?;
     press(&mut t, mouse, "r Resume", "r")?;
-    t.screen("rebased task finished", |s| s.contains("Queue complete."))?;
+    after_supervisor(f, &t, "rebased task finished", |s| {
+        s.contains("Queue complete.")
+    })?;
+    fix_attempt_times(f)?;
     press(&mut t, mouse, "3 History", "3")?;
     t.screen("finished task in history", |s| {
         shows_view(s, "History") && s.contains(" Done ")
@@ -1764,16 +1837,14 @@ fn successful_pr_push_interrupted_before_ack_reconciles_before_new_remote_base()
         r#"#!/bin/sh
 case " $* " in
  *" remote get-url "*) printf 'https://github.com/owner/repo.git\n'; exit 0;;
- *" push "*) if [ ! -f "$HOME/push-done" ]; then /usr/bin/git "$@" || exit $?; touch "$HOME/push-done"; sleep 30; exit 0; fi;;
+ *" push "*) if [ ! -f "$HOME/push-done" ]; then /usr/bin/git "$@" || exit $?; touch "$HOME/push-done"; exec sleep infinity; fi;;
 esac
 exec /usr/bin/git "$@"
 "#,
     )?;
     f.add("Reconcile pushed checkpoint")?;
     let mut runner = Running(f.process().args(["run"]).spawn()?);
-    support::eventually("push completed before ack", || {
-        Ok(f.scratch.path().join("push-done").exists().then_some(()))
-    })?;
+    support::eventually("push completed before ack", || f.marked("push-done"))?;
     f.ok(&["pause"])?;
     assert!(runner.0.wait()?.success());
     assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
@@ -1805,6 +1876,7 @@ exec /usr/bin/git "$@"
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert!(f.root.join("remote.txt").exists());
     one_attempt(&f)?;
+    fix_attempt_times(&f)?;
     for (cols, rows) in [(70, 22), (120, 35)] {
         for mouse in [false, true] {
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
@@ -1896,12 +1968,12 @@ fn delivery_config_rejects_invalid_refs_stale_edits_and_live_changes() -> Result
         .output()?;
     assert!(!out.status.success());
     assert_eq!(f.ok(&["delivery"])?, changed);
-    f.provider("slow")?;
+    // The Implement turn is held, so the attempt is live until Pause stops it.
+    f.hold("execution")?;
     f.add("Lock configuration")?;
     let mut runner = Running(f.process().args(["run"]).spawn()?);
-    support::eventually("live attempt", || {
-        Ok((f.ok(&["show", "1"])?["status"] == "running").then_some(()))
-    })?;
+    f.held("execution")?;
+    assert_eq!(f.ok(&["show", "1"])?["status"], "running");
     let out = f
         .process()
         .args(["--json", "delivery", "--mode", "direct"])
@@ -1948,16 +2020,14 @@ fn completed_rebase_interrupted_before_state_save_regenerates_proof() -> Result 
     support::write_executable(
         &f.scratch.path().join("bin/git"),
         r#"#!/bin/sh
-case " $* " in *" rebase "*) if [ ! -f "$HOME/rebase-done" ]; then /usr/bin/git "$@" || exit $?; touch "$HOME/rebase-done"; sleep 30; exit 0; fi;; esac
+case " $* " in *" rebase "*) if [ ! -f "$HOME/rebase-done" ]; then /usr/bin/git "$@" || exit $?; touch "$HOME/rebase-done"; exec sleep infinity; fi;; esac
 exec /usr/bin/git "$@"
 "#,
     )?;
     f.ok(&["delivery", "--mode", "direct"])?;
     f.add("Reconcile completed rebase")?;
     let mut runner = Running(f.process().args(["run"]).spawn()?);
-    support::eventually("rebase completed before save", || {
-        Ok(f.scratch.path().join("rebase-done").exists().then_some(()))
-    })?;
+    support::eventually("rebase completed before save", || f.marked("rebase-done"))?;
     // A real supervisor crash, followed by guardian lifeline cleanup. Run settles the
     // orphaned attempt to Paused and resumes it.
     runner.0.kill()?;
@@ -2021,19 +2091,27 @@ fn delivery_deadline_can_be_raised_and_retry_retains_intent() -> Result {
     support::write_executable(
         &f.scratch.path().join("bin/git"),
         r#"#!/bin/sh
-case " $* " in *" fetch "*) if [ ! -f "$HOME/fetch-released" ]; then sleep 30; fi;; esac
+case " $* " in *" fetch "*) if [ ! -f "$HOME/fetch-released" ]; then touch "$HOME/fetch-held"; exec sleep infinity; fi;; esac
 exec /usr/bin/git "$@"
 "#,
     )?;
     f.ok(&["delivery", "--mode", "direct"])?;
     f.add("Adjust delivery deadline")?;
     f.ok(&["edit", "1", "--timeout-ms", "500"])?;
-    let out = f.process().args(["run"]).output()?;
-    assert!(!out.status.success());
+    // The task's time runs out on the attempt's clock while its fetch is held.
+    f.set_clock(1, 0)?;
+    let run = Running(f.clocked_run().spawn()?);
+    support::eventually("the fetch is held", || f.marked("fetch-held"))?;
+    f.set_clock(1, 500)?;
+    let (code, said) = ended(run)?;
+    assert_eq!(code, Some(4), "{said}");
     assert_eq!(f.ok(&["show", "1"])?["status"], "failed");
     fs::write(f.scratch.path().join("fetch-released"), "")?;
     f.ok(&["edit", "1", "--timeout-ms", "30000"])?;
-    f.ok(&["run"])?;
+    // None of the raised limit passes on the retry's clock, however long the run takes.
+    f.set_clock(2, 0)?;
+    let (code, said) = ended(Running(f.clocked_run().spawn()?))?;
+    assert_eq!(code, Some(0), "{said}");
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     Ok(())
 }
@@ -2325,14 +2403,17 @@ fn hook_changed_checkpoint_interrupted_before_it_is_recorded_is_verified_on_resu
     let f = Fixture::new()?;
     // The second Run recovers the crash here; the observer would race it for the leases.
     mutating_hook(&f, "stamp")?;
+    // The checkpoint commit runs outside any guardian, so nothing stops its hook after the
+    // crash. The hook names the `git commit` that waits for it and holds it until the test
+    // lets it go.
     support::write_executable(
         &f.scratch.path().join("hooks/post-commit"),
-        "#!/bin/sh\n[ -f \"$HOME/committed\" ] && exit 0\ntouch \"$HOME/committed\"\nsleep 30\n",
+        "#!/bin/sh\n[ -f \"$HOME/committed\" ] && exit 0\nprintf '%s' \"$PPID\" > \"$HOME/committing\"\nmv \"$HOME/committing\" \"$HOME/committed\"\nuntil [ -f \"$HOME/commit-released\" ]; do sleep 0.05; done\n",
     )?;
     f.add("Recover a hook-changed checkpoint")?;
     let mut runner = Running(f.process().args(["run"]).spawn()?);
     support::eventually("hook-changed commit before it is recorded", || {
-        Ok(f.scratch.path().join("committed").exists().then_some(()))
+        f.marked("committed")
     })?;
     let committed = f.git(&["rev-parse", "HEAD"])?;
     let stage: String =
@@ -2343,6 +2424,12 @@ fn hook_changed_checkpoint_interrupted_before_it_is_recorded_is_verified_on_resu
     runner.0.kill()?;
     runner.0.wait()?;
     f.guardian_finished()?;
+    // The interrupted commit ends before the next run starts.
+    let commit: i32 = fs::read_to_string(f.scratch.path().join("committed"))?.parse()?;
+    fs::write(f.scratch.path().join("commit-released"), "")?;
+    support::eventually("the interrupted commit has exited", || {
+        Ok((!Path::new(&format!("/proc/{commit}")).exists()).then_some(()))
+    })?;
     f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
@@ -2353,6 +2440,7 @@ fn hook_changed_checkpoint_interrupted_before_it_is_recorded_is_verified_on_resu
     );
     one_attempt(&f)?;
     assert_eq!(recheck_sources(&f)?, ["commit"]);
+    fix_attempt_times(&f)?;
     assert_eq!(f.git(&["rev-parse", "HEAD"])?, committed);
     assert_eq!(step_states(&f, "check")?, ["succeeded", "succeeded"]);
     assert_eq!(
@@ -2419,7 +2507,7 @@ fn remote_ref(bare: &Path, reference: &str) -> Result<Option<String>> {
 
 fn assert_hook_rejection_then_retry(f: &Fixture, bare: &Path, reference: &str) -> Result {
     let before = remote_ref(bare, reference)?;
-    f.ok(&["run"])?;
+    f.ok_past_backoffs()?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "paused", "{task}");
     assert!(
@@ -2440,7 +2528,7 @@ fn assert_hook_rejection_then_retry(f: &Fixture, bare: &Path, reference: &str) -
     assert!(f.root.join("result.txt").exists());
 
     fs::write(f.scratch.path().join("hook-open"), "")?;
-    f.ok(&["run"])?;
+    f.ok_past_backoffs()?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert_eq!(f.git(&["rev-parse", "HEAD"])?, checkpoint);
     assert_eq!(remote_ref(bare, reference)?, Some(checkpoint.trim().into()));
@@ -2464,7 +2552,7 @@ fn pr_push_honors_rejecting_pre_push_hook_and_resumes_after_fix() -> Result {
     rejecting_pre_push_hook(&f)?;
     f.add("PR delivery behind a hook")?;
     let branch = {
-        f.ok(&["run"])?;
+        f.ok_past_backoffs()?;
         f.git(&["branch", "--show-current"])?
     };
     let reference = format!("refs/heads/{}", branch.trim());
@@ -2478,7 +2566,7 @@ fn pr_push_honors_rejecting_pre_push_hook_and_resumes_after_fix() -> Result {
     assert!(!f.scratch.path().join("pr-created").exists());
     let checkpoint = f.git(&["rev-parse", "HEAD"])?;
     fs::write(f.scratch.path().join("hook-open"), "")?;
-    f.ok(&["run"])?;
+    f.ok_past_backoffs()?;
     assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
     assert_eq!(
         remote_ref(&bare, &reference)?,
@@ -2519,7 +2607,7 @@ fn delivery_retry_rechecks_from_the_stage_that_changed_the_worktree() -> Result 
             )?;
         }
         f.add("Verify worktree changes before retrying delivery")?;
-        f.ok(&["run"])?;
+        f.ok_past_backoffs()?;
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded", "{mode}");
         assert_eq!(recheck_sources(&f)?, [source], "{mode}");
         assert_eq!(
@@ -2564,11 +2652,6 @@ fn delivery_views(
         Terminal::open_project(BIN, scratch, &f.root, 70, 22)?,
         Terminal::open_project(BIN, scratch, &f.root, 70, 22)?,
     ];
-    // The repair is held, or the queue has completed. The inspections below
-    // are driven by input to each terminal.
-    for terminal in &mut terminals {
-        terminal.local_input_only();
-    }
     for (cols, rows) in [(70, 22), (120, 35)] {
         for (mouse, terminal) in [false, true].into_iter().zip(&mut terminals) {
             if cols != 70 {
@@ -2581,6 +2664,34 @@ fn delivery_views(
         terminal.send(quit)?;
         terminal.finish()?;
     }
+    Ok(())
+}
+
+/// Makes the stored supervisor diagnosis `ms` longer: everything up to its start happened
+/// that much earlier, so no visit before it changes its length and nothing after it moves.
+fn lengthen_diagnosis(f: &Fixture, ms: i64) -> Result {
+    let mut db = f.db()?;
+    let tx = db.connection_mut().transaction()?;
+    let start: i64 = tx.query_row(
+        "SELECT s.started_at_ms FROM attempt_steps s JOIN ai_sessions ai ON ai.id=s.session_id
+         WHERE ai.provider_scope LIKE '%#supervisor-diagnosis'",
+        [],
+        |row| row.get(0),
+    )?;
+    tx.execute("UPDATE attempts SET started_at_ms=started_at_ms-?1", [ms])?;
+    tx.execute(
+        "UPDATE events SET occurred_at_ms=occurred_at_ms-?1 WHERE occurred_at_ms<=?2",
+        [ms, start],
+    )?;
+    for table in ["attempt_steps", "model_calls"] {
+        for column in ["started_at_ms", "finished_at_ms"] {
+            tx.execute(
+                &format!("UPDATE {table} SET {column}={column}-?1 WHERE {column}<=?2"),
+                [ms, start],
+            )?;
+        }
+    }
+    tx.commit()?;
     Ok(())
 }
 
@@ -2614,38 +2725,23 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
             )?;
             f.ok(&["delivery", "--mode", "pr"])?;
         }
-        let codex = scratch.join("bin/codex");
-        let script = fs::read_to_string(&codex)?;
-        // Path rounds to seconds, so counting the diagnosis must change the displayed time.
-        let diagnosis = r#"case "$prompt" in *"Can the supervisor reasonably resolve this issue and resume?"*)"#;
+        // The repair turn is held before it writes, until the test lets it go on.
         let repair_write = "printf 'ready\\n' > release-manifest";
-        assert!(script.contains(diagnosis));
-        assert!(script.contains(repair_write));
-        support::write_executable(
-            &codex,
-            script
-                .replace(diagnosis, &format!("{diagnosis}\n sleep 1.1"))
-                .replace(
-                    repair_write,
-                    &format!(
-                        "touch \"$HOME/delivery-repair-started\"; while [ ! -f \"$HOME/resume-repair\" ]; do sleep .02; done\n {repair_write}"
-                    ),
-                ),
+        f.patch_provider(
+            repair_write,
+            &format!(
+                "touch \"$HOME/delivery-repair-started\"; while [ ! -f \"$HOME/resume-repair\" ]; do sleep .02; done\n {repair_write}"
+            ),
         )?;
-        let start = || {
-            f.process()
-                .args(["run"])
-                .stdout(Stdio::null())
-                .stderr(Stdio::null())
-                .spawn()
-        };
-        let mut runner = Running(start()?);
-        support::eventually("supervisor repair started after delivery rejection", || {
-            Ok(scratch
-                .join("delivery-repair-started")
-                .is_file()
-                .then_some(()))
+        // The repair is held for as long as the terminals below take. The attempt's active
+        // time stands on its fixture clock, so that History shows it at one width.
+        let mut runner = f.start_past_backoffs()?;
+        support::eventually("supervisor repair held after delivery rejection", || {
+            f.pass_announced_backoffs()?;
+            turn_held(&f, "execution", "delivery-repair-started")
         })?;
+        // Path rounds to seconds, so counting the diagnosis must change the displayed time.
+        lengthen_diagnosis(&f, 90_000)?;
         let (intent_kind, intent_message) = match stage {
             "Commit" => ("workflow.delivery", "checkpointing"),
             "Push" => ("workflow.publish", "Publishing verified checkpoint"),
@@ -2663,11 +2759,12 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
             |row| Ok((row.get(0)?, row.get(1)?)),
         )?;
         drop(db);
-        assert!(
-            diagnosis_ms >= 1000,
+        let elapsed = ktask_rs_mk3::application::limits::elapsed;
+        assert_ne!(
+            elapsed(delivery_ms),
+            elapsed(delivery_ms + diagnosis_ms),
             "{stage} diagnosis took {diagnosis_ms} ms"
         );
-        let elapsed = ktask_rs_mk3::application::limits::elapsed;
         let failed_visit = format!("✗ {stage} · failed · ");
         let failed = format!("{failed_visit}{}", elapsed(delivery_ms));
         let diagnosed = format!("✓ Repair · passed · {}", elapsed(diagnosis_ms));
@@ -2697,7 +2794,7 @@ fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
         assert!(runner.0.wait()?.success());
         assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
         fs::write(scratch.join("resume-repair"), "")?;
-        f.ok(&["run"])?;
+        f.ok_past_backoffs()?;
         one_attempt(&f)?;
         let branch = f.git(&["branch", "--show-current"])?;
         assert_eq!(
@@ -2770,16 +2867,13 @@ fn completed_supervisor_repair_is_not_replayed_after_a_crash() -> Result {
         ),
     )?;
     f.ok(&["check-set", "build", "--command", check.to_str().unwrap()])?;
-    let mut supervisor = Running(
-        f.process()
-            .args(["run"])
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .spawn()?,
-    );
+    let mut supervisor = f.start_past_backoffs()?;
     support::eventually(
         "checks reached after the persisted successful repair",
-        || Ok(scratch.join("repair-check-entered").is_file().then_some(())),
+        || {
+            f.pass_announced_backoffs()?;
+            f.marked("repair-check-entered")
+        },
     )?;
     let db = f.db()?;
     let recorded: (String, bool) = db.connection().query_row(
@@ -2812,16 +2906,10 @@ fn completed_supervisor_repair_is_not_replayed_after_a_crash() -> Result {
     }
     supervisor.0.kill()?;
     supervisor.0.wait()?;
-    support::eventually("orphan repair check guardian reaped", || {
-        let lease = OpenOptions::new()
-            .read(true)
-            .write(true)
-            .open(f.root.join(".git/ktask-worker.lock"))?;
-        Ok(lease.try_lock().ok().map(|_| ()))
-    })?;
+    f.guardian_finished()?;
     fs::write(scratch.join("release-repair-check"), "")?;
 
-    f.ok(&["run"])?;
+    f.ok_past_backoffs()?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     assert_eq!(
@@ -2851,7 +2939,7 @@ fn a_dependency_claim_during_delivery_repair_resumes_the_authorized_plan() -> Re
         if scenario == "available" {
             tool()?;
         }
-        f.ok(&["run"])?;
+        f.ok_past_backoffs()?;
         if scenario == "missing" {
             f.question(1)?;
             assert!(!f.root.join("release-manifest").exists());
@@ -2901,7 +2989,7 @@ fn a_dependency_claim_during_delivery_repair_resumes_the_authorized_plan() -> Re
 fn delivery_repair_rechecks_and_pushes_without_owner_resume() -> Result {
     let f = Fixture::new()?;
     let bare = delivery_repair_fixture(&f)?;
-    f.ok(&["run"])?;
+    f.ok_past_backoffs()?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     assert_eq!(
@@ -2934,7 +3022,7 @@ fn repeated_delivery_plan_on_unchanged_evidence_is_rejected() -> Result {
     let initial = remote_ref(&bare, "refs/heads/main")?;
     f.ok(&["delivery", "--mode", "direct"])?;
     f.add("Keep the protected remote unchanged")?;
-    f.ok(&["run"])?;
+    f.ok_past_backoffs()?;
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "paused", "{task}");
     assert!(

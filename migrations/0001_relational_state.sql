@@ -268,6 +268,9 @@ CREATE TABLE tasks (
     -- Set by Stop and by a decided revision: the next Run starts fresh, not from the last attempt.
     reset_pending INTEGER NOT NULL DEFAULT 0 CHECK (reset_pending IN (0, 1)),
     reset_worktree TEXT,
+    -- The planner's review of the newest revision: 1 is due, 2 failed and is due again at the
+    -- owner's next Run.
+    planner_review INTEGER NOT NULL DEFAULT 0 CHECK (planner_review IN (0, 1, 2)),
     -- Run and Retry restart the limits: only attempts numbered above this one count.
     counted_from INTEGER NOT NULL DEFAULT 0 CHECK (counted_from >= 0),
     row_version INTEGER NOT NULL DEFAULT 1 CHECK (row_version > 0),
@@ -329,12 +332,12 @@ CREATE TABLE task_revisions (
             AND decided_by IS NOT NULL AND length(trim(decided_by)) > 0))
 ) STRICT;
 
--- A preparation belongs to the resulting draft revision. The owner still decides
--- whether to approve it or reject it, including when it was merged into another task.
+-- The planner's latest review outcome for a revision: for a revision it wrote, on that
+-- revision. A kept, merged or rejection-proposed draft still waits for the owner.
 CREATE TABLE draft_preparations (
     task_id INTEGER NOT NULL,
     revision INTEGER NOT NULL,
-    decision TEXT NOT NULL CHECK (decision IN ('revise', 'merge', 'propose_rejection')),
+    decision TEXT NOT NULL CHECK (decision IN ('approve', 'keep', 'revise', 'return', 'merge', 'propose_rejection')),
     reason TEXT NOT NULL CHECK (length(trim(reason)) > 0),
     merge_task_id INTEGER REFERENCES tasks(id),
     planner TEXT NOT NULL CHECK (length(trim(planner)) > 0),

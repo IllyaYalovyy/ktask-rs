@@ -43,8 +43,7 @@ fn projects<'a>(
     let mut projects = Vec::new();
     for (id, name, root) in Service::project_registrations(&db)? {
         let project = (|| -> Result<_> {
-            let registration = registration::active(paths, id)?;
-            let lease = registration.or(crate::runner::queue_review::active(paths, id)?);
+            let lease = registration::active(paths, id)?;
             let common = Workspace::common_dir(&root)?;
             Ok((lease, common))
         })();

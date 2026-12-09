@@ -678,8 +678,6 @@ fn approval_is_immediate_from_current_queue_readiness_and_more_actions() -> Resu
                 let mut writer = service(root)?;
                 let revision = if ready { 2 } else { 1 };
                 let mut t = terminal_at(root, cols, rows)?;
-                // Once keys or clicks start, this fixture only reads the saved revision.
-                t.local_input_only();
                 t.screen("current loaded", on_current)?;
                 let shown = match entry {
                     "Queue" => {
@@ -808,11 +806,9 @@ fn approval_mouse_release_does_not_adopt_a_changed_task() -> Result {
     let mut t = terminal_at(root, 70, 22)?;
     let shown = t.screen("current draft", |s| s.contains("[v Approve]"))?;
     let (col, row) = location(&shown, "[v Approve]")?;
-    let redraws = t.redraw_count();
     t.send(&format!("\x1b[<0;{};{}M", col + 1, row + 1))?;
-    support::eventually("mouse press handled", || {
-        Ok((t.redraw_count() > redraws).then_some(()))
-    })?;
+    // The press changes nothing shown; the UI has handled it once it answers this wait.
+    t.still("mouse press handled", |s| s.contains("[v Approve]"))?;
 
     let old = target(&mut writer, id)?;
     writer.revise(old, &definition("Replacement draft"), false)?;
@@ -1621,7 +1617,14 @@ fn recovered_open_intervals_and_json_timing_remain_fixed() -> Result {
         completed_json["role_usage"][0]["provider_elapsed_ms"],
         provider
     );
-    std::thread::sleep(std::time::Duration::from_millis(30));
+    // The attempt is finished: waiting ends at its stored finish time, not at "now".
+    let db = Database::open_in(&root.join("state/ktask-dev"))?;
+    let finished: i64 = db.connection().query_row(
+        "SELECT finished_at_ms FROM attempts WHERE id=?1",
+        [run.attempt],
+        |row| row.get(0),
+    )?;
+    assert_eq!(waiting, finished - start);
     let later = writer.task(run.task)?.unwrap().attempts.pop().unwrap();
     assert_eq!(later.waiting_ms, waiting);
     assert_eq!(later.role_usage[0].provider_elapsed_ms, provider);
@@ -1743,6 +1746,7 @@ fn persistent_report_and_log_support_mouse_text_copy() -> Result {
 #[test]
 fn attempt_browser_pages_old_output_and_links_results_and_transcripts() -> Result {
     let scratch = support::sandbox()?;
+    scratch.hold_observer()?;
     let root = scratch.path();
     let (id, first) = failed_task(root)?;
     let mut writer = service(root)?;
@@ -2319,6 +2323,7 @@ fn verify_nul_search(reader: &Service, attempt: i64) -> Result {
 #[test]
 fn attempt_browser_preserves_nul_suffixes_and_utf8_across_byte_chunks() -> Result {
     let scratch = support::sandbox()?;
+    scratch.hold_observer()?;
     let root = scratch.path();
     let (id, attempt) = failed_task(root)?;
     verify_utf8_chunk_ownership(root, attempt)?;
@@ -2485,6 +2490,7 @@ fn copy_nul_suffix_with_mouse(t: &mut Terminal, screen: &str, view: &str, path: 
 #[test]
 fn attempt_browser_keeps_output_pages_stable_until_keyboard_or_mouse_refresh() -> Result {
     let scratch = support::sandbox()?;
+    scratch.hold_observer()?;
     let root = scratch.path();
     let (writer, run) = running_fixture(root, "Stable historical pages")?;
     for sequence in 1..=161 {
@@ -2537,6 +2543,7 @@ fn attempt_browser_keeps_output_pages_stable_until_keyboard_or_mouse_refresh() -
 #[test]
 fn attempt_browser_shows_pinned_inputs_after_defaults_and_new_revisions_change() -> Result {
     let scratch = support::sandbox()?;
+    scratch.hold_observer()?;
     let root = scratch.path();
     let mut writer = service(root)?;
     let mut original = definition("Historical intent");
@@ -2677,14 +2684,9 @@ fn output_usage_survives_restart_and_individual_appends_near_row_limit() -> Resu
     let writer = service(root)?;
     writer.output(&run, "stdout", "é\0")?;
     writer.output(&run, "stdout", "")?;
-    let started = std::time::Instant::now();
     for _ in 0..1000 {
         writer.output(&run, "stderr", "row")?;
     }
-    println!(
-        "OUTPUT SCALING baseline_rows=98000 individual_appends=1002 elapsed_ms={}",
-        started.elapsed().as_millis()
-    );
     let saved: (i64, i64) = db.connection().query_row(
         "SELECT bytes,rows FROM attempt_output_usage WHERE attempt_id=?1",
         [run.attempt],
@@ -3280,6 +3282,10 @@ fn retention_preview_apply_and_history_are_real_in_cli_and_pty() -> Result {
     use std::os::unix::fs::symlink;
     use std::process::Command;
     let scratch = support::sandbox()?;
+    // The previews count the instance's files. No planner is configured, so an observer
+    // would only put off the reviews of the new tasks, adding its own files and a write to
+    // the database whenever it got to them.
+    scratch.hold_observer()?;
     let root = scratch.path();
     support::empty_repository(&project(root))?;
     let (closed_id, closed_attempt) = failed_task(root)?;
@@ -3396,6 +3402,14 @@ fn retention_preview_apply_and_history_are_real_in_cli_and_pty() -> Result {
     })?;
     crate::support::record("RETENTION PREVIEW SCREEN", true, &modal);
     assert!(modal.contains(&format!("Task #{closed_id} attempt #{closed_attempt}")));
+    // The recorded screen reads allocation as zeros, so the number is compared here: it is
+    // what the file system gives the database, which changes only at a checkpoint.
+    let database = fs::metadata(root.join("state/ktask-dev/ktask.sqlite3"))?;
+    assert_eq!(
+        shown_bytes(&modal, "│SQLite: ")?,
+        std::os::unix::fs::MetadataExt::blocks(&database) * 512,
+        "{modal}"
+    );
     t.click("Apply")?;
     let mouse_saved = t.screen("mouse policy saved", |s| {
         s.contains("Project configuration saved")
@@ -3653,6 +3667,46 @@ fn storage_budget_fields_persist_and_validate_by_mouse_and_keyboard_in_real_pty(
     crate::support::record("KEYBOARD CAPACITY STATUS", false, &capacity);
     quit(&mut keyboard)?;
     Ok(())
+}
+
+/// The byte count a storage preview shows after `label`.
+fn shown_bytes(screen: &str, label: &str) -> Result<u64> {
+    let (_, value) = screen
+        .split_once(label)
+        .ok_or_else(|| format!("{label} is not shown:\n{screen}"))?;
+    let digits = value.find(|c: char| !c.is_ascii_digit()).unwrap_or(0);
+    Ok(value[..digits].parse()?)
+}
+
+/// The allocation a storage preview shows depends on the file system, which gives a
+/// directory, a link or a short file blocks or none. Recorded screens read alike on all.
+#[test]
+fn recorded_storage_previews_read_alike_whatever_the_file_system_allocates() {
+    let none = support::normalise::Volatile {
+        paths: &[],
+        checkout: "/nowhere/to/be/seen",
+        version: "9.9.9",
+    };
+    let preview = |total, eligible, protected, database, wal, logs, evidence| {
+        format!(
+            "│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │\n\
+             │Allocated: {total} bytes in 18 files/directories · eligible files: {eligible} ·   │\n\
+             │reusable SQLite: 4096 · protected: {protected} bytes                            │\n\
+             │SQLite: {database} · WAL: {wal} · runner logs: {logs} · evidence: {evidence} · directories: 7│\n"
+        )
+    };
+    let read = |screen: String| support::normalise::normalise(&screen, &none);
+    let one = read(preview(1024000, 4096, 1019904, 974848, 8192, 0, 8192));
+    let other = read(preview(1052672, 8192, 1044480, 974848, 4096, 0, 4096));
+    assert_eq!(one, other);
+    // What is counted rather than allocated stays, and so does an empty WAL.
+    assert_eq!(
+        one,
+        "│Retained: 97 logical bytes · eligible: 78 bytes in 1 attempt(s)             │\n\
+         │Allocated: 0000000 bytes in 18 files/directories · eligible files: 0000 ·   │\n\
+         │reusable SQLite: 4096 · protected: 0000000 bytes                            │\n\
+         │SQLite: 000000 · WAL: 0000 · runner logs: 0 · evidence: 0000 · directories: 7│\n"
+    );
 }
 
 fn drain_empty_evidence(service: &mut Service, evidence: &Path) -> Result {
@@ -4433,6 +4487,7 @@ fn breakdown_requires_a_version_reason_before_replacing_the_parent() -> Result {
 fn breakdown_pty_keyboard_mouse_pending_stopped_approval_cancel() -> Result {
     use ktask_rs_mk3::application::preferences::{PlannerApproval, Preferences};
     let scratch = support::sandbox()?;
+    scratch.hold_observer()?;
     let root = scratch.path();
     provider_fixture(root, breakdown_proposal(), false)?;
     let empty = scratch.snapshot()?;
@@ -4481,8 +4536,6 @@ fn breakdown_pty_keyboard_mouse_pending_stopped_approval_cancel() -> Result {
                 let attempts = attempts_contents(root)?;
                 let mut service = service(root)?;
                 let mut terminal = terminal(root)?;
-                // The planner returns its proposal to the terminal, which owns the writes.
-                terminal.local_input_only();
                 terminal.screen("original", |s| {
                     s.contains(if *stopped {
                         "Failed current"
@@ -4575,6 +4628,9 @@ fn breakdown_pty_uses_approval_preference_at_apply() -> Result {
     for mouse in [false, true] {
         for updated in [PlannerApproval::Automatic, PlannerApproval::ReviewRequired] {
             let scratch = support::sandbox()?;
+            // A planner is configured: an observer would review the new tasks with it
+            // while the screens are taken, and the Queue names a review that is running.
+            scratch.hold_observer()?;
             let root = scratch.path();
             let mut service = service(root)?;
             let id = service.create(&[definition("Preference change target")], None, true)?[0];
@@ -4656,6 +4712,7 @@ fn breakdown_cli_preview_apply_and_version_guard() -> Result {
     use std::process::Command;
     for stopped in [false, true] {
         let scratch = support::sandbox()?;
+        scratch.hold_observer()?;
         let root = scratch.path();
         let id = if stopped {
             stopped_failure(root)?
@@ -4793,6 +4850,9 @@ fn breakdown_cli_preview_apply_and_version_guard() -> Result {
 fn breakdown_pending_queue_row_keeps_failed_current_in_place() -> Result {
     for mouse in [false, true] {
         let scratch = support::sandbox()?;
+        // As in `breakdown_pty_uses_approval_preference_at_apply`: no review while screens
+        // are taken.
+        scratch.hold_observer()?;
         let root = scratch.path();
         let (failed_id, _) = failed_task(root)?;
         let mut service = service(root)?;
@@ -6280,41 +6340,49 @@ fn sqlite_queue_and_history_handle_240_tasks_in_execution_order() -> Result {
 
 #[test]
 fn move_mode_previews_and_commits_full_order_on_a_filtered_240_task_queue() -> Result {
+    let scratch = support::sandbox()?;
+    let root = scratch.path();
+    let alpha = "Prepare the next release for Linux alpha";
+    let beta = "Prepare the next release for Linux beta";
+    // The 240-task queue is built once; every size and input path starts from a copy of it.
+    {
+        let (mut writer, _) = running_fixture(root, "Running first")?;
+        let definitions: Vec<_> = (2..=240)
+            .map(|id| {
+                let mut task = match id {
+                    2 => definition("Hidden human review"),
+                    3 => runnable(alpha),
+                    4 => runnable(beta),
+                    _ => definition(&format!("Durable task {id}")),
+                };
+                if id == 2 {
+                    task.kind = Kind::Human;
+                }
+                if matches!(id, 3 | 4) {
+                    task.models[0].as_mut().unwrap().model =
+                        "fixture-model-with-a-long-name-that-must-yield-to-titles".into();
+                }
+                task
+            })
+            .collect();
+        writer.create(&definitions, None, true)?;
+    }
+    let fixture = scratch.snapshot()?;
     for (cols, rows) in [(70, 22), (120, 30)] {
         for mouse in [false, true] {
-            let scratch = support::sandbox()?;
-            let root = scratch.path();
-            let (mut writer, _) = running_fixture(root, "Running first")?;
-            let alpha = "Prepare the next release for Linux alpha";
-            let beta = "Prepare the next release for Linux beta";
-            let definitions: Vec<_> = (2..=240)
-                .map(|id| {
-                    let mut task = match id {
-                        2 => definition("Hidden human review"),
-                        3 => runnable(alpha),
-                        4 => runnable(beta),
-                        _ => definition(&format!("Durable task {id}")),
-                    };
-                    if id == 2 {
-                        task.kind = Kind::Human;
-                    }
-                    if matches!(id, 3 | 4) {
-                        task.models[0].as_mut().unwrap().model =
-                            "fixture-model-with-a-long-name-that-must-yield-to-titles".into();
-                    }
-                    task
-                })
-                .collect();
-            writer.create(&definitions, None, true)?;
-            let order = |writer: &mut Service| -> Result<Vec<i64>> {
-                Ok(writer
-                    .snapshot()?
-                    .queue
-                    .into_iter()
-                    .map(|task| task.id)
-                    .collect())
+            fixture.restore()?;
+            let mut writer = service(root)?;
+            // The stored order answers what a preview, a cancel or a refused move changed.
+            // The whole queue is read through the application once, after the move.
+            let stored = Database::open_in(&root.join("state/ktask-dev"))?;
+            let order = || -> Result<Vec<i64>> {
+                let mut tasks = stored.connection().prepare(
+                    "SELECT id FROM tasks WHERE closed_at_ms IS NULL ORDER BY order_key",
+                )?;
+                let ids = tasks.query_map([], |row| row.get(0))?;
+                Ok(ids.collect::<rusqlite::Result<_>>()?)
             };
-            let original = order(&mut writer)?;
+            let original = order()?;
             let mut t = terminal_at(root, cols, rows)?;
             t.screen("first task awaits reconciliation", |s| {
                 s.contains(" : ‖ #1 ") && s.contains("│Runner stopped")
@@ -6410,7 +6478,7 @@ fn move_mode_previews_and_commits_full_order_on_a_filtered_240_task_queue() -> R
                 on_queue(s) && s.contains("› #4 ") && s.contains("Filter: AI")
             })?;
             support::record("MOVE CANCELLED", mouse, &canceled);
-            assert_eq!(order(&mut writer)?, original);
+            assert_eq!(order()?, original);
 
             let propose = |t: &mut Terminal| -> Result {
                 control(t, mouse, "m Move")?;
@@ -6429,13 +6497,13 @@ fn move_mode_previews_and_commits_full_order_on_a_filtered_240_task_queue() -> R
                 s.contains("After:  #2 Hidden human review")
             })?;
             let inserted = writer.create(&[definition("Concurrent neighbor")], Some(3), true)?[0];
-            let edited = order(&mut writer)?;
+            let edited = order()?;
             enter(&mut t, "Enter Apply move")?;
             let conflict = t.screen("changing the destination gap prevents a stale move", |s| {
                 s.contains("Queue position changed elsewhere") && s.contains("Move pending task")
             })?;
             support::record("DESTINATION CHANGED ELSEWHERE", mouse, &conflict);
-            assert_eq!(order(&mut writer)?, edited);
+            assert_eq!(order()?, edited);
             if mouse {
                 t.click("Esc Cancel")?;
             } else {
@@ -6461,7 +6529,12 @@ fn move_mode_previews_and_commits_full_order_on_a_filtered_240_task_queue() -> R
             quit(&mut t)?;
             let mut expected = edited;
             expected.swap(3, 4);
-            assert_eq!(order(&mut service(root)?)?, expected);
+            assert_eq!(order()?, expected);
+            drop(stored);
+            let queue = writer.snapshot()?.queue;
+            let shown: Vec<_> = queue.into_iter().map(|task| task.id).collect();
+            assert_eq!(shown, expected);
+            drop(writer);
         }
     }
     Ok(())
@@ -6469,7 +6542,6 @@ fn move_mode_previews_and_commits_full_order_on_a_filtered_240_task_queue() -> R
 
 #[test]
 fn large_current_log_stays_responsive_to_mouse_motion_and_screen_switches() -> Result {
-    use std::time::{Duration, Instant};
     // One read's worth of motion reports (12 bytes each); a larger burst can split a report.
     const POINTER_MOVES: usize = 60;
     for (cols, rows) in [(70, 22), (120, 30)] {
@@ -6531,29 +6603,14 @@ fn large_current_log_stays_responsive_to_mouse_motion_and_screen_switches() -> R
             })?,
         );
         writer.output(&run, "stdout", "OUTPUT DURING CONTINUOUS HOVER")?;
-        let started = Instant::now();
-        let mut motion = 0;
-        support::eventually("live refresh during continuous hover", || {
-            t.send(&format!("\x1b[<35;{};12M", 45 + motion % 10))?;
-            motion += 1;
-            std::thread::sleep(Duration::from_millis(5));
-            Ok(t.current_screen()
-                .contains("OUTPUT DURING CONTINUOUS HOVER")
-                .then_some(()))
-        })?;
-        println!("current refresh during hover after {:?}", started.elapsed());
-        // Recorded once the pointer rests and the output has settled.
-        let rested = t.still("output shown after hover", |s| {
+        // The pointer keeps moving; the synchronised frame includes the stored output.
+        t.send("\x1b[<35;45;12M")?;
+        let rested = t.still("output shown during hover", |s| {
             s.contains("OUTPUT DURING CONTINUOUS HOVER")
         })?;
         crate::support::record("CURRENT REFRESH DURING HOVER", true, &rested);
-        let exit_started = Instant::now();
         quit(&mut t)
             .map_err(|error| format!("quit after continuous hover at {cols}x{rows}: {error}"))?;
-        println!(
-            "QUIT AFTER HOVER {cols}x{rows}: {:?}",
-            exit_started.elapsed()
-        );
     }
     Ok(())
 }
@@ -6658,6 +6715,7 @@ fn cancel_pending_from_current_and_queue_by_keyboard_and_mouse() -> Result {
 fn supersede_pending_requires_known_replacing_ids_by_keyboard_and_mouse() -> Result {
     for mouse in [false, true] {
         let scratch = support::sandbox()?;
+        scratch.hold_observer()?;
         let root = scratch.path();
         service(root)?.create(
             &[
@@ -7795,6 +7853,7 @@ fn reject_draft_only_task_cancels_it_by_keyboard_and_mouse() -> Result {
 #[test]
 fn refused_keys_on_failed_current_name_the_offered_actions() -> Result {
     let scratch = support::sandbox()?;
+    scratch.hold_observer()?;
     let root = scratch.path();
     failed_task(root)?;
     let before = storage_contents(root)?;
@@ -7917,13 +7976,16 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
                 } else {
                     ("Paused", "Paused")
                 };
-                // The paused pass is already on Queue; it waits for the stored change alone.
+                let queue = |s: &str| {
+                    on_queue(s) && s.contains(" : ‖ #1 ") && row_shows(s, "Active first", label)
+                };
                 if running {
                     tab(&mut t, mouse, "2 Queue")?;
+                    t.screen("Queue opens", queue)?;
+                } else {
+                    // Queue is still open and reads the stored pause without input.
+                    t.still("Queue shows the stored pause", queue)?;
                 }
-                t.screen("Queue opens", |s| {
-                    on_queue(s) && s.contains(" : ‖ #1 ") && row_shows(s, "Active first", label)
-                })?;
                 if !running {
                     // Queue remembers the previous selection.
                     if mouse {

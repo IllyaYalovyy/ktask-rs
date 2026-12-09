@@ -519,16 +519,16 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         );
     }
     if matches!(command, Command::QueueReview) {
-        let request = crate::runner::queue_review::Request::prepare(&service)?;
+        let request = crate::runner::queue_review::Request::prepare(&service, &paths)?;
         let session = crate::instance::Session::register(&paths)?;
         let stopped = crate::runner::process::stopped()?;
         note!("{}", request.progress());
         let response =
-            request.run(&paths, || {
+            request.run(&service, &paths, || {
                 Ok(!stopped.load(std::sync::atomic::Ordering::Relaxed)
                     && !session.close_requested()?)
             })?;
-        let review = response.finish(&mut service)?;
+        let review = response.finish(&mut service, &paths)?;
         for receipt in &review.discussion {
             crate::runner::brief::refresh(&mut service, &paths, receipt.task_id, |_| Ok(true));
         }
@@ -537,6 +537,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             data: json!(review),
         };
         check_written(&mut service, &paths, Some(&session), &mut reply)?;
+        crate::runner::queue_review::continue_queue(&mut service, &paths, &review);
         session.close()?;
         return emit(reply, cli.json);
     }
@@ -575,7 +576,6 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         }
         let saved = crate::runner::control::restart(
             &mut service,
-            &paths,
             application::VersionedTask {
                 id: current.id,
                 version: current.version,
@@ -648,6 +648,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
             storage_resume,
             fixture_active_clock: instance == Instance::Development
                 && std::env::var("KTASK_TEST_ACTIVE_CLOCK").as_deref() == Ok("1"),
+            fixture_startup_clock: crate::runner::Options::fixture_startup_clock(instance),
         };
         let message = if *background {
             crate::runner::background_run(&mut service, &paths, &options)?;
@@ -880,6 +881,10 @@ fn execute_project_command(
         reply
             .text
             .push_str(&format!("Continuation could not be confirmed: {message}\n"));
+    }
+    // Before the observer is considered: with no planner to run, no review needs it.
+    if let Err(error) = crate::runner::queue_review::request(service, paths) {
+        note!("Planner review could not be requested: {error}");
     }
     if service.instance_needs_observer().unwrap_or(false) {
         crate::runner::observer::ensure(paths);

@@ -86,6 +86,11 @@ exec /usr/bin/git "$@"
     )?;
 
     let mut t = Terminal::open_project(DEV, root, &root.join("project-00"), 120, 36)?;
+    // Git holds an inspection back below, and the list must stay usable meanwhile.
+    t.leave_inspections_running(true);
+    t.observe("project-00 opens and the first inspection starts", |s| {
+        s.starts_with(" project-00 : ")
+    })?;
     support::eventually("the first inspection is waiting in Git", || {
         Ok(root.join("held-first").exists().then_some(()))
     })?;
@@ -99,13 +104,15 @@ exec /usr/bin/git "$@"
         row(s, "project-14").contains("2 queued")
     })?;
     fs::write(root.join("release-first"), "")?;
-    support::eventually("inspection of the changed setup started", || {
+    // The list takes up the released inspection and starts the one of the changed setup.
+    t.until("inspection of the changed setup started", || {
         Ok(root.join("held-second").exists().then_some(()))
     })?;
     t.screen("the old check result is superseded", |s| {
         s.contains("14 need you") && row(s, "project-14").contains("Queued")
     })?;
     fs::write(root.join("release-second"), "")?;
+    t.leave_inspections_running(false);
     t.screen("all readiness results are available", |s| {
         s.contains("15 need you") && row(s, "project-14").contains("Missing execution model")
     })?;
@@ -197,14 +204,20 @@ exec /usr/bin/git "$@"
 
             fs::write(root.join("hold"), "")?;
             beta.set_agent_network(true)?;
+            // Git holds the replacement inspection back; the list shows the last result.
+            t.leave_inspections_running(true);
+            let shows_last =
+                |s: &str| s.contains("1 need you") && row(s, "beta").contains("Writable");
+            t.still("the list starts the replacement inspection", shows_last)?;
             support::eventually("the replacement inspection is held in Git", || {
                 Ok(root.join("held").exists().then_some(()))
             })?;
-            let held = t.screen(
+            let held = t.still(
                 "beta's last result and the Projects count stay visible",
-                |s| s.contains("1 need you") && row(s, "beta").contains("Writable"),
+                shows_last,
             );
             fs::write(root.join("release"), "")?;
+            t.leave_inspections_running(false);
             support::record("READINESS WHILE INSPECTION RUNS", mouse, &held?);
             let ready = t.screen("beta is ready after the inspection finishes", |s| {
                 s.contains("0 need you") && row(s, "beta").contains("Ready")

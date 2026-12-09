@@ -1,4 +1,6 @@
-//! Queue review publishes advice and prepares drafts only while the reviewed queue still matches.
+//! The planner's review gives each task it covers one outcome, applied only while the
+//! reviewed tasks still match what it read. An add or edit makes a task due; an owner's
+//! request covers the whole queue.
 use super::{
     brief, commands, dependency,
     lifecycle::{Action, State},
@@ -49,11 +51,21 @@ pub(crate) struct ReportedReversal {
     pub queued: Option<i64>,
 }
 
+/// Whether a review of the `queue_tasks t` row can run now. Running work is left alone, and
+/// so are drafts a still running attempt files: their source is not committed yet.
+pub(super) const REVIEW_DUE: &str = "t.planner_review=1 AND t.status NOT IN ('running','waiting')
+    AND t.escalation IS NULL
+    AND NOT EXISTS (SELECT 1 FROM attempts origin
+                    WHERE origin.id=t.origin_attempt_id AND origin.state='running')";
+
 #[derive(Serialize)]
 pub(crate) struct Snapshot {
     project_id: i64,
     #[serde(skip)]
     pub root: PathBuf,
+    /// Whether the project lets the planner approve; otherwise its revisions stay drafts.
+    #[serde(skip)]
+    may_approve: bool,
     tasks: Vec<QueueTask>,
     available_lenses: Vec<AvailableLens>,
 }
@@ -74,7 +86,10 @@ struct QueueTask {
     order_key: String,
     state: String,
     stop_after_completion: bool,
-    prepare_revision: Option<i64>,
+    /// The revision this review gives one outcome; none for a task outside it.
+    review_revision: Option<i64>,
+    /// The outcomes the task's state allows.
+    outcomes: Vec<Decision>,
     draft_order_slot: bool,
     definition: Plan,
     pending_draft: Option<Plan>,
@@ -100,7 +115,7 @@ struct Plan {
     kind: String,
     criteria: Vec<String>,
     lenses: Vec<String>,
-    preparation: Option<Preparation>,
+    preparation: Option<Outcome>,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -111,7 +126,7 @@ pub(crate) struct Proposal {
     pub questions: Vec<Question>,
     pub proposed_order: Option<ProposedOrder>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub draft_decisions: Vec<DraftDecision>,
+    pub outcomes: Vec<TaskDecision>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub draft_order: Option<ProposedOrder>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -146,58 +161,118 @@ pub(crate) struct ProposedOrder {
 
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
-pub(crate) struct DraftDecision {
+pub(crate) struct TaskDecision {
     pub task_id: i64,
     pub revision: i64,
     pub reason: String,
-    pub action: DraftAction,
+    pub action: Change,
 }
 
 #[derive(Deserialize, Serialize)]
 #[serde(tag = "decision", rename_all = "snake_case", deny_unknown_fields)]
-pub(crate) enum DraftAction {
+pub(crate) enum Change {
+    Approve,
+    Keep,
     Revise {
         title: String,
         goal: String,
         criteria: Vec<String>,
         lenses: Vec<String>,
     },
+    Return,
     Merge {
         merge_task_id: i64,
     },
     ProposeRejection,
 }
 
-#[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]
+impl Change {
+    fn decision(&self) -> Decision {
+        match self {
+            Self::Approve => Decision::Approve,
+            Self::Keep => Decision::Keep,
+            Self::Revise { .. } => Decision::Revise,
+            Self::Return => Decision::Return,
+            Self::Merge { .. } => Decision::Merge,
+            Self::ProposeRejection => Decision::ProposeRejection,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub(crate) enum Decision {
+    Approve,
+    Keep,
     Revise,
+    Return,
     Merge,
     ProposeRejection,
 }
 
 impl Decision {
-    fn as_str(&self) -> &'static str {
+    const ALL: [Self; 6] = [
+        Self::Approve,
+        Self::Keep,
+        Self::Revise,
+        Self::Return,
+        Self::Merge,
+        Self::ProposeRejection,
+    ];
+
+    fn as_str(self) -> &'static str {
         match self {
+            Self::Approve => "approve",
+            Self::Keep => "keep",
             Self::Revise => "revise",
+            Self::Return => "return",
             Self::Merge => "merge",
             Self::ProposeRejection => "propose_rejection",
         }
     }
+
+    /// Whether a draft with this outcome still holds its work.
+    fn retains_work(self) -> bool {
+        !matches!(self, Self::Merge | Self::ProposeRejection)
+    }
+
+    /// What the planner may do with a task in this state. One that already asks the owner
+    /// waits for their reply.
+    fn offered(state: State, asks: bool, may_approve: bool) -> Vec<Self> {
+        let mut offered = vec![Self::Keep];
+        if asks {
+            return offered;
+        }
+        if state.planner_allows(Action::Approve) {
+            offered.extend([Self::Revise, Self::Merge, Self::ProposeRejection]);
+            if may_approve {
+                offered.push(Self::Approve);
+            }
+        } else if state.planner_allows(Action::ReturnToDraft) {
+            offered.push(Self::Return);
+            if may_approve {
+                offered.push(Self::Revise);
+            }
+        }
+        offered
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
-pub(crate) struct Preparation {
+pub(crate) struct Outcome {
     pub decision: Decision,
     pub reason: String,
     pub merge_task_id: Option<i64>,
     pub planner: String,
 }
 
-impl Preparation {
+impl Outcome {
     pub(crate) fn label(&self) -> String {
         match self.decision {
-            Decision::Revise => "Revised draft".into(),
+            Decision::Approve => "Approved".into(),
+            Decision::Keep => "Kept as it is".into(),
+            Decision::Revise => "Revised".into(),
+            Decision::Return => "Returned to draft".into(),
             Decision::Merge => format!(
                 "Merged into task #{}",
                 self.merge_task_id.expect("merge has a target")
@@ -221,12 +296,10 @@ impl Preparation {
         })
         .optional()?
         .map(|(decision, reason, merge_task_id, planner)| {
-            let decision = match decision.as_str() {
-                "revise" => Decision::Revise,
-                "merge" => Decision::Merge,
-                "propose_rejection" => Decision::ProposeRejection,
-                _ => return Err(Error::Conflict("Unknown stored draft decision".into())),
-            };
+            let decision = Decision::ALL
+                .into_iter()
+                .find(|known| known.as_str() == decision)
+                .ok_or_else(|| Error::Conflict("Unknown stored review outcome".into()))?;
             Ok(Self {
                 decision,
                 reason,
@@ -239,11 +312,11 @@ impl Preparation {
 }
 
 #[derive(Serialize)]
-pub(crate) struct PreparedDraft {
+pub(crate) struct Recorded {
     pub task_id: i64,
     pub revision: i64,
     #[serde(flatten)]
-    pub preparation: Preparation,
+    pub outcome: Outcome,
 }
 
 #[derive(Serialize)]
@@ -251,6 +324,8 @@ pub(crate) struct Review {
     pub snapshot: String,
     #[serde(skip)]
     pub current_snapshot: String,
+    #[serde(skip)]
+    pub may_approve: bool,
     pub project_id: i64,
     pub reviewed_queue: Vec<ReviewedTask>,
     pub model: ModelConfig,
@@ -258,7 +333,7 @@ pub(crate) struct Review {
     pub proposal: Proposal,
     pub discussion: Vec<DiscussionReceipt>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
-    pub prepared_drafts: Vec<PreparedDraft>,
+    pub outcomes: Vec<Recorded>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub reversals: Vec<ReportedReversal>,
 }
@@ -267,7 +342,7 @@ pub(crate) struct Review {
 #[derive(Default)]
 pub(super) struct Published {
     pub discussion: Vec<DiscussionReceipt>,
-    pub prepared_drafts: Vec<PreparedDraft>,
+    pub outcomes: Vec<Recorded>,
     pub reversals: Vec<ReportedReversal>,
 }
 
@@ -289,7 +364,14 @@ pub(crate) struct DiscussionReceipt {
 }
 
 impl Snapshot {
-    pub(super) fn read(db: &Connection, project_id: i64, automatic: bool) -> Result<Self> {
+    /// The unfinished queue. A review of what is `due` covers only those tasks; an owner's
+    /// request covers them all.
+    pub(super) fn read(
+        db: &Connection,
+        project_id: i64,
+        due: bool,
+        may_approve: bool,
+    ) -> Result<Self> {
         use std::{ffi::OsString, os::unix::ffi::OsStringExt};
 
         let root = db.query_row(
@@ -302,12 +384,9 @@ impl Snapshot {
                     revision IS NOT NULL,
                     coalesce(CASE WHEN attempt_state IN ('running','paused','waiting')
                                   THEN attempt_revision END, revision, pending_revision,
-                             (SELECT max(revision) FROM task_revisions WHERE task_id=queue_tasks.id)),
-                    pending_revision,
-                    EXISTS (SELECT 1 FROM attempts origin
-                            JOIN tasks t ON t.origin_attempt_id=origin.id
-                            WHERE t.id=queue_tasks.id AND origin.state='running')
-             FROM queue_tasks WHERE project_id=?1 ORDER BY {TASK_ORDER}"
+                             (SELECT max(revision) FROM task_revisions WHERE task_id=t.id)),
+                    pending_revision, ({REVIEW_DUE})
+             FROM queue_tasks t WHERE project_id=?1 ORDER BY {TASK_ORDER}"
         ))?;
         let rows = statement.query_map([project_id], |row| {
             Ok((
@@ -324,7 +403,6 @@ impl Snapshot {
             ))
         })?;
         let mut tasks = Vec::new();
-        let mut source_in_use = false;
         for row in rows {
             let (
                 id,
@@ -336,7 +414,7 @@ impl Snapshot {
                 ready,
                 revision,
                 draft,
-                origin_running,
+                is_due,
             ) = row?;
             let definition = Plan::read(db, id, revision)?;
             let pending_draft = draft
@@ -344,18 +422,10 @@ impl Snapshot {
                 .map(|draft| Plan::read(db, id, draft))
                 .transpose()?;
             let lifecycle = State::of(&state);
-            source_in_use |= lifecycle == State::Running;
-            let editable = lifecycle.allows(Action::Edit);
-            let prepare_revision = draft
-                .filter(|_| editable && (!automatic || !ready && !origin_running))
-                .filter(|_| open_question.is_none())
-                .filter(|_| {
-                    pending_draft
-                        .as_ref()
-                        .unwrap_or(&definition)
-                        .preparation
-                        .is_none()
-                });
+            let review_revision = (!due || is_due).then(|| draft.unwrap_or(revision));
+            let outcomes = review_revision.map_or_else(Vec::new, |_| {
+                Decision::offered(lifecycle, open_question.is_some(), may_approve)
+            });
             let briefed = brief::material_version(db, id)?;
             let brief = (briefed > 0)
                 .then(|| {
@@ -370,10 +440,11 @@ impl Snapshot {
                 id,
                 version,
                 order_key,
+                draft_order_slot: !ready && outcomes.contains(&Decision::Merge),
                 state,
                 stop_after_completion,
-                draft_order_slot: !ready && prepare_revision.is_some(),
-                prepare_revision,
+                review_revision,
+                outcomes,
                 definition,
                 pending_draft,
                 open_question,
@@ -383,17 +454,14 @@ impl Snapshot {
                     .collect(),
             });
         }
-        // A manual review can still give advice while a worker is changing the source.
-        if source_in_use && !automatic {
-            for task in &mut tasks {
-                task.prepare_revision = None;
-                task.draft_order_slot = false;
-            }
-        }
+        let revisable = tasks
+            .iter()
+            .any(|task| task.outcomes.contains(&Decision::Revise));
         Ok(Self {
             project_id,
             root: OsString::from_vec(root).into(),
-            available_lenses: if tasks.iter().any(|task| task.prepare_revision.is_some()) {
+            may_approve,
+            available_lenses: if revisable {
                 lenses::available(db, project_id)?
                     .into_iter()
                     .map(|entry| AvailableLens {
@@ -425,37 +493,65 @@ impl Snapshot {
         serde_json::to_string(self).expect("queue snapshot uses only serializable fields")
     }
 
-    pub(crate) fn drafts(&self) -> impl Iterator<Item = (i64, i64)> + '_ {
+    /// The tasks this review gives an outcome, with the revision each one concerns.
+    pub(crate) fn reviewed(&self) -> impl Iterator<Item = (i64, i64)> + '_ {
         self.tasks
             .iter()
-            .filter_map(|task| Some((task.id, task.prepare_revision?)))
+            .filter_map(|task| Some((task.id, task.review_revision?)))
     }
 
-    pub(super) fn matches_preparation(&self, current: &Self, proposal: &Proposal) -> bool {
+    /// Whether any task is running, so the working tree is not the project's to read.
+    pub(crate) fn source_in_use(&self) -> bool {
+        self.tasks
+            .iter()
+            .any(|task| State::of(&task.state) == State::Running)
+    }
+
+    /// The title and goal of every reviewed task.
+    pub(crate) fn subjects(&self) -> impl Iterator<Item = &str> {
+        self.tasks
+            .iter()
+            .filter(|task| task.review_revision.is_some())
+            .flat_map(|task| {
+                [
+                    task.definition.title.as_str(),
+                    task.definition.goal.as_str(),
+                ]
+            })
+    }
+
+    /// Attempts can start and finish during the turn, so a running task is not compared.
+    pub(super) fn matches(&self, current: &Self, proposal: &Proposal) -> bool {
         let current_tasks: BTreeMap<_, _> =
             current.tasks.iter().map(|task| (task.id, task)).collect();
         let reviewed_tasks: BTreeMap<_, _> =
             self.tasks.iter().map(|task| (task.id, task)).collect();
-        // Attempts can start and finish during the turn. Guard the drafts and the
-        // tasks the response acts on, including merge targets and draft slots.
+        let unchanged = |id: i64| {
+            current_tasks
+                .get(&id)
+                .is_some_and(|live| live.version == reviewed_tasks[&id].version)
+        };
         self.root == current.root
             && self.available_lenses == current.available_lenses
             && self
                 .tasks
                 .iter()
-                .filter(|task| task.prepare_revision.is_some())
+                .filter(|task| {
+                    task.review_revision.is_some() && State::of(&task.state) != State::Running
+                })
                 .all(|task| {
-                    current_tasks.get(&task.id).is_some_and(|live| {
-                        live.version == task.version
-                            && live.prepare_revision == task.prepare_revision
-                            && (proposal.draft_order.is_none() || live.order_key == task.order_key)
-                    })
+                    unchanged(task.id)
+                        && current_tasks.get(&task.id).is_some_and(|live| {
+                            live.review_revision == task.review_revision
+                                && (proposal.draft_order.is_none()
+                                    || live.order_key == task.order_key)
+                        })
                 })
             && proposal
-                .draft_decisions
+                .outcomes
                 .iter()
-                .all(|draft| match draft.action {
-                    DraftAction::Merge { merge_task_id } => {
+                .all(|outcome| match outcome.action {
+                    Change::Merge { merge_task_id } => {
                         current_tasks.get(&merge_task_id).is_some_and(|live| {
                             let reviewed = reviewed_tasks[&merge_task_id];
                             live.definition == reviewed.definition
@@ -464,11 +560,10 @@ impl Snapshot {
                     }
                     _ => true,
                 })
-            && proposal.questions.iter().all(|question| {
-                current_tasks
-                    .get(&question.task_id)
-                    .is_some_and(|live| live.version == reviewed_tasks[&question.task_id].version)
-            })
+            && proposal
+                .questions
+                .iter()
+                .all(|question| unchanged(question.task_id))
     }
 
     pub(super) fn finish(
@@ -482,6 +577,7 @@ impl Snapshot {
         let stale = current_snapshot.is_none();
         Review {
             current_snapshot: current_snapshot.unwrap_or_else(|| snapshot.clone()),
+            may_approve: self.may_approve,
             snapshot,
             project_id: self.project_id,
             reviewed_queue: self
@@ -499,7 +595,7 @@ impl Snapshot {
             stale,
             proposal,
             discussion: published.discussion,
-            prepared_drafts: published.prepared_drafts,
+            outcomes: published.outcomes,
             reversals: published.reversals,
         }
     }
@@ -552,47 +648,73 @@ impl Snapshot {
                 )?;
             }
         }
-        self.validate_drafts(proposal)
+        self.validate_outcomes(proposal)
     }
 
-    fn validate_drafts(&self, proposal: &Proposal) -> Result<()> {
-        let expected: BTreeMap<_, _> = self.drafts().collect();
-        let decisions: BTreeMap<_, _> = proposal
-            .draft_decisions
+    fn validate_outcomes(&self, proposal: &Proposal) -> Result<()> {
+        let expected: BTreeMap<_, _> = self.reviewed().collect();
+        let outcomes: BTreeMap<_, _> = proposal
+            .outcomes
             .iter()
-            .map(|draft| (draft.task_id, draft))
+            .map(|outcome| (outcome.task_id, outcome))
             .collect();
         require(
-            decisions.len() == proposal.draft_decisions.len()
-                && decisions
+            outcomes.len() == proposal.outcomes.len()
+                && outcomes
                     .iter()
-                    .map(|(&task, draft)| (task, draft.revision))
+                    .map(|(&task, outcome)| (task, outcome.revision))
                     .eq(expected),
-            "Queue review must decide each draft marked for preparation exactly once",
+            "Queue review must give each task under review exactly one outcome",
         )?;
-        for draft in &proposal.draft_decisions {
+        let asked: BTreeSet<_> = proposal.questions.iter().map(|q| q.task_id).collect();
+        for outcome in &proposal.outcomes {
+            let task = self
+                .task(outcome.task_id)
+                .expect("an outcome has a reviewed task");
+            let decision = outcome.action.decision();
             require(
-                !draft.reason.trim().is_empty(),
-                "Draft preparation needs a reason for every decision",
+                !outcome.reason.trim().is_empty(),
+                "Queue review needs a reason for every outcome",
             )?;
-            match &draft.action {
-                DraftAction::Revise { lenses, .. } => require(
+            require(
+                task.outcomes.contains(&decision),
+                &format!(
+                    "Queue review cannot {} task #{} in its state",
+                    decision.as_str(),
+                    task.id
+                ),
+            )?;
+            // The question itself returns pending work to draft, so its outcome says so.
+            let waits = if task.outcomes.contains(&Decision::Return) {
+                Decision::Return
+            } else {
+                Decision::Keep
+            };
+            require(
+                !asked.contains(&task.id) || decision == waits,
+                "A task with an owner question is returned to draft when it is ready and kept otherwise",
+            )?;
+            require(
+                decision != Decision::Return || asked.contains(&task.id),
+                "Return a task to draft only with the question that needs the owner; otherwise revise or keep it",
+            )?;
+            match &outcome.action {
+                Change::Revise { lenses, .. } => require(
                     lenses.iter().all(|name| {
                         self.available_lenses
                             .iter()
                             .any(|entry| entry.name.eq_ignore_ascii_case(name.trim()))
                     }),
-                    "Draft preparation selected an unavailable review lens",
+                    "Queue review selected an unavailable review lens",
                 )?,
-                DraftAction::Merge { merge_task_id } => require(
-                    *merge_task_id != draft.task_id
+                Change::Merge { merge_task_id } => require(
+                    *merge_task_id != task.id
                         && self
-                            .tasks
-                            .iter()
-                            .any(|task| task.id == *merge_task_id && task.covers_merge(&decisions)),
+                            .task(*merge_task_id)
+                            .is_some_and(|target| target.covers_merge(&outcomes)),
                     "Draft merge must name a different open task that will retain the work",
                 )?,
-                DraftAction::ProposeRejection => {}
+                _ => {}
             }
         }
         if let Some(order) = &proposal.draft_order {
@@ -609,6 +731,10 @@ impl Snapshot {
             )?;
         }
         Ok(())
+    }
+
+    fn task(&self, id: i64) -> Option<&QueueTask> {
+        self.tasks.iter().find(|task| task.id == id)
     }
 
     fn draft_order_slots(&self) -> impl Iterator<Item = &QueueTask> {
@@ -633,48 +759,80 @@ impl Snapshot {
         Ok(())
     }
 
-    pub(super) fn prepare_drafts(
+    /// Applies and records every outcome, after the questions are posted. A task that ran
+    /// during the turn has moved on and records nothing.
+    pub(super) fn apply(
         &self,
         tx: &Transaction<'_>,
         proposal: &Proposal,
         actor: &Actor,
-    ) -> Result<Vec<PreparedDraft>> {
-        let mut prepared = Vec::new();
+    ) -> Result<Vec<Recorded>> {
+        let asked: BTreeSet<_> = proposal.questions.iter().map(|q| q.task_id).collect();
+        let mut recorded = Vec::new();
         let now = now_ms();
-        let versions: BTreeMap<_, _> = self
-            .tasks
-            .iter()
-            .map(|task| (task.id, task.version))
-            .collect();
-        let briefs: BTreeMap<_, _> = self
-            .tasks
-            .iter()
-            .filter_map(|task| Some((task.id, task.brief.as_ref()?.version)))
-            .collect();
-        for draft in &proposal.draft_decisions {
-            let task = draft.task_id;
-            let (revision, decision, merge_task_id) = match &draft.action {
-                DraftAction::Revise {
+        for outcome in &proposal.outcomes {
+            let task = self
+                .task(outcome.task_id)
+                .expect("an outcome has a reviewed task");
+            let (version, pending): (i64, Option<i64>) = tx.query_row(
+                "SELECT row_version,pending_revision FROM task_details WHERE id=?1",
+                [task.id],
+                |row| Ok((row.get(0)?, row.get(1)?)),
+            )?;
+            // A posted question has already moved its task to the draft that waits.
+            if !asked.contains(&task.id) && version != task.version {
+                continue;
+            }
+            let target = VersionedTask {
+                id: task.id,
+                version,
+            };
+            let reason = one_line(&outcome.reason);
+            let decision = outcome.action.decision();
+            let (revision, merge_task_id) = match &outcome.action {
+                Change::Approve => {
+                    commands::planner_allowed(tx, self.project_id, target, Action::Approve)?;
+                    commands::decide_in(
+                        tx,
+                        self.project_id,
+                        actor,
+                        target,
+                        Some(outcome.revision),
+                        true,
+                        &reason,
+                    )?;
+                    (outcome.revision, None)
+                }
+                Change::Keep => (pending.unwrap_or(outcome.revision), None),
+                Change::Return => {
+                    // The question posted above wrote the draft the task returned to.
+                    let draft = pending.ok_or_else(|| {
+                        Error::Conflict(format!("Task #{} did not return to draft", task.id))
+                    })?;
+                    (draft, None)
+                }
+                Change::Revise {
                     title,
                     goal,
                     criteria,
                     lenses,
                 } => {
-                    let mut prior = revision_at(tx, task, draft.revision)?;
+                    commands::planner_allowed(tx, self.project_id, target, Action::Edit)?;
+                    let mut prior = revision_at(tx, task.id, outcome.revision)?;
                     let definition = &mut prior.definition;
                     definition.title = title.trim().into();
                     definition.goal = goal.trim().into();
                     definition.criteria = criteria.iter().map(|text| text.trim().into()).collect();
                     definition.lenses = Some(lenses.clone());
-                    let pins = super::lenses::pin_for(tx, self.project_id, task, definition)?;
+                    let pins = super::lenses::pin_for(tx, self.project_id, task.id, definition)?;
                     let next = tx.query_row(
                         "SELECT max(revision) + 1 FROM task_revisions WHERE task_id=?1",
-                        [task],
+                        [task.id],
                         |row| row.get(0),
                     )?;
                     commands::write_revision(
                         tx,
-                        task,
+                        task.id,
                         next,
                         definition,
                         (false, actor),
@@ -682,53 +840,50 @@ impl Snapshot {
                         (prior.category.as_ref(), &pins),
                     )?;
                     tx.execute(
+                        "UPDATE task_revisions SET change_reason=?3 WHERE task_id=?1 AND revision=?2",
+                        params![task.id, next, reason],
+                    )?;
+                    tx.execute(
                         "UPDATE task_revisions SET lifecycle='retired', change_reason=?5,
                          decided_at_ms=max(created_at_ms,?3), decided_by_kind='ai', decided_by=?4
-                         WHERE task_id=?1 AND revision=?2",
-                        params![task, draft.revision, now, actor.name, draft.reason.trim()],
+                         WHERE task_id=?1 AND revision=?2 AND lifecycle='draft'",
+                        params![task.id, outcome.revision, now, actor.name, reason],
                     )?;
-                    (next, Decision::Revise, None)
+                    if self.may_approve {
+                        commands::decide_in(
+                            tx,
+                            self.project_id,
+                            actor,
+                            target,
+                            Some(next),
+                            true,
+                            &reason,
+                        )?;
+                    } else {
+                        bump(tx, target, now)?;
+                    }
+                    (next, None)
                 }
-                DraftAction::Merge { merge_task_id } => {
-                    (draft.revision, Decision::Merge, Some(*merge_task_id))
+                Change::Merge { merge_task_id } => {
+                    bump(tx, target, now)?;
+                    (outcome.revision, Some(*merge_task_id))
                 }
-                DraftAction::ProposeRejection => (draft.revision, Decision::ProposeRejection, None),
+                Change::ProposeRejection => {
+                    bump(tx, target, now)?;
+                    (outcome.revision, None)
+                }
             };
-            let reason = draft.reason.trim();
-            tx.execute(
-                "INSERT INTO draft_preparations(task_id,revision,decision,reason,merge_task_id,planner,brief_version)
-                 VALUES (?1,?2,?3,?4,?5,?6,?7)",
-                params![task, revision, decision.as_str(), reason, merge_task_id, actor.name, briefs.get(&task)],
-            )?;
-            bump(
-                tx,
-                VersionedTask {
-                    id: task,
-                    version: versions[&task],
-                },
-                now,
-            )?;
-            let preparation = Preparation {
+            let result = Outcome {
                 decision,
-                reason: reason.into(),
+                reason,
                 merge_task_id,
                 planner: actor.name.clone(),
             };
-            event(
-                tx,
-                self.project_id,
-                task,
-                now,
-                "queue_review.draft_prepared",
-                &format!(
-                    "#{task} revision {revision} · {} · {reason}",
-                    preparation.label()
-                ),
-            )?;
-            prepared.push(PreparedDraft {
-                task_id: task,
+            record(tx, self.project_id, task, revision, &result, now)?;
+            recorded.push(Recorded {
+                task_id: task.id,
                 revision,
-                preparation,
+                outcome: result,
             });
         }
         if let Some(order) = &proposal.draft_order {
@@ -746,22 +901,66 @@ impl Snapshot {
                 ),
             )?;
         }
-        Ok(prepared)
+        Ok(recorded)
     }
 }
 
+fn record(
+    tx: &Transaction<'_>,
+    project: i64,
+    task: &QueueTask,
+    revision: i64,
+    outcome: &Outcome,
+    now: i64,
+) -> Result<()> {
+    tx.execute(
+        "INSERT INTO draft_preparations(task_id,revision,decision,reason,merge_task_id,planner,brief_version)
+         VALUES (?1,?2,?3,?4,?5,?6,?7)
+         ON CONFLICT(task_id,revision) DO UPDATE SET decision=excluded.decision,
+             reason=excluded.reason,merge_task_id=excluded.merge_task_id,
+             planner=excluded.planner,brief_version=excluded.brief_version",
+        params![
+            task.id,
+            revision,
+            outcome.decision.as_str(),
+            outcome.reason,
+            outcome.merge_task_id,
+            outcome.planner,
+            task.brief.as_ref().map(|brief| brief.version),
+        ],
+    )?;
+    tx.execute("UPDATE tasks SET planner_review=0 WHERE id=?1", [task.id])?;
+    event(
+        tx,
+        project,
+        task.id,
+        now,
+        "queue_review.outcome",
+        &format!(
+            "#{} revision {revision} · {} by AI planner · {}",
+            task.id,
+            outcome.label(),
+            outcome.reason
+        ),
+    )
+}
+
+fn one_line(text: &str) -> String {
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
 impl QueueTask {
-    fn covers_merge(&self, decisions: &BTreeMap<i64, &DraftDecision>) -> bool {
+    fn covers_merge(&self, outcomes: &BTreeMap<i64, &TaskDecision>) -> bool {
         self.definition.lifecycle == "ready"
             || (self.definition.lifecycle == "draft"
                 && self
                     .definition
                     .preparation
                     .as_ref()
-                    .is_none_or(|preparation| matches!(preparation.decision, Decision::Revise))
-                && decisions
+                    .is_none_or(|prior| prior.decision.retains_work())
+                && outcomes
                     .get(&self.id)
-                    .is_none_or(|decision| matches!(decision.action, DraftAction::Revise { .. })))
+                    .is_none_or(|outcome| outcome.action.decision().retains_work()))
     }
 }
 
@@ -790,7 +989,7 @@ impl Plan {
             .into_iter()
             .map(|lens| lens.name)
             .collect();
-        plan.preparation = Preparation::read(db, task, revision)?;
+        plan.preparation = Outcome::read(db, task, revision)?;
         Ok(plan)
     }
 }
@@ -809,22 +1008,55 @@ impl Service {
             .optional()?)
     }
 
-    pub(crate) fn queue_review_snapshot(&self) -> Result<Snapshot> {
-        self.read_queue_review(false)
-    }
-
-    pub(crate) fn read_queue_review(&self, automatic: bool) -> Result<Snapshot> {
+    /// The queue as an owner's request reviews it, or only what is due a review.
+    pub(crate) fn read_queue_review(&self, due: bool, may_approve: bool) -> Result<Snapshot> {
         let tx = self.db.connection().unchecked_transaction()?;
-        let snapshot = Snapshot::read(&tx, self.project_id, automatic)?;
+        let snapshot = Snapshot::read(&tx, self.project_id, due, may_approve)?;
         tx.commit()?;
         Ok(snapshot)
     }
 
-    pub(crate) fn draft_preparation_allowed(&self, generation: i64) -> Result<bool> {
-        Ok(preparation_allowed(self.execution_session()?, generation))
+    pub(crate) fn planner_review_due(&self) -> Result<bool> {
+        Ok(self.db.connection().query_row(
+            &format!(
+                "SELECT EXISTS(SELECT 1 FROM queue_tasks t WHERE t.project_id=?1 AND {REVIEW_DUE})"
+            ),
+            [self.project_id],
+            |row| row.get(0),
+        )?)
     }
 
-    pub(crate) fn draft_preparation_status(&self) -> Result<Option<String>> {
+    /// A review that cannot finish is not repeated by itself: the owner's next Run, or the
+    /// next edit of the task, asks again.
+    pub(crate) fn planner_review_failed(&self, tasks: &[(i64, i64)]) -> Result<()> {
+        let mut failed = self.db.connection().prepare_cached(
+            "UPDATE tasks SET planner_review=2 WHERE id=?1 AND project_id=?2 AND planner_review=1
+               AND ?3=(SELECT max(revision) FROM task_revisions WHERE task_id=?1)",
+        )?;
+        for &(task, revision) in tasks {
+            failed.execute(params![task, self.project_id, revision])?;
+        }
+        Ok(())
+    }
+
+    /// With no planner to run, every due review waits like a failed one.
+    pub(crate) fn defer_planner_reviews(&self) -> Result<()> {
+        self.db.connection().execute(
+            "UPDATE tasks SET planner_review=2 WHERE project_id=?1 AND planner_review=1",
+            [self.project_id],
+        )?;
+        Ok(())
+    }
+
+    pub(crate) fn retry_planner_reviews(&self) -> Result<()> {
+        self.db.connection().execute(
+            "UPDATE tasks SET planner_review=1 WHERE project_id=?1 AND planner_review=2",
+            [self.project_id],
+        )?;
+        Ok(())
+    }
+
+    pub(crate) fn planner_review_status(&self) -> Result<Option<String>> {
         let message: Option<String> = self
             .db
             .connection()
@@ -835,7 +1067,7 @@ impl Service {
                 |row| row.get(0),
             )
             .optional()?;
-        Ok(message.filter(|message| message.starts_with("Preparing ")))
+        Ok(message.filter(|message| message.starts_with("Reviewing ")))
     }
 
     pub(crate) fn queue_review_progress(&self, message: &str) -> Result<()> {
@@ -847,7 +1079,7 @@ impl Service {
         Ok(())
     }
 
-    pub(crate) fn record_draft_planning(
+    pub(crate) fn record_planner_review(
         &self,
         model: &ModelConfig,
         started: i64,
@@ -856,10 +1088,7 @@ impl Service {
         usage: Option<(crate::storage::usage::TokenUsage, Option<i64>)>,
     ) -> Result<()> {
         let (state, error) = if interrupted {
-            (
-                "interrupted",
-                Some("Draft preparation cancelled".to_owned()),
-            )
+            ("interrupted", Some("Planner review cancelled".to_owned()))
         } else if let Some(error) = error {
             ("failed", Some(error.to_string()))
         } else {
@@ -939,16 +1168,5 @@ pub(super) fn file_reconciliation(
         impact: finding.impact.trim().into(),
         filed,
         queued,
-    })
-}
-
-pub(super) fn preparation_allowed(
-    session: Option<session::ExecutionSession>,
-    generation: i64,
-) -> bool {
-    session.is_some_and(|session| {
-        session.generation == generation
-            && !matches!(session.state.as_str(), "paused" | "stopped")
-            && session.stopped_after_task.is_none()
     })
 }

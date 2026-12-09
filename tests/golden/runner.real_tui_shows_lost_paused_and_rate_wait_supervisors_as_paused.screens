@@ -202,7 +202,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Waiting for provider reset · <t> · attempt 1 of 3                                                           │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
-│Why: Codex limit · Until <date> · continues automatically                                                   │
+│Why: Codex limit · Until <date>99 <date> · continues automatically                                          │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Current task attempt recorded                      ││Goal: Create result.txt containing verified          │
@@ -240,8 +240,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• The supervisor stopped unexpectedly; Resume        ││Goal: Create result.txt containing verified          │
 │  continues this attempt                             ││Proof: result.txt contains verified                  │
-│• Provider rate limited; retrying <date> with        ││                                                     │
-│  the same attempt and session                       ││                                                     │
+│• Provider usage limit; resumes <date>99 <date>      ││                                                     │
+│  with the same attempt and session                  ││                                                     │
 │• Current task attempt recorded                      ││                                                     │
 │• Task created                                       ││                                                     │
 │                                                     ││                                                     │

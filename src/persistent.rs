@@ -52,10 +52,17 @@ pub(crate) struct StoredWorkspace {
     pr_check: Option<Job<(usize, String), crate::storage::Result<domain::delivery::PrObservation>>>,
     ops_job: Option<Job<(), (crate::runner::ops::Request, crate::runner::ops::Understood)>>,
     background_jobs: Vec<Job<(), ()>>,
+    /// Test synchronisation: each brief job says when its ops call has stored its result.
+    briefed: Vec<std::sync::mpsc::Receiver<()>>,
     /// Shown instead of "Saved" once the saved form's change is committed.
     saved_notice: Option<String>,
     launch_issue: Option<String>,
     pub(crate) review_required: bool,
+    /// Whether the last read found this project's runner registered: the current task's
+    /// situation depends on it.
+    runner_registered: bool,
+    /// Whether the last read found the instance observer alive.
+    observer_alive: bool,
 }
 
 struct Job<T, R> {
@@ -111,9 +118,12 @@ impl StoredWorkspace {
             pr_check: None,
             ops_job: None,
             background_jobs: Vec::new(),
+            briefed: Vec::new(),
             saved_notice: None,
             launch_issue: None,
             review_required: false,
+            runner_registered: false,
+            observer_alive: false,
         };
         workspace.load_preferences(screen)?;
         workspace.reload(screen)?;
@@ -152,6 +162,8 @@ impl StoredWorkspace {
                     .is_some_and(|task| task.id == pause.task)
             }),
         );
+        self.runner_registered = data.runner_registered;
+        self.observer_alive = data.observer_alive;
         self.stored = project_view::show(screen, data)?;
         let current = screen.current().map(|task| task.id);
         self.launch_issue = project_view::launch_issue(&self.service, current.map(|id| id as i64))?;
@@ -219,6 +231,16 @@ impl StoredWorkspace {
     }
 
     pub(crate) fn committed(&mut self, screen: &mut Screen, message: &str) {
+        // The change may have added or edited a task for the planner to review.
+        let requested = screen
+            .instance
+            .paths()
+            .map_err(Into::into)
+            .and_then(|paths| crate::runner::queue_review::request(&self.service, &paths));
+        if let Err(error) = requested {
+            screen.message(format!("{message} · planner review not requested: {error}"));
+            return;
+        }
         match self.reload(screen) {
             Ok(()) => screen.message(message),
             Err(error) => screen.message(format!("{message} · refresh failed: {error}")),
@@ -302,12 +324,17 @@ impl StoredWorkspace {
     /// screen stays usable; both show when they arrive. What closing the terminal cuts
     /// short, the runner or the observer completes.
     fn brief_in_background(&mut self, screen: &Screen, task: i64) -> Result<(), String> {
+        let (briefed, brief_stored) = std::sync::mpsc::channel();
+        if crate::sync::enabled() {
+            self.briefed.push(brief_stored);
+        }
         self.in_background(screen, move |service, paths, stop| {
             // The screen has no place for a storage failure; the brief stays behind and the
             // next caller tries again.
             let _ = crate::runner::brief::update(service, paths, task, |_| {
                 Ok(!stop.load(Ordering::Relaxed))
             });
+            let _ = briefed.send(());
             if crate::runner::escalation::answer_replies(
                 service,
                 paths,
@@ -431,6 +458,66 @@ impl StoredWorkspace {
         true
     }
 
+    /// What the jobs this workspace started have finished since the last look.
+    fn poll(&mut self, screen: &mut Screen) -> bool {
+        self.poll_history_pr(screen)
+            || self.poll_proposal(screen)
+            || self.poll_queue_review(screen)
+            || self.poll_control(screen)
+            || self.poll_ops(screen)
+    }
+
+    /// The read `tick` makes every [`REFRESH_INTERVAL`]: what other processes stored, and
+    /// whether the runner still lives.
+    fn read_again(&mut self, screen: &mut Screen) -> bool {
+        if let Some(dialog) = &mut screen.dialog {
+            if matches!(dialog.kind, DialogKind::QueueReview { .. }) {
+                screen.last_tick = Instant::now();
+                return queue_review::refresh(&self.service, dialog);
+            }
+            if !matches!(dialog.kind, DialogKind::Discussion { .. }) {
+                return false;
+            }
+            screen.last_tick = Instant::now();
+            let refreshed = crate::discussion_ui::refresh(&self.service, dialog);
+            return match refreshed {
+                Ok(refresh) => {
+                    // What arrived while the discussion is open is current behind it too:
+                    // read messages stop counting as new, and Task Details has the brief.
+                    if (refresh.counts || refresh.dialog)
+                        && let Err(error) = self.reload(screen)
+                        && let Some(dialog) = &mut screen.dialog
+                    {
+                        dialog.error = error;
+                    }
+                    refresh.dialog || refresh.counts
+                }
+                Err(error) => {
+                    dialog.error = error;
+                    true
+                }
+            };
+        }
+        let changed = self.poll_queue_launch(screen) || self.refresh(screen);
+        // A slow snapshot must not make every queued input trigger another
+        // snapshot. Leave an input-processing interval after refresh finishes.
+        screen.last_tick = Instant::now();
+        changed
+    }
+
+    /// Whether the screen of work whose runner is gone needs a new read: its pending pause or
+    /// orphaned attempt could be settled now, or the observer started or stopped. Until then
+    /// nothing shown changes, so the whole project is not read again on every refresh. A
+    /// failure counts as a change: the read that follows reports it.
+    fn abandoned_work_changed(&mut self, screen: &Screen) -> bool {
+        let Ok(paths) = screen.instance.paths() else {
+            return true;
+        };
+        crate::runner::registration::observer_alive(&paths).ok() != Some(self.observer_alive)
+            || crate::runner::control::settle(&mut self.service, &paths).unwrap_or(true)
+            || crate::runner::control::finish_pending(&mut self.service).unwrap_or(true)
+    }
+
     /// Reload when another process changed the store; redraw while the current task lives.
     fn refresh(&mut self, screen: &mut Screen) -> bool {
         match self.service.externally_changed() {
@@ -440,13 +527,13 @@ impl StoredWorkspace {
                 }
             }
             Ok(false) => {
-                if screen.draft_preparation.is_some()
+                if screen.planner_review.is_some()
                     && screen.instance.paths().is_ok_and(|paths| {
                         crate::runner::queue_review::active(&paths, self.service.project_id)
                             .is_ok_and(|lease| lease.is_none())
                     })
                 {
-                    screen.draft_preparation = None;
+                    screen.planner_review = None;
                     return true;
                 }
                 let pause_pending = screen
@@ -456,8 +543,12 @@ impl StoredWorkspace {
                 // "Starting" rests on a runner's registration, which can end without a
                 // stored change, so it is read again until it settles.
                 let starting = screen.current_situation == Some(Situation::Starting);
+                // A runner holds its leases through its last store write, so one shown alive
+                // can exit without changing anything stored.
+                let runner_shown = self.runner_registered || screen.supervisor_alive == Some(true);
                 if starting
                     || pause_pending
+                    || runner_shown
                     || screen
                         .current()
                         .is_some_and(|t| matches!(t.status(), Status::Running | Status::Paused))
@@ -470,11 +561,18 @@ impl StoredWorkspace {
                     let running = screen
                         .current()
                         .is_some_and(|task| task.status() == Status::Running);
+                    let registered = screen.instance.paths().is_ok_and(|paths| {
+                        crate::runner::registration::active(&paths, self.service.project_id)
+                            .is_ok_and(|lease| lease.is_some())
+                    });
+                    let alive = crate::runner::supervisor_alive(&self.service).ok();
                     let unchanged = !starting
-                        && crate::runner::supervisor_alive(&self.service).is_ok_and(|alive| {
-                            Some(alive) == screen.supervisor_alive
-                                && (alive || !(running || pause_pending))
-                        });
+                        && registered == self.runner_registered
+                        && alive.is_some()
+                        && alive == screen.supervisor_alive
+                        && (alive == Some(true)
+                            || !(running || pause_pending)
+                            || !self.abandoned_work_changed(screen));
                     if !unchanged && let Err(error) = self.reload(screen) {
                         screen.message(error);
                     }
@@ -792,11 +890,10 @@ impl StoredWorkspace {
                 }
             ));
         } else {
-            let paths = screen.instance.paths().map_err(|error| error.to_string())?;
             let saved = if action == Action::Restart {
-                crate::runner::control::restart(&mut self.service, &paths, target, reason)
+                crate::runner::control::restart(&mut self.service, target, reason)
             } else if action == Action::Stop {
-                crate::runner::control::stop(&mut self.service, &paths, target, reason)
+                crate::runner::control::stop(&mut self.service, target, reason)
             } else {
                 crate::runner::control::mark_done(&mut self.service, target, reason)
             }
@@ -1200,8 +1297,9 @@ impl StoredWorkspace {
             }
         };
         let recorded_url = url.clone();
+        let instance = screen.instance;
         self.pr_check = Some(Job::spawn((id, url), move |stop| {
-            crate::runner::delivery::observe_pr(&paths, &destination, &recorded_url, stop)
+            crate::runner::delivery::observe_pr(instance, &paths, &destination, &recorded_url, stop)
         }));
         dialog.error.clear();
     }
@@ -1525,50 +1623,33 @@ impl Backend for StoredWorkspace {
     }
 
     fn tick(&mut self, screen: &mut Screen) -> bool {
-        if self.poll_history_pr(screen)
-            || self.poll_proposal(screen)
-            || self.poll_queue_review(screen)
-            || self.poll_control(screen)
-            || self.poll_ops(screen)
-        {
+        if self.poll(screen) {
             return true;
         }
         if screen.last_tick.elapsed() < REFRESH_INTERVAL {
             return false;
         }
-        if let Some(dialog) = &mut screen.dialog {
-            if matches!(dialog.kind, DialogKind::QueueReview { .. }) {
-                screen.last_tick = Instant::now();
-                return queue_review::refresh(&self.service, dialog);
+        self.read_again(screen)
+    }
+
+    fn synchronise(&mut self, screen: &mut Screen) {
+        // A request waits for the briefs and replies this screen started, so that the frame
+        // shows what they stored.
+        if screen.await_background {
+            for briefed in self.briefed.drain(..) {
+                // The sender is dropped when the job ends, whether or not it briefed.
+                let _ = briefed.recv();
             }
-            if !matches!(dialog.kind, DialogKind::Discussion { .. }) {
-                return false;
-            }
-            screen.last_tick = Instant::now();
-            let refreshed = crate::discussion_ui::refresh(&self.service, dialog);
-            return match refreshed {
-                Ok(refresh) => {
-                    // What arrived while the discussion is open is current behind it too:
-                    // read messages stop counting as new, and Task Details has the brief.
-                    if (refresh.counts || refresh.dialog)
-                        && let Err(error) = self.reload(screen)
-                        && let Some(dialog) = &mut screen.dialog
-                    {
-                        dialog.error = error;
-                    }
-                    refresh.dialog || refresh.counts
-                }
-                Err(error) => {
-                    dialog.error = error;
-                    true
-                }
-            };
         }
-        let changed = self.poll_queue_launch(screen) || self.refresh(screen);
-        // A slow snapshot must not make every queued input trigger another
-        // snapshot. Leave an input-processing interval after refresh finishes.
-        screen.last_tick = Instant::now();
-        changed
+        // Each poll takes up what one finished job left; none leaves more than a few.
+        for _ in 0..8 {
+            if !self.poll(screen) {
+                break;
+            }
+        }
+        // An answered launch must not stand in for the read that follows it.
+        self.poll_queue_launch(screen);
+        self.read_again(screen);
     }
 
     fn discussion_available(&self) -> bool {

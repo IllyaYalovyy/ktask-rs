@@ -1,0 +1,216 @@
+@@ BACKGROUND PLANNER REVIEW · 70x22 · keyboard+mouse
+ project : ! #1 Draft cleanup
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 1 shown / 1 total · Reviewing 1 task with the planning model.
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 ─────────────────────────────────────────────────────╮
+│› #1   Draft    Draft cleanup                                       │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PLANNER APPROVED DRAFT · 70x22 · keyboard+mouse
+ project : ○ #1 Draft cleanup
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 1 shown / 1 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 · Ready ─────────────────────────────────────────────╮
+│› #1   Pending  Draft cleanup                                       │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TASK DETAILS PLANNER APPROVAL · 70x22 · keyboard+mouse
+ project : ○ #1 Draft cleanup
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#1 v2 · Pending · ai                                                │
+│Draft cleanup                                                       │
+│Actions: Run, Edit, Move, Cancel, Supersede, Mark done, Set or      │
+│clear stop after completion                                         │
+│Current Revision 1 · Draft cleanup                                  │
+│Approval: ready · ai: queue planner codex/queue-planner · Category: │
+│code (built-in, checks apply) · Review lenses: security             │
+│Approved · queue planner codex/queue-planner                        │
+│One problem with a verifiable check.                                │
+│Goal: Make cleanup reliable                                         │
+│Acceptance: 1: Check the finding                                    │
+│execution: codex/execution / none                                   │
+│Find output                                                         │
+│▏                                                                   │
+│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
+│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
+│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ ACTIVITY PLANNER APPROVAL · 70x22 · keyboard+mouse
+ project : ○ #1 Draft cleanup
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Ready                                                               │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → – Push                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Queue review complete · 1      ││Goal: Make cleanup reliable      │
+│  reviewed                       ││Proof: Check the finding         │
+│• revision 1 · Approved by AI    ││                                 │
+│  planner · One problem with a…  ││                                 │
+│• revision 1 approved by ai:     ││                                 │
+│  queue planner…                 ││                                 │
+│• Reviewing 1 task with the      ││                                 │
+│  planning model.                ││                                 │
+│• Task created                   ││                                 │
+│                                 ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [c Models] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ BACKGROUND PLANNER REVIEW · 120x30 · keyboard+mouse
+ project : ! #1 Draft cleanup
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 1 shown / 1 total · Reviewing 1 task with the planning model.
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│› #1   Draft    Draft cleanup                                      codex/execution││Draft cleanup                     │
+│                                                                                  ││#1 · Draft · AI                   │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Make cleanup reliable       │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: Check the finding          │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Execution: codex/execution / none │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#1 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [B Stop after] [a Add] [i Insert] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PLANNER APPROVED DRAFT · 120x30 · keyboard+mouse
+ project : ○ #1 Draft cleanup
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 1 shown / 1 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│› #1   Pending  Draft cleanup                                      codex/execution││Draft cleanup                     │
+│                                                                                  ││#1 · Ready · AI                   │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Make cleanup reliable       │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: Check the finding          │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Execution: codex/execution / none │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [r Run] [i Insert] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TASK DETAILS PLANNER APPROVAL · 120x30 · keyboard+mouse
+ project : ○ #1 Draft cleanup
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 1 shown / 1 total · execution order
+[f Filter: All] [/ Se╭ Task details / attempts ───────────────────────────────────────────────────╮
+╭ Queue · 1 / 1 · Mod│#1 v2 · Pending · ai                                                        │────────────────────╮
+│› #1   Pending  Draf│Draft cleanup                                                               │                    │
+│                    │Actions: Run, Edit, Move, Cancel, Supersede, Mark done, Set or clear stop   │I                   │
+│                    │after completion                                                            │                    │
+│                    │Current Revision 1 · Draft cleanup                                          │anup reliable       │
+│                    │Approval: ready · ai: queue planner codex/queue-planner · Category: code    │                    │
+│                    │(built-in, checks apply) · Review lenses: security                          │he finding          │
+│                    │Approved · queue planner codex/queue-planner                                │                    │
+│                    │One problem with a verifiable check.                                        │none yet            │
+│                    │Goal: Make cleanup reliable                                                 │                    │
+│                    │Acceptance: 1: Check the finding                                            │ex/execution / none │
+│                    │execution: codex/execution / none                                           │                    │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │                    │
+│                    │Task usage: none yet                                                        │                    │
+│                    │No attempt evidence recorded.                                               │                    │
+│                    │Find output                                                                 │                    │
+│                    │▏                                                                           │                    │
+│                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
+│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
+│                    │[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │                    │
+│                    │[Refresh] [Up] [Down] [Close] [Copy]                                        │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [r Run] [i Insert] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ ACTIVITY PLANNER APPROVAL · 120x30 · keyboard+mouse
+ project : ○ #1 Draft cleanup
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Ready                                                                                                                 │
+│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Queue review complete · 1 reviewed                      ││Goal: Make cleanup reliable                               │
+│• revision 1 · Approved by AI planner · One problem with  ││Proof: Check the finding                                  │
+│  a verifiable check.                                     ││                                                          │
+│• revision 1 approved by ai: queue planner                ││                                                          │
+│  codex/queue-planner                                     ││                                                          │
+│• Reviewing 1 task with the planning model.               ││                                                          │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [u Readiness] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

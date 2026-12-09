@@ -1,7 +1,7 @@
-use super::{BIN, Fixture, Running};
+use super::{ACTIVE_CLOCK, BIN, CHECK_CLOCK, Fixture, Running, check_ran};
 use crate::support::{self, Result, Terminal};
 use ktask_rs_mk3::scratch::Scratch;
-use std::{fs, os::unix::fs::MetadataExt, path::Path, process::Stdio, time::Instant};
+use std::{fs, os::unix::fs::MetadataExt, path::Path, process::Stdio};
 
 fn ignore_targets(root: &Path) -> Result {
     fs::write(root.join(".git/info/exclude"), "/target/\n/Cargo.toml\n")?;
@@ -241,7 +241,13 @@ fn maintenance_timeout(
     let f = Fixture::new()?;
     ignore_targets(&f.root)?;
     fs::create_dir(f.root.join("target"))?;
-    let command = "sleep 60 & child=$!; printf '%s\\n' \"$child\" > target/child; wait \"$child\"";
+    // The guardian times the command on the fixture clock: it has run for the whole limit
+    // once it says so, and it stays live until the guardian stops it.
+    let command = format!(
+        "sleep infinity & child=$!; printf '%s\\n' \"$child\" > target/child; {}; wait \"$child\"",
+        check_ran(u32::try_from(maintenance_ms)?)
+    );
+    let command = command.as_str();
     let mut settings = vec!["cache", "set", "--command", command];
     if let Some(ms) = configured_ms {
         settings.extend(["--timeout-ms", ms]);
@@ -258,19 +264,21 @@ fn maintenance_timeout(
         "--timeout-ms",
         task_timeout,
     ])?;
-    let run = Instant::now();
-    let output = f.bounded_output(f.process().args(["run"]), "task after maintenance timeout")?;
-    let run_ms = i64::try_from(run.elapsed().as_millis())?;
+    // Active time of the attempt comes from its fixture clock once maintenance has ended,
+    // so what it stores shows that maintenance spent none of it.
+    f.set_clock(1, 7)?;
+    let output = f.bounded_output(
+        f.process()
+            .env(CHECK_CLOCK.0, CHECK_CLOCK.1)
+            .env(ACTIVE_CLOCK.0, ACTIVE_CLOCK.1)
+            .args(["run"]),
+        "task after maintenance timeout",
+    )?;
     assert!(output.status.success(), "{output:?}");
     let finished = f.ok(&["show", "1"])?;
     assert_eq!(finished["status"], "succeeded", "{finished}");
     let attempt = &finished["attempts"][0];
-    // The active clock starts once maintenance has ended, so both fit in the run however
-    // slow the host is. Maintenance counted as active time would not.
-    assert!(
-        attempt["active_ms"].as_i64().unwrap() + maintenance_ms <= run_ms,
-        "{attempt} in a run of {run_ms} ms"
-    );
+    assert_eq!(attempt["active_ms"], 7, "{attempt}");
     let events = f.ok(&["events", "--after", "0"])?;
     let notes = events["events"].as_array().unwrap();
     let maintenance_event = |kind| {
@@ -286,11 +294,6 @@ fn maintenance_timeout(
         format!("Build cache maintenance timed out after {maintenance_ms} ms: {command}")
     );
     assert!(started["id"].as_i64() < timed_out["id"].as_i64());
-    assert!(
-        timed_out["occurred_at_ms"].as_i64().unwrap() - started["occurred_at_ms"].as_i64().unwrap()
-            >= maintenance_ms,
-        "{started} {timed_out}"
-    );
     let pid = fs::read_to_string(f.root.join("target/child"))?
         .trim()
         .parse::<u32>()?;
@@ -303,14 +306,18 @@ fn raised_timeout_lets_maintenance_run_past_ten_seconds() -> Result {
     let f = Fixture::new()?;
     ignore_targets(&f.root)?;
     fs::create_dir(f.root.join("target"))?;
-    let command = "sleep 11 && touch target/maintenance-finished";
+    let command = format!("{}; touch target/maintenance-finished", check_ran(11_000));
+    let command = command.as_str();
     f.ok(&["cache", "set", "--command", command])?;
     f.ok(&["cache", "set", "--timeout-ms", "20000", "--if-version", "1"])?;
     let saved = f.ok(&["cache"])?;
     assert_eq!(saved["maintenance"]["command"], command);
     assert_eq!(saved["maintenance"]["timeout_ms"], 20_000);
     f.add("Task after long maintenance")?;
-    let output = f.bounded_output(f.process().args(["run"]), "long maintenance")?;
+    let output = f.bounded_output(
+        f.process().env(CHECK_CLOCK.0, CHECK_CLOCK.1).args(["run"]),
+        "long maintenance",
+    )?;
     assert!(output.status.success(), "{output:?}");
     assert!(f.root.join("target/maintenance-finished").is_file());
     let task = f.ok(&["show", "1"])?;
@@ -325,15 +332,12 @@ fn raised_timeout_lets_maintenance_run_past_ten_seconds() -> Result {
         .iter()
         .find(|event| event["kind"] == "cache_maintenance.checked")
         .expect("maintenance completed");
+    assert!(started["id"].as_i64() < checked["id"].as_i64());
     assert!(
         started["message"]
             .as_str()
             .unwrap()
             .contains("limit 20000 ms")
-    );
-    assert!(
-        checked["occurred_at_ms"].as_i64().unwrap() - started["occurred_at_ms"].as_i64().unwrap()
-            > 10_000
     );
     assert!(!notes.iter().any(|event| matches!(
         event["kind"].as_str(),
@@ -429,10 +433,16 @@ fn interrupt_maintenance(kill: bool) -> Result {
     if kill {
         command.push_str("touch recovery-stray; ");
     }
-    command.push_str(r#"sleep 60 & child=$!; printf '%s\n' "$TMPDIR" "$child" > target/starting; mv target/starting target/started; wait "$child""#);
+    command.push_str(r#"sleep infinity & child=$!; printf '%s\n' "$TMPDIR" "$child" > target/starting; mv target/starting target/started; wait "$child""#);
     f.ok(&["cache", "set", "--command", &command])?;
     f.add("Resume after interrupted maintenance")?;
-    let mut runner = Running(f.process().args(["run"]).stdout(Stdio::null()).spawn()?);
+    let mut runner = Running(
+        f.process()
+            .env(CHECK_CLOCK.0, CHECK_CLOCK.1)
+            .args(["run"])
+            .stdout(Stdio::null())
+            .spawn()?,
+    );
     let ready = f.root.join("target/started");
     support::eventually("maintenance starts", || Ok(ready.is_file().then_some(())))?;
     let started = fs::read_to_string(ready)?;

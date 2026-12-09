@@ -107,11 +107,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Why: Limit scratch_bytes · now 4194304 · needed 3002368             │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ────────────────────────────────────[Enter Details]╮
-│Worker claim (unverified) · complete: Verified result               │
 │Worker criterion claim (unverified) #1 · claimed pass: Inspected    │
 │result.txt                                                          │
 │Check build: printf x >> "$HOME/check-runs"; head -c 3000000        │
-│/dev/zero > "$TMPDIR/flood.bin"; sleep 1; test -f result.txt        │
+│/dev/zero > "$TMPDIR/flood.bin"; if [ ! -f "$HOME/flooded" ]; then  │
+│touch "$HOME/flooded"; exec sleep infinity; fi; test -f result.txt  │
 │(timeout 3600000 ms)                                                │
 │Diagnosing resource limit breach: codex/remediation · read-only     │
 │{"judgment":{"action":"escalate","reason":"The use is not something │

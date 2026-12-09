@@ -190,7 +190,7 @@ mod tests {
     #[test]
     fn rate_limit_error_uses_retry_after() {
         let mut stream = Stream::new(Provider::OpenCode);
-        let before = crate::application::now_ms();
+        crate::application::set_test_clock(Some(1_800_000_000_000));
         feed(
             &mut stream,
             &[
@@ -198,8 +198,7 @@ mod tests {
             ],
         );
         assert!(stream.failed && stream.rate_limited);
-        let reset = stream.reset_at_ms.unwrap();
-        assert!(reset >= before + 120_000 && reset < before + 125_000);
+        assert_eq!(stream.reset_at_ms, Some(1_800_000_000_000 + 120_000));
     }
 
     #[test]

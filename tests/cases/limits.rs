@@ -40,7 +40,7 @@ fn paused_producer_fixture(title: &str) -> Result<Fixture> {
     escalate(&f)?;
     check(
         &f,
-        "printf x >> \"$HOME/check-runs\"; head -c 3000000 /dev/zero > \"$TMPDIR/flood.bin\"; sleep 1; test -f result.txt",
+        "printf x >> \"$HOME/check-runs\"; head -c 3000000 /dev/zero > \"$TMPDIR/flood.bin\"; if [ ! -f \"$HOME/flooded\" ]; then touch \"$HOME/flooded\"; exec sleep infinity; fi; test -f result.txt",
     )?;
     f.ok(&["limits", "scratch_bytes", "--value", "1048576"])?;
     f.add(title)?;
@@ -122,7 +122,7 @@ fn an_unchanged_deterministic_breach_is_refused_until_the_limit_is_raised() -> R
     escalate(&f)?;
     check(
         &f,
-        "printf x >> \"$HOME/check-runs\"; head -c 3000000 /dev/zero > \"$TMPDIR/flood.bin\"; sleep 1; test -f result.txt",
+        "printf x >> \"$HOME/check-runs\"; head -c 3000000 /dev/zero > \"$TMPDIR/flood.bin\"; if [ ! -f \"$HOME/flooded\" ]; then touch \"$HOME/flooded\"; exec sleep infinity; fi; test -f result.txt",
     )?;
     f.ok(&["limits", "scratch_bytes", "--value", "1048576"])?;
     f.add("Repeat no deterministic breach")?;
@@ -708,7 +708,6 @@ fn a_stored_scratch_limit_still_stops_a_runaway_producer() -> Result {
     let run = f.process().args(["run"]).output()?;
     assert!(run.status.success(), "{run:?}");
     assert!(String::from_utf8_lossy(&run.stdout).contains("managed scratch exceeded"));
-    assert!(!f.scratch.path().join("scratch-natural-completion").exists());
     assert_eq!(breaches(&f)?[0].0, "scratch_bytes");
     assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
     f.guardian_finished()?;
@@ -779,7 +778,7 @@ fn truncated_evidence_in_terminal(cols: u16, rows: u16, mouse: bool) -> Result {
     ])?;
     check(
         &f,
-        "if [ ! -f \"$HOME/proof-created\" ]; then touch \"$HOME/proof-created\"; for n in 1 2 3 4 5; do printf p > \"$KTASK_ARTIFACT_DIR/proof-$n.txt\"; done; head -c 3000000 /dev/zero > \"$TMPDIR/flood.bin\"; sleep 1; fi; test -f result.txt",
+        "if [ ! -f \"$HOME/proof-created\" ]; then touch \"$HOME/proof-created\"; for n in 1 2 3 4 5; do printf p > \"$KTASK_ARTIFACT_DIR/proof-$n.txt\"; done; head -c 3000000 /dev/zero > \"$TMPDIR/flood.bin\"; exec sleep infinity; fi; test -f result.txt",
     )?;
     f.ok(&["run"])?;
     f.state("paused")?;

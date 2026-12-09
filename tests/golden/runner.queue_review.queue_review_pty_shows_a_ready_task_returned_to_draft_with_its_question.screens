@@ -1,0 +1,162 @@
+@@ PLANNER RETURNED TASK TO DRAFT · 70x22 · keyboard+mouse
+ project : ! #1 Export report
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 1 shown / 1 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 · Question for you ──────────────────────────────────╮
+│› #1   Draft    Rev 2 · Export report                           1 +1│
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TASK DETAILS PLANNER RETURN · 70x22 · keyboard+mouse
+ project : ! #1 Export report
+╭ Task details / attempts ───────────────────────────────────────────╮
+│Goal: Export the report                                             │
+│Acceptance: 1: The export exists                                    │
+│execution: codex/execution / none                                   │
+│Attempt limit: 3 · Task limit: Off · Stage limit: Off               │
+│Task usage: none yet                                                │
+│Newer draft revision 2 (needs approval)                             │
+│Revision 2 · Export report                                          │
+│Approval: draft · ai: queue planner codex/queue-planner · Category: │
+│code (built-in, checks apply)                                       │
+│Returned to draft · queue planner codex/queue-planner               │
+│Only the owner can pick the audience.                               │
+│Goal: Export the report                                             │
+│Find output                                                         │
+│▏                                                                   │
+│[ ] attempt · s summary · v reviews · f failures · n/p step · o     │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
+│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +]   │
+│[Find] [Refresh] [Up] [Down] [Close] [Copy]                         │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ ACTIVITY PLANNER RETURN · 70x22 · keyboard+mouse
+ project : ! #1 Export report
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Question for you                                                    │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│#1 asks you: Who reads the export?                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
+│• Queue review complete · 1      ││Goal: Export the report          │
+│  reviewed                       ││Proof: The export exists         │
+│• revision 2 · Returned to draft ││                                 │
+│  by AI planner · Only the owner…││                                 │
+│• queue planner                  ││                                 │
+│  codex/queue-planner asks: Who… ││                                 │
+│• Reviewing 1 task with the      ││                                 │
+│  planning model.                ││                                 │
+│• Task created                   ││                                 │
+╰─────────────────────────────────╯╰─────────────────────────────────╯
+[w Reply] [D Mark done] [B Stop after] [c Models] [e Edit] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PLANNER RETURNED TASK TO DRAFT · 120x30 · keyboard+mouse
+ project : ! #1 Export report
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 1 shown / 1 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│› #1   Draft    Rev 2 · Export report                         codex/execution 1 +1││Export report                     │
+│                                                                                  ││#1 · Question for you · AI        │
+│                                                                                  ││                                  │
+│                                                                                  ││Discussion: 1 total · 1 new       │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Export the report           │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: The export exists          │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Execution: codex/execution / none │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#1 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [B Stop after] [a Add] [i Insert] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TASK DETAILS PLANNER RETURN · 120x30 · keyboard+mouse
+ project : ! #1 Export report
+ 1 Current  2 Queue  ╭ Task details / attempts ───────────────────────────────────────────────────╮9 Config  0 Projects
+ Queue · 1 shown / 1 │#1 v2 · Draft · ai                                                          │
+[f Filter: All] [/ Se│Export report                                                               │
+╭ Queue · 1 / 1 · Mod│Brief v1 not updated through #1: the ops model is unavailable               │────────────────────╮
+│› #1   Draft    Rev │Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │                    │
+│                    │completion                                                                  │for you · AI        │
+│                    │Current Revision 1 · Export report                                          │                    │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │total · 1 new       │
+│                    │Goal: Export the report                                                     │                    │
+│                    │Acceptance: 1: The export exists                                            │he report           │
+│                    │execution: codex/execution / none                                           │                    │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │ort exists          │
+│                    │Task usage: none yet                                                        │                    │
+│                    │Newer draft revision 2 (needs approval)                                     │none yet            │
+│                    │Revision 2 · Export report                                                  │                    │
+│                    │Approval: draft · ai: queue planner codex/queue-planner · Category: code    │ex/execution / none │
+│                    │(built-in, checks apply)                                                    │                    │
+│                    │Returned to draft · queue planner codex/queue-planner                       │                    │
+│                    │Only the owner can pick the audience.                                       │                    │
+│                    │Goal: Export the report                                                     │                    │
+│                    │Acceptance: 1: The export exists                                            │                    │
+│                    │Find output                                                                 │                    │
+│                    │▏                                                                           │                    │
+│                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
+│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
+╰────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │────────────────────╯
+#1 [v Approve] [n Rej│[Refresh] [Up] [Down] [Close] [Copy]                                        │ Insert] [F8 More]
+                     ╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ ACTIVITY PLANNER RETURN · 120x30 · keyboard+mouse
+ project : ! #1 Export report
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Question for you                                                                                                      │
+│‖ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                             │
+│#1 asks you: Who reads the export?                                                                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Queue review complete · 1 reviewed                      ││Goal: Export the report                                   │
+│• revision 2 · Returned to draft by AI planner · Only the ││Proof: The export exists                                  │
+│  owner can pick the audience.                            ││                                                          │
+│• queue planner codex/queue-planner asks: Who reads the   ││                                                          │
+│  export?                                                 ││                                                          │
+│• Reviewing 1 task with the planning model.               ││                                                          │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[w Reply] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [S Stats] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

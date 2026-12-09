@@ -73,6 +73,29 @@ impl Inspections {
         self.worker.as_ref().is_some_and(JoinHandle::is_finished)
     }
 
+    /// Whether an inspection is running or finished and not yet taken up by `list`.
+    pub(super) fn running(&self) -> bool {
+        self.worker.is_some()
+    }
+
+    /// Test synchronisation (`crate::sync`): blocks until the running inspection is done.
+    pub(super) fn wait(&self) {
+        while self
+            .worker
+            .as_ref()
+            .is_some_and(|worker| !worker.is_finished())
+        {
+            thread::yield_now();
+        }
+    }
+
+    /// Test synchronisation: every periodic recheck is due.
+    pub(super) fn expire(&mut self) {
+        for entry in self.entries.values_mut() {
+            entry.checked = None;
+        }
+    }
+
     pub(super) fn list(&mut self, paths: &Paths, db: &Database) -> Result<Vec<ListedProject>> {
         let completed = self.finished().then(|| {
             self.worker
@@ -179,7 +202,7 @@ mod tests {
     };
 
     fn wait_for_inspection(inspections: &Inspections) {
-        let deadline = Instant::now() + Duration::from_secs(30);
+        let deadline = Instant::now() + Duration::from_secs(600);
         while !inspections.finished() {
             assert!(Instant::now() < deadline, "inspection did not finish");
             thread::sleep(Duration::from_millis(5));

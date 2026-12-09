@@ -322,15 +322,24 @@ fn ops_grants_a_progressing_check_its_one_bounded_raise() -> Result {
     let f = project("check-timeout")?;
     mark(&f, "ops-settles")?;
     f.add("Finish a progressing verification")?;
+    // The first run of the suite reports progress, then has run for longer than its limit
+    // on the guardian's fixture clock; the run after the raise finishes at once.
+    let suite = format!(
+        "/usr/bin/printf 'suite started\\n'; if [ ! -f \"$HOME/suite-slow\" ]; then : > \"$HOME/suite-slow\"; {}; exec sleep infinity; fi; test -f result.txt",
+        check_ran(1300)
+    );
     f.ok(&[
         "check-set",
         "build",
         "--command",
-        "/usr/bin/printf 'suite started\\n'; sleep 1.3; test -f result.txt",
+        &suite,
         "--timeout-ms",
         "1000",
     ])?;
-    f.process().args(["run"]).output()?;
+    f.process()
+        .env(CHECK_CLOCK.0, CHECK_CLOCK.1)
+        .args(["run"])
+        .output()?;
 
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["state"], "done", "{task}");

@@ -379,24 +379,22 @@ mod tests {
         fs::rename(&original, &moved)?;
         symlink(&replacement, &original)?;
         fs::write(replacement.join("fake.ready"), "{}")?;
-        thread::sleep(Duration::from_millis(100));
-        assert!(!replacement.join("fake.response").exists());
-        assert!(!replacement.join("fake.processing").exists());
 
         let fifo = moved.join("hang.ready");
         let status = Command::new("mkfifo").arg(&fifo).status()?;
         assert!(status.success());
         let response = moved.join("hang.response");
-        let deadline = Instant::now() + Duration::from_secs(2);
-        while !response.exists() && Instant::now() < deadline {
-            thread::sleep(Duration::from_millis(20));
+        // The server has looked at its directory again once the reply to the FIFO is there.
+        while !response.exists() {
+            thread::sleep(Duration::from_millis(5));
         }
+        assert!(!replacement.join("fake.response").exists());
+        assert!(!replacement.join("fake.processing").exists());
         let reply: Response =
             serde_json::from_slice(&fs::read(response)?).map_err(std::io::Error::other)?;
         assert!(reply.error.unwrap_or_default().contains("regular file"));
-        let started = Instant::now();
+        // A cleanup that opened the FIFO would never return.
         drop(server);
-        assert!(started.elapsed() < Duration::from_secs(1));
         println!(
             "Guardian stayed in its pinned directory; FIFO was rejected and cleanup completed"
         );

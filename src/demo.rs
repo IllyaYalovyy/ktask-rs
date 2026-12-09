@@ -30,6 +30,8 @@ pub(crate) struct DemoWorkspace {
     files: BTreeMap<String, String>,
     next_id: usize,
     tick_ms: u64,
+    /// The steps a rate-limit wait still lasts while time is stepped.
+    limit_wait_steps: u32,
     /// A test's file that holds the simulation while it exists: from the step it names,
     /// or at once when it names none.
     tick_hold: Option<PathBuf>,
@@ -58,6 +60,7 @@ impl DemoWorkspace {
             files: mock::files(),
             next_id: 241,
             tick_ms: 400,
+            limit_wait_steps: 0,
             tick_hold: (screen.instance == crate::instance::Instance::Development)
                 .then(|| std::env::var_os("KTASK_TEST_DEMO_HOLD").map(PathBuf::from))
                 .flatten(),
@@ -794,11 +797,20 @@ impl DemoWorkspace {
 
     /// One simulation step of the current task.
     fn simulate(&mut self, screen: &mut Screen) -> bool {
+        let stepped = screen.simulated_steps.is_some();
         if let Some(task) = current_mut(screen)
             && task.waiting_for_limit()
         {
             let attempt = task.attempts.last_mut().expect("waiting attempt");
-            if attempt.resume_at.is_some_and(|at| Instant::now() >= at) {
+            // With stepped time (`crate::sync`) the wait lasts as many steps as it would
+            // take ticks; `resume_at` is then only what the countdown shows.
+            let over = if stepped {
+                self.limit_wait_steps = self.limit_wait_steps.saturating_sub(1);
+                self.limit_wait_steps == 0
+            } else {
+                attempt.resume_at.is_some_and(|at| Instant::now() >= at)
+            };
+            if over {
                 attempt.resume_at = None;
                 attempt.outcome = "Running".into();
                 screen.record("Rate-limit wait ended · same attempt/session · no budget charged");
@@ -823,6 +835,9 @@ impl DemoWorkspace {
         }
         if task.needs_rate_limit && attempt.step == 2 {
             attempt.resume_at = Some(Instant::now() + Duration::from_secs(3));
+            self.limit_wait_steps = u32::try_from(3000 / self.tick_ms.max(1))
+                .unwrap_or(u32::MAX)
+                .max(1);
             attempt.outcome = "Waiting: rate limit (3 seconds)".into();
             attempt.logs.push(
                 "RATE LIMIT: wait 3 seconds; retain attempt/session and active-time budget".into(),
@@ -1169,6 +1184,18 @@ impl Backend for DemoWorkspace {
     }
 
     fn tick(&mut self, screen: &mut Screen) -> bool {
+        if let Some(steps) = screen.simulated_steps.take() {
+            // Test synchronisation (`crate::sync`): time passes only as far as asked.
+            screen.simulated_steps = Some(0);
+            let mut changed = false;
+            for _ in 0..steps {
+                if self.held(screen) {
+                    break;
+                }
+                changed |= self.simulate(screen);
+            }
+            return changed;
+        }
         if screen.last_tick.elapsed() < Duration::from_millis(self.tick_ms) || self.held(screen) {
             return false;
         }

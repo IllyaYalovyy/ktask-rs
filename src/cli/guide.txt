@@ -26,6 +26,10 @@ CONCEPTS
              starts with architecture); --no-lenses keeps the ordinary review.
   Revision   Each edit appends a revision. Only a ready (approved) revision runs; a newer
              draft waits for approve or reject while the older ready one stays usable.
+  Review     The planner reviews every added or edited task in the background, and the whole
+             queue on queue-review. It approves a sound draft, keeps it, revises it, or asks
+             you, returning a ready task to draft. "preparation" of a revision holds the
+             outcome and its reason; its actor is the AI planner.
   Attempt    One execution: implement, project checks, independent review and validation,
              with up to ten repair rounds. Success commits the change as
              "ktask: task #N, attempt #M". Failed attempts are kept as recorded.

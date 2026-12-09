@@ -81,14 +81,26 @@
   verdict is recorded on the revision with its evidence. Add no acknowledgement or gate. Queue
   review does the same for commits to AGENTS.md or docs/USECASES.md made outside ktask and
   files a draft to reconcile each.
-- A filed finding becomes a draft at the end of the queue, always a draft for the owner to
-  approve, and always one task for one problem: never a list. Its title is `[finding #N]`
+- A filed finding becomes a draft at the end of the queue, where the planner reviews it like
+  every added task, and always one task for one problem: never a list. Its title is `[finding #N]`
   (the task it was found in) and the problem in one actionable line; its description says
   where the problem is, the impact of leaving it, and the options to fix it, in plain short
   sentences. A finding that cannot be stated in one such line is not filed. The final judge
   sees the queue and never files what an open task already covers;
   the same finding is filed once. Keep the queue free of duplicate, overlapping or conflicting
   tasks.
+- The planner is the queue's gatekeeper. It reviews every task that anyone adds or edits, and
+  the whole queue when the owner asks; preparing a draft and reviewing it are one step. Every
+  review applies the same written criteria, kept in one prompt template (sound, in scope, one
+  problem, not a duplicate or overlap of an open task, consistent with recorded decisions), and
+  records one outcome per task: approve a sound draft, keep it as it is, revise it, or return a
+  ready task that has not started to draft. A merge or proposed rejection is advice on a draft,
+  decided by the owner. It returns a task only with a question no agent can settle, posted in
+  the task's discussion; otherwise it revises or approves it itself. Approve and Return to draft
+  go through the lifecycle state machine, are AI-attributed with a one-line reason, and are
+  never shown as the owner's. Where a project requires review of planner work, the planner
+  approves nothing. Reviews run in the instance observer, read-only on committed source, and
+  never hold up a task; a failed one is recorded and tried again by the owner's next Run.
 - The remediator takes over whenever the normal loop does not finish: blockers after ten
   rounds, checks that keep failing, or a failed attempt. It has write access and settles the
   task: accept the work when the goal is met, fix it itself (the supervisor reruns the checks),
@@ -145,6 +157,16 @@
   and report the blocker; do not mark it done or continue dependent work.
   Read-only review/validation agents inspect the check transcripts and the changed-screens
   report instead of rerunning writable tests. Missing evidence still blocks acceptance.
+- Every test is deterministic and fast: its result never depends on timing, host load or how
+  processes are scheduled. A test waits only for an event: the UI's answer to a synchronisation
+  request (`src/sync.rs`), a process that exits, a lock that is released, or a marker its
+  fixture writes. It never sleeps to let something happen, never takes a quiet screen for a
+  final one and never asserts a wall-clock duration; time a behaviour depends on is injected or
+  stepped. A fixture process that must outlive a step blocks on something the test controls,
+  never on a finite sleep. What a test records or asserts is final: nothing still running can
+  change it. A test that cannot meet this is replaced by a unit test or a mock that proves the
+  same behaviour, or removed when the behaviour is proven elsewhere. A flaky test is handled by
+  the flaky-test rule above, never by a rerun, a retry or a wider margin.
 - Terminal screens are proven against the golden set in `tests/golden` (README, Golden
   screens). Tests keep a screen only through `support::record`, from the real binary in a PTY,
   at both sizes and by both input paths; they never write evidence files and never render

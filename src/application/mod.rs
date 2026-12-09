@@ -298,7 +298,7 @@ pub struct Revision {
     /// The review lenses this revision pinned, in review order; none means the ordinary
     /// single review.
     pub lenses: Vec<lenses::Lens>,
-    pub(crate) preparation: Option<queue_review::Preparation>,
+    pub(crate) preparation: Option<queue_review::Outcome>,
     /// What the planner found against earlier decisions, when it found something.
     pub(crate) reversal: Option<reversal::Record>,
 }
@@ -812,7 +812,20 @@ pub(crate) fn require(condition: bool, message: &str) -> Result<()> {
 pub(super) fn io(error: nix::errno::Errno) -> Error {
     Error::Io(std::io::Error::from_raw_os_error(error as i32))
 }
+#[cfg(test)]
+thread_local! {
+    static TEST_CLOCK: std::cell::Cell<Option<i64>> = const { std::cell::Cell::new(None) };
+}
+/// Pins the clock of the calling test thread to `ms`, or releases it.
+#[cfg(test)]
+pub(crate) fn set_test_clock(ms: Option<i64>) {
+    TEST_CLOCK.with(|clock| clock.set(ms));
+}
 pub(crate) fn now_ms() -> i64 {
+    #[cfg(test)]
+    if let Some(ms) = TEST_CLOCK.with(std::cell::Cell::get) {
+        return ms;
+    }
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .expect("clock predates epoch")

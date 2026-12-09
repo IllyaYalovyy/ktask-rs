@@ -2,6 +2,7 @@
 use super::{
     execution::{Run, SUPERVISOR_CUSTODY_EVENTS},
     progress::{Decision, Phase, Progress},
+    queue_review::REVIEW_DUE,
     *,
 };
 use sha2::{Digest, Sha256};
@@ -19,6 +20,7 @@ pub(crate) struct ObservedProject {
     pub name: String,
     pub queue: bool,
     pub knowledge_due: bool,
+    pub review_due: bool,
 }
 
 /// The observer passes its reservation to the child across exec. A stale child
@@ -280,7 +282,7 @@ impl Service {
     }
 
     pub(crate) fn observed_projects(db: &Database) -> Result<Vec<ObservedProject>> {
-        Ok(db.connection().prepare(
+        Ok(db.connection().prepare(&format!(
             "WITH work AS (
                SELECT p.id,p.name,
                  (s.project_id IS NOT NULL AND (
@@ -290,14 +292,16 @@ impl Service {
                     OR EXISTS (SELECT 1 FROM attempts a WHERE a.project_id=p.id AND a.state='running')
                  )) AS queue,
                  (coalesce(k.interval_ms,0)>0) AS scheduled,
-                 coalesce(k.due_at_ms<=?1,0) AS due
+                 coalesce(k.due_at_ms<=?1,0) AS due,
+                 EXISTS (SELECT 1 FROM queue_tasks t WHERE t.project_id=p.id AND {REVIEW_DUE}) AS review
                FROM projects p LEFT JOIN execution_sessions s ON s.project_id=p.id
                LEFT JOIN knowledge_catalogs k ON k.project_id=p.id
              )
-             SELECT id,name,queue,scheduled AND due FROM work
-             WHERE queue OR scheduled ORDER BY id",
-        )?.query_map([now_ms()], |r| Ok(ObservedProject {
+             SELECT id,name,queue,scheduled AND due,review FROM work
+             WHERE queue OR scheduled OR review ORDER BY id"
+        ))?.query_map([now_ms()], |r| Ok(ObservedProject {
             id:r.get(0)?, name:r.get(1)?, queue:r.get(2)?, knowledge_due:r.get(3)?,
+            review_due:r.get(4)?,
         }))?.collect::<rusqlite::Result<_>>()?)
     }
 
@@ -582,7 +586,7 @@ impl Service {
 
     pub(crate) fn instance_needs_observer(&self) -> Result<bool> {
         Ok(self.db.connection().query_row(
-            "SELECT EXISTS (
+            &format!("SELECT EXISTS (
                 SELECT 1 FROM execution_sessions s
                 WHERE coalesce(s.observer_enabled,s.state IN ('running','waiting','resume_requested'))
                    OR (s.state='paused' AND s.reason LIKE 'Pause requested;%')
@@ -590,7 +594,9 @@ impl Service {
                 SELECT 1 FROM pending_controls WHERE state='requested'
                 UNION ALL
                 SELECT 1 FROM knowledge_catalogs WHERE interval_ms>0
-            )",
+                UNION ALL
+                SELECT 1 FROM queue_tasks t WHERE {REVIEW_DUE}
+            )"),
             [],
             |r| r.get(0),
         )?)
@@ -926,6 +932,8 @@ mod tests {
                 .claim_observed_launch(generation, next, "successor", None, None)?
                 .is_none()
         );
+        // No planner is configured here, so the observer would put the reviews aside.
+        observer.defer_planner_reviews()?;
         assert!(Service::observed_projects(&observer.db)?.is_empty());
         let error = match observer.begin_run(next, "stale runner", "base", true) {
             Ok(_) => panic!("Attempt started after the queue stop"),

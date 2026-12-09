@@ -116,16 +116,9 @@ fn judges_get_the_changed_screens_report_and_attempt_details_show_it() -> Result
             press(&mut t, mouse, "Transcripts", "t")?;
             t.screen("transcripts", |s| s.contains("Artifact 1 / "))?;
             // The report is the first file the check's worker left.
-            let report = t.screen("report text", |s| {
+            let report = t.still("report text", |s| {
                 s.contains(ARTIFACT) && s.contains("hello from the new screen")
-            });
-            let report = match report {
-                Ok(report) => report,
-                Err(_) => {
-                    press(&mut t, mouse, "Transcript +", ".")?;
-                    t.screen("report text", |s| s.contains("hello from the new screen"))?
-                }
-            };
+            })?;
             crate::support::record("changed screens report text", mouse, &report);
             press(&mut t, mouse, "Close", "\x1b")?;
             t.screen("details closed", |s| !s.contains("Task details / attempts"))?;
@@ -376,15 +369,10 @@ fn published_check_is_reused_for_the_baseline_but_not_for_a_new_review_base() ->
 
     f.ok(&["init", "--check-before-task", "on"])?;
     f.add("Check identical source against a new base")?;
-    f.provider("overlap")?;
+    // The second task's worker is held until the test has looked at what precedes it.
+    f.hold("execution")?;
     let mut runner = Running(f.process().arg("run").spawn()?);
-    support::eventually("second task's worker starts", || {
-        Ok(f.scratch
-            .path()
-            .join("overlap-started")
-            .is_file()
-            .then_some(()))
-    })?;
+    f.held("execution")?;
     let check_bases = f.scratch.path().join("check-bases");
     assert_eq!(
         fs::read_to_string(&check_bases)?,
@@ -393,7 +381,7 @@ fn published_check_is_reused_for_the_baseline_but_not_for_a_new_review_base() ->
     );
     let baseline_packet = packet(&f)?;
     assert!(!baseline_packet.contains("Project review evidence for check"));
-    fs::write(f.scratch.path().join("release"), "")?;
+    f.release("execution")?;
     assert!(runner.0.wait()?.success());
     assert_eq!(f.ok(&["show", "2"])?["status"], "succeeded");
     assert_eq!(

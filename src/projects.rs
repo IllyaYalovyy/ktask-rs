@@ -117,6 +117,29 @@ impl Hub {
         changed
     }
 
+    /// Test synchronisation: reads the list, with every inspection that is due finished
+    /// unless the request leaves them running. A step makes each periodic recheck due.
+    fn synchronise(&mut self, time: crate::sync::Time) -> bool {
+        if time.steps > 0
+            && let Some(source) = &mut self.source
+        {
+            source.inspections.expire();
+        }
+        let mut changed = self.refresh();
+        if !time.inspected {
+            return changed;
+        }
+        // One inspection runs at a time and a result can be out of date when it arrives,
+        // so read until a refresh has nothing to take up and nothing left to start.
+        while let Some(source) = &self.source
+            && source.inspections.running()
+        {
+            source.inspections.wait();
+            changed |= self.refresh();
+        }
+        changed
+    }
+
     /// Refreshes on a timer, faster while the list is on screen.
     fn refresh_due(&self, visible: bool) -> bool {
         let interval = Duration::from_millis(if visible { 1000 } else { 3000 });
@@ -269,8 +292,18 @@ impl App {
         if !self.hub.refresh_due(self.view == View::Projects) {
             return false;
         }
+        self.refresh_projects(|hub| hub.refresh())
+    }
+
+    /// Test synchronisation (`crate::sync`): reads the project list now.
+    pub(crate) fn synchronise_projects(&mut self, time: crate::sync::Time) -> bool {
+        self.hub.tick_parked();
+        self.refresh_projects(|hub| hub.synchronise(time))
+    }
+
+    fn refresh_projects(&mut self, refresh: impl FnOnce(&mut Hub) -> bool) -> bool {
         let previous = self.hub.active_row().and_then(|row| row.situation.clone());
-        let changed = self.hub.refresh();
+        let changed = refresh(&mut self.hub);
         if changed
             && self.hub.active_row().and_then(|row| row.situation.as_ref()) != previous.as_ref()
         {

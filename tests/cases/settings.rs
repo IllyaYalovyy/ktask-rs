@@ -42,8 +42,9 @@ impl Computer {
         Ok(Self { fixture, clone })
     }
     fn ok(&self, args: &[&str]) -> Result<Value> {
-        if args.first() == Some(&"run") {
-            // The state this computer started without held the fixture's observer lease.
+        // The state this computer started without held the fixture's observer lease. A
+        // preview must still find no state.
+        if !args.contains(&"--preview") {
             self.fixture.scratch.hold_observer()?;
         }
         self.fixture.ok_in(&self.clone, args)
@@ -909,7 +910,7 @@ fn export_works_beside_a_live_runner_and_import_waits_for_it_to_stop() -> Result
         "check-set",
         "build",
         "--command",
-        "touch \"$HOME/check-started\"; sleep 60",
+        "touch \"$HOME/check-started\"; exec sleep infinity",
     ])?;
     computer.ok(&[
         "add",
@@ -920,7 +921,15 @@ fn export_works_beside_a_live_runner_and_import_waits_for_it_to_stop() -> Result
         "--criterion",
         "Criterion",
     ])?;
-    computer.ok(&["run", "--background"])?;
+    // The check never ends and its guardian's fixture clock never starts: the runner is
+    // live until the test pauses it.
+    let run = computer
+        .fixture
+        .process_in(&computer.clone)
+        .env(CHECK_CLOCK.0, CHECK_CLOCK.1)
+        .args(["run", "--background"])
+        .output()?;
+    assert!(run.status.success(), "{run:?}");
     let started = computer.fixture.scratch.path().join("check-started");
     support::eventually("the check is running", || {
         Ok(started.exists().then_some(()))

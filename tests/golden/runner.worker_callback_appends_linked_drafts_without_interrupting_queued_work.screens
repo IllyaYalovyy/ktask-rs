@@ -169,10 +169,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Why: Pending revision 1                                                                                │
 ╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ───────────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
-│• Queue review left drafts unchanged: command      ││Goal: Investigate discovered work                 │
-│  conflict: queue review provider failed: fixture… ││Proof: Review the discovery                       │
-│• Preparing 2 drafts with the planning model.      ││                                                  │
-│• Task created                                     ││                                                  │
+│• Task created                                     ││Goal: Investigate discovered work                 │
+│                                                   ││Proof: Review the discovery                       │
+│                                                   ││                                                  │
+│                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │

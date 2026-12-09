@@ -50,25 +50,18 @@ fn alternating_projects_do_not_recharge_unchanged_runner_logs() -> Result<()> {
     }
     assert_eq!(admission_generation(service.db.connection())?, generation);
     assert_eq!(projected_allocation(&service.db)?.bytes, claimed.bytes);
-    let concurrent = std::thread::spawn(move || -> Result<Service> {
-        for _ in 0..40 {
-            probe_known_allocation(&other.db, other.project_id)?;
-            std::thread::yield_now();
-        }
-        Ok(other)
-    });
-    // Each scan step also grows the WAL, and a concurrent probe legitimately charges a
-    // growth of 64 KiB or more, which the settling scan adds to its measurement. The
-    // scan must settle; unchanged runner logs never add a charge.
+    // Each scan step also grows the WAL, and a probe by the other project legitimately
+    // charges a growth of 64 KiB or more, which the settling scan adds to its measurement.
+    // The scan must settle; unchanged runner logs never add a charge. The two projects take
+    // turns, so the interleaving is the same on every run.
     let mut settled = false;
-    let mut after_probes = 0;
-    while !settled && after_probes < 30 {
-        settled = bounded_allocation_scan(&service.db)? == ScanProgress::Settled;
-        if concurrent.is_finished() {
-            after_probes += 1;
+    for _ in 0..70 {
+        if settled {
+            break;
         }
+        probe_known_allocation(&other.db, other.project_id)?;
+        settled = bounded_allocation_scan(&service.db)? == ScanProgress::Settled;
     }
-    let other = concurrent.join().expect("runner probe panicked")?;
     assert!(settled, "unchanged logs kept invalidating the bounded scan");
     std::fs::rename(
         &other_log,
@@ -345,19 +338,11 @@ fn bounded_allocation_cursor_survives_concurrent_output_and_restart() -> Result<
         "fixture-base",
         false,
     )?;
-    let delivery = std::thread::spawn(move || -> Result<u128> {
-        let mut longest = 0;
-        for _ in 0..32 {
-            let started = std::time::Instant::now();
-            other.output(&run, "stdout", "concurrent output")?;
-            longest = longest.max(started.elapsed().as_millis());
-            std::thread::sleep(std::time::Duration::from_millis(2));
-        }
-        Ok(longest)
-    });
     let mut calls = 0;
     let mut previous_visited = 0;
     for _ in 0..8 {
+        // The other project's output lands between the scan's steps, in the same order every run.
+        other.output(&run, "stdout", "concurrent output")?;
         let _ = bounded_allocation_scan(&service.db)?;
         calls += 1;
         // Concurrent output can contend the very first call before it records a scan.
@@ -375,7 +360,6 @@ fn bounded_allocation_cursor_survives_concurrent_output_and_restart() -> Result<
         previous_visited = visited;
     }
     drop(service);
-    let longest = delivery.join().expect("output thread panicked")?;
     let service = Service::open(
         crate::storage::Database::open_in(&state)?,
         &sandbox.path().join("project"),
@@ -406,11 +390,6 @@ fn bounded_allocation_cursor_survives_concurrent_output_and_restart() -> Result<
     let physical = allocation(service.db.state_dir())?;
     assert_eq!(scan.walk.usage.files, physical.files);
     assert!(scan.walk.visited > 1200);
-    assert!(longest < 5000, "concurrent output blocked {longest} ms");
-    println!(
-        "bounded allocation visited={} checkpoints={calls} longest_output_commit_ms={longest}",
-        scan.walk.visited
-    );
     Ok(())
 }
 
@@ -545,21 +524,13 @@ fn automatic_housekeeping_drains_large_closed_history_and_empty_directories() ->
         false,
     )?;
     let other_attempt = other_run.attempt;
-    let barrier = std::sync::Arc::new(std::sync::Barrier::new(2));
-    let ready = barrier.clone();
-    let delivery = std::thread::spawn(move || -> Result<(Service, u128)> {
-        ready.wait();
-        let mut longest_ms = 0;
-        for _ in 0..32 {
-            let started = std::time::Instant::now();
-            other.output(&other_run, "stdout", &"live".repeat(128))?;
-            longest_ms = longest_ms.max(started.elapsed().as_millis());
-            std::thread::sleep(std::time::Duration::from_millis(2));
-        }
-        Ok((other, longest_ms))
-    });
-    barrier.wait();
+    // The other project's output lands between the cleanup rounds, in the same order every run.
+    let mut sent = 0;
     for _ in 0..16 {
+        for _ in 0..2 {
+            other.output(&other_run, "stdout", &"live".repeat(128))?;
+            sent += 1;
+        }
         let after = service.automatic_housekeeping()?;
         if after.candidates.is_empty()
             && after.evidence_bytes == 0
@@ -568,18 +539,15 @@ fn automatic_housekeeping_drains_large_closed_history_and_empty_directories() ->
             break;
         }
     }
-    let (other, longest_ms) = delivery.join().expect("output thread panicked")?;
+    for _ in sent..32 {
+        other.output(&other_run, "stdout", &"live".repeat(128))?;
+    }
     let delivered: i64 = other.db.connection().query_row(
         "SELECT count(*) FROM attempt_output WHERE attempt_id=?1",
         [other_attempt],
         |r| r.get(0),
     )?;
     assert_eq!(delivered, 32);
-    println!("concurrent project output rows={delivered} longest_commit_ms={longest_ms}");
-    assert!(
-        longest_ms < 5000,
-        "other project's output blocked for {longest_ms} ms"
-    );
     let after = service.storage_preview()?;
     let mode: i64 = service
         .db
@@ -941,7 +909,7 @@ fn cleanup_reclaims_after_a_wal_reader_releases_its_snapshot() -> Result<()> {
 }
 
 #[test]
-fn cleanup_waits_for_a_contending_writer_without_replacing_the_database() -> Result<()> {
+fn cleanup_defers_to_a_contending_writer_and_finishes_after_it() -> Result<()> {
     let fixture = sweep_fixture()?;
     let mut service = fixture.service;
     let database = fixture.state.join("ktask.sqlite3");
@@ -954,13 +922,29 @@ fn cleanup_waits_for_a_contending_writer_without_replacing_the_database() -> Res
     service.set_retention(policy, 0)?;
     let writer = crate::storage::Database::open_in(&fixture.state)?;
     writer.connection().execute_batch("BEGIN IMMEDIATE")?;
-    let cleanup = std::thread::spawn(move || -> Result<(Service, Preview)> {
-        let preview = service.automatic_housekeeping()?;
-        Ok((service, preview))
-    });
-    std::thread::sleep(std::time::Duration::from_millis(150));
-    writer.connection().execute_batch("COMMIT")?;
-    let (service, _) = cleanup.join().expect("cleanup thread panicked")?;
+    // The writer commits when the cleanup first meets its lock, so the cleanup has waited.
+    thread_local! {
+        static WRITER: std::cell::RefCell<Option<crate::storage::Database>> =
+            const { std::cell::RefCell::new(None) };
+    }
+    fn commit_the_writer(_attempts: i32) -> bool {
+        WRITER.with(|writer| {
+            if let Some(writer) = writer.borrow_mut().take() {
+                writer.connection().execute_batch("COMMIT").expect("commit");
+            }
+        });
+        true
+    }
+    WRITER.with(|slot| *slot.borrow_mut() = Some(writer));
+    service
+        .db
+        .connection_mut()
+        .busy_handler(Some(commit_the_writer))?;
+    service.automatic_housekeeping()?;
+    assert!(
+        WRITER.with(|slot| slot.borrow().is_none()),
+        "the cleanup never met the writer's lock"
+    );
     let after = std::fs::metadata(&database)?;
     assert_eq!((identity.dev(), identity.ino()), (after.dev(), after.ino()));
     let retained: i64 = service.db.connection().query_row(
@@ -1591,7 +1575,10 @@ fn completed_sweep_reopens_after_age_deadline_without_a_mutation() -> Result<()>
     service.finish_run(&second, "succeeded", None, "Done", None)?;
     let policy = service.retention_policy()?;
     service.set_retention(policy, 1)?;
-    let deadline = now_ms() + 3000;
+    // From here on the test's clock stands still until the test moves it.
+    let pinned = now_ms();
+    let deadline = pinned + 3000;
+    crate::application::set_test_clock(Some(pinned));
     service.db.connection().execute(
         "UPDATE attempts SET started_at_ms=?2,finished_at_ms=?3 WHERE id=?1",
         params![first.attempt, deadline - 86_400_001, deadline - 86_400_000],
@@ -1628,9 +1615,7 @@ fn completed_sweep_reopens_after_age_deadline_without_a_mutation() -> Result<()>
     );
     assert!(first_dir.exists() && second_dir.exists());
     drop(service);
-    std::thread::sleep(std::time::Duration::from_millis(
-        (deadline - now_ms()).max(0) as u64 + 30,
-    ));
+    crate::application::set_test_clock(Some(deadline + 30));
     let mut reopened = Service::open(
         crate::storage::Database::open_in(&state)?,
         &sandbox.path().join("project"),

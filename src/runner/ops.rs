@@ -743,7 +743,7 @@ pub(crate) fn perform(
 
 fn execute(service: &mut Service, paths: &Paths, order: &Order) -> Result<String> {
     Ok(match order.action {
-        Action::Stop => control::stop(service, paths, order.target, &order.reason)?
+        Action::Stop => control::stop(service, order.target, &order.reason)?
             .stash
             .map_or_else(String::new, |stash| {
                 format!(" · changes saved as stash '{stash}'")

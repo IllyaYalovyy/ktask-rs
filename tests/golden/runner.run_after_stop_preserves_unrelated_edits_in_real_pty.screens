@@ -1,3 +1,34 @@
+@@ STOP DIALOG · 100x30 · keyboard+mouse
+ project : ▶ #1 Stopped then edited
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1 of 1                                                                    │
+│✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+│• Current task attempt recorded                 ││Goal: Create result.txt containing verified     │
+│• revision 2 saved                              ││Proof: result.txt contains verified             │
+│• Task cre╭ Stop #1 Stopped then edited ───────────────────────────────────────────────╮          │
+│          │The worker stops and this attempt ends. Its uncommitted changes are saved   │          │
+│          │as a git stash (git stash pop restores them).                               │          │
+│          │The task returns to Pending; Run starts it fresh with full limits.          │          │
+│          │                                                                            │          │
+│          │Reason (optional)                                                           │          │
+│          │▏                                                                           │          │
+│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
+│          │                                                                            │          │
+│          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯          │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+│                                                ││                                                │
+╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [a Add] [F8 More]
+Run started
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DIALOG · 140x40 · keyboard+mouse
  project : ▶ #1 Stopped then edited
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
@@ -78,37 +109,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
-Run started
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ STOP DIALOG · 100x30 · keyboard+mouse
- project : ▶ #1 Stopped then edited
- 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
-│Running · <t> · attempt 1 of 1                                                                    │
-│✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Current task attempt recorded                 ││Goal: Create result.txt containing verified     │
-│• revision 2 saved                              ││Proof: result.txt contains verified             │
-│• Task cre╭ Stop #1 Stopped then edited ───────────────────────────────────────────────╮          │
-│          │The worker stops and this attempt ends. Its uncommitted changes are saved   │          │
-│          │as a git stash (git stash pop restores them).                               │          │
-│          │The task returns to Pending; Run starts it fresh with full limits.          │          │
-│          │                                                                            │          │
-│          │Reason (optional)                                                           │          │
-│          │▏                                                                           │          │
-│          │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │
-│          │                                                                            │          │
-│          │[Copy] [Apply] [Cancel] [Up] [Down]                                         │          │
-│          │                                                                            │          │
-│          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [a Add] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUN AFTER STOP PRESERVED · 100x30 · keyboard+mouse

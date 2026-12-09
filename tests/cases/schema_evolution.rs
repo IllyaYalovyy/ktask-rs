@@ -343,3 +343,160 @@ fn incompatible_v1_is_refused_without_changes_by_real_binary() -> Result {
     );
     Ok(())
 }
+
+const MAIN_0_102_V1: &str = include_str!("../fixtures/main_0_102_v1.sql");
+const BRANCH_0_101_V1: &str = include_str!("../fixtures/branch_0_101_v1.sql");
+
+/// A database as the build with `schema` wrote it, holding what only that line stored.
+fn written_by(root: &Path, schema: &str, rows: &str) -> Result<Connection> {
+    let state = root.join("state/ktask-dev");
+    fs::create_dir_all(&state)?;
+    let db = Connection::open(state.join("ktask.sqlite3"))?;
+    db.execute_batch(schema)?;
+    db.execute_batch(
+        "PRAGMA application_id = 0x4b54534b;
+         PRAGMA foreign_keys = ON;
+         CREATE TABLE schema_migrations (
+             version INTEGER PRIMARY KEY CHECK (version > 0),
+             name TEXT NOT NULL UNIQUE,
+             sql TEXT NOT NULL,
+             applied_at_ms INTEGER NOT NULL CHECK (applied_at_ms >= 0)
+         ) STRICT;
+         INSERT INTO model_profiles(id,name,created_at_ms,updated_at_ms) VALUES (1,'Profile',1,1);",
+    )?;
+    db.execute(
+        "INSERT INTO schema_migrations VALUES (1,'0001_relational_state',?1,1)",
+        [schema],
+    )?;
+    db.execute(
+        "INSERT INTO projects(id,name,root_path,created_at_ms,profile_id) VALUES (1,'merged',?1,1,1)",
+        [root.as_os_str().as_bytes()],
+    )?;
+    db.execute_batch(
+        "INSERT INTO tasks(id,project_id,order_key,lifecycle,origin,created_at_ms,updated_at_ms)
+             VALUES (1,1,'8','ready','human',1,2), (2,1,'9','new','planner',1,2);
+         INSERT INTO task_revisions(task_id,revision,lifecycle,kind,title,goal,
+                 created_by_kind,created_by,created_at_ms,decided_at_ms,decided_by_kind,decided_by)
+             VALUES (1,1,'ready','ai','Ready task','Keep it','human','owner',1,1,'human','owner');
+         INSERT INTO task_revisions(task_id,revision,lifecycle,kind,title,goal,
+                 created_by_kind,created_by,created_at_ms)
+             VALUES (2,1,'draft','ai','Draft task','Keep it too','ai','planner',1);",
+    )?;
+    db.execute_batch(rows)?;
+    Ok(db)
+}
+
+fn rows(db: &Connection, query: &str) -> Result<Vec<Vec<rusqlite::types::Value>>> {
+    let mut query = db.prepare(query)?;
+    Ok(query
+        .query_map([], |row| {
+            (0..row.as_ref().column_count())
+                .map(|index| row.get(index))
+                .collect()
+        })?
+        .collect::<rusqlite::Result<_>>()?)
+}
+
+/// Opens the database with the current binary; what it stored is read back afterwards.
+fn reopened(root: &Path) -> Result<Connection> {
+    for args in [&["shutdown"][..], &["projects"], &["show", "1"]] {
+        let result = run(Path::new(BINARY), root, args)?;
+        assert!(
+            result.status.success(),
+            "{args:?}: {}",
+            String::from_utf8_lossy(&result.stderr)
+        );
+    }
+    let db = Connection::open(root.join("state/ktask-dev/ktask.sqlite3"))?;
+    assert_eq!(
+        db.query_row("SELECT sql FROM schema_migrations", [], |row| row
+            .get::<_, String>(0))?,
+        CURRENT_V1
+    );
+    assert!(!db.prepare("PRAGMA foreign_key_check")?.exists([])?);
+    Ok(db)
+}
+
+const RETAINED: &str = "SELECT task_id,revision,decision,reason,merge_task_id,planner,brief_version
+                        FROM draft_preparations ORDER BY task_id,revision";
+
+#[test]
+fn a_database_written_before_the_planner_review_keeps_the_reversal_records() -> Result {
+    let scratch = support::sandbox()?;
+    let root = scratch.path();
+    let db = written_by(
+        root,
+        MAIN_0_102_V1,
+        "INSERT INTO draft_preparations(task_id,revision,decision,reason,planner)
+             VALUES (2,1,'revise','Rewritten as one problem','ai: planner');
+         INSERT INTO reversal_checks(task_id,revision,verdict,evidence,planner)
+             VALUES (1,1,'intended','AGENTS.md changed the rule','ai: planner');
+         INSERT INTO reversal_checks(task_id,revision,verdict) VALUES (2,1,'due');
+         INSERT INTO superseded_knowledge VALUES (1,'entry-1','Carry the new rule through');
+         INSERT INTO decision_reviews VALUES (1,'0123456789012345678901234567890123456789');",
+    )?;
+    let outcomes = rows(&db, RETAINED)?;
+    let checks = rows(&db, "SELECT * FROM reversal_checks ORDER BY task_id")?;
+    let superseded = rows(&db, "SELECT * FROM superseded_knowledge")?;
+    let reviewed = rows(&db, "SELECT * FROM decision_reviews")?;
+    assert_eq!((outcomes.len(), checks.len()), (1, 2));
+    drop(db);
+
+    let db = reopened(root)?;
+    assert_eq!(outcomes, rows(&db, RETAINED)?);
+    assert_eq!(
+        checks,
+        rows(&db, "SELECT * FROM reversal_checks ORDER BY task_id")?
+    );
+    assert_eq!(superseded, rows(&db, "SELECT * FROM superseded_knowledge")?);
+    assert_eq!(reviewed, rows(&db, "SELECT * FROM decision_reviews")?);
+    // The planner's review is new to this database: nothing is due that was not before.
+    assert_eq!(
+        rows(&db, "SELECT planner_review FROM tasks ORDER BY id")?,
+        [
+            [rusqlite::types::Value::Integer(0)],
+            [rusqlite::types::Value::Integer(0)]
+        ]
+    );
+    // The widened outcome is accepted from now on.
+    db.execute(
+        "INSERT INTO draft_preparations(task_id,revision,decision,reason,planner)
+         VALUES (1,1,'approve','Sound','ai: planner')",
+        [],
+    )?;
+    Ok(())
+}
+
+#[test]
+fn a_database_written_with_the_planner_review_keeps_its_outcomes() -> Result {
+    let scratch = support::sandbox()?;
+    let root = scratch.path();
+    let db = written_by(
+        root,
+        BRANCH_0_101_V1,
+        // A due review would be deferred by the commands that open the database, for want of
+        // a planner, so one that failed stands for both.
+        "UPDATE tasks SET planner_review=2 WHERE id=2;
+         INSERT INTO draft_preparations(task_id,revision,decision,reason,planner)
+             VALUES (1,1,'approve','The draft is sound','ai: planner'),
+                    (2,1,'return','Only the owner can say','ai: planner');",
+    )?;
+    let outcomes = rows(&db, RETAINED)?;
+    let flags = rows(&db, "SELECT id,planner_review FROM tasks ORDER BY id")?;
+    assert_eq!(outcomes.len(), 2);
+    drop(db);
+
+    let db = reopened(root)?;
+    assert_eq!(outcomes, rows(&db, RETAINED)?);
+    assert_eq!(
+        flags,
+        rows(&db, "SELECT id,planner_review FROM tasks ORDER BY id")?
+    );
+    // The reversal records are new to this database: they start empty and accept a verdict.
+    assert!(rows(&db, "SELECT * FROM reversal_checks")?.is_empty());
+    db.execute(
+        "INSERT INTO reversal_checks(task_id,revision,verdict) VALUES (1,1,'due')",
+        [],
+    )?;
+    Ok(())
+}

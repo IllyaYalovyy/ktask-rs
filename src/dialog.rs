@@ -92,6 +92,8 @@ pub enum DialogKind {
         snapshot: String,
         data_version: i64,
         stale: bool,
+        /// The approval policy the reviewed snapshot was read under.
+        may_approve: bool,
     },
     BreakdownPending,
     BreakdownReview {

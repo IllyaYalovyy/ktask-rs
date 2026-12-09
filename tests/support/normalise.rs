@@ -27,6 +27,11 @@
 //!   bytes in Session and Activity are shown in seven columns when the measurement crosses
 //!   one million, wherever the pane wraps the message and also where a dialog covers what
 //!   follows the number. The configured budgets and pane widths are compared.
+//! - **allocated storage**: in the storage preview, what the file system allocated to the
+//!   instance's files reads as zeros, one for each digit: the total, the eligible files, what
+//!   is protected, the database, its WAL, the runner logs and the evidence. One file system
+//!   gives a directory, a link or a short file blocks where another gives none. The logical
+//!   bytes, the file and directory counts and the configured budgets are compared.
 //! - **disk space**: the host's free and total space read as `<size> of <size>`, and a
 //!   count of free bytes as `<size>`.
 //! - **generated IDs**: commit, tree and checksum hashes read as `x` of the same length.
@@ -452,6 +457,14 @@ static MEASURED_STORAGE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"(?:needed |Raise to |storage_max_bytes to |│)(?P<v>\d{7,}|\d+…)")
         .expect("measured storage")
 });
+/// What the storage preview found allocated, right after its label. `reusable SQLite` is
+/// counted in pages of the database and compared.
+static ALLOCATED_STORAGE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(
+        r"(?:│|· )(?:Allocated|eligible files|protected|SQLite|WAL|runner logs|evidence): (?P<v>\d+)",
+    )
+    .expect("allocated storage")
+});
 /// The fields derived from allocation in a launch storage wait. The configured
 /// bytes, file counts and any numbers in neighbouring panes are separate fields.
 /// The Workflow panel may wrap the shared ceiling's sentence before its last word.
@@ -863,6 +876,9 @@ pub fn normalise(screen: &str, volatile: &Volatile<'_>) -> String {
         if line.contains("(projected ") {
             line = normalise_storage_projection(&line);
         }
+        line = ALLOCATED_STORAGE
+            .replace_all(&line, |found: &Captures<'_>| zeroed(found, "v"))
+            .into_owned();
         replaced.push(line);
     }
     wrapped_hashes(&mut replaced);

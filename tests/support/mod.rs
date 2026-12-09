@@ -2,7 +2,6 @@ pub mod gate;
 pub mod golden;
 pub mod normalise;
 mod screens;
-pub mod settle;
 #[allow(unused_imports)] // not every test binary records screens
 pub use screens::{accepted, record};
 
@@ -11,8 +10,8 @@ use std::{
     path::Path,
     process::Stdio,
     sync::{
-        Arc, Mutex,
-        atomic::{AtomicUsize, Ordering},
+        Arc, Mutex, OnceLock,
+        atomic::{AtomicBool, AtomicU64, Ordering},
         mpsc,
     },
     thread,
@@ -25,49 +24,77 @@ use portable_pty::{ChildKiller, CommandBuilder, MasterPty, PtySize, native_pty_s
 pub type Result<T = ()> = std::result::Result<T, Box<dyn std::error::Error>>;
 /// How long a test waits for something it expects. A wait ends as soon as the condition
 /// holds, so this only turns a hang into a failure. It must never bound how fast work runs:
-/// the suite runs tests in parallel, and the machine's load varies.
-pub const PATIENCE: Duration = Duration::from_secs(60);
+/// the suite runs tests in parallel on a host that other work shares, so it is far longer
+/// than anything a busy host needs.
+pub const PATIENCE: Duration = Duration::from_secs(600);
 const FRAME_END: &[u8] = b"\x1b[?2026l";
-/// Erases the whole screen. The TUI sends it only in the frame it draws for a new terminal size.
-const ERASE: &[u8] = b"\x1b[2J";
+/// How often a wait for another process has the UI recheck what the store does not hold.
+const RECHECK: Duration = Duration::from_millis(500);
 
-/// Feed the emulator in batches, publishing each complete synchronized frame.
+/// What the UI sends after the frame a synchronisation request asked for: an operating
+/// system command with the request's id (`src/sync.rs`).
+const ANSWER: &[u8] = b"\x1b]7770;";
+const ANSWER_END: u8 = 7;
+/// The Escape key as a terminal sends it once the UI has asked it to disambiguate escape
+/// codes, which it does at startup.
+const ESCAPE_KEY: &str = "\x1b[27u";
+
+/// The frame a synchronisation request was answered with.
+pub(crate) struct Answer {
+    id: u64,
+    /// The size the UI drew the frame at.
+    size: (u16, u16),
+    screen: String,
+}
+
+impl Answer {
+    pub(crate) fn parts(self) -> (u64, (u16, u16), String) {
+        (self.id, self.size, self.screen)
+    }
+}
+
+/// Feeds the emulator and publishes the screen as it is at each answer.
 pub(crate) fn parse_frames(
     parser: &mut vt100::Parser,
     pending: &mut Vec<u8>,
-    erasing: &mut bool,
-    frames: &mpsc::Sender<String>,
-    erased: &AtomicUsize,
+    answers: &mpsc::Sender<Answer>,
 ) {
-    let mut parsed = 0;
-    let mut scan = 0;
     loop {
-        let Some(escape) = pending[scan..].iter().position(|&byte| byte == b'\x1b') else {
-            scan = pending.len();
-            break;
+        let Some(start) = pending
+            .windows(ANSWER.len())
+            .position(|window| window == ANSWER)
+        else {
+            // Keep what may be the start of an answer for the next read.
+            let keep = (1..ANSWER.len())
+                .rev()
+                .find(|&length| pending.ends_with(&ANSWER[..length]))
+                .unwrap_or(0);
+            let parsed = pending.len() - keep;
+            parser.process(&pending[..parsed]);
+            pending.drain(..parsed);
+            return;
         };
-        scan += escape;
-        let sequence = &pending[scan..];
-        if sequence.starts_with(FRAME_END) {
-            scan += FRAME_END.len();
-            parser.process(&pending[parsed..scan]);
-            parsed = scan;
-            if std::mem::take(erasing) {
-                erased.fetch_add(1, Ordering::SeqCst);
-            }
-            let _ = frames.send(parser.screen().contents());
-        } else if sequence.starts_with(ERASE) {
-            *erasing = true;
-            scan += ERASE.len();
-        } else if FRAME_END.starts_with(sequence) || ERASE.starts_with(sequence) {
-            // Only a possible prefix of a marker needs the next read.
-            break;
-        } else {
-            scan += 1;
+        let Some(length) = pending[start..].iter().position(|&byte| byte == ANSWER_END) else {
+            // The answer is not complete yet; the frame before it is.
+            parser.process(&pending[..start]);
+            pending.drain(..start);
+            return;
+        };
+        parser.process(&pending[..start]);
+        let fields = std::str::from_utf8(&pending[start + ANSWER.len()..start + length])
+            .ok()
+            .map(|answer| answer.split(';').collect::<Vec<_>>());
+        if let Some([id, columns, rows]) = fields.as_deref()
+            && let (Ok(id), Ok(columns), Ok(rows)) = (id.parse(), columns.parse(), rows.parse())
+        {
+            let _ = answers.send(Answer {
+                id,
+                size: (columns, rows),
+                screen: parser.screen().contents(),
+            });
         }
+        pending.drain(..=start + length);
     }
-    parser.process(&pending[parsed..scan]);
-    pending.drain(..scan);
 }
 
 /// A private Git baseline for storage fixtures; generated fixture/state files stay ignored.
@@ -186,6 +213,21 @@ fn hold_observer(state: &Path) -> Result<std::fs::File> {
     Ok(lease)
 }
 
+/// Whether no owner holds the lease at `path`. This is ktask's own status check: a shared
+/// lock held for an instant, which an owner taking the lease retries and no other check
+/// mistakes for an owner. A test that asks with an exclusive lock is an owner to them.
+pub fn lease_free(path: &Path) -> Result<bool> {
+    let lease = std::fs::File::open(path)?;
+    match lease.try_lock_shared() {
+        Ok(()) => {
+            lease.unlock()?;
+            Ok(true)
+        }
+        Err(std::fs::TryLockError::WouldBlock) => Ok(false),
+        Err(std::fs::TryLockError::Error(error)) => Err(error.into()),
+    }
+}
+
 /// The kernel start time of `pid`, or None once it no longer exists. Unlike the pid,
 /// which the kernel reuses, the pair identifies one process.
 pub fn start_time(pid: u32) -> Result<Option<u64>> {
@@ -217,11 +259,27 @@ pub fn scrolled_to_end(screen: &str) -> bool {
     })
 }
 
+/// How much later than needed every wait returns, when `KTASK_TEST_LATE_MS` says so. A test
+/// is deterministic only if it passes and records the same screens whether it reads at the
+/// first possible moment or later: run the suite both ways and compare. Never set by `make`.
+fn late() -> Option<Duration> {
+    static LATE: OnceLock<Option<Duration>> = OnceLock::new();
+    *LATE.get_or_init(|| {
+        let late = std::env::var("KTASK_TEST_LATE_MS").ok()?;
+        Some(Duration::from_millis(
+            late.parse().expect("KTASK_TEST_LATE_MS is milliseconds"),
+        ))
+    })
+}
+
 /// Polls `probe` until it yields a value, failing with `what` after PATIENCE.
 pub fn eventually<T>(what: &str, mut probe: impl FnMut() -> Result<Option<T>>) -> Result<T> {
     let deadline = Instant::now() + PATIENCE;
     loop {
         if let Some(value) = probe()? {
+            if let Some(delay) = late() {
+                thread::sleep(delay);
+            }
             return Ok(value);
         }
         if Instant::now() >= deadline {
@@ -411,22 +469,72 @@ fn copy_after(
     copied(t)
 }
 
+/// Why a UI may not have answered: what each of its threads waits in, and every process
+/// that has its terminal as controlling terminal and so could read the input meant for it.
+fn attached_to_terminal(ui: Option<u32>) -> String {
+    let stat = |path: &Path| -> Option<(String, String, String)> {
+        let stat = std::fs::read_to_string(path.join("stat")).ok()?;
+        let (name, rest) = stat.split_once(") ")?;
+        let fields: Vec<_> = rest.split(' ').collect();
+        Some((
+            name.split_once('(')?.1.to_owned(),
+            (*fields.first()?).to_owned(),
+            (*fields.get(4)?).to_owned(),
+        ))
+    };
+    let Some(ui) = ui else {
+        return "UI process unknown".into();
+    };
+    let root = Path::new("/proc").join(ui.to_string());
+    let Some((_, state, terminal)) = stat(&root) else {
+        return format!("UI process {ui} is gone");
+    };
+    let mut report = format!("UI process {ui} state {state}; threads:");
+    for thread in std::fs::read_dir(root.join("task"))
+        .into_iter()
+        .flatten()
+        .flatten()
+    {
+        let (name, state, _) = stat(&thread.path()).unwrap_or_default();
+        let call = std::fs::read_to_string(thread.path().join("syscall")).unwrap_or_default();
+        let call = call.split(' ').take(2).collect::<Vec<_>>().join(" ");
+        report += &format!(" [{name} {state} syscall {}]", call.trim());
+    }
+    report += "\nprocesses on its terminal:";
+    for process in std::fs::read_dir("/proc").into_iter().flatten().flatten() {
+        if let Some((_, state, on)) = stat(&process.path())
+            && on == terminal
+        {
+            let command = std::fs::read(process.path().join("cmdline")).unwrap_or_default();
+            let command = String::from_utf8_lossy(&command).replace('\0', " ");
+            report += &format!(
+                "\n  {} {state} {command}",
+                process.file_name().to_string_lossy()
+            );
+        }
+    }
+    report
+}
+
 pub struct Terminal {
     master: Box<dyn MasterPty + Send>,
-    writer: Box<dyn Write + Send>,
+    writer: Mutex<Box<dyn Write + Send>>,
     killer: Box<dyn ChildKiller + Send + Sync>,
     parser: Arc<Mutex<vt100::Parser>>,
     output: Arc<Mutex<Vec<u8>>>,
-    frames: mpsc::Receiver<String>,
-    /// How many complete frames erased the whole screen first.
-    erased: Arc<AtomicUsize>,
+    /// The frames the UI answered synchronisation requests with.
+    answers: mpsc::Receiver<Answer>,
+    requests: AtomicU64,
+    pid: Option<u32>,
+    /// Whether a wait leaves the UI's own background inspections running.
+    inspections_left: AtomicBool,
+    /// Whether the UI simulates its work (`--demo`), so that its time passes in steps.
+    demo: bool,
     exit: mpsc::Receiver<std::io::Result<portable_pty::ExitStatus>>,
     reader: Option<thread::JoinHandle<()>>,
     exited: bool,
     /// The screen before input that no wait has observed yet.
     before_input: Mutex<Option<String>>,
-    store: Option<Mutex<settle::Watch>>,
-    settle: Mutex<settle::Settle>,
     /// Whether this terminal has been sent mouse input, so its later frames are not proof
     /// of the keyboard path.
     mouse_used: bool,
@@ -522,16 +630,10 @@ impl Terminal {
         for (key, value) in extra_env {
             command.env(key, value);
         }
+        command.env("KTASK_TEST_SYNC", "1");
         command.cwd(project);
-        let mut store = (!demo).then(|| settle::Watch::new(&state_home));
-        let mut settle = settle::Settle::new(Instant::now());
-        if let Some(watch) = &mut store {
-            // This snapshot predates the TUI's initial load. Only a later store
-            // change needs the extra refresh window.
-            settle.store(watch.before_launch(), Instant::now());
-            settle.settled();
-        }
         let mut child = pair.slave.spawn_command(command)?;
+        let pid = child.process_id();
         let killer = child.clone_killer();
         drop(pair.slave);
         let writer = pair.master.take_writer()?;
@@ -540,13 +642,10 @@ impl Terminal {
         let read_parser = Arc::clone(&parser);
         let output = Arc::new(Mutex::new(Vec::new()));
         let read_output = Arc::clone(&output);
-        let (send_frame, frames) = mpsc::channel();
-        let erased = Arc::new(AtomicUsize::new(0));
-        let read_erased = Arc::clone(&erased);
+        let (send_answer, answers) = mpsc::channel();
         let reader = thread::spawn(move || {
             let mut bytes = [0; 4096];
             let mut pending = Vec::new();
-            let mut erasing = false;
             while let Ok(count) = stream.read(&mut bytes) {
                 if count == 0 {
                     break;
@@ -556,13 +655,7 @@ impl Terminal {
                     .unwrap()
                     .extend_from_slice(&bytes[..count]);
                 pending.extend_from_slice(&bytes[..count]);
-                parse_frames(
-                    &mut read_parser.lock().unwrap(),
-                    &mut pending,
-                    &mut erasing,
-                    &send_frame,
-                    &read_erased,
-                );
+                parse_frames(&mut read_parser.lock().unwrap(), &mut pending, &send_answer);
             }
             read_parser.lock().unwrap().process(&pending);
         });
@@ -572,49 +665,100 @@ impl Terminal {
         });
         Ok(Self {
             master: pair.master,
-            writer,
+            writer: Mutex::new(writer),
             killer,
             parser,
             output,
-            frames,
-            erased,
+            answers,
+            requests: AtomicU64::new(0),
+            pid,
+            inspections_left: AtomicBool::new(false),
+            demo,
             exit,
             reader: Some(reader),
             exited: false,
             before_input: Mutex::new(None),
-            store: store.map(Mutex::new),
-            settle: Mutex::new(settle),
             mouse_used: false,
             _sandbox: None,
         })
     }
 
+    /// Sends input. The UI handles it before it answers the next wait.
     pub fn send(&mut self, keys: &str) -> Result {
-        self.before_input
-            .lock()
-            .unwrap()
-            .get_or_insert_with(|| self.parser.lock().unwrap().screen().contents());
-        while self.frames.try_recv().is_ok() {}
+        if self.before_input.lock().unwrap().is_none() {
+            // What the screen shows once everything sent earlier is handled.
+            let before = self.exact(0)?;
+            *self.before_input.lock().unwrap() = Some(before);
+        }
         // An SGR mouse report: a press, release, drag, wheel or motion.
         self.mouse_used |= keys.contains("\x1b[<");
-        self.writer.write_all(keys.as_bytes())?;
-        self.writer.flush()?;
+        match keys.strip_suffix('\x1b') {
+            // A terminal tells the Escape key from the start of a sequence by the pause
+            // after it. The UI asks for the encoding that needs no pause, so send that:
+            // whatever follows this input can then never join the key.
+            Some(before) => self.write(format!("{before}{ESCAPE_KEY}").as_bytes()),
+            None => self.write(keys.as_bytes()),
+        }
+    }
+
+    /// A wait answers once the UI has finished the inspections it runs in the background.
+    /// A test that holds one of them back leaves them running while it does, so that a wait
+    /// shows what the UI shows meanwhile.
+    pub fn leave_inspections_running(&self, left: bool) {
+        self.inspections_left.store(left, Ordering::SeqCst);
+    }
+
+    fn write(&self, bytes: &[u8]) -> Result {
+        let mut writer = self.writer.lock().unwrap();
+        writer.write_all(bytes)?;
+        writer.flush()?;
         Ok(())
     }
 
-    /// Use while only this terminal can modify the fixture's store. The screen
-    /// predicate observes the result without a second refresh window.
-    pub fn local_input_only(&mut self) {
-        self.store = None;
+    /// The screen once the UI has handled all input sent so far, read what is stored now
+    /// and taken `steps` simulated steps: the frame it answers a request with
+    /// (`src/sync.rs`). A UI that has exited answers nothing, and its last screen is final.
+    fn exact(&self, steps: u32) -> Result<String> {
+        let size = self.parser.lock().unwrap().screen().size();
+        let size = (size.1, size.0);
+        loop {
+            let id = self.requests.fetch_add(1, Ordering::SeqCst);
+            let inspections = if self.inspections_left.load(Ordering::SeqCst) {
+                "leave"
+            } else {
+                "wait"
+            };
+            let request = format!("\x1b[200~\x1fktask-sync {id} {steps} {inspections}\x1b[201~");
+            if self.write(request.as_bytes()).is_err() {
+                return self.last_screen();
+            }
+            let answer = loop {
+                match self.answers.recv_timeout(PATIENCE) {
+                    Ok(answer) if answer.id == id => break answer,
+                    Ok(_) => {}
+                    Err(mpsc::RecvTimeoutError::Disconnected) => return self.last_screen(),
+                    Err(mpsc::RecvTimeoutError::Timeout) => {
+                        let screen = self.parser.lock().unwrap().screen().contents();
+                        let attached = attached_to_terminal(self.pid);
+                        return Err(format!(
+                            "the UI did not answer request {id} in {PATIENCE:?}\n{attached}\n{screen}"
+                        )
+                        .into());
+                    }
+                }
+            };
+            // A resize reaches the UI by a signal, apart from its input: ask again until
+            // the answer is drawn at this terminal's size.
+            if answer.size == size {
+                return Ok(answer.screen);
+            }
+            thread::yield_now();
+        }
     }
 
-    /// Starts watching a fixture again just before it launches an external writer.
-    pub fn watch_external_updates(&mut self, state_home: &Path) {
-        let mut watch = settle::Watch::new(state_home);
-        let settle = self.settle.get_mut().unwrap();
-        settle.store(watch.content(), Instant::now());
-        settle.settled();
-        self.store = Some(Mutex::new(watch));
+    /// The screen a UI that has exited left. The reader has then seen all of its output.
+    fn last_screen(&self) -> Result<String> {
+        Ok(self.parser.lock().unwrap().screen().contents())
     }
 
     pub fn output_bytes(&self) -> Vec<u8> {
@@ -661,7 +805,7 @@ impl Terminal {
     }
 
     pub fn click(&mut self, label: &str) -> Result {
-        let screen = self.parser.lock().unwrap().screen().contents();
+        let screen = self.exact(0)?;
         let button = format!("[{label}]");
         let label = if screen.contains(&button) {
             &button
@@ -750,11 +894,20 @@ impl Terminal {
 
     /// Click the first `label` below the line holding `anchor`, such as one field's choice.
     pub fn click_after(&mut self, anchor: &str, label: &str) -> Result {
-        let screen = self.parser.lock().unwrap().screen().contents();
+        let screen = self.exact(0)?;
+        // A field's own label fills its cell; other lines may only mention it.
+        let labelled = |line: &str| line.split('│').any(|cell| cell.trim() == anchor);
+        let named = screen.lines().any(labelled);
         let (row, col) = screen
             .lines()
             .enumerate()
-            .skip_while(|(_, line)| !line.contains(anchor))
+            .skip_while(|(_, line)| {
+                if named {
+                    !labelled(line)
+                } else {
+                    !line.contains(anchor)
+                }
+            })
             .skip(1)
             .find_map(|(row, line)| {
                 line.find(label)
@@ -779,10 +932,12 @@ impl Terminal {
         ))
     }
 
+    /// The screen once the UI has handled all input sent so far.
     pub fn current_screen(&self) -> String {
-        let parser = self.parser.lock().unwrap();
-        let (rows, cols) = parser.screen().size();
-        let screen = parser.screen().contents();
+        let screen = self
+            .exact(0)
+            .unwrap_or_else(|error| panic!("current screen: {error}"));
+        let (rows, cols) = self.parser.lock().unwrap().screen().size();
         screens::shown(&screen, (cols, rows), false, self.mouse_used);
         screen
     }
@@ -826,7 +981,10 @@ impl Terminal {
         self.wait_for(description, matches, true)
     }
 
-    /// Waits for a quiet matching frame, and optionally settles it against the store.
+    /// Waits for an exact frame that matches. Each frame is the UI's answer to a request,
+    /// so it shows all input sent so far and everything stored at that moment; no frame is
+    /// taken for final because the screen stayed quiet. Between two requests a `--demo` UI
+    /// takes one simulated step, and a real one is given time for the processes it watches.
     fn wait_for(
         &self,
         description: &str,
@@ -834,72 +992,75 @@ impl Terminal {
         settled: bool,
     ) -> Result<String> {
         let deadline = Instant::now() + PATIENCE;
-        let mut last = self.parser.lock().unwrap().screen().contents();
-        let accepted = |screen: &str| matches(screen) && !leaving(screen);
-        let mut matched = accepted(&last);
-        let mut store = self
-            .store
-            .as_ref()
-            .filter(|_| settled)
-            .map(|store| store.lock().unwrap_or_else(|held| held.into_inner()));
-        let mut content = || store.as_mut().and_then(|store| store.content());
-        let mut transient = settle::Settle::new(Instant::now());
-        let mut shared =
-            settled.then(|| self.settle.lock().unwrap_or_else(|held| held.into_inner()));
-        let settle = shared.as_deref_mut().unwrap_or(&mut transient);
-        settle.store(content(), Instant::now());
-        settle.frame(&last, Instant::now());
+        let mut steps = 0;
+        let mut pause = Duration::from_millis(1);
+        let mut rechecked = Instant::now();
         loop {
-            let now = Instant::now();
-            if matched && now >= settle.due() {
-                settle.settled();
-                let (rows, cols) = self.parser.lock().unwrap().screen().size();
-                screens::shown(&last, (cols, rows), settled, self.mouse_used);
-                return Ok(last);
-            }
-            if now >= deadline {
-                let why = if matched {
-                    "never settled"
-                } else {
-                    "timed out"
+            let screen = self
+                .exact(steps)
+                .map_err(|error| format!("{description}: {error}"))?;
+            if matches(&screen) && !leaving(&screen) {
+                // A late reader must see the same screen as an early one.
+                let screen = match late().filter(|_| !self.demo) {
+                    Some(delay) => {
+                        thread::sleep(delay);
+                        let later = self.exact(1)?;
+                        if !(matches(&later) && !leaving(&later)) {
+                            return Err(format!(
+                                "{description}: matched, then stopped matching\nFirst:\n{screen}\nLater:\n{later}"
+                            )
+                            .into());
+                        }
+                        later
+                    }
+                    None => screen,
                 };
-                return Err(format!("{description}: {why}\nLast screen:\n{last}").into());
+                let (rows, cols) = self.parser.lock().unwrap().screen().size();
+                screens::shown(&screen, (cols, rows), settled, self.mouse_used);
+                return Ok(screen);
             }
-            match self.frames.recv_timeout(settle::QUIET) {
-                Ok(frame) => {
-                    last = frame;
-                    matched = accepted(&last);
-                    settle.frame(&last, Instant::now());
-                }
-                Err(mpsc::RecvTimeoutError::Timeout) => {}
-                Err(error) => {
-                    return Err(format!("{description}: {error}\nLast screen:\n{last}").into());
-                }
+            if Instant::now() >= deadline {
+                return Err(format!("{description}: timed out\nLast screen:\n{screen}").into());
             }
-            settle.store(content(), Instant::now());
+            if self.demo {
+                // The next request lets one simulated step pass.
+                steps = 1;
+                continue;
+            }
+            // What is awaited comes from another process. A recheck of what the store does
+            // not hold starts processes of its own, so ask for one only now and then: that
+            // sets how soon such a change shows, never whether it does.
+            thread::sleep(pause);
+            pause = (pause * 2).min(Duration::from_millis(50));
+            steps = u32::from(rechecked.elapsed() >= RECHECK);
+            if steps > 0 {
+                rechecked = Instant::now();
+            }
         }
     }
 
+    /// Waits for something outside the screen that the UI brings about as it goes on, such
+    /// as a process it starts: the UI takes a step before each probe.
+    pub fn until<T>(&self, what: &str, mut probe: impl FnMut() -> Result<Option<T>>) -> Result<T> {
+        eventually(what, || {
+            self.exact(1)?;
+            probe()
+        })
+    }
+
     pub fn resize(&self, cols: u16, rows: u16) -> Result {
-        while self.frames.try_recv().is_ok() {}
         self.parser
             .lock()
             .unwrap()
             .screen_mut()
             .set_size(rows, cols);
-        let erased = self.erased.load(Ordering::SeqCst);
         self.master.resize(size(cols, rows))?;
-        // Resizing the parser only crops its old contents, and a frame drawn before the
-        // resize may still arrive. Wait for the redraw at the new size, the frame that erases
-        // the screen, before a caller can match a stale screen or click during its replacement.
-        while self.erased.load(Ordering::SeqCst) == erased {
-            self.frames.recv_timeout(PATIENCE)?;
-        }
-        Ok(())
+        // Resizing the parser only crops its old contents. The UI's answer is its redraw at
+        // the new size, so no caller can match a stale screen or click during its replacement.
+        self.exact(0).map(drop)
     }
 
     pub fn finish(&mut self) -> Result {
-        self.store.take();
         let status = self.exit.recv_timeout(PATIENCE)??;
         self.exited = true;
         assert!(status.success(), "exit status: {status:?}");
@@ -922,10 +1083,19 @@ impl Terminal {
         Ok(())
     }
 
+    /// Ends the UI whether or not it has already ended by itself: a process that exited
+    /// before the signal makes the signal fail, and is as gone as one the signal ended.
     pub fn kill(&mut self) -> Result {
-        self.store.take();
-        self.killer.kill()?;
-        self.exit.recv_timeout(PATIENCE)??;
+        let signalled = self.killer.kill();
+        match self.exit.recv_timeout(PATIENCE) {
+            Ok(status) => {
+                status?;
+            }
+            Err(still_running) => {
+                signalled?;
+                return Err(still_running.into());
+            }
+        }
         self.exited = true;
         if let Some(reader) = self.reader.take() {
             reader.join().expect("terminal reader panicked");
@@ -936,7 +1106,6 @@ impl Terminal {
 
 impl Drop for Terminal {
     fn drop(&mut self) {
-        self.store.take();
         if !self.exited {
             let _ = self.killer.kill();
             let _ = self.exit.recv_timeout(PATIENCE);
@@ -1001,10 +1170,16 @@ fn copy_fixture(entries: &[std::path::PathBuf], to: &Path) -> Result {
 }
 
 impl FixtureSnapshot<'_> {
-    /// Call after closing all terminals and database handles from the previous branch.
+    /// Call after closing all terminals and database handles from the previous branch. The
+    /// state that branch left is replaced, so its instance observer is ended with it and not
+    /// waited for until it finds nothing left to watch.
     pub fn restore(&self) -> Result {
         let sandbox = self.sandbox;
-        sandbox.wait_for_children()?;
+        eventually("processes of the replaced fixture exit", || {
+            let using = processes_using(sandbox.path());
+            end_observers(&using);
+            Ok(using.is_empty().then_some(()))
+        })?;
         let observer_held = sandbox.lease.lock().unwrap().take().is_some();
         for path in sandbox.fixture_entries()? {
             if path.symlink_metadata()?.is_dir() {
@@ -1120,14 +1295,7 @@ impl Sandbox {
         let stray = eventually("processes left by the test exit", || {
             let stray = processes_using(scratch.path());
             // The last CLI process may still be handing off its detached observer.
-            for (pid, command) in &stray {
-                if command.trim_end().ends_with(" __observer") {
-                    let _ = nix::sys::signal::kill(
-                        nix::unistd::Pid::from_raw(*pid),
-                        nix::sys::signal::Signal::SIGTERM,
-                    );
-                }
-            }
+            end_observers(&stray);
             Ok(stray.is_empty().then_some(()))
         });
         let result = if stray.is_err() {
@@ -1159,6 +1327,18 @@ impl Drop for Sandbox {
             } else {
                 panic!("{error}");
             }
+        }
+    }
+}
+
+/// Tells the instance observers among `processes` to stop.
+fn end_observers(processes: &[(i32, String)]) {
+    for (pid, command) in processes {
+        if command.trim_end().ends_with(" __observer") {
+            let _ = nix::sys::signal::kill(
+                nix::unistd::Pid::from_raw(*pid),
+                nix::sys::signal::Signal::SIGTERM,
+            );
         }
     }
 }

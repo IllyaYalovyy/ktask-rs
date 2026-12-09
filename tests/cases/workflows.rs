@@ -788,7 +788,6 @@ fn keyboard_execution_retry_pause_resume_stop_human_question_and_completion() ->
     key(&mut t, "x", "#1: Cancel is not available for a failed task")?;
     key(&mut t, "r", " : ▶ #1 ")?;
     pause(&mut t, "p")?;
-    std::thread::sleep(std::time::Duration::from_millis(600));
     key(&mut t, "?", "Keyboard help")?;
     t.send("\x1b")?;
     closed(&t, "Keyboard help", " : ‖ #1 ")?;

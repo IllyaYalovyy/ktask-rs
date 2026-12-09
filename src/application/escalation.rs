@@ -214,7 +214,11 @@ impl Service {
                 planner.name
             ],
         )?;
-        tx.execute("UPDATE tasks SET lifecycle='ready' WHERE id=?1", [task])?;
+        // The planner wrote it, so it is already reviewed.
+        tx.execute(
+            "UPDATE tasks SET lifecycle='ready',planner_review=0 WHERE id=?1",
+            [task],
+        )?;
         discussion::append(
             &tx,
             task,
@@ -330,6 +334,8 @@ pub(super) fn ask(
             latest + 1
         }
     };
+    // The draft now waits for the owner's reply, not for a review.
+    tx.execute("UPDATE tasks SET planner_review=0 WHERE id=?1", [task])?;
     let question = escalation.line();
     require(!question.is_empty(), "A question for the owner is empty")?;
     let concern = clipped(escalation.concern.trim(), CONCERN_CHARS);

@@ -1,4 +1,7 @@
-use crate::application::{queue_review::Review, visible_controls};
+use crate::application::{
+    queue_review::{Decision, Review},
+    visible_controls,
+};
 use std::fmt::Write;
 
 pub(crate) const STALE: &str =
@@ -20,18 +23,27 @@ pub(crate) fn review(review: &Review) -> String {
     );
     if review.stale {
         writeln!(text, "\n{STALE}").unwrap();
-        if !review.proposal.draft_decisions.is_empty() {
-            writeln!(text, "Drafts were left unchanged.").unwrap();
+        if !review.proposal.outcomes.is_empty() {
+            writeln!(text, "Tasks were left unchanged.").unwrap();
         }
     }
-    for draft in &review.prepared_drafts {
+    // What stayed as it was needs one line; each task's reason is in its details.
+    let (kept, changed): (Vec<_>, Vec<_>) = review
+        .outcomes
+        .iter()
+        .partition(|reviewed| reviewed.outcome.decision == Decision::Keep);
+    if !kept.is_empty() {
+        let ids: Vec<_> = kept.iter().map(|reviewed| reviewed.task_id).collect();
+        writeln!(text, "\nKept as before · {}", task_ids(&ids, ", ")).unwrap();
+    }
+    for reviewed in changed {
         writeln!(
             text,
             "\n#{} revision {} · {}\n{}",
-            draft.task_id,
-            draft.revision,
-            draft.preparation.label(),
-            draft.preparation.reason,
+            reviewed.task_id,
+            reviewed.revision,
+            reviewed.outcome.label(),
+            reviewed.outcome.reason,
         )
         .unwrap();
     }

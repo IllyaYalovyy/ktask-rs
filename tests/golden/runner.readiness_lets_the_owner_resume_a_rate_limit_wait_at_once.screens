@@ -4,7 +4,7 @@
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Waiting for provider reset · <t> · attempt 1 of 3                                                                     │
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
-│Why: Codex limit · Until <date> · continues automatically                                                             │
+│Why: Codex limit · Until <date>99 <date> · continues automatically                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Current task attempt recorded                           ││Goal: Create result.txt containing verified               │
@@ -12,8 +12,8 @@
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                    ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
-│                    │Waiting for provider reset · Codex limit · Until <date> · continues         │                    │
-│                    │automatically                                                               │                    │
+│                    │Waiting for provider reset · Codex limit · Until <date>99 <date> ·          │                    │
+│                    │continues automatically                                                     │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │

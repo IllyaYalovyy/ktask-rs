@@ -170,6 +170,21 @@ fn wait_for(f: &Fixture, name: &str) -> Result {
     })
 }
 
+/// Waits until the turn of `role` that wrote `marker` is a stored running step, so that the
+/// Workflow rail shows it until the test releases the turn.
+fn turn_running(f: &Fixture, marker: &str, role: &str) -> Result {
+    wait_for(f, marker)?;
+    let db = f.db()?;
+    support::eventually(&format!("{role} step stored"), || {
+        let stored: i64 = db.connection().query_row(
+            "SELECT count(*) FROM attempt_steps WHERE role=?1 AND state='running'",
+            [role],
+            |row| row.get(0),
+        )?;
+        Ok((stored == 1).then_some(()))
+    })
+}
+
 fn current(f: &Fixture, expected: &str) -> Result<Value> {
     support::eventually(expected, || {
         let task = f.ok(&["current"])?;
@@ -283,6 +298,7 @@ fn current_explains_each_repair_and_keeps_it_after_resume() -> Result {
         s.contains("Queue empty-state and footer screens differ.") && !s.contains("Worker claim")
     })?;
     release(&f, "release-second")?;
+    turn_running(&f, "validation-started", "validation")?;
     stage_frame(&f, "REVIEW BLOCKER", |s, cols| {
         s.contains("Review · awaiting validation ·")
             && s.contains("export drops its last row.")

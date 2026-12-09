@@ -46,7 +46,7 @@ mod turn;
 mod worker_io;
 pub(crate) mod workspace;
 
-pub use backoff::wait_for_limit_reset;
+pub use backoff::{wait_for_limit_reset, wait_for_limit_reset_on};
 pub(crate) use log::rotate_log;
 pub use queue::{holds_own_work, run};
 pub(crate) use session::{TerminalLaunch, background_from_terminal, terminal_queue_start};
@@ -73,6 +73,22 @@ pub struct Options {
     /// This run finishes a Restart, already recorded as the owner's one action.
     pub restarted: bool,
     pub(crate) fixture_active_clock: bool,
+    /// A fixture holds runners back before they answer their launcher, so no startup wait
+    /// ends by time: a launcher waits for the answer however long that takes, and a failed
+    /// startup check is not tried again by itself.
+    pub(crate) fixture_startup_clock: bool,
+}
+
+/// Set for the Development instance by a test that holds a runner's startup.
+pub(crate) const FIXTURE_STARTUP_CLOCK: &str = "KTASK_TEST_STARTUP_CLOCK";
+
+impl Options {
+    /// Whether `instance` runs on a fixture's startup clock. Only the Development instance
+    /// honours the hook.
+    pub(crate) fn fixture_startup_clock(instance: crate::instance::Instance) -> bool {
+        instance == crate::instance::Instance::Development
+            && std::env::var(FIXTURE_STARTUP_CLOCK).as_deref() == Ok("1")
+    }
 }
 
 #[derive(serde::Serialize, serde::Deserialize)]

@@ -37,6 +37,9 @@ pub(super) fn bounded<'a>(
         if retry == RETRIES || !retryable(&outcome) {
             return Ok(outcome);
         }
+        // The wait is counted from before its announcement: whoever reads the announcement
+        // sees a wait whose end is already fixed.
+        let backoff = Backoff::start(ctx, retry);
         service.note(
             run,
             &format!(
@@ -47,7 +50,7 @@ pub(super) fn bounded<'a>(
                 notice.retained,
             ),
         )?;
-        if let Some(outcome) = operational_backoff(service, run, ctx, retry)? {
+        if let Some(outcome) = backoff.wait(service, run, ctx)? {
             return Ok(outcome);
         }
         retry += 1;
@@ -62,26 +65,60 @@ pub(super) fn operational_backoff(
     ctx: &Context<'_>,
     retry: u32,
 ) -> Result<Option<Outcome>> {
-    let delay = Duration::from_secs(1 << retry);
-    let until = Instant::now() + delay;
-    let fixture_until = ctx.fixture_ms().map(|now| now + delay.as_millis() as i64);
-    loop {
-        if ctx.interrupted(service, run)? {
-            ctx.persist_active_time(service, run)?;
-            return Ok(Some(Outcome::Paused));
+    Backoff::start(ctx, retry).wait(service, run, ctx)
+}
+
+/// Announces `notice`, then waits like [`operational_backoff`]. The wait is counted from
+/// before its announcement, as in [`bounded`].
+pub(super) fn announced_backoff(
+    service: &Service,
+    run: &Run,
+    ctx: &Context<'_>,
+    retry: u32,
+    notice: &str,
+) -> Result<Option<Outcome>> {
+    let backoff = Backoff::start(ctx, retry);
+    service.note(run, notice)?;
+    backoff.wait(service, run, ctx)
+}
+
+/// A wait of 2^`retry` seconds of active time, counted from its start.
+struct Backoff {
+    until: Instant,
+    /// The end on the attempt's fixture clock, when the attempt has one.
+    fixture_until: Option<i64>,
+}
+
+impl Backoff {
+    fn start(ctx: &Context<'_>, retry: u32) -> Self {
+        let delay = Duration::from_secs(1 << retry);
+        Self {
+            until: Instant::now() + delay,
+            fixture_until: ctx.fixture_ms().map(|now| now + delay.as_millis() as i64),
         }
-        if let Some(outcome) = ctx.deadline_outcome(run) {
-            ctx.persist_active_time(service, run)?;
-            return Ok(Some(outcome));
+    }
+
+    /// Some outcome when Pause, Stop or the time limit ended the wait first.
+    fn wait(self, service: &Service, run: &Run, ctx: &Context<'_>) -> Result<Option<Outcome>> {
+        loop {
+            if ctx.interrupted(service, run)? {
+                ctx.persist_active_time(service, run)?;
+                return Ok(Some(Outcome::Paused));
+            }
+            if let Some(outcome) = ctx.deadline_outcome(run) {
+                ctx.persist_active_time(service, run)?;
+                return Ok(Some(outcome));
+            }
+            let elapsed = self
+                .fixture_until
+                .and_then(|until| ctx.fixture_ms().map(|now| now >= until))
+                .unwrap_or_else(|| Instant::now() >= self.until);
+            if elapsed {
+                ctx.persist_active_time(service, run)?;
+                return Ok(None);
+            }
+            std::thread::sleep(Duration::from_millis(100));
         }
-        let elapsed = fixture_until
-            .and_then(|until| ctx.fixture_ms().map(|now| now >= until))
-            .unwrap_or_else(|| Instant::now() >= until);
-        if elapsed {
-            ctx.persist_active_time(service, run)?;
-            return Ok(None);
-        }
-        std::thread::sleep(Duration::from_millis(100));
     }
 }
 
@@ -97,6 +134,19 @@ pub fn wait_for_limit_reset(
     run: &Run,
     cursor: i64,
     stop: &AtomicBool,
+) -> Result<bool> {
+    wait_for_limit_reset_on(service, run, cursor, stop, now_ms, std::thread::sleep)
+}
+
+/// [`wait_for_limit_reset`] on a given clock: `now` reads it in milliseconds and `sleep`
+/// lets it pass. A test steps its own clock instead of waiting.
+pub fn wait_for_limit_reset_on(
+    service: &Service,
+    run: &Run,
+    cursor: i64,
+    stop: &AtomicBool,
+    now: impl Fn() -> i64,
+    mut sleep: impl FnMut(Duration),
 ) -> Result<bool> {
     service.note(run,"Automatic rate-limit backoff; Pause stops the scheduler without discarding the wait or session")?;
     loop {
@@ -114,11 +164,11 @@ pub fn wait_for_limit_reset(
         if task != run.task {
             return Ok(false);
         }
-        let remaining = resume_at_ms.map(|at| at.saturating_sub(now_ms()));
+        let remaining = resume_at_ms.map(|at| at.saturating_sub(now()));
         match remaining {
             Some(ms) if ms <= 0 => return Ok(true),
-            Some(ms) => std::thread::sleep(LIMIT_WAIT_POLL.min(Duration::from_millis(ms as u64))),
-            None => std::thread::sleep(LIMIT_WAIT_POLL),
+            Some(ms) => sleep(LIMIT_WAIT_POLL.min(Duration::from_millis(ms as u64))),
+            None => sleep(LIMIT_WAIT_POLL),
         }
     }
 }

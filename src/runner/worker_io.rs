@@ -53,6 +53,8 @@ pub(super) fn execute(
     if !ai {
         spec.time_limit_ms = timeout.map(i64::unsigned_abs);
     }
+    // Read before the worker starts: a fixture worker advances this clock itself.
+    let fixture_started_ms = ctx.fixture_ms();
     let mut worker = match Worker::spawn(&ctx.paths.executable, &spec) {
         Ok(worker) => worker,
         Err(error) => {
@@ -65,6 +67,7 @@ pub(super) fn execute(
     };
     let limit = Limit {
         started: Instant::now(),
+        fixture_started_ms,
         stage_ms: timeout.filter(|_| ai),
         accepts_dependencies,
         ai_step: ai.then_some(step.id),
@@ -196,6 +199,9 @@ fn with_evidence(
 /// The limits a running worker is held to, besides Pause and Stop.
 struct Limit {
     started: Instant,
+    /// The attempt's fixture clock when the worker started, where a development fixture
+    /// sets one: the stage then runs on that clock, as the attempt's active time does.
+    fixture_started_ms: Option<i64>,
     /// The stage limit of an AI turn.
     stage_ms: Option<i64>,
     accepts_dependencies: bool,
@@ -222,7 +228,7 @@ impl Limit {
         }
         if let Some(limit) = self
             .stage_ms
-            .filter(|&n| self.started.elapsed().as_millis() >= n as u128)
+            .filter(|&n| self.stage_elapsed_ms(ctx.fixture_ms()) >= n as u128)
         {
             return Ok(Some(Outcome::Failed(
                 "timeout",
@@ -234,6 +240,15 @@ impl Limit {
             )));
         }
         Ok(None)
+    }
+
+    /// How long the stage has run: on the fixture clock, now at `fixture_ms`, when the
+    /// stage started on one.
+    fn stage_elapsed_ms(&self, fixture_ms: Option<i64>) -> u128 {
+        match self.fixture_started_ms.zip(fixture_ms) {
+            Some((started, now)) => now.saturating_sub(started).max(0).unsigned_abs().into(),
+            None => self.started.elapsed().as_millis(),
+        }
     }
 }
 
@@ -394,4 +409,30 @@ fn store_rows(
     interrupted: impl FnMut(&Service) -> Result<Option<Outcome>>,
 ) -> Result<ControlFlow<Outcome>> {
     service.retry_storage_until(|service| service.output_rows(run, rows), interrupted)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_stage_that_started_on_a_fixture_clock_runs_on_it() {
+        let limit = |fixture_started_ms| Limit {
+            started: Instant::now(),
+            fixture_started_ms,
+            stage_ms: Some(8_000),
+            accepts_dependencies: false,
+            ai_step: None,
+        };
+        let stage = limit(Some(3_000));
+        assert_eq!(stage.stage_elapsed_ms(Some(3_000)), 0);
+        assert_eq!(stage.stage_elapsed_ms(Some(9_000)), 6_000);
+        // A clock set back is no negative time.
+        assert_eq!(stage.stage_elapsed_ms(Some(1_000)), 0);
+        // A stage that started on real time stays on it, whatever a fixture writes later.
+        assert_ne!(
+            limit(None).stage_elapsed_ms(Some(i64::MAX)),
+            i64::MAX.unsigned_abs().into()
+        );
+    }
 }

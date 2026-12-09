@@ -16,7 +16,18 @@ use crate::{
     storage::{Error, Result},
 };
 
-pub(super) const STARTUP_RECHECK_MS: i64 = 60_000;
+const STARTUP_RECHECK_MS: i64 = 60_000;
+/// How long a launcher waits for its detached runner to answer.
+const STARTUP_PATIENCE: Duration = Duration::from_secs(10);
+
+/// When a startup check that failed is tried again. A fixture's startup clock stands still.
+pub(super) fn startup_recheck_at(fixture_clock: bool) -> i64 {
+    if fixture_clock {
+        i64::MAX
+    } else {
+        now_ms() + STARTUP_RECHECK_MS
+    }
+}
 use std::{
     io::{BufRead, Write},
     os::unix::process::ExitStatusExt,
@@ -191,6 +202,7 @@ pub(super) fn background_observed(
     service: &mut Service,
     paths: &Paths,
     claim: &ObservedLaunch,
+    fixture_startup_clock: bool,
 ) -> Result<()> {
     launch_background(
         service,
@@ -198,6 +210,7 @@ pub(super) fn background_observed(
         &Options {
             continue_session: true,
             observed_launch: Some(claim.clone()),
+            fixture_startup_clock,
             ..Options::default()
         },
     )
@@ -243,12 +256,13 @@ fn check_run_environment(service: &mut Service) -> Result<()> {
 pub(super) fn retry_startup_check<T>(
     service: &Service,
     claim: Option<&ObservedLaunch>,
+    fixture_clock: bool,
     check: Result<T>,
 ) -> Result<T> {
     if check.is_err()
         && let Some(claim) = claim
     {
-        service.defer_observed_launch(claim, now_ms() + STARTUP_RECHECK_MS)?;
+        service.defer_observed_launch(claim, startup_recheck_at(fixture_clock))?;
     }
     check
 }
@@ -371,9 +385,32 @@ fn launch_background(service: &mut Service, paths: &Paths, options: &Options) ->
             })));
         }
     });
-    rx.recv_timeout(Duration::from_secs(10)).map_err(|_| {
+    let answer = if options.fixture_startup_clock {
+        rx.recv().ok()
+    } else {
+        rx.recv_timeout(STARTUP_PATIENCE).ok()
+    };
+    answer.ok_or_else(|| {
         Error::Conflict(
             "Runner startup still pending; inspect runner log before starting again".into(),
         )
     })?
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::instance::Instance;
+
+    #[test]
+    fn a_fixture_startup_clock_never_brings_a_recheck_due() {
+        assert_eq!(startup_recheck_at(true), i64::MAX);
+        assert!(startup_recheck_at(false) < i64::MAX);
+    }
+
+    #[test]
+    fn only_the_development_instance_has_a_fixture_startup_clock() {
+        // Whatever the environment says.
+        assert!(!Options::fixture_startup_clock(Instance::Production));
+    }
 }

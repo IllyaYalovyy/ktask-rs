@@ -864,8 +864,8 @@ A frame of a terminal that has received mouse input is refused with a keyboard l
 Before comparison the helper normalises only volatile tokens, by the named rules documented in
 `tests/support/normalise.rs`: temporary paths, scratch names, the checkout path, the version,
 dates and clock times, elapsed and waiting durations, the demo simulator's timed progress, the
-host's disk space, what a storage-budget pause measured, and generated hashes and operation
-IDs. Configured values stay as shown, and no line, frame or test is masked. A rule cannot make a screen that was taken too early stable:
+host's disk space, what a storage-budget pause measured, what the storage preview found
+allocated, and generated hashes and operation IDs. Configured values stay as shown, and no line, frame or test is masked. A rule cannot make a screen that was taken too early stable:
 wait for the state the screen has when the work behind it has settled, then record it.
 
 `make check` records the screens afresh and fails, with the differing lines, on a screen that

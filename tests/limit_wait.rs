@@ -6,17 +6,19 @@ mod support;
 
 use ktask_rs_mk3::application::execution::Run;
 use ktask_rs_mk3::application::{Definition, Kind, ModelConfig, Service, VersionedTask};
-use ktask_rs_mk3::runner::wait_for_limit_reset;
+use ktask_rs_mk3::runner::wait_for_limit_reset_on;
 use ktask_rs_mk3::storage::{Database, Result as StorageResult};
 use rusqlite::trace::{TraceEvent, TraceEventCodes};
+use std::cell::Cell;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, mpsc};
-use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use support::Result;
 
 /// The read measurement counts the whole process, so these tests take turns.
 static ONE_AT_A_TIME: Mutex<()> = Mutex::new(());
+/// The wait's clock starts here, in milliseconds, and passes only as the wait sleeps.
+const START_MS: i64 = 1_800_000_000_000;
 static STATEMENTS: AtomicUsize = AtomicUsize::new(0);
 
 fn count(event: TraceEvent<'_>) {
@@ -88,12 +90,11 @@ fn waiting(db: Database, root: &Path, resume_in_ms: u64) -> Result<(Service, Run
     }
     let run = last.expect("three attempts");
     service.rate_wait(&run, None)?;
-    let now = SystemTime::now().duration_since(UNIX_EPOCH)?.as_millis() as u64;
     Database::open_in(&root.join("state"))?
         .connection()
         .execute(
             "UPDATE attempts SET resume_at_ms = ?2 WHERE id = ?1",
-            rusqlite::params![run.attempt, (now + resume_in_ms) as i64],
+            rusqlite::params![run.attempt, START_MS + resume_in_ms as i64],
         )?;
     Ok((service, run))
 }
@@ -121,19 +122,24 @@ fn rate_limit_wait_reads_a_few_small_rows_instead_of_reloading_the_task() -> Res
     assert!(reload > 1_000_000, "one reload read only {reload} bytes");
 
     let (queries, read) = (STATEMENTS.load(Ordering::Relaxed), bytes_read());
-    let started = Instant::now();
-    assert!(wait_for_limit_reset(
+    let clock = Cell::new(START_MS);
+    assert!(wait_for_limit_reset_on(
         &service,
         &run,
         cursor,
-        &AtomicBool::new(false)
+        &AtomicBool::new(false),
+        || clock.get(),
+        |delay| clock.set(clock.get() + delay.as_millis() as i64),
     )?);
-    let elapsed = started.elapsed();
     let (queries, read) = (
         STATEMENTS.load(Ordering::Relaxed) - queries,
         bytes_read() - read,
     );
-    assert!(elapsed >= Duration::from_secs(4), "{elapsed:?}");
+    assert_eq!(
+        clock.get(),
+        START_MS + 5_000,
+        "the wait lasts until the reset"
+    );
     // The notice (about ten statements), then a cursor read and a task read per half second.
     // That task read includes one page to pass over tasks that asked the owner.
     assert!(queries <= 40, "{queries} queries");
@@ -195,7 +201,15 @@ fn interrupted_by(
         }),
     )?;
     let service = Service::open(db, &root, None)?;
-    let resumed = wait_for_limit_reset(&service, &run, cursor, &stop)?;
+    let clock = Cell::new(START_MS);
+    let resumed = wait_for_limit_reset_on(
+        &service,
+        &run,
+        cursor,
+        &stop,
+        || clock.get(),
+        |delay| clock.set(clock.get() + delay.as_millis() as i64),
+    )?;
     issued
         .try_recv()
         .expect("the wait must poll before the control is issued")?;

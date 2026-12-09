@@ -808,7 +808,7 @@ pub(super) fn command(
             reason,
         } => {
             let (_, target) = target(service, input)?;
-            let saved = crate::runner::control::stop(service, paths, target, reason)?;
+            let saved = crate::runner::control::stop(service, target, reason)?;
             saved_receipt(service, "stopped", target.id, saved.stash)
         }
         Command::StopAfter {

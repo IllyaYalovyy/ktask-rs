@@ -5,7 +5,7 @@
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 1 / 4 · Ready ─────────────────────────────────────────────╮
 ╭ Reviewing queue ───────────────────────────────────────────────────╮
-│The planning model is reviewing this project's execution order.     │
+│Reviewing 4 tasks with the planning model.                          │
 │Cancel stops the request.                                           │
 │                                                                    │
 │                                                                    │
@@ -56,11 +56,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │Queue changed since this snapshot. Review again before using the    │
 │recommendations.                                                    │
+│Tasks were left unchanged.                                          │
 │                                                                    │
 │#1, #4 · Both tasks request the same CSV export. Their acceptance   │
 │criteria also check the same schema columns.                        │
 │Recommendation · Keep the export in #1. Ask the owner whether #4    │
-│covers any distinct consumer before removing the duplicate.         │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │
@@ -77,13 +77,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │Three changes would make this queue executable.                     │
 │                                                                    │
+│Kept as before · #1, #2, #4                                         │
+│                                                                    │
+│#3 revision 2 · Returned to draft                                   │
+│Only the owner can say which reports matter.                        │
+│                                                                    │
 │#1, #4 · Both tasks request the same CSV export. Their acceptance   │
 │criteria also check the same schema columns.                        │
-│Recommendation · Keep the export in #1. Ask the owner whether #4    │
-│covers any distinct consumer before removing the duplicate.         │
-│                                                                    │
-│#3 · Better reports is not measurable. The goal and its acceptance  │
-│check leave the intended change open.                               │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │
@@ -170,7 +170,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #3   Pending  Improve reports                                    codex/execution││                                  │
 │  #4   Pending  Export as CSV                                      codex/execution││Goal: Export the report using the │
 │                    ╭ Reviewing queue ───────────────────────────────────────────────────────────╮from task #2        │
-│                    │The planning model is reviewing this project's execution order.             │                    │
+│                    │Reviewing 4 tasks with the planning model.                                  │                    │
 │                    │Cancel stops the request.                                                   │orted CSV has every │
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
@@ -232,20 +232,20 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #3   Pending  Impr│                                                                            │                    │
 │  #4   Pending  Expo│Queue changed since this snapshot. Review again before using the            │he report using the │
 │                    │recommendations.                                                            │from task #2        │
-│                    │                                                                            │                    │
-│                    │#1, #4 · Both tasks request the same CSV export. Their acceptance criteria  │orted CSV has every │
+│                    │Tasks were left unchanged.                                                  │                    │
+│                    │                                                                            │orted CSV has every │
+│                    │#1, #4 · Both tasks request the same CSV export. Their acceptance criteria  │                    │
 │                    │also check the same schema columns.                                         │                    │
-│                    │Recommendation · Keep the export in #1. Ask the owner whether #4 covers any │                    │
-│                    │distinct consumer before removing the duplicate.                            │none yet            │
-│                    │                                                                            │                    │
-│                    │#3 · Better reports is not measurable. The goal and its acceptance check    │ex/execution / none │
+│                    │Recommendation · Keep the export in #1. Ask the owner whether #4 covers any │none yet            │
+│                    │distinct consumer before removing the duplicate.                            │                    │
+│                    │                                                                            │ex/execution / none │
+│                    │#3 · Better reports is not measurable. The goal and its acceptance check    │                    │
 │                    │leave the intended change open.                                             │                    │
 │                    │Recommendation · Name one report behavior to change and specify an          │                    │
 │                    │observable result the owner can verify.                                     │                    │
 │                    │                                                                            │                    │
 │                    │#1, #2 · The export depends on the later schema. Task #1 names task #2 as   │                    │
 │                    │the source of its CSV columns.                                              │                    │
-│                    │Recommendation · Define the schema before the export so the column names    │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
@@ -261,22 +261,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› #1   Pending  Expo│                                                                            │                    │
 │  #2   Pending  Defi│Three changes would make this queue executable.                             │I                   │
 │  #3   Draft    Rev │                                                                            │                    │
-│  #4   Pending  Expo│#1, #4 · Both tasks request the same CSV export. Their acceptance criteria  │he report using the │
-│                    │also check the same schema columns.                                         │from task #2        │
+│  #4   Pending  Expo│Kept as before · #1, #2, #4                                                 │he report using the │
+│                    │                                                                            │from task #2        │
+│                    │#3 revision 2 · Returned to draft                                           │                    │
+│                    │Only the owner can say which reports matter.                                │orted CSV has every │
+│                    │                                                                            │                    │
+│                    │#1, #4 · Both tasks request the same CSV export. Their acceptance criteria  │                    │
+│                    │also check the same schema columns.                                         │none yet            │
 │                    │Recommendation · Keep the export in #1. Ask the owner whether #4 covers any │                    │
-│                    │distinct consumer before removing the duplicate.                            │orted CSV has every │
+│                    │distinct consumer before removing the duplicate.                            │ex/execution / none │
 │                    │                                                                            │                    │
 │                    │#3 · Better reports is not measurable. The goal and its acceptance check    │                    │
-│                    │leave the intended change open.                                             │none yet            │
+│                    │leave the intended change open.                                             │                    │
 │                    │Recommendation · Name one report behavior to change and specify an          │                    │
-│                    │observable result the owner can verify.                                     │ex/execution / none │
+│                    │observable result the owner can verify.                                     │                    │
 │                    │                                                                            │                    │
 │                    │#1, #2 · The export depends on the later schema. Task #1 names task #2 as   │                    │
-│                    │the source of its CSV columns.                                              │                    │
-│                    │Recommendation · Define the schema before the export so the column names    │                    │
-│                    │and order are known when work begins.                                       │                    │
-│                    │                                                                            │                    │
-│                    │Proposed order · #2 → #1 → #3 → #4                                          │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯

@@ -13,6 +13,7 @@ use std::{
         unix::fs::{MetadataExt, OpenOptionsExt},
     },
     path::Path,
+    sync::atomic::{AtomicU64, Ordering},
     time::Duration,
 };
 
@@ -84,6 +85,24 @@ pub type Result<T> = std::result::Result<T, Error>;
 /// one database file and commits are flushed to disk, so under many projects' output a writer
 /// can queue for seconds; it waits rather than failing its attempt.
 pub const BUSY_TIMEOUT: Duration = Duration::from_secs(30);
+
+/// The wait a fixture set in place of [`BUSY_TIMEOUT`], in milliseconds; 0 when none did.
+static FIXTURE_BUSY_TIMEOUT_MS: AtomicU64 = AtomicU64::new(0);
+
+/// Has every connection this process opens from now on wait only `wait` for another's
+/// write, for an integration fixture that holds the store locked. Only a process of the
+/// Development instance calls it. It changes how soon a wait gives up, never what is stored.
+pub(crate) fn set_fixture_busy_timeout(wait: Duration) {
+    let wait = u64::try_from(wait.as_millis()).unwrap_or(u64::MAX).max(1);
+    FIXTURE_BUSY_TIMEOUT_MS.store(wait, Ordering::Relaxed);
+}
+
+fn busy_timeout() -> Duration {
+    match FIXTURE_BUSY_TIMEOUT_MS.load(Ordering::Relaxed) {
+        0 => BUSY_TIMEOUT,
+        wait => Duration::from_millis(wait),
+    }
+}
 
 /// An empty instance held in memory, for reading what a first command would find without
 /// creating storage.
@@ -206,7 +225,7 @@ impl Database {
     }
 
     fn configure(mut connection: Connection, state_dir: fs::File) -> Result<Self> {
-        connection.busy_timeout(BUSY_TIMEOUT)?;
+        connection.busy_timeout(busy_timeout())?;
         // The TUI's refresh alone reuses more statements than the default cache of 16 holds.
         connection.set_prepared_statement_cache_capacity(64);
         connection.pragma_update(None, "foreign_keys", true)?;

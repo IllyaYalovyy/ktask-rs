@@ -1112,7 +1112,7 @@ fn read_revisions(
         })?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     for revision in &mut revisions {
-        revision.preparation = super::queue_review::Preparation::read(db, task, revision.number)?;
+        revision.preparation = super::queue_review::Outcome::read(db, task, revision.number)?;
         revision.reversal = super::reversal::Record::read(db, task, revision.number)?;
         let pin = categories::pinned(db, task, revision.number, revision.definition.kind)?;
         revision.definition.category = pin.as_ref().map(|c| c.name.clone());

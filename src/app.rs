@@ -290,7 +290,7 @@ pub struct Screen {
     pub view: View,
     pub previous: View,
     pub queue: Vec<Task>,
-    pub(crate) draft_preparation: Option<String>,
+    pub(crate) planner_review: Option<String>,
     pub history: Vec<Task>,
     pub queue_catalog: Catalog,
     pub history_catalog: Catalog,
@@ -331,6 +331,12 @@ pub struct Screen {
     pub(crate) workflow_config: crate::application::workflow::Config,
     pub quit: bool,
     pub last_tick: Instant,
+    /// Test synchronisation (`crate::sync`): the simulated steps still to take. Simulated
+    /// time then passes only on request; None lets it pass with the clock.
+    pub(crate) simulated_steps: Option<u32>,
+    /// Test synchronisation: whether the request waits for the background work this screen
+    /// started itself, such as the ops brief of a new message.
+    pub(crate) await_background: bool,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -420,7 +426,7 @@ impl Screen {
             view: View::Current,
             previous: View::Current,
             queue: Vec::new(),
-            draft_preparation: None,
+            planner_review: None,
             history: Vec::new(),
             queue_catalog: Catalog::default(),
             history_catalog: Catalog::default(),
@@ -460,6 +466,8 @@ impl Screen {
             workflow_config: Default::default(),
             quit: false,
             last_tick: Instant::now(),
+            simulated_steps: crate::sync::enabled().then_some(0),
+            await_background: false,
         }
     }
     /// The first unfinished task in execution order. A task that asked the owner is passed
@@ -1336,9 +1344,23 @@ impl App {
             _ => {}
         }
     }
+    /// Test synchronisation (`crate::sync`): reads now what the screens read on a timer and
+    /// lets `time` pass.
+    pub(crate) fn synchronise(&mut self, time: crate::sync::Time) {
+        self.screen.simulated_steps = Some(time.steps);
+        self.screen.await_background = time.inspected;
+        self.backend.synchronise(&mut self.screen);
+        self.synchronise_projects(time);
+        self.close_stale_menu();
+    }
+
     pub fn tick(&mut self) -> bool {
         let changed = self.backend.tick(&mut self.screen);
         let projects = self.tick_projects();
+        self.close_stale_menu() || projects || changed
+    }
+
+    fn close_stale_menu(&mut self) -> bool {
         // A background refresh can replace the target of an open menu item.
         if self
             .action_menu
@@ -1348,6 +1370,6 @@ impl App {
             self.action_menu = None;
             return true;
         }
-        projects || changed
+        false
     }
 }

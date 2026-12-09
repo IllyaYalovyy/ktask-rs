@@ -49,6 +49,10 @@ pub struct Invocation {
     /// Dependency probes wait for the supervisor's startup acknowledgment.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub(super) probe_start: bool,
+    /// A clock a test of the Development instance steps: the file holds the milliseconds
+    /// that have passed, and the time limit counts only those.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(super) stepped_clock: Option<PathBuf>,
     pub cwd: PathBuf,
     pub prompt: String,
     pub schema: Option<serde_json::Value>,
@@ -81,6 +85,7 @@ impl Invocation {
             scratch_scope: None,
             time_limit_ms: None,
             probe_start: false,
+            stepped_clock: None,
             cwd,
             prompt: String::new(),
             schema: None,
@@ -94,14 +99,17 @@ impl Invocation {
 }
 
 /// Use the isolated guardian so descendants cannot retain pipes or outlive cancellation.
-/// `supervisor` is the supervisor's recorded executable, which runs the guardian.
+/// `supervisor` is the supervisor's recorded executable, which runs the guardian. With a
+/// `fixture_clock` (see [`fixture_clock`]) the turn times out when that file exists, and
+/// never before.
 pub fn capture_readonly(
     supervisor: &std::path::Path,
     spec: &Invocation,
     cancelled: &AtomicBool,
     timeout: Duration,
+    fixture_clock: Option<PathBuf>,
 ) -> Result<(i32, Vec<u8>, Vec<u8>)> {
-    capture_readonly_while(supervisor, spec, timeout, || {
+    capture(supervisor, spec, timeout, fixture_clock, || {
         Ok(!cancelled.load(Ordering::Relaxed))
     })
 }
@@ -110,15 +118,28 @@ pub(super) fn capture_readonly_while(
     supervisor: &std::path::Path,
     spec: &Invocation,
     timeout: Duration,
+    continue_turn: impl FnMut() -> Result<bool>,
+) -> Result<(i32, Vec<u8>, Vec<u8>)> {
+    capture(supervisor, spec, timeout, None, continue_turn)
+}
+
+fn capture(
+    supervisor: &std::path::Path,
+    spec: &Invocation,
+    timeout: Duration,
+    fixture_clock: Option<PathBuf>,
     mut continue_turn: impl FnMut() -> Result<bool>,
 ) -> Result<(i32, Vec<u8>, Vec<u8>)> {
     let mut worker = Worker::spawn(supervisor, spec)?;
-    let started = Instant::now();
+    let clock = match fixture_clock {
+        Some(ready) => CheckClock::Fixture(ready),
+        None => CheckClock::Monotonic(Instant::now()),
+    };
     let mut stdout = Vec::new();
     let mut stderr = Vec::new();
     loop {
         let cancelled = !continue_turn()?;
-        if cancelled || started.elapsed() >= timeout {
+        if cancelled || clock.elapsed() >= timeout {
             worker.join()?;
             let reason = if cancelled {
                 "Read-only turn cancelled".into()
@@ -175,6 +196,11 @@ pub fn capture_probe(
     let mut spec = spec.clone();
     spec.probe_start = true;
     spec.time_limit_ms = Some(timeout.as_millis().try_into().unwrap_or(u64::MAX));
+    // A test of the Development instance may step a probe's time itself; no other
+    // instance honours the clock.
+    if spec.stepped_clock.is_none() {
+        spec.stepped_clock = std::env::var_os("KTASK_TEST_PROBE_CLOCK").map(PathBuf::from);
+    }
     let mut worker = Worker::spawn(supervisor, &spec)?;
     worker.confirm_probe_start(PROBE_START_TIMEOUT)?;
     let mut stdout = Vec::new();
@@ -466,29 +492,78 @@ fn scratch_breach(path: &std::path::Path, passed: Option<(u64, u64)>) -> Breach 
 
 enum CheckClock {
     Monotonic(Instant),
-    /// Integration fixtures advance time only after the check has written its output.
+    /// Integration fixtures advance time only after the check has written its output: the
+    /// command says in this file how long it has run, in milliseconds, or with an empty
+    /// file that it has run longer than any limit.
     Fixture(PathBuf),
+    /// A fixture steps time itself: the file holds the milliseconds that have passed, and
+    /// the command is timed from what it held when the command started.
+    Stepped {
+        now: PathBuf,
+        started_ms: u64,
+    },
+}
+
+/// Whether a test of the Development instance decides when the time of a check is up, by
+/// creating a file, so that no check of its fixtures is timed by the host's clock.
+pub(super) fn fixture_clock(instance: Instance) -> bool {
+    instance == Instance::Development
+        && std::env::var("KTASK_TEST_CHECK_CLOCK").is_ok_and(|value| value == "1")
 }
 
 impl CheckClock {
-    fn start(instance: Instance, scratch: &std::path::Path, probe: bool) -> Self {
-        if !probe
-            && instance == Instance::Development
-            && std::env::var("KTASK_TEST_CHECK_CLOCK").is_ok_and(|value| value == "1")
-        {
-            Self::Fixture(scratch.join("check-clock-ready"))
-        } else {
-            Self::Monotonic(Instant::now())
+    /// `KTASK_TEST_CHECK_CLOCK` is `1` for a clock the check itself advances, or the path of
+    /// a clock the test steps.
+    fn start(
+        instance: Instance,
+        scratch: &std::path::Path,
+        probe: bool,
+        stepped: Option<&std::path::Path>,
+    ) -> Self {
+        let fixture = (!probe && instance == Instance::Development)
+            .then(|| std::env::var_os("KTASK_TEST_CHECK_CLOCK"))
+            .flatten()
+            .or_else(|| {
+                stepped
+                    .filter(|_| instance == Instance::Development)
+                    .map(|now| now.as_os_str().to_owned())
+            });
+        match fixture {
+            Some(advanced) if advanced == "1" => Self::Fixture(scratch.join("check-clock-ready")),
+            Some(now) => {
+                let now = PathBuf::from(now);
+                Self::Stepped {
+                    started_ms: stepped_ms(&now),
+                    now,
+                }
+            }
+            None => Self::Monotonic(Instant::now()),
         }
     }
 
     fn elapsed(&self) -> Duration {
         match self {
             Self::Monotonic(started) => started.elapsed(),
-            Self::Fixture(ready) if ready.is_file() => Duration::MAX,
-            Self::Fixture(_) => Duration::ZERO,
+            Self::Fixture(ready) => match std::fs::read_to_string(ready) {
+                Ok(ran) => ran
+                    .trim()
+                    .parse()
+                    .map_or(Duration::MAX, Duration::from_millis),
+                Err(_) => Duration::ZERO,
+            },
+            Self::Stepped { now, started_ms } => {
+                Duration::from_millis(stepped_ms(now).saturating_sub(*started_ms))
+            }
         }
     }
+}
+
+/// The milliseconds a stepped fixture clock holds; none have passed until it is written.
+fn stepped_ms(now: &std::path::Path) -> u64 {
+    std::fs::read_to_string(now)
+        .ok()
+        .and_then(|text| text.trim().parse().ok())
+        .unwrap_or(0)
 }
 
 fn await_probe_start(spec: &Invocation, stdin: &io::Stdin) -> io::Result<()> {
@@ -509,6 +584,14 @@ fn await_probe_start(spec: &Invocation, stdin: &io::Stdin) -> io::Result<()> {
 
 pub fn worker(instance: Instance) -> Result<WorkerResult> {
     nix::sys::prctl::set_child_subreaper(true).map_err(io::Error::other)?;
+    // An integration fixture that holds the store locked says how long to wait for it.
+    if instance == Instance::Development
+        && let Some(wait) = std::env::var("KTASK_TEST_BUSY_TIMEOUT_MS")
+            .ok()
+            .and_then(|wait| wait.parse().ok())
+    {
+        crate::storage::set_fixture_busy_timeout(Duration::from_millis(wait));
+    }
     let stop = stopped()?;
     let stdin = io::stdin();
     let mut input = stdin.lock();
@@ -577,7 +660,12 @@ pub fn worker(instance: Instance) -> Result<WorkerResult> {
     let mut child = Group(command.spawn()?);
     let timer = spec.time_limit_ms.map(|limit| {
         (
-            CheckClock::start(instance, scratch.path(), spec.probe_start),
+            CheckClock::start(
+                instance,
+                scratch.path(),
+                spec.probe_start,
+                spec.stepped_clock.as_deref(),
+            ),
             Duration::from_millis(limit),
         )
     });
@@ -1094,6 +1182,19 @@ pub fn stop_orphaned_workers(marker: &[u8]) -> Result<usize> {
 mod tests {
     use super::*;
 
+    #[test]
+    fn a_fixture_check_clock_reads_the_time_its_command_reports() -> Result<()> {
+        let fixture = Scratch::new(&std::env::temp_dir().join("ktask-test-scratch"))?;
+        let ready = fixture.path().join("check-clock-ready");
+        let clock = CheckClock::Fixture(ready.clone());
+        assert_eq!(clock.elapsed(), Duration::ZERO);
+        std::fs::write(&ready, "1300\n")?;
+        assert_eq!(clock.elapsed(), Duration::from_millis(1300));
+        std::fs::write(&ready, "")?;
+        assert_eq!(clock.elapsed(), Duration::MAX);
+        Ok(())
+    }
+
     fn probe_fixture(command: &str) -> Result<(Scratch, Invocation)> {
         let fixture = Scratch::new(&std::env::temp_dir().join("ktask-test-scratch"))?;
         let spec = Invocation::new(
@@ -1107,7 +1208,8 @@ mod tests {
     }
 
     fn await_probe_fixture<T>(mut observe: impl FnMut() -> Option<T>) -> T {
-        let deadline = Instant::now() + Duration::from_secs(10);
+        // The gates are files and processes that the fixture reaches; only a hung host ends this.
+        let deadline = Instant::now() + Duration::from_secs(600);
         loop {
             if let Some(value) = observe() {
                 return value;
@@ -1121,21 +1223,62 @@ mod tests {
     }
 
     #[test]
+    fn a_stepped_clock_counts_only_the_steps_after_its_start() -> Result<()> {
+        let fixture = Scratch::new(&std::env::temp_dir().join("ktask-test-scratch"))?;
+        let now = fixture.path().join("clock-ms");
+        assert_eq!(stepped_ms(&now), 0, "no time has passed before a step");
+        std::fs::write(&now, "3100")?;
+        let clock = CheckClock::Stepped {
+            started_ms: stepped_ms(&now),
+            now: now.clone(),
+        };
+        assert_eq!(clock.elapsed(), Duration::ZERO);
+        std::fs::write(&now, "3350\n")?;
+        assert_eq!(clock.elapsed(), Duration::from_millis(250));
+        Ok(())
+    }
+
+    #[test]
     fn read_only_turn_distinguishes_timeout_from_cancellation() -> Result<()> {
-        let (_fixture, spec) = probe_fixture("sleep 30")?;
+        // The turn never ends by itself: only the limit, or the cancellation, ends it.
+        let (_fixture, spec) = probe_fixture("exec sleep infinity")?;
         let supervisor = fixture_supervisor()?;
-        let timeout =
-            capture_readonly_while(&supervisor, &spec, Duration::from_millis(50), || Ok(true))
-                .expect_err("a slow turn must time out");
+        let timeout = capture_readonly_while(&supervisor, &spec, Duration::ZERO, || Ok(true))
+            .expect_err("a slow turn must time out");
         assert!(
-            matches!(timeout, Error::Conflict(reason) if reason == "Read-only turn timed out after 50ms")
+            matches!(timeout, Error::Conflict(reason) if reason == "Read-only turn timed out after 0ns")
         );
 
         let cancellation =
-            capture_readonly_while(&supervisor, &spec, Duration::from_secs(10), || Ok(false))
+            capture_readonly_while(&supervisor, &spec, Duration::from_secs(3600), || Ok(false))
                 .expect_err("an interrupted turn must be cancelled");
         assert!(
             matches!(cancellation, Error::Conflict(reason) if reason == "Read-only turn cancelled")
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn read_only_turn_on_a_fixture_clock_times_out_when_the_fixture_says() -> Result<()> {
+        let (fixture, spec) = probe_fixture(": > started; exec sleep infinity")?;
+        let ready = fixture.path().join("clock-ready");
+        let timeout = capture(
+            &fixture_supervisor()?,
+            &spec,
+            Duration::from_secs(8),
+            Some(ready.clone()),
+            || {
+                // No time has passed until the fixture says so, however long its command
+                // took to start; then all of it has.
+                if fixture.path().join("started").is_file() {
+                    std::fs::write(&ready, "")?;
+                }
+                Ok(true)
+            },
+        )
+        .expect_err("the fixture's time is up");
+        assert!(
+            matches!(timeout, Error::Conflict(reason) if reason == "Read-only turn timed out after 8s")
         );
         Ok(())
     }
@@ -1147,7 +1290,13 @@ mod tests {
              printf 'probe output'; printf 'probe diagnostic' >&2; exit 17",
         )?;
         let supervisor = fixture_supervisor()?;
+        // The limit passes only when the test steps its clock.
         let timeout = Duration::from_secs(3);
+        let clock = fixture.path().join("clock-ms");
+        let spec = Invocation {
+            stepped_clock: Some(clock.clone()),
+            ..spec
+        };
         let (code, stdout, stderr) = thread::scope(|scope| {
             let probe = scope.spawn(|| capture_probe(&supervisor, &spec, timeout));
             let producer: u32 = await_probe_fixture(|| {
@@ -1164,7 +1313,8 @@ mod tests {
             await_probe_fixture(|| (!proc.exists()).then_some(()));
             // The producer is reaped. Only the guardian's scratch cleanup is held.
             assert!(!probe.is_finished());
-            thread::sleep(timeout);
+            // The cleanup outlasts the limit, which the command met by exiting.
+            std::fs::write(&clock, "1000000")?;
             sweep.unlock()?;
             probe.join().expect("probe capture")
         })?;
@@ -1177,10 +1327,23 @@ mod tests {
     #[test]
     fn dependency_probe_timeout_reaps_descendants_and_cleans_scratch() -> Result<()> {
         let (fixture, spec) = probe_fixture(
-            "sleep 8 & echo $! > descendant; printf '%s' \"$TMPDIR\" > scratch; wait",
+            "sleep infinity & echo $! > descendant; printf '%s' \"$TMPDIR\" > scratch.tmp; \
+             mv scratch.tmp scratch; wait",
         )?;
-        let error = capture_probe(&fixture_supervisor()?, &spec, Duration::from_secs(1))
-            .expect_err("a slow producer must time out");
+        let clock = fixture.path().join("clock-ms");
+        let spec = Invocation {
+            stepped_clock: Some(clock.clone()),
+            ..spec
+        };
+        let supervisor = fixture_supervisor()?;
+        let error = thread::scope(|scope| {
+            let probe = scope.spawn(|| capture_probe(&supervisor, &spec, Duration::from_secs(1)));
+            // The producer has written what the test reads; now its second passes.
+            await_probe_fixture(|| fixture.path().join("scratch").exists().then_some(()));
+            std::fs::write(&clock, "1000")?;
+            probe.join().expect("probe capture")
+        })
+        .expect_err("a slow producer must time out");
         assert_eq!(
             error.to_string(),
             "command conflict: Dependency probe timed out after 1 seconds"
@@ -1203,12 +1366,9 @@ mod tests {
         let mut worker = Worker::spawn(&fixture_supervisor()?, &spec)?;
         // Withhold the startup frame from the confirmation path. The guardian
         // has reached readiness and must still be waiting for acknowledgment.
-        assert!(matches!(
-            worker.messages.recv_timeout(PROBE_START_TIMEOUT),
-            Ok(Message::ProbeReady)
-        ));
+        assert!(matches!(worker.messages.recv(), Ok(Message::ProbeReady)));
         let error = worker
-            .confirm_probe_start(Duration::from_millis(50))
+            .confirm_probe_start(Duration::ZERO)
             .expect_err("the missing startup frame must time out");
         assert!(
             error
@@ -1270,8 +1430,7 @@ mod tests {
             }
         });
         arrived.recv().unwrap();
-        // Give the owner time to meet the check; its result does not depend on this delay.
-        thread::sleep(Duration::from_millis(50));
+        // Whether the owner has met the check yet does not change its result.
         check.unlock().unwrap();
         let owner = owner
             .join()

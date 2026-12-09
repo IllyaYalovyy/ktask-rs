@@ -624,12 +624,9 @@ fn every_lens_reviews_alone_and_one_repair_covers_all_of_them() -> Result {
     set(&f, "hold-repair", "")?;
     f.add("Reviewed through lenses")?;
     let mut runner = Running(f.process().args(["run"]).spawn()?);
+    // The repair turn is held and its step and session are stored: what Current shows stays.
     support::eventually("repair after the three lens verdicts", || {
-        Ok(f.scratch
-            .path()
-            .join("repair-started")
-            .exists()
-            .then_some(()))
+        turn_held(&f, "execution", "repair-started")
     })?;
     for (cols, rows) in [(70, 22), (120, 34)] {
         for mouse in [false, true] {
@@ -944,7 +941,8 @@ fn paused_lens_review_resumes_without_repeating_finished_lenses_in_real_terminal
     for mouse in [false, true] {
         let f = Fixture::new()?;
         f.provider("lens-flow")?;
-        // The first lens finds a polish note, the second is slow, so Pause lands between them.
+        // The first lens finds a polish note and the second never answers, so Pause lands
+        // between them: only Pause ends the second review.
         set(&f, "lens-minor-concurrency", "")?;
         set(&f, "lens-sleep-security", "")?;
         f.ok(&[
@@ -963,12 +961,8 @@ fn paused_lens_review_resumes_without_repeating_finished_lenses_in_real_terminal
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 34)?;
         t.screen("ready", |s| s.contains("r Run"))?;
         t.send("r")?;
-        support::eventually("security lens started", || {
-            Ok(f.scratch
-                .path()
-                .join("lens-started-security")
-                .exists()
-                .then_some(()))
+        t.until("security lens review held", || {
+            turn_held(&f, "review", "lens-started-security")
         })?;
         crate::support::record(
             "LENS REVIEW ACTIVE",
@@ -1009,9 +1003,12 @@ fn paused_lens_review_resumes_without_repeating_finished_lenses_in_real_terminal
         assert!(log.iter().all(|l| l.ends_with("resumed=")), "{log:?}");
 
         // Task details list each lens verdict and its findings.
-        t.screen("completed lens task", |s| s.contains("Queue complete."))?;
+        after_supervisor(&f, &t, "completed lens task", |s| {
+            s.contains("Queue complete.")
+        })?;
         t.send("q")?;
         t.finish()?;
+        fix_attempt_times(&f)?;
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 34)?;
         t.send("3")?;
         t.screen("History", |s| s.contains("Pause between lenses"))?;
@@ -1024,7 +1021,10 @@ fn paused_lens_review_resumes_without_repeating_finished_lenses_in_real_terminal
         } else {
             t.send("g")?;
         }
-        let retained = format!("× Review · interrupted · {}s", interrupted_ms / 1000);
+        let retained = format!(
+            "× Review · interrupted · {}",
+            ktask_rs_mk3::application::limits::elapsed(interrupted_ms)
+        );
         let path = t.screen("interrupted lens time survives resume and reopen", |s| {
             s.contains("Attempt workflow") && s.contains(&retained)
         })?;

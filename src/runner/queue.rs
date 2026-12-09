@@ -38,6 +38,7 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
     let workspace = session::retry_startup_check(
         service,
         options.observed_launch.as_ref(),
+        options.fixture_startup_clock,
         Workspace::for_run(service),
     );
     let workspace = session::notify_startup_busy(workspace, options.notify)?;
@@ -58,6 +59,7 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
         session::retry_startup_check(
             service,
             options.observed_launch.as_ref(),
+            options.fixture_startup_clock,
             workspace::git_identity(&workspace.root),
         )?;
     }
@@ -93,7 +95,6 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
     if options.observed_launch.is_none() {
         super::observer::ensure(paths);
     }
-    let mut draft_preparation = queue_review::Background::new(generation, stop.clone());
     let result = run_inner(
         service,
         paths,
@@ -104,7 +105,6 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
             stop: &stop,
             fixture_active_clock: options.fixture_active_clock,
         },
-        &mut draft_preparation,
     );
     if stop.load(Ordering::Relaxed) {
         service.disable_observer()?;
@@ -115,9 +115,6 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
     {
         super::ops::summarize(service, paths, current, Some(&error.to_string()), &stop);
         super::ops::tag_causes(service, paths, current, &stop);
-    }
-    if stop.load(Ordering::Relaxed) || session_paused(service)? {
-        draft_preparation.finish();
     }
     // The control is owned by this supervisor, not the terminal that requested it.
     control::finish_pending_with_workspace(service, &workspace)?;
@@ -153,7 +150,12 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
             Err(error) => note!("Transcript recovery deferred ({error})"),
         }
     }
-    draft_preparation.finish();
+    // What this run filed or revised, should the observer not be watching any more.
+    if !stop.load(Ordering::Relaxed)
+        && let Err(error) = queue_review::request(service, paths)
+    {
+        note!("Planner review could not be requested: {error}");
+    }
     result
 }
 
@@ -264,7 +266,6 @@ fn run_inner(
     paths: &Paths,
     options: &Options,
     launch: &attempt::Launch<'_>,
-    draft_preparation: &mut queue_review::Background,
 ) -> Result<String> {
     let workspace = launch.workspace;
     let stop = launch.stop;
@@ -319,9 +320,6 @@ fn run_inner(
             .then(|| Intervention::start(task.state()))
             .flatten();
         if let Some(stopped) = admit(service, &task, notified)? {
-            if !notified && task.state() == State::NeedsApproval {
-                draft_preparation.schedule(service, paths, workspace);
-            }
             return Ok(stopped);
         }
         if let Some(halt) = check_launch_capacity(service, stop, task.id)? {
@@ -365,6 +363,7 @@ fn run_inner(
         session::retry_startup_check(
             service,
             observed_opening,
+            options.fixture_startup_clock,
             configured_models(&task.definition().definition),
         )?;
         let repair = std::mem::take(&mut repairing)
@@ -381,6 +380,7 @@ fn run_inner(
             session::retry_startup_check(
                 service,
                 observed_opening,
+                options.fixture_startup_clock,
                 check_fresh_git(service, &workspace.root, &task),
             )?;
             if !workspace.clean()? {
@@ -394,6 +394,8 @@ fn run_inner(
         }
         let begun = match attempt::begin(service, workspace, &task, opening) {
             Ok(begun) => begun,
+            // The planner revised the task or returned it to draft as this run reached it.
+            Err(_) if changed(service, &task)? => continue,
             Err(error) => return completion_stop(service)?.ok_or(error),
         };
         expected = None;
@@ -415,7 +417,6 @@ fn run_inner(
         if between_tasks {
             // A reply that arrived while this task ran, or that the planner could not act on.
             act_on_replies(service, paths, stop);
-            draft_preparation.schedule(service, paths, workspace);
         }
         match result? {
             Then::Continue => {}
@@ -445,6 +446,12 @@ fn announce(
         detach_stdout();
     }
     Ok(())
+}
+
+fn changed(service: &mut Service, task: &Task) -> Result<bool> {
+    Ok(service
+        .task(task.id)?
+        .is_some_and(|now| now.version != task.version))
 }
 
 /// The planner acts on every reply, one it failed on before included. True when a task
@@ -488,6 +495,10 @@ pub(super) fn restore_owner_work(service: &mut Service, workspace: &Workspace) -
 fn open_session(service: &mut Service, options: &Options) -> Result<()> {
     if let Some(request) = &options.storage_resume {
         return service.resume_with_storage_budget(&request.pause, request.value);
+    }
+    if options.observed_launch.is_none() && !options.continue_session {
+        // The owner's Run asks again for the reviews that failed.
+        service.retry_planner_reviews()?;
     }
     if options.observed_launch.is_some() {
         // The observer reservation was adopted under the leases before preflight.
