@@ -1370,8 +1370,8 @@ mod fingerprint_tests {
         let project = tempfile::tempdir()?;
         let root = project.path();
         run(root, &["init", "-q"]);
-        run(root, &["config", "user.name", "Illya Yalovyy"]);
-        run(root, &["config", "user.email", "yalovoy@gmail.com"]);
+        run(root, &["config", "user.name", "Test"]);
+        run(root, &["config", "user.email", "test@example.com"]);
         std::fs::write(root.join("tracked.txt"), "baseline\n")?;
         run(root, &["add", "tracked.txt"]);
         run(root, &["commit", "-qm", "Create baseline"]);

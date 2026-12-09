@@ -268,8 +268,8 @@ mod tests {
         fs::create_dir(&recording).unwrap();
 
         let git = |args: &[&str]| {
-            let name = "Illya Yalovyy";
-            let email = "1623643+IllyaYalovyy@users.noreply.github.com";
+            let name = "Test";
+            let email = "test@example.com";
             let output = Command::new("git")
                 .current_dir(project)
                 .env("GIT_AUTHOR_NAME", name)
