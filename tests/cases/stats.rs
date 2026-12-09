@@ -461,6 +461,8 @@ fn check_payoff_and_rankings(report: &Value, expected: &Expected) {
 #[test]
 fn stats_all_adds_up_every_project_and_each_project_matches_its_share() -> Result {
     let sandbox = support::sandbox()?;
+    // No observer writes the factory report that the seeded deliveries make due.
+    sandbox.hold_observer()?;
     let root = sandbox.path();
     let expected = seed(root)?;
     assert_eq!(expected.tasks, 220);
@@ -484,6 +486,8 @@ fn stats_all_adds_up_every_project_and_each_project_matches_its_share() -> Resul
 #[test]
 fn a_delivered_task_with_no_recorded_data_is_reported_without_guesses() -> Result {
     let sandbox = support::sandbox()?;
+    // No observer writes the factory report that the seeded deliveries make due.
+    sandbox.hold_observer()?;
     let root = sandbox.path();
     fs::create_dir_all(folder(root, "solo"))?;
     let mut service = Service::open(
@@ -572,6 +576,8 @@ fn open_stats(t: &mut Terminal, mouse: bool) -> Result<String> {
 #[test]
 fn stats_opens_from_every_screen_and_keeps_its_place_by_keyboard_and_mouse() -> Result {
     let sandbox = support::sandbox()?;
+    // No observer writes the factory report that the seeded deliveries make due.
+    sandbox.hold_observer()?;
     let root = sandbox.path();
     seed(root)?;
     for (cols, rows) in SIZES {
@@ -680,6 +686,8 @@ fn dollars(microusd: i64) -> String {
 fn every_stats_page_shows_the_figures_the_json_reports_at_both_sizes_by_both_input_paths() -> Result
 {
     let sandbox = support::sandbox()?;
+    // No observer writes the factory report that the seeded deliveries make due.
+    sandbox.hold_observer()?;
     let root = sandbox.path();
     let expected = seed(root)?;
     let json = cli(root, "alpha", &["stats", "--all"])?;
@@ -756,6 +764,119 @@ fn every_stats_page_shows_the_figures_the_json_reports_at_both_sizes_by_both_inp
                     );
                 }
                 crate::support::record(&format!("STATS {}", label.to_uppercase()), mouse, &screen);
+            }
+            t.send("q")?;
+        }
+    }
+    Ok(())
+}
+
+/// Two reports of the factory as the planner and ktask record them: one written, with a trap,
+/// a filed improvement and a measured effect, and one that failed.
+fn seed_reports(root: &Path) -> Result {
+    let db = Database::open_in(&state(root))?;
+    let c = db.connection();
+    // A task of beta that is still open becomes the improvement the report filed.
+    let (task, project): (i64, i64) = c.query_row(
+        "SELECT id, project_id FROM tasks WHERE lifecycle='ready' AND project_id=2 ORDER BY id LIMIT 1",
+        [],
+        |r| Ok((r.get(0)?, r.get(1)?)),
+    )?;
+    c.execute(
+        "UPDATE task_revisions SET title='[factory report #1] Checks rerun unchanged work' WHERE task_id=?1",
+        [task],
+    )?;
+    c.execute(
+        "INSERT INTO factory_reports(id,state,delivered,created_at_ms,planner,summary,changes,omitted)
+         VALUES (1,'ready',150,?1,'codex/planning','Checks dominate: 20m of every task goes to them.','First report: nothing to compare with.','Not filed, no measured figure: Invented problem')",
+        [BASE_MS],
+    )?;
+    c.execute(
+        "INSERT INTO factory_reports(id,state,delivered,created_at_ms,error) VALUES (2,'failed',175,?1,'factory report provider failed: fixture planner refused')",
+        [BASE_MS + WEEK_MS],
+    )?;
+    c.execute(
+        "INSERT INTO factory_report_traps(report_id,rank,source,title,lost_ms,cost_microusd,evidence)
+         VALUES (1,1,'sink:check full','Checks dominate',1200000,NULL,'check full is the biggest sink')",
+        [],
+    )?;
+    c.execute(
+        "INSERT INTO factory_improvements(task_id,report_id,project_id,metric,baseline,baseline_tasks,expected,target)
+         VALUES (?1,1,?2,'checks',120000,44,'checks fall',60000)",
+        params![task, project],
+    )?;
+    c.execute(
+        "INSERT INTO factory_report_effects(report_id,task_id,verdict,measured,measured_tasks,note,proposal)
+         VALUES (1,?1,'not_moved',118000,5,'Task #1 check time per task: 2m 00s before, 1m 58s over the 5 tasks since: did not move.','Revert the change of task #1, or replace it with another: it left check time where it was.')",
+        [task],
+    )?;
+    Ok(())
+}
+
+#[test]
+fn factory_reports_are_listed_and_readable_on_the_totals_page_by_both_input_paths() -> Result {
+    let sandbox = support::sandbox()?;
+    // No observer writes the factory report that the seeded deliveries make due.
+    sandbox.hold_observer()?;
+    let root = sandbox.path();
+    seed(root)?;
+    seed_reports(root)?;
+    // The CLI lists the same two reports, newest first.
+    let list = cli(root, "alpha", &["report", "list"])?;
+    assert_eq!(list["data"]["reports"].as_array().unwrap().len(), 2);
+    assert_eq!(list["data"]["reports"][0]["state"], "failed");
+    assert_eq!(list["data"]["next_at"], 200);
+    let shown = cli(root, "alpha", &["report", "show", "1"])?;
+    assert_eq!(
+        shown["data"]["report"]["traps"][0]["title"],
+        "Checks dominate"
+    );
+    for (cols, rows) in SIZES {
+        for mouse in [false, true] {
+            let mut t = open(root, "alpha", cols, rows)?;
+            t.screen("Current", |s| s.contains(" alpha : "))?;
+            open_stats(&mut t, mouse)?;
+            // The last row of the list is the newest report's last part; the rows above it
+            // are read in turn, by keys or by clicking them.
+            let rows_down = [
+                ("Report #2", "failed report"),
+                ("Report #1", "report"),
+                ("#1 traps", "traps"),
+                ("#1 filed", "filed"),
+                ("#1 payoff", "payoff"),
+            ];
+            if mouse {
+                t.click("Factory repo")?;
+            } else {
+                t.send("\x1b[F")?;
+                t.send("kkkkk")?;
+            }
+            let overview = t.screen("factory reports", |s| s.contains("╭ Factory reports "))?;
+            assert!(overview.contains("1 + 1 failed"), "{overview}");
+            crate::support::record("STATS FACTORY REPORTS", mouse, &overview);
+            for (name, part) in rows_down {
+                if mouse {
+                    t.click(name)?;
+                } else {
+                    t.send("j")?;
+                }
+                let screen = t.screen(part, |s| s.contains(&format!("╭ {} ", name.trim())))?;
+                let wanted = match part {
+                    "failed report" => "refused",
+                    "report" => "First report",
+                    "traps" => "Checks dominate",
+                    "filed" => "Checks rerun",
+                    _ => "did not move",
+                };
+                assert!(
+                    screen.contains(wanted),
+                    "{name} lacks {wanted:?}:\n{screen}"
+                );
+                crate::support::record(
+                    &format!("STATS FACTORY {}", part.to_uppercase()),
+                    mouse,
+                    &screen,
+                );
             }
             t.send("q")?;
         }

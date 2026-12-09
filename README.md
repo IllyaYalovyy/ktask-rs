@@ -238,6 +238,23 @@ took) and `owner_wait_ms` (time work waited on the owner) for the task and each 
 average `interventions` and `owner_wait_ms`, null until a task is delivered). Actions issued
 with `--actor-kind ai` are not counted.
 
+The **factory report** turns these figures into improvements. After every N delivered tasks of
+all projects (`ktask report interval N`, 25 by default) the instance observer has the planner
+write one screen from the stats: what changed since the previous report, the three costliest
+traps or bottlenecks, and whether earlier improvement tasks moved their metric. A trap's cost is
+the measured one of the time sink or failure cause it names, never the planner's number. The
+report files at most three improvement tasks, one problem each, as drafts at the end of the
+queue of the project that owns the problem (a problem of ktask itself goes to the registered
+project holding ktask's source); each names its metric (a per-task figure of the Stats screen),
+the baseline ktask measured and the expected result, and the planner's review approves or holds
+it like any other task. It files nothing without a measured cost, nothing an open task already
+states or an open improvement of the same metric covers. A later report measures each delivered
+improvement over at least three tasks of its project delivered after it: moved (5% or more
+better), did not move or got worse, the last two with a proposal to revert it. Writing a report
+never stops or delays a task; a failed one is recorded and tried again at the next threshold.
+`ktask report list`, `report show [ID]` and the Stats screen's Totals page (a row per report and
+its traps, filed tasks and payoff) show them; `report run` writes a due one at once.
+
 The **remediator** takes over when the normal loop does not finish: blockers remain after ten
 repair rounds, checks keep failing, or an attempt failed. It is a turn of the remediation model
 with write access (it can read, build, run tests and edit) and returns one judgment: **accept**
@@ -349,6 +366,8 @@ The supervisor records sessions, normalized usage, checks and criterion evidence
 - `src/persistent.rs`: the SQLite workspace: TUI forms → commands → refreshed projections
 - `src/application/stats.rs`, `src/stats_ui.rs`, `src/ui/stats.rs`: the Stats screen and
   `ktask stats`: one report read from the records, one rendering
+- `src/application/factory.rs`, `src/runner/report.rs`: the factory report, its filings and the
+  payoff check of earlier improvements
 - `src/projects.rs`, `src/application/overview.rs`: the Projects screen, project switching
   and the cross-project read query behind it and `ktask projects`
 - `src/application/registry.rs`: moving a project to another folder and deleting one
@@ -956,7 +975,7 @@ cargo run --locked -- show 1 --json
 cargo run --locked -- approve 1 --if-version 1
 ```
 
-- Read: `list`, `show ID`, `current`, `events`, `stats [--all]`. List scopes: queue/history/all;
+- Read: `list`, `show ID`, `current`, `events`, `stats [--all]`, `report list|show [ID]`. List scopes: queue/history/all;
   filtering never sorts execution order. `current` returns null on an empty registered queue.
 - Storage: `storage` previews logical output and artifact bytes; `storage --apply` removes
   eligible content. `retention DAYS [--if-version N]` sets the age policy (default 30 days;

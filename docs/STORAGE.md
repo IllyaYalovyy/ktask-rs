@@ -359,6 +359,11 @@ erDiagram
     attempts o|--o{ owner_interventions : "attempt_id, task_id"
     tasks ||--o{ ops_records : "task_id, project_id"
     attempts o|--o{ ops_records : "attempt_id, task_id"
+    factory_reports ||--o{ factory_report_traps : "report_id"
+    factory_reports ||--o{ factory_improvements : "report_id"
+    tasks ||--o| factory_improvements : "task_id, project_id"
+    factory_reports ||--o{ factory_report_effects : "report_id"
+    factory_improvements ||--o{ factory_report_effects : "task_id"
     tasks ||--o{ failure_causes : "task_id, project_id"
     attempts o|--o{ failure_causes : "attempt_id, task_id"
     attempt_steps o|--o{ failure_causes : "step_id"
@@ -1425,6 +1430,107 @@ Billable provider requests, including project planning before a task exists. Inp
 - Index `ix_calls_task`: `INDEX ix_calls_task ON model_calls(task_id, revision, id)`.
 - Index `ix_calls_project`: `INDEX ix_calls_project ON model_calls(project_id, id)`.
 - UQ `(request_key)`.
+
+### factory_improvements
+
+A task a factory report filed to improve one metric of its project. `metric` is one of the
+per-task figures of `ktask stats` (`cost`, `work`, `checks`, `review`, `waits`, `idle`,
+`interventions`, `owner_wait`, `escaped`, `remediation`, `repair_rounds`); lower is better for
+every one. `baseline` is ktask's own measurement over the `baseline_tasks` delivered tasks of the
+project when the report filed the task, never a number the planner wrote. A later report
+measures the tasks delivered after this one was and records the result in
+`factory_report_effects`. Reads use `ix_factory_improvements_project`.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `task_id` | INTEGER | no | The improvement task. |
+| `report_id` | INTEGER | no | The report that filed it. |
+| `project_id` | INTEGER | no | The project that owns the problem and the task. |
+| `metric` | TEXT | no | The metric the task is to move. |
+| `baseline` | REAL | no | The metric's value when filed; positive, since a zero cannot improve. |
+| `baseline_tasks` | INTEGER | no | Delivered tasks the baseline averages. |
+| `expected` | TEXT | no | The result the report expects, in words. |
+| `target` | REAL | no | The value of the metric that meets it. |
+
+- PK `(task_id)`.
+- FK `(report_id)` → `factory_reports(id)`.
+- FK `(task_id, project_id)` → `tasks(id, project_id)`.
+- Index `ix_factory_improvements_project` on `(project_id, metric)`.
+
+### factory_report_effects
+
+What a report measured of an earlier improvement: the metric over the tasks delivered after it,
+against its baseline. `pending` says why nothing can be measured yet (the task is open, or fewer
+than three tasks were delivered since) and is tried again by the next report; `moved`,
+`not_moved` (within 5% of the baseline) and `worse` end the checking, and the last two carry a
+proposal to revert; `withdrawn` is a task that was cancelled or replaced.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `report_id` | INTEGER | no | The report that stated the effect. |
+| `task_id` | INTEGER | no | The improvement checked. |
+| `verdict` | TEXT | no | pending, moved, not_moved, worse or withdrawn. |
+| `measured` | REAL | yes | The metric over the tasks delivered since; NULL when none was measured. |
+| `measured_tasks` | INTEGER | no | Tasks delivered since the improvement. |
+| `note` | TEXT | no | The statement the report prints. |
+| `proposal` | TEXT | yes | The proposal to revert; set exactly for `not_moved` and `worse`. |
+
+- PK `(report_id, task_id)`.
+- FK `(report_id)` → `factory_reports(id)`.
+- FK `(task_id)` → `factory_improvements(task_id)`.
+
+### factory_report_traps
+
+The costliest traps or bottlenecks of a report, ranked, at most three. `source` names the
+recorded figure the trap stands on (`sink:<name>` or `cause:<cause>/<source>` of `ktask
+stats`); `lost_ms` and `cost_microusd` are that figure's measured time and cost, never what the
+planner wrote.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `report_id` | INTEGER | no | The report. |
+| `rank` | INTEGER | no | 1 to 3, costliest first. |
+| `source` | TEXT | no | The recorded figure the trap stands on. |
+| `title` | TEXT | no | The trap in one line. |
+| `lost_ms` | INTEGER | no | Measured time of the figure. |
+| `cost_microusd` | INTEGER | yes | Measured cost of the figure; NULL when none was reported. |
+| `evidence` | TEXT | no | What shows it, in the planner's words. |
+
+- PK `(report_id, rank)`.
+- FK `(report_id)` → `factory_reports(id)`.
+
+### factory_reports
+
+One factory report, written by the planner after every `report_every_tasks` delivered tasks of
+all projects, or the note that one failed. A report states what changed since the previous
+ready one, ranks the traps and files at most three improvement tasks; a failed report records
+its error, never stops task execution, and the next one falls due one threshold after its
+`delivered`. `omitted` lists, one line each, what the report proposed and did not file, and why.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `id` | INTEGER | no | Report number. |
+| `state` | TEXT | no | ready or failed. |
+| `delivered` | INTEGER | no | Delivered tasks of every project when the report fell due. |
+| `created_at_ms` | INTEGER | no | When it was recorded. |
+| `planner` | TEXT | yes | Provider and model that wrote it; set for a ready report. |
+| `summary` | TEXT | yes | The one-screen summary; set for a ready report. |
+| `changes` | TEXT | yes | What changed since the previous report; set for a ready report. |
+| `omitted` | TEXT | yes | Proposed improvements not filed, with the reason. |
+| `error` | TEXT | yes | Why a failed report failed. |
+
+- PK `(id)`.
+
+### factory_settings
+
+The one row of the factory report settings; absent until the owner changes the default.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `id` | INTEGER | no | Always 1. |
+| `report_every_tasks` | INTEGER | no | Delivered tasks, across all projects, between two reports; positive, 25 by default. |
+
+- PK `(id)`.
 
 ### failure_causes
 

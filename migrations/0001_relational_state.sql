@@ -1161,6 +1161,75 @@ CREATE UNIQUE INDEX ux_failure_causes_attempt ON failure_causes(attempt_id) WHER
 CREATE UNIQUE INDEX ux_failure_causes_message ON failure_causes(message_id) WHERE message_id IS NOT NULL;
 CREATE INDEX ix_failure_causes_project ON failure_causes(project_id, cause);
 
+-- The factory report: how many delivered tasks, across every project, pass between two reports.
+-- One row once the owner changes it; the default (25) applies until then.
+CREATE TABLE factory_settings (
+    id INTEGER PRIMARY KEY CHECK (id = 1),
+    report_every_tasks INTEGER NOT NULL CHECK (report_every_tasks > 0)
+) STRICT;
+
+-- One planner report on the factory, or the note that one could not be written. `delivered` is
+-- the number of delivered tasks of every project when the report fell due; the next one falls
+-- due `report_every_tasks` later, so a failed report is retried at the next threshold.
+CREATE TABLE factory_reports (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    state TEXT NOT NULL CHECK (state IN ('ready', 'failed')),
+    delivered INTEGER NOT NULL CHECK (delivered >= 0),
+    created_at_ms INTEGER NOT NULL CHECK (created_at_ms >= 0),
+    planner TEXT CHECK (length(trim(planner)) > 0),
+    summary TEXT CHECK (length(trim(summary)) > 0),
+    changes TEXT CHECK (length(trim(changes)) > 0),
+    -- What the report proposed and did not file, one line each, with the reason.
+    omitted TEXT CHECK (length(trim(omitted)) > 0),
+    error TEXT CHECK (length(trim(error)) > 0),
+    CHECK ((state = 'ready') = (planner IS NOT NULL AND summary IS NOT NULL AND changes IS NOT NULL)),
+    CHECK ((state = 'failed') = (error IS NOT NULL)),
+    CHECK (state = 'ready' OR omitted IS NULL)
+) STRICT;
+
+-- The costliest traps of a report, ranked. The cost is the measured one of the recorded figure
+-- `source` names, never a number the planner wrote.
+CREATE TABLE factory_report_traps (
+    report_id INTEGER NOT NULL REFERENCES factory_reports(id),
+    rank INTEGER NOT NULL CHECK (rank BETWEEN 1 AND 3),
+    source TEXT NOT NULL CHECK (length(trim(source)) > 0),
+    title TEXT NOT NULL CHECK (length(trim(title)) > 0),
+    lost_ms INTEGER NOT NULL CHECK (lost_ms >= 0),
+    cost_microusd INTEGER CHECK (cost_microusd >= 0),
+    evidence TEXT NOT NULL CHECK (length(trim(evidence)) > 0),
+    PRIMARY KEY (report_id, rank),
+    CHECK (lost_ms > 0 OR cost_microusd > 0)
+) STRICT;
+
+-- A task a report filed to improve one metric of its project: the metric and its value when the
+-- report filed it, over the project's delivered tasks, and the result the report expected.
+CREATE TABLE factory_improvements (
+    task_id INTEGER PRIMARY KEY,
+    report_id INTEGER NOT NULL REFERENCES factory_reports(id),
+    project_id INTEGER NOT NULL,
+    metric TEXT NOT NULL CHECK (metric IN ('cost', 'work', 'checks', 'review', 'waits', 'idle', 'interventions', 'owner_wait', 'escaped', 'remediation', 'repair_rounds')),
+    baseline REAL NOT NULL CHECK (baseline > 0),
+    baseline_tasks INTEGER NOT NULL CHECK (baseline_tasks > 0),
+    expected TEXT NOT NULL CHECK (length(trim(expected)) > 0),
+    target REAL NOT NULL CHECK (target >= 0),
+    FOREIGN KEY (task_id, project_id) REFERENCES tasks(id, project_id)
+) STRICT;
+CREATE INDEX ix_factory_improvements_project ON factory_improvements(project_id, metric);
+
+-- What a later report measured of an improvement. `pending` is not yet measurable (the task is
+-- open, or too few tasks were delivered since); the other verdicts end the checking.
+CREATE TABLE factory_report_effects (
+    report_id INTEGER NOT NULL REFERENCES factory_reports(id),
+    task_id INTEGER NOT NULL REFERENCES factory_improvements(task_id),
+    verdict TEXT NOT NULL CHECK (verdict IN ('pending', 'moved', 'not_moved', 'worse', 'withdrawn')),
+    measured REAL CHECK (measured >= 0),
+    measured_tasks INTEGER NOT NULL CHECK (measured_tasks >= 0),
+    note TEXT NOT NULL CHECK (length(trim(note)) > 0),
+    proposal TEXT CHECK (length(trim(proposal)) > 0),
+    PRIMARY KEY (report_id, task_id),
+    CHECK ((verdict IN ('not_moved', 'worse')) = (proposal IS NOT NULL))
+) STRICT;
+
 CREATE TABLE attempt_output (
     attempt_id INTEGER NOT NULL REFERENCES attempts(id),
     sequence INTEGER NOT NULL CHECK (sequence > 0),

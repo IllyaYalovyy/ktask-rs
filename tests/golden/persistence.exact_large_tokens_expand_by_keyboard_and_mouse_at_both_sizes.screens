@@ -141,13 +141,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Scope: This project All projects  project · 0 delivered
  Totals Project Model Category Version Prompt Week Sinks Causes Rounds
-╭ Totals · 1 / 5 ──────────────╮╭ Usage ─────────────────────────────╮
+╭ Totals · 1 / 6 ──────────────╮╭ Usage ─────────────────────────────╮
 │› Usage         2 calls       ││Project usage: 2 calls              │
 │  Attempts      1 (1 failed)  ││uncached 246,913,578,024            │
 │  Scope         project       ││cache read 197,530,864,218          │
 │  Escaped defe… 0 delivered t…││cache write 175,308,642,196         │
 │  Missing data  5 note(s)     ││output 153,086,421,974              │
-│                              ││cost $0.000200                      │
+│  Factory repo… none · next i…││cost $0.000200                      │
 │                              ││                                    │
 │                              ││                                    │
 │                              ││                                    │
@@ -532,13 +532,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Scope: This project All projects  project · 0 delivered
  Totals Project Model Category Version Prompt Week Sinks Causes Rounds
-╭ Totals · 1 / 5 ───────────────────────────╮╭ Usage ──────────────────────────────────────────────╮
+╭ Totals · 1 / 6 ───────────────────────────╮╭ Usage ──────────────────────────────────────────────╮
 │› Usage           2 calls                  ││Project usage: 2 calls                               │
 │  Attempts        1 (1 failed)             ││uncached 246,913,578,024                             │
 │  Scope           project                  ││cache read 197,530,864,218                           │
 │  Escaped defects 0 delivered task(s)      ││cache write 175,308,642,196                          │
 │  Missing data    5 note(s)                ││output 153,086,421,974                               │
-│                                           ││cost $0.000200                                       │
+│  Factory reports none · next in 25        ││cost $0.000200                                       │
 │                                           ││                                                     │
 │                                           ││                                                     │
 │                                           ││                                                     │

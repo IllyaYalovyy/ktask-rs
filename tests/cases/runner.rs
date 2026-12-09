@@ -25,6 +25,8 @@ mod cache_maintenance;
 mod direction;
 #[path = "discussion.rs"]
 mod discussion;
+#[path = "factory_report.rs"]
+mod factory_report;
 #[path = "knowledge.rs"]
 mod knowledge;
 #[path = "limits.rs"]

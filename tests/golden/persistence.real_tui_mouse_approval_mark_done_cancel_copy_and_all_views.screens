@@ -118,13 +118,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Scope: This project All projects  project · 0 delivered
  Totals Project Model Category Version Prompt Week Sinks Causes Rounds
-╭ Totals · 1 / 5 ──────────────╮╭ Usage ─────────────────────────────╮
+╭ Totals · 1 / 6 ──────────────╮╭ Usage ─────────────────────────────╮
 │› Usage         0 calls       ││Project usage: 0 calls              │
 │  Attempts      0 (0 failed)  ││uncached unknown                    │
 │  Scope         project       ││cache read unknown                  │
 │  Escaped defe… 0 delivered t…││cache write unknown                 │
 │  Missing data  5 note(s)     ││output unknown                      │
-│                              ││none yet                            │
+│  Factory repo… none · next i…││none yet                            │
 │                              ││                                    │
 │                              ││                                    │
 │                              ││                                    │

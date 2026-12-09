@@ -824,6 +824,34 @@ pub enum Command {
         #[arg(long)]
         all: bool,
     },
+    /// The factory report: after every N delivered tasks of all projects (default 25) the planner
+    /// writes one screen on what changed, the three costliest traps with their measured cost and
+    /// whether earlier improvement tasks moved their metric, and files at most three improvement
+    /// tasks, one problem each, into the project that owns it. Reports never delay a task.
+    Report {
+        #[command(subcommand)]
+        action: ReportAction,
+    },
+}
+
+#[derive(Subcommand)]
+pub enum ReportAction {
+    /// List the reports, newest first, with the threshold and how far the next one is.
+    List,
+    /// Show one report whole: the latest ready one unless an ID is given.
+    Show {
+        /// Report number.
+        #[arg(value_parser = positive)]
+        id: Option<i64>,
+    },
+    /// Show or set how many delivered tasks, across all projects, pass between two reports.
+    Interval {
+        /// The new number of delivered tasks; omit to show the current one.
+        #[arg(value_parser = positive)]
+        every: Option<i64>,
+    },
+    /// Write the report that is due now instead of waiting for the instance observer.
+    Run,
 }
 
 #[derive(Subcommand)]

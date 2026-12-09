@@ -208,6 +208,9 @@ pub struct Stats {
     pub payoff: Payoff,
     /// How each breached resource limit was decided; one project's only.
     pub limits: Vec<super::resource_breach::LimitStats>,
+    /// The factory reports of the instance, shown on the Totals page; read by the service.
+    #[serde(skip)]
+    pub factory: Option<super::factory::Overview>,
     /// What a simulated run shows instead of records; empty for stored data.
     pub simulated: Vec<String>,
     /// What the records cannot give, and how the figures treat it.
@@ -444,6 +447,7 @@ impl Stats {
             escaped: Escaped::default(),
             payoff: payoff(&facts, BTreeMap::new()),
             limits: Vec::new(),
+            factory: None,
             simulated: lines,
             missing: Vec::new(),
         };
@@ -456,6 +460,7 @@ impl Service {
     /// Every figure of `scope`, read from the records.
     pub fn stats(&self, scope: Scope) -> Result<Stats> {
         let mut stats = read(self.db.connection(), scope)?;
+        stats.factory = Some(super::factory::overview(self.db.connection())?);
         match scope {
             // Breach decisions are kept per project.
             Scope::Project(_) => stats.limits = self.resource_limit_stats()?,
@@ -469,10 +474,7 @@ impl Service {
 
 pub(crate) fn read(db: &Connection, scope: Scope) -> Result<Stats> {
     let key = scope.sql();
-    let (mut facts, projects) = load_tasks(db, key)?;
-    load_attempts(db, key, &mut facts)?;
-    load_items(db, key, &mut facts)?;
-    let escaped = mark_escaped(db, key, &mut facts)?;
+    let (facts, projects, escaped) = load_facts(db, key)?;
     let delivered: BTreeMap<i64, &Facts> = facts
         .iter()
         .filter(|(_, facts)| facts.delivered)
@@ -501,6 +503,7 @@ pub(crate) fn read(db: &Connection, scope: Scope) -> Result<Stats> {
         escaped,
         payoff,
         limits: Vec::new(),
+        factory: None,
         simulated: Vec::new(),
         missing: Vec::new(),
         breakdowns,
@@ -508,6 +511,45 @@ pub(crate) fn read(db: &Connection, scope: Scope) -> Result<Stats> {
     };
     stats.missing = missing(&stats);
     Ok(stats)
+}
+
+/// Every task with an attempt, with what the records say of it.
+fn load_facts(db: &Connection, scope: Option<i64>) -> Result<(BTreeMap<i64, Facts>, i64, Escaped)> {
+    let (mut facts, projects) = load_tasks(db, scope)?;
+    load_attempts(db, scope, &mut facts)?;
+    load_items(db, scope, &mut facts)?;
+    let escaped = mark_escaped(db, scope, &mut facts)?;
+    Ok((facts, projects, escaped))
+}
+
+/// The delivered tasks whose delivery falls after `after_ms` and up to `until_ms`.
+#[derive(Clone, Copy, Debug)]
+pub struct Window {
+    pub after_ms: i64,
+    pub until_ms: i64,
+}
+
+impl Window {
+    pub const EVER: Self = Self {
+        after_ms: -1,
+        until_ms: i64::MAX,
+    };
+}
+
+/// What the tasks of `scope` delivered inside `window` add up to, per task.
+pub(crate) fn measure(db: &Connection, scope: Scope, window: Window) -> Result<Group> {
+    let (facts, _, _) = load_facts(db, scope.sql())?;
+    let mut all = Accumulator::default();
+    for (&id, task) in &facts {
+        if task.delivered
+            && task.delivered_at_ms > window.after_ms
+            && task.delivered_at_ms <= window.until_ms
+        {
+            all.add_task(id, task);
+            task.items.iter().for_each(|item| all.add_item(item));
+        }
+    }
+    Ok(all.finish("measured".into()))
 }
 
 fn project_name(db: &Connection, id: i64) -> Result<String> {
@@ -1172,6 +1214,9 @@ impl Stats {
                 format!("{} note(s)", self.missing.len()),
                 self.missing.clone(),
             ));
+        }
+        if let Some(factory) = &self.factory {
+            entries.extend(factory.entries());
         }
         entries
     }

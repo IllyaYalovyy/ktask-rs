@@ -759,6 +759,7 @@ pub(super) fn command(
         Command::Profile { action } => super::profile::profile(service, action),
         Command::Category { action } => super::category::category(service, action),
         Command::Lens { action } => super::lens::lens(service, action),
+        Command::Report { action } => super::report::report(service, paths, action),
         Command::Run { .. }
         | Command::Ops { .. }
         | Command::Restart { .. }

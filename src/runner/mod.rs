@@ -36,6 +36,7 @@ pub(crate) mod queue_review;
 mod recovery;
 pub(crate) mod registration;
 pub mod remediation;
+pub(crate) mod report;
 mod reset;
 mod resource_breach;
 pub(crate) mod reversal;

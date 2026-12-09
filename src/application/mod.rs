@@ -79,6 +79,7 @@ pub mod discussion;
 pub(crate) mod escalation;
 pub mod execution;
 pub(crate) mod explanation;
+pub mod factory;
 pub mod interventions;
 pub(crate) mod knowledge;
 pub mod lenses;

@@ -8,6 +8,7 @@ mod lens;
 mod output;
 mod pause_all;
 mod profile;
+mod report;
 
 use crate::{
     application::{self, Service},

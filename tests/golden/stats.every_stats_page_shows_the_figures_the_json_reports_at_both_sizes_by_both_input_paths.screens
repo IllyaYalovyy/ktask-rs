@@ -3,13 +3,13 @@
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Scope: This project All projects  all projects · 176 delivered
  Totals Project Model Category Version Prompt Week Sinks Causes Rounds
-╭ Totals · 1 / 5 ──────────────╮╭ Usage ─────────────────────────────╮
+╭ Totals · 1 / 6 ──────────────╮╭ Usage ─────────────────────────────╮
 │› Usage         438 calls     ││Instance usage: 438 calls           │
 │  Attempts      220 (44 faile…││uncached 438,000                    │
 │  Scope         all projects  ││cache read 0                        │
 │  Escaped defe… 1 delivered t…││cache write 0                       │
 │  Missing data  6 note(s)     ││output 87,600                       │
-│                              ││cost $29.954000 + 20 call(s) without│
+│  Factory repo… none · due    ││cost $29.954000 + 20 call(s) without│
 │                              ││cost                                │
 │                              ││                                    │
 │                              ││                                    │
@@ -233,13 +233,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Scope: This project All projects  all projects · 176 delivered
  Totals Project Model Category Version Prompt Week Sinks Causes Rounds
-╭ Totals · 1 / 5 ───────────────────────────╮╭ Usage ──────────────────────────────────────────────╮
+╭ Totals · 1 / 6 ───────────────────────────╮╭ Usage ──────────────────────────────────────────────╮
 │› Usage           438 calls                ││Instance usage: 438 calls                            │
 │  Attempts        220 (44 failed)          ││uncached 438,000                                     │
 │  Scope           all projects             ││cache read 0                                         │
 │  Escaped defects 1 delivered task(s)      ││cache write 0                                        │
 │  Missing data    6 note(s)                ││output 87,600                                        │
-│                                           ││cost $29.954000 + 20 call(s) without cost            │
+│  Factory reports none · due               ││cost $29.954000 + 20 call(s) without cost            │
 │                                           ││                                                     │
 │                                           ││                                                     │
 │                                           ││                                                     │

@@ -161,7 +161,7 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, toolbar: Rect, area: Rect) 
         |entry| {
             format!(
                 " {} ",
-                shortened(&entry.title, detail.width.saturating_sub(4) as usize)
+                shortened(entry.title.trim(), detail.width.saturating_sub(4) as usize)
             )
         },
     );

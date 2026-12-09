@@ -157,12 +157,88 @@ impl FollowUp {
 fn stated_problem(title: &str) -> &str {
     title
         .strip_prefix("[finding ")
+        .or_else(|| title.strip_prefix("[factory report "))
         .and_then(|rest| rest.split_once("] "))
         .filter(|(source, _)| {
             let digits = source.strip_prefix('#').unwrap_or(source);
             !digits.is_empty() && digits.bytes().all(|b| b.is_ascii_hexdigit())
         })
         .map_or(title, |(_, problem)| problem)
+}
+
+/// What an improvement task of a factory report is to move.
+pub(super) struct Target<'a> {
+    pub report: i64,
+    pub metric: &'a str,
+    pub baseline: &'a str,
+    pub baseline_tasks: i64,
+    pub expected: &'a str,
+    pub target: &'a str,
+}
+
+/// Appends the draft of a factory report that improves one metric of the project that owns
+/// the problem, once for one problem. The planner's review then approves or holds it like any
+/// other task.
+pub(super) fn file_improvement(
+    tx: &Transaction<'_>,
+    project: i64,
+    defaults: &[Option<ModelConfig>; 4],
+    finding: &FollowUp,
+    target: &Target<'_>,
+    actor: &Actor,
+) -> Result<Filing> {
+    let Some(problem) = finding.line() else {
+        return Ok(Filing::Unstated);
+    };
+    if let Some(id) = open_task_stating(tx, project, problem)? {
+        return Ok(Filing::Queued(id));
+    }
+    let measured = format!(
+        "Metric: {} per delivered task. Baseline: {} over {} delivered task(s) when report #{} was written. Expected: {} (target {}).",
+        target.metric,
+        target.baseline,
+        target.baseline_tasks,
+        target.report,
+        target.expected.trim(),
+        target.target,
+    );
+    let definition = Definition {
+        title: format!("[factory report #{}] {problem}", target.report),
+        goal: format!("{}\n{measured}", finding.goal()),
+        kind: Kind::Ai,
+        category: None,
+        lenses: None,
+        criteria: vec![
+            "The problem is fixed, or shown with evidence not to apply.".into(),
+            format!(
+                "The change targets {} per delivered task (baseline {}, expected {}); a later factory report measures whether it moved.",
+                target.metric, target.baseline, target.target
+            ),
+        ],
+        models: defaults.clone(),
+        attempt_limit: Some(3),
+        timeout_ms: None,
+        stage_timeout_ms: None,
+        check_runs: 1,
+    };
+    let key = ordering::keys_before(tx, project, None, 1)?.remove(0);
+    let now = now_ms();
+    tx.execute("INSERT INTO tasks(project_id,order_key,lifecycle,origin,created_at_ms,updated_at_ms) VALUES (?1,?2,'new','planner',?3,?3)",
+        params![project, key, now])?;
+    let id = tx.last_insert_rowid();
+    insert_revision(tx, id, 1, &definition, false, now, actor)?;
+    event(
+        tx,
+        project,
+        id,
+        now,
+        "task.created",
+        &format!(
+            "#{id} improvement draft of factory report #{}: {}",
+            target.report, definition.title
+        ),
+    )?;
+    Ok(Filing::Filed(id))
 }
 
 /// Appends the draft that reconciles a decision commit made outside ktask.

@@ -1,0 +1,324 @@
+@@ STATS FACTORY REPORTS · 70x22 · keyboard+mouse
+ alpha : ✗ #5 alpha task 4
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Scope: This project All projects  alpha · 44 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Totals · 6 / 11 ─────────────╮╭ Factory reports ───────────────────╮
+│  Usage         110 calls     ││A report falls due every 25         │
+│  Attempts      55 (11 failed)││delivered task(s), across all       │
+│  Scope         alpha         ││projects.                           │
+│  Escaped defe… 1 delivered t…││Delivered now: 176 · the next report│
+│  Missing data  5 note(s)     ││at 200 (24 to go)                   │
+│› Factory repo… 1 + 1 failed …││A report never delays a task; a     │
+│  Report #2     failed        ││failed one is retried at the next   │
+│  Report #1     150 delivered ││threshold.                          │
+│    #1 traps    1             ││ktask report show prints one whole. │
+│    #1 filed    1 of 3        ││#2 <date> · 175 delivered ·         │
+│    #1 payoff   1 checked     ││failed                              │
+│                              ││#1 <date> · 150 delivered · 1       │
+│                              ││filed                               │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS FACTORY FAILED REPORT · 70x22 · keyboard+mouse
+ alpha : ✗ #5 alpha task 4
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Scope: This project All projects  alpha · 44 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Totals · 7 / 11 ─────────────╮╭ Report #2 ─────────────────────────╮
+│  Usage         110 calls     ││Factory report #2 · <date> ·        │
+│  Attempts      55 (11 failed)││failed at 175 delivered             │
+│  Scope         alpha         ││Could not be written: factory report│
+│  Escaped defe… 1 delivered t…││provider failed: fixture planner    │
+│  Missing data  5 note(s)     ││refused                             │
+│  Factory repo… 1 + 1 failed …││                                    │
+│› Report #2     failed        ││                                    │
+│  Report #1     150 delivered ││                                    │
+│    #1 traps    1             ││                                    │
+│    #1 filed    1 of 3        ││                                    │
+│    #1 payoff   1 checked     ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS FACTORY REPORT · 70x22 · keyboard+mouse
+ alpha : ✗ #5 alpha task 4
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Scope: This project All projects  alpha · 44 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Totals · 8 / 11 ─────────────╮╭ Report #1 ─────────────────────────╮
+│  Usage         110 calls     ││Factory report #1 · <date> ·        │
+│  Attempts      55 (11 failed)││150 delivered                       │
+│  Scope         alpha         ││Checks dominate: 20m of every task  │
+│  Escaped defe… 1 delivered t…││goes to them.                       │
+│  Missing data  5 note(s)     ││                                    │
+│  Factory repo… 1 + 1 failed …││Changed:                            │
+│  Report #2     failed        ││First report: nothing to compare    │
+│› Report #1     150 delivered ││with.                               │
+│    #1 traps    1             ││                                    │
+│    #1 filed    1 of 3        ││                                    │
+│    #1 payoff   1 checked     ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS FACTORY TRAPS · 70x22 · keyboard+mouse
+ alpha : ✗ #5 alpha task 4
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Scope: This project All projects  alpha · 44 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Totals · 9 / 11 ─────────────╮╭ #1 traps ──────────────────────────╮
+│  Usage         110 calls     ││1. Checks dominate — 20m 00s lost · │
+│  Attempts      55 (11 failed)││no cost reported                    │
+│  Scope         alpha         ││   check full is the biggest sink   │
+│  Escaped defe… 1 delivered t…││[sink:check full]                   │
+│  Missing data  5 note(s)     ││                                    │
+│  Factory repo… 1 + 1 failed …││                                    │
+│  Report #2     failed        ││                                    │
+│  Report #1     150 delivered ││                                    │
+│›   #1 traps    1             ││                                    │
+│    #1 filed    1 of 3        ││                                    │
+│    #1 payoff   1 checked     ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS FACTORY FILED · 70x22 · keyboard+mouse
+ alpha : ✗ #5 alpha task 4
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Scope: This project All projects  alpha · 44 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Totals · 10 / 11 ────────────╮╭ #1 filed ──────────────────────────╮
+│  Usage         110 calls     ││#60 [beta] [factory report #1]      │
+│  Attempts      55 (11 failed)││Checks rerun unchanged work         │
+│  Scope         alpha         ││   check time per task: 2m 00s over │
+│  Escaped defe… 1 delivered t…││44 task(s), expected checks fall    │
+│  Missing data  5 note(s)     ││(target 1m 00s)                     │
+│  Factory repo… 1 + 1 failed …││- Not filed, no measured figure:    │
+│  Report #2     failed        ││Invented problem                    │
+│  Report #1     150 delivered ││                                    │
+│    #1 traps    1             ││                                    │
+│›   #1 filed    1 of 3        ││                                    │
+│    #1 payoff   1 checked     ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS FACTORY PAYOFF · 70x22 · keyboard+mouse
+ alpha : ✗ #5 alpha task 4
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Scope: This project All projects  alpha · 44 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Totals · 11 / 11 ────────────╮╭ #1 payoff ─────────────────────────╮
+│  Usage         110 calls     ││- Task #1 check time per task: 2m   │
+│  Attempts      55 (11 failed)││00s before, 1m 58s over the 5 tasks │
+│  Scope         alpha         ││since: did not move.                │
+│  Escaped defe… 1 delivered t…││  Proposal: Revert the change of    │
+│  Missing data  5 note(s)     ││task #1, or replace it with another:│
+│  Factory repo… 1 + 1 failed …││it left check time where it was.    │
+│  Report #2     failed        ││                                    │
+│  Report #1     150 delivered ││                                    │
+│    #1 traps    1             ││                                    │
+│    #1 filed    1 of 3        ││                                    │
+│›   #1 payoff   1 checked     ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS FACTORY REPORTS · 100x30 · keyboard+mouse
+ alpha : ✗ #5 alpha task 4
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Scope: This project All projects  alpha · 44 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Totals · 6 / 11 ──────────────────────────╮╭ Factory reports ────────────────────────────────────╮
+│  Usage           110 calls                ││A report falls due every 25 delivered task(s), across│
+│  Attempts        55 (11 failed)           ││all projects.                                        │
+│  Scope           alpha                    ││Delivered now: 176 · the next report at 200 (24 to   │
+│  Escaped defects 1 delivered task(s)      ││go)                                                  │
+│  Missing data    5 note(s)                ││A report never delays a task; a failed one is retried│
+│› Factory reports 1 + 1 failed · next in 24││at the next threshold.                               │
+│  Report #2       failed                   ││ktask report show prints one whole.                  │
+│  Report #1       150 delivered            ││#2 <date> · 175 delivered · failed                   │
+│    #1 traps      1                        ││#1 <date> · 150 delivered · 1 filed                  │
+│    #1 filed      1 of 3                   ││                                                     │
+│    #1 payoff     1 checked                ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+╰───────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [? Help] [q Quit]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS FACTORY FAILED REPORT · 100x30 · keyboard+mouse
+ alpha : ✗ #5 alpha task 4
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Scope: This project All projects  alpha · 44 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Totals · 7 / 11 ──────────────────────────╮╭ Report #2 ──────────────────────────────────────────╮
+│  Usage           110 calls                ││Factory report #2 · <date> · failed at 175           │
+│  Attempts        55 (11 failed)           ││delivered                                            │
+│  Scope           alpha                    ││Could not be written: factory report provider failed:│
+│  Escaped defects 1 delivered task(s)      ││fixture planner refused                              │
+│  Missing data    5 note(s)                ││                                                     │
+│  Factory reports 1 + 1 failed · next in 24││                                                     │
+│› Report #2       failed                   ││                                                     │
+│  Report #1       150 delivered            ││                                                     │
+│    #1 traps      1                        ││                                                     │
+│    #1 filed      1 of 3                   ││                                                     │
+│    #1 payoff     1 checked                ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+╰───────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [? Help] [q Quit]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS FACTORY REPORT · 100x30 · keyboard+mouse
+ alpha : ✗ #5 alpha task 4
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Scope: This project All projects  alpha · 44 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Totals · 8 / 11 ──────────────────────────╮╭ Report #1 ──────────────────────────────────────────╮
+│  Usage           110 calls                ││Factory report #1 · <date> · 150 delivered           │
+│  Attempts        55 (11 failed)           ││Checks dominate: 20m of every task goes to them.     │
+│  Scope           alpha                    ││                                                     │
+│  Escaped defects 1 delivered task(s)      ││Changed:                                             │
+│  Missing data    5 note(s)                ││First report: nothing to compare with.               │
+│  Factory reports 1 + 1 failed · next in 24││                                                     │
+│  Report #2       failed                   ││                                                     │
+│› Report #1       150 delivered            ││                                                     │
+│    #1 traps      1                        ││                                                     │
+│    #1 filed      1 of 3                   ││                                                     │
+│    #1 payoff     1 checked                ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+╰───────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [? Help] [q Quit]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS FACTORY TRAPS · 100x30 · keyboard+mouse
+ alpha : ✗ #5 alpha task 4
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Scope: This project All projects  alpha · 44 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Totals · 9 / 11 ──────────────────────────╮╭ #1 traps ───────────────────────────────────────────╮
+│  Usage           110 calls                ││1. Checks dominate — 20m 00s lost · no cost reported │
+│  Attempts        55 (11 failed)           ││   check full is the biggest sink [sink:check full]  │
+│  Scope           alpha                    ││                                                     │
+│  Escaped defects 1 delivered task(s)      ││                                                     │
+│  Missing data    5 note(s)                ││                                                     │
+│  Factory reports 1 + 1 failed · next in 24││                                                     │
+│  Report #2       failed                   ││                                                     │
+│  Report #1       150 delivered            ││                                                     │
+│›   #1 traps      1                        ││                                                     │
+│    #1 filed      1 of 3                   ││                                                     │
+│    #1 payoff     1 checked                ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+╰───────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [? Help] [q Quit]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS FACTORY FILED · 100x30 · keyboard+mouse
+ alpha : ✗ #5 alpha task 4
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Scope: This project All projects  alpha · 44 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Totals · 10 / 11 ─────────────────────────╮╭ #1 filed ───────────────────────────────────────────╮
+│  Usage           110 calls                ││#60 [beta] [factory report #1] Checks rerun unchanged│
+│  Attempts        55 (11 failed)           ││work                                                 │
+│  Scope           alpha                    ││   check time per task: 2m 00s over 44 task(s),      │
+│  Escaped defects 1 delivered task(s)      ││expected checks fall (target 1m 00s)                 │
+│  Missing data    5 note(s)                ││- Not filed, no measured figure: Invented problem    │
+│  Factory reports 1 + 1 failed · next in 24││                                                     │
+│  Report #2       failed                   ││                                                     │
+│  Report #1       150 delivered            ││                                                     │
+│    #1 traps      1                        ││                                                     │
+│›   #1 filed      1 of 3                   ││                                                     │
+│    #1 payoff     1 checked                ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+╰───────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [? Help] [q Quit]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS FACTORY PAYOFF · 100x30 · keyboard+mouse
+ alpha : ✗ #5 alpha task 4
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Scope: This project All projects  alpha · 44 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Totals · 11 / 11 ─────────────────────────╮╭ #1 payoff ──────────────────────────────────────────╮
+│  Usage           110 calls                ││- Task #1 check time per task: 2m 00s before, 1m 58s │
+│  Attempts        55 (11 failed)           ││over the 5 tasks since: did not move.                │
+│  Scope           alpha                    ││  Proposal: Revert the change of task #1, or replace │
+│  Escaped defects 1 delivered task(s)      ││it with another: it left check time where it was.    │
+│  Missing data    5 note(s)                ││                                                     │
+│  Factory reports 1 + 1 failed · next in 24││                                                     │
+│  Report #2       failed                   ││                                                     │
+│  Report #1       150 delivered            ││                                                     │
+│    #1 traps      1                        ││                                                     │
+│    #1 filed      1 of 3                   ││                                                     │
+│›   #1 payoff     1 checked                ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+╰───────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [? Help] [q Quit]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -4,7 +4,7 @@ use super::{
     escalation::{self, Replies},
     observer_diagnosis, process,
     queue::STORAGE_RESERVE,
-    queue_review, registration, session, workspace,
+    queue_review, registration, report, session, workspace,
 };
 use crate::{
     application::{
@@ -109,6 +109,9 @@ fn watch(instance: Instance) -> Result<()> {
     for (_, job) in projects.reviewing {
         let _ = job.join();
     }
+    if let Some(job) = projects.writing {
+        let _ = job.join();
+    }
     result
 }
 
@@ -144,6 +147,8 @@ struct Projects {
     running: BTreeMap<i64, Reconciliation>,
     /// Planner reviews, which run whether or not the project has a runner.
     reviewing: BTreeMap<i64, thread::JoinHandle<()>>,
+    /// The factory report, which belongs to no project and never holds one up.
+    writing: Option<thread::JoinHandle<()>>,
     available: BTreeMap<i64, ProjectState>,
     last_dispatched: i64,
     /// Whether launches run on a fixture's startup clock (`Options::fixture_startup_clock`).
@@ -166,10 +171,12 @@ impl Projects {
                 Ok(projects) => {
                     self.available
                         .retain(|id, _| projects.iter().any(|project| project.id == *id));
+                    let reporting = self.report(paths, db, stop);
                     if projects.is_empty()
                         && idle
                         && self.running.is_empty()
                         && self.reviewing.is_empty()
+                        && !reporting
                     {
                         return Ok(());
                     }
@@ -182,6 +189,33 @@ impl Projects {
             wait_for_poll(stop, thread::sleep);
         }
         Ok(())
+    }
+
+    /// Starts the factory report when one is due. True while one is due or being written.
+    fn report(&mut self, paths: &Paths, db: &Database, stop: &Arc<AtomicBool>) -> bool {
+        if self.writing.as_ref().is_some_and(|job| job.is_finished())
+            && let Some(job) = self.writing.take()
+        {
+            let _ = job.join();
+        }
+        if self.writing.is_some() {
+            return true;
+        }
+        match crate::application::factory::due(db.connection()) {
+            Ok(Some(_)) => {}
+            Ok(None) => return false,
+            Err(error) => {
+                note!("Observer could not check for a factory report: {error}");
+                return false;
+            }
+        }
+        let (paths, stop) = (paths.clone(), Arc::clone(stop));
+        self.writing = Some(thread::spawn(move || {
+            if let Err(error) = report::run_due(&paths, &stop) {
+                note!("Observer could not write the factory report: {error}");
+            }
+        }));
+        true
     }
 
     fn review(&mut self, paths: &Paths, projects: &[ObservedProject], stop: &Arc<AtomicBool>) {

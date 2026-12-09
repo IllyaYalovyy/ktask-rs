@@ -35,7 +35,10 @@ const BY_ATTEMPT: [&str; 17] = [
     "artifact_reservations",
 ];
 /// Rows that belong to a task and carry no project of their own.
-const BY_TASK: [&str; 15] = [
+const BY_TASK: [&str; 17] = [
+    // The effects before the improvements they refer to.
+    "factory_report_effects",
+    "factory_improvements",
     "failure_causes",
     "reversal_checks",
     "superseded_knowledge",

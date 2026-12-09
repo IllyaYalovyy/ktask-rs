@@ -95,13 +95,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Scope: This project All projects  project · 0 delivered
  Totals Project Model Category Version Prompt Week Sinks Causes Rounds
-╭ Totals · 1 / 5 ───────────────────────────╮╭ Usage ──────────────────────────────────────────────╮
+╭ Totals · 1 / 6 ───────────────────────────╮╭ Usage ──────────────────────────────────────────────╮
 │› Usage           2 calls                  ││Project usage: 2 calls                               │
 │  Attempts        1 (1 failed)             ││uncached 2,000                                       │
 │  Scope           project                  ││cache read 1,000                                     │
 │  Escaped defects 0 delivered task(s)      ││cache write 0                                        │
 │  Missing data    5 note(s)                ││output 100                                           │
-│                                           ││2k new tokens                                        │
+│  Factory reports none · next in 25        ││2k new tokens                                        │
 │                                           ││                                                     │
 │                                           ││                                                     │
 │                                           ││                                                     │
