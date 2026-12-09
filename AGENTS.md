@@ -6,21 +6,37 @@
   merely because implementation details are unspecified. Preserve the full goal and acceptance bar.
 
 - ktask is measured by delivered results: cost to result first, then time to result.
-  Run project checks on the clean starting commit first. A red start goes to the
-  remediator with the failing evidence; it is not a hard stop and not the task's fault.
+  Run project checks on the clean starting commit first. A red start is not a hard stop and
+  not the task's fault: the worker disables a flaky test, and anything else goes to the
+  remediator with the failing evidence.
 - The normal lifecycle is implement → check → review → final judge → fix within one attempt.
   The worker applies each fix in its resumed implementation session.
   A failing check goes straight back to the worker with its failing tests and errors, for as
-  long as the task has rounds. A worker reports a failure its task did not cause instead of
-  editing unrelated code; the remediator then takes over at once. A red start also goes to the
-  remediator and spends no round.
+  long as the task has rounds. A flaky test is disabled by the worker (below). A worker reports
+  a failure it can neither fix in scope nor disable as flaky, such as a deterministic failure in
+  code the task did not touch, instead of editing unrelated code; the remediator then takes over
+  at once. A red start gets one worker turn that only disables flaky tests; the remediator
+  settles anything else. Neither spends a round.
+- A flaky test never sends a task to the remediator. A test is flaky when the task did not add or
+  change it and it is shown to fail intermittently: it passed on the same or an equivalent tree,
+  or its failure is timing or ordering. Whoever meets it with write access (worker or
+  remediator) disables that test and nothing else, never product code, golden files or other
+  tests, with `#[ignore = "Flaky: <how it fails>; see #N"]`, files one follow-up draft and
+  carries on. The draft is titled `[finding #T] <test> fails intermittently and is disabled`;
+  its description says where the test is, how it failed with the evidence, and the options: make
+  it stable, or delete it if what it covers is proven elsewhere. When an open task already
+  covers the test, nothing is filed and the reason names that task. A test the task added or
+  changed that fails intermittently is a blocker to fix, never to disable. Reviewers and the
+  final judge check every disable: the test is untouched by the task, the follow-up exists and
+  nothing else is ignored.
 - Reviewers advise; the final judge (the validation turn) decides. It validates the criteria and
   gives every finding one verdict. It drops a finding that is not real, not proven, a matter
   of taste, or hardening and edge cases beyond the criteria, with a one-line reason; a dropped
   finding never blocks, never costs a round and is never filed, and later reviewers and judges
   of the task see it, so one raised again without new evidence is dropped again. A finding
   blocks only when a required check fails, a mandatory criterion is concretely unmet, the task
-  caused a regression, changed code can lose or corrupt user data or break security, or an
+  caused a regression, changed code can lose or corrupt user data or break security, a test is
+  disabled against the flaky-test rule, or an
   architecture or simplicity lens finding verified in changed code names a wrong design decision
   (answered by one redirect plan, never a list); a
   blocker states the requirement, trigger, evidence and required outcome, and a reviewer's
@@ -70,8 +86,8 @@
   send it back to the worker with a plan, revise the task, insert prerequisites, or give the
   owner one clear question or action. Work it accepts or fixes before the final judge ever
   ruled on it is then reviewed and judged; nothing completes unreviewed. It files out-of-scope
-  problems as drafts like the final judge, and it disables a test it has shown to be flaky,
-  filing a draft to fix, replace or remove it. It gets three decided turns per task; then the task
+  problems as drafts like the final judge, and it handles a flaky test by the same rule as the
+  worker. It gets three decided turns per task; then the task
   stops for the owner. Most tasks must finish without it. Persist phase, round and turn counts across
   pause/resume. Preserve historical failed records.
 - The ops role makes ktask's routine judgement calls, too fuzzy to script and needing no strong

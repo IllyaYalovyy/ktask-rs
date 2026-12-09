@@ -156,13 +156,14 @@ impl Service {
         )?)
     }
 
-    /// Whether this attempt has only checked its starting state so far: it opened with the
-    /// starting checks and no worker has run in it. A remediator called then is settling a
-    /// failing start, not the task's work. (An attempt that opens with the remediator
+    /// Whether this attempt is still at its starting state: it opened with the starting
+    /// checks and no worker has begun the task in it (a turn on a failing start is not the
+    /// task's work). A remediator called then is settling the start, not the task's work. (An attempt that opens with the remediator
     /// carries the work of the attempt before it.)
     pub fn at_starting_state(&self, run: &Run) -> Result<bool> {
         Ok(self.db.connection().query_row(
-            "SELECT NOT EXISTS(SELECT 1 FROM attempt_steps WHERE attempt_id=?1 AND role='execution')
+            "SELECT NOT EXISTS(SELECT 1 FROM attempt_steps WHERE attempt_id=?1 AND role='execution'
+                 AND workflow_phase IS NOT 'baseline')
                AND coalesce((SELECT role='check' AND (?2=1 OR workflow_phase='baseline')
                    FROM attempt_steps WHERE attempt_id=?1 ORDER BY id LIMIT 1),0)",
             params![run.attempt, run.definition.check_runs],

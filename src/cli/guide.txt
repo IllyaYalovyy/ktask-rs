@@ -229,7 +229,7 @@ RULES FOR AI CALLERS
   - Do not edit or commit the project's worktree while an attempt is running, paused or
     waiting; the supervisor owns it. Check with: ktask --json current
   - Agents working inside an attempt use the supervisor's callbacks to file follow-up
-    drafts, request prerequisites, search knowledge and propose guidance from their discussion.
+    drafts (an open task that states the same problem is named instead: action "queued"), request prerequisites, search knowledge and propose guidance from their discussion.
 
 Project and instance knowledge
   ktask --json knowledge search QUERY --limit 10

@@ -7917,7 +7917,10 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
                 } else {
                     ("Paused", "Paused")
                 };
-                tab(&mut t, mouse, "2 Queue")?;
+                // The paused pass is already on Queue; it waits for the stored change alone.
+                if running {
+                    tab(&mut t, mouse, "2 Queue")?;
+                }
                 t.screen("Queue opens", |s| {
                     on_queue(s) && s.contains(" : ‖ #1 ") && row_shows(s, "Active first", label)
                 })?;

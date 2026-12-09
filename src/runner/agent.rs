@@ -233,14 +233,33 @@ pub fn judge_schema() -> Value {
     ]}}})
 }
 
-pub fn judge_prompt(run: &Run, evidence: &str) -> Result<String> {
-    judge_prompt_for(&run.effective_category(), &run.definition, evidence)
+pub fn judge_prompt(
+    run: &Run,
+    evidence: &str,
+    supervisor: &std::path::Path,
+    project: &std::path::Path,
+) -> Result<String> {
+    let callback = Callback {
+        scratch: crate::resource::fallback_scratch(),
+        supervisor,
+        project,
+        token: &run.token,
+        task: run.task,
+        attempt: run.attempt,
+    };
+    judge_prompt_for(
+        &run.effective_category(),
+        &run.definition,
+        evidence,
+        Some(&callback),
+    )
 }
 
 pub fn judge_prompt_for(
     category: &Category,
     definition: &crate::application::Definition,
     evidence: &str,
+    callback: Option<&Callback<'_>>,
 ) -> Result<String> {
     compose(
         Turn::Judge,
@@ -251,7 +270,7 @@ pub fn judge_prompt_for(
             criteria: &definition.criteria,
         },
         evidence,
-        None,
+        callback,
     )
     .map(|prompt| prompt.text())
 }
@@ -877,6 +896,7 @@ mod tests {
                 check_runs: 1,
             },
             "evidence",
+            None,
         )
         .unwrap()
         .to_lowercase();

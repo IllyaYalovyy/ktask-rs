@@ -1,7 +1,7 @@
 //! Restricted worker requests cross the workspace sandbox through owned TMPDIR files.
 //! The guardian outside the Codex sandbox handles follow-up, dependency and knowledge requests.
 use crate::{
-    application::{Actor, ActorKind, Definition, Kind, Service, dependency::Requirement},
+    application::{Actor, ActorKind, Definition, Filing, Kind, Service, dependency::Requirement},
     storage::{Database, Error, Result},
 };
 use serde::{Deserialize, Deserializer, Serialize};
@@ -70,13 +70,23 @@ fn present_data<'de, D: Deserializer<'de>>(
     serde_json::Value::deserialize(value).map(Some)
 }
 
-/// The CLI writes only beneath the worker's sandbox-owned TMPDIR, never SQLite.
-pub fn file(token: &str, title: &str, goal: &str, criteria: &[String]) -> Result<i64> {
-    send(Request::FollowUp {
-        token: token.into(),
-        title: title.into(),
-        goal: goal.into(),
-        criteria: criteria.to_vec(),
+/// The CLI writes only beneath the worker's sandbox-owned TMPDIR, never SQLite. The answer
+/// is the new draft, or the open task that already states the same problem.
+pub fn file(token: &str, title: &str, goal: &str, criteria: &[String]) -> Result<Filing> {
+    let reply = exchange(
+        Request::FollowUp {
+            token: token.into(),
+            title: title.into(),
+            goal: goal.into(),
+            criteria: criteria.to_vec(),
+        },
+        Duration::from_secs(15),
+    )?;
+    let queued = reply.data.is_some();
+    receipt(reply).map(if queued {
+        Filing::Queued
+    } else {
+        Filing::Filed
     })
 }
 
@@ -105,7 +115,10 @@ pub fn knowledge(token: &str, lookup: crate::cli::knowledge::Lookup) -> Result<s
 }
 
 fn send(request: Request) -> Result<i64> {
-    let reply = exchange(request, Duration::from_secs(15))?;
+    receipt(exchange(request, Duration::from_secs(15))?)
+}
+
+fn receipt(reply: Response) -> Result<i64> {
     reply.id.ok_or_else(|| {
         Error::Conflict(
             reply
@@ -301,15 +314,20 @@ fn apply(path: &Path, capability: &Capability) -> Result<Response> {
                 stage_timeout_ms: None,
                 check_runs: 1,
             };
+            let (id, data) = match service.file_follow_up(
+                &token,
+                capability.task,
+                capability.attempt,
+                &definition,
+            )? {
+                Filing::Filed(id) => (Some(id), None),
+                Filing::Queued(id) => (Some(id), Some(serde_json::json!("queued"))),
+                Filing::Unstated => (None, None),
+            };
             Ok(Response {
-                id: Some(service.file_follow_up(
-                    &token,
-                    capability.task,
-                    capability.attempt,
-                    &definition,
-                )?),
+                id,
                 error: None,
-                data: None,
+                data,
             })
         }
         Request::Dependency { token, requirement } => Ok(Response {

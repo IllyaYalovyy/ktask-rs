@@ -7,7 +7,9 @@ use super::{
     backoff::{self, Notice},
     provider::{self, Access, Provider},
     remediation,
-    turn::{operational_failure, provider_invocation, provider_turn, role_model},
+    turn::{
+        callback_capability, operational_failure, provider_invocation, provider_turn, role_model,
+    },
     worker_io::producer_notice,
 };
 use crate::{
@@ -110,7 +112,7 @@ fn remediate_once(
         ctx,
         ("remediator", "Remediation"),
         (
-            agent::judge_prompt(run, &evidence)?,
+            agent::judge_prompt(run, &evidence, &ctx.paths.executable, &ctx.workspace.root)?,
             agent::judge_schema(),
             TemplateHash::of_turn(prompt::Turn::Judge, &run.effective_category()),
         ),
@@ -273,7 +275,7 @@ fn remediation_turn(
             &schema,
             prompt,
         );
-        let invocation = provider_invocation(
+        let mut invocation = provider_invocation(
             provider,
             launch,
             access,
@@ -282,6 +284,7 @@ fn remediation_turn(
             ctx.scratch_root(),
             ctx.workspace.worker_lock.clone(),
         )?;
+        invocation.callback = (access == Access::Write).then(|| callback_capability(run, ctx));
         let outcome = provider_turn(
             service,
             run,

@@ -306,7 +306,7 @@ fn the_remediator_and_the_planner_read_the_brief() -> Result {
     let planner = read(&f, "turn-planning-1");
     assert!(planner.contains("- Keep the header row (#1)"), "{planner}");
 
-    // The starting checks fail, so the remediator is the first to work.
+    // The starting checks fail and the worker finds no flaky test, so the remediator takes over.
     f.ok(&["run"])?;
     f.wait_task_state("done")?;
     let remediator = read(&f, "turn-remediation-1");
@@ -314,7 +314,13 @@ fn the_remediator_and_the_planner_read_the_brief() -> Result {
         remediator.contains("- Keep the header row (#1)"),
         "{remediator}"
     );
-    assert_eq!(steps(&f)?[0], step("remediation", "succeeded", 1));
+    assert_eq!(
+        steps(&f)?[..2],
+        [
+            step("execution", "succeeded", 1),
+            step("remediation", "succeeded", 1)
+        ]
+    );
     f.shutdown()?;
     Ok(())
 }

@@ -368,19 +368,24 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         criterion,
     } = command
     {
-        let id = crate::runner::callback::file(
+        use crate::application::Filing;
+        let reply = match crate::runner::callback::file(
             cli.worker_token.as_deref().unwrap_or_default(),
             title,
             goal,
             criterion,
-        )?;
-        return emit(
-            output::Reply {
+        )? {
+            Filing::Filed(id) => output::Reply {
                 data: json!({"action":"created","tasks":[{"id":id,"version":1}]}),
                 text: format!("created follow-up draft: #{id} v1\n"),
             },
-            cli.json,
-        );
+            Filing::Queued(id) => output::Reply {
+                data: json!({"action":"queued","tasks":[{"id":id}]}),
+                text: format!("already queued: #{id}\n"),
+            },
+            Filing::Unstated => unreachable!("the callback files or names a task"),
+        };
+        return emit(reply, cli.json);
     }
     if let Command::DependencyRequest { requirement } = command {
         let id = crate::runner::callback::dependency(

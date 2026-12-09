@@ -280,7 +280,11 @@ fn answered_turn(
         ..
     } = *ask;
     let configured = turn.role;
-    let notes = format!("{notes}{}", dropped_digest(service, run, role)?);
+    let notes = format!(
+        "{notes}{}{}",
+        dropped_digest(service, run, role)?,
+        queue_notes(service, run, role)?
+    );
     let packet = crate::scratch::Scratch::new(&ctx.paths.state.join("review-packets"))?;
     let tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
     let preparation_origin = if ask.supervisor_repair.is_some() {
@@ -472,14 +476,19 @@ impl Turn<'_> {
             ctx.scratch_root(),
             ctx.workspace.worker_lock.clone(),
         )?;
-        invocation.callback = (access == Access::Write).then(|| callback::Capability {
-            project: ctx.workspace.root.clone(),
-            state: ctx.paths.state.clone(),
-            task: run.task,
-            attempt: run.attempt,
-            token: run.token.clone(),
-        });
+        invocation.callback = (access == Access::Write).then(|| callback_capability(run, ctx));
         Ok(invocation)
+    }
+}
+
+/// What lets a writing turn of `run` reach the supervisor's callbacks.
+pub(super) fn callback_capability(run: &Run, ctx: &Context<'_>) -> callback::Capability {
+    callback::Capability {
+        project: ctx.workspace.root.clone(),
+        state: ctx.paths.state.clone(),
+        task: run.task,
+        attempt: run.attempt,
+        token: run.token.clone(),
     }
 }
 
@@ -505,6 +514,15 @@ pub(super) fn file(
     let named = named.trim().lines().next().unwrap_or_default();
     service.note(run, &format!("Finding {filed}: {named}"))?;
     Ok(filed)
+}
+
+/// The queue, for the turns that file a follow-up or check one: the repairing worker, the
+/// reviewers and the final judge. Empty for any other role.
+fn queue_notes(service: &Service, run: &Run, role: &str) -> Result<String> {
+    if !matches!(role, "repair" | "review" | "validation") {
+        return Ok(String::new());
+    }
+    service.queue_digest(run.task)
 }
 
 /// What the final judge already threw away in this task, for the reviewers and the judge

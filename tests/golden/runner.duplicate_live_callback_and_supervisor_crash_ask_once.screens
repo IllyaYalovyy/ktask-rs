@@ -3,7 +3,7 @@
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Question for you                                                                                  │
-│‖ Setup <t> → ✗ Baseline <t> → ✓ Repair×2   ? → ○ Implement → ○ Verify → ○ Review → ○ Validate    │
+│‖ Setup <t> → ✗ Baseline <t> → ✓ Repair×3   ? → ○ Implement → ○ Verify → ○ Review → ○ Validate    │
 │→ ○ Commit → – Push                                                                               │
 │#1 asks you: Make the tool available on PATH.                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯

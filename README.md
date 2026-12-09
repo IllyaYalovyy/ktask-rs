@@ -167,13 +167,28 @@ Workflow rail, every call in Activity, and the redirect rounds in the attempt's 
 
 Checks are mechanical and cost no tokens. Before a task's first agent turn the supervisor runs
 the project checks on its clean starting commit. A red start is the project's problem, not the
-task's: the remediator settles it, no repair round is spent, and the worker then implements the
-task. When a check fails after work, the worker receives the project’s reported diagnostics
+task's, and spends no repair round: the worker gets one turn that only disables flaky tests,
+the remediator settles anything else, and the worker then implements the task. When a check
+fails after work, the worker receives the project’s reported diagnostics
 or a short excerpt of the captured output, with a link to the full transcript. The worker keeps fixing for
 as long as the task has repair rounds; at round ten the remediator takes over. A worker that
-finds the failure is not caused by its task says so instead of editing unrelated code, and the
-remediator takes over at once. The remediator disables a test it has shown to be flaky and files
-a draft to fix, replace or remove it. Fewer passed or more
+can neither fix the failure within its task nor disable it as flaky, such as a deterministic
+failure in code the task did not touch, says so instead of editing unrelated code, and the
+remediator takes over at once.
+
+A flaky test never sends a task to the remediator. A test is flaky when the task did not add or
+change it and it is shown to fail intermittently: it passed on the same or an equivalent tree,
+or its failure is timing or ordering. The worker (or the remediator, when it is already working
+on the task) disables that test and nothing else, never product code, golden files or other
+tests, with `#[ignore = "Flaky: <how it fails>; see #N"]`, files one draft titled
+`[finding #T] <test> fails intermittently and is disabled` that says where the test is, how it
+failed with the evidence, and the options (make it stable, or delete it if what it covers is
+proven elsewhere), and carries on. When an open task already covers the test, nothing is filed
+and the reason names that task. A test the task added or changed that fails intermittently is a
+blocker to fix, never to disable. Reviewers and the final judge check every disable: the test is
+untouched by the task, the follow-up exists and nothing else is ignored.
+
+Fewer passed or more
 ignored tests reach the final judge as a supervisor advisory: a signal to investigate, never an
 automatic finding.
 Provider and process-launch failures retain bounded retries and the infrastructure failure limit.
@@ -196,8 +211,7 @@ one clear question for the owner. A rewrite or insertion ends that attempt as
 interrupted, spending no budget, and the queue continues on the new plan. Work the remediator
 accepts or fixes before the final judge has ruled on it, because the checks kept failing, is
 reviewed and judged before it completes. With any judgment the remediator may list out-of-scope
-problems it verified, such as a flaky test; each is filed once as a draft at the end of the
-queue. The remediator gets
+problems it verified; each is filed once as a draft at the end of the queue. The remediator gets
 three decided turns per task since the last Run or Retry (a question does not count); then the
 task stops with "Remediation did not finish the task" and you decide.
 Forms support paste, cursor editing, `Ctrl-A` to clear, `Ctrl-S` to apply, and `Esc` to cancel.

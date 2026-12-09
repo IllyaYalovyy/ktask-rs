@@ -137,24 +137,24 @@ fn phases(
             .attempts_used;
         let outcome = match progress.phase {
             Phase::Fix if run.definition.attempt_limit.is_some_and(|limit| attempts_used >= limit) => Outcome::FinalFailure("protocol", "Coding attempt limit exhausted; work and evidence retained. c Models raises the limit; r Retry restarts it.".into()),
-            Phase::Implement | Phase::Fix => ai(
+            Phase::Baseline if progress.why != STARTING_CHECKS_FAIL => {
+                let tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
+                let base = review_range(service, run, ctx, &tree)?;
+                checks::run(service, run, ctx, checks, (&tree, base.base()), checks::Purpose::Baseline)?
+            }
+            Phase::Baseline | Phase::Implement | Phase::Fix => ai(
                 service,
                 run,
                 ctx,
-                if progress.phase == Phase::Fix {
-                    "repair"
-                } else {
+                if progress.phase == Phase::Implement {
                     "execution"
+                } else {
+                    "repair"
                 },
                 &format!("{}{}", progress.context,
                     service.artifact_manifest(run.attempt, &ctx.paths.state)?),
             )?,
             Phase::Integrate => super::delivery::continue_integration(service, run, ctx)?,
-            Phase::Baseline => {
-                let tree = ctx.workspace.fingerprint(&ctx.scratch_root())?;
-                let base = review_range(service, run, ctx, &tree)?;
-                checks::run(service, run, ctx, checks, (&tree, base.base()), checks::Purpose::Baseline)?
-            }
             Phase::Judge | Phase::FinalJudge => {
                 if ops_retries(service, run, ctx, progress)? {
                     continue;
@@ -211,25 +211,11 @@ fn phases(
             continue;
         }
         if progress.phase == Phase::Baseline {
-            match outcome {
-                Outcome::Passed(_) => {
-                    service.note(
-                        run,
-                        "Starting state verified: every check passes before work begins",
-                    )?;
-                    progress.phase = Phase::Implement;
-                    service.save_progress(run, progress)?;
-                    continue;
-                }
-                Outcome::VerificationFailed { report, .. } => {
-                    // A failing starting state is the project's problem, not this task's:
-                    // the remediator settles it and no repair round of the task is spent.
-                    escalate(service, run, progress, STARTING_CHECKS_FAIL, &report)?;
-                    service.save_progress(run, progress)?;
-                    continue;
-                }
-                other => return Ok(other),
+            if let Some(outcome) = starting_state(service, run, progress, outcome)? {
+                return Ok(outcome);
             }
+            service.save_progress(run, progress)?;
+            continue;
         }
         match outcome {
             Outcome::Passed(report) => match progress.phase {
@@ -392,6 +378,56 @@ fn phases(
     }
 }
 
+/// Moves on from the starting checks, or from the worker's one turn on their failure. A
+/// failing start is the project's problem, not this task's, and spends no repair round: the
+/// worker disables a flaky test and the work begins, and the remediator settles anything
+/// else. An outcome handed back ends the run.
+fn starting_state(
+    service: &Service,
+    run: &Run,
+    progress: &mut Progress,
+    outcome: Outcome,
+) -> Result<Option<Outcome>> {
+    let worker_turn = progress.why == STARTING_CHECKS_FAIL;
+    match outcome {
+        Outcome::Passed(_) => {
+            if worker_turn {
+                progress.context = "The starting checks failed before any work, and your last turn settled that: a test you disabled stays part of this change. Implement the task now.".into();
+                progress.evidence.clear();
+                progress.why.clear();
+                service.note(run, "Starting checks settled by the worker · work begins")?;
+            } else {
+                service.note(
+                    run,
+                    "Starting state verified: every check passes before work begins",
+                )?;
+            }
+            progress.phase = Phase::Implement;
+        }
+        Outcome::VerificationFailed { report, .. } => {
+            progress.context = format!(
+                "{STARTING_CHECKS_FAIL}, so this task did not cause the failure and it spends no repair round. Do not start the task in this turn. When every failure is a flaky test, disable each as the flaky-test rule says and return complete. Otherwise change nothing and return not_caused: the remediator settles the starting state.\nFailing checks:\n{report}"
+            );
+            progress.why = STARTING_CHECKS_FAIL.into();
+            service.note(
+                run,
+                &format!("{STARTING_CHECKS_FAIL} · the worker looks for a flaky test"),
+            )?;
+            progress.evidence = report;
+        }
+        Outcome::NotCaused(claim) | Outcome::Changes { report: claim } => {
+            let report = format!(
+                "{}\nThe worker found no flaky test to disable (verify it): {}",
+                progress.evidence,
+                readable(&claim)
+            );
+            escalate(service, run, progress, STARTING_CHECKS_FAIL, &report)?;
+        }
+        other => return Ok(Some(other)),
+    }
+    Ok(None)
+}
+
 fn verify_work(
     service: &mut Service,
     run: &Run,
@@ -534,8 +570,8 @@ fn review_range(
     ctx.workspace.review_scope(base, tree)
 }
 
-/// What the final judge reads in its prompt besides the evidence: the round, the
-/// supervisor's advisories and the queue, so an out-of-scope finding is deferred once.
+/// What only the final judge reads in its prompt besides the evidence: the round, the
+/// supervisor's advisories and the earlier direction calls.
 fn final_judge_notes(service: &Service, run: &Run, progress: &Progress) -> Result<String> {
     let mut notes = format!(
         "This is repair round {} of {REPAIR_ROUNDS}.",
@@ -549,7 +585,6 @@ fn final_judge_notes(service: &Service, run: &Run, progress: &Progress) -> Resul
         }
     }
     notes.push_str(&service.direction_digest(run)?);
-    notes.push_str(&service.queue_digest(run.task)?);
     Ok(notes)
 }
 
@@ -820,7 +855,7 @@ pub(super) fn fix_checks(
 pub(super) fn prepare_check_repair(progress: &mut Progress, report: &str) {
     progress.round += 1;
     progress.context = format!(
-        "Supervisor checks failed, repair round {}/{REPAIR_ROUNDS}. Make every check pass by fixing the cause; never skip, weaken or delete a test. Preserve useful work and the full goal.\nPrior failure context (scope only; not proof of current success):\n{report}",
+        "Supervisor checks failed, repair round {}/{REPAIR_ROUNDS}. Make every check pass by fixing the cause; never weaken or delete a test, and disable one only as the flaky-test rule allows. Preserve useful work and the full goal.\nPrior failure context (scope only; not proof of current success):\n{report}",
         progress.round,
     );
     progress.phase = Phase::Fix;

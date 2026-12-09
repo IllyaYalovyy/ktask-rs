@@ -281,7 +281,8 @@ fn step_stage(role: &str, phase: Option<Phase>) -> Stage {
         "review" => Stage::Review,
         "validation" => Stage::Validate,
         "remediation" => Stage::Repair,
-        _ if phase == Some(Phase::Fix) => Stage::Repair,
+        // A worker turn in the starting phase repairs a failing start.
+        _ if matches!(phase, Some(Phase::Fix | Phase::Baseline)) => Stage::Repair,
         _ => Stage::Build,
     }
 }

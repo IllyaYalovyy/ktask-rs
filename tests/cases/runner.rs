@@ -9113,6 +9113,18 @@ printf debris > "$TMPDIR/generated/deep/file"
 case "$prompt" in *"Interactive Remediate action"*)
  printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"judgment\":{{\"action\":\"insert\",\"tasks\":[{{\"title\":\"Manual repair prerequisite\",\"goal\":\"Finish the preserved result\",\"criteria\":[\"result.txt contains verified\"]}}],\"reason\":\"Preserve the partial implementation before the repair\"}}}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0;;
 esac
+if [ "$repair" = yes ] && [ -f "$HOME/flaky-test" ] && ! grep -q 'ignore = "Flaky' export.rs; then
+ printf '%s' "$prompt" > "$HOME/prompt-flaky-worker"
+ callback=$(printf '%s\n' "$prompt" | sed -n 's/.*exact executable: \(.*\) --title TITLE.*/\1/p')
+ eval "$callback --title '[finding #1] export_finishes_in_time fails intermittently and is disabled' --goal 'Where: export.rs. How it failed: timed out once and passed on the same tree. Options: make it stable, or delete it if what it covers is proven elsewhere.' --criterion 'The test is stable and enabled, or deleted with what it covers proven elsewhere.'" > "$HOME/flaky-receipt" || exit 41
+ if [ -f "$HOME/flaky-hold" ]; then rm "$HOME/flaky-hold"; touch "$HOME/flaky-filed"; sleep 30; fi
+ id=$(sed -n 's/.*#\([0-9]*\).*/\1/p' "$HOME/flaky-receipt")
+ printf '#[ignore = "Flaky: times out under load; see #%s"]\nfn export_finishes_in_time() {{}}\n' "$id" > export.rs
+ printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"complete\",\"summary\":\"Disabled the flaky export test\",\"question\":null,\"direction\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"export.rs\"}}],\"findings\":[]}}"}}}}' '{{"type":"turn.completed","usage":{{}}}}'; exit 0
+fi
+case "$prompt" in *"Do not start the task in this turn"*)
+ printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"not_caused\",\"summary\":\"The build check fails the same way every time\",\"question\":null,\"direction\":null,\"criteria\":[{{\"ordinal\":1,\"passed\":false,\"evidence\":\"Nothing was started\"}}],\"findings\":[]}}"}}}}' '{{"type":"turn.completed","usage":{{}}}}'; exit 0;;
+esac
 if [ "$repair" = yes ] && [ -f "$HOME/worker-not-caused" ]; then
  rm "$HOME/worker-not-caused"
  printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"outcome\":\"not_caused\",\"summary\":\"The build check fails in code this task did not touch\",\"question\":null,\"direction\":{{\"call\":\"improving\",\"evidence\":\"The work is closer to done.\",\"plan\":null,\"question\":null}},\"criteria\":[{{\"ordinal\":1,\"passed\":true,\"evidence\":\"result.txt holds the verified result\"}}],\"findings\":[]}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
@@ -9126,6 +9138,10 @@ case "$prompt" in *"You are the remediator"*)
  fi
  if [ -f "$HOME/remediator-accepts" ]; then
   printf '%s\n' '{{"type":"item.completed","item":{{"type":"agent_message","text":"{{\"judgment\":{{\"action\":\"accept\",\"reason\":\"The goal is met; the remaining finding is out of scope\\nresult.txt holds the verified result\"}}}}"}}}}' '{{"type":"turn.completed","usage":{{"input_tokens":100,"cached_input_tokens":40,"output_tokens":10}}}}'; exit 0
+ fi
+ if [ -f "$HOME/remediator-files-follow-up" ]; then
+  callback=$(printf '%s\n' "$prompt" | sed -n 's/.*flaky-test rule: \(.*\) --title TITLE.*/\1/p')
+  eval "$callback --title '[finding #1] start_check fails intermittently and is disabled' --goal 'Where: the build check.' --criterion 'The test is stable and enabled, or deleted.'" > "$HOME/remediator-receipt" || exit 42
  fi
  if [ -f "$HOME/remediator-fixes" ]; then
   cat "$HOME/remediator-fixes" > result.txt
@@ -13324,6 +13340,33 @@ fn failed_attempts_are_repaired_automatically_and_real_stops_show_a_red_banner()
         t.finish()?;
         f.no_scratch()?;
     }
+    Ok(())
+}
+
+#[test]
+fn a_runner_that_exits_without_a_stored_change_ends_starting_on_screen() -> Result {
+    let f = Fixture::new()?;
+    f.provider("slow")?;
+    f.add("Too little time")?;
+    f.ok(&["edit", "1", "--timeout-ms", "200"])?;
+    f.process().args(["run"]).output()?;
+    f.state("failed")?;
+    // The runner of the failed task is still on its way out: it holds its registration.
+    let registration = OpenOptions::new()
+        .read(true)
+        .write(true)
+        .open(f.scratch.path().join("state/ktask-dev/runners/1.lock"))?;
+    registration.try_lock()?;
+    let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 36)?;
+    t.screen("starting", |s| s.contains("│Starting"))?;
+    // It exits and stores nothing more; the screen still has to notice.
+    registration.unlock()?;
+    t.screen("failed", |s| {
+        s.contains("│Failed") && s.contains("[r Retry]")
+    })?;
+    t.send("q")?;
+    t.finish()?;
+    f.no_scratch()?;
     Ok(())
 }
 
@@ -19171,6 +19214,158 @@ fn two_projects_run_at_once_and_stay_separate() -> Result {
     Ok(())
 }
 
+/// A project whose check fails while its export test is enabled, with one task to run.
+fn flaky_project(red_start: bool) -> Result<Fixture> {
+    let f = Fixture::new()?;
+    fs::write(
+        f.root.join("export.rs"),
+        "fn export_finishes_in_time() {}\n",
+    )?;
+    f.git(&["add", "export.rs"])?;
+    f.git(&["commit", "-m", "Add the export test"])?;
+    f.ok(&[
+        "check-set",
+        "build",
+        "--command",
+        "grep -q 'ignore = \"Flaky' export.rs || { echo 'export_finishes_in_time timed out'; exit 1; }",
+    ])?;
+    if red_start {
+        f.ok(&["init", "--check-before-task", "on"])?;
+    }
+    fs::write(f.scratch.path().join("flaky-test"), "")?;
+    f.add("Work beside a flaky test")?;
+    Ok(f)
+}
+
+/// Runs until the fake worker has filed its follow-up, then pauses it there.
+fn pause_after_filing(f: &Fixture) -> Result {
+    fs::write(f.scratch.path().join("flaky-hold"), "")?;
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
+    support::eventually("the follow-up is filed", || {
+        Ok(f.scratch.path().join("flaky-filed").exists().then_some(()))
+    })?;
+    f.ok(&["pause"])?;
+    assert!(runner.0.wait()?.success());
+    assert_eq!(f.ok(&["show", "1"])?["status"], "paused");
+    Ok(())
+}
+
+/// The worker read the rule and the queue; both judges read the check and the follow-up.
+fn assert_flaky_prompts(f: &Fixture, title: &str) -> Result {
+    let worker = fs::read_to_string(f.scratch.path().join("prompt-flaky-worker"))?;
+    for needed in [
+        "Flaky-test rule.",
+        "export_finishes_in_time timed out",
+        "Queued tasks",
+    ] {
+        assert!(worker.contains(needed), "{needed}: {worker}");
+    }
+    for judge in ["prompt-review", "prompt-validation"] {
+        let prompt = fs::read_to_string(f.scratch.path().join(judge))?;
+        assert!(
+            prompt.contains("Check every test this change disables"),
+            "{prompt}"
+        );
+        assert!(
+            prompt.contains("\n#2 [finding #") && prompt.contains(title),
+            "{prompt}"
+        );
+    }
+    Ok(())
+}
+
+#[test]
+fn a_flaky_check_failure_is_disabled_by_the_worker_without_a_remediator_turn() -> Result {
+    const TITLE: &str = "export_finishes_in_time fails intermittently and is disabled";
+    // After the work, on the starting checks, when an open task already covers the test, and
+    // when the worker is paused between filing the follow-up and disabling the test.
+    for (red_start, covered, paused) in [
+        (false, false, false),
+        (true, false, false),
+        (false, true, false),
+        (true, false, true),
+    ] {
+        let case = format!("red start {red_start}, covered {covered}, paused {paused}");
+        let f = flaky_project(red_start)?;
+        if covered {
+            f.ok(&[
+                "add",
+                "--title",
+                &format!("[finding #9] {TITLE}"),
+                "--goal",
+                "Stabilize it",
+                "--criterion",
+                "It is stable",
+                "--approval",
+                "draft",
+            ])?;
+        }
+        if paused {
+            pause_after_filing(&f)?;
+        }
+        f.ok(&["run"])?;
+
+        let task = f.ok(&["show", "1"])?;
+        assert_eq!(task["status"], "succeeded", "{case}: {task}");
+        let db = f.db()?;
+        let roles: Vec<String> = db
+            .connection()
+            .prepare("SELECT role FROM attempt_steps ORDER BY id")?
+            .query_map([], |r| r.get(0))?
+            .collect::<rusqlite::Result<_>>()?;
+        let mut expected = if red_start {
+            vec!["check", "execution", "execution"]
+        } else {
+            vec!["execution", "check", "execution"]
+        };
+        // The paused turn on the failing start is taken again, without new starting checks.
+        if paused {
+            expected.insert(1, "execution");
+        }
+        expected.extend(["check", "review", "validation"]);
+        assert_eq!(roles, expected, "{case}");
+        assert!(
+            !f.scratch.path().join("remediator-turns").exists(),
+            "{case}"
+        );
+        assert_eq!(repair_rounds(&f)?, i64::from(!red_start), "{case}");
+
+        // One follow-up draft, whether the worker filed it or an open task already did.
+        let draft = f.ok(&["show", "2"])?;
+        assert_eq!(draft["lifecycle"], "new", "{case}: {draft}");
+        let tasks: i64 = db
+            .connection()
+            .query_row("SELECT count(*) FROM tasks", [], |r| r.get(0))?;
+        assert_eq!(tasks, 2, "{case}");
+        let receipt = fs::read_to_string(f.scratch.path().join("flaky-receipt"))?;
+        assert_eq!(
+            receipt,
+            if covered || paused {
+                "already queued: #2\n"
+            } else {
+                "created follow-up draft: #2 v1\n"
+            },
+            "{case}"
+        );
+        if !covered {
+            assert_eq!(draft["title"], format!("[finding #1] {TITLE}"), "{draft}");
+            assert_eq!(draft["origin_task_id"], 1, "{draft}");
+            assert_eq!(
+                draft["revisions"][0]["actor"], "ai: worker attempt #1",
+                "{draft}"
+            );
+        }
+        assert_eq!(
+            f.git(&["show", "HEAD:export.rs"])?,
+            "#[ignore = \"Flaky: times out under load; see #2\"]\nfn export_finishes_in_time() {}\n"
+        );
+
+        assert_flaky_prompts(&f, TITLE)?;
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
 #[test]
 fn red_start_is_repaired_and_the_original_task_is_verified() -> Result {
     for mouse in [false, true] {
@@ -19198,8 +19393,9 @@ fn red_start_is_repaired_and_the_original_task_is_verified() -> Result {
         f.state("succeeded")?;
         let task = f.ok(&["show", "1"])?;
         assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
-        // A red start is the project's problem: the remediator gets the failing evidence,
-        // and its plan sends the worker to repair the cause and do the task. No round is spent.
+        // A red start is the project's problem: the worker finds no flaky test in it, the
+        // remediator gets the failing evidence, and its plan sends the worker to repair the
+        // cause and do the task. No round is spent.
         let remediator = fs::read_to_string(f.scratch.path().join("prompt-judge"))?;
         assert!(remediator.contains("The starting checks fail before any work began"));
         assert!(remediator.contains("Check build failed (exit 1)"));
@@ -19218,6 +19414,7 @@ fn red_start_is_repaired_and_the_original_task_is_verified() -> Result {
             roles,
             [
                 "check",
+                "execution",
                 "remediation",
                 "execution",
                 "check",
@@ -19241,7 +19438,9 @@ fn red_start_the_remediator_fixes_lets_the_worker_implement_the_task() -> Result
         .args(["--json", "init", "--check-before-task", "on"])
         .output()?;
     assert!(matches!(on.status.code(), Some(0 | 4)));
-    // The remediator's own change makes the starting check pass.
+    // The remediator's own change makes the starting check pass, and it can file a
+    // follow-up itself, so that a test it disables names the task.
+    fs::write(f.scratch.path().join("remediator-files-follow-up"), "")?;
     fs::write(
         f.scratch.path().join("remediator-fixes"),
         "repaired start\n",
@@ -19262,6 +19461,7 @@ fn red_start_the_remediator_fixes_lets_the_worker_implement_the_task() -> Result
         roles,
         [
             "check",
+            "execution",
             "remediation",
             "check",
             "execution",
@@ -19271,6 +19471,11 @@ fn red_start_the_remediator_fixes_lets_the_worker_implement_the_task() -> Result
         ]
     );
     assert_eq!(repair_rounds(&f)?, 0);
+    let follow_up = f.ok(&["show", "2"])?;
+    assert_eq!(
+        follow_up["revisions"][0]["actor"], "ai: remediator attempt #1",
+        "{follow_up}"
+    );
     assert_eq!(
         task["attempts"][0]["outcome"]
             .as_str()

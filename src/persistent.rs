@@ -8,7 +8,7 @@ use crate::{
         self as domain, Definition, EvidenceCursor, EvidenceSearch, ModelConfig, Service,
         VersionedTask,
         session::ExecutionSession,
-        situation::{Next, Readiness, Runtime, TaskFacts},
+        situation::{Next, Readiness, Runtime, Situation, TaskFacts},
         transfer,
     },
     backend::{Backend, EvidenceAt},
@@ -421,7 +421,11 @@ impl StoredWorkspace {
                     .execution_session
                     .as_ref()
                     .is_some_and(ExecutionSession::pause_pending);
-                if pause_pending
+                // "Starting" rests on a runner's registration, which can end without a
+                // stored change, so it is read again until it settles.
+                let starting = screen.current_situation == Some(Situation::Starting);
+                if starting
+                    || pause_pending
                     || screen
                         .current()
                         .is_some_and(|t| matches!(t.status(), Status::Running | Status::Paused))
@@ -434,8 +438,8 @@ impl StoredWorkspace {
                     let running = screen
                         .current()
                         .is_some_and(|task| task.status() == Status::Running);
-                    let unchanged =
-                        crate::runner::supervisor_alive(&self.service).is_ok_and(|alive| {
+                    let unchanged = !starting
+                        && crate::runner::supervisor_alive(&self.service).is_ok_and(|alive| {
                             Some(alive) == screen.supervisor_alive
                                 && (alive || !(running || pause_pending))
                         });

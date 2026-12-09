@@ -915,7 +915,7 @@ case " $* " in
         if [ -f "$HOME/hold-next-worker" ]; then
             prompt=$(cat)
             case "$prompt" in
-                *"Next approved work"*)
+                *"Task: Next approved work"*)
                     touch next-task-uncommitted "$HOME/next-worker-started"
                     while [ -f "$HOME/hold-next-worker" ]; do sleep 0.05; done;;
             esac

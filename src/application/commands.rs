@@ -159,6 +159,26 @@ fn stated_problem(title: &str) -> &str {
         .map_or(title, |(_, problem)| problem)
 }
 
+/// The oldest open task that states the problem `title` states, whichever task filed it.
+fn open_task_stating(db: &Connection, project: i64, title: &str) -> Result<Option<i64>> {
+    let problem = |title: &str| {
+        stated_problem(title.trim())
+            .trim_end_matches('.')
+            .to_lowercase()
+    };
+    let wanted = problem(title);
+    let open: Vec<(i64, String)> = db
+        .prepare(
+            "SELECT id, title FROM task_details WHERE project_id=?1
+             AND lifecycle IN ('new','ready','blocked') ORDER BY id",
+        )?
+        .query_map(params![project], |r| Ok((r.get(0)?, r.get(1)?)))?
+        .collect::<rusqlite::Result<_>>()?;
+    Ok(open
+        .into_iter()
+        .find_map(|(id, title)| (problem(&title) == wanted).then_some(id)))
+}
+
 /// Appends a draft to the end of the queue as follow-up work of `origin` (task, attempt).
 fn insert_follow_up(
     tx: &Transaction<'_>,
@@ -206,7 +226,7 @@ impl Service {
         expected_task: i64,
         expected_attempt: i64,
         definition: &Definition,
-    ) -> Result<i64> {
+    ) -> Result<Filing> {
         require(!token.trim().is_empty(), "Worker token is required")?;
         definition.validate()?;
         self.validate_definition_models(definition)?;
@@ -214,12 +234,12 @@ impl Service {
             .db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let source: Option<(i64, i64)> = tx.query_row(
-            "SELECT a.task_id, a.id FROM attempts a JOIN current_tasks t ON t.id=a.task_id AND t.project_id=a.project_id WHERE a.project_id=?1 AND a.execution_token=?2 AND a.state='running' AND EXISTS (SELECT 1 FROM attempt_steps s WHERE s.attempt_id=a.id AND s.role IN ('execution','remediation') AND s.state='running')",
+        let source: Option<(i64, i64, String)> = tx.query_row(
+            "SELECT a.task_id, a.id, s.role FROM attempts a JOIN current_tasks t ON t.id=a.task_id AND t.project_id=a.project_id JOIN attempt_steps s ON s.attempt_id=a.id AND s.role IN ('execution','remediation') AND s.state='running' WHERE a.project_id=?1 AND a.execution_token=?2 AND a.state='running'",
             params![self.project_id, token],
-            |row| Ok((row.get(0)?, row.get(1)?)),
+            |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
         ).optional()?;
-        let (origin_task, origin_attempt) = source.ok_or_else(|| {
+        let (origin_task, origin_attempt, role) = source.ok_or_else(|| {
             Error::Conflict(
                 "Worker callback requires an active execution attempt on current task".into(),
             )
@@ -228,15 +248,24 @@ impl Service {
             origin_task == expected_task && origin_attempt == expected_attempt,
             "Worker callback source changed",
         )?;
+        // A turn repeated after an interruption files what it filed before only once.
+        if let Some(id) = open_task_stating(&tx, self.project_id, &definition.title)? {
+            return Ok(Filing::Queued(id));
+        }
+        let by = if role == "remediation" {
+            "remediator"
+        } else {
+            "worker"
+        };
         let id = insert_follow_up(
             &tx,
             self.project_id,
             (origin_task, origin_attempt),
             definition,
-            &format!("worker attempt #{origin_attempt}"),
+            &format!("{by} attempt #{origin_attempt}"),
         )?;
         tx.commit()?;
-        Ok(id)
+        Ok(Filing::Filed(id))
     }
     /// The open tasks of the queue other than `task`, for the final judge: a finding one of
     /// them already covers is not deferred again.
@@ -304,18 +333,8 @@ impl Service {
         let Some(problem) = finding.line() else {
             return Ok(Filing::Unstated);
         };
-        let open: Vec<(i64, String)> = self
-            .db
-            .connection()
-            .prepare(
-                "SELECT id, title FROM task_details WHERE project_id=?1
-                 AND lifecycle IN ('new','ready','blocked') ORDER BY id",
-            )?
-            .query_map(params![self.project_id], |r| Ok((r.get(0)?, r.get(1)?)))?
-            .collect::<rusqlite::Result<_>>()?;
-        let same = |title: &str| stated_problem(title).to_lowercase() == problem.to_lowercase();
-        if let Some((id, _)) = open.iter().find(|(_, title)| same(title)) {
-            return Ok(Filing::Queued(*id));
+        if let Some(id) = open_task_stating(self.db.connection(), self.project_id, problem)? {
+            return Ok(Filing::Queued(id));
         }
         let definition = Definition {
             title: format!("[finding #{}] {problem}", run.task),
