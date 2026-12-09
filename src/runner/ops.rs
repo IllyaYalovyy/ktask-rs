@@ -6,6 +6,7 @@ use super::{Context, agent, control, provider::Provider, session::background_run
 use crate::{
     application::{
         Actor, ActorKind, ModelConfig, Service, Task, VersionedTask,
+        cause::{Cause, Tag, Untagged},
         execution::Run,
         lifecycle::Action,
         now_ms,
@@ -234,6 +235,134 @@ fn try_summarize(
         evidence: None,
         model: &model,
     })
+}
+
+/// Records tagged by one call: more wait for the next.
+const CAUSE_CHUNK: usize = 20;
+const NO_CAUSE: &str = "Ops gave no usable cause for this record.";
+
+/// Gives every finished failed check, blocker, remediation turn, failed attempt and owner
+/// escalation of `task` that has none its cause, from ops' reading of the evidence. A record
+/// ops cannot tag gets `unknown`. Nothing here can fail the run.
+pub(super) fn tag_causes(service: &mut Service, paths: &Paths, task: i64, stop: &AtomicBool) {
+    if let Err(error) = try_tag_causes(service, paths, task, stop) {
+        note!("ops: causes skipped ({error})");
+    }
+}
+
+fn try_tag_causes(service: &mut Service, paths: &Paths, id: i64, stop: &AtomicBool) -> Result<()> {
+    #[derive(Deserialize)]
+    struct Reply {
+        causes: Vec<Entry>,
+    }
+    #[derive(Deserialize)]
+    struct Entry {
+        record: usize,
+        cause: String,
+        reason: String,
+    }
+    let causes: Vec<&str> = Cause::ALL.iter().map(|cause| cause.as_str()).collect();
+    let schema = object(&json!({"causes":{"type":"array","items":object(&json!({
+        "record":{"type":"integer"},
+        "cause":{"type":"string","enum":causes},
+        "reason":{"type":"string"}
+    }))}}));
+    let list: String = Cause::ALL
+        .iter()
+        .map(|cause| format!("- {}: {}\n", cause.as_str(), cause.meaning()))
+        .collect();
+    loop {
+        if stop.load(Ordering::Relaxed) {
+            return Ok(());
+        }
+        let records = service.untagged_causes(id, CAUSE_CHUNK)?;
+        if records.is_empty() {
+            return Ok(());
+        }
+        let Some(task) = service.task(id)? else {
+            return Ok(());
+        };
+        let model = available(service)?;
+        let reply: Option<Reply> = match &model {
+            None => None,
+            Some(model) => {
+                let listed: String = records
+                    .iter()
+                    .enumerate()
+                    .map(|(index, record)| {
+                        format!(
+                            "\nRecord {} [{}]\n{}\n",
+                            index + 1,
+                            record.source.as_str(),
+                            clipped(&record.evidence)
+                        )
+                    })
+                    .collect();
+                let prompt = format!(
+                    "Tag each record below with the one cause that cost the time, from this list:\n{list}Answer with every record's number as record, its cause and, as reason, one plain sentence of at most {SENTENCE_CHARS} characters naming the evidence it rests on. Use unknown when the evidence does not say.\n\nTask #{id}: {}\n{listed}",
+                    task.definition().definition.title,
+                );
+                let turn = Turn::new(
+                    model.clone(),
+                    service.project_root()?,
+                    schema.clone(),
+                    prompt,
+                );
+                let answered = call(&turn, paths, || Ok(!stop.load(Ordering::Relaxed)));
+                settle_call(service, (id, task.definition().number), model, answered)?
+            }
+        };
+        // A call cut short by Stop says nothing about the records: they are read next time.
+        if stop.load(Ordering::Relaxed) {
+            return Ok(());
+        }
+        let mut tagged = Vec::new();
+        let mut untaggable = Vec::new();
+        for (index, record) in records.iter().enumerate() {
+            let entry = reply
+                .as_ref()
+                .and_then(|reply| reply.causes.iter().find(|entry| entry.record == index + 1));
+            match entry
+                .and_then(|entry| Some((Cause::parse(&entry.cause)?, sentence(&entry.reason)?)))
+            {
+                Some((cause, reason)) => tagged.push((record, cause, reason)),
+                None => untaggable.push(record),
+            }
+        }
+        let tags: Vec<Tag<'_>> = tagged
+            .iter()
+            .map(|(record, cause, reason)| Tag {
+                record,
+                cause: *cause,
+                reason,
+            })
+            .collect();
+        service.record_causes(id, model.as_ref(), &tags)?;
+        record_unknown(service, id, &untaggable, model.is_some())?;
+    }
+}
+
+/// What ktask writes for records ops could not tag, so none is asked about twice.
+fn record_unknown(
+    service: &mut Service,
+    task: i64,
+    records: &[&Untagged],
+    asked: bool,
+) -> Result<()> {
+    let reason = if asked {
+        NO_CAUSE
+    } else {
+        "No ops model could be asked."
+    };
+    let tags: Vec<Tag<'_>> = records
+        .iter()
+        .map(|record| Tag {
+            record,
+            cause: Cause::Unknown,
+            reason,
+        })
+        .collect();
+    service.record_causes(task, None, &tags)
 }
 
 fn owner_step(task: &Task) -> String {

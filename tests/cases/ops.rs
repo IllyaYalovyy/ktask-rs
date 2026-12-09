@@ -17,6 +17,23 @@ reply() {
  exit 0
 }
 case "$prompt" in
+ *"Tag each record below"*)
+  # One cause for each record, chosen by the kind of record the prompt names.
+  items=$(printf '%s\n' "$prompt" | sed -n 's/^Record \([0-9]*\) \[\([a-z]*\)\]$/\1 \2/p' | {
+   sep=""
+   while read -r number source; do
+    case "$source" in
+     check) cause=flaky_test;;
+     blocker) cause=scope;;
+     remediation) cause=prerequisite;;
+     attempt) cause=task_defect;;
+     *) cause=environment;;
+    esac
+    printf '%s{"record":%s,"cause":"%s","reason":"Ops read the %s evidence."}' "$sep" "$number" "$cause" "$source"
+    sep=","
+   done
+  })
+  reply "{\"causes\":[$items]}";;
  *"Say in one plain sentence"*"upstream connect error"*)
   reply '{"sentence":"OUTAGE"}';;
  *"Say in one plain sentence"*) reply '{"sentence":"SENTENCE"}';;
@@ -178,7 +195,11 @@ fn what_needs_the_owner_reads_as_one_sentence_with_the_raw_text_one_flag_away() 
         [],
         |row| row.get(0),
     )?;
-    assert_eq!(calls, 1);
+    // One summary, and a call per batch of records tagged with a cause.
+    let tagging = read(&f, "ops-prompts")
+        .matches("Tag each record below")
+        .count();
+    assert_eq!(calls, 1 + i64::try_from(tagging)?);
     // A missing tool leaves ops nothing to settle.
     assert!(!read(&f, "ops-prompts").contains("A routine case"));
     Ok(())
@@ -475,4 +496,152 @@ fn history_shows_the_sentence_with_the_raw_text_one_key_away() -> Result {
         t.screen("full text closed", |s| !s.contains("Full text · #1"))
             .map(drop)
     })
+}
+
+/// Every tagged record of the project as `(source, cause)`, oldest first.
+fn causes(f: &Fixture) -> Result<Vec<(String, String, String, String)>> {
+    let db = f.db()?;
+    let mut query = db
+        .connection()
+        .prepare("SELECT source,cause,reason,author FROM failure_causes ORDER BY id")?;
+    let rows = query.query_map([], |row| {
+        Ok((row.get(0)?, row.get(1)?, row.get(2)?, row.get(3)?))
+    })?;
+    Ok(rows.collect::<rusqlite::Result<_>>()?)
+}
+
+fn count_of<'a>(shown: &'a Value, source: &str) -> Vec<&'a Value> {
+    shown["causes"]
+        .as_array()
+        .map(|all| all.iter().filter(|c| c["source"] == source).collect())
+        .unwrap_or_default()
+}
+
+#[test]
+fn ops_tags_a_failed_check_a_remediation_turn_and_the_failed_attempt() -> Result {
+    let f = project("normal")?;
+    f.ok(&["check-set", "build", "--command", "exit 7"])?;
+    f.add("A check that always fails")?;
+    let failed = f.process().args(["run"]).output()?;
+    assert_eq!(failed.status.code(), Some(4));
+
+    let shown = f.ok(&["show", "1"])?;
+    for (source, cause) in [
+        ("check", "flaky_test"),
+        ("remediation", "prerequisite"),
+        ("attempt", "task_defect"),
+    ] {
+        let found = count_of(&shown, source);
+        assert!(!found.is_empty(), "no {source} cause in {shown}");
+        for tagged in found {
+            assert_eq!(tagged["cause"], cause, "{tagged}");
+            assert_eq!(tagged["reason"], format!("Ops read the {source} evidence."));
+            assert_eq!(tagged["author"], "claude/haiku");
+        }
+    }
+    // The tagged record's own time and cost are what is lost.
+    let step_cost: i64 = f.db()?.connection().query_row(
+        "SELECT coalesce(sum(cost_microusd),0) FROM model_calls c JOIN failure_causes f ON f.step_id=c.step_id
+         WHERE f.source='remediation'",
+        [],
+        |row| row.get(0),
+    )?;
+    let remediation_cost: i64 = count_of(&shown, "remediation")
+        .iter()
+        .map(|c| c["cost_microusd"].as_i64().unwrap_or(0))
+        .sum();
+    assert_eq!(remediation_cost, step_cost);
+    assert!(
+        text(&f, &["show", "1"])?
+            .contains("Cause: flaky_test (check) · Ops read the check evidence.")
+    );
+
+    // Every failed check, remediation turn and failed attempt is tagged, each once.
+    let taggable: i64 = f.db()?.connection().query_row(
+        "SELECT (SELECT count(*) FROM attempt_steps WHERE (role='check' AND state='failed') OR role='remediation')
+              + (SELECT count(*) FROM attempts WHERE state='failed')",
+        [],
+        |row| row.get(0),
+    )?;
+    assert_eq!(causes(&f)?.len() as i64, taggable);
+
+    let stats = f.ok(&["stats"])?;
+    let totals = stats["causes"].as_array().ok_or("no causes in stats")?;
+    assert_eq!(
+        totals
+            .iter()
+            .map(|c| c["cause"].as_str().unwrap())
+            .collect::<Vec<_>>(),
+        [
+            "task_defect",
+            "unrelated_test",
+            "flaky_test",
+            "environment",
+            "login_or_limit",
+            "protocol",
+            "scope",
+            "prerequisite",
+            "unknown"
+        ]
+    );
+    let of = |name: &str| totals.iter().find(|c| c["cause"] == name).unwrap();
+    assert_eq!(of("task_defect")["by_source"]["attempt"]["records"], 1);
+    assert_eq!(
+        of("flaky_test")["records"].as_u64().unwrap() as usize,
+        count_of(&shown, "check").len()
+    );
+    assert_eq!(
+        of("prerequisite")["by_source"]["remediation"]["records"],
+        count_of(&shown, "remediation").len()
+    );
+    assert_eq!(of("unknown")["records"], 0);
+    assert!(text(&f, &["stats"])?.contains("flaky_test: check ×"));
+    Ok(())
+}
+
+#[test]
+fn ops_tags_a_blocker_the_review_and_final_judge_raised() -> Result {
+    let f = project("review-critical")?;
+    f.add("A reviewed task")?;
+    f.ok(&["edit", "1", "--attempt-limit", "1"])?;
+    let failed = f.process().args(["run"]).output()?;
+    assert_eq!(failed.status.code(), Some(4));
+    let shown = f.ok(&["show", "1"])?;
+    let blockers = count_of(&shown, "blocker");
+    assert!(!blockers.is_empty(), "{shown}");
+    for blocker in blockers {
+        assert_eq!(blocker["cause"], "scope", "{blocker}");
+        assert_eq!(blocker["reason"], "Ops read the blocker evidence.");
+        assert!(
+            blocker["step"].is_i64() && blocker["lost_ms"].is_i64(),
+            "{blocker}"
+        );
+    }
+    let stats = f.ok(&["stats"])?;
+    let scope = stats["causes"]
+        .as_array()
+        .and_then(|all| all.iter().find(|c| c["cause"] == "scope"))
+        .ok_or("no scope")?;
+    assert!(scope["by_source"]["blocker"]["records"].as_i64().unwrap() >= 1);
+    Ok(())
+}
+
+#[test]
+fn a_record_ops_cannot_tag_is_unknown_and_never_stops_work() -> Result {
+    let f = project("normal")?;
+    // No ops model can answer: its provider is not installed.
+    fs::remove_file(f.scratch.path().join("bin/claude"))?;
+    f.ok(&["check-set", "build", "--command", "exit 7"])?;
+    f.add("A check that always fails")?;
+    let failed = f.process().args(["run"]).output()?;
+    assert_eq!(failed.status.code(), Some(4), "work was not stopped");
+    let tagged = causes(&f)?;
+    assert!(!tagged.is_empty());
+    for (_, cause, reason, author) in &tagged {
+        assert_eq!(cause, "unknown");
+        assert_eq!(reason, "No ops model could be asked.");
+        assert_eq!(author, "ktask");
+    }
+    assert_eq!(f.ok(&["show", "1"])?["causes"][0]["cause"], "unknown");
+    Ok(())
 }

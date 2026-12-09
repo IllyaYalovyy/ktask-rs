@@ -53,6 +53,7 @@ macro_rules! stored_names {
 
 pub(crate) mod artifacts;
 pub mod brief;
+pub mod cause;
 pub(crate) mod check_report;
 pub(crate) mod check_timeout;
 mod commands;
@@ -440,6 +441,9 @@ pub struct Task {
     /// Ops' latest brief of the discussion.
     pub brief: Option<brief::Brief>,
     pub(crate) ops_summaries: Vec<ops::Summary>,
+    /// The cause ops tagged on each failed check, blocker, remediation turn, failed attempt
+    /// and escalation of this task.
+    pub causes: Vec<cause::Tagged>,
 }
 #[derive(Clone, Debug, Serialize)]
 pub struct LifecycleEvent {

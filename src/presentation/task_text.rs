@@ -602,6 +602,7 @@ mod tests {
             lifecycle_events: Vec::new(),
             dependency_history: Vec::new(),
             ops_summaries: Vec::new(),
+            causes: Vec::new(),
             revisions: vec![
                 revision_with(1, "retired", "First take"),
                 revision_with(2, "ready", "Current take"),

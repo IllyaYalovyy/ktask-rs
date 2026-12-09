@@ -114,6 +114,7 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
         && let Ok(Some(current)) = service.current_id()
     {
         super::ops::summarize(service, paths, current, Some(&error.to_string()), &stop);
+        super::ops::tag_causes(service, paths, current, &stop);
     }
     if stop.load(Ordering::Relaxed) || session_paused(service)? {
         draft_preparation.finish();
@@ -401,6 +402,7 @@ fn run_inner(
         notified = true;
         let result = attempt::run(service, launch, begun);
         super::ops::summarize(service, paths, task.id, None, stop);
+        super::ops::tag_causes(service, paths, task.id, stop);
         // What ktask itself posted as the attempt ended.
         super::brief::refresh(service, paths, task.id, |_| {
             Ok(!stop.load(Ordering::Relaxed))

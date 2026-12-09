@@ -1148,6 +1148,7 @@ fn stats(service: &mut Service) -> Result<Reply> {
     let delivered = service.delivered_by_model()?;
     let effort = service.project_effort()?;
     let limits = service.resource_limit_stats()?;
+    let causes = service.cause_totals()?;
     let mut text = format!(
         "Queue: {}\nHistory: {}\nSucceeded: {succeeded}\nAttempts: {}\nFailed attempts: {failed}\nActive: {}\nWaiting: {}\nProject usage: {}\n{}",
         snapshot.queue.len(),
@@ -1172,9 +1173,24 @@ fn stats(service: &mut Service) -> Result<Reply> {
             model.repair_rounds,
         ));
     }
+    if causes.iter().any(|cause| cause.records > 0) {
+        text.push_str("Time and cost lost by cause, per kind of record:\n");
+    }
+    for cause in causes.iter().filter(|cause| cause.records > 0) {
+        for (source, loss) in &cause.by_source {
+            text.push_str(&format!(
+                "  {}: {source} ×{} · {}{}\n",
+                cause.cause,
+                loss.records,
+                crate::application::limits::elapsed(loss.lost_ms),
+                loss.cost_microusd
+                    .map_or_else(String::new, |cost| format!(" · {cost} micro-USD")),
+            ));
+        }
+    }
     text.push_str(&crate::application::resource_breach::limit_lines(&limits));
     Ok(Reply {
-        data: json!({"queue":snapshot.queue.len(),"history":snapshot.history.len(),"succeeded":succeeded,"attempts":timing.attempts,"failed_attempts":failed,"active_ms":active_ms,"waiting_ms":waiting_ms,"interventions":effort.total.interventions,"owner_wait_ms":effort.total.owner_wait_ms,"owner_effort_per_delivered_task":effort.per_delivered_task,"recorded_cost_microusd":cost,"usage":usage,"delivered_by_model":delivered,"resource_limits":limits}),
+        data: json!({"queue":snapshot.queue.len(),"history":snapshot.history.len(),"succeeded":succeeded,"attempts":timing.attempts,"failed_attempts":failed,"active_ms":active_ms,"waiting_ms":waiting_ms,"interventions":effort.total.interventions,"owner_wait_ms":effort.total.owner_wait_ms,"owner_effort_per_delivered_task":effort.per_delivered_task,"recorded_cost_microusd":cost,"usage":usage,"delivered_by_model":delivered,"causes":causes,"resource_limits":limits}),
         text,
     })
 }

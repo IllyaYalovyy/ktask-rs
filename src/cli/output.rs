@@ -37,6 +37,14 @@ impl Reply {
         if !raw && task.attempts.iter().any(|a| a.summary.is_some()) {
             text.push_str(&format!("Full text: ktask show {} --raw\n", task.id));
         }
+        for cause in &task.causes {
+            text.push_str(&format!(
+                "Cause: {} ({}) · {}\n",
+                cause.cause,
+                cause.source,
+                safe(&cause.reason)
+            ));
+        }
         Self {
             data: task_value(task),
             text,
@@ -134,6 +142,7 @@ pub fn task_value(task: &Task) -> Value {
         ),
     );
     object.insert("attempts".into(), json!(task.attempts));
+    object.insert("causes".into(), json!(task.causes));
     object.insert("interventions".into(), json!(task.owner.interventions));
     object.insert("owner_wait_ms".into(), json!(task.owner.owner_wait_ms));
     object.insert("resolution_reason".into(), json!(task.resolution_reason));

@@ -75,6 +75,7 @@ fn task_row(r: &rusqlite::Row<'_>) -> rusqlite::Result<Task> {
         lifecycle_events: Vec::new(),
         dependency_history: Vec::new(),
         ops_summaries: Vec::new(),
+        causes: Vec::new(),
         revisions: Vec::new(),
         attempts: Vec::new(),
         counted_from: r.get(10)?,
@@ -101,6 +102,7 @@ fn complete_task(db: &Connection, mut task: Task) -> Result<Task> {
     )?;
     task.attempts = attempts(db, task.id, true, None)?;
     task.apply_summaries(super::ops::summaries(db, task.id)?);
+    task.causes = super::cause::of_task(db, task.id)?;
     task.brief = super::brief::latest(db, task.id)?;
     task.follow_ups = follow_ups(db, task.id)?;
     task.lifecycle_events = lifecycle_events(db, task.id)?;

@@ -359,6 +359,10 @@ erDiagram
     attempts o|--o{ owner_interventions : "attempt_id, task_id"
     tasks ||--o{ ops_records : "task_id, project_id"
     attempts o|--o{ ops_records : "attempt_id, task_id"
+    tasks ||--o{ failure_causes : "task_id, project_id"
+    attempts o|--o{ failure_causes : "attempt_id, task_id"
+    attempt_steps o|--o{ failure_causes : "step_id"
+    discussion_messages o|--o{ failure_causes : "task_id, message_id"
     tasks ||--o{ owner_waits : "task_id"
     attempts o|--o{ owner_waits : "attempt_id, task_id"
     attempts o|--o{ events : "attempt_id, task_id"
@@ -1420,6 +1424,54 @@ Billable provider requests, including project planning before a task exists. Inp
 - Index `ix_calls_task`: `INDEX ix_calls_task ON model_calls(task_id, revision, id)`.
 - Index `ix_calls_project`: `INDEX ix_calls_project ON model_calls(project_id, id)`.
 - UQ `(request_key)`.
+
+### failure_causes
+
+The one cause the ops role tagged on a failed check, a blocker, a remediation turn, a failed
+attempt or an owner escalation, with its one-sentence reason, so the time and cost lost can be
+summed per cause. The cause list is defined once, in `application::cause`, and is fixed:
+
+- `task_defect`: The task's own change is wrong, incomplete or untested.
+- `unrelated_test`: A test or check the task did not touch fails every time.
+- `flaky_test`: A test fails intermittently, by timing or ordering.
+- `environment`: The machine, network, disk or tooling failed outside the work.
+- `login_or_limit`: A login, quota, rate limit or time limit stopped the work.
+- `protocol`: An agent broke the reply, report or callback format.
+- `scope`: The task or a review asked for more or less than the goal.
+- `prerequisite`: A required tool, capability or setup was missing.
+- `unknown`: Ops could not tell; also the cause ktask writes when no ops model answered, so no record is asked about twice and tagging never stops work.
+
+`source` says what is tagged: `check` is a failed check step, `blocker` a review or validation
+step that requested changes, `remediation` a remediator turn, `attempt` a failed attempt and
+`escalation` a question to the owner. Time and cost lost are never copied here: they are read
+from the tagged record, a step's own duration and model calls, an attempt's active time and the
+calls of its steps, and an escalation's wait for the owner. A failed attempt contains its own
+steps, so `ktask stats` sums each source separately and never adds one to another. `ktask show`
+reports the causes of a task and `ktask stats` those of the project, per cause and source.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `id` | INTEGER | no | Row identity. |
+| `project_id` | INTEGER | no | Owning project. |
+| `task_id` | INTEGER | no | Task concerned. |
+| `source` | TEXT | no | check, blocker, remediation, attempt or escalation. |
+| `attempt_id` | INTEGER | yes | The attempt concerned; set for every source but an escalation. |
+| `step_id` | INTEGER | yes | The tagged step; set for a check, blocker or remediation. |
+| `message_id` | INTEGER | yes | The discussion message of the tagged escalation; set only for an escalation. |
+| `cause` | TEXT | no | One cause of the list above. |
+| `reason` | TEXT | no | Ops' one nonblank sentence for the cause. |
+| `author` | TEXT | no | Provider and model that tagged it, or ktask for `unknown` written without an answer. |
+| `recorded_at_ms` | INTEGER | no | When the cause was recorded. |
+
+- PK `(id)`.
+- FK `(step_id)` → `attempt_steps(id)`.
+- FK `(task_id, project_id)` → `tasks(id, project_id)`.
+- FK `(attempt_id, task_id)` → `attempts(id, task_id)`.
+- FK `(task_id, message_id)` → `discussion_messages(task_id, id)` ON DELETE CASCADE.
+- Index `ux_failure_causes_step` unique on `(step_id)` where set: a step has one cause.
+- Index `ux_failure_causes_attempt` unique on `(attempt_id)` where `source = 'attempt'`.
+- Index `ux_failure_causes_message` unique on `(message_id)` where set.
+- Index `ix_failure_causes_project` on `(project_id, cause)`.
 
 ### ops_records
 

@@ -1130,6 +1130,34 @@ CREATE TABLE ops_records (
 ) STRICT;
 CREATE INDEX ix_ops_records_task ON ops_records(task_id, kind, subject);
 
+-- The one cause the ops model tagged on a failed check, a blocker, a remediation turn, a failed
+-- attempt or an owner escalation, from a short fixed list (`application::cause`), with its
+-- one-sentence reason. `unknown` is the cause of a record ops could not tag. Time and cost lost
+-- are read from the tagged record itself, never copied here.
+CREATE TABLE failure_causes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    project_id INTEGER NOT NULL,
+    task_id INTEGER NOT NULL,
+    source TEXT NOT NULL CHECK (source IN ('check', 'blocker', 'remediation', 'attempt', 'escalation')),
+    attempt_id INTEGER,
+    step_id INTEGER REFERENCES attempt_steps(id),
+    message_id INTEGER,
+    cause TEXT NOT NULL CHECK (cause IN ('task_defect', 'unrelated_test', 'flaky_test', 'environment', 'login_or_limit', 'protocol', 'scope', 'prerequisite', 'unknown')),
+    reason TEXT NOT NULL CHECK (length(trim(reason)) > 0),
+    author TEXT NOT NULL CHECK (length(trim(author)) > 0),
+    recorded_at_ms INTEGER NOT NULL CHECK (recorded_at_ms >= 0),
+    CHECK ((source IN ('check', 'blocker', 'remediation')) = (step_id IS NOT NULL)),
+    CHECK ((source <> 'escalation') = (attempt_id IS NOT NULL)),
+    CHECK ((source = 'escalation') = (message_id IS NOT NULL)),
+    FOREIGN KEY (task_id, project_id) REFERENCES tasks(id, project_id),
+    FOREIGN KEY (attempt_id, task_id) REFERENCES attempts(id, task_id),
+    FOREIGN KEY (task_id, message_id) REFERENCES discussion_messages(task_id, id) ON DELETE CASCADE
+) STRICT;
+CREATE UNIQUE INDEX ux_failure_causes_step ON failure_causes(step_id) WHERE step_id IS NOT NULL;
+CREATE UNIQUE INDEX ux_failure_causes_attempt ON failure_causes(attempt_id) WHERE source = 'attempt';
+CREATE UNIQUE INDEX ux_failure_causes_message ON failure_causes(message_id) WHERE message_id IS NOT NULL;
+CREATE INDEX ix_failure_causes_project ON failure_causes(project_id, cause);
+
 CREATE TABLE attempt_output (
     attempt_id INTEGER NOT NULL REFERENCES attempts(id),
     sequence INTEGER NOT NULL CHECK (sequence > 0),
