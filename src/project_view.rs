@@ -255,22 +255,6 @@ pub(crate) fn readiness_dialog(screen: &Screen, launch_issue: Option<&str>) -> D
     Dialog::new(DialogKind::Readiness, "Execution readiness", &body, vec![])
 }
 
-/// The Statistics dialog's text.
-pub(crate) fn stats(service: &Service, queued: usize, finished: usize) -> Result<String, String> {
-    let usage = service.project_usage().map_err(|e| e.to_string())?;
-    let timing = service.project_timing().map_err(|e| e.to_string())?;
-    let limits = service.resource_limit_stats().map_err(|e| e.to_string())?;
-    Ok(format!(
-        "Queue: {queued}\nHistory: {finished}\nAttempts: {} ({} failed/interrupted)\nActive time: {}\nWaiting time: {}\nProject usage: {}\n{}Human tasks are marked done without AI attempts.",
-        timing.attempts,
-        timing.failed,
-        domain::limits::elapsed(timing.active_ms),
-        domain::limits::elapsed(timing.waiting_ms),
-        usage.label(),
-        crate::application::resource_breach::limit_lines(&limits)
-    ))
-}
-
 pub(crate) fn usage(stored: Option<&domain::Task>) -> UsageTotals {
     stored.map(task_text::usage).unwrap_or_default()
 }

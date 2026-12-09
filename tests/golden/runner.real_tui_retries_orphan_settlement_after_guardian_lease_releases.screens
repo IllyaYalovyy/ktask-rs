@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││History: 0 finished       │
 │                                        ││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Enter Open] [m Move] [? Help] [q Quit]
+[Enter Open] [m Move] [? Help] [q Quit] [S Stats]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WAITING FOR GUARDIAN LEASE · 70x22 · keyboard+mouse
@@ -130,7 +130,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [m Move] [? Help] [q Quit]
+[Enter Open] [m Move] [? Help] [q Quit] [S Stats]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WAITING FOR GUARDIAN LEASE · 110x32 · keyboard+mouse

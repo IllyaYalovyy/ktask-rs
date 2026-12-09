@@ -101,6 +101,7 @@ pub mod search;
 pub mod session;
 pub mod settings;
 pub(crate) mod situation;
+pub mod stats;
 pub mod stop;
 pub mod usage_report;
 pub mod user_defaults;

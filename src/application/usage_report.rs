@@ -230,9 +230,10 @@ pub fn attempt(db: &Connection, id: i64) -> Result<(UsageTotals, Vec<RoleUsage>)
     Ok((total, roles))
 }
 
-pub fn project(db: &Connection, project: i64) -> Result<UsageTotals> {
+/// The calls of one project, or of every project when `project` is None.
+pub fn project(db: &Connection, project: Option<i64>) -> Result<UsageTotals> {
     let mut stmt = db.prepare_cached(
-        "SELECT input_tokens,cache_read_tokens,cache_write_tokens,output_tokens,cost_microusd FROM model_calls WHERE project_id=?1 ORDER BY id",
+        "SELECT input_tokens,cache_read_tokens,cache_write_tokens,output_tokens,cost_microusd FROM model_calls WHERE ?1 IS NULL OR project_id=?1 ORDER BY id",
     )?;
     let mut total = UsageTotals::default();
     for row in stmt.query_map(params![project], |r| {

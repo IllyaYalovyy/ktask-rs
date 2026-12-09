@@ -815,8 +815,15 @@ pub enum Command {
         #[arg(long, default_value_t = 100, value_parser = clap::value_parser!(i64).range(1..=1000))]
         limit: i64,
     },
-    /// Project counts, active and waiting time, recorded token usage, and cost.
-    Stats,
+    /// Project counts, active and waiting time, recorded token usage and cost, and where time and
+    /// money go: cost and time per delivered task, owner effort, escaped defects, remediation and
+    /// repair-round payoff, broken down by project, model and role, category, ktask version,
+    /// prompt hash and week, with the top five time sinks and failure causes.
+    Stats {
+        /// Cover every project of the instance instead of this one.
+        #[arg(long)]
+        all: bool,
+    },
 }
 
 #[derive(Subcommand)]

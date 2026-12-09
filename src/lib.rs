@@ -40,6 +40,7 @@ pub mod runner;
 pub mod scratch;
 mod selection;
 mod settings_ui;
+mod stats_ui;
 pub mod storage;
 mod sync;
 mod ui;

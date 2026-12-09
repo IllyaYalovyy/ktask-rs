@@ -90,29 +90,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [r Retry] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ MINIMUM DIALOG Project statistics · 70x22 · mouse
- demo workspace : ✗ #1 Recover a failed check
- 1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
-╭ Project statistics · simulated ────────────────────────────────────╮
-│Tasks: 240                                                          │
-│Queue: 120                                                          │
-│History: 120                                                        │
-│Completed: 120                                                      │
-│Failed attempts: 1                                                  │
-│Execution steps: <n>                                                │
-│Elapsed execution: <t> (simulated)                                  │
-│Total cost: <cost> (simulated)                                      │
-│Cancelled: 0 · Superseded: 0                                        │
-│Wheel / PgUp / PgDn: scroll · Esc: close                            │
-│                                                                    │
-│[Copy] [Close] [Up] [Down]                                          │
-│                                                                    │
-╰────────────────────────────────────────────────────────────────────╯
-╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Retry] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
-Mock workspace · changes last only for this session
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM DIALOG Keyboard help · 70x22 · mouse
  demo workspace : ✗ #1 Recover a failed check
 ╭ Keyboard help ─────────────────────────────────────────────────────╮

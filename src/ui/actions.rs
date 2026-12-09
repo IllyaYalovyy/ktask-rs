@@ -140,11 +140,22 @@ fn available(app: &App) -> Vec<Control> {
             commands
         }
         ScreenView::Projects => app.project_controls(),
+        ScreenView::Stats => vec![
+            ("s Scope", StatsScope(!app.stats.all)),
+            ("m Next page", StatsPage(app.stats.neighbour(1))),
+            ("r Refresh", StatsRefresh),
+            ("Esc Back", Back),
+        ],
     };
     if app.view != ScreenView::Projects {
         commands.push(("l Events", Events));
     }
     commands.extend([("? Help", Help), ("q Quit", Quit)]);
+    // Stats is reached from every screen; the others list it among their own commands. Projects
+    // and Config show it last, so at the smallest size it moves to More before Help does.
+    if matches!(app.view, ScreenView::Config | ScreenView::Projects) {
+        commands.push(("S Stats", Stats));
+    }
     // Last, so it moves to More before any button the bar already showed.
     if app.view == ScreenView::Current {
         commands.push(("O Ask ops", AskOps));

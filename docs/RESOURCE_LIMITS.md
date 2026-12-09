@@ -86,7 +86,7 @@ When the same producer breaches a limit again, the judge compares its current me
 
 If the owner raises the limit above the measured use before a pending diagnosis runs, the breach is closed without one (recorded as an escalation). If the diagnosis cannot run, for example because the output limit leaves no room for it, the attempt pauses and Resume retries it; an undiagnosed output breach allows an eighth more output for the diagnosis itself.
 
-**Record.** Each judgment is an event (`resource.breach`) with the limit, the measured use, the decision and the reason. `stats` (CLI `resource_limits` in JSON, and the Statistics dialog) reports per limit how often breaches were repaired, extended and escalated, so defaults can be revised from data.
+**Record.** Each judgment is an event (`resource.breach`) with the limit, the measured use, the decision and the reason. `stats` (CLI `resource_limits` in JSON, and the Stats screen's Totals page) reports per limit how often breaches were repaired, extended and escalated, so defaults can be revised from data.
 
 **Worker prompt.** Execution and repair prompts state the scratch byte and entry limits in effect for the attempt, including extensions, and say that tests, builds and evidence in TMPDIR count toward them; they forbid a second copy of the project there.
 

@@ -168,7 +168,7 @@ fn run(
         && status == "0";
     let (screen, verified) = screen_record(
         check,
-        passed.then(|| screens.verify(project, Path::new(&recording))),
+        passed.then(|| screens.verify(project, Path::new(&recording), &gate::ignored(&transcript))),
     );
     for record in records(check, suites, screen) {
         writeln!(output, "KTASK_CHECK_RESULT {record}")?;

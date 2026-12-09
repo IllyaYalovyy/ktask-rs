@@ -109,7 +109,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │transcripts                                                                 │                    │
 │                    │Details: n/p step, Left/Right section, < / > evidence page                  │                    │
 │                    │History Details: h overview, u check PR, { / } chunk, , / . transcript      │                    │
-│                    │S: project statistics; l: events; a: add; ?: help; q: quit                  │                    │
+│                    │S: stats (s scope, ←/→ page, Esc back); l: events; a: add; ?: help; q: quit │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯

@@ -19,6 +19,8 @@ pub enum View {
     Queue,
     History,
     Config,
+    /// Where time and money go; reached by `S` from every screen, not a tab.
+    Stats,
 }
 impl View {
     /// Tab order follows the navigation row from left to right.
@@ -36,6 +38,7 @@ impl View {
             Self::Queue => '2',
             Self::History => '3',
             Self::Config => '9',
+            Self::Stats => 'S',
         }
     }
     pub fn label(self) -> &'static str {
@@ -45,6 +48,7 @@ impl View {
             Self::Queue => "Queue",
             Self::History => "History",
             Self::Config => "Config",
+            Self::Stats => "Stats",
         }
     }
 }
@@ -108,6 +112,13 @@ pub enum Action {
     Output,
     Workflow,
     Stats,
+    /// Show page `n` of Stats.
+    StatsPage(usize),
+    /// Stats for every project (true) or the open one.
+    StatsScope(bool),
+    /// Stats reads its records again.
+    StatsRefresh,
+    StatsRow(usize),
     Events,
     Import,
     Export,
@@ -312,6 +323,7 @@ pub struct Screen {
     pub hits: Vec<(Rect, Action)>,
     pub list_rect: Rect,
     pub(crate) configuration: crate::config_browser::Browser,
+    pub(crate) stats: crate::stats_ui::StatsScreen,
     pub log_rect: Rect,
     pub selection: crate::selection::Selection,
     pub output_cache: crate::ui::OutputCache,
@@ -447,6 +459,7 @@ impl Screen {
             hits: Vec::new(),
             list_rect: Rect::default(),
             configuration: Default::default(),
+            stats: Default::default(),
             log_rect: Rect::default(),
             selection: crate::selection::Selection::default(),
             output_cache: crate::ui::OutputCache::default(),
@@ -760,10 +773,10 @@ impl App {
                 };
                 Some(Action::View(View::ALL[(n + step) % count]))
             }
-            KeyCode::Esc if self.view == View::Config => Some(Action::Back),
+            KeyCode::Esc if matches!(self.view, View::Config | View::Stats) => Some(Action::Back),
             KeyCode::Esc => Some(Action::Clear),
+            KeyCode::Char('S') => Some(Action::Stats),
             // Projects lists every project; task commands belong to the open one's screens.
-            KeyCode::Char('S') if self.view != View::Projects => Some(Action::Stats),
             KeyCode::Char('l') if self.view != View::Projects => Some(Action::Events),
             KeyCode::Char('a') if self.view != View::Projects => Some(Action::Add),
             code => self.view_key(code),
@@ -886,6 +899,18 @@ impl App {
                     .any(|(_, offered)| *offered == action)
                     .then_some(action)
             }
+            View::Stats => match code {
+                KeyCode::Left => Some(Action::StatsPage(self.stats.neighbour(-1))),
+                KeyCode::Right | KeyCode::Char('m') => {
+                    Some(Action::StatsPage(self.stats.neighbour(1)))
+                }
+                KeyCode::Char('s') => Some(Action::StatsScope(!self.stats.all)),
+                KeyCode::Char('r') => Some(Action::StatsRefresh),
+                _ => {
+                    self.navigate(code, false);
+                    None
+                }
+            },
             View::Projects => match code {
                 KeyCode::Enter => Some(Action::OpenProject),
                 KeyCode::Char('n') => Some(Action::RegisterProject),
@@ -1115,6 +1140,10 @@ impl App {
         match self.view {
             View::Projects => return self.navigate_projects(code),
             View::Config => return self.configuration.navigate(code),
+            View::Stats => {
+                let page = self.page_size;
+                return self.stats.navigate(code, page);
+            }
             _ => {}
         }
         let ids = self.visible();

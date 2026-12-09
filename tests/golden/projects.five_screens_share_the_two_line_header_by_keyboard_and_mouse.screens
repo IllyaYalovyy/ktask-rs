@@ -88,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [m Move] [? Help] [q Quit] [↑ Select] [↓ Select]
+[Enter Open] [m Move] [? Help] [q Quit] [S Stats] [↑ Select] [↓ Select]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 1 Current · 110x30 · keyboard+mouse
@@ -274,7 +274,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [m Move] [? Help] [q Quit] [↑ Select] [↓ Select]
+[Enter Open] [m Move] [? Help] [q Quit] [S Stats] [↑ Select] [↓ Select]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AFTER UNUSED DIGIT KEYS · 110x30 · keyboard
@@ -305,7 +305,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [m Move] [? Help] [q Quit] [↑ Select] [↓ Select]
+[Enter Open] [m Move] [? Help] [q Quit] [S Stats] [↑ Select] [↓ Select]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HELP · 110x30 · keyboard+mouse
@@ -344,7 +344,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Qu╭ Keyboard help ─────────────────────────────────────────────────────────────╮fig  0 Projects
  Projects · 2 re│Details: n/p step, Left/Right section, < / > evidence page                  │
  Click a project│History Details: h overview, u check PR, { / } chunk, , / . transcript      │
-╭ Projects · 1 /│S: project statistics; l: events; a: add; ?: help; q: quit                  │───────────────╮
+╭ Projects · 1 /│S: stats (s scope, ←/→ page, Esc back); l: events; a: add; ?: help; q: quit │───────────────╮
 │› * alpha-app M│Forms: Tab/Shift-Tab focus · Space cycles choices                           │               │
 │    beta-lib  I│Task forms: Ctrl-T switches task text/settings · Ctrl-S saves               │--------------/│
 │               │Goal/criteria: arrows move · PgUp/PgDn page · Enter adds a line             │00/alpha-app   │
@@ -436,7 +436,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││the last action with a    │
 │                                        ││longer title · Pending    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Enter Open] [m Move] [? Help] [q Quit] [↑ Select] [↓ Select]
+[Enter Open] [m Move] [? Help] [↑ Select] [↓ Select] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 1 Current · 70x22 · keyboard+mouse
@@ -574,7 +574,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││the last action with a    │
 │                                        ││longer title · Pending    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Enter Open] [m Move] [? Help] [q Quit] [↑ Select] [↓ Select]
+[Enter Open] [m Move] [? Help] [↑ Select] [↓ Select] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AFTER UNUSED DIGIT KEYS · 70x22 · keyboard
@@ -597,7 +597,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││the last action with a    │
 │                                        ││longer title · Pending    │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Enter Open] [m Move] [? Help] [q Quit] [↑ Select] [↓ Select]
+[Enter Open] [m Move] [? Help] [↑ Select] [↓ Select] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HELP · 70x22 · keyboard+mouse
@@ -631,7 +631,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Details: n/p step, Left/Right section, < / > evidence page          │
 │History Details: h overview, u check PR, { / } chunk, , / .         │
 │transcript                                                          │
-│S: project statistics; l: events; a: add; ?: help; q: quit          │
+│S: stats (s scope, ←/→ page, Esc back); l: events; a: add; ?: help; │
+│q: quit                                                             │
 │Forms: Tab/Shift-Tab focus · Space cycles choices                   │
 │Task forms: Ctrl-T switches task text/settings · Ctrl-S saves       │
 │Goal/criteria: arrows move · PgUp/PgDn page · Enter adds a line     │
@@ -639,7 +640,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │editors                                                             │
 │Esc cancels dialogs/search; Ctrl-C copies selection or quits        │
 │Search: Enter applies; Esc restores previous query                  │
-│Changes save immediately. r runs the current task in a background   │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │

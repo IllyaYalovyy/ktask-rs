@@ -12,6 +12,20 @@ use crate::{
 };
 
 impl App {
+    /// Reads the figures of the scope Stats shows; a failed read keeps what it had.
+    pub(crate) fn reload_stats(&mut self) {
+        match self.backend.stats(&self.screen, self.stats.all) {
+            Ok(report) => {
+                self.stats.report = Some(report);
+                self.stats.error = None;
+            }
+            Err(error) => self.stats.error = Some(error),
+        }
+        let last = self.stats.entries().len().saturating_sub(1);
+        let at = self.stats.selected();
+        self.stats.select(at.min(last));
+    }
+
     pub(crate) fn history_pr_offered(&self, dialog: &Dialog) -> bool {
         self.view == View::History
             && matches!(
@@ -179,6 +193,10 @@ impl App {
             Action::Filter | Action::Search | Action::Clear | Action::Export => {
                 matches!(self.view, View::Queue | View::History)
             }
+            Action::StatsPage(_)
+            | Action::StatsScope(_)
+            | Action::StatsRefresh
+            | Action::StatsRow(_) => self.view == View::Stats,
             Action::OpenProject | Action::MoveProject | Action::DeleteProject => {
                 self.view == View::Projects && self.hub.selected.is_some()
             }
@@ -505,10 +523,21 @@ impl App {
             Action::Run | Action::Pause | Action::SetStopAfter | Action::Approve => {
                 self.backend.act(&mut self.screen, action);
             }
-            Action::Stats => match self.backend.stats(&self.screen) {
-                Ok(dialog) => self.dialog = Some(dialog),
-                Err(error) => self.message(error),
-            },
+            Action::Stats => {
+                if self.view != View::Stats {
+                    // Projects spans the instance; the scope chosen since stays until changed.
+                    self.stats.all |= self.view == View::Projects;
+                    self.switch(View::Stats);
+                }
+                self.reload_stats();
+            }
+            Action::StatsPage(page) => self.stats.show(page),
+            Action::StatsScope(all) => {
+                self.stats.all = all;
+                self.reload_stats();
+            }
+            Action::StatsRefresh => self.reload_stats(),
+            Action::StatsRow(row) => self.stats.select(row),
             Action::Add
             | Action::Insert
             | Action::Edit

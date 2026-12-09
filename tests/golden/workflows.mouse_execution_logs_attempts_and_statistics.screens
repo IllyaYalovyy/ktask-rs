@@ -116,23 +116,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STATISTICS · 70x22 · mouse
  demo workspace : No current task
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Ready ─────────────────────────────────────────────────────────────╮
-╭ Project statistics · simulated ────────────────────────────────────╮
-│Tasks: 3                                                            │
-│Queue: 0                                                            │
-│History: 3                                                          │
-│Completed: 3                                                        │
-│Failed attempts: 2                                                  │
-│Execution steps: <n>                                                │
-│Elapsed execution: <t> (simulated)                                  │
-│Total cost: <cost> (simulated)                                      │
-│Cancelled: 0 · Superseded: 0                                        │
-│Wheel / PgUp / PgDn: scroll · Esc: close                            │
-│                                                                    │
-│[Copy] [Close] [Up] [Down]                                          │
-│                                                                    │
-╰────────────────────────────────────────────────────────────────────╯
-╰────────────────────────────────────────────────────────────────────╯
-[a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
+ Scope: This project All projects  simulated · 0 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Totals · 1 / 6 ──────────────╮╭ Simulated totals ──────────────────╮
+│› Simulated to… no recorded a…││Tasks: 3                            │
+│  Usage         0 calls       ││Queue: 0                            │
+│  Attempts      0 (0 failed)  ││History: 3                          │
+│  Scope         simulated     ││Completed: 3                        │
+│  Escaped defe… 0 delivered t…││Failed attempts: 2                  │
+│  Missing data  5 note(s)     ││Execution steps: <n>                │
+│                              ││Elapsed execution: <t> (simulated)  │
+│                              ││Total cost: <cost> (simulated)      │
+│                              ││Cancelled: 0 · Superseded: 0        │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
 #3 completed · queue complete
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

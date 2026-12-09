@@ -2428,7 +2428,7 @@ fn hook_changed_checkpoint_interrupted_before_it_is_recorded_is_verified_on_resu
     let commit: i32 = fs::read_to_string(f.scratch.path().join("committed"))?.parse()?;
     fs::write(f.scratch.path().join("commit-released"), "")?;
     support::eventually("the interrupted commit has exited", || {
-        Ok((!Path::new(&format!("/proc/{commit}")).exists()).then_some(()))
+        Ok(support::exited(commit).then_some(()))
     })?;
     f.ok(&["run"])?;
     let task = f.ok(&["show", "1"])?;

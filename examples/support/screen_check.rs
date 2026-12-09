@@ -2,6 +2,7 @@
 
 use super::gate::{self, Verification};
 use std::{
+    collections::BTreeSet,
     env,
     path::{Path, PathBuf},
 };
@@ -20,7 +21,12 @@ impl ScreenCheck {
         }
     }
 
-    pub(super) fn verify(&self, project: &Path, recording: &Path) -> Result<Verification, String> {
-        gate::check(project, recording, &self.reports, &self.base)
+    pub(super) fn verify(
+        &self,
+        project: &Path,
+        recording: &Path,
+        ignored: &BTreeSet<String>,
+    ) -> Result<Verification, String> {
+        gate::check(project, recording, &self.reports, &self.base, ignored)
     }
 }

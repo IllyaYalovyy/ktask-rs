@@ -148,7 +148,7 @@ fn follow_ups(db: &Connection, task: i64) -> Result<Vec<(i64, String)>> {
 
 impl Service {
     pub fn project_usage(&self) -> Result<super::usage_report::UsageTotals> {
-        super::usage_report::project(self.db.connection(), self.project_id)
+        super::usage_report::project(self.db.connection(), Some(self.project_id))
     }
     pub fn delivered_by_model(&self) -> Result<Vec<super::usage_report::DeliveredByModel>> {
         super::usage_report::delivered_by_model(self.db.connection(), self.project_id)
@@ -1361,7 +1361,7 @@ fn attempts(
     Ok(attempts)
 }
 
-fn waiting_time(db: &Connection, attempt: i64) -> Result<i64> {
+pub(super) fn waiting_time(db: &Connection, attempt: i64) -> Result<i64> {
     let finished: Option<i64> = db
         .prepare_cached("SELECT finished_at_ms FROM attempts WHERE id=?1")?
         .query_row([attempt], |r| r.get(0))?;

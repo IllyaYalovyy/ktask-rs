@@ -93,47 +93,47 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE STATS · 100x45 · mouse
  project : ✗ #1 Failed current
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
-│Failed · <t> · attempt 1 of 3                                                                     │
-│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit      │
-│→ ○ Push                                                                                          │
-│Why: Failed check with review finding                                                             │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• revision 2 saved                              ││Goal: Persist a real task                       │
-│• Current task attempt recorded                 ││Proof: Survives restart                         │
-│• Task created                                  ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│          ╭ Project statistics ────────────────────────────────────────────────────────╮          │
-│          │Queue: 1                                                                    │          │
-│          │History: 0                                                                  │          │
-│          │Attempts: 1 (1 failed/interrupted)                                          │          │
-│          │Active time: <t>                                                            │          │
-│          │Waiting time: <t>                                                           │          │
-│          │Project usage: 2 calls · uncached 10 · cache read 15 · cache write 0 ·      │          │
-│          │output 7 (+1 call(s) unreported) · cost $0.000100 + 1 call(s) without cost  │          │
-│          │Human tasks are marked done without AI attempts.                            │          │
-│          │Wheel / PgUp / PgDn: scroll · Esc: close                                    │          │
-│          │                                                                            │          │
-│          │[Copy] [Close] [Up] [Down]                                                  │          │
-│          │                                                                            │          │
-│          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Retry] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [c Models] [a Add] [F8 More]
+ Scope: This project All projects  project · 0 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Totals · 1 / 5 ───────────────────────────╮╭ Usage ──────────────────────────────────────────────╮
+│› Usage           2 calls                  ││Project usage: 2 calls                               │
+│  Attempts        1 (1 failed)             ││uncached 10                                          │
+│  Scope           project                  ││cache read 15                                        │
+│  Escaped defects 0 delivered task(s)      ││cache write 0                                        │
+│  Missing data    5 note(s)                ││output 7 (+1 call(s) unreported)                     │
+│                                           ││cost $0.000100 + 1 call(s) without cost              │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+╰───────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [? Help] [q Quit]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ USAGE HISTORY · 70x45 · keyboard+mouse

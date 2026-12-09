@@ -233,10 +233,6 @@ persistence::exact_large_tokens_expand_by_keyboard_and_mouse_at_both_sizes	LARGE
 persistence::exact_large_tokens_expand_by_keyboard_and_mouse_at_both_sizes	LARGE USAGE HISTORY DETAILS EXACT 197,530,864,218	4
 persistence::exact_large_tokens_expand_by_keyboard_and_mouse_at_both_sizes	LARGE USAGE HISTORY DETAILS EXACT 246,913,578,024	4
 persistence::exact_large_tokens_expand_by_keyboard_and_mouse_at_both_sizes	LARGE USAGE HISTORY DETAILS FIRST	4
-persistence::exact_large_tokens_expand_by_keyboard_and_mouse_at_both_sizes	LARGE USAGE STATS 153,086,421,974	4
-persistence::exact_large_tokens_expand_by_keyboard_and_mouse_at_both_sizes	LARGE USAGE STATS 175,308,642,196	4
-persistence::exact_large_tokens_expand_by_keyboard_and_mouse_at_both_sizes	LARGE USAGE STATS 197,530,864,218	4
-persistence::exact_large_tokens_expand_by_keyboard_and_mouse_at_both_sizes	LARGE USAGE STATS 246,913,578,024	4
 persistence::history_opens_each_attempt_review_and_failure_without_log_scrolling	HISTORY ATTEMPT SUMMARY	1
 persistence::history_opens_each_attempt_review_and_failure_without_log_scrolling	HISTORY DIRECT REVIEW	1
 persistence::history_opens_each_attempt_review_and_failure_without_log_scrolling	HISTORY EARLIER REVIEW	1
@@ -739,7 +735,6 @@ workflows::all_dialog_types_fit_at_minimum_and_mouse_search_cancel	MINIMUM DIALO
 workflows::all_dialog_types_fit_at_minimum_and_mouse_search_cancel	MINIMUM DIALOG Mark done #1 Recover a failed check	1
 workflows::all_dialog_types_fit_at_minimum_and_mouse_search_cancel	MINIMUM DIALOG Mark done #2 Approve the queue interaction	1
 workflows::all_dialog_types_fit_at_minimum_and_mouse_search_cancel	MINIMUM DIALOG Move pending task	1
-workflows::all_dialog_types_fit_at_minimum_and_mouse_search_cancel	MINIMUM DIALOG Project statistics	1
 workflows::all_dialog_types_fit_at_minimum_and_mouse_search_cancel	MINIMUM DIALOG Stop #1 Recover a failed check	1
 workflows::all_dialog_types_fit_at_minimum_and_mouse_search_cancel	MINIMUM DIALOG Supersede #2 Approve the queue interaction	1
 workflows::all_dialog_types_fit_at_minimum_and_mouse_search_cancel	MINIMUM DIALOG Task details / attempts	1

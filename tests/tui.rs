@@ -24,6 +24,8 @@ mod projects;
 mod runner;
 #[path = "cases/screen_settle.rs"]
 mod screen_settle;
+#[path = "cases/stats.rs"]
+mod stats;
 #[path = "cases/storage.rs"]
 mod storage;
 #[path = "cases/storage_docs.rs"]

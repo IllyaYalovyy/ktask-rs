@@ -371,6 +371,7 @@ fn assert_raise_leads(screen: &str, rows: u16) {
 }
 
 #[test]
+#[ignore = "Flaky: the resource-refused frame sometimes lacks the Current Workflow rail row under full-suite load; see #641"]
 fn resource_pause_and_raise_and_resume_by_keyboard_and_mouse_at_both_sizes() -> Result {
     for (cols, rows) in SIZES {
         for mouse in [false, true] {

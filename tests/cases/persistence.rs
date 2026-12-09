@@ -1317,7 +1317,8 @@ fn recorded_usage_is_visible_in_current_details_history_and_statistics() -> Resu
             && s.contains("cost $0.000100 + 1 call(s) without cost")
     })?;
     crate::support::record("USAGE STATS", true, &stats);
-    t.click("Close")?;
+    t.click("Esc Back")?;
+    t.screen("stats closed", |s| !s.contains("Scope:"))?;
     quit(&mut t)?;
     let mut service = self::service(root)?;
     let resolution_target = target(&mut service, id)?;
@@ -1447,25 +1448,25 @@ fn exact_large_tokens_expand_by_keyboard_and_mouse_at_both_sizes() -> Result {
             } else {
                 t.send("S")?;
             }
-            t.screen("usage statistics opened", |s| {
-                s.contains("Project statistics")
+            // Stats lists each figure of the usage on a line of its own: no scrolling.
+            let stats = t.screen("usage statistics opened", |s| {
+                [
+                    "246,913,578,024",
+                    "197,530,864,218",
+                    "175,308,642,196",
+                    "153,086,421,974",
+                ]
+                .iter()
+                .all(|needle| s.contains(needle))
             })?;
-            for needle in [
-                "246,913,578,024",
-                "197,530,864,218",
-                "175,308,642,196",
-                "153,086,421,974",
-            ] {
-                let stats = scroll_usage(&mut t, mouse, needle)?;
-                crate::support::record(&format!("LARGE USAGE STATS {needle}"), mouse, &stats);
-            }
+            crate::support::record("LARGE USAGE STATS", mouse, &stats);
             if mouse {
-                t.click("Close")?;
+                t.click("Esc Back")?;
             } else {
                 t.send("\x1b")?;
             }
             t.screen("usage statistics closed", |s| {
-                !s.contains("Project statistics") && s.contains("[F8 More]")
+                !s.contains("Scope:") && s.contains("[F8 More]")
             })?;
             quit(&mut t)?;
         }
@@ -6010,12 +6011,8 @@ fn real_tui_mouse_approval_mark_done_cancel_copy_and_all_views() -> Result {
     t.screen("disabled", |s| s.contains("< Disabled >"))?;
     submit(&mut t, "\r", "Project preferences", "Mouse: Disabled")?;
     submit(&mut t, "e \r", "Project preferences", "Mouse: Enabled")?;
-    crate::support::record(
-        "SQLITE STATS",
-        true,
-        &key(&mut t, "S", "Project statistics")?,
-    );
-    submit(&mut t, "\x1b", "Project statistics", "Mouse: Enabled")?;
+    crate::support::record("SQLITE STATS", true, &key(&mut t, "S", "Scope:")?);
+    submit(&mut t, "\x1b", "Scope:", "Mouse: Enabled")?;
     crate::support::record("SQLITE EVENTS", true, &key(&mut t, "l", "Project events")?);
     submit(&mut t, "\x1b", "Project events", "Mouse: Enabled")?;
     key(&mut t, "?", "Keyboard help")?;

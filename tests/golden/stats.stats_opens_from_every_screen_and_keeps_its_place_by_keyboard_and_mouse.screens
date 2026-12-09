@@ -1,0 +1,54 @@
+@@ STATS BY PROJECT · 70x22 · keyboard+mouse
+ alpha : ✗ #5 alpha task 4
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Project · 1 / 5 · $/task ────╮╭ All ───────────────────────────────╮
+│› All   176× $0.15            ││Delivered: 176 task(s)              │
+│  alpha 44× $0.15             ││Cost: $25.83 · $0.15/task           │
+│  beta  44× $0.15             ││  16 call(s) unreported             │
+│  delta 44× $0.15             ││Per task: work 10m 49s              │
+│  gamma 44× $0.15             ││  checks 2m 00s · review 4m 04s     │
+│                              ││  waits 7s · idle 26s               │
+│                              ││Owner: 0.3 action(s) · 15s wait     │
+│                              ││Escaped: 1 of 176 (1%)              │
+│                              ││Remediated: 14 of 176 (8%)          │
+│                              ││Repair rounds: 0.8 per task         │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS BY PROJECT · 100x30 · keyboard+mouse
+ alpha : ✗ #5 alpha task 4
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Project · 1 / 5 · $/task ─────────────────╮╭ All ────────────────────────────────────────────────╮
+│› All   176× $0.15                         ││Delivered: 176 task(s)                               │
+│  alpha 44× $0.15                          ││Cost: $25.83 · $0.15/task                            │
+│  beta  44× $0.15                          ││  16 call(s) unreported                              │
+│  delta 44× $0.15                          ││Per task: work 10m 49s                               │
+│  gamma 44× $0.15                          ││  checks 2m 00s · review 4m 04s                      │
+│                                           ││  waits 7s · idle 26s                                │
+│                                           ││Owner: 0.3 action(s) · 15s wait                      │
+│                                           ││Escaped: 1 of 176 (1%)                               │
+│                                           ││Remediated: 14 of 176 (8%)                           │
+│                                           ││Repair rounds: 0.8 per task                          │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+╰───────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [? Help] [q Quit]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

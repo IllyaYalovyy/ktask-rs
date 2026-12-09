@@ -194,7 +194,6 @@ pub enum DialogKind {
     Config,
     ResetConfig,
     Help,
-    Stats,
     Events,
     Inspect {
         id: usize,
@@ -776,7 +775,6 @@ impl Dialog {
                 | DialogKind::FullText
                 | DialogKind::Help
                 | DialogKind::About
-                | DialogKind::Stats
                 | DialogKind::Events
                 | DialogKind::Inspect { .. }
         )

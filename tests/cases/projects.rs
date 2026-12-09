@@ -799,12 +799,22 @@ fn projects_fit_the_smallest_terminal_and_the_simulator_lists_no_real_project() 
     })?;
     crate::support::record("PROJECTS AT 70 x 22", false, &narrow);
     assert!(row(&narrow, "beta-lib").contains("* beta-lib"));
+    // Quit and Stats no longer fit beside the selection arrows; More lists them.
     assert!(
         narrow.contains("[Enter Open]")
             && narrow.contains("[? Help]")
-            && narrow.contains("[q Quit]")
+            && narrow.contains("[F8 More]")
+            && !narrow.contains("[q Quit]"),
+        "{narrow}"
     );
-    assert!(!narrow.contains("[F8 More]"), "{narrow}");
+    t.click("F8 More")?;
+    let more = t.screen("Projects More actions", |s| s.contains("╭ More actions "))?;
+    assert!(
+        more.contains("q  Quit") && more.contains("S  Stats"),
+        "{more}"
+    );
+    t.send("\x1b")?;
+    t.screen("More closes", |s| !s.contains("╭ More actions "))?;
     let (column, line) = support::location(&narrow, "gamma-docs")?;
     // One notch moves three rows: from the third project to the last.
     t.wheel(true, column as u16, line as u16)?;

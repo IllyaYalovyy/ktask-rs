@@ -6,6 +6,7 @@ pub(crate) mod current;
 mod dialog;
 mod projects;
 mod queue_move;
+mod stats;
 mod text;
 pub(crate) mod workflow;
 
@@ -94,6 +95,7 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
             configuration::draw(frame, app, toolbar, settings);
         }
         View::Projects => projects::draw(frame, app, toolbar, body),
+        View::Stats => stats::draw(frame, app, toolbar, body),
     }
     actions::draw_bar(frame, app, actions);
     frame.render_widget(

@@ -17,6 +17,7 @@
 - Queue excludes historical tasks. Search and filters preserve execution order; display sorting is deferred.
 - Done, Cancelled and Superseded are final. Copy to queue brings any of them back as a new pending task; the original stays in History unchanged.
 - Owner effort is measured. Each action the owner takes on a task is one intervention, and the time from the moment work needs the owner until they act is owner wait, apart from active and provider-wait time. AI actions and automatic continuation add neither wait nor intervention. `show` reports both per task and attempt; `stats` reports the project totals and the average per delivered task.
+- Stats shows where time and money go, for the open project or all projects of the instance, from every screen with `S`: cost, time (work, checks, review, waits, idle), owner effort, escaped defects, remediation and repair-round payoff per delivered task, by project, model and role, category, ktask version, prompt hash and week, with the top five time sinks and failure causes. It merges figures, never tasks, and a figure the records cannot give is named as missing, never guessed.
 - All user flows support mouse and keyboard. Mouse is enabled by default and can be disabled in Configuration.
 
 ## Task kinds

@@ -851,7 +851,7 @@ fn usage_projection_groups_roles_and_counts_unreported_calls() -> Result {
     assert_eq!(attempt.unreported_calls, 0);
     assert_eq!(roles.len(), 2);
     assert_eq!(roles[0].provider_elapsed_ms, 50);
-    let project = usage_report::project(db, project_id)?;
+    let project = usage_report::project(db, Some(project_id))?;
     assert_eq!(project.calls, 3);
     assert_eq!(project.input, Some(27));
     assert_eq!(project.cache_read, Some(10));

@@ -119,7 +119,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit]
+[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit] [S Stats]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ABOUT · 120x30 · mouse
@@ -150,7 +150,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit]
+[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit] [S Stats]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM 0 Projects · 70x22 · mouse
@@ -173,7 +173,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[? Help] [q Quit]
+[? Help] [q Quit] [S Stats]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM 1 Current · 70x22 · mouse
@@ -319,7 +319,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
-[e Configure] [E Expo│                                                                            │uit]
+[e Configure] [E Expo│                                                                            │uit] [S Stats]
 Mock workspace · chan╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK FORM HELP · 120x30 · mouse
@@ -343,13 +343,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │transcripts                                                                 │                    │
 │                    │Details: n/p step, Left/Right section, < / > evidence page                  │                    │
 │                    │History Details: h overview, u check PR, { / } chunk, , / . transcript      │                    │
-│                    │S: project statistics; l: events; a: add; ?: help; q: quit                  │                    │
+│                    │S: stats (s scope, ←/→ page, Esc back); l: events; a: add; ?: help; q: quit │                    │
 │                    │Forms: Tab/Shift-Tab focus · Space cycles choices                           │                    │
 │                    │Task forms: Ctrl-T switches task text/settings · Ctrl-S saves               │                    │
 │                    │Goal/criteria: arrows move · PgUp/PgDn page · Enter adds a line             │                    │
 │                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│[Copy] [Close] [Up] [Down]                                                  │────────────────────╯
-[e Configure] [E Expo│                                                                            │uit]
+[e Configure] [E Expo│                                                                            │uit] [S Stats]
 Mock workspace · chan╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

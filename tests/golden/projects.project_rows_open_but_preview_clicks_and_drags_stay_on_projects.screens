@@ -95,7 +95,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [m Move] [D Delete] [? Help] [q Quit] [↑ Select] [↓ Select]
+[Enter Open] [m Move] [D Delete] [? Help] [q Quit] [S Stats] [↑ Select] [↓ Select]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECT PREVIEW SELECTED · 110x30 · mouse
@@ -126,7 +126,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                ││                                          │
 │                                                                ││                                          │
 ╰────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────╯
-[Enter Open] [m Move] [D Delete] [? Help] [q Quit] [↑ Select] [↓ Select] [Copy]
+[Enter Open] [m Move] [D Delete] [? Help] [q Quit] [S Stats] [↑ Select] [↓ Select] [Copy]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECT ROW OPENED · 110x30 · mouse

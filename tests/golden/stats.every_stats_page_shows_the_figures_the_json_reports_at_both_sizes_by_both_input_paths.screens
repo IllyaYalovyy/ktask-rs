@@ -1,0 +1,540 @@
+@@ STATS TOTALS · 70x22 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Totals · 1 / 5 ──────────────╮╭ Usage ─────────────────────────────╮
+│› Usage         438 calls     ││Instance usage: 438 calls           │
+│  Attempts      220 (44 faile…││uncached 438,000                    │
+│  Scope         all projects  ││cache read 0                        │
+│  Escaped defe… 1 delivered t…││cache write 0                       │
+│  Missing data  6 note(s)     ││output 87,600                       │
+│                              ││cost $29.954000 + 20 call(s) without│
+│                              ││cost                                │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS PROJECT · 70x22 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Project · 1 / 5 · $/task ────╮╭ All ───────────────────────────────╮
+│› All   176× $0.15            ││Delivered: 176 task(s)              │
+│  alpha 44× $0.15             ││Cost: $25.83 · $0.15/task           │
+│  beta  44× $0.15             ││  16 call(s) unreported             │
+│  delta 44× $0.15             ││Per task: work 10m 49s              │
+│  gamma 44× $0.15             ││  checks 2m 00s · review 4m 04s     │
+│                              ││  waits 7s · idle 26s               │
+│                              ││Owner: 0.3 action(s) · 15s wait     │
+│                              ││Escaped: 1 of 176 (1%)              │
+│                              ││Remediated: 14 of 176 (8%)          │
+│                              ││Repair rounds: 0.8 per task         │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS MODEL · 70x22 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Model · 1 / 7 · $/task ──────╮╭ All ───────────────────────────────╮
+│› All               176× $0.15││Delivered: 176 task(s)              │
+│  check             176× —    ││Cost: $25.83 · $0.15/task           │
+│  review · claude/… 176× $0.05││  16 call(s) unreported             │
+│  execution · clau… 88× $0.09 ││Per task: work 10m 49s              │
+│  execution · code… 88× $0.09 ││  checks 2m 00s · review 4m 04s     │
+│  validation · cla… 28× $0.01 ││  waits 7s · idle 26s               │
+│  remediation · cl… 14× $0.02 ││Owner: 0.3 action(s) · 15s wait     │
+│                              ││Escaped: 1 of 176 (1%)              │
+│                              ││Remediated: 14 of 176 (8%)          │
+│                              ││Repair rounds: 0.8 per task         │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS CATEGORY · 70x22 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Category · 1 / 4 · $/task ───╮╭ All ───────────────────────────────╮
+│› All           176× $0.15    ││Delivered: 176 task(s)              │
+│  (no category) 59× $0.15     ││Cost: $25.83 · $0.15/task           │
+│  bugfix        59× $0.15     ││  16 call(s) unreported             │
+│  feature       58× $0.15     ││Per task: work 10m 49s              │
+│                              ││  checks 2m 00s · review 4m 04s     │
+│                              ││  waits 7s · idle 26s               │
+│                              ││Owner: 0.3 action(s) · 15s wait     │
+│                              ││Escaped: 1 of 176 (1%)              │
+│                              ││Remediated: 14 of 176 (8%)          │
+│                              ││Repair rounds: 0.8 per task         │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS VERSION · 70x22 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Version · 1 / 3 · $/task ────╮╭ All ───────────────────────────────╮
+│› All    176× $0.15           ││Delivered: 176 task(s)              │
+│  0.91.0 96× $0.15            ││Cost: $25.83 · $0.15/task           │
+│  0.90.0 80× $0.15            ││  16 call(s) unreported             │
+│                              ││Per task: work 10m 49s              │
+│                              ││  checks 2m 00s · review 4m 04s     │
+│                              ││  waits 7s · idle 26s               │
+│                              ││Owner: 0.3 action(s) · 15s wait     │
+│                              ││Escaped: 1 of 176 (1%)              │
+│                              ││Remediated: 14 of 176 (8%)          │
+│                              ││Repair rounds: 0.8 per task         │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS PROMPT · 70x22 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Prompt · 1 / 5 · $/task ─────╮╭ All ───────────────────────────────╮
+│› All          176× $0.15     ││Delivered: 176 task(s)              │
+│  none         176× —         ││Cost: $25.83 · $0.15/task           │
+│  xxxxxxxxxxxx 59× $0.15      ││  16 call(s) unreported             │
+│  xxxxxxxxxxxx 59× $0.15      ││Per task: work 10m 49s              │
+│  xxxxxxxxxxxx 58× $0.15      ││  checks 2m 00s · review 4m 04s     │
+│                              ││  waits 7s · idle 26s               │
+│                              ││Owner: 0.3 action(s) · 15s wait     │
+│                              ││Escaped: 1 of 176 (1%)              │
+│                              ││Remediated: 14 of 176 (8%)          │
+│                              ││Repair rounds: 0.8 per task         │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS WEEK · 70x22 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Week · 1 / 7 · $/task ───────╮╭ All ───────────────────────────────╮
+│› All      176× $0.15         ││Delivered: 176 task(s)              │
+│  2026-W46 29× $0.14          ││Cost: $25.83 · $0.15/task           │
+│  2026-W45 28× $0.15          ││  16 call(s) unreported             │
+│  2026-W44 29× $0.15          ││Per task: work 10m 49s              │
+│  2026-W43 30× $0.15          ││  checks 2m 00s · review 4m 04s     │
+│  2026-W42 30× $0.14          ││  waits 7s · idle 26s               │
+│  2026-W41 30× $0.15          ││Owner: 0.3 action(s) · 15s wait     │
+│                              ││Escaped: 1 of 176 (1%)              │
+│                              ││Remediated: 14 of 176 (8%)          │
+│                              ││Repair rounds: 0.8 per task         │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS SINKS · 70x22 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Sinks · 1 / 5 ───────────────╮╭ execution turns ───────────────────╮
+│› execution turns    1d 15h   ││Rank: 1 of 5                        │
+│  review turns       11h 44m  ││Time: 1d 15h                        │
+│  check full         7h 20m   ││Cost: $20.59                        │
+│  idle between steps 4h 36m   ││Over every attempt, delivered or not│
+│  owner wait         45m 00s  ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS CAUSES · 70x22 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Causes · 1 / 3 ──────────────╮╭ flaky_test · check ────────────────╮
+│› flaky_test · check  30m 00s ││Rank: 1 of 3                        │
+│  task_defect · check 30m 00s ││Cause: flaky_test                   │
+│  environment · check 28m 00s ││Seen in: 15 record(s) of check      │
+│                              ││Time lost: 30m 00s                  │
+│                              ││Cost lost: not reported             │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS ROUNDS · 70x22 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Rounds · 1 / 9 ──────────────╮╭ Payoff ────────────────────────────╮
+│› Payoff        stops at 2    ││Round 2 stops paying off: 0 of the  │
+│  Reach         round 3 15% ·…││33 tasks that reached it were       │
+│  After first … 12h 12m · $9.…││delivered in it                     │
+│  Decisions     improving 19 …││                                    │
+│  Round 1       79 reached · …││                                    │
+│  Round 2       33 reached · …││                                    │
+│  Round 3       33 reached · …││                                    │
+│  Round 4       9 reached · 0…││                                    │
+│  Round 5       9 reached · 9…││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS TOTALS · 100x30 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Totals · 1 / 5 ───────────────────────────╮╭ Usage ──────────────────────────────────────────────╮
+│› Usage           438 calls                ││Instance usage: 438 calls                            │
+│  Attempts        220 (44 failed)          ││uncached 438,000                                     │
+│  Scope           all projects             ││cache read 0                                         │
+│  Escaped defects 1 delivered task(s)      ││cache write 0                                        │
+│  Missing data    6 note(s)                ││output 87,600                                        │
+│                                           ││cost $29.954000 + 20 call(s) without cost            │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+╰───────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [? Help] [q Quit]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS PROJECT · 100x30 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Project · 1 / 5 · $/task ─────────────────╮╭ All ────────────────────────────────────────────────╮
+│› All   176× $0.15                         ││Delivered: 176 task(s)                               │
+│  alpha 44× $0.15                          ││Cost: $25.83 · $0.15/task                            │
+│  beta  44× $0.15                          ││  16 call(s) unreported                              │
+│  delta 44× $0.15                          ││Per task: work 10m 49s                               │
+│  gamma 44× $0.15                          ││  checks 2m 00s · review 4m 04s                      │
+│                                           ││  waits 7s · idle 26s                                │
+│                                           ││Owner: 0.3 action(s) · 15s wait                      │
+│                                           ││Escaped: 1 of 176 (1%)                               │
+│                                           ││Remediated: 14 of 176 (8%)                           │
+│                                           ││Repair rounds: 0.8 per task                          │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+╰───────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [? Help] [q Quit]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS MODEL · 100x30 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Model · 1 / 7 · $/task ───────────────────╮╭ All ────────────────────────────────────────────────╮
+│› All                            176× $0.15││Delivered: 176 task(s)                               │
+│  check                          176× —    ││Cost: $25.83 · $0.15/task                            │
+│  review · claude/m-review       176× $0.05││  16 call(s) unreported                              │
+│  execution · claude/m-deep      88× $0.09 ││Per task: work 10m 49s                               │
+│  execution · codex/m-fast       88× $0.09 ││  checks 2m 00s · review 4m 04s                      │
+│  validation · claude/m-review   28× $0.01 ││  waits 7s · idle 26s                                │
+│  remediation · claude/m-remedi… 14× $0.02 ││Owner: 0.3 action(s) · 15s wait                      │
+│                                           ││Escaped: 1 of 176 (1%)                               │
+│                                           ││Remediated: 14 of 176 (8%)                           │
+│                                           ││Repair rounds: 0.8 per task                          │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+╰───────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [? Help] [q Quit]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS CATEGORY · 100x30 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Category · 1 / 4 · $/task ────────────────╮╭ All ────────────────────────────────────────────────╮
+│› All           176× $0.15                 ││Delivered: 176 task(s)                               │
+│  (no category) 59× $0.15                  ││Cost: $25.83 · $0.15/task                            │
+│  bugfix        59× $0.15                  ││  16 call(s) unreported                              │
+│  feature       58× $0.15                  ││Per task: work 10m 49s                               │
+│                                           ││  checks 2m 00s · review 4m 04s                      │
+│                                           ││  waits 7s · idle 26s                                │
+│                                           ││Owner: 0.3 action(s) · 15s wait                      │
+│                                           ││Escaped: 1 of 176 (1%)                               │
+│                                           ││Remediated: 14 of 176 (8%)                           │
+│                                           ││Repair rounds: 0.8 per task                          │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+╰───────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [? Help] [q Quit]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS VERSION · 100x30 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Version · 1 / 3 · $/task ─────────────────╮╭ All ────────────────────────────────────────────────╮
+│› All    176× $0.15                        ││Delivered: 176 task(s)                               │
+│  0.91.0 96× $0.15                         ││Cost: $25.83 · $0.15/task                            │
+│  0.90.0 80× $0.15                         ││  16 call(s) unreported                              │
+│                                           ││Per task: work 10m 49s                               │
+│                                           ││  checks 2m 00s · review 4m 04s                      │
+│                                           ││  waits 7s · idle 26s                                │
+│                                           ││Owner: 0.3 action(s) · 15s wait                      │
+│                                           ││Escaped: 1 of 176 (1%)                               │
+│                                           ││Remediated: 14 of 176 (8%)                           │
+│                                           ││Repair rounds: 0.8 per task                          │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+╰───────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [? Help] [q Quit]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS PROMPT · 100x30 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Prompt · 1 / 5 · $/task ──────────────────╮╭ All ────────────────────────────────────────────────╮
+│› All          176× $0.15                  ││Delivered: 176 task(s)                               │
+│  none         176× —                      ││Cost: $25.83 · $0.15/task                            │
+│  xxxxxxxxxxxx 59× $0.15                   ││  16 call(s) unreported                              │
+│  xxxxxxxxxxxx 59× $0.15                   ││Per task: work 10m 49s                               │
+│  xxxxxxxxxxxx 58× $0.15                   ││  checks 2m 00s · review 4m 04s                      │
+│                                           ││  waits 7s · idle 26s                                │
+│                                           ││Owner: 0.3 action(s) · 15s wait                      │
+│                                           ││Escaped: 1 of 176 (1%)                               │
+│                                           ││Remediated: 14 of 176 (8%)                           │
+│                                           ││Repair rounds: 0.8 per task                          │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+╰───────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [? Help] [q Quit]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS WEEK · 100x30 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Week · 1 / 7 · $/task ────────────────────╮╭ All ────────────────────────────────────────────────╮
+│› All      176× $0.15                      ││Delivered: 176 task(s)                               │
+│  2026-W46 29× $0.14                       ││Cost: $25.83 · $0.15/task                            │
+│  2026-W45 28× $0.15                       ││  16 call(s) unreported                              │
+│  2026-W44 29× $0.15                       ││Per task: work 10m 49s                               │
+│  2026-W43 30× $0.15                       ││  checks 2m 00s · review 4m 04s                      │
+│  2026-W42 30× $0.14                       ││  waits 7s · idle 26s                                │
+│  2026-W41 30× $0.15                       ││Owner: 0.3 action(s) · 15s wait                      │
+│                                           ││Escaped: 1 of 176 (1%)                               │
+│                                           ││Remediated: 14 of 176 (8%)                           │
+│                                           ││Repair rounds: 0.8 per task                          │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+╰───────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [? Help] [q Quit]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS SINKS · 100x30 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Sinks · 1 / 5 ────────────────────────────╮╭ execution turns ────────────────────────────────────╮
+│› execution turns    1d 15h                ││Rank: 1 of 5                                         │
+│  review turns       11h 44m               ││Time: 1d 15h                                         │
+│  check full         7h 20m                ││Cost: $20.59                                         │
+│  idle between steps 4h 36m                ││Over every attempt, delivered or not                 │
+│  owner wait         45m 00s               ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+╰───────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [? Help] [q Quit]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS CAUSES · 100x30 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Causes · 1 / 3 ───────────────────────────╮╭ flaky_test · check ─────────────────────────────────╮
+│› flaky_test · check  30m 00s              ││Rank: 1 of 3                                         │
+│  task_defect · check 30m 00s              ││Cause: flaky_test                                    │
+│  environment · check 28m 00s              ││Seen in: 15 record(s) of check                       │
+│                                           ││Time lost: 30m 00s                                   │
+│                                           ││Cost lost: not reported                              │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+╰───────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [? Help] [q Quit]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STATS ROUNDS · 100x30 · keyboard+mouse
+ beta : ✗ #60 beta task 4
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Scope: This project All projects  all projects · 176 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Rounds · 1 / 9 ───────────────────────────╮╭ Payoff ─────────────────────────────────────────────╮
+│› Payoff           stops at 2              ││Round 2 stops paying off: 0 of the 33 tasks that     │
+│  Reach            round 3 15% · round 5 4%││reached it were delivered in it                      │
+│  After first pass 12h 12m · $9.36         ││                                                     │
+│  Decisions        improving 19 · redirect…││                                                     │
+│  Round 1          79 reached · 36 deliver…││                                                     │
+│  Round 2          33 reached · 0 delivered││                                                     │
+│  Round 3          33 reached · 19 deliver…││                                                     │
+│  Round 4          9 reached · 0 delivered ││                                                     │
+│  Round 5          9 reached · 9 delivered ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+│                                           ││                                                     │
+╰───────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [? Help] [q Quit]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

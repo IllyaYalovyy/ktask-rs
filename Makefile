@@ -17,7 +17,7 @@ check:
 	cargo clippy --locked --all-targets -- -D warnings
 	cargo deny --offline check bans licenses sources
 	rm -rf "$(SCREENS)"
-	bash scripts/check-tests.sh "$(SCREENS)" $(SUITE)
+	bash scripts/check-tests.sh verify "$(SCREENS)" $(SUITE)
 	cargo build --locked
 
 # Known vulnerabilities and unmaintained crates in the dependency tree. It needs the network
@@ -25,12 +25,13 @@ check:
 audit:
 	cargo deny check advisories
 
-# Records every screen again and adopts the result as tests/golden. The test that reads the
-# approved set is left to `check`, so it cannot stop the set from being regenerated.
+# Records every screen again and adopts the result as tests/golden; an ignored test keeps its
+# golden file. The test that reads the approved set is left to `check`, so it cannot stop the
+# set from being regenerated.
 golden:
 	rm -rf "$(SCREENS)"
-	$(SUITE) -E 'not test(=every_screen_recorded_before_the_golden_set_is_in_it)'
-	cargo run --locked --quiet --example screens -- update "$(SCREENS)"
+	bash scripts/check-tests.sh update "$(SCREENS)" \
+		$(SUITE) -E 'not test(=every_screen_recorded_before_the_golden_set_is_in_it)'
 
 install:
 	scripts/install-user.sh

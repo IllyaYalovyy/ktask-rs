@@ -377,7 +377,7 @@ fn timed_wait_keeps_attempt_session_and_active_time() -> Result {
         "wait time was charged:\n{stats}"
     );
     t.send("\x1b")?;
-    t.screen("statistics closed", |s| !s.contains("Project statistics"))?;
+    t.screen("statistics closed", |s| !s.contains("Scope:"))?;
     t.click_action("Enter Details")?;
     t.screen("same session retained", |s| {
         s.contains("Attempt 1 / 1") && s.contains("session 1")

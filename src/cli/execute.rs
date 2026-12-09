@@ -6,6 +6,7 @@ use super::{
 use crate::application::{
     self as app, Definition, ModelConfig, Service, Task, VersionedTask, settings,
     situation::{Readiness, Runtime, Situation, TaskFacts},
+    stats::Scope as StatsScope,
     transfer,
 };
 use serde_json::json;
@@ -1069,7 +1070,7 @@ pub(super) fn command(
                 },
             })
         }
-        Command::Stats => stats(service),
+        Command::Stats { all } => stats(service, *all),
         Command::Breakdown { .. } => Err(Failure::usage("proposal command was not dispatched")),
         Command::QueueReview => unreachable!("queue review dispatch"),
     }
@@ -1132,7 +1133,10 @@ fn edit(service: &mut Service, input: &Target, pending: bool, changes: &Changes)
     service.revise(target, &d, ready)?;
     Ok(receipt("revised", target))
 }
-fn stats(service: &mut Service) -> Result<Reply> {
+fn stats(service: &mut Service, all: bool) -> Result<Reply> {
+    if all {
+        return stats_all(service);
+    }
     let snapshot = service.snapshot_brief()?;
     let all: Vec<_> = snapshot.queue.iter().chain(&snapshot.history).collect();
     let succeeded = all
@@ -1189,9 +1193,22 @@ fn stats(service: &mut Service) -> Result<Reply> {
         }
     }
     text.push_str(&crate::application::resource_breach::limit_lines(&limits));
+    let report = service.stats(StatsScope::Project(service.project_id))?;
+    text.push('\n');
+    text.push_str(&report.text());
     Ok(Reply {
-        data: json!({"queue":snapshot.queue.len(),"history":snapshot.history.len(),"succeeded":succeeded,"attempts":timing.attempts,"failed_attempts":failed,"active_ms":active_ms,"waiting_ms":waiting_ms,"interventions":effort.total.interventions,"owner_wait_ms":effort.total.owner_wait_ms,"owner_effort_per_delivered_task":effort.per_delivered_task,"recorded_cost_microusd":cost,"usage":usage,"delivered_by_model":delivered,"causes":causes,"resource_limits":limits}),
+        data: json!({"scope":report.scope,"queue":snapshot.queue.len(),"history":snapshot.history.len(),"succeeded":succeeded,"attempts":timing.attempts,"failed_attempts":failed,"active_ms":active_ms,"waiting_ms":waiting_ms,"interventions":effort.total.interventions,"owner_wait_ms":effort.total.owner_wait_ms,"owner_effort_per_delivered_task":effort.per_delivered_task,"recorded_cost_microusd":cost,"usage":usage,"delivered_by_model":delivered,"causes":causes,"resource_limits":limits,"report":report}),
         text,
+    })
+}
+
+/// `stats --all`: the figures of every project of the instance.
+fn stats_all(service: &Service) -> Result<Reply> {
+    let report = service.stats(StatsScope::All)?;
+    let summary = &report.summary;
+    Ok(Reply {
+        data: json!({"scope":report.scope,"projects":summary.projects,"tasks":summary.tasks,"succeeded":summary.delivered,"attempts":summary.attempts,"failed_attempts":summary.failed_attempts,"active_ms":summary.active_ms,"waiting_ms":summary.waiting_ms,"recorded_cost_microusd":summary.usage.cost_microusd,"usage":summary.usage,"report":report}),
+        text: report.text(),
     })
 }
 

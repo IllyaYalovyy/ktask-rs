@@ -34,7 +34,9 @@ pub(crate) trait Backend {
     fn open(&mut self, screen: &mut Screen, action: Action) -> Result<Option<Dialog>, String>;
     /// Apply a submitted form: Ok(true) closes it, Ok(false) keeps its next step open.
     fn apply(&mut self, screen: &mut Screen, dialog: &mut Dialog) -> Result<bool, String>;
-    fn stats(&self, screen: &Screen) -> Result<Dialog, String>;
+    /// The Stats screen's figures for the open project, or for every project when `all`.
+    fn stats(&self, screen: &Screen, all: bool)
+    -> Result<crate::application::stats::Stats, String>;
     /// Advance live state; true when the screen must redraw.
     fn tick(&mut self, screen: &mut Screen) -> bool;
     /// Test synchronisation (`crate::sync`): advance now, whatever timer `tick` waits for.

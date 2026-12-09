@@ -262,7 +262,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit]
+[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit] [S Stats]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo EXPORT · 120x36 · keyboard+mouse
@@ -299,7 +299,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit]
+[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit] [S Stats]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo IMPORT · 120x36 · keyboard+mouse
@@ -336,7 +336,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit]
+[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit] [S Stats]
 Exported to /demo/my-settings.json · in memory, NOT disk
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PREVIEW · 120x36 · keyboard+mouse
@@ -373,7 +373,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit]
+[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit] [S Stats]
 Exported to /demo/my-settings.json · in memory, NOT disk
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo IMPORTED · 120x36 · keyboard+mouse
@@ -410,7 +410,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit]
+[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit] [S Stats]
 Settings imported · simulated session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PATH my-settings.json · 120x36 · keyboard+mouse
@@ -447,7 +447,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit]
+[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit] [S Stats]
 Settings imported · simulated session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PREVIEW BACK · 120x36 · keyboard+mouse
@@ -484,7 +484,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit]
+[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit] [S Stats]
 Settings imported · simulated session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo RESTORED · 120x36 · keyboard+mouse
@@ -521,7 +521,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit]
+[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit] [S Stats]
 Settings imported · simulated session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo PATH settings-newer.json · 120x36 · keyboard+mouse
@@ -558,7 +558,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit]
+[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit] [S Stats]
 Settings imported · simulated session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ demo NEWER · 120x36 · keyboard+mouse
@@ -595,6 +595,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit]
+[e Configure] [E Export settings] [o Import settings] [Esc Back] [S Stats] [l Events] [? Help] [q Quit] [S Stats]
 Settings imported · simulated session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

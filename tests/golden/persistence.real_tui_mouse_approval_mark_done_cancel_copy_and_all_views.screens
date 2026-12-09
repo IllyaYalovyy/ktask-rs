@@ -116,24 +116,24 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SQLITE STATS · 70x22 · mouse
  project : ○ #3 Cancel and copy
  1 Current  2 Queue  3 History                   9 Config  0 Projects
- This project   Defaults for new projects   Shared instance  [h About]
-← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
-╭ Project statistics ────────────────────────────────────────────────╮
-│Queue: 1                                                            │
-│History: 2                                                          │
-│Attempts: 0 (0 failed/interrupted)                                  │
-│Active time: <t>                                                    │
-│Waiting time: <t>                                                   │
-│Project usage: 0 calls · uncached unknown · cache read unknown ·    │
-│cache write unknown · output unknown · none yet                     │
-│Human tasks are marked done without AI attempts.                    │
-│Wheel / PgUp / PgDn: scroll · Esc: close                            │
-│                                                                    │
-│[Copy] [Close] [Up] [Down]                                          │
-│                                                                    │
-╰────────────────────────────────────────────────────────────────────╯
-╰────────────────────────────────────────────────────────────────────╯
-[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+ Scope: This project All projects  project · 0 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Totals · 1 / 5 ──────────────╮╭ Usage ─────────────────────────────╮
+│› Usage         0 calls       ││Project usage: 0 calls              │
+│  Attempts      0 (0 failed)  ││uncached unknown                    │
+│  Scope         project       ││cache read unknown                  │
+│  Escaped defe… 0 delivered t…││cache write unknown                 │
+│  Missing data  5 note(s)     ││output unknown                      │
+│                              ││none yet                            │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SQLITE EVENTS · 70x22 · mouse

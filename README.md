@@ -205,6 +205,33 @@ Provider and process-launch failures retain bounded retries and the infrastructu
 `ktask stats` reports
 cost to result (time, new and cached tokens, repair rounds) per delivered task by execution
 model.
+
+**Stats** answers where time and money go, for the open project or, with `ktask stats --all` and
+`S` on Projects, for every project of the instance. The Stats screen is reached with `S` (or the
+`S Stats` button) from every screen; `Esc` returns. `s` switches between this project and all
+projects, `←`/`→` (or `m`, or a click on a name) change the page, and `↑↓`, `PgUp`/`PgDn`, the
+wheel or a click select a row. Each page keeps its own selection and scroll. The pages are
+**Totals**, then the delivered tasks broken down **by project, model and role, category, ktask
+version, prompt hash and week**, then the **top five time sinks** and **failure causes** ranked by
+hours and cost lost, and the **repair rounds**. Per delivered task each group shows cost, time
+split into work (execution and remediation turns), checks, review (review and validation turns),
+waits (rate limits and pauses inside an attempt) and idle (the rest of the attempt), owner
+interventions and owner wait, escaped defects (delivered tasks named by a task titled `Revert #N` filed after their delivery;
+ktask reads no git history and records no reopens, so those are listed as missing),
+the remediation rate and the repair rounds. A task is delivered when an attempt of it succeeded
+and it is not cancelled, superseded or deleted. A model, version or prompt group counts the steps
+and calls of that value only; the waits, idle time and owner figures of such a group are those of
+the whole task. Repair rounds show how many tasks reached each round and the share delivered in
+it; further rounds **stop paying off** at the first round from 2 where fewer than a fifth of at
+least five tasks that reached it were delivered in it. They also show time and cost after a
+delivered task's first passing project check, and the final judge's direction calls by kind.
+Every number comes from recorded attempts, steps, calls and events. A figure the records cannot
+give is left out and named under Missing data (steps with no end time, calls that reported no
+cost, reverts made outside the queue, lines changed and repeated findings in repair rounds, which
+are not recorded). `stats --json` and the screen render one value: `data.report` carries
+`total`, `breakdowns` (one per dimension, each group with `total` and `per_task`), `time_sinks`,
+`failure_causes`, `escaped`, `payoff`, `limits`, `summary` and `missing`; `--all` also carries
+`scope`, `projects` and `tasks`.
 It also measures owner effort: `show --json` carries `interventions` (actions a human owner
 took) and `owner_wait_ms` (time work waited on the owner) for the task and each attempt, and
 `stats --json` carries both totals plus `owner_effort_per_delivered_task` (`tasks`, and the
@@ -320,6 +347,8 @@ The supervisor records sessions, normalized usage, checks and criterion evidence
 - `src/runner/`: supervisor, agent prompts, process guardian, Git checkpoints
 - `src/runner/provider/`: Codex, Claude Code and OpenCode launch arguments and event parsing
 - `src/persistent.rs`: the SQLite workspace: TUI forms → commands → refreshed projections
+- `src/application/stats.rs`, `src/stats_ui.rs`, `src/ui/stats.rs`: the Stats screen and
+  `ktask stats`: one report read from the records, one rendering
 - `src/projects.rs`, `src/application/overview.rs`: the Projects screen, project switching
   and the cross-project read query behind it and `ktask projects`
 - `src/application/registry.rs`: moving a project to another folder and deleting one
@@ -870,8 +899,10 @@ wait for the state the screen has when the work behind it has settled, then reco
 
 `make check` records the screens afresh and fails, with the differing lines, on a screen that
 differs from its golden, a screen without a golden, and a golden that no test produced. It never
-rewrites golden files. After an intended change, regenerate the set and keep the result in the
-same change:
+rewrites golden files. A test marked `#[ignore]` records nothing: the gate reads from the run's
+Nextest events that it was ignored, keeps its approved screens without verifying them, and fails
+if its golden file differs from the approved one; `make golden` leaves that file as it is. After
+an intended change, regenerate the set and keep the result in the same change:
 
 ```sh
 make golden
@@ -925,7 +956,7 @@ cargo run --locked -- show 1 --json
 cargo run --locked -- approve 1 --if-version 1
 ```
 
-- Read: `list`, `show ID`, `current`, `events`, `stats`. List scopes: queue/history/all;
+- Read: `list`, `show ID`, `current`, `events`, `stats [--all]`. List scopes: queue/history/all;
   filtering never sorts execution order. `current` returns null on an empty registered queue.
 - Storage: `storage` previews logical output and artifact bytes; `storage --apply` removes
   eligible content. `retention DAYS [--if-version N]` sets the age policy (default 30 days;

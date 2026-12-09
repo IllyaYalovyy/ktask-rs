@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││Queue: 2 unfinished ·     │
 │                                        ││History: 0 finished       │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Enter Open] [m Move] [? Help] [q Quit]
+[Enter Open] [m Move] [? Help] [q Quit] [S Stats]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT SETUP BLOCKER · 120x36 · keyboard+mouse
@@ -235,6 +235,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                      ││                                              │
 │                                                                      ││                                              │
 ╰──────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────╯
-[Enter Open] [m Move] [? Help] [q Quit]
+[Enter Open] [m Move] [? Help] [q Quit] [S Stats]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

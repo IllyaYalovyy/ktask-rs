@@ -24,23 +24,23 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WAIT NOT CHARGED · 70x22 · keyboard
  demo workspace : ‖ #1 Resume after provider rate limit
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
-╭ Project statistics · simulated ────────────────────────────────────╮
-│Tasks: 3                                                            │
-│Queue: 3                                                            │
-│History: 0                                                          │
-│Completed: 0                                                        │
-│Failed attempts: 0                                                  │
-│Execution steps: <n>                                                │
-│Elapsed execution: <t> (simulated)                                  │
-│Total cost: <cost> (simulated)                                      │
-│Cancelled: 0 · Superseded: 0                                        │
-│Wheel / PgUp / PgDn: scroll · Esc: close                            │
-│                                                                    │
-│[Copy] [Close] [Up] [Down]                                          │
-│                                                                    │
-╰────────────────────────────────────────────────────────────────────╯
-╰─────────────────────────────────╯╰─────────────────────────────────╯
-[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
+ Scope: This project All projects  simulated · 0 delivered
+ Totals Project Model Category Version Prompt Week Sinks Causes Rounds
+╭ Totals · 1 / 6 ──────────────╮╭ Simulated totals ──────────────────╮
+│› Simulated to… no recorded a…││Tasks: 3                            │
+│  Usage         0 calls       ││Queue: 3                            │
+│  Attempts      0 (0 failed)  ││History: 0                          │
+│  Scope         simulated     ││Completed: 0                        │
+│  Escaped defe… 0 delivered t…││Failed attempts: 0                  │
+│  Missing data  5 note(s)     ││Execution steps: <n>                │
+│                              ││Elapsed execution: <t> (simulated)  │
+│                              ││Total cost: <cost> (simulated)      │
+│                              ││Cancelled: 0 · Superseded: 0        │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+│                              ││                                    │
+╰──────────────────────────────╯╰────────────────────────────────────╯
+[s Scope] [m Next page] [r Refresh] [Esc Back] [l Events] [F8 More]
 Current paused · later tasks will not start
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

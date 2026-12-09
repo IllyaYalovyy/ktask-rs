@@ -901,7 +901,7 @@ fn mouse_execution_logs_attempts_and_statistics() -> Result {
     key(&mut t, "JSON", "JSON")?;
     click(&mut t, "Save", "Reply recorded")?;
     t.screen("complete", |s| s.contains("Queue complete."))?;
-    let stats = click(&mut t, "S Stats", "Project statistics")?;
+    let stats = click(&mut t, "S Stats", "Elapsed execution")?;
     for text in [
         "Completed: 3",
         "Failed attempts: 2",
@@ -911,8 +911,8 @@ fn mouse_execution_logs_attempts_and_statistics() -> Result {
         assert!(stats.contains(text), "{stats}");
     }
     crate::support::record("STATISTICS", true, &stats);
-    t.click("Close")?;
-    closed(&t, "Project statistics", "Queue complete.")?;
+    t.click("Esc Back")?;
+    closed(&t, "Scope:", "Queue complete.")?;
     click(&mut t, "3 History", "History · 3 shown")?;
     click(&mut t, "#1 ", "› #1 ")?;
     click(&mut t, "Enter Details", "Attempt 3 / 3")?;
@@ -1231,7 +1231,6 @@ fn all_dialog_types_fit_at_minimum_and_mouse_search_cancel() -> Result {
         ("D", "Mark done #1 Recover a failed check"),
         ("e", "Edit task"),
         ("a", "Add task"),
-        ("S", "Project statistics"),
         ("?", "Keyboard help"),
         ("\r", "Task details / attempts"),
     ] {

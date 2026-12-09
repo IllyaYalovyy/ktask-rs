@@ -240,6 +240,16 @@ pub fn start_time(pid: u32) -> Result<Option<u64>> {
     Ok(Some(started.parse()?))
 }
 
+/// Whether `pid` has exited: it is gone, or a zombie its parent has not reaped yet. An
+/// orphan's parent is the subreaper that adopted it, such as the guardian of the check
+/// running this suite, which reaps only when its command ends.
+pub fn exited(pid: i32) -> bool {
+    std::fs::read_to_string(format!("/proc/{pid}/stat")).map_or(true, |stat| {
+        stat.rsplit_once(')')
+            .is_some_and(|(_, rest)| rest.starts_with(" Z"))
+    })
+}
+
 /// Whether the scrolling dialog on `screen` shows the end of its text, which leaves the
 /// line above its scrolling hint empty. A wait for text near the end is met before the
 /// last scroll step is handled; a wait for that text at the end is met by the last alone.
@@ -1369,15 +1379,7 @@ fn processes_using(dir: &Path) -> Vec<(i32, String)> {
                             Path::new(&*String::from_utf8_lossy(home)).starts_with(dir)
                         })
                 });
-            if !uses {
-                return None;
-            }
-            // A zombie has exited; its parent reaps it.
-            let zombie = std::fs::read_to_string(proc.join("stat")).is_ok_and(|stat| {
-                stat.rsplit_once(')')
-                    .is_some_and(|(_, rest)| rest.starts_with(" Z"))
-            });
-            (!zombie).then_some((pid, cmdline))
+            (uses && !exited(pid)).then_some((pid, cmdline))
         })
         .collect()
 }

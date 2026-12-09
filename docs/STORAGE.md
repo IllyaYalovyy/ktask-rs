@@ -2571,6 +2571,15 @@ FROM artifacts WHERE attempt_id = :attempt_id ORDER BY id;
 
 ### Statistics and export
 
+The Stats screen and `ktask stats` read `application::stats`, which derives every figure from
+`attempts`, `attempt_steps`, `model_calls`, `events`, `owner_interventions`, `owner_waits`,
+`attempt_progress`, `direction_calls`, `failure_causes` and `task_lifecycle_events`. A delivered
+task has a succeeded attempt and is not cancelled, superseded or deleted. Per task, work, checks
+and review are the durations of its execution and remediation, check, and review and validation
+steps; waits come from the attempt's `attempt.waiting`/`attempt.paused` events; idle is the
+attempt's wall time less waits and steps, never below zero. A step without an end time and a call
+without a cost add nothing and are counted in the report's `missing` notes.
+
 Aggregate relations separately to avoid multiplying costs across steps/checks. Project calls
 include planning before task creation. Unknown-cost calls remain visible, not silently free.
 

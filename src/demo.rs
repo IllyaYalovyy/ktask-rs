@@ -4,6 +4,7 @@ use crate::{
     application::{
         preferences::PlannerApproval,
         settings::{PreferenceValues, Report, SettingsFile, compare},
+        stats::Stats,
     },
     backend::{Backend, Column, EvidenceAt},
     dialog::{Dialog, DialogKind, Field, InspectBody},
@@ -1098,7 +1099,6 @@ impl Backend for DemoWorkspace {
             | DialogKind::Quit
             | DialogKind::About
             | DialogKind::Help
-            | DialogKind::Stats
             | DialogKind::Events
             | DialogKind::FullText
             | DialogKind::OpsRequest
@@ -1149,7 +1149,7 @@ impl Backend for DemoWorkspace {
         Ok(true)
     }
 
-    fn stats(&self, screen: &Screen) -> Result<Dialog, String> {
+    fn stats(&self, screen: &Screen, _all: bool) -> Result<Stats, String> {
         let tasks: Vec<_> = screen.queue.iter().chain(&screen.history).collect();
         let cost: usize = tasks.iter().map(|t| t.cost()).sum();
         let attempts = || tasks.iter().flat_map(|t| &t.attempts);
@@ -1165,10 +1165,8 @@ impl Backend for DemoWorkspace {
                 .filter(|t| t.status() == status)
                 .count()
         };
-        Ok(Dialog::new(
-            DialogKind::Stats,
-            "Project statistics · simulated",
-            &format!(
+        Ok(Stats::simulated(
+            format!(
                 "Tasks: {}\nQueue: {}\nHistory: {}\nCompleted: {}\nFailed attempts: {failed}\nExecution steps: {steps}\nElapsed execution: {:.1}s (simulated)\nTotal cost: {} (simulated)\nCancelled: {} · Superseded: {}",
                 tasks.len(),
                 screen.queue.len(),
@@ -1178,8 +1176,10 @@ impl Backend for DemoWorkspace {
                 money(cost),
                 closed(Status::Cancelled),
                 closed(Status::Superseded),
-            ),
-            vec![],
+            )
+            .lines()
+            .map(str::to_owned)
+            .collect(),
         ))
     }
 

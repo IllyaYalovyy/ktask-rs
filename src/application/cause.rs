@@ -189,20 +189,32 @@ const TAGGED: &str =
 fn tagged(db: &Connection, filter: &str, key: i64) -> Result<Vec<Tagged>> {
     let mut statement = db.prepare_cached(&format!("{TAGGED} WHERE {filter} ORDER BY f.id"))?;
     Ok(statement
-        .query_map([key], |row| {
-            Ok(Tagged {
-                source: row.get(0)?,
-                cause: row.get(1)?,
-                reason: row.get(2)?,
-                author: row.get(3)?,
-                attempt: row.get(4)?,
-                step: row.get(5)?,
-                message: row.get(6)?,
-                lost_ms: row.get(7)?,
-                cost_microusd: row.get(8)?,
-            })
-        })?
+        .query_map([key], tagged_row)?
         .collect::<rusqlite::Result<_>>()?)
+}
+
+/// Every tagged record of one project, or of all of them.
+pub(super) fn tagged_in(db: &Connection, project: Option<i64>) -> Result<Vec<Tagged>> {
+    let mut statement = db.prepare_cached(&format!(
+        "{TAGGED} WHERE (?1 IS NULL OR f.project_id=?1) ORDER BY f.id"
+    ))?;
+    Ok(statement
+        .query_map([project], tagged_row)?
+        .collect::<rusqlite::Result<_>>()?)
+}
+
+fn tagged_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<Tagged> {
+    Ok(Tagged {
+        source: row.get(0)?,
+        cause: row.get(1)?,
+        reason: row.get(2)?,
+        author: row.get(3)?,
+        attempt: row.get(4)?,
+        step: row.get(5)?,
+        message: row.get(6)?,
+        lost_ms: row.get(7)?,
+        cost_microusd: row.get(8)?,
+    })
 }
 
 pub(super) fn of_task(db: &Connection, task: i64) -> Result<Vec<Tagged>> {

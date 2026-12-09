@@ -5,7 +5,10 @@ use crate::support::{
     golden::{self, Input, Paths, Set},
     normalise::{self, Volatile},
 };
-use std::path::{Path, PathBuf};
+use std::{
+    collections::BTreeSet,
+    path::{Path, PathBuf},
+};
 
 const SIZE: (u16, u16) = (80, 24);
 
@@ -170,7 +173,8 @@ fn the_gate_reports_changes_against_the_committed_set_and_only_update_rewrites_i
         let frames = set("ui", &[(step, Input::Keyboard, text)]);
         std::fs::write(recording.join("ui.screens"), golden::render(&frames["ui"])).unwrap();
     };
-    let check = || gate::check(&project, &recording, &reports, "HEAD");
+    let none = BTreeSet::new();
+    let check = || gate::check(&project, &recording, &reports, "HEAD", &none);
     let golden_file = project.join("tests/golden/ui.screens");
 
     // The first golden set is new against a commit that has none.
@@ -180,7 +184,7 @@ fn the_gate_reports_changes_against_the_committed_set_and_only_update_rewrites_i
         missing.contains("NEW ui · opened") && !golden_file.exists(),
         "{missing}"
     );
-    gate::update(&project, &recording).unwrap();
+    gate::update(&project, &recording, &none).unwrap();
     let verification = check().unwrap();
     assert!(verification.has_changes);
     let said = verification.messages.join("\n");
@@ -216,7 +220,7 @@ fn the_gate_reports_changes_against_the_committed_set_and_only_update_rewrites_i
     );
 
     // Regenerated, the check passes and the change is still reported until it is committed.
-    gate::update(&project, &recording).unwrap();
+    gate::update(&project, &recording, &none).unwrap();
     check().unwrap();
     assert!(reports.join(gate::REPORT).is_file());
 
@@ -228,8 +232,79 @@ fn the_gate_reports_changes_against_the_committed_set_and_only_update_rewrites_i
     .unwrap();
     let gone = check().unwrap_err();
     assert!(gone.contains("REMOVED ui · opened"), "{gone}");
-    gate::update(&project, &recording).unwrap();
+    gate::update(&project, &recording, &none).unwrap();
     assert!(!golden_file.exists() && project.join("tests/golden/other.screens").is_file());
+}
+
+/// A test the run ignored records nothing: `check` keeps its approved screens without
+/// reporting them removed, `update` leaves its golden file, and a changed one fails.
+#[test]
+fn an_ignored_test_keeps_its_approved_screens_through_check_and_update() {
+    let sandbox = support::sandbox().unwrap();
+    let project = sandbox.path().join("project");
+    let recording = sandbox.path().join("recorded");
+    let reports = sandbox.path().join("reports");
+    let golden_dir = project.join("tests/golden");
+    std::fs::create_dir_all(&golden_dir).unwrap();
+    std::fs::create_dir_all(&recording).unwrap();
+    support::empty_repository(&project).unwrap();
+    let write = |directory: &Path, test: &str, text: &str| {
+        let frames = set(test, &[("opened", Input::Keyboard, text)]);
+        std::fs::write(
+            directory.join(golden::file_name(test)),
+            golden::render(&frames[test]),
+        )
+        .unwrap();
+    };
+    write(&golden_dir, "suite.runs", "runs\n");
+    write(&golden_dir, "suite.flaky", "approved\n");
+    write(&recording, "suite.runs", "runs\n");
+    for args in [
+        &["add", "-f", "tests/golden"][..],
+        &["commit", "-qm", "approve"],
+    ] {
+        let status = std::process::Command::new("git")
+            .arg("-C")
+            .arg(&project)
+            .args(args)
+            .status()
+            .unwrap();
+        assert!(status.success(), "{args:?}");
+    }
+    let events = r#"{"type":"test","event":"ok","name":"ktask-rs-mk3::tui$suite::runs","exec_time":0.1}
+{"type":"test","event":"ignored","name":"ktask-rs-mk3::tui$suite::flaky"}
+"#;
+    let ignored = gate::ignored(events);
+    assert_eq!(ignored, BTreeSet::from(["suite.flaky".to_owned()]));
+    let check = || gate::check(&project, &recording, &reports, "HEAD", &ignored);
+
+    let said = check().unwrap().messages.join("\n");
+    assert!(
+        said.contains("1 matched, 0 new, 0 changed, 0 removed")
+            && said.contains("Kept as approved, not run: the screens of ignored test suite.flaky"),
+        "{said}"
+    );
+    // Without the run's word that it was ignored, the screen is one no test produced.
+    let gone = gate::check(&project, &recording, &reports, "HEAD", &BTreeSet::new());
+    assert!(gone.unwrap_err().contains("REMOVED suite.flaky · opened"));
+
+    let flaky = golden_dir.join("suite.flaky.screens");
+    let approved = std::fs::read_to_string(&flaky).unwrap();
+    gate::update(&project, &recording, &ignored).unwrap();
+    assert_eq!(std::fs::read_to_string(&flaky).unwrap(), approved);
+    check().unwrap();
+
+    for altered in [Some("edited\n"), None] {
+        match altered {
+            Some(text) => write(&golden_dir, "suite.flaky", text),
+            None => std::fs::remove_file(&flaky).unwrap(),
+        }
+        let failed = check().unwrap_err();
+        assert!(
+            failed.contains("IGNORED suite.flaky differs from its approved golden"),
+            "{failed}"
+        );
+    }
 }
 
 fn sources(directory: &Path, found: &mut Vec<PathBuf>) {
@@ -287,17 +362,17 @@ fn the_suite_runs_without_the_artifact_directory() {
         .and_then(|(_, rest)| rest.split_once("\ngolden:\n"))
         .expect("check and golden targets");
     assert!(
-        check.contains("scripts/check-tests.sh \"$(SCREENS)\" $(SUITE)\n"),
+        check.contains("scripts/check-tests.sh verify \"$(SCREENS)\" $(SUITE)\n"),
         "{check}"
     );
-    assert!(!check.contains("-- update"), "{check}");
+    assert!(!check.contains("update"), "{check}");
     assert!(
-        golden.contains(
-            "$(SUITE) -E 'not test(=every_screen_recorded_before_the_golden_set_is_in_it)'"
-        ),
+        golden.contains("scripts/check-tests.sh update \"$(SCREENS)\" \\\n")
+            && golden.contains(
+                "$(SUITE) -E 'not test(=every_screen_recorded_before_the_golden_set_is_in_it)'"
+            ),
         "{golden}"
     );
-    assert!(golden.contains("-- update \"$(SCREENS)\""), "{golden}");
 }
 
 fn committed() -> PathBuf {
@@ -343,7 +418,7 @@ fn every_screen_recorded_before_the_golden_set_is_in_it() {
             missing.push(format!("{test} · {step}: {have} of {times}"));
         }
     }
-    assert_eq!(rows, 790);
+    assert_eq!(rows, 785);
     assert!(
         missing.is_empty(),
         "screens dropped:\n{}",

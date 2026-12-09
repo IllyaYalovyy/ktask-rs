@@ -157,9 +157,14 @@ pub type Set = BTreeMap<String, Vec<Frame>>;
 
 pub const EXTENSION: &str = "screens";
 
+/// The name in a [`Set`] of the test whose thread libtest named `test`.
+pub fn key(test: &str) -> String {
+    test.replace("::", ".")
+}
+
 /// The golden file name of the test whose thread libtest named `test`.
 pub fn file_name(test: &str) -> String {
-    format!("{}.{EXTENSION}", test.replace("::", "."))
+    format!("{}.{EXTENSION}", key(test))
 }
 
 /// Every screen file of `directory`; none when it does not exist.

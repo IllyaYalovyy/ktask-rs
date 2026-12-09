@@ -9,6 +9,7 @@ use crate::{
         VersionedTask,
         session::ExecutionSession,
         situation::{Next, Readiness, Runtime, Situation, TaskFacts},
+        stats::{Scope as StatsScope, Stats},
         transfer,
     },
     backend::{Backend, EvidenceAt},
@@ -1163,7 +1164,6 @@ impl StoredWorkspace {
             DialogKind::About
             | DialogKind::Quit
             | DialogKind::Help
-            | DialogKind::Stats
             | DialogKind::Events
             | DialogKind::FullText
             | DialogKind::OpsRequest
@@ -1613,13 +1613,13 @@ impl Backend for StoredWorkspace {
         Ok(result)
     }
 
-    fn stats(&self, screen: &Screen) -> Result<Dialog, String> {
-        Ok(Dialog::new(
-            DialogKind::Stats,
-            "Project statistics",
-            &project_view::stats(&self.service, screen.queue.len(), screen.history.len())?,
-            vec![],
-        ))
+    fn stats(&self, _screen: &Screen, all: bool) -> Result<Stats, String> {
+        let scope = if all {
+            StatsScope::All
+        } else {
+            StatsScope::Project(self.service.project_id)
+        };
+        self.service.stats(scope).map_err(|e| e.to_string())
     }
 
     fn tick(&mut self, screen: &mut Screen) -> bool {
