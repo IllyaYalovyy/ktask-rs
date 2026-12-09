@@ -439,7 +439,8 @@ fn setup_problem(error: &Error) -> String {
     error.to_string().chars().take(400).collect()
 }
 
-/// The task already asking the owner about the setup problem the next attempt would meet.
+/// The task already asking the owner about the setup problem the next attempt would meet:
+/// a failing admission check, or the expired login of a provider one of its roles uses.
 pub(super) fn setup_already_asked(
     service: &mut Service,
     workspace: &Workspace,
@@ -447,10 +448,19 @@ pub(super) fn setup_already_asked(
 ) -> Result<Option<i64>> {
     let revision = task.definition();
     let definition = service.inheriting_oversight(&revision.definition)?;
-    match check_setup(service, workspace, &definition, revision.runs_checks()) {
-        Ok(()) => Ok(None),
-        Err(error) => service.asked_about_setup(&setup_problem(&error)),
+    if let Err(error) = check_setup(service, workspace, &definition, revision.runs_checks())
+        && let Some(asking) = service.asked_about_setup(&setup_problem(&error))?
+    {
+        return Ok(Some(asking));
     }
+    for model in definition.models.iter().flatten() {
+        if let Ok(provider) = super::provider::Provider::of(model)
+            && let Some(asking) = service.asked_about_setup(&provider.login_problem())?
+        {
+            return Ok(Some(asking));
+        }
+    }
+    Ok(None)
 }
 
 fn resolve_dependencies(

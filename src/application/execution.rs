@@ -325,6 +325,8 @@ pub(crate) enum AssessmentNote<'a> {
         claim: &'a str,
         summary: Option<&'a str>,
     },
+    /// The remediator's decision to ask the owner this question.
+    Question(&'a str),
 }
 pub struct PendingControl {
     pub task: i64,
@@ -1988,6 +1990,24 @@ impl Service {
             note,
         )
     }
+    /// The remediator's turn decided to ask the owner: it completed with a decision, and its
+    /// question keeps it out of the remediator's turn budget.
+    pub(crate) fn finish_remediator_question(
+        &mut self,
+        step: &Step,
+        report: &str,
+        question: &str,
+    ) -> Result<()> {
+        self.complete_step(
+            step,
+            "succeeded",
+            "succeeded",
+            report,
+            None,
+            Some(AssessmentNote::Question(question)),
+        )
+    }
+
     pub(crate) fn finish_supervisor_repair_assessment(
         &mut self,
         step: &Step,
@@ -2050,8 +2070,13 @@ impl Service {
                 )?;
             }
         }
+        let mut question = None;
         let review_summary = match note {
             Some(AssessmentNote::Review(summary)) => Some(summary),
+            Some(AssessmentNote::Question(asked)) => {
+                question = Some(asked);
+                None
+            }
             Some(AssessmentNote::Direction { round, direction }) => {
                 super::direction::record(&tx, step.id, round, direction)?;
                 None
@@ -2062,7 +2087,7 @@ impl Service {
             }
             None => None,
         };
-        tx.execute("UPDATE attempt_steps SET state=?2,report=?3,finished_at_ms=?4,repair_summary=?5 WHERE id=?1 AND state='running'", params![step.id,state,report,now_ms(),review_summary])?;
+        tx.execute("UPDATE attempt_steps SET state=?2,report=?3,finished_at_ms=?4,repair_summary=?5,final_question=?6 WHERE id=?1 AND state='running'", params![step.id,state,report,now_ms(),review_summary,question])?;
         let success = call_state == "succeeded";
         tx.execute("UPDATE model_calls SET state=?2,finished_at_ms=?3,error=?4 WHERE step_id=?1 AND state='running'", params![step.id,call_state,now_ms(),if success {None} else {Some(report)}])?;
         if success {

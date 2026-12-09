@@ -235,6 +235,11 @@ fn details(app: &App, task: &Task) -> String {
     } else {
         ""
     };
+    // The question this task waits on, as Current asks it.
+    let question = match &task.escalation {
+        Some(question) if app.view == View::Queue => format!("\n\nAsks you: {question}"),
+        _ => String::new(),
+    };
     let discussion = if app.view == View::Queue && task.discussion.total > 0 {
         format!(
             "\n\nDiscussion: {} total · {} new",
@@ -249,7 +254,7 @@ fn details(app: &App, task: &Task) -> String {
         .map(|(source, sentence, _)| format!("\n\n{source}: {sentence} (ops summary)"))
         .collect();
     format!(
-        "{marker}{}\n#{} · {} · {}{}{discussion}{summaries}\n\nGoal: {}\n\nCheck: {}\n\nAttempts: {} · {}{truncated}{}\n\n{}{}",
+        "{marker}{}\n#{} · {} · {}{}{question}{discussion}{summaries}\n\nGoal: {}\n\nCheck: {}\n\nAttempts: {} · {}{truncated}{}\n\n{}{}",
         revision.title,
         task.id,
         status,

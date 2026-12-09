@@ -36,22 +36,22 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› #111 Draft    Rev 2 · Dependency fixture 111                  2 +2││Dependency fixture 111      │
 │  #113 Pending  Dependency fixture 113                              ││#111 · Draft · AI           │
 │  #114 Pending  Dependency fixture 114                              ││                            │
-│  #115 Pending  Dependency fixture 115                              ││Discussion: 2 total · 2 new │
-│  #116 Pending  Dependency fixture 116                              ││                            │
-│  #117 Pending  Dependency fixture 117                              ││Goal: Persist a real task   │
-│  #118 Pending  Dependency fixture 118                              ││                            │
-│  #119 Pending  Dependency fixture 119                              ││Check: Survives restart     │
-│  #120 Pending  Dependency fixture 120                              ││                            │
-│  #121 Pending  Dependency fixture 121                              ││Attempts: 1 · ? new tokens  │
-│  #122 Pending  Dependency fixture 122                              ││                            │
-│  #123 Pending  Dependency fixture 123                              ││Execution: codex/execution /│
-│  #124 Pending  Dependency fixture 124                              ││none                        │
-│  #125 Pending  Dependency fixture 125                              ││Attempt 1 · Cancelled ·     │
-│  #126 Pending  Dependency fixture 126                              ││Active <t>                  │
-│  #127 Pending  Dependency fixture 127                              ││1 calls · uncached unknown ·│
-│  #128 Pending  Dependency fixture 128                              ││cache read unknown · cache  │
-│  #129 Pending  Dependency fixture 129                              ││write 0 · output unknown · ?│
-│  #130 Pending  Dependency fixture 130                              ││new tokens                  │
+│  #115 Pending  Dependency fixture 115                              ││Asks you: Make the tool     │
+│  #116 Pending  Dependency fixture 116                              ││available on PATH.          │
+│  #117 Pending  Dependency fixture 117                              ││                            │
+│  #118 Pending  Dependency fixture 118                              ││Discussion: 2 total · 2 new │
+│  #119 Pending  Dependency fixture 119                              ││                            │
+│  #120 Pending  Dependency fixture 120                              ││Goal: Persist a real task   │
+│  #121 Pending  Dependency fixture 121                              ││                            │
+│  #122 Pending  Dependency fixture 122                              ││Check: Survives restart     │
+│  #123 Pending  Dependency fixture 123                              ││                            │
+│  #124 Pending  Dependency fixture 124                              ││Attempts: 1 · ? new tokens  │
+│  #125 Pending  Dependency fixture 125                              ││                            │
+│  #126 Pending  Dependency fixture 126                              ││Execution: codex/execution /│
+│  #127 Pending  Dependency fixture 127                              ││none                        │
+│  #128 Pending  Dependency fixture 128                              ││Attempt 1 · Cancelled ·     │
+│  #129 Pending  Dependency fixture 129                              ││Active <t>                  │
+│  #130 Pending  Dependency fixture 130                              ││1 calls · uncached unknown ·│
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #111 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [a Add] #113 [r Run] [F8 More]
 

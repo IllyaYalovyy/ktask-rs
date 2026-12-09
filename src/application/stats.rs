@@ -559,6 +559,7 @@ fn project_name(db: &Connection, id: i64) -> Result<String> {
 /// The tasks with an attempt, and how many projects the scope spans.
 fn load_tasks(db: &Connection, scope: Option<i64>) -> Result<(BTreeMap<i64, Facts>, i64)> {
     let columns = interventions::effort_columns("task_id=t.id");
+    let remediated = queries::REMEDIATED;
     let mut statement = db.prepare(&format!(
         "SELECT t.id, p.name,
             (SELECT max(a.finished_at_ms) FROM attempts a WHERE a.task_id=t.id AND a.state='succeeded'),
@@ -569,8 +570,7 @@ fn load_tasks(db: &Connection, scope: Option<i64>) -> Result<(BTreeMap<i64, Fact
                 WHERE a.task_id=t.id AND a.state='succeeded' ORDER BY a.number DESC LIMIT 1),
             (SELECT coalesce(max(g.repair_round),0) FROM attempt_progress g
                 JOIN attempts a ON a.id=g.attempt_id WHERE a.task_id=t.id),
-            EXISTS(SELECT 1 FROM attempt_steps s JOIN ai_sessions ai ON ai.id=s.session_id
-                WHERE s.task_id=t.id AND s.role='remediation' AND ai.provider_scope LIKE '%#remediator'),
+            {remediated},
             {columns}
          FROM tasks t JOIN projects p ON p.id=t.project_id
          WHERE (?1 IS NULL OR t.project_id=?1)

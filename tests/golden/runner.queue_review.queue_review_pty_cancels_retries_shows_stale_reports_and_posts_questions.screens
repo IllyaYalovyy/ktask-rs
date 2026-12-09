@@ -354,18 +354,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  #1   Pending  Expo╭ Task #3 · Discussion ──────────────────────────────────────────────────────╮s                   │
 │  #2   Pending  Defi│Brief v1 not updated through #1: the ops model is unavailable               │I                   │
 │› #3   Draft    Rev │────────────────────────────────────────────────────────────────────────────│                    │
-│  #4   Pending  Expo│── Question: Which report behavior should change? ──                        │total · 0 new       │
+│  #4   Pending  Expo│── Question: Which report behavior should change? ──                        │h report behavior   │
 │                    │#1 · planner (queue codex/queue-planner) · <date>                           │                    │
-│                    │Only the owner knows who reads the reports.                                 │reports             │
-│                    │                                                                            │                    │
-│                    │Question: Which report behavior should change?                              │ are better         │
-│                    │                                                                            │                    │
-│                    │Reply here: the planner revises the task from your answer and makes it      │none yet            │
-│                    │ready.                                                                      │                    │
-│                    │Action                                                                      │ex/execution / none │
-│                    │< Reply >   click / Space to change                                         │                    │
+│                    │Only the owner knows who reads the reports.                                 │                    │
+│                    │                                                                            │total · 0 new       │
+│                    │Question: Which report behavior should change?                              │                    │
+│                    │                                                                            │reports             │
+│                    │Reply here: the planner revises the task from your answer and makes it      │                    │
+│                    │ready.                                                                      │ are better         │
+│                    │Action                                                                      │                    │
+│                    │< Reply >   click / Space to change                                         │none yet            │
 │                    │Topic                                                                       │                    │
-│                    │< Question: Which report behavior should change? >   click / Space to change│                    │
+│                    │< Question: Which report behavior should change? >   click / Space to change│ex/execution / none │
 │                    │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                    │
 │                    │                                                                            │                    │
 │                    │[Copy] [Reply] [Close] [Up] [Down]                                          │                    │

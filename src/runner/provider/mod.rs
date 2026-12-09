@@ -56,6 +56,28 @@ fn names_rate_limit(lowercase: &str) -> bool {
         .any(|marker| lowercase.contains(marker))
 }
 
+/// The provider's own words for an expired or rejected login, matched in lowercase text.
+const LOGIN_MARKERS: [&str; 12] = [
+    "failed to authenticate",
+    "authentication failed",
+    "authentication_error",
+    "invalid api key",
+    "invalid_api_key",
+    "invalid x-api-key",
+    "not logged in",
+    "/login",
+    "token has expired",
+    "token expired",
+    "sign in again",
+    "log in again",
+];
+
+fn names_login_failure(lowercase: &str) -> bool {
+    LOGIN_MARKERS
+        .iter()
+        .any(|marker| lowercase.contains(marker))
+}
+
 /// Everything the worker needs to start one provider turn.
 pub struct Launch {
     pub args: Vec<String>,
@@ -156,6 +178,21 @@ impl Provider {
         }
     }
 
+    /// What the owner runs to sign in to the provider again.
+    pub fn login_command(self) -> &'static str {
+        match self {
+            Self::Codex => "codex login",
+            Self::Claude => "claude, then /login",
+            Self::OpenCode => "opencode auth login",
+        }
+    }
+
+    /// The project setup problem a rejected login is asked as: one per provider, so every
+    /// task that uses the provider waits on the same question.
+    pub fn login_problem(self) -> String {
+        format!("{} login expired or was rejected", self.label())
+    }
+
     pub fn executable(self) -> Result<PathBuf> {
         super::executable(self.name())
     }
@@ -222,6 +259,8 @@ pub struct Stream {
     pub reset_at_ms: Option<i64>,
     pub last_message: Option<String>,
     pub configuration_error: Option<(String, String)>,
+    /// The provider rejected the request as unauthorized (HTTP 401).
+    unauthorized: bool,
     error_context: String,
     session: Option<String>,
     usage: Totals,
@@ -288,6 +327,11 @@ impl Stream {
         }
     }
 
+    /// Whether the turn failed because the provider's login expired or was rejected.
+    pub fn login_failed(&self) -> bool {
+        self.unauthorized || names_login_failure(&self.error_context.to_ascii_lowercase())
+    }
+
     /// The provider's last error message, in its own words, for the failure reason.
     /// Providers nest error JSON inside JSON strings, so quotes are unescaped first.
     pub fn error_summary(&self) -> Option<String> {
@@ -323,6 +367,7 @@ impl Stream {
                 self.limit(super::reset::reset_at(text, crate::application::now_ms()));
                 return;
             }
+            self.unauthorized |= status == Some(401);
             if status.is_some_and(|status| status >= 500) {
                 return;
             }
@@ -726,6 +771,40 @@ mod tests {
             Access::Write
         );
         assert_eq!(Access::for_role("remediation"), Access::ReadOnly);
+    }
+
+    #[test]
+    fn an_expired_or_rejected_login_is_recognized_from_the_providers_words() {
+        for (provider, error) in [
+            (
+                Provider::Claude,
+                r#"{"type":"result","subtype":"success","is_error":true,"result":"Failed to authenticate: this login reached its time limit"}"#,
+            ),
+            (
+                Provider::Claude,
+                r#"{"type":"result","is_error":true,"api_error_status":401,"result":"OAuth session ended"}"#,
+            ),
+            (
+                Provider::Codex,
+                "Your refresh token has expired. Please log out and sign in again.",
+            ),
+            (Provider::OpenCode, "Error: Invalid API key"),
+        ] {
+            let mut stream = Stream::new(provider);
+            stream.fail(error);
+            assert!(stream.login_failed(), "{error}");
+            assert!(!stream.rate_limited, "{error}");
+            assert!(stream.configuration_error.is_none(), "{error}");
+        }
+        for error in [
+            "Connection reset by peer",
+            "HTTP 429: usage limit",
+            "HTTP 400 unknown model",
+        ] {
+            let mut stream = Stream::new(Provider::Codex);
+            stream.fail(error);
+            assert!(!stream.login_failed(), "{error}");
+        }
     }
 
     #[test]

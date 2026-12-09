@@ -76,6 +76,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› #1   Draft    Rev 2 · Export report                         codex/execution 1 +1││Export report                     │
 │                                                                                  ││#1 · Question for you · AI        │
 │                                                                                  ││                                  │
+│                                                                                  ││Asks you: Who reads the export?   │
+│                                                                                  ││                                  │
 │                                                                                  ││Discussion: 1 total · 1 new       │
 │                                                                                  ││                                  │
 │                                                                                  ││Goal: Export the report           │
@@ -85,8 +87,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││Attempts: 0 · none yet            │
 │                                                                                  ││                                  │
 │                                                                                  ││Execution: codex/execution / none │
-│                                                                                  ││                                  │
-│                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
@@ -107,17 +107,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │› #1   Draft    Rev │Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │                    │
 │                    │completion                                                                  │for you · AI        │
 │                    │Current Revision 1 · Export report                                          │                    │
-│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │total · 1 new       │
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │reads the export?   │
 │                    │Goal: Export the report                                                     │                    │
-│                    │Acceptance: 1: The export exists                                            │he report           │
+│                    │Acceptance: 1: The export exists                                            │total · 1 new       │
 │                    │execution: codex/execution / none                                           │                    │
-│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │ort exists          │
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │he report           │
 │                    │Task usage: none yet                                                        │                    │
-│                    │Newer draft revision 2 (needs approval)                                     │none yet            │
+│                    │Newer draft revision 2 (needs approval)                                     │ort exists          │
 │                    │Revision 2 · Export report                                                  │                    │
-│                    │Approval: draft · ai: queue planner codex/queue-planner · Category: code    │ex/execution / none │
+│                    │Approval: draft · ai: queue planner codex/queue-planner · Category: code    │none yet            │
 │                    │(built-in, checks apply)                                                    │                    │
-│                    │Returned to draft · queue planner codex/queue-planner                       │                    │
+│                    │Returned to draft · queue planner codex/queue-planner                       │ex/execution / none │
 │                    │Only the owner can pick the audience.                                       │                    │
 │                    │Goal: Export the report                                                     │                    │
 │                    │Acceptance: 1: The export exists                                            │                    │

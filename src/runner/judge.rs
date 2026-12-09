@@ -154,8 +154,10 @@ fn remediate_once(
         summary.push_str(&format!("\nDeferred: {} ({filed})", finding.title.trim()));
     }
     Ok(match judgment {
+        // Asking the owner is the turn's decision: it completed, and is kept apart from the
+        // turns the remediator's budget counts.
         agent::Judgment::Ask { question, reason } => {
-            service.finish_step(&step, false, &summary)?;
+            service.finish_remediator_question(&step, &summary, &question)?;
             Outcome::Question(Box::new(Escalation::new(
                 "remediator",
                 role_model(run, "remediation"),

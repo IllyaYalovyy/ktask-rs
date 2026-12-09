@@ -731,6 +731,11 @@ pub(super) fn provider_turn(
     }
     let outcome = match finish {
         Finish::Exited(_) if stream.rate_limited => Outcome::RateLimit(stream.reset_at_ms),
+        Finish::Exited(code) if (code != 0 || stream.failed) && stream.login_failed() => {
+            let question = login_question(stream, role);
+            service.finish_step(step, false, &question.concern)?;
+            return Ok(Some(Outcome::Question(Box::new(question))));
+        }
         Finish::Exited(0) if stream.configuration_error.is_none() => return Ok(None),
         Finish::Exited(code) => exit_failure(run, stream, role, code),
         Finish::Stopped(outcome) => outcome,
@@ -741,6 +746,31 @@ pub(super) fn provider_turn(
         _ => {}
     }
     Ok(Some(outcome))
+}
+
+/// An expired or rejected login stops every task that uses the provider: no other turn can
+/// fix it, so ktask asks the owner to sign in again as a project setup question.
+fn login_question(stream: &provider::Stream, role: &str) -> Escalation {
+    let provider = stream.provider;
+    let error = stream
+        .error_summary()
+        .unwrap_or_else(|| "the provider rejected its login".into());
+    let mut question = Escalation::new(
+        "ktask",
+        None,
+        format!(
+            "{} rejected the {role} turn's login: {error}\nEvery task that uses {} fails the same way, so the queue waits for this reply instead of spending attempts or remediator turns.",
+            provider.label(),
+            provider.label(),
+        ),
+        format!(
+            "Can you sign in to {} again (run {}) and reply here?",
+            provider.label(),
+            provider.login_command()
+        ),
+    );
+    question.setup_problem = Some(provider.login_problem());
+    question
 }
 
 /// Why a provider that exited with `code` produced no usable turn.

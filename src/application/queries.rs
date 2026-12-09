@@ -34,21 +34,22 @@ impl Event {
     }
 }
 
-// Takeover survives interruption and retry. Read all attempts and distinguish the writable
-// remediator from read-only diagnoses, which also use the remediation role.
 fn task_columns() -> String {
     format!(
-        "{TASK_COLUMNS}, {}",
+        "{TASK_COLUMNS}, {REMEDIATED}, escalation, {}",
         super::interventions::effort_columns("task_id=t.id")
     )
 }
 const TASK_COLUMNS: &str = "id, row_version, lifecycle, status, order_key, resolution_reason,
     attempts_used, resolved_by_kind || ': ' || resolved_by, origin_task_id, origin_attempt_id,
-    counted_from, closed_at_ms, stop_after_completion, discussion_messages, new_discussion_messages,
-    EXISTS(SELECT 1 FROM attempts a
-        JOIN attempt_steps s ON s.attempt_id=a.id JOIN ai_sessions ai ON ai.id=s.session_id
-        WHERE a.task_id=t.id AND s.role='remediation' AND ai.provider_scope LIKE '%#remediator'),
-    escalation";
+    counted_from, closed_at_ms, stop_after_completion, discussion_messages, new_discussion_messages";
+/// Whether task `t` was remediated: a turn of the writable remediator (not a read-only
+/// diagnosis, which also uses the remediation role) completed with a decision, in any
+/// attempt. A turn that failed or was interrupted decided nothing.
+pub(super) const REMEDIATED: &str = "EXISTS(SELECT 1 FROM attempt_steps s
+    JOIN ai_sessions ai ON ai.id=s.session_id
+    WHERE s.task_id=t.id AND s.role='remediation' AND s.state='succeeded'
+        AND ai.provider_scope LIKE '%#remediator')";
 pub(super) const TASK_ORDER: &str = "CASE WHEN closed_at_ms IS NULL THEN 0 ELSE 1 END, CASE WHEN attempt_state = 'running' THEN 0 ELSE 1 END, closed_at_ms DESC, CASE WHEN closed_at_ms IS NOT NULL THEN id END DESC, order_key";
 pub struct WaitingResume {
     pub resume_at_ms: Option<i64>,

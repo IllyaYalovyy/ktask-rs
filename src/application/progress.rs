@@ -198,14 +198,15 @@ impl Service {
     }
 
     /// Remediator turns that reached a decision for this task since it was last started
-    /// or retried. A question for the owner is not a decision.
+    /// or retried. A question for the owner is not counted.
     pub fn remediator_turns(&self, run: &Run) -> Result<i64> {
         Ok(self.db.connection().query_row(
             "SELECT count(*) FROM attempt_steps s
              JOIN attempts a ON a.id=s.attempt_id JOIN tasks t ON t.id=a.task_id
              JOIN ai_sessions x ON x.id=s.session_id
              WHERE a.task_id=?1 AND a.number>t.counted_from AND s.role='remediation'
-               AND s.state='succeeded' AND x.provider_scope LIKE '%#remediator'",
+               AND s.state='succeeded' AND s.final_question IS NULL
+               AND x.provider_scope LIKE '%#remediator'",
             [run.task],
             |r| r.get(0),
         )?)

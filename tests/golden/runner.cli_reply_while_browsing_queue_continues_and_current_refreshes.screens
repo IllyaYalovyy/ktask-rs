@@ -7,6 +7,8 @@
 │› #1   Draft    Rev 2 · Question while browsing                 1 +1││Question while browsing     │
 │                                                                    ││#1 · Question for you · AI  │
 │                                                                    ││                            │
+│                                                                    ││Asks you: Which content?    │
+│                                                                    ││                            │
 │                                                                    ││Discussion: 1 total · 1 new │
 │                                                                    ││                            │
 │                                                                    ││Goal: Create result.txt     │
@@ -23,8 +25,6 @@
 │                                                                    ││Attempt 1 · Cancelled ·     │
 │                                                                    ││Active <t>                  │
 │                                                                    ││3 calls · uncached 60 ·     │
-│                                                                    ││cache read 40 · cache write │
-│                                                                    ││0 · output 10 (+1 call(s)   │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
 #1 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] [? Help] [F8 More]
 

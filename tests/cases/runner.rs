@@ -9079,6 +9079,9 @@ fi
 case "$prompt" in *"You are the remediator"*)
  printf '%s' "$prompt" > "$HOME/prompt-judge"
  printf 'remediator\n' >> "$HOME/remediator-turns"
+ if [ -f "$HOME/login-expired" ]; then
+  printf '%s\n' '{{"type":"turn.failed","error":{{"message":"Failed to authenticate: this login reached its time limit"}}}}'; exit 1
+ fi
  if [ -f "$HOME/remediator-hold" ]; then
   touch "$HOME/remediator-started"
   until [ -f "$HOME/remediator-released" ]; do sleep 0.05; done
@@ -19768,6 +19771,125 @@ fn red_start_is_repaired_and_the_original_task_is_verified() -> Result {
             ]
         );
         assert_eq!(f.git(&["show", "HEAD:result.txt"])?, "verified\n");
+        t.send("q")?;
+        t.finish()?;
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+/// An expired login is asked once as a project setup question: the remediator's failed turn
+/// spends nothing and marks nothing remediated, and the queue waits for the reply instead of
+/// sending each task into the same failure.
+#[test]
+fn an_expired_login_asks_the_owner_once_and_stops_the_queue() -> Result {
+    const QUESTION: &str = "Can you sign in to Codex again (run codex login) and reply here?";
+    const STOPPED: &str = "Waiting for your reply about the project setup";
+    for mouse in [false, true] {
+        let f = Fixture::new()?;
+        f.planner()?;
+        let on = f
+            .process()
+            .args(["--json", "init", "--check-before-task", "on"])
+            .output()?;
+        assert!(matches!(on.status.code(), Some(0 | 4)));
+        fs::write(f.scratch.path().join("login-expired"), "")?;
+        f.add("Red start while the login has expired")?;
+        f.add("Later task that uses the same provider")?;
+        let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
+        t.screen("current", |s| s.contains("Red start while the login"))?;
+        press(&mut t, mouse, "r Run", "r")?;
+        // The asking task keeps its place; Current shows the next one, which waits on it.
+        let asks = |s: &str| {
+            s.contains(" : ! #2 ")
+                && s.contains(STOPPED)
+                && s.contains("[w Reply]")
+                && s.contains("#1 asks you: Can you sign in to Codex again")
+        };
+        let asked = after_supervisor(&f, &t, "login question", asks)?;
+        crate::support::record("LOGIN QUESTION", mouse, &asked);
+        t.resize(70, 22)?;
+        let small = t.screen("login question at minimum size", asks)?;
+        crate::support::record("LOGIN QUESTION", mouse, &small);
+        t.resize(100, 30)?;
+        t.screen("login question after resize", asks)?;
+        press(&mut t, mouse, "2 Queue", "2")?;
+        let queued = |s: &str| {
+            shows_view(s, "Queue")
+                && s.contains(" : ! #2 ")
+                && s.contains("› #1   Draft")
+                && s.contains("Later task that uses")
+        };
+        let queue = t.screen("queue waits on the question", |s| {
+            queued(s) && s.contains("Asks you: Can you")
+        })?;
+        crate::support::record("LOGIN QUESTION QUEUE", mouse, &queue);
+        t.resize(70, 22)?;
+        let small = t.screen("queue at minimum size", queued)?;
+        crate::support::record("LOGIN QUESTION QUEUE", mouse, &small);
+        t.resize(100, 30)?;
+        press(&mut t, mouse, "1 Current", "1")?;
+        t.screen("current again", asks)?;
+
+        // One question, asked by ktask, and nothing spent: no attempt, round or remediator
+        // turn, and the failed turn does not make the task remediated.
+        assert_eq!(f.question(1)?, QUESTION);
+        let message = f.question_topic(1)?["messages"][0].clone();
+        assert_eq!(message["role"], "ktask", "{message}");
+        let body = message["body"].as_str().unwrap();
+        assert!(
+            body.contains("Codex rejected the remediation turn's login: Failed to authenticate: this login reached its time limit"),
+            "{body}"
+        );
+        let task = f.ok(&["show", "1"])?;
+        assert_eq!(task["attempts_used"], 0, "{task}");
+        assert_eq!(task["remediated"], false, "{task}");
+        assert_eq!(task["attempts"].as_array().unwrap().len(), 1, "{task}");
+        assert_eq!(task["attempts"][0]["state"], "interrupted", "{task}");
+        assert_eq!(repair_rounds(&f)?, 0);
+        assert_eq!(
+            fs::read_to_string(f.scratch.path().join("remediator-turns"))?,
+            "remediator\n"
+        );
+        let later = f.ok(&["show", "2"])?;
+        assert!(later["attempts"].as_array().unwrap().is_empty(), "{later}");
+        let db = f.db()?;
+        assert_eq!(
+            db.connection()
+                .query_row("SELECT count(*) FROM escalations", [], |r| r
+                    .get::<_, i64>(0))?,
+            1
+        );
+        // The CLI meets the same stopped queue without asking again.
+        let run = f.process().args(["run"]).output()?;
+        let stdout = String::from_utf8(run.stdout)?;
+        assert!(stdout.contains(STOPPED), "{stdout}");
+        assert!(stdout.contains("reply to task #1"), "{stdout}");
+        assert_eq!(f.question(1)?, QUESTION);
+        assert!(
+            f.ok(&["show", "2"])?["attempts"]
+                .as_array()
+                .unwrap()
+                .is_empty()
+        );
+
+        // The owner signs in and replies: the planner makes the task ready and the queue
+        // runs both tasks.
+        fs::remove_file(f.scratch.path().join("login-expired"))?;
+        press(&mut t, mouse, "w Reply", "w")?;
+        t.screen("reply form", |s| {
+            s.contains(&format!("Question: {QUESTION}")) && s.contains("[Save]")
+        })?;
+        answer_in_current(&f, &mut t, mouse, "Signed in again")?;
+        let complete = t.screen("complete", |s| {
+            support::finished(s) && s.contains("Queue complete.")
+        })?;
+        crate::support::record("LOGIN ANSWERED COMPLETE", mouse, &complete);
+        for id in ["1", "2"] {
+            let done = f.ok(&["show", id])?;
+            assert_eq!(done["status"], "succeeded", "{done}");
+        }
+        assert_eq!(f.ok(&["show", "1"])?["remediated"], true);
         t.send("q")?;
         t.finish()?;
         f.no_scratch()?;
