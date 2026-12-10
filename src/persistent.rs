@@ -119,7 +119,11 @@ struct StartingRun {
 }
 
 impl StoredWorkspace {
-    pub fn open(screen: &mut Screen, service: Service) -> Result<Self, String> {
+    pub fn open(
+        screen: &mut Screen,
+        service: Service,
+        progress: Option<&crate::startup::Progress>,
+    ) -> Result<Self, String> {
         let mut workspace = Self {
             service,
             stored: BTreeMap::new(),
@@ -138,8 +142,11 @@ impl StoredWorkspace {
             runner_registered: false,
             observer_alive: false,
         };
+        if let Some(progress) = progress {
+            progress.step("Loading preferences");
+        }
         workspace.load_preferences(screen)?;
-        workspace.reload(screen)?;
+        workspace.reload_with_progress(screen, progress)?;
         Ok(workspace)
     }
 
@@ -162,6 +169,17 @@ impl StoredWorkspace {
     }
 
     pub(crate) fn reload(&mut self, screen: &mut Screen) -> Result<(), String> {
+        self.reload_with_progress(screen, None)
+    }
+
+    fn reload_with_progress(
+        &mut self,
+        screen: &mut Screen,
+        progress: Option<&crate::startup::Progress>,
+    ) -> Result<(), String> {
+        if let Some(progress) = progress {
+            progress.step("Loading queue and history");
+        }
         let paths = screen.instance.paths().map_err(|error| error.to_string())?;
         let data = project_view::read(&mut self.service, &paths)?;
         let runtime = Runtime::new(
@@ -184,6 +202,9 @@ impl StoredWorkspace {
         let facts = task.map(TaskFacts::of);
         let initial = facts.map(|facts| facts.situation(runtime, &Readiness::Unknown));
         let active = initial.as_ref().filter(|s| s.next() == Next::Automatic);
+        if let Some(progress) = progress {
+            progress.step("Checking readiness");
+        }
         let readiness = crate::readiness::inspect(&self.service, task, active);
         screen.current_situation =
             facts.map(|facts| facts.situation(runtime, &readiness.summary()));

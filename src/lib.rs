@@ -40,6 +40,7 @@ pub mod runner;
 pub mod scratch;
 mod selection;
 mod settings_ui;
+mod startup;
 mod stats_ui;
 pub mod storage;
 mod sync;
@@ -136,29 +137,29 @@ pub fn launch(instance: instance::Instance) -> std::process::ExitCode {
 /// Any other folder opens the first project that still exists, on the Projects screen,
 /// which offers to add the folder: starting elsewhere never registers a project by itself.
 fn startup_project(
-    paths: &instance::Paths,
+    db: storage::Database,
     root: &std::path::Path,
     project_name: Option<&str>,
     explicit: bool,
 ) -> storage::Result<(application::Service, Option<std::path::PathBuf>)> {
     use application::Service;
-    let open = || storage::Database::open(paths);
     if explicit {
-        return Ok((Service::open(open()?, root, project_name)?, None));
+        return Ok((Service::open(db, root, project_name)?, None));
     }
-    if let Some(service) = Service::find(open()?, root)? {
-        return Ok((service, None));
+    Service::prepare_instance(&db)?;
+    let root = root.canonicalize()?;
+    if let Some((id, name)) = Service::project_at(db.connection(), &root)? {
+        return Ok((Service::registered(db, id, name)?, None));
     }
-    let db = open()?;
     let other = application::overview::projects(&db)?
         .into_iter()
         .find(|project| project.root.is_dir());
     Ok(match other {
         Some(project) => (
             Service::registered(db, project.id, project.name)?,
-            Some(root.canonicalize()?),
+            Some(root),
         ),
-        None => (Service::open(db, root, project_name)?, None),
+        None => (Service::open(db, &root, project_name)?, None),
     })
 }
 
@@ -169,34 +170,86 @@ pub(crate) fn launch_tui(
     explicit: bool,
     demo: bool,
 ) -> io::Result<()> {
-    let paths = instance.paths()?;
-    let session = instance::Session::register(&paths)?;
-    let app = if demo {
-        app::App::demo(instance)
-    } else {
-        let (service, unregistered) =
-            startup_project(&paths, root, project_name, explicit).map_err(io::Error::other)?;
-        if service.instance_needs_observer().unwrap_or(false) {
-            runner::observer::ensure(&paths);
+    let started = std::time::Instant::now();
+    let mut session = None;
+    let mut scratch = None;
+    let mut worker_reclaim = None;
+    let result = terminal_session(|terminal| {
+        if !demo {
+            draw_frame(terminal, |frame| {
+                ui::draw_loading(frame, instance, startup::OPENING, false)
+            })?;
         }
-        app::App::persistent(instance, service, unregistered).map_err(io::Error::other)?
-    };
-    let scratch = scratch::Scratch::new_in_background(&paths.cache.join("scratch"))?;
-    let workers = paths.cache.join("workers");
-    let worker_reclaim = std::thread::spawn(move || scratch::Scratch::reclaim(&workers));
-    let result = terminal_session(app, &session);
-    let worker_cleanup = worker_reclaim
-        .join()
-        .map_err(|_| io::Error::other("worker scratch reclamation panicked"))?;
-    let scratch_cleanup = scratch.close();
-    let session_cleanup = session.close();
+        let first_frame = started.elapsed();
+        let registering = std::time::Instant::now();
+        let paths = instance.paths()?;
+        let registered = session.insert(instance::Session::register(&paths)?);
+        let registration = registering.elapsed();
+        let preparing = std::time::Instant::now();
+        scratch = Some(scratch::Scratch::new_in_background(
+            &paths.cache.join("scratch"),
+        )?);
+        let (app, pending, progress) = if demo {
+            (app::App::demo(instance), None, None)
+        } else {
+            let progress = startup::Progress::new(&paths.state, started);
+            progress.record("First loading frame", first_frame, "finished");
+            progress.record("Registering terminal session", registration, "finished");
+            progress.record("Preparing scratch", preparing.elapsed(), "finished");
+            let work_paths = paths.clone();
+            let work_progress = progress.clone();
+            let root = root.to_owned();
+            let project_name = project_name.map(str::to_owned);
+            let worker = std::thread::spawn(move || {
+                let db = storage::Database::open_for_startup(&work_paths, &work_progress)?;
+                work_progress.step("Selecting project");
+                let (service, unregistered) =
+                    startup_project(db, &root, project_name.as_deref(), explicit)?;
+                work_progress.step("Starting instance observer");
+                if service.instance_needs_observer().unwrap_or(false) {
+                    runner::observer::ensure(&work_paths);
+                }
+                app::App::persistent(instance, &work_paths, service, unregistered, &work_progress)
+                    .map_err(|error| io::Error::other(error).into())
+            });
+            let loaded = startup::wait_for_app(terminal, instance, registered, &progress, worker);
+            match loaded {
+                Ok(Some((app, pending))) => (app, pending, Some(progress)),
+                Ok(None) => {
+                    // The executable exits after restoring the terminal. Dropping the startup
+                    // handle lets it quit even if the worker is in an uninterruptible call.
+                    // Uncommitted SQLite work is rolled back and the next launch retries.
+                    progress.finish("cancelled");
+                    return Ok(());
+                }
+                Err(error) => {
+                    progress.finish("failed");
+                    return Err(error);
+                }
+            }
+        };
+        let workers = paths.cache.join("workers");
+        worker_reclaim = Some(std::thread::spawn(move || {
+            scratch::Scratch::reclaim(&workers)
+        }));
+        run(terminal, app, registered, progress, pending)
+    });
+    let worker_cleanup = worker_reclaim.map_or(Ok(0), |worker| {
+        worker
+            .join()
+            .map_err(|_| io::Error::other("worker scratch reclamation panicked"))?
+    });
+    let scratch_cleanup = scratch.map_or(Ok(()), scratch::Scratch::close);
+    let session_cleanup = session.map_or(Ok(()), instance::Session::close);
     result
         .and(worker_cleanup)
         .and(scratch_cleanup)
         .and(session_cleanup)
 }
 
-fn terminal_session(app: app::App, session: &instance::Session) -> io::Result<()> {
+fn terminal_session(
+    run: impl FnOnce(&mut ratatui::DefaultTerminal) -> io::Result<()>,
+) -> io::Result<()> {
     let mut terminal = ratatui::try_init()?;
     let mut input_restore = RestoreInput {
         keyboard_pushed: false,
@@ -207,7 +260,7 @@ fn terminal_session(app: app::App, session: &instance::Session) -> io::Result<()
         PushKeyboardEnhancementFlags(KeyboardEnhancementFlags::DISAMBIGUATE_ESCAPE_CODES)
     );
     input_restore.keyboard_pushed = setup.is_ok();
-    let result = setup.and_then(|_| run(&mut terminal, app, session));
+    let result = setup.and_then(|_| run(&mut terminal));
     let mouse_restored = execute!(
         terminal.backend_mut(),
         DisableMouseCapture,
@@ -243,8 +296,10 @@ fn run(
     terminal: &mut ratatui::DefaultTerminal,
     mut app: app::App,
     session: &instance::Session,
+    mut startup: Option<startup::Progress>,
+    mut pending: Option<sync::Request>,
 ) -> io::Result<()> {
-    let mut captured = false;
+    let mut captured = startup.is_some();
     let synchronised = sync::enabled();
     // The request whose answer follows the next frame.
     let mut answer: Option<String> = None;
@@ -257,12 +312,19 @@ fn run(
             }
             captured = app.mouse_enabled;
         }
-        execute!(terminal.backend_mut(), BeginSynchronizedUpdate)?;
-        let drawn = terminal
-            .draw(|frame| ui::draw(frame, &mut app))
-            .map(|frame| frame.area.as_size());
-        execute!(terminal.backend_mut(), EndSynchronizedUpdate)?;
+        if let Some(progress) = &startup {
+            progress.step("Drawing first data frame");
+        }
+        let drawn = draw_frame(terminal, |frame| ui::draw(frame, &mut app));
+        if let Some(progress) = startup.take() {
+            progress.finish(if drawn.is_ok() { "finished" } else { "failed" });
+        }
         let drawn_size = drawn?;
+        if let Some(request) = pending.take() {
+            app.synchronise(request.time);
+            answer = Some(request.id);
+            continue;
+        }
         if let Some(copy) = app.copy_pending.take() {
             let encoded = selection::base64(copy.as_bytes());
             use std::io::Write;
@@ -272,11 +334,7 @@ fn run(
             terminal.backend_mut().flush()?;
         }
         if let Some(id) = answer.take() {
-            use std::io::Write;
-            terminal.backend_mut().write_all(
-                sync::acknowledgement(&id, (drawn_size.width, drawn_size.height)).as_bytes(),
-            )?;
-            terminal.backend_mut().flush()?;
+            answer_sync(terminal, &id, drawn_size)?;
         }
         loop {
             let has_event = event::poll(std::time::Duration::from_millis(40))?;
@@ -323,4 +381,26 @@ fn run(
             app.tick();
         }
     }
+}
+
+fn draw_frame(
+    terminal: &mut ratatui::DefaultTerminal,
+    draw: impl FnOnce(&mut ratatui::Frame),
+) -> io::Result<ratatui::layout::Size> {
+    execute!(terminal.backend_mut(), BeginSynchronizedUpdate)?;
+    let drawn = terminal.draw(draw).map(|frame| frame.area.as_size());
+    execute!(terminal.backend_mut(), EndSynchronizedUpdate)?;
+    drawn
+}
+
+fn answer_sync(
+    terminal: &mut ratatui::DefaultTerminal,
+    id: &str,
+    size: ratatui::layout::Size,
+) -> io::Result<()> {
+    use std::io::Write;
+    terminal
+        .backend_mut()
+        .write_all(sync::acknowledgement(id, (size.width, size.height)).as_bytes())?;
+    terminal.backend_mut().flush()
 }

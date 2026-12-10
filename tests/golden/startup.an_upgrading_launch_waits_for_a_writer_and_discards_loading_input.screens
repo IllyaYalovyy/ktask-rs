@@ -1,0 +1,116 @@
+@@ UPGRADE WAITING · 70x22 · keyboard+mouse
+ ktask RS
+ Updating database…
+ Waiting for another ktask process…
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[q Quit] <ver> (ktask-dev)
+@@ AFTER UPGRADE · 70x22 · keyboard+mouse
+ Startup project : ‖ #1 Stored startup task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Paused · <t> · attempt 1                                            │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
+│→ ○ Validate → ○ Commit → – Push                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│Nothing recorded yet        ││Goal: Keep this task                  │
+│                            ││Proof:                                │
+│                            ││Execution: unconfigured               │
+│                            ││Review: claude/opus / high            │
+│                            ││Validation: claude/sonnet / high      │
+│                            ││Remediation: claude/fable / high      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ UPGRADE WAITING · 120x34 · keyboard+mouse
+ ktask RS
+ Updating database…
+ Waiting for another ktask process…
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[q Quit] <ver> (ktask-dev)
+@@ AFTER UPGRADE · 120x34 · keyboard+mouse
+ Startup project : ‖ #1 Stored startup task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Paused · <t> · attempt 1                                                                                              │
+│‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│Nothing recorded yet                                      ││Goal: Keep this task                                      │
+│                                                          ││Proof:                                                    │
+│                                                          ││Execution: unconfigured                                   │
+│                                                          ││Review: claude/opus / high                                │
+│                                                          ││Validation: claude/sonnet / high                          │
+│                                                          ││Remediation: claude/fable / high                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

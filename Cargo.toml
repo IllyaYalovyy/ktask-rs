@@ -1,6 +1,6 @@
 [package]
 name = "ktask-rs-mk3"
-version = "0.105.4"
+version = "0.105.5"
 edition = "2024"
 rust-version = "1.97"
 publish = false
@@ -24,7 +24,7 @@ ratatui = "0.30.2"
 # resize before it reads the terminal, so input that arrives together with a resize waits
 # unread until more input comes. `use-dev-tty` selects the level-triggered source.
 crossterm = { version = "0.29", features = ["use-dev-tty"] }
-rusqlite = { version = "0.41", features = ["bundled", "trace"] }
+rusqlite = { version = "0.41", features = ["bundled", "hooks", "trace"] }
 tempfile = "3.27.0"
 nix = { version = "0.31", features = ["signal", "process", "fs"] }
 rustix = { version = "1.1", features = ["fs"] }

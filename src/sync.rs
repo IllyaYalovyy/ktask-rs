@@ -23,6 +23,8 @@ const REQUEST: &str = "\u{1f}ktask-sync ";
 pub(crate) struct Request {
     pub id: String,
     pub time: Time,
+    /// This request can be answered before a workspace has loaded.
+    pub loading: bool,
 }
 
 /// How far a request lets time pass.
@@ -43,14 +45,16 @@ pub(crate) fn request(paste: &str) -> Option<Request> {
     let mut words = paste.strip_prefix(REQUEST)?.split(' ');
     let id = words.next()?.to_owned();
     let steps = words.next()?.parse().ok()?;
-    let inspected = match words.next()? {
-        "wait" => true,
-        "leave" => false,
+    let (inspected, loading) = match words.next()? {
+        "wait" => (true, false),
+        "leave" => (false, false),
+        "loading" => (false, true),
         _ => return None,
     };
     words.next().is_none().then_some(Request {
         id,
         time: Time { steps, inspected },
+        loading,
     })
 }
 

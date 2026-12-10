@@ -25,7 +25,7 @@ pub(crate) struct EvidenceAt {
     pub watermark: i64,
 }
 
-pub(crate) trait Backend {
+pub(crate) trait Backend: Send {
     // Commands. Each backend builds the forms it applies.
 
     /// Run, Pause, Approve or Readiness, at once; Run on a question opens the answer form.

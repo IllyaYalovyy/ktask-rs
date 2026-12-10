@@ -415,16 +415,28 @@ impl App {
     /// opens on Projects, with `service` the first project that can be opened.
     pub fn persistent(
         instance: Instance,
+        paths: &crate::instance::Paths,
         service: crate::application::Service,
         unregistered: Option<std::path::PathBuf>,
+        progress: &crate::startup::Progress,
     ) -> Result<Self, String> {
         let mut screen = Screen::new(instance, &service.project_name);
-        let hub = crate::projects::Hub::open(instance, service.project_id, unregistered)?;
-        let backend = crate::persistent::StoredWorkspace::open(&mut screen, service)?;
+        progress.step("Opening Projects database");
+        let db = crate::storage::Database::open_for_startup(paths, progress)
+            .map_err(|error| error.to_string())?;
+        progress.step("Loading Projects list");
+        let mut hub = crate::projects::Hub::open(paths, db, service.project_id, unregistered);
+        let mut backend =
+            crate::persistent::StoredWorkspace::open(&mut screen, service, Some(progress))?;
         if hub.unregistered.is_some() {
             screen.view = View::Projects;
             screen.message("This folder is not a project · Enter opens one, n adds this folder");
         }
+        hub.finish_startup().map_err(|error| error.to_string())?;
+        backend
+            .service
+            .finish_startup()
+            .map_err(|error| error.to_string())?;
         Ok(Self {
             backend: Box::new(backend),
             screen,

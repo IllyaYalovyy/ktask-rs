@@ -8,18 +8,22 @@ pub mod usage;
 
 use std::{
     fmt, fs,
+    fs::TryLockError,
     os::{
         fd::AsRawFd,
         unix::fs::{MetadataExt, OpenOptionsExt},
     },
     path::Path,
     sync::atomic::{AtomicU64, Ordering},
-    time::Duration,
+    time::{Duration, Instant},
 };
 
-use rusqlite::{Connection, OpenFlags};
+use rusqlite::{
+    Connection, OpenFlags,
+    trace::{TraceEvent, TraceEventCodes},
+};
 
-use crate::instance::Paths;
+use crate::{instance::Paths, startup::Progress};
 
 #[derive(Debug)]
 pub enum Error {
@@ -146,7 +150,7 @@ impl Database {
             Err(error) => return Err(error),
         };
         let connection = Self::open_connection(&state_dir, database_identity)?;
-        Self::configure(connection, state_dir).map(Some)
+        Self::configure(connection, state_dir, None).map(Some)
     }
     /// One database per explicit instance state root; projects are rows, not directories.
     pub fn open(paths: &Paths) -> Result<Self> {
@@ -155,6 +159,14 @@ impl Database {
 
     /// Also used by tests with a managed, disposable state directory.
     pub fn open_in(state_root: &Path) -> Result<Self> {
+        Self::open_at(state_root, None)
+    }
+
+    pub(crate) fn open_for_startup(paths: &Paths, progress: &Progress) -> Result<Self> {
+        Self::open_at(&paths.state, Some(progress))
+    }
+
+    fn open_at(state_root: &Path, progress: Option<&Progress>) -> Result<Self> {
         if !state_root.is_absolute() {
             return Err(Error::Incompatible("state root must be absolute".into()));
         }
@@ -162,7 +174,7 @@ impl Database {
         let state_dir = Self::open_directory(state_root)?;
         let database_identity = Self::database_identity(&state_dir, true)?;
         let connection = Self::open_connection(&state_dir, database_identity)?;
-        Self::configure(connection, state_dir)
+        Self::configure(connection, state_dir, progress)
     }
 
     fn open_directory(path: &Path) -> Result<fs::File> {
@@ -224,38 +236,122 @@ impl Database {
         Ok(connection)
     }
 
-    fn configure(mut connection: Connection, state_dir: fs::File) -> Result<Self> {
-        connection.busy_timeout(busy_timeout())?;
+    fn configure(
+        mut connection: Connection,
+        state_dir: fs::File,
+        progress: Option<&Progress>,
+    ) -> Result<Self> {
+        if let Some(progress) = progress {
+            progress.watch(&mut connection, busy_timeout())?;
+        } else {
+            connection.busy_timeout(busy_timeout())?;
+        }
         // The TUI's refresh alone reuses more statements than the default cache of 16 holds.
         connection.set_prepared_statement_cache_capacity(64);
         connection.pragma_update(None, "foreign_keys", true)?;
         connection.pragma_update(None, "synchronous", "FULL")?;
-        // Switching a new database to WAL needs every other connection idle, and SQLite then
-        // reports BUSY at once instead of waiting. Opens take turns on the state directory;
-        // an error return closes it, which releases the lock.
-        state_dir.lock()?;
-        // Validate identity/version before changing the persistent journal mode.
-        let empty: bool = connection.query_row(
-            "SELECT count(*) = 0 FROM sqlite_schema WHERE name NOT GLOB 'sqlite_*'",
-            [],
-            |r| r.get(0),
-        )?;
-        if empty {
-            // Incremental vacuum can return deleted output pages to the filesystem
-            // without a database replacement. Existing databases keep their mode.
-            connection.pragma_update(None, "auto_vacuum", "INCREMENTAL")?;
+        if let Some(progress) = progress {
+            progress.step("Checking database schema");
         }
-        migrations::apply(&mut connection, migrations::ALL)?;
-        let mode: String =
-            connection.query_row("PRAGMA journal_mode = WAL", [], |row| row.get(0))?;
-        if mode != "wal" {
-            return Err(Error::Incompatible(format!("WAL unavailable: {mode}")));
-        }
+        Self::lock_schema(&state_dir, progress, false)?;
+        let (current, wal) = Self::schema_state(&mut connection)?;
         state_dir.unlock()?;
+        if !current || !wal {
+            if let Some(progress) = progress {
+                progress.step(if current {
+                    "Enabling database WAL"
+                } else {
+                    "Updating database"
+                });
+            }
+            Self::prepare_schema(&mut connection, &state_dir, progress)?;
+        }
         Ok(Self {
             connection,
             state_dir,
         })
+    }
+
+    /// A single read snapshot answers the usual open without reserving the writer.
+    fn schema_state(connection: &mut Connection) -> Result<(bool, bool)> {
+        let transaction = connection.transaction()?;
+        let current = migrations::current(&transaction, migrations::ALL)?;
+        let mode: String = transaction.pragma_query_value(None, "journal_mode", |r| r.get(0))?;
+        transaction.commit()?;
+        Ok((current, mode == "wal"))
+    }
+
+    fn prepare_schema(
+        connection: &mut Connection,
+        state_dir: &fs::File,
+        progress: Option<&Progress>,
+    ) -> Result<()> {
+        // Serialize upgrades and the initial switch to WAL. Recheck after a concurrent
+        // opener takes its turn, since it may have completed the work.
+        Self::lock_schema(state_dir, progress, true)?;
+        let (current, wal) = Self::schema_state(connection)?;
+        // Validate identity/version before changing the persistent journal mode.
+        if !current {
+            let empty: bool = connection.query_row(
+                "SELECT count(*) = 0 FROM sqlite_schema WHERE name NOT GLOB 'sqlite_*'",
+                [],
+                |r| r.get(0),
+            )?;
+            if empty {
+                // Incremental vacuum can return deleted output pages to the filesystem.
+                connection.pragma_update(None, "auto_vacuum", "INCREMENTAL")?;
+            }
+            migrations::apply(connection, migrations::ALL)?;
+        }
+        if !wal {
+            if let Some(progress) = progress {
+                progress.step("Enabling database WAL");
+            }
+            let mode: String =
+                connection.query_row("PRAGMA journal_mode = WAL", [], |row| row.get(0))?;
+            if mode != "wal" {
+                return Err(Error::Incompatible(format!("WAL unavailable: {mode}")));
+            }
+        }
+        state_dir.unlock()?;
+        Ok(())
+    }
+
+    fn lock_schema(
+        state_dir: &fs::File,
+        progress: Option<&Progress>,
+        exclusive: bool,
+    ) -> Result<()> {
+        if let Some(progress) = progress {
+            let started = Instant::now();
+            loop {
+                let lock = if exclusive {
+                    state_dir.try_lock()
+                } else {
+                    state_dir.try_lock_shared()
+                };
+                match lock {
+                    Ok(()) => break,
+                    Err(TryLockError::WouldBlock) if progress.wait(started, BUSY_TIMEOUT) => {}
+                    Err(error) => return Err(std::io::Error::from(error).into()),
+                }
+            }
+            progress.end_wait();
+        } else if exclusive {
+            state_dir.lock()?;
+        } else {
+            state_dir.lock_shared()?;
+        }
+        Ok(())
+    }
+
+    pub(crate) fn finish_startup(&mut self) -> Result<()> {
+        self.connection.progress_handler(0, None::<fn() -> bool>)?;
+        self.connection
+            .trace_v2(TraceEventCodes::empty(), None::<fn(TraceEvent<'_>)>)?;
+        self.connection.busy_handler(None::<fn(i32) -> bool>)?;
+        self.connection.busy_timeout(busy_timeout())?;
+        Ok(())
     }
 
     /// Storage-level access, not the task command API. Callers must use transactions for

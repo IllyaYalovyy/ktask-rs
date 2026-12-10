@@ -596,19 +596,33 @@ impl Service {
 }
 
 impl Service {
-    /// Read commands select a registered root without registering another project.
-    pub fn find(db: Database, root: &Path) -> Result<Option<Self>> {
-        retention::initialize_capacity_admission(&db)?;
-        execution::backfill_output_usage(db.connection())?;
-        let root = root.canonicalize()?;
-        let project: Option<(i64, String)> = db
-            .connection()
+    pub(crate) fn finish_startup(&mut self) -> Result<()> {
+        self.db.finish_startup()
+    }
+
+    pub(crate) fn prepare_instance(db: &Database) -> Result<()> {
+        retention::initialize_capacity_admission(db)?;
+        execution::backfill_output_usage(db.connection())
+    }
+
+    pub(crate) fn project_at(
+        db: &rusqlite::Connection,
+        root: &Path,
+    ) -> Result<Option<(i64, String)>> {
+        Ok(db
             .query_row(
                 "SELECT id, name FROM projects WHERE root_path = ?1",
                 [root.as_os_str().as_encoded_bytes()],
                 |r| Ok((r.get(0)?, r.get(1)?)),
             )
-            .optional()?;
+            .optional()?)
+    }
+
+    /// Read commands select a registered root without registering another project.
+    pub fn find(db: Database, root: &Path) -> Result<Option<Self>> {
+        Self::prepare_instance(&db)?;
+        let root = root.canonicalize()?;
+        let project = Self::project_at(db.connection(), &root)?;
         project
             .map(|(id, name)| Self::registered(db, id, name))
             .transpose()
@@ -641,8 +655,7 @@ impl Service {
         let Some((id, name, _)) = found else {
             return Ok(None);
         };
-        retention::initialize_capacity_admission(&db)?;
-        execution::backfill_output_usage(db.connection())?;
+        Self::prepare_instance(&db)?;
         Self::registered(db, id, name).map(Some)
     }
 
@@ -683,21 +696,20 @@ impl Service {
         name: Option<&str>,
         discover_check: bool,
     ) -> Result<Self> {
-        retention::initialize_capacity_admission(&db)?;
-        execution::backfill_output_usage(db.connection())?;
+        Self::prepare_instance(&db)?;
         let root = root.canonicalize()?;
         require(root.is_dir(), "Project root must be a directory")?;
-        let bytes = root.as_os_str().as_encoded_bytes();
+        if let Some((id, registered_name)) = Self::project_at(db.connection(), &root)? {
+            require(
+                name.is_none_or(|name| name == registered_name),
+                "Project already has a different name",
+            )?;
+            return Self::registered(db, id, registered_name);
+        }
         let tx = db
             .connection_mut()
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
-        let existing: Option<(i64, String)> = tx
-            .query_row(
-                "SELECT id, name FROM projects WHERE root_path = ?1",
-                [bytes],
-                |r| Ok((r.get(0)?, r.get(1)?)),
-            )
-            .optional()?;
+        let existing = Self::project_at(&tx, &root)?;
         let (project_id, project_name) = if let Some(project) = existing {
             require(
                 name.is_none_or(|n| n == project.1),
@@ -712,18 +724,7 @@ impl Service {
             project
         };
         tx.commit()?;
-        let service = Self {
-            db,
-            observed_data_version: 0,
-            live_output: Default::default(),
-            actor: Actor::default(),
-            vacuum_failure: None,
-            reported_evidence: Default::default(),
-            project_id,
-            project_name,
-        };
-        service.reconcile_artifact_reservations()?;
-        Ok(service)
+        Self::registered(db, project_id, project_name)
     }
     /// The four execution-role models a task defined now starts with: this project's
     /// override, else its selected profile, else the user defaults.

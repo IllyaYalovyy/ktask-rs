@@ -15,6 +15,28 @@ pub(super) const ALL: &[Migration] = &[Migration {
     sql: include_str!("../../migrations/0001_relational_state.sql"),
 }];
 
+pub(super) fn current(connection: &Connection, migrations: &[Migration]) -> Result<bool> {
+    let identity: i64 = connection.pragma_query_value(None, "application_id", |row| row.get(0))?;
+    if identity != APPLICATION_ID {
+        return Ok(false);
+    }
+    let applied = recorded(connection)?;
+    Ok(applied.len() == migrations.len()
+        && applied.iter().zip(migrations).enumerate().all(
+            |(index, ((version, name, sql), expected))| {
+                *version == index as i64 + 1 && name == expected.name && sql == expected.sql
+            },
+        ))
+}
+
+fn recorded(connection: &Connection) -> Result<Vec<(i64, String, String)>> {
+    let mut query =
+        connection.prepare("SELECT version, name, sql FROM schema_migrations ORDER BY version")?;
+    Ok(query
+        .query_map([], |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)))?
+        .collect::<rusqlite::Result<_>>()?)
+}
+
 pub(super) fn apply(connection: &mut Connection, migrations: &[Migration]) -> Result<()> {
     if !connection.is_autocommit() {
         return Err(Error::Incompatible(
@@ -61,19 +83,7 @@ fn apply_transaction(connection: &mut Connection, migrations: &[Migration]) -> R
         ));
     }
 
-    let applied = {
-        let mut query = transaction
-            .prepare("SELECT version, name, sql FROM schema_migrations ORDER BY version")?;
-        query
-            .query_map([], |row| {
-                Ok((
-                    row.get::<_, i64>(0)?,
-                    row.get::<_, String>(1)?,
-                    row.get::<_, String>(2)?,
-                ))
-            })?
-            .collect::<rusqlite::Result<Vec<_>>>()?
-    };
+    let applied = recorded(&transaction)?;
     for (index, (version, name, sql)) in applied.iter().enumerate() {
         let expected = migrations
             .get(index)

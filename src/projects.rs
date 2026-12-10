@@ -68,26 +68,27 @@ impl Hub {
         }
     }
 
-    pub fn open(
-        instance: Instance,
-        active: i64,
-        unregistered: Option<PathBuf>,
-    ) -> Result<Self, String> {
-        let paths = instance.paths().map_err(|e| e.to_string())?;
-        let db = Database::open(&paths).map_err(|e| e.to_string())?;
+    pub fn open(paths: &Paths, db: Database, active: i64, unregistered: Option<PathBuf>) -> Self {
         let mut hub = Self {
             active: Some(active),
             selected: Some(active),
             unregistered,
             source: Some(Source {
                 db,
-                paths,
+                paths: paths.clone(),
                 inspections: readiness::Inspections::default(),
             }),
             ..Self::demo()
         };
         hub.refresh();
-        Ok(hub)
+        hub
+    }
+
+    pub(crate) fn finish_startup(&mut self) -> crate::storage::Result<()> {
+        if let Some(source) = &mut self.source {
+            source.db.finish_startup()?;
+        }
+        Ok(())
     }
 
     pub fn stored(&self) -> bool {
@@ -282,7 +283,7 @@ impl Hub {
 
 fn stored_workspace(instance: Instance, service: Service) -> Result<Workspace, String> {
     let mut screen = Screen::new(instance, &service.project_name);
-    let backend = StoredWorkspace::open(&mut screen, service)?;
+    let backend = StoredWorkspace::open(&mut screen, service, None)?;
     Ok((Box::new(backend), screen))
 }
 

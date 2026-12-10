@@ -11,7 +11,7 @@
 │  Delivery: Direct p╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
 │  Storage: task outp│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
 │  Project checks: 0 │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│  Project profile: N│Allocated: 0000000 bytes in 10 files/directories · eligible files: 0 ·      │                    │
+│  Project profile: N│Allocated: 0000000 bytes in 11 files/directories · eligible files: 0 ·      │                    │
 │  Default review len│reusable SQLite: 0 · protected: 0000000 bytes                               │                    │
 │  Planning model: cl│SQLite: 0000000 · WAL: 00000 · runner logs: 0 · evidence: 0 · directories: 4│                    │
 │  Execution model: c│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
@@ -54,7 +54,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Direct p╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
 │  Storage: task outp│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
 │  Project checks: 0 │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│  Project profile: N│Allocated: 0000000 bytes in 10 files/directories · eligible files: 0 ·      │                    │
+│  Project profile: N│Allocated: 0000000 bytes in 11 files/directories · eligible files: 0 ·      │                    │
 │  Default review len│reusable SQLite: 0 · protected: 0000000 bytes                               │                    │
 │  Planning model: cl│SQLite: 0000000 · WAL: 00000 · runner logs: 0 · evidence: 0 · directories: 4│                    │
 │  Execution model: c│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │                    │
@@ -97,7 +97,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Delivery: Direct p╭ Storage retention ─────────────────────────────────────────────────────────╮                    │
 │  Storage: task outp│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │                    │
 │  Project checks: 0 │Artifacts: 0 logical bytes · 0 distinct bytes                               │                    │
-│  Project profile: N│Allocated: 0000000 bytes in 10 files/directories · eligible files: 0 ·      │                    │
+│  Project profile: N│Allocated: 0000000 bytes in 11 files/directories · eligible files: 0 ·      │                    │
 │  Default review len│reusable SQLite: 0 · protected: 0000000 bytes · WORK PAUSED AT CAPACITY     │                    │
 │  Planning model: cl│RESERVE                                                                     │                    │
 │  Execution model: c│SQLite: 0000000 · WAL: 00000 · runner logs: 0 · evidence: 0 · directories: 4│                    │
@@ -168,7 +168,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · Th╭ Storage retention ─────────────────────────────────────────────────────────╮─────────────╮
 │› Mouse: Ena│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │             │
 │  Planner ap│Artifacts: 0 logical bytes · 0 distinct bytes                               │             │
-│  Agent netw│Allocated: 0000000 bytes in 10 files/directories · eligible files: 0 ·      │             │
+│  Agent netw│Allocated: 0000000 bytes in 11 files/directories · eligible files: 0 ·      │             │
 │  Check befo│reusable SQLite: 0 · protected: 0000000 bytes                               │             │
 │  Delivery: │SQLite: 0000000 · WAL: 00000 · runner logs: 0 · evidence: 0 · directories: 4│             │
 │  Storage: t│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
@@ -201,7 +201,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Config · Th╭ Storage retention ─────────────────────────────────────────────────────────╮─────────────╮
 │› Mouse: Ena│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │             │
 │  Planner ap│Artifacts: 0 logical bytes · 0 distinct bytes                               │             │
-│  Agent netw│Allocated: 0000000 bytes in 10 files/directories · eligible files: 0 ·      │             │
+│  Agent netw│Allocated: 0000000 bytes in 11 files/directories · eligible files: 0 ·      │             │
 │  Check befo│reusable SQLite: 0 · protected: 0000000 bytes                               │             │
 │  Delivery: │SQLite: 0000000 · WAL: 00000 · runner logs: 0 · evidence: 0 · directories: 4│             │
 │  Storage: t│Protected evidence: 0 bytes younger than the 30-day minimum age · 0 bytes   │             │
@@ -233,7 +233,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ← → Scope · ↑╭ Storage retention ─────────────────────────────────────────────────────────╮  [Enter Edit]
 ╭ Config · Th│Retained: 0 logical bytes · eligible: 0 bytes in 0 attempt(s)               │─────────────╮
 │› Mouse: Ena│Artifacts: 0 logical bytes · 0 distinct bytes                               │             │
-│  Planner ap│Allocated: 0000000 bytes in 11 files/directories · eligible files: 0 ·      │             │
+│  Planner ap│Allocated: 0000000 bytes in 12 files/directories · eligible files: 0 ·      │             │
 │  Agent netw│reusable SQLite: 0 · protected: 0000000 bytes · WORK PAUSED AT CAPACITY     │             │
 │  Check befo│RESERVE                                                                     │             │
 │  Delivery: │SQLite: 0000000 · WAL: 00000 · runner logs: 0000000 · evidence: 0 ·         │             │

@@ -49,6 +49,56 @@ pub fn fits(size: Size) -> bool {
     size.width >= 70 && size.height >= 22
 }
 
+pub(crate) fn loading_quit(area: Rect) -> Rect {
+    Rect::new(
+        area.x,
+        area.bottom().saturating_sub(1),
+        area.width.min(8),
+        area.height.min(1),
+    )
+}
+
+pub(crate) fn draw_loading(
+    frame: &mut Frame,
+    instance: crate::instance::Instance,
+    step: &str,
+    waiting: bool,
+) {
+    let area = frame.area();
+    frame.render_widget(Block::new().style(Style::new().bg(BG).fg(TEXT)), area);
+    let mut lines = vec![
+        Line::styled(
+            format!(" {}", crate::PRODUCT),
+            Style::new().fg(ACCENT).bold(),
+        ),
+        Line::raw(format!(" {step}…")),
+    ];
+    if waiting {
+        lines.push(Line::styled(
+            format!(" {}…", crate::startup::WAITING),
+            Style::new().fg(MUTED),
+        ));
+    }
+    frame.render_widget(Paragraph::new(lines), area);
+    let quit = loading_quit(area);
+    frame.render_widget(
+        Paragraph::new("[q Quit]").style(Style::new().fg(ACCENT)),
+        quit,
+    );
+    let version = instance.version();
+    if area.width as usize >= version.len() + quit.width as usize {
+        frame.render_widget(
+            Paragraph::new(version).style(Style::new().fg(MUTED)),
+            Rect::new(
+                area.right() - version.len() as u16,
+                quit.y,
+                version.len() as u16,
+                quit.height,
+            ),
+        );
+    }
+}
+
 pub fn draw(frame: &mut Frame, app: &mut App) {
     let area = frame.area();
     app.selection.begin_frame();

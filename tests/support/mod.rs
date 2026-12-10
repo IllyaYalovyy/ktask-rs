@@ -538,6 +538,7 @@ pub struct Terminal {
     pid: Option<u32>,
     /// Whether a wait leaves the UI's own background inspections running.
     inspections_left: AtomicBool,
+    loading_frames: bool,
     /// Whether the UI simulates its work (`--demo`), so that its time passes in steps.
     demo: bool,
     exit: mpsc::Receiver<std::io::Result<portable_pty::ExitStatus>>,
@@ -683,6 +684,7 @@ impl Terminal {
             requests: AtomicU64::new(0),
             pid,
             inspections_left: AtomicBool::new(false),
+            loading_frames: false,
             demo,
             exit,
             reader: Some(reader),
@@ -718,6 +720,10 @@ impl Terminal {
         self.inspections_left.store(left, Ordering::SeqCst);
     }
 
+    pub fn show_loading_frames(&mut self, show: bool) {
+        self.loading_frames = show;
+    }
+
     fn write(&self, bytes: &[u8]) -> Result {
         let mut writer = self.writer.lock().unwrap();
         writer.write_all(bytes)?;
@@ -733,7 +739,9 @@ impl Terminal {
         let size = (size.1, size.0);
         loop {
             let id = self.requests.fetch_add(1, Ordering::SeqCst);
-            let inspections = if self.inspections_left.load(Ordering::SeqCst) {
+            let inspections = if self.loading_frames {
+                "loading"
+            } else if self.inspections_left.load(Ordering::SeqCst) {
                 "leave"
             } else {
                 "wait"

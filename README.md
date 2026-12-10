@@ -967,6 +967,10 @@ and inspects the completed queue through mouse and keyboard terminal interaction
 
 ## Task CLI
 
+The terminal shows its startup step while it opens the database and loads the workspace.
+Press `q` to quit while it loads. Launch timings are in `tui-startup.log` in the instance's
+state directory shown by `ktask --paths`.
+
 Without a command, the app opens the TUI. Task commands run without a terminal; `--help` and `<command> --help`
 describe all flags. Use `ktask` after explicitly installing production, or the development binary:
 
