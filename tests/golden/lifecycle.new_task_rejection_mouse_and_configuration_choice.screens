@@ -1,5 +1,5 @@
 @@ CONFIG BEFORE CHOICE · 70x22 · mouse
- demo workspace : ○ #2 Approve the queue interaction
+ demo workspace : ! #2 Approve the queue interaction
 ╭ Configuration ─────────────────────────────────────────────────────╮
 │Mouse and keyboard are supported equally.                           │
 │Changing Demo dataset resets this mock workspace only.              │
@@ -22,7 +22,7 @@
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFIG AFTER CHOICE · 70x22 · mouse
- demo workspace : ○ #2 Approve the queue interaction
+ demo workspace : ! #2 Approve the queue interaction
 ╭ Configuration ─────────────────────────────────────────────────────╮
 │Mouse and keyboard are supported equally.                           │
 │Changing Demo dataset resets this mock workspace only.              │

@@ -1,5 +1,5 @@
 @@ DURABLE GATE queue=true human=true · 100x30 · mouse
- project : ○ #2 Owner gate
+ project : ! #2 Owner gate
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Your task                                                                                         │
@@ -123,7 +123,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DURABLE GATE queue=false human=true · 100x30 · keyboard
- project : ○ #2 Owner gate
+ project : ! #2 Owner gate
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Your task                                                                                         │

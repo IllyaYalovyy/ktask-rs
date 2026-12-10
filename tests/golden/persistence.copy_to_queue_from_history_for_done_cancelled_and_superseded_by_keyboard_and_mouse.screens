@@ -1,5 +1,5 @@
 @@ COPY FORM Done · 120x34 · keyboard+mouse
- project : ○ #4 Replacement
+ project : ! #4 Replacement
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 3 shown / 3 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
@@ -34,7 +34,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED Done · 120x34 · keyboard
- project : ○ #4 Replacement
+ project : ! #4 Replacement
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -69,7 +69,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Copied to the queue as #5
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPY FORM Cancelled · 120x34 · keyboard
- project : ○ #4 Replacement
+ project : ! #4 Replacement
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 3 shown / 3 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
@@ -104,7 +104,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Copied to the queue as #5
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED Cancelled · 120x34 · keyboard
- project : ○ #4 Replacement
+ project : ! #4 Replacement
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -139,7 +139,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Copied to the queue as #6
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPY FORM Superseded · 120x34 · keyboard
- project : ○ #4 Replacement
+ project : ! #4 Replacement
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 3 shown / 3 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
@@ -174,7 +174,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Copied to the queue as #6
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED Superseded · 120x34 · keyboard
- project : ○ #4 Replacement
+ project : ! #4 Replacement
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 4 shown / 4 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -209,7 +209,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Copied to the queue as #7
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED Done · 120x34 · mouse
- project : ○ #5 Done original
+ project : ! #5 Done original
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -244,7 +244,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Copied to the queue as #5
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPY FORM Cancelled · 120x34 · mouse
- project : ○ #5 Done original
+ project : ! #5 Done original
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 3 shown / 3 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
@@ -279,7 +279,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Copied to the queue as #5
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED Cancelled · 120x34 · mouse
- project : ○ #5 Done original
+ project : ! #5 Done original
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -314,7 +314,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Copied to the queue as #6
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPY FORM Superseded · 120x34 · mouse
- project : ○ #5 Done original
+ project : ! #5 Done original
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 3 shown / 3 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
@@ -349,7 +349,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Copied to the queue as #6
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED Superseded · 120x34 · mouse
- project : ○ #5 Done original
+ project : ! #5 Done original
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 4 shown / 4 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]

@@ -1,5 +1,5 @@
 @@ LARGE SQLITE QUEUE · 70x22 · keyboard
- project : ○ #121 Durable task 121
+ project : ! #121 Durable task 121
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 120 shown / 120 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -22,7 +22,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE SQLITE HISTORY · 70x22 · keyboard
- project : ○ #121 Durable task 121
+ project : ! #121 Durable task 121
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  History · 120 shown / 120 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE SQLITE HISTORY DETAILS · 70x22 · keyboard
- project : ○ #121 Durable task 121
+ project : ! #121 Durable task 121
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#120 Durable task 120                                               │
 │Outcome: Owner completed                                            │

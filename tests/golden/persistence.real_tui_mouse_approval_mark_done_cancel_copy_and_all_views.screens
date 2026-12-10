@@ -1,5 +1,5 @@
 @@ REAL 1 Current · 70x22 · mouse
- project : ○ #3 Cancel and copy
+ project : ! #3 Cancel and copy
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
@@ -22,7 +22,7 @@
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL 2 Queue · 70x22 · mouse
- project : ○ #3 Cancel and copy
+ project : ! #3 Cancel and copy
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL 3 History · 70x22 · mouse
- project : ○ #3 Cancel and copy
+ project : ! #3 Cancel and copy
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  History · 2 shown / 2 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL 9 Config · 70x22 · mouse
- project : ○ #3 Cancel and copy
+ project : ! #3 Cancel and copy
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL ABOUT · 70x22 · mouse
- project : ○ #3 Cancel and copy
+ project : ! #3 Cancel and copy
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
@@ -114,7 +114,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SQLITE STATS · 70x22 · mouse
- project : ○ #3 Cancel and copy
+ project : ! #3 Cancel and copy
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Scope: This project All projects  project · 0 delivered
  Totals Project Model Category Version Prompt Week Sinks Causes Rounds
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SQLITE EVENTS · 70x22 · mouse
- project : ○ #3 Cancel and copy
+ project : ! #3 Cancel and copy
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SQLITE HELP · 70x22 · mouse
- project : ○ #3 Cancel and copy
+ project : ! #3 Cancel and copy
 ╭ Keyboard help ─────────────────────────────────────────────────────╮
 │Changes save immediately. r runs the current task in a background   │
 │supervisor; p pauses it.                                            │

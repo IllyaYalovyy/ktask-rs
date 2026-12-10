@@ -1,5 +1,5 @@
 @@ STARTUP IN A PROJECT · 110x30 · keyboard+mouse
- alpha-app : ○ #111 Projects fixture 111
+ alpha-app : ! #111 Projects fixture 111
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                 │
@@ -30,7 +30,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS · 110x30 · keyboard+mouse
- alpha-app : ○ #111 Projects fixture 111
+ alpha-app : ! #111 Projects fixture 111
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 4 registered · 0 running · 2 need you
  Click a project row to open it · ↑↓ select · Enter opens
@@ -61,7 +61,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE CHANGE · 110x30 · keyboard+mouse
- alpha-app : ○ #111 Projects fixture 111
+ alpha-app : ! #111 Projects fixture 111
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 4 registered · 0 running · 3 need you
  Click a project row to open it · ↑↓ select · Enter opens
@@ -92,7 +92,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE RUNNER · 110x30 · keyboard+mouse
- alpha-app : ○ #111 Projects fixture 111
+ alpha-app : ! #111 Projects fixture 111
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 4 registered · 1 running · 2 need you
  Click a project row to open it · ↑↓ select · Enter opens
@@ -185,7 +185,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 delta-gone: folder is missing · restore /tmp/ktask-screens-----------------------/ktask-test-scratch/run-0000…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RETURNED TO THE FIRST PROJECT · 110x30 · keyboard+mouse
- alpha-app : ○ #111 Projects fixture 111
+ alpha-app : ! #111 Projects fixture 111
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Queue · 110 shown / 110 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]

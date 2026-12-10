@@ -1,5 +1,5 @@
 @@ MOVE FORM · 110x30 · keyboard+mouse
- alpha-app : ○ #111 Projects fixture 111
+ alpha-app : ! #111 Projects fixture 111
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 4 registered · 0 running · 2 need you
  /tmp/ktask-screens---------------------… is not a project · n adds it
@@ -30,7 +30,7 @@
 This folder is not a project · Enter opens one, n adds this folder
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOVED · 110x30 · keyboard+mouse
- alpha-app : ○ #111 Projects fixture 111
+ alpha-app : ! #111 Projects fixture 111
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 4 registered · 0 running · 2 need you
  Click a project row to open it · ↑↓ select · Enter opens
@@ -61,7 +61,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project moved to /tmp/ktask-screens-----------------------/ktask-test-scratch/run-000000/delta-restored
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DELETE FORM · 110x30 · keyboard
- alpha-app : ○ #111 Projects fixture 111
+ alpha-app : ! #111 Projects fixture 111
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 4 registered · 0 running · 2 need you
  Click a project row to open it · ↑↓ select · Enter opens
@@ -92,7 +92,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 The open project cannot be deleted · open another one first, or use ktask project-delete
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WRONG NAME · 110x30 · keyboard
- alpha-app : ○ #111 Projects fixture 111
+ alpha-app : ! #111 Projects fixture 111
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 4 registered · 0 running · 2 need you
  Click a project row to open it · ↑↓ select · Enter opens
@@ -123,7 +123,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 The open project cannot be deleted · open another one first, or use ktask project-delete
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DELETED · 110x30 · keyboard+mouse
- alpha-app : ○ #111 Projects fixture 111
+ alpha-app : ! #111 Projects fixture 111
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 3 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
@@ -154,7 +154,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Deleted project beta-lib: 1 tasks, 0 attempts · its folder was not touched
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DELETE FORM · 110x30 · mouse
- alpha-app : ○ #111 Projects fixture 111
+ alpha-app : ! #111 Projects fixture 111
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 4 registered · 0 running · 2 need you
  Click a project row to open it · ↑↓ select · Enter opens
@@ -185,7 +185,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 The open project cannot be deleted · open another one first, or use ktask project-delete
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WRONG NAME · 110x30 · mouse
- alpha-app : ○ #111 Projects fixture 111
+ alpha-app : ! #111 Projects fixture 111
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 4 registered · 0 running · 2 need you
  Click a project row to open it · ↑↓ select · Enter opens

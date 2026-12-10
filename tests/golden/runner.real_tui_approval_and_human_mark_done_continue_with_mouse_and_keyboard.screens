@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OWNER GATE human=true · 70x22 · keyboard+mouse
- project : ○ #2 Owner gate
+ project : ! #2 Owner gate
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Your task                                                           │
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MARK DONE DIALOG · 70x22 · keyboard+mouse
- project : ○ #2 Owner gate
+ project : ! #2 Owner gate
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Your task                                                           │

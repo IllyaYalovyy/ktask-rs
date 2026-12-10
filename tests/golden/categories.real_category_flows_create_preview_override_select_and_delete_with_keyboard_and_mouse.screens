@@ -1,5 +1,5 @@
 @@ Existing · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                       │
@@ -70,7 +70,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
@@ -141,7 +141,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
@@ -212,7 +212,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A new category starts as a copy · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
@@ -283,7 +283,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID PLACEHOLDER · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
@@ -354,7 +354,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Preview of the review prompt for task #1. Nothing is saved. · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current ╭ New category ──────────────────────────────────────────────────────────────╮0 Projects
  This proje│Preview of the review prompt for task #1. Nothing is saved.                 │  [h About]
 ← → Scope ·│                                                                            │Enter Edit]
@@ -425,7 +425,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
            ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW Goal: Goal with {{context}} kept literally · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current ╭ New category ──────────────────────────────────────────────────────────────╮0 Projects
  This proje│Preview of the review prompt for task #1. Nothing is saved.                 │  [h About]
 ← → Scope ·│                                                                            │Enter Edit]
@@ -496,7 +496,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
            ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW [runtime-only context: · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current ╭ New category ──────────────────────────────────────────────────────────────╮0 Projects
  This proje│Preview of the review prompt for task #1. Nothing is saved.                 │  [h About]
 ← → Scope ·│                                                                            │Enter Edit]
@@ -567,7 +567,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
            ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PREVIEW RULES · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current ╭ New category ──────────────────────────────────────────────────────────────╮0 Projects
  This proje│Preview of the review prompt for task #1. Nothing is saved.                 │  [h About]
 ← → Scope ·│                                                                            │Enter Edit]
@@ -638,7 +638,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
            ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Saved user category Poster art · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
@@ -709,7 +709,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved user category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns #2 · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
@@ -780,7 +780,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved user category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Category Poster art (user) · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
@@ -851,7 +851,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved user category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RENAME REFUSED · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
@@ -922,7 +922,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved user category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns #3 · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
@@ -993,7 +993,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved user category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Category Poster art (user) #2 · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
@@ -1064,7 +1064,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved user category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Saved project category Poster art · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
@@ -1135,7 +1135,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved project category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns #4 · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
@@ -1206,7 +1206,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved project category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Category Poster art (project) · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
@@ -1277,7 +1277,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved project category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SCOPE SWITCH REFUSED · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
@@ -1348,7 +1348,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved project category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ╭ Add task · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -1419,7 +1419,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved project category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Work category · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -1490,7 +1490,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved project category Poster art; only tasks defined afterwards use it
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output #2 · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
@@ -1561,7 +1561,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ A work category tells AI turns #5 · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
@@ -1632,7 +1632,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Category Poster art (project) #2 · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]
@@ -1703,7 +1703,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Deleted project category Poster art · 100x70 · keyboard+mouse
- run-000000 : ○ #1 Existing
+ run-000000 : ! #1 Existing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                     [Enter Edit]

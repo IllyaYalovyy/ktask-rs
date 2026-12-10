@@ -1,5 +1,5 @@
 @@ STARTUP · 110x30 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ alpha-app : ! #2 Run the test at the cursor and rerun the last action with a longer title
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                 │
@@ -30,7 +30,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT MORE ACTIONS · 110x30 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ alpha-app : ! #2 Run the test at the cursor and rerun the last action with a longer title
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                 │
@@ -61,7 +61,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 0 Projects · 110x30 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ alpha-app : ! #2 Run the test at the cursor and rerun the last action with a longer title
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 2 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
@@ -92,7 +92,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 1 Current · 110x30 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ alpha-app : ! #2 Run the test at the cursor and rerun the last action with a longer title
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                 │
@@ -123,7 +123,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 2 Queue · 110x30 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ alpha-app : ! #2 Run the test at the cursor and rerun the last action with a longer title
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -154,7 +154,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 3 History · 110x30 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ alpha-app : ! #2 Run the test at the cursor and rerun the last action with a longer title
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
@@ -185,7 +185,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 9 Config · 110x30 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ alpha-app : ! #2 Run the test at the cursor and rerun the last action with a longer title
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                          [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
@@ -216,7 +216,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ About from Config · 110x30 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ alpha-app : ! #2 Run the test at the cursor and rerun the last action with a longer title
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                          [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
@@ -247,7 +247,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 0 Projects #2 · 110x30 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ alpha-app : ! #2 Run the test at the cursor and rerun the last action with a longer title
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 2 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
@@ -278,7 +278,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AFTER UNUSED DIGIT KEYS · 110x30 · keyboard
- alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ alpha-app : ! #2 Run the test at the cursor and rerun the last action with a longer title
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 2 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
@@ -309,7 +309,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HELP · 110x30 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ alpha-app : ! #2 Run the test at the cursor and rerun the last action with a longer title
  1 Current  2 Qu╭ Keyboard help ─────────────────────────────────────────────────────────────╮fig  0 Projects
  Projects · 2 re│1 Current  2 Queue  3 History  9 Config  0 Projects                         │
  Click a project│Tab / Shift-Tab: next / previous screen · Config: h About                   │
@@ -340,7 +340,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
                 ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK FORM HELP · 110x30 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last action with a longer title
+ alpha-app : ! #2 Run the test at the cursor and rerun the last action with a longer title
  1 Current  2 Qu╭ Keyboard help ─────────────────────────────────────────────────────────────╮fig  0 Projects
  Projects · 2 re│Details: n/p step, Left/Right section, < / > evidence page                  │
  Click a project│History Details: h overview, u check PR, { / } chunk, , / . transcript      │
@@ -371,7 +371,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
                 ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STARTUP · 70x22 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ alpha-app : ! #2 Run the test at the cursor and rerun the last actio…
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
@@ -394,7 +394,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT MORE ACTIONS · 70x22 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ alpha-app : ! #2 Run the test at the cursor and rerun the last actio…
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
@@ -417,7 +417,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 0 Projects · 70x22 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ alpha-app : ! #2 Run the test at the cursor and rerun the last actio…
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Projects · 2 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
@@ -440,7 +440,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 1 Current · 70x22 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ alpha-app : ! #2 Run the test at the cursor and rerun the last actio…
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
@@ -463,7 +463,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 2 Queue · 70x22 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ alpha-app : ! #2 Run the test at the cursor and rerun the last actio…
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -486,7 +486,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 3 History · 70x22 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ alpha-app : ! #2 Run the test at the cursor and rerun the last actio…
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
@@ -509,7 +509,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 9 Config · 70x22 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ alpha-app : ! #2 Run the test at the cursor and rerun the last actio…
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
@@ -532,7 +532,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ About from Config · 70x22 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ alpha-app : ! #2 Run the test at the cursor and rerun the last actio…
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
@@ -555,7 +555,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ 0 Projects #2 · 70x22 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ alpha-app : ! #2 Run the test at the cursor and rerun the last actio…
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Projects · 2 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
@@ -578,7 +578,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ AFTER UNUSED DIGIT KEYS · 70x22 · keyboard
- alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ alpha-app : ! #2 Run the test at the cursor and rerun the last actio…
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Projects · 2 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
@@ -601,7 +601,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HELP · 70x22 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ alpha-app : ! #2 Run the test at the cursor and rerun the last actio…
 ╭ Keyboard help ─────────────────────────────────────────────────────╮
 │1 Current  2 Queue  3 History  9 Config  0 Projects                 │
 │Tab / Shift-Tab: next / previous screen · Config: h About           │
@@ -624,7 +624,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK FORM HELP · 70x22 · keyboard+mouse
- alpha-app : ○ #2 Run the test at the cursor and rerun the last actio…
+ alpha-app : ! #2 Run the test at the cursor and rerun the last actio…
 ╭ Keyboard help ─────────────────────────────────────────────────────╮
 │Details: s summary, v reviews, f failures, g results, o output, t   │
 │transcripts                                                         │

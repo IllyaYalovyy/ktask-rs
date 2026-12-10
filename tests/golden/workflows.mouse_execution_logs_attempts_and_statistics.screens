@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Current paused · later tasks will not start
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM HUMAN · 70x22 · mouse
- demo workspace : ○ #2 Approve the queue interaction
+ demo workspace : ! #2 Approve the queue interaction
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Your task                                                           │

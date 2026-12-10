@@ -1,5 +1,5 @@
 @@ READINESS LIVE OWNERS · 120x36 · keyboard+mouse
- project : ○ #1 Live ownership
+ project : ! #1 Live ownership
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked         ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
@@ -36,7 +36,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS CHECKS LINK · 120x36 · keyboard+mouse
- project : ○ #1 Live ownership
+ project : ! #1 Live ownership
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │

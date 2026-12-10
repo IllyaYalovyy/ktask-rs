@@ -4972,7 +4972,7 @@ fn stop_current(t: &mut Terminal, mouse: bool, title: &str, reason: &str) -> Res
         t.send(&format!("{reason}\r"))?;
     }
     t.screen("stopped task is pending", |s| {
-        s.contains(" : ○ #1 ") && !s.contains("Reason (optional)")
+        s.contains("[r Run]") && !s.contains("Reason (optional)")
     })
 }
 
@@ -5037,6 +5037,10 @@ fn stop_and_correct_task(
     evidence: &StopEvidence,
 ) -> Result {
     let pending = stop_current(t, mouse, "Stop invalid effort", "Correct the effort")?;
+    assert!(
+        pending.contains(" : ! #1 ") && pending.contains("│Run blocked"),
+        "{pending}"
+    );
     crate::support::record("STOP PENDING", mouse, &pending);
     let stopped = f.ok(&["show", "1"])?;
     assert_eq!(stopped["id"], evidence.before["id"]);
@@ -15069,6 +15073,8 @@ fn project_current_and_queue_agree_on_missing_checks_and_models() -> Result {
         for mouse in [false, true] {
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
             let current = t.screen("specific setup blocker on Current", |s| s.contains(blocker))?;
+            assert!(current.starts_with(" project : ! #1 "), "{current}");
+            assert!(t.foreground_at(" project : ".len(), 0, (255, 199, 105)));
             crate::support::record("CURRENT SETUP BLOCKER", mouse, &current);
             if mouse {
                 t.click("2 Queue")?;
@@ -15198,7 +15204,9 @@ fn open_projects_follows_changes_to_checks_models_and_checkout() -> Result {
     projects(&t, "State: Git commit identity:")?;
     t.click("1 Current")?;
     t.screen("Current picked up the same checkout blocker", |s| {
-        s.contains("Task brief") && s.contains("Git commit identity:")
+        s.starts_with(" project : ! #1 ")
+            && s.contains("Task brief")
+            && s.contains("Git commit identity:")
     })?;
     t.send("2")?;
     t.screen("Queue picked up the same checkout blocker", |s| {
@@ -15210,7 +15218,7 @@ fn open_projects_follows_changes_to_checks_models_and_checkout() -> Result {
     projects(&t, "State: Ready")?;
     t.send("1")?;
     t.screen("Current follows the restored checkout", |s| {
-        s.contains("Task brief") && s.contains("│Ready")
+        s.starts_with(" project : ○ #1 ") && s.contains("Task brief") && s.contains("│Ready")
     })?;
     t.click("2 Queue")?;
     t.screen("Queue follows the restored checkout", |s| {
@@ -16224,6 +16232,8 @@ fn queue_leads_with_details_for_ai_waiting_behind_a_human_task() -> Result {
             f.add("AI work waiting behind the owner")?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
             let current = t.screen("human current", |s| s.contains("[D Mark done]"))?;
+            assert!(current.starts_with(" project : ! #1 "), "{current}");
+            assert!(t.foreground_at(" project : ".len(), 0, (255, 199, 105)));
             crate::support::record("HUMAN COMPLETION LEADS", mouse, &current);
 
             press(&mut t, mouse, "2 Queue", "2")?;

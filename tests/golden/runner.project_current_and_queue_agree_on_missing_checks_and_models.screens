@@ -1,5 +1,5 @@
 @@ CURRENT SETUP BLOCKER · 70x22 · keyboard+mouse
- project : ○ #1 Task missing launch setup
+ project : ! #1 Task missing launch setup
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
@@ -22,7 +22,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE SETUP BLOCKER · 70x22 · keyboard+mouse
- project : ○ #1 Task missing launch setup
+ project : ! #1 Task missing launch setup
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE UNKNOWN READINESS · 70x22 · keyboard+mouse
- project : ○ #1 Task missing launch setup
+ project : ! #1 Task missing launch setup
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS SETUP BLOCKER · 70x22 · keyboard+mouse
- project : ○ #1 Task missing launch setup
+ project : ! #1 Task missing launch setup
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Projects · 1 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens
@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT SETUP BLOCKER · 120x36 · keyboard+mouse
- project : ○ #1 Task missing launch setup
+ project : ! #1 Task missing launch setup
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
@@ -128,7 +128,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE SETUP BLOCKER · 120x36 · keyboard+mouse
- project : ○ #1 Task missing launch setup
+ project : ! #1 Task missing launch setup
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -165,7 +165,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE UNKNOWN READINESS · 120x36 · keyboard+mouse
- project : ○ #1 Task missing launch setup
+ project : ! #1 Task missing launch setup
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -202,7 +202,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PROJECTS SETUP BLOCKER · 120x36 · keyboard+mouse
- project : ○ #1 Task missing launch setup
+ project : ! #1 Task missing launch setup
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Projects · 1 registered · 0 running · 1 need you
  Click a project row to open it · ↑↓ select · Enter opens

@@ -22,7 +22,7 @@
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DONE HISTORY · 70x22 · mouse
- demo workspace : ○ #2 Approve the queue interaction
+ demo workspace : ! #2 Approve the queue interaction
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Recover a failed check                                           │
 │Done · AI                                                           │
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DONE HISTORY RESOLUTION · 70x22 · mouse
- demo workspace : ○ #2 Approve the queue interaction
+ demo workspace : ! #2 Approve the queue interaction
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │PASS  queue fixture 64                                              │
 │FAIL  final_page_includes_last_row                                  │

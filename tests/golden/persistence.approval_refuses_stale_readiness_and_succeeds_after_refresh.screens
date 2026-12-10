@@ -22,7 +22,7 @@
 Approval refused: Task changed elsewhere; refresh the task
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ APPROVAL AFTER REFRESH · 70x22 · keyboard+mouse
- project : ○ #1 Replacement draft
+ project : ! #1 Replacement draft
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
@@ -80,7 +80,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Approval refused: Task changed elsewhere; refresh the task
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ APPROVAL AFTER REFRESH · 120x34 · keyboard+mouse
- project : ○ #1 Replacement draft
+ project : ! #1 Replacement draft
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │

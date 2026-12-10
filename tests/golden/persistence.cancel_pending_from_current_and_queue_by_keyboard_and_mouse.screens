@@ -1,5 +1,5 @@
 @@ CANCEL CURRENT FORM · 120x34 · keyboard+mouse
- project : ○ #1 Cancel from current
+ project : ! #1 Cancel from current
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
@@ -34,7 +34,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CANCELLED FROM QUEUE · 120x34 · keyboard+mouse
- project : ○ #2 Stays pending
+ project : ! #2 Stays pending
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -69,7 +69,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CANCELLED HISTORY · 120x34 · keyboard+mouse
- project : ○ #2 Stays pending
+ project : ! #2 Stays pending
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 2 shown / 2 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]

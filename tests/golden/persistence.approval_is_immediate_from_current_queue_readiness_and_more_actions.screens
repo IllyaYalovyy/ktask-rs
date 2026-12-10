@@ -22,7 +22,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Current approved revision 1 · 70x22 · keyboard+mouse
- project : ○ #1 Draft to approve
+ project : ! #1 Draft to approve
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Current approved revision 2 · 70x22 · keyboard+mouse
- project : ○ #1 Draft to approve
+ project : ! #1 Draft to approve
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #1 revision 2 approved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue before approving revision 1 · 70x22 · keyboard+mouse
- project : ○ #1 Other current task
+ project : ! #1 Other current task
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -114,7 +114,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue approved revision 1 · 70x22 · keyboard+mouse
- project : ○ #1 Other current task
+ project : ! #1 Other current task
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #2 revision 1 approved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue before approving revision 2 · 70x22 · keyboard+mouse
- project : ○ #1 Other current task
+ project : ! #1 Other current task
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue approved revision 2 · 70x22 · keyboard+mouse
- project : ○ #1 Other current task
+ project : ! #1 Other current task
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -206,7 +206,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Readiness approved revision 1 · 70x22 · keyboard+mouse
- project : ○ #1 Draft to approve
+ project : ! #1 Draft to approve
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
@@ -252,7 +252,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Readiness approved revision 2 · 70x22 · keyboard+mouse
- project : ○ #1 Draft to approve
+ project : ! #1 Draft to approve
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
@@ -298,7 +298,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ More actions approved revision 1 · 70x22 · keyboard+mouse
- project : ○ #1 Draft to approve
+ project : ! #1 Draft to approve
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
@@ -344,7 +344,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ More actions approved revision 2 · 70x22 · keyboard+mouse
- project : ○ #1 Draft to approve
+ project : ! #1 Draft to approve
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
@@ -402,7 +402,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Current approved revision 1 · 120x34 · keyboard+mouse
- project : ○ #1 Draft to approve
+ project : ! #1 Draft to approve
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
@@ -472,7 +472,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Current approved revision 2 · 120x34 · keyboard+mouse
- project : ○ #1 Draft to approve
+ project : ! #1 Draft to approve
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
@@ -507,7 +507,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #1 revision 2 approved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue before approving revision 1 · 120x34 · keyboard+mouse
- project : ○ #1 Other current task
+ project : ! #1 Other current task
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -542,7 +542,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue approved revision 1 · 120x34 · keyboard+mouse
- project : ○ #1 Other current task
+ project : ! #1 Other current task
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -577,7 +577,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #2 revision 1 approved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue before approving revision 2 · 120x34 · keyboard+mouse
- project : ○ #1 Other current task
+ project : ! #1 Other current task
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -612,7 +612,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue approved revision 2 · 120x34 · keyboard+mouse
- project : ○ #1 Other current task
+ project : ! #1 Other current task
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -682,7 +682,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
                      ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Readiness approved revision 1 · 120x34 · keyboard+mouse
- project : ○ #1 Draft to approve
+ project : ! #1 Draft to approve
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
@@ -752,7 +752,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
                      ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Readiness approved revision 2 · 120x34 · keyboard+mouse
- project : ○ #1 Draft to approve
+ project : ! #1 Draft to approve
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
@@ -822,7 +822,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ More actions approved revision 1 · 120x34 · keyboard+mouse
- project : ○ #1 Draft to approve
+ project : ! #1 Draft to approve
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
@@ -892,7 +892,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ More actions approved revision 2 · 120x34 · keyboard+mouse
- project : ○ #1 Draft to approve
+ project : ! #1 Draft to approve
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │

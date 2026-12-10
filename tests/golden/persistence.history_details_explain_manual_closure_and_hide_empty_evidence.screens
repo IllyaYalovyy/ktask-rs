@@ -1,5 +1,5 @@
 @@ Superseded · 70x22 · keyboard+mouse
- project : ○ #5 Replacement work
+ project : ! #5 Replacement work
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#4 Replaced task                                                    │
 │Outcome: Superseded                                                 │
@@ -22,7 +22,7 @@
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Cancelled · 70x22 · keyboard+mouse
- project : ○ #5 Replacement work
+ project : ! #5 Replacement work
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#3 Cancelled task                                                   │
 │Outcome: Cancelled                                                  │
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Owner completed · 70x22 · keyboard+mouse
- project : ○ #5 Replacement work
+ project : ! #5 Replacement work
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#2 Human task                                                       │
 │Outcome: Owner completed                                            │
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Marked done · 70x22 · keyboard+mouse
- project : ○ #5 Replacement work
+ project : ! #5 Replacement work
 ╭ Task details / attempts ───────────────────────────────────────────╮
 │#1 Failed current                                                   │
 │Outcome: Marked done                                                │
@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Superseded · 120x34 · keyboard+mouse
- project : ○ #5 Replacement work
+ project : ! #5 Replacement work
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 4 shown / 4 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
@@ -126,7 +126,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Cancelled · 120x34 · keyboard+mouse
- project : ○ #5 Replacement work
+ project : ! #5 Replacement work
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 4 shown / 4 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
@@ -161,7 +161,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Owner completed · 120x34 · keyboard+mouse
- project : ○ #5 Replacement work
+ project : ! #5 Replacement work
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 4 shown / 4 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]
@@ -196,7 +196,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Marked done · 120x34 · keyboard+mouse
- project : ○ #5 Replacement work
+ project : ! #5 Replacement work
  1 Current  2 Queue  ╭ Task details / attempts ───────────────────────────────────────────────────╮9 Config  0 Projects
  History · 4 shown / │#1 Failed current                                                           │
 [f Filter: All] [/ Se│Outcome: Marked done                                                        │

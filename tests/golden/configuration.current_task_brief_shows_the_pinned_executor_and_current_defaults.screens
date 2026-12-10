@@ -1,5 +1,5 @@
 @@ CURRENT MODELS · 70x22 · keyboard+mouse
- run-000000 : ○ #1 Models shown
+ run-000000 : ! #1 Models shown
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
@@ -22,7 +22,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 70x22 · keyboard+mouse
- run-000000 : ○ #1 Models shown
+ run-000000 : ! #1 Models shown
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults · 70x22 · keyboard+mouse
- run-000000 : ○ #1 Models shown
+ run-000000 : ! #1 Models shown
 ╭ Project model defaults ────────────────────────────────────────────╮
 │Effective models for tasks defined now, and where each comes from   │
 │(user defaults, then the selected profile, then these overrides):   │
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved · 70x22 · keyboard+mouse
- run-000000 : ○ #1 Models shown
+ run-000000 : ! #1 Models shown
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  This project   Defaults for new projects   Shared instance  [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Task brief · 70x22 · keyboard+mouse
- run-000000 : ○ #1 Models shown
+ run-000000 : ! #1 Models shown
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
@@ -114,7 +114,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEFAULTS CHANGED · 70x22 · keyboard+mouse
- run-000000 : ○ #1 Models shown
+ run-000000 : ! #1 Models shown
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEFAULTS CHANGED ELSEWHERE · 70x22 · keyboard+mouse
- run-000000 : ○ #1 Models shown
+ run-000000 : ! #1 Models shown
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT MODELS · 110x30 · keyboard+mouse
- run-000000 : ○ #1 Models shown
+ run-000000 : ! #1 Models shown
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                 │
@@ -191,7 +191,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Storage: task output · 110x30 · keyboard+mouse
- run-000000 : ○ #1 Models shown
+ run-000000 : ! #1 Models shown
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                          [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
@@ -222,7 +222,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project model defaults · 110x30 · keyboard+mouse
- run-000000 : ○ #1 Models shown
+ run-000000 : ! #1 Models shown
  1 Current  2 Qu╭ Project model defaults ────────────────────────────────────────────────────╮fig  0 Projects
  This project   │Effective models for tasks defined now, and where each comes from (user     │       [h About]
 ← → Scope · ↑ ↓ │defaults, then the selected profile, then these overrides):                 │    [Enter Edit]
@@ -253,7 +253,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
                 ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Project configuration saved · 110x30 · keyboard+mouse
- run-000000 : ○ #1 Models shown
+ run-000000 : ! #1 Models shown
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                          [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
@@ -284,7 +284,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Task brief · 110x30 · keyboard+mouse
- run-000000 : ○ #1 Models shown
+ run-000000 : ! #1 Models shown
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                 │
@@ -315,7 +315,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEFAULTS CHANGED · 110x30 · keyboard+mouse
- run-000000 : ○ #1 Models shown
+ run-000000 : ! #1 Models shown
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                 │
@@ -346,7 +346,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Project configuration saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DEFAULTS CHANGED ELSEWHERE · 110x30 · keyboard+mouse
- run-000000 : ○ #1 Models shown
+ run-000000 : ! #1 Models shown
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                 │

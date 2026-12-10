@@ -1,5 +1,5 @@
 @@ BREAKDOWN PREFERENCE initial=ReviewRequired PROPOSAL · 70x22 · keyboard+mouse
- project : ○ #1 Preference change target
+ project : ! #1 Preference change target
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Breakdown proposal · replace task ─────────────────────────────────╮
 │2 subtask(s) before original:                                       │
@@ -22,7 +22,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN PREFERENCE updated=Automatic APPLIED · 70x22 · keyboard+mouse
- project : ○ #2 Plan the implementation
+ project : ! #2 Plan the implementation
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BREAKDOWN PREFERENCE initial=Automatic PROPOSAL · 70x22 · keyboard+mouse
- project : ○ #1 Preference change target
+ project : ! #1 Preference change target
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Breakdown proposal · replace task ─────────────────────────────────╮
 │2 subtask(s) before original:                                       │

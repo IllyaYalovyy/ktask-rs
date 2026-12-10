@@ -262,7 +262,7 @@ fn projects_screen_lists_live_states_and_switches_projects_by_keyboard_and_mouse
         let mut gamma = four_projects(root)?;
         let mut t = Terminal::open_project(DEV, root, &root.join("alpha-app"), 110, 30)?;
         let current = t.screen("the folder's own project opens on Current", |s| {
-            s.starts_with(" alpha-app") && s.contains(" : ○ #111 ")
+            s.starts_with(" alpha-app : ! #111 ")
         })?;
         crate::support::record("STARTUP IN A PROJECT", mouse, &current);
 
@@ -676,7 +676,7 @@ fn five_screens_share_the_two_line_header_by_keyboard_and_mouse() -> Result {
                 let shown = t.screen(label, |s| s.contains(marker))?;
                 crate::support::record(label, mouse, &shown);
                 assert_tab_bar(&t, &shown, columns, n);
-                let prefix = " alpha-app : ○ #2 ";
+                let prefix = " alpha-app : ! #2 ";
                 let identity = shown.lines().next().unwrap().trim_end();
                 assert!(identity.starts_with(prefix) && t.bold_at(1, 0), "{shown}");
                 if columns == 70 {

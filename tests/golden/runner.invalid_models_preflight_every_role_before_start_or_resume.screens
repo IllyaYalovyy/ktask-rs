@@ -1,5 +1,5 @@
 @@ INVALID MODEL CURRENT role=execution resume=false · 120x36 · keyboard+mouse
- project : ○ #1 Invalid stored model
+ project : ! #1 Invalid stored model
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
@@ -36,7 +36,7 @@
 command conflict: execution effort "hight" is invalid
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=review resume=false · 120x36 · keyboard+mouse
- project : ○ #1 Invalid stored model
+ project : ! #1 Invalid stored model
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
@@ -73,7 +73,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 command conflict: review effort "hight" is invalid
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=validation resume=false · 120x36 · keyboard+mouse
- project : ○ #1 Invalid stored model
+ project : ! #1 Invalid stored model
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
@@ -110,7 +110,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 command conflict: validation effort "hight" is invalid
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INVALID MODEL CURRENT role=remediation resume=false · 120x36 · keyboard+mouse
- project : ○ #1 Invalid stored model
+ project : ! #1 Invalid stored model
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │

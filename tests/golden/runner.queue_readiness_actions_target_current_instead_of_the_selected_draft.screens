@@ -1,5 +1,5 @@
 @@ LATER DRAFT SELECTED · 70x22 · keyboard+mouse
- project : ○ #1 Current needs an execution model
+ project : ! #1 Current needs an execution model
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -22,7 +22,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT READINESS FROM QUEUE · 70x22 · keyboard+mouse
- project : ○ #1 Current needs an execution model
+ project : ! #1 Current needs an execution model
 ╭ Execution readiness ───────────────────────────────────────────────╮
 │Run blocked · 1 blocker(s)                                          │
 │                                                                    │
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LATER DRAFT SELECTED · 120x30 · keyboard+mouse
- project : ○ #1 Current needs an execution model
+ project : ! #1 Current needs an execution model
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -99,7 +99,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT READINESS FROM QUEUE · 120x30 · keyboard+mouse
- project : ○ #1 Current needs an execution model
+ project : ! #1 Current needs an execution model
  1 Current  2 Queue  ╭ Execution readiness ───────────────────────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Run blocked · 1 blocker(s)                                                  │────────────────────╮
 │Run blocked         │                                                                            │                    │

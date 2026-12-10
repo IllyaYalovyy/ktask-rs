@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED CRITERIA · 70x22 · keyboard+mouse
- project : ○ #1 Readable report
+ project : ! #1 Readable report
 ╭ Edit task ─────────────────────────────────────────────────────────╮
 │Needs review saves a draft. Previous ready revisions stay usable.   │
 │Title                                                               │
@@ -114,7 +114,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GOAL PAGED DOWN · 70x22 · keyboard+mouse
- project : ○ #1 Readable report
+ project : ! #1 Readable report
 ╭ Edit task ─────────────────────────────────────────────────────────╮
 │Needs review saves a draft. Previous ready revisions stay usable.   │
 │Title                                                               │
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SOFT WRAPPED CRITERION COUNT · 70x22 · keyboard+mouse
- project : ○ #1 Readable report
+ project : ! #1 Readable report
 ╭ Edit task ─────────────────────────────────────────────────────────╮
 │Needs review saves a draft. Previous ready revisions stay usable.   │
 │Title                                                               │
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT APPROVAL · 70x22 · keyboard+mouse
- project : ○ #1 Readable report
+ project : ! #1 Readable report
 ╭ Edit task ─────────────────────────────────────────────────────────╮
 │Needs review saves a draft. Previous ready revisions stay usable.   │
 │Title                                                               │
@@ -183,7 +183,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EDIT TASK SETTINGS DEFAULTS · 70x22 · keyboard+mouse
- project : ○ #1 Readable report
+ project : ! #1 Readable report
 ╭ Task settings ─────────────────────────────────────────────────────╮
 │Default execution: codex/revised-default / medium                   │
 │Blank model uses the project default. Entered effort overrides any  │
@@ -299,7 +299,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED CRITERIA · 120x30 · keyboard+mouse
- project : ○ #1 Readable report
+ project : ! #1 Readable report
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
@@ -330,7 +330,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GOAL PAGED DOWN · 120x30 · keyboard+mouse
- project : ○ #1 Readable report
+ project : ! #1 Readable report
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
@@ -361,7 +361,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SOFT WRAPPED CRITERION COUNT · 120x30 · keyboard+mouse
- project : ○ #1 Readable report
+ project : ! #1 Readable report
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
@@ -392,7 +392,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ DRAFT APPROVAL · 120x30 · keyboard+mouse
- project : ○ #1 Readable report
+ project : ! #1 Readable report
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
@@ -423,7 +423,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ EDIT TASK SETTINGS DEFAULTS · 120x30 · keyboard+mouse
- project : ○ #1 Readable report
+ project : ! #1 Readable report
  1 Current  2 Queue  ╭ Task settings ─────────────────────────────────────────────────────────────╮9 Config  0 Projects
 ╭ Workflow ──────────│Default execution: codex/revised-default / medium                           │────────────────────╮
 │Run blocked         │Blank model uses the project default. Entered effort overrides any default. │                    │

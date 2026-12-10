@@ -1,5 +1,5 @@
 @@ OFFLINE READINESS · 140x40 · keyboard+mouse
- project : ○ #1 Offline Claude
+ project : ! #1 Offline Claude
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                                               │
@@ -40,7 +40,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OFFLINE CONFIGURATION · 140x40 · keyboard+mouse
- project : ○ #1 Offline Claude
+ project : ! #1 Offline Claude
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
  This project   Defaults for new projects   Shared instance                                                                        [h About]
 ← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                                                             [Enter Edit]

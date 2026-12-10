@@ -1,5 +1,5 @@
 @@ CONTROL A WITH UNSTARTED B state=failed done=false · 120x34 · keyboard+mouse
- project : ○ #2 Unstarted prerequisite
+ project : ! #2 Unstarted prerequisite
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -34,7 +34,7 @@
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONTROL A WITH UNSTARTED B state=failed done=true · 120x34 · keyboard+mouse
- project : ○ #2 Unstarted prerequisite
+ project : ! #2 Unstarted prerequisite
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -69,7 +69,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #1 marked done · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONTROL A WITH UNSTARTED B state=paused done=false · 120x34 · keyboard+mouse
- project : ○ #2 Unstarted prerequisite
+ project : ! #2 Unstarted prerequisite
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -104,7 +104,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONTROL A WITH UNSTARTED B state=paused done=true · 120x34 · keyboard+mouse
- project : ○ #2 Unstarted prerequisite
+ project : ! #2 Unstarted prerequisite
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]

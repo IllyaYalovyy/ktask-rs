@@ -806,7 +806,7 @@ fn keyboard_execution_retry_pause_resume_stop_human_question_and_completion() ->
     t.screen("a fresh run fails again", |s| {
         s.contains(" : ✗ #1 ") && s.contains("· attempt 1 of 3")
     })?;
-    key(&mut t, "D\r", " : ○ #2 ")?;
+    key(&mut t, "D\r", " : ! #2 ")?;
     key(&mut t, "D\r", " : ○ #3 ")?;
     key(&mut t, "r", " : ▶ #3 ")?;
     t.screen("AI asks", |s| s.contains(" : ! #3 "))?;
@@ -871,7 +871,7 @@ fn mouse_execution_logs_attempts_and_statistics() -> Result {
         s.contains(" : ✗ #1 ") && s.contains("· attempt 1 of 3")
     })?;
     click(&mut t, "D Mark done", "Mark done #1 Recover a failed check")?;
-    let marked = click(&mut t, "Apply", " : ○ #2 ")?;
+    let marked = click(&mut t, "Apply", " : ! #2 ")?;
     crate::support::record("MINIMUM HUMAN", true, &marked);
     click(
         &mut t,

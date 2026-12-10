@@ -15,7 +15,7 @@ pub(crate) use text::OutputCache;
 use crate::{
     app::{Action, App, View},
     application::situation::Situation,
-    presentation::{Status, Task},
+    presentation::{Kind, Status, Task},
 };
 use ratatui::{
     Frame,
@@ -189,7 +189,9 @@ fn run_glyph(situation: Option<&Situation>, task: &Task, asking: bool) -> (&'sta
         Some(Situation::Provider(_)) => ("◷", ACCENT),
         _ if asking && task.status() != Status::Running => ("!", WARN),
         Some(Situation::Paused | Situation::SupervisorMissing) => ("‖", WARN),
-        Some(Situation::Question | Situation::Approval) => ("!", WARN),
+        Some(
+            Situation::Question | Situation::Approval | Situation::Setup(_) | Situation::Human,
+        ) => ("!", WARN),
         Some(Situation::Capacity) if task.status() == Status::Pending => ("!", WARN),
         _ => match task.status() {
             Status::Running if task.waiting_for_limit() => ("◷", ACCENT),
@@ -197,6 +199,7 @@ fn run_glyph(situation: Option<&Situation>, task: &Task, asking: bool) -> (&'sta
             Status::Paused => ("‖", WARN),
             Status::NeedsApproval => ("!", WARN),
             Status::Failed => ("✗", BAD),
+            Status::Pending if task.definition().kind == Kind::Human => ("!", WARN),
             _ => ("○", MUTED),
         },
     }

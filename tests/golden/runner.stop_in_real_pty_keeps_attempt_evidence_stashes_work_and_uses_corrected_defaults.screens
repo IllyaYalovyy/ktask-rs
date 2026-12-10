@@ -122,7 +122,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP PENDING · 140x40 · keyboard
- project : ○ #1 Stop invalid effort
+ project : ! #1 Stop invalid effort
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Run blocked                                                                                                                               │
@@ -163,7 +163,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS · 140x40 · keyboard
- project : ○ #1 Stop invalid effort
+ project : ! #1 Stop invalid effort
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Run blocked                                                                                                                               │
@@ -204,7 +204,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS SELECTED · 140x40 · keyboard
- project : ○ #1 Stop invalid effort
+ project : ! #1 Stop invalid effort
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Run blocked                                                                                                                               │
@@ -327,7 +327,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Run started                    ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP PENDING · 140x40 · mouse
- project : ○ #1 Stop invalid effort
+ project : ! #1 Stop invalid effort
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Run blocked                                                                                                                               │
@@ -368,7 +368,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS · 140x40 · mouse
- project : ○ #1 Stop invalid effort
+ project : ! #1 Stop invalid effort
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Run blocked                                                                                                                               │
@@ -409,7 +409,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP DEFAULTS SELECTED · 140x40 · mouse
- project : ○ #1 Stop invalid effort
+ project : ! #1 Stop invalid effort
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
 │Run blocked                                                                                                                               │

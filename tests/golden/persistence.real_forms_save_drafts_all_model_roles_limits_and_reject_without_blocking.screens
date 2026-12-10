@@ -1,5 +1,5 @@
 @@ STORED MODEL FORM · 70x22 · mouse
- project : ○ #1 Keep ready
+ project : ! #1 Keep ready
 ╭ Task models and limits ────────────────────────────────────────────╮
 │Use provider/model: codex/…, claude/sonnet, opencode/vendor/model;  │
 │blank means unconfigured.                                           │
@@ -22,7 +22,7 @@
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STORED MODEL LIMITS · 70x22 · mouse
- project : ○ #1 Keep ready
+ project : ! #1 Keep ready
 ╭ Task models and limits ────────────────────────────────────────────╮
 │Use provider/model: codex/…, claude/sonnet, opencode/vendor/model;  │
 │blank means unconfigured.                                           │

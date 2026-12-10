@@ -1,5 +1,5 @@
 @@ READINESS CURRENT · 120x36 · keyboard+mouse
- project : ○ #1 Readiness recovery
+ project : ! #1 Readiness recovery
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
@@ -36,7 +36,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS DETAILS · 120x36 · keyboard+mouse
- project : ○ #1 Readiness recovery
+ project : ! #1 Readiness recovery
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │

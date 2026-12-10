@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue Reject definition · 70x22 · keyboard+mouse
- project : ○ #1 Other current task
+ project : ! #1 Other current task
 ╭ Reject revision 2 · task #2 ───────────────────────────────────────╮
 │Proposed revision 2 · Draft title                                   │
 │Goal: Use the proposed goal                                         │
@@ -114,7 +114,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue Reject settings · 70x22 · keyboard+mouse
- project : ○ #1 Other current task
+ project : ! #1 Other current task
 ╭ Reject revision 2 · task #2 ───────────────────────────────────────╮
 │2. Keep the result                                                  │
 │                                                                    │
@@ -137,7 +137,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue Ready revision rejection confirmation · 70x22 · keyboard+mouse
- project : ○ #1 Other current task
+ project : ! #1 Other current task
 ╭ Reject revision 2 · task #2 ───────────────────────────────────────╮
 │Proposed revision 2 · Draft title                                   │
 │Goal: Use the proposed goal                                         │
@@ -334,7 +334,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue Reject definition · 120x34 · keyboard+mouse
- project : ○ #1 Other current task
+ project : ! #1 Other current task
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -369,7 +369,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue Ready revision rejection confirmation · 120x34 · keyboard+mouse
- project : ○ #1 Other current task
+ project : ! #1 Other current task
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]

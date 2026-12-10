@@ -28,7 +28,7 @@ fn automatic_queue_stops_for_human_work_and_goes_on_past_a_question() -> Result 
     current(&mut t, "1", " : ○ #1 ")?;
     key(&mut t, "r", " : ▶ #1 ")?;
     t.screen("human blocks automatic queue", |s| {
-        s.contains(" : ○ #2 ")
+        s.contains(" : ! #2 ")
             && s.contains("│Your task")
             && s.contains("│Why: This task is assigned to you")
             && s.contains("[D Mark done]")
@@ -196,9 +196,12 @@ fn approval_and_rejection_use_normal_tasks_without_losing_ready_revision() -> Re
         &click(&mut t, "n Reject", "╭ Reject revision 2")?,
     );
     key(&mut t, "\r", "A reason is required")?;
-    key(&mut t, "Keep the ready inputs\r", " : ○ #1 ")?;
+    t.send("Keep the ready inputs\r")?;
     t.screen("ready inputs kept", |s| {
-        s.contains("#1 Ready inputs") && !s.contains("First draft")
+        s.contains(" : ! #1 Ready inputs")
+            && s.contains("│Run blocked")
+            && !s.contains("╭ Reject revision 2")
+            && !s.contains("First draft")
     })?;
     ktask(
         root,
@@ -212,8 +215,10 @@ fn approval_and_rejection_use_normal_tasks_without_losing_ready_revision() -> Re
         ],
     )?;
     t.screen("external draft", |s| s.contains(" : ! #1 "))?;
-    key(&mut t, "v", "#1 Second draft")?;
-    t.screen("approved", |s| s.contains(" : ○ #1 "))?;
+    t.send("v")?;
+    t.screen("approved with missing setup", |s| {
+        s.contains(" : ! #1 Second draft") && s.contains("│Run blocked")
+    })?;
     quit(&mut t)?;
     let shown = ktask(root, &["show", "1"])?;
     let revisions: Vec<_> = shown["data"]["revisions"]
@@ -254,7 +259,7 @@ fn mark_done_preserves_failed_attempt_evidence_with_mouse_and_keyboard() -> Resu
                 "#1 done · Marked done: Accepted with evidence",
             )?;
         }
-        t.screen("next current", |s| s.contains(" : ○ #2 "))?;
+        t.screen("next current", |s| s.contains(" : ! #2 "))?;
         key(&mut t, "3/#1 \r", "› #1 ")?;
         let overview = key(&mut t, "\r", "Outcome: Done (simulated)")?;
         assert!(
@@ -421,7 +426,7 @@ fn new_task_rejection_mouse_and_configuration_choice() -> Result {
     dataset(&mut t, "     ", "< Approvals >")?;
     click(&mut t, "n Reject", "╭ Reject revision 1")?;
     key(&mut t, "Not needed", "Not needed")?;
-    click(&mut t, "Reject revision 1", " : ○ #2 ")?;
+    click(&mut t, "Reject revision 1", " : ! #2 ")?;
     key(&mut t, "9e", "Planner approval")?;
     crate::support::record(
         "CONFIG BEFORE CHOICE",

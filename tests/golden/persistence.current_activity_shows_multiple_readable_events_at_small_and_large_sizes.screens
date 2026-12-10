@@ -1,5 +1,5 @@
 @@ CURRENT ACTIVITY · 70x22 · keyboard
- project : ○ #1 Activity visibility
+ project : ! #1 Activity visibility
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
@@ -22,7 +22,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT ACTIVITY · 100x30 · keyboard
- project : ○ #1 Activity visibility
+ project : ! #1 Activity visibility
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                       │

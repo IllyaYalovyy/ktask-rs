@@ -1,5 +1,5 @@
 @@ TUI SEARCH done · 70x22 · keyboard
- project : ○ #3 Charlie waiting
+ project : ! #3 Charlie waiting
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  History · 1 shown / 2 total · closed tasks
 Search: done▏
@@ -22,7 +22,7 @@ Search: done▏
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TUI SEARCH cancelled · 70x22 · keyboard
- project : ○ #3 Charlie waiting
+ project : ! #3 Charlie waiting
  1 Current  2 Queue  3 History                   9 Config  0 Projects
  History · 1 shown / 2 total · closed tasks
 Search: cancelled▏

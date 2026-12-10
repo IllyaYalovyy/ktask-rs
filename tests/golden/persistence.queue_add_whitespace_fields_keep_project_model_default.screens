@@ -30,7 +30,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WHITESPACE DEFAULT SAVED · 100x30 · keyboard
- project : ○ #1 Default whitespace task
+ project : ! #1 Default whitespace task
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -61,7 +61,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WHITESPACE DEFAULT MODELS · 100x30 · keyboard
- project : ○ #1 Default whitespace task
+ project : ! #1 Default whitespace task
  1 Current ╭ Task models and limits ────────────────────────────────────────────────────╮0 Projects
  Queue · 1 │Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank    │
 [f Filter: │means unconfigured.                                                         │
@@ -92,7 +92,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ WHITESPACE EFFORT FORM · 100x30 · keyboard
- project : ○ #1 Default whitespace task
+ project : ! #1 Default whitespace task
  1 Current ╭ Task settings ─────────────────────────────────────────────────────────────╮0 Projects
  Queue · 1 │Default execution: codex/default / medium                                   │
 [f Filter: │Blank model uses the project default. Entered effort overrides any default. │
@@ -123,7 +123,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TRIMMED EFFORT SAVED · 100x30 · keyboard
- project : ○ #1 Default whitespace task
+ project : ! #1 Default whitespace task
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]

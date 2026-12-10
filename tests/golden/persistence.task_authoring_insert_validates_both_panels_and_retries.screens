@@ -1,5 +1,5 @@
 @@ INSERT FORM · 70x22 · keyboard+mouse
- project : ○ #1 Existing task
+ project : ! #1 Existing task
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #1 / before end                                     │
 │Needs review saves a draft.                                         │
@@ -22,7 +22,7 @@
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INSERT APPROVAL · 70x22 · keyboard+mouse
- project : ○ #1 Existing task
+ project : ! #1 Existing task
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #1 / before end                                     │
 │Needs review saves a draft.                                         │
@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK TEXT REFUSAL FROM SETTINGS · 70x22 · keyboard+mouse
- project : ○ #1 Existing task
+ project : ! #1 Existing task
 ╭ Task settings ─────────────────────────────────────────────────────╮
 │Default execution: claude/sonnet / high                             │
 │Blank model uses the project default. Entered effort overrides any  │
@@ -68,7 +68,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GOAL PASTE LIMIT · 70x22 · keyboard+mouse
- project : ○ #1 Existing task
+ project : ! #1 Existing task
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #1 / before end                                     │
 │Needs review saves a draft.                                         │
@@ -91,7 +91,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SETTINGS REFUSAL FROM TASK TEXT · 70x22 · keyboard+mouse
- project : ○ #1 Existing task
+ project : ! #1 Existing task
 ╭ Insert task ───────────────────────────────────────────────────────╮
 │Position: after #1 / before end                                     │
 │Title                                                               │
@@ -114,7 +114,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INSERT FORM · 120x30 · keyboard+mouse
- project : ○ #1 Existing task
+ project : ! #1 Existing task
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Se╭ Insert task ───────────────────────────────────────────────────────────────╮
@@ -145,7 +145,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK TEXT REFUSAL FROM SETTINGS · 120x30 · keyboard+mouse
- project : ○ #1 Existing task
+ project : ! #1 Existing task
  1 Current  2 Queue  ╭ Task settings ─────────────────────────────────────────────────────────────╮9 Config  0 Projects
  Queue · 1 shown / 1 │Default execution: claude/sonnet / high                                     │
 [f Filter: All] [/ Se│Blank model uses the project default. Entered effort overrides any default. │
@@ -176,7 +176,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ GOAL PASTE LIMIT · 120x30 · keyboard+mouse
- project : ○ #1 Existing task
+ project : ! #1 Existing task
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Se╭ Insert task ───────────────────────────────────────────────────────────────╮
@@ -207,7 +207,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ SETTINGS REFUSAL FROM TASK TEXT · 120x30 · keyboard+mouse
- project : ○ #1 Existing task
+ project : ! #1 Existing task
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 1 shown / 1 ╭ Insert task ───────────────────────────────────────────────────────────────╮
 [f Filter: All] [/ Se│Position: after #1 / before end                                             │

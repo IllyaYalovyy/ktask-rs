@@ -1,5 +1,5 @@
 @@ READINESS NEXT TASK STOPPED · 120x36 · keyboard+mouse
- project : ○ #2 Second task needs execution model
+ project : ! #2 Second task needs execution model
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
@@ -36,7 +36,7 @@
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS NEXT TASK REOPENED · 120x36 · keyboard+mouse
- project : ○ #2 Second task needs execution model
+ project : ! #2 Second task needs execution model
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ──────────╭ Execution readiness ───────────────────────────────────────────────────────╮────────────────────╮
 │Run blocked         │Run blocked · 1 blocker(s)                                                  │                    │

@@ -1,5 +1,5 @@
 @@ CLI → TUI · 70x22 · keyboard
- run-000000 : ○ #1 Added through CLI
+ run-000000 : ! #1 Added through CLI
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
@@ -22,7 +22,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONFLICT · 70x22 · mouse
- run-000000 : ○ #1 Added through CLI
+ run-000000 : ! #1 Added through CLI
 ╭ Edit task ─────────────────────────────────────────────────────────╮
 │Needs review saves a draft. Previous ready revisions stay usable.   │
 │Title                                                               │

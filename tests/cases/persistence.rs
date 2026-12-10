@@ -5951,8 +5951,8 @@ fn real_tui_mouse_approval_mark_done_cancel_copy_and_all_views() -> Result {
     let mut t = terminal(scratch.path())?;
     t.screen("draft", |s| s.contains(" : ! #1 "))?;
     t.click_action("v Approve")?;
-    t.screen("ready", |s| {
-        s.contains(" : ○ #1 ") && s.contains("#1 revision 1 approved")
+    t.screen("approved human task", |s| {
+        s.contains(" : ! #1 ") && s.contains("#1 revision 1 approved")
     })?;
     t.click_action("D Mark done")?;
     t.screen("mark done form", |s| {
@@ -5961,8 +5961,8 @@ fn real_tui_mouse_approval_mark_done_cancel_copy_and_all_views() -> Result {
     t.click("Apply")?;
     t.screen("next", |s| s.contains(" : ! #2 "))?;
     t.click_action("v Approve")?;
-    t.screen("ready second", |s| {
-        s.contains(" : ○ #2 ") && s.contains("#2 revision 1 approved")
+    t.screen("approved AI task with missing setup", |s| {
+        s.contains(" : ! #2 ") && s.contains("#2 revision 1 approved")
     })?;
     t.click("2 Queue")?;
     t.screen("queue", on_queue)?;
@@ -5981,7 +5981,7 @@ fn real_tui_mouse_approval_mark_done_cancel_copy_and_all_views() -> Result {
     })?;
     t.click("Apply")?;
     t.screen("copied", |s| {
-        s.contains(" : ○ #3 ") && s.contains("Copied to the queue as #3")
+        s.contains(" : ! #3 ") && s.contains("Copied to the queue as #3")
     })?;
     // Use text specific to each destination.
     let anywhere: fn(&str) -> bool = |_| true;
@@ -6044,7 +6044,7 @@ fn two_real_windows_reject_stale_forms_and_refresh_external_changes() -> Result 
     // form must still submit with the version it captured when it was opened.
     service(scratch.path())?.set_check("build", "true", 1000)?;
     b.screen("first writer visible behind the stale form", |s| {
-        s.starts_with(" project : ○ #1 First writer") && s.contains("╭ Edit task")
+        s.starts_with(" project : ! #1 First writer") && s.contains("╭ Edit task")
     })?;
     crate::support::record(
         "CONFLICT",
@@ -6301,7 +6301,7 @@ fn sqlite_queue_and_history_handle_240_tasks_in_execution_order() -> Result {
         )?;
     }
     let mut t = terminal(scratch.path())?;
-    t.screen("large stored queue", |s| s.contains(" : ○ #121 "))?;
+    t.screen("large stored queue", |s| s.contains(" : ! #121 "))?;
     t.send("2\x1b[F")?;
     t.screen("Queue end", |s| {
         on_queue(s) && s.contains("Durable task 240")
@@ -6655,7 +6655,7 @@ fn cancel_pending_from_current_and_queue_by_keyboard_and_mouse() -> Result {
             true,
         )?;
         let mut t = terminal_at(root, 120, 34)?;
-        t.screen("pending current", |s| s.contains(" : ○ #1 "))?;
+        t.screen("pending current", |s| s.contains(" : ! #1 "))?;
         control(&mut t, mouse, "x Cancel")?;
         let form = t.screen("cancel current form", |s| {
             s.contains("Cancel #1 Cancel from current") && s.contains("Reason (optional)")
@@ -6667,7 +6667,7 @@ fn cancel_pending_from_current_and_queue_by_keyboard_and_mouse() -> Result {
         type_field(&mut t, "Not needed")?;
         apply(&mut t, mouse)?;
         t.screen("current cancelled", |s| {
-            !s.contains("Cancel #1") && s.contains(" : ○ #2 ")
+            !s.contains("Cancel #1") && s.contains(" : ! #2 ")
         })?;
         tab(&mut t, mouse, "2 Queue")?;
         t.screen("queue", |s| on_queue(s) && s.contains("› #2"))?;
@@ -6724,7 +6724,7 @@ fn supersede_pending_requires_known_replacing_ids_by_keyboard_and_mouse() -> Res
             true,
         )?;
         let mut t = terminal_at(root, 120, 34)?;
-        t.screen("pending current", |s| s.contains(" : ○ #1 "))?;
+        t.screen("pending current", |s| s.contains(" : ! #1 "))?;
         control(&mut t, mouse, "R Supersede")?;
         let form = t.screen("supersede form", |s| {
             s.contains("Supersede #1 Replaced work")
@@ -6760,7 +6760,7 @@ fn supersede_pending_requires_known_replacing_ids_by_keyboard_and_mouse() -> Res
         type_field(&mut t, "Split up")?;
         apply(&mut t, mouse)?;
         t.screen("superseded", |s| {
-            !s.contains("Supersede #1") && s.contains(" : ○ #2 ")
+            !s.contains("Supersede #1") && s.contains(" : ! #2 ")
         })?;
         tab(&mut t, mouse, "3 History")?;
         let history = t.screen("superseded in history", |s| {
@@ -6902,7 +6902,7 @@ fn mark_done_failed_current_and_pending_queue_task_by_keyboard_and_mouse() -> Re
         type_field(&mut t, "Accepted as is")?;
         apply(&mut t, mouse)?;
         let done = t.screen("failed marked done", |s| {
-            s.contains("#1 marked done") && s.contains(" : ○ #2 ")
+            s.contains("#1 marked done") && s.contains(" : ! #2 ")
         })?;
         crate::support::record("MARKED FAILED DONE", mouse, &done);
         tab(&mut t, mouse, "2 Queue")?;
@@ -7582,7 +7582,7 @@ fn pty_control_behind_unstarted_prerequisite(state: &str, mouse: bool, done: boo
     fs::write(checkout.join("a-work.txt"), "unstaged A\n")?;
     fs::write(checkout.join("a-untracked.rs"), "untracked A\n")?;
     let mut t = terminal_at(root, 120, 34)?;
-    t.screen("unstarted B current", |s| s.contains(" : ○ #2 "))?;
+    t.screen("unstarted B current", |s| s.contains(" : ! #2 "))?;
     tab(&mut t, mouse, "2 Queue")?;
     t.screen("A behind unstarted B", |s| {
         on_queue(s) && s.contains("#1") && s.contains("#2")
@@ -7831,7 +7831,7 @@ fn reject_draft_only_task_cancels_it_by_keyboard_and_mouse() -> Result {
             t.send("\r")?;
         }
         t.screen("rejected", |s| {
-            !s.contains("╭ Reject revision 1") && s.contains(" : ○ #2 ")
+            !s.contains("╭ Reject revision 1") && s.contains(" : ! #2 ")
         })?;
         tab(&mut t, mouse, "3 History")?;
         let history = t.screen("cancelled in history", |s| {

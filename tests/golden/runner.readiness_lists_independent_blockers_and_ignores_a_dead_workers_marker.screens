@@ -1,5 +1,5 @@
 @@ READINESS MULTIPLE BLOCKERS · 120x38 · keyboard
- project : ○ #1 Blocked setup
+ project : ! #1 Blocked setup
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │
@@ -38,7 +38,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS CHECK ACTION · 120x38 · mouse
- project : ○ #1 Blocked setup
+ project : ! #1 Blocked setup
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                           │

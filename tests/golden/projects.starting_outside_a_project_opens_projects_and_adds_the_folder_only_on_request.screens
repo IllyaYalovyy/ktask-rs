@@ -1,5 +1,5 @@
 @@ STARTUP OUTSIDE A PROJECT · 110x30 · keyboard+mouse
- alpha-app : ○ #1 Only alpha task
+ alpha-app : ! #1 Only alpha task
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 1 registered · 0 running · 1 need you
  /tmp/ktask-screens---------------------… is not a project · n adds it
@@ -30,7 +30,7 @@
 This folder is not a project · Enter opens one, n adds this folder
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ADD THIS FOLDER · 110x30 · keyboard+mouse
- alpha-app : ○ #1 Only alpha task
+ alpha-app : ! #1 Only alpha task
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
  Projects · 1 registered · 0 running · 1 need you
  /tmp/ktask-screens---------------------… is not a project · n adds it

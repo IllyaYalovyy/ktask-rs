@@ -1,5 +1,5 @@
 @@ COPIED PTY · 120x34 · mouse
- project : ○ #3 Succeeded before copy
+ project : ! #3 Succeeded before copy
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -34,7 +34,7 @@
 Copied to the queue as #3
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ COPIED ORIGINAL · 120x34 · mouse
- project : ○ #3 Succeeded before copy
+ project : ! #3 Succeeded before copy
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  History · 1 shown / 1 total · closed tasks
 [f Filter: All] [/ Search: type to find] [Enter Details]

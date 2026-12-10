@@ -30,7 +30,7 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ KEYBOARD MODEL SAVED · 100x30 · keyboard
- project : ○ #1 Keyboard model task
+ project : ! #1 Keyboard model task
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -61,7 +61,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE NEW TASK FORM · 100x30 · mouse
- project : ○ #1 Keyboard model task
+ project : ! #1 Keyboard model task
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 1 shown / 1 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -92,7 +92,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE MODEL SAVED · 100x30 · mouse
- project : ○ #1 Keyboard model task
+ project : ! #1 Keyboard model task
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -123,7 +123,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ INSERTED MODEL SAVED · 100x30 · mouse
- project : ○ #3 Inserted model task
+ project : ! #3 Inserted model task
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
@@ -154,7 +154,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE INSERT TASK FORM · 100x30 · mouse
- project : ○ #3 Inserted model task
+ project : ! #3 Inserted model task
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 3 shown / 3 total · execution order
 [f Filter: ╭ Insert task ───────────────────────────────────────────────────────────────╮
@@ -185,7 +185,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Saved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MOUSE INSERTED MODEL SAVED · 100x30 · mouse
- project : ○ #3 Inserted model task
+ project : ! #3 Inserted model task
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 4 shown / 4 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
