@@ -306,16 +306,21 @@ struct DeliveryVisit {
     end: Option<i64>,
 }
 
+struct DeliveryTiming {
+    start: i64,
+    last_try: i64,
+}
+
 #[derive(Default)]
 struct Stages {
     last: Option<Stage>,
-    delivery_start: Option<i64>,
+    delivery_timing: Option<DeliveryTiming>,
     delivery: Vec<DeliveryVisit>,
 }
 
 impl Stages {
     fn open(&self) -> Option<Stage> {
-        self.delivery_start.and(self.last)
+        self.delivery_timing.as_ref().and(self.last)
     }
 
     fn close_delivery(&mut self, state: State, at: Option<i64>) {
@@ -323,7 +328,7 @@ impl Stages {
             self.delivery.push(DeliveryVisit {
                 stage,
                 state,
-                start: self.delivery_start.take(),
+                start: self.delivery_timing.take().map(|timing| timing.start),
                 end: at,
             });
         }
@@ -336,9 +341,9 @@ impl Stages {
         reserve_id: i64,
         reserved_at: i64,
     ) -> Result<()> {
-        if let Some(start) = self.delivery_start {
-            // Diagnosis has its own Repair visit. Use the first turn within this
-            // delivery visit, including when the diagnosis itself had to retry.
+        if let Some(timing) = &self.delivery_timing {
+            // Diagnosis has its own Repair visit. Earlier diagnoses can have extended
+            // delivery, so use the first turn after the latest delivery try.
             let diagnosis_start: Option<i64> = db.query_row(
                 "SELECT min(s.started_at_ms)
                  FROM attempt_steps s JOIN ai_sessions ai ON ai.id=s.session_id
@@ -346,7 +351,7 @@ impl Stages {
                    AND ai.provider_scope LIKE '%#supervisor-diagnosis'
                    AND s.started_at_ms BETWEEN ?2 AND ?3
                    AND (s.workflow_event_id IS NULL OR s.workflow_event_id<?4)",
-                params![attempt, start, reserved_at, reserve_id],
+                params![attempt, timing.last_try, reserved_at, reserve_id],
                 |row| row.get(0),
             )?;
             self.close_delivery(State::Failed, Some(diagnosis_start.unwrap_or(reserved_at)));
@@ -359,9 +364,18 @@ impl Stages {
         self.last = Some(stage);
     }
 
-    fn start_delivery(&mut self, stage: Stage, at: i64) {
+    fn start_delivery_try(&mut self, stage: Stage, at: i64) {
+        if self.last == Some(stage)
+            && let Some(timing) = &mut self.delivery_timing
+        {
+            timing.last_try = at;
+            return;
+        }
         self.enter(stage, at);
-        self.delivery_start = Some(at);
+        self.delivery_timing = Some(DeliveryTiming {
+            start: at,
+            last_try: at,
+        });
     }
 
     fn pass_delivery(&mut self, stage: Stage, at: i64) {
@@ -381,13 +395,11 @@ impl Stages {
     fn receipt(&mut self, receipt: delivery::Stage, mode: Option<Delivery>, at: i64) {
         use delivery::Stage as D;
         match receipt {
-            D::Checkpointing
-                if !matches!(self.open(), Some(Stage::Commit | Stage::Push | Stage::Pr)) =>
-            {
-                self.start_delivery(Stage::Commit, at);
+            D::Checkpointing if !matches!(self.open(), Some(Stage::Push | Stage::Pr)) => {
+                self.start_delivery_try(Stage::Commit, at);
             }
             D::Integrating if self.open() != Some(Stage::Sync) => {
-                self.start_delivery(Stage::Sync, at);
+                self.start_delivery_try(Stage::Sync, at);
             }
             D::Checkpointed if self.open() == Some(Stage::Commit) => {
                 self.pass_delivery(Stage::Commit, at);
@@ -395,7 +407,7 @@ impl Stages {
             D::Pushed if self.open() != Some(Stage::Pr) => {
                 self.pass_delivery(Stage::Push, at);
                 if mode == Some(Delivery::Pr) {
-                    self.start_delivery(Stage::Pr, at);
+                    self.start_delivery_try(Stage::Pr, at);
                 }
             }
             D::PrReady => self.pass_delivery(Stage::Pr, at),
@@ -529,10 +541,13 @@ fn events(
             }
             "workflow.publish" => {
                 // Publishing can be called again while a push or PR is still being
-                // reconciled. Only a closed visit can be followed by a new one.
-                if !matches!(stages.open(), Some(Stage::Push | Stage::Pr)) {
-                    stages.start_delivery(Stage::Push, at);
-                }
+                // reconciled. Keep the open visit and record the new try in it.
+                let stage = if stages.open() == Some(Stage::Pr) {
+                    Stage::Pr
+                } else {
+                    Stage::Push
+                };
+                stages.start_delivery_try(stage, at);
             }
             "attempt.waiting" | "attempt.paused" => {
                 if key.as_deref() == Some(ORPHANED_PAUSE)

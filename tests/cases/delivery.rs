@@ -2696,6 +2696,103 @@ fn lengthen_diagnosis(f: &Fixture, ms: i64) -> Result {
 }
 
 #[test]
+fn failed_delivery_time_includes_the_try_after_an_extension() -> Result {
+    for extend in [false, true] {
+        let f = Fixture::new()?;
+        checkpoint_intent(&f, false)?;
+        // Replay the persisted workflow on fixed timestamps so the on-screen duration
+        // also distinguishes the diagnosis start from the later repair reservation.
+        let mut db = f.db()?;
+        let tx = db.connection_mut().transaction()?;
+        let start: i64 = tx.query_row(
+            "UPDATE attempts SET started_at_ms=started_at_ms-60000 RETURNING started_at_ms",
+            [],
+            |row| row.get(0),
+        )?;
+        let event = |seconds: i64, kind: &str, message: &str, key: Option<&str>| {
+            tx.query_row(
+                "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message,workflow_key)
+                 SELECT project_id,task_id,id,?1,?2,'info',?3,?4 FROM attempts RETURNING id",
+                rusqlite::params![start + seconds * 1000, kind, message, key],
+                |row| row.get::<_, i64>(0),
+            )
+        };
+        let complete = event(
+            3,
+            "workflow.progress",
+            "Workflow · Complete · repair round 0/10",
+            Some("complete"),
+        )?;
+        event(5, "workflow.delivery", "checkpointing", None)?;
+        tx.execute(
+            "INSERT INTO ai_sessions(project_id,task_id,role,provider,provider_scope,state,created_at_ms,last_used_at_ms)
+             SELECT project_id,task_id,'remediation','codex','fixture#supervisor-diagnosis','open',?1,?1 FROM attempts",
+            [start + 12_000],
+        )?;
+        let session = tx.last_insert_rowid();
+        let diagnosis = |ordinal: i64, seconds: i64, report: &str| {
+            tx.execute(
+                "INSERT INTO attempt_steps(attempt_id,project_id,task_id,revision,ordinal,role,state,
+                 session_id,provider,model,invocation,started_at_ms,finished_at_ms,report,workflow_phase,workflow_event_id)
+                 SELECT id,project_id,task_id,revision,?1,'remediation','succeeded',
+                 ?2,'codex','remediation','start',?3,?3+1000,?4,'complete',?5 FROM attempts",
+                rusqlite::params![ordinal, session, start + seconds * 1000, report, complete],
+            )
+        };
+        let reason = "Repair the release manifest";
+        let (diagnosis_at, duration, label) = if extend {
+            diagnosis(1, 12, "Retry the commit hook")?;
+            event(14, "recovery.tried", "Retry unchanged", None)?;
+            event(20, "attempt.paused", "Paused before the retry", None)?;
+            event(22, "attempt.resumed", "Resumed the same attempt", None)?;
+            event(35, "workflow.delivery", "checkpointing", None)?;
+            diagnosis(2, 49, reason)?;
+            (49, 42, "TWO TRIES")
+        } else {
+            diagnosis(1, 12, reason)?;
+            (12, 7, "ONE TRY")
+        };
+        event(
+            diagnosis_at + 2,
+            "workflow.progress",
+            &format!("Workflow · Complete · repair round 1/10\nWhy: {reason}"),
+            Some("complete"),
+        )?;
+        tx.execute(
+            "UPDATE attempt_progress SET repair_round=1,why=?1",
+            [reason],
+        )?;
+        event(
+            diagnosis_at + 3,
+            "attempt.paused",
+            "Paused before repair",
+            None,
+        )?;
+        tx.commit()?;
+        drop(db);
+
+        delivery_views(&f, "q\r", |t, mouse, _, _| {
+            let rail = t.screen("commit failed before repair", |s| s.contains("✗ Commit"))?;
+            let expected = format!("✗ Commit {duration:>2}s");
+            assert!(rail.contains(&expected), "expected {expected}\n{rail}");
+            support::record(&format!("{label} RAIL"), mouse, &rail);
+            press(t, mouse, "g Path", "g")?;
+            let path = t.screen("path shows the failed commit visit", |s| {
+                s.contains("Attempt workflow") && s.contains("✗ Commit · failed")
+            })?;
+            let expected = format!("✗ Commit · failed · {duration}s");
+            assert!(path.contains(&expected), "expected {expected}\n{path}");
+            assert_eq!(path.matches("✗ Commit · failed").count(), 1, "{path}");
+            support::record(&format!("{label} PATH"), mouse, &path);
+            press(t, mouse, "Close", "\x1b")?;
+            t.screen("path closed", |s| !s.contains("Attempt workflow"))?;
+            Ok(())
+        })?;
+    }
+    Ok(())
+}
+
+#[test]
 #[ignore = "Flaky: SQLite intermittently returns database is locked; see #667"]
 fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
     let f = Fixture::new()?;

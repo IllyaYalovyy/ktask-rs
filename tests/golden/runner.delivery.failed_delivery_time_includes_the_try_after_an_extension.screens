@@ -1,0 +1,236 @@
+@@ ONE TRY RAIL · 70x22 · keyboard+mouse
+ project : ‖ #1 Recover stale checkpoint intent
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Paused · <t> · attempt 1 of 3 · repair round 1 of 10                │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ○ Review        │
+│→ ○ Validate → ✗ Commit <t> → ‖ Repair <t> → – Push                 │
+│Why: Repair the release manifest                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Fixture handoff           ││Goal: Create result.txt containing ve…│
+│• Current task attempt      ││Proof: result.txt contains verified   │
+│  recorded                  ││Execution: codex/execution / none     │
+│• Task created              ││Review: codex/review / none           │
+│                            ││Validation: codex/validation / none   │
+│                            ││Remediation: codex/remediation / none │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ ONE TRY PATH · 70x22 · keyboard+mouse
+ project : ‖ #1 Recover stale checkpoint intent
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+╭ Attempt workflow ──────────────────────────────────────────────────╮
+│#1 Recover stale checkpoint intent                                  │
+│                                                                    │
+│Attempt 1 · Paused                                                  │
+│Current · Repair · waiting                                          │
+│✓ Setup · passed · <t>                                              │
+│✗ Commit · failed · <t>                                             │
+│✓ Repair · passed · <t>                                             │
+│↶ Commit → Repair · Repair the release manifest                     │
+│                                                                    │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╰────────────────────────────╯╰──────────────────────────────────────╯
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ ONE TRY RAIL · 120x35 · keyboard+mouse
+ project : ‖ #1 Recover stale checkpoint intent
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Paused · <t> · attempt 1 of 3 · repair round 1 of 10                                                                  │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ✗ Commit <t> → ‖ Repair <t> → – Push      │
+│Why: Repair the release manifest                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Fixture handoff                                         ││Goal: Create result.txt containing verified               │
+│• Current task attempt recorded                           ││Proof: result.txt contains verified                       │
+│• Task created                                            ││Execution: codex/execution / none                         │
+│                                                          ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ ONE TRY PATH · 120x35 · keyboard+mouse
+ project : ‖ #1 Recover stale checkpoint intent
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Paused · <t> · attempt 1 of 3 · repair round 1 of 10                                                                  │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ✗ Commit <t> → ‖ Repair <t> → – Push      │
+│Why: Repair the release manifest                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Fixture handoff                                         ││Goal: Create result.txt containing verified               │
+│• Current task attempt recorded                           ││Proof: result.txt contains verified                       │
+│• Task created      ╭ Attempt workflow ──────────────────────────────────────────────────────────╮                    │
+│                    │#1 Recover stale checkpoint intent                                          │                    │
+│                    │                                                                            │                    │
+│                    │Attempt 1 · Paused                                                          │                    │
+│                    │Current · Repair · waiting                                                  │                    │
+│                    │✓ Setup · passed · <t>                                                      │                    │
+│                    │✗ Commit · failed · <t>                                                     │                    │
+│                    │✓ Repair · passed · <t>                                                     │                    │
+│                    │↶ Commit → Repair · Repair the release manifest                             │                    │
+│                    │                                                                            │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
+│                    │[Copy] [Close] [Up] [Down]                                                  │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TWO TRIES RAIL · 70x22 · keyboard+mouse
+ project : ‖ #1 Recover stale checkpoint intent
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Paused · <t> · attempt 1 of 3 · repair round 1 of 10                │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ○ Review        │
+│→ ○ Validate → ✗ Commit <t> → ‖ Repair <t> → – Push                 │
+│Why: Repair the release manifest                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Resumed the same attempt  ││Goal: Create result.txt containing ve…│
+│• Retry unchanged           ││Proof: result.txt contains verified   │
+│• Fixture handoff           ││Execution: codex/execution / none     │
+│• Current task attempt      ││Review: codex/review / none           │
+│  recorded                  ││Validation: codex/validation / none   │
+│• Task created              ││Remediation: codex/remediation / none │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TWO TRIES PATH · 70x22 · keyboard+mouse
+ project : ‖ #1 Recover stale checkpoint intent
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+╭ Attempt workflow ──────────────────────────────────────────────────╮
+│#1 Recover stale checkpoint intent                                  │
+│                                                                    │
+│Attempt 1 · Paused                                                  │
+│Current · Repair · waiting                                          │
+│✓ Setup · passed · <t>                                              │
+│✗ Commit · failed · <t>                                             │
+│✓ Repair · passed · <t>                                             │
+│✓ Repair · passed · <t>                                             │
+│↶ Commit → Repair · Repair the release manifest                     │
+│                                                                    │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TWO TRIES RAIL · 120x35 · keyboard+mouse
+ project : ‖ #1 Recover stale checkpoint intent
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Paused · <t> · attempt 1 of 3 · repair round 1 of 10                                                                  │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ✗ Commit <t> → ‖ Repair <t> → – Push      │
+│Why: Repair the release manifest                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Resumed the same attempt                                ││Goal: Create result.txt containing verified               │
+│• Retry unchanged                                         ││Proof: result.txt contains verified                       │
+│• Fixture handoff                                         ││Execution: codex/execution / none                         │
+│• Current task attempt recorded                           ││Review: codex/review / none                               │
+│• Task created                                            ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TWO TRIES PATH · 120x35 · keyboard+mouse
+ project : ‖ #1 Recover stale checkpoint intent
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Paused · <t> · attempt 1 of 3 · repair round 1 of 10                                                                  │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ✗ Commit <t> → ‖ Repair <t> → – Push      │
+│Why: Repair the release manifest                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Resumed the same attempt                                ││Goal: Create result.txt containing verified               │
+│• Retry unchanged   ╭ Attempt workflow ──────────────────────────────────────────────────────────╮                    │
+│• Fixture handoff   │#1 Recover stale checkpoint intent                                          │                    │
+│• Current task attem│                                                                            │                    │
+│• Task created      │Attempt 1 · Paused                                                          │                    │
+│                    │Current · Repair · waiting                                                  │                    │
+│                    │✓ Setup · passed · <t>                                                      │                    │
+│                    │✗ Commit · failed · <t>                                                     │                    │
+│                    │✓ Repair · passed · <t>                                                     │                    │
+│                    │✓ Repair · passed · <t>                                                     │                    │
+│                    │↶ Commit → Repair · Repair the release manifest                             │                    │
+│                    │                                                                            │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
+│                    │[Copy] [Close] [Up] [Down]                                                  │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
