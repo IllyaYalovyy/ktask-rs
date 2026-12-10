@@ -577,16 +577,17 @@ fn run_inner(
         super::brief::refresh(service, paths, task.id, |_| {
             Ok(!stop.load(Ordering::Relaxed))
         });
-        let between_tasks = match &result {
-            Ok(Then::Continue) => service.current_id().is_ok_and(|id| id != Some(task.id)),
-            Ok(Then::Repair) => false,
-            Ok(Then::Return(_)) | Err(_) => true,
+        let next = result?;
+        let between_tasks = match next {
+            Then::Continue => service.current_id().is_ok_and(|id| id != Some(task.id)),
+            Then::Repair => false,
+            Then::Return(_) => true,
         };
         if between_tasks {
             // A reply that arrived while this task ran, or that the planner could not act on.
             act_on_replies(service, paths, stop);
         }
-        match result? {
+        match next {
             Then::Continue => {}
             Then::Repair => repairing = true,
             Then::Return(message) => return Ok(completion_stop(service)?.unwrap_or(message)),

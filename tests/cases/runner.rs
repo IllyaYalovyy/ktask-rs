@@ -12662,14 +12662,26 @@ fn permission_style_questions_are_nudged_away_without_asking_the_owner() -> Resu
     Ok(())
 }
 #[test]
-fn reviewer_that_keeps_asking_stops_the_task_without_a_question_or_budget() -> Result {
+fn infrastructure_stop_reports_before_retrying_an_unrelated_owner_reply() -> Result {
     let f = Fixture::new()?;
+    f.provider("question")?;
+    f.add("Needs an owner answer")?;
+    f.ok(&["run"])?;
+    let question = f.question(1)?;
+    let fail_planner = f.scratch.path().join("fail-planner");
+    fs::write(&fail_planner, "")?;
+    assert_eq!(f.reply(1, "Use the existing result")?["ready"], false);
+    fs::remove_file(fail_planner)?;
+    let invocations = f.scratch.path().join("provider-invocations");
+    fs::remove_file(&invocations)?;
+
     f.provider("review-asks")?;
     f.add("Review me")?;
     let output = f.process().arg("run").output()?;
     assert!(!output.status.success());
-    f.state("failed")?;
-    let shown = f.ok(&["show", "1"])?;
+    assert_eq!(f.question(1)?, question);
+    let shown = f.ok(&["show", "2"])?;
+    assert_eq!(shown["status"], "failed");
     assert_eq!(shown["attempts_used"], 0);
     // Each attempt is repaired automatically (judge, then a repair worker) until the
     // reviewer has failed three attempts in a row.
@@ -12683,13 +12695,16 @@ fn reviewer_that_keeps_asking_stops_the_task_without_a_question_or_budget() -> R
     }
     let reviews = "review\n".repeat(6);
     assert_eq!(
-        fs::read_to_string(f.scratch.path().join("provider-invocations"))?,
+        fs::read_to_string(invocations)?,
         format!(
             "execution\n{reviews}remediation\nexecution\n{reviews}remediation\nexecution\n{reviews}remediation\n"
         )
     );
     let stopped = String::from_utf8_lossy(&output.stderr);
-    assert!(stopped.contains("failed 3 attempts in a row"), "{stopped}");
+    assert!(
+        stopped.contains("Task #2 stopped") && stopped.contains("failed 3 attempts in a row"),
+        "{stopped}"
+    );
     let handoff: String = f.db()?.connection().query_row(
         "SELECT observer_handoff FROM attempts ORDER BY id DESC LIMIT 1",
         [],
@@ -12697,12 +12712,27 @@ fn reviewer_that_keeps_asking_stops_the_task_without_a_question_or_budget() -> R
     )?;
     assert_eq!(handoff, "retained", "the infrastructure stop is definitive");
     assert_eq!(
-        f.db()?
-            .connection()
-            .query_row("SELECT count(*) FROM escalations", [], |r| r
-                .get::<_, i64>(0))?,
+        f.db()?.connection().query_row(
+            "SELECT count(*) FROM escalations WHERE task_id=2",
+            [],
+            |r| r.get::<_, i64>(0),
+        )?,
         0
     );
+    let (state, reason): (String, String) = f.db()?.connection().query_row(
+        "SELECT state, reason FROM execution_sessions WHERE project_id=1",
+        [],
+        |row| Ok((row.get(0)?, row.get(1)?)),
+    )?;
+    assert_eq!(state, "waiting");
+    assert!(reason.contains("Task #2 stopped"), "{reason}");
+
+    f.provider("normal")?;
+    f.ok(&["run"])?;
+    f.assert_revised_from_reply(1)?;
+    for id in ["1", "2"] {
+        assert_eq!(f.ok(&["show", id])?["state"], "done");
+    }
     f.no_scratch()?;
     Ok(())
 }
