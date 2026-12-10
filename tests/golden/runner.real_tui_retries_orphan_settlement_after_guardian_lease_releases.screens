@@ -53,17 +53,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → – Push                                    │
 │Why: The runner exited before the attempt finished                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Current task attempt recorded  ││Goal: Create result.txt containi…│
-│• Task created                   ││Proof: result.txt contains verif…│
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Current task attempt      ││Goal: Create result.txt containing ve…│
+│  recorded                  ││Proof: result.txt contains verified   │
+│• Task created              ││Execution: codex/execution / none     │
+│                            ││Review: codex/review / none           │
+│                            ││Validation: codex/validation / none   │
+│                            ││Remediation: codex/remediation / none │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -144,10 +144,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Current task attempt recorded                      ││Goal: Create result.txt containing verified          │
 │• Task created                                       ││Proof: result.txt contains verified                  │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
+│                                                     ││Execution: codex/execution / none                    │
+│                                                     ││Review: codex/review / none                          │
+│                                                     ││Validation: codex/validation / none                  │
+│                                                     ││Remediation: codex/remediation / none                │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -175,17 +175,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → – Push                                    │
 │Why: The runner exited before the attempt finished                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• The supervisor stopped         ││Goal: Create result.txt containi…│
-│  unexpectedly; Resume continues…││Proof: result.txt contains verif…│
-│• Current task attempt recorded  ││                                 │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• The supervisor stopped    ││Goal: Create result.txt containing ve…│
+│  unexpectedly; Resume…     ││Proof: result.txt contains verified   │
+│• Current task attempt      ││Execution: codex/execution / none     │
+│  recorded                  ││Review: codex/review / none           │
+│• Task created              ││Validation: codex/validation / none   │
+│                            ││Remediation: codex/remediation / none │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Resume] [p Pause] [s Stop] [o Log] [D Mark done] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -200,10 +200,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• The supervisor stopped unexpectedly; Resume        ││Goal: Create result.txt containing verified          │
 │  continues this attempt                             ││Proof: result.txt contains verified                  │
-│• Current task attempt recorded                      ││                                                     │
-│• Task created                                       ││                                                     │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
+│• Current task attempt recorded                      ││Execution: codex/execution / none                    │
+│• Task created                                       ││Review: codex/review / none                          │
+│                                                     ││Validation: codex/validation / none                  │
+│                                                     ││Remediation: codex/remediation / none                │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │

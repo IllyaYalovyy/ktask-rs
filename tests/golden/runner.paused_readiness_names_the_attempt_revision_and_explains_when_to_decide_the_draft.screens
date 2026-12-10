@@ -53,17 +53,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → – Push                                    │
 │Why: Pending revision 4 can be decided after this attempt stops     │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• command conflict: Revision 4   ││Goal: Ready for the next attempt │
-│  needs approval. Stop to decide…││Proof: result.txt contains verif…│
-│• revision 4 saved               ││                                 │
-│• revision 3 saved               ││                                 │
-│• Supervisor yielded this        ││                                 │
-│  attempt for resume             ││                                 │
-│• Pause requested; stopping      ││                                 │
-│  worker                         ││                                 │
-│• Existing attempt resumed       ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• command conflict:         ││Goal: Ready for the next attempt      │
+│  Revision 4 needs…         ││Proof: result.txt contains verified   │
+│• revision 4 saved          ││Execution: codex/execution / none     │
+│• revision 3 saved          ││Review: codex/review / none           │
+│• Supervisor yielded this   ││Validation: codex/validation / none   │
+│  attempt for resume        ││Remediation: codex/remediation / none │
+│• Pause requested; stopping ││                                      │
+│  worker                    ││                                      │
+│• Existing attempt resumed  ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 command conflict: Revision 4 needs approval. Stop to decide it first.
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -85,8 +85,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│• Existing attempt resumed       ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+│• Existing attempt resumed  ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 command conflict: Revision 4 needs approval. Stop to decide it first.
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -99,17 +99,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → – Push                                    │
 │Why: Pending revision 4 · Paused with a newer proposal              │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Back to Pending; the next Run  ││Goal: New proposed revision      │
-│  starts fresh                   ││Proof: result.txt contains verif…│
-│• Stopped by owner               ││                                 │
-│• Uncommitted changes saved as   ││                                 │
-│  git stash "ktask: task #1…     ││                                 │
-│• command conflict: Revision 4   ││                                 │
-│  needs approval. Stop to decide…││                                 │
-│• revision 4 saved               ││                                 │
-│• revision 3 saved               ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Back to Pending; the next ││Goal: New proposed revision           │
+│  Run starts fresh          ││Proof: result.txt contains verified   │
+│• Stopped by owner          ││Execution: codex/execution / none     │
+│• Uncommitted changes saved ││Review: codex/review / none           │
+│  as git stash "ktask: task…││Validation: codex/validation / none   │
+│• command conflict:         ││Remediation: codex/remediation / none │
+│  Revision 4 needs…         ││                                      │
+│• revision 4 saved          ││                                      │
+│• revision 3 saved          ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [v Approve] [n Reject] [o Results] [D Mark done] [c Models] [F8 More]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 att…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -194,10 +194,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• command conflict: Revision 4 needs approval. Stop to    ││Goal: Ready for the next attempt                          │
 │  decide it first.                                        ││Proof: result.txt contains verified                       │
-│• revision 4 saved                                        ││                                                          │
-│• revision 3 saved                                        ││                                                          │
-│• Supervisor yielded this attempt for resume              ││                                                          │
-│• Pause requested; stopping worker                        ││                                                          │
+│• revision 4 saved                                        ││Execution: codex/execution / none                         │
+│• revision 3 saved                                        ││Review: codex/review / none                               │
+│• Supervisor yielded this attempt for resume              ││Validation: codex/validation / none                       │
+│• Pause requested; stopping worker                        ││Remediation: codex/remediation / none                     │
 │• Existing attempt resumed                                ││                                                          │
 │• revision 2 saved                                        ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
@@ -229,7 +229,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• command conflict: Revision 4 needs approval. Stop to    ││Goal: Ready for the next attempt                          │
 │  decide it first.                                        ││Proof: result.txt contains verified                       │
-│• revision 4 saved                                        ││                                                          │
+│• revision 4 saved                                        ││Execution: codex/execution / none                         │
 │• revision 3 saved  ╭ Stop #1 Paused with a newer proposal ──────────────────────────────────────╮                    │
 │• Supervisor yielded│The worker stops and this attempt ends. Its uncommitted changes are saved   │                    │
 │• Pause requested; s│as a git stash (git stash pop restores them).                               │                    │
@@ -264,10 +264,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh              ││Goal: New proposed revision                               │
 │• Stopped by owner                                        ││Proof: result.txt contains verified                       │
-│• Uncommitted changes saved as git stash "ktask: task #1  ││                                                          │
-│  attempt #1"                                             ││                                                          │
-│• command conflict: Revision 4 needs approval. Stop to    ││                                                          │
-│  decide it first.                                        ││                                                          │
+│• Uncommitted changes saved as git stash "ktask: task #1  ││Execution: codex/execution / none                         │
+│  attempt #1"                                             ││Review: codex/review / none                               │
+│• command conflict: Revision 4 needs approval. Stop to    ││Validation: codex/validation / none                       │
+│  decide it first.                                        ││Remediation: codex/remediation / none                     │
 │• revision 4 saved                                        ││                                                          │
 │• revision 3 saved                                        ││                                                          │
 │• Supervisor yielded this attempt for resume              ││                                                          │

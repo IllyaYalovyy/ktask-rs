@@ -53,17 +53,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ – Validate → – Commit → – Push                                    │
 │Why: This task is assigned to you                                   │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• #1 done · Marked done by owner ││Goal: Inspect the queue and mark…│
-│• Check failed · later tasks     ││Proof: A person confirms the int…│
-│  remain pending                 ││                                 │
-│• Current running · simulation   ││                                 │
-│  only                           ││                                 │
-│• Workspace #1: retained for     ││                                 │
-│  same-task retry/resume (mock)  ││                                 │
-│• #1 stopped · changes stashed   ││                                 │
-│  (mock) · Run starts it fresh   ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• #1 done · Marked done by  ││Goal: Inspect the queue and mark the …│
+│  owner                     ││Proof: A person confirms the interact…│
+│• Check failed · later      ││Execution: economy / medium           │
+│  tasks remain pending      ││Review: capable / high                │
+│• Current running ·         ││Validation: capable / high            │
+│  simulation only           ││Remediation: capable / high           │
+│• Workspace #1: retained    ││                                      │
+│  for same-task…            ││                                      │
+│• #1 stopped · changes      ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [D Mark done] [B Stop after] [x Cancel] [R Supersede] [F8 More]
 #1 done · Marked done by owner
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -76,17 +76,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → – Commit → – Push                                    │
 │#3 asks you: Which export format should be used?                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• #3 asks you a question · the   ││Goal: Make the requested change. │
-│  queue goes on                  ││Proof: Automated checks pass.    │
-│• Current running · simulation   ││                                 │
-│  only                           ││                                 │
-│• Workspace #3: owned scratch    ││                                 │
-│  cleaned (mock)                 ││                                 │
-│• Workspace #3: useful work      ││                                 │
-│  checkpointed (mock); existing… ││                                 │
-│• #2 done · Marked done by owner ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• #3 asks you a question ·  ││Goal: Make the requested change.      │
+│  the queue goes on         ││Proof: Automated checks pass.         │
+│• Current running ·         ││Execution: economy / medium           │
+│  simulation only           ││Review: capable / high                │
+│• Workspace #3: owned       ││Validation: capable / high            │
+│  scratch cleaned (mock)    ││Remediation: capable / high           │
+│• Workspace #3: useful work ││                                      │
+│  checkpointed (mock);…     ││                                      │
+│• #2 done · Marked done by  ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [w Reply] [o Log] [D Mark done] [B Stop after] [c Models] [F8 More]
 #3 asks you a question · the queue goes on
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -108,8 +108,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Save] [Cancel] [Up] [Down]                                  │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│• #2 done · Marked done by owner ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+│• #2 done · Marked done by  ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [w Reply] [o Log] [D Mark done] [B Stop after] [c Models] [F8 More]
 Sent 19 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

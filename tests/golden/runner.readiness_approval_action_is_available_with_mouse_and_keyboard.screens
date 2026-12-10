@@ -45,10 +45,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• revision 1 approved by human: owner                     ││Goal: Create result.txt                                   │
 │• Task created                                            ││Proof: result.txt contains verified                       │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│                                                          ││Execution: codex/execution / none                         │
+│                                                          ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

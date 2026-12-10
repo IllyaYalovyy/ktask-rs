@@ -9,15 +9,15 @@
 │concurrency · Concurrent retries overwrite data. security · Expired │
 │invites still work.                                                 │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Entered Review                 ││Goal: Create result.txt containi…│
-│• Entered Verify                 ││Proof: result.txt contains verif…│
-│• Entered Implement              ││                                 │
-│• Current task attempt recorded  ││                                 │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Entered Review            ││Goal: Create result.txt containing ve…│
+│• Entered Verify            ││Proof: result.txt contains verified   │
+│• Entered Implement         ││Execution: codex/execution / none     │
+│• Current task attempt      ││Review: codex/review / none           │
+│  recorded                  ││Validation: codex/validation / none   │
+│• Task created              ││Remediation: codex/remediation / none │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -33,10 +33,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Entered Review                                                    ││Goal: Create result.txt containing verified                         │
 │• Entered Verify                                                    ││Proof: result.txt contains verified                                 │
-│• Entered Implement                                                 ││                                                                    │
-│• Current task attempt recorded                                     ││                                                                    │
-│• Task created                                                      ││                                                                    │
-│                                                                    ││                                                                    │
+│• Entered Implement                                                 ││Execution: codex/execution / none                                   │
+│• Current task attempt recorded                                     ││Review: codex/review / none                                         │
+│• Task created                                                      ││Validation: codex/validation / none                                 │
+│                                                                    ││Remediation: codex/remediation / none                               │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -73,15 +73,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │concurrency · Concurrent retries overwrite data. security · Expired │
 │invites still work.                                                 │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Existing attempt resumed       ││Goal: Create result.txt containi…│
-│• Supervisor yielded this        ││Proof: result.txt contains verif…│
-│  attempt for resume             ││                                 │
-│• Paused; useful work and        ││                                 │
-│  session retained               ││                                 │
-│• Pause requested; stopping      ││                                 │
-│  worker                         ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Existing attempt resumed  ││Goal: Create result.txt containing ve…│
+│• Supervisor yielded this   ││Proof: result.txt contains verified   │
+│  attempt for resume        ││Execution: codex/execution / none     │
+│• Paused; useful work and   ││Review: codex/review / none           │
+│  session retained          ││Validation: codex/validation / none   │
+│• Pause requested; stopping ││Remediation: codex/remediation / none │
+│  worker                    ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -97,10 +97,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Existing attempt resumed                                          ││Goal: Create result.txt containing verified                         │
 │• Supervisor yielded this attempt for resume                        ││Proof: result.txt contains verified                                 │
-│• Paused; useful work and session retained                          ││                                                                    │
-│• Pause requested; stopping worker                                  ││                                                                    │
-│• Entered Review                                                    ││                                                                    │
-│• Entered Verify                                                    ││                                                                    │
+│• Paused; useful work and session retained                          ││Execution: codex/execution / none                                   │
+│• Pause requested; stopping worker                                  ││Review: codex/review / none                                         │
+│• Entered Review                                                    ││Validation: codex/validation / none                                 │
+│• Entered Verify                                                    ││Remediation: codex/remediation / none                               │
 │• Entered Implement                                                 ││                                                                    │
 │• Current task attempt recorded                                     ││                                                                    │
 │• Task created                                                      ││                                                                    │

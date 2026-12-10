@@ -53,10 +53,32 @@ impl Kind {
 }
 
 pub const ROLES: [&str; 4] = ["Execution", "Review", "Validation", "Remediation"];
+/// The name a role without a configured model shows.
+pub const UNCONFIGURED: &str = "unconfigured";
 #[derive(Clone)]
 pub struct Model {
     pub name: String,
     pub effort: Option<String>,
+}
+impl Model {
+    /// A role with no model: it cannot run until one is configured.
+    pub fn unconfigured() -> Self {
+        Self {
+            name: UNCONFIGURED.into(),
+            effort: None,
+        }
+    }
+    pub fn configured(&self) -> bool {
+        self.name != UNCONFIGURED
+    }
+    /// [`role_model`]'s line for this model in `role`.
+    pub fn role_line(&self, role: &str) -> String {
+        role_model(
+            role,
+            self.configured()
+                .then_some((self.name.as_str(), self.effort.as_deref())),
+        )
+    }
 }
 #[derive(Clone)]
 pub struct Settings {

@@ -8,16 +8,16 @@
 │#1 asks you: Run git config user.name NAME && git config user.email │
 │EMAIL.                                                              │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• remediator codex/remediation   ││Goal: Create result.txt containi…│
-│  asks: Run git config user.name…││Proof: result.txt contains verif…│
-│• Asked the owner: Run git       ││                                 │
-│  config user.name NAME && git…  ││                                 │
-│• registered_tool Project        ││                                 │
-│  execution setup: Project…      ││                                 │
-│• Current task attempt recorded  ││                                 │
-│• Task created                   ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• remediator                ││Goal: Create result.txt containing ve…│
+│  codex/remediation asks:…  ││Proof: result.txt contains verified   │
+│• Asked the owner: Run git  ││Execution: codex/execution / none     │
+│  config user.name NAME &&… ││Review: codex/review / none           │
+│• registered_tool Project   ││Validation: codex/validation / none   │
+│  execution setup: Project… ││Remediation: codex/remediation / none │
+│• Current task attempt      ││                                      │
+│  recorded                  ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -32,10 +32,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• remediator codex/remediation asks: Run git config       ││Goal: Create result.txt containing verified               │
 │  user.name NAME && git config user.email EMAIL.          ││Proof: result.txt contains verified                       │
-│• Asked the owner: Run git config user.name NAME && git   ││                                                          │
-│  config user.email EMAIL.                                ││                                                          │
-│• registered_tool Project execution setup: Project        ││                                                          │
-│  execution setup. Git commit identity is missing.…       ││                                                          │
+│• Asked the owner: Run git config user.name NAME && git   ││Execution: codex/execution / none                         │
+│  config user.email EMAIL.                                ││Review: codex/review / none                               │
+│• registered_tool Project execution setup: Project        ││Validation: codex/validation / none                       │
+│  execution setup. Git commit identity is missing.…       ││Remediation: codex/remediation / none                     │
 │• Current task attempt recorded                           ││                                                          │
 │• Task created                                            ││                                                          │
 │                                                          ││                                                          │

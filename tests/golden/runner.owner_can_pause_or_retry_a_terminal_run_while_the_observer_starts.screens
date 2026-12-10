@@ -9,10 +9,10 @@
 ╭ Activity ───────────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• Task created                                     ││Goal: Create result.txt containing verified       │
 │                                                   ││Proof: result.txt contains verified               │
-│                                                   ││                                                  │
-│                                                   ││                                                  │
-│                                                   ││                                                  │
-│                                                   ││                                                  │
+│                                                   ││Execution: codex/execution / none                 │
+│                                                   ││Review: codex/review / none                       │
+│                                                   ││Validation: codex/validation / none               │
+│                                                   ││Remediation: codex/remediation / none             │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
@@ -43,10 +43,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ───────────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• Task created                                     ││Goal: Create result.txt containing verified       │
 │                                                   ││Proof: result.txt contains verified               │
-│                                                   ││                                                  │
-│                                                   ││                                                  │
-│                                                   ││                                                  │
-│                                                   ││                                                  │
+│                                                   ││Execution: codex/execution / none                 │
+│                                                   ││Review: codex/review / none                       │
+│                                                   ││Validation: codex/validation / none               │
+│                                                   ││Remediation: codex/remediation / none             │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
@@ -108,10 +108,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Task created                                            ││Goal: Create result.txt containing verified               │
 │                                                          ││Proof: result.txt contains verified                       │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│                                                          ││Execution: codex/execution / none                         │
+│                                                          ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -152,10 +152,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Task created                                            ││Goal: Create result.txt containing verified               │
 │                                                          ││Proof: result.txt contains verified                       │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│                                                          ││Execution: codex/execution / none                         │
+│                                                          ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -236,10 +236,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ───────────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• Pause requested; no later task will start        ││Goal: Create result.txt containing verified       │
 │• Task created                                     ││Proof: result.txt contains verified               │
-│                                                   ││                                                  │
-│                                                   ││                                                  │
-│                                                   ││                                                  │
-│                                                   ││                                                  │
+│                                                   ││Execution: codex/execution / none                 │
+│                                                   ││Review: codex/review / none                       │
+│                                                   ││Validation: codex/validation / none               │
+│                                                   ││Remediation: codex/remediation / none             │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
@@ -269,10 +269,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Pause requested; no later task will start               ││Goal: Create result.txt containing verified               │
 │• Task created                                            ││Proof: result.txt contains verified                       │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│                                                          ││Execution: codex/execution / none                         │
+│                                                          ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

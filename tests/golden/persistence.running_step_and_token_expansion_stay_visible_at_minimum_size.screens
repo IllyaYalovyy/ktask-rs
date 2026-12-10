@@ -7,17 +7,17 @@
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: The runner exited before the attempt finished                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Current task attempt recorded  ││Goal: Persist a real task        │
-│• Task created                   ││Proof: Survives restart          │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Current task attempt      ││Goal: Persist a real task             │
+│  recorded                  ││Proof: Survives restart               │
+│• Task created              ││Execution: codex/fixture-model / none │
+│                            ││Review: claude/opus / high            │
+│                            ││Validation: claude/sonnet / high      │
+│                            ││Remediation: claude/fable / high      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

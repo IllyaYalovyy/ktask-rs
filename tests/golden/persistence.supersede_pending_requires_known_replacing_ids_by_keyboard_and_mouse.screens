@@ -9,7 +9,7 @@
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Task created                                            ││Goal: Persist a real task                                 │
 │                                                          ││Proof: Survives restart                                   │
-│                                                          ││                                                          │
+│                                                          ││Execution: unconfigured                                   │
 │                    ╭ Supersede #1 Replaced work ────────────────────────────────────────────────╮                    │
 │                    │Name the tasks that replace this one. It moves to History as superseded.    │                    │
 │                    │                                                                            │                    │
@@ -44,7 +44,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Task created                                            ││Goal: Persist a real task                                 │
 │                                                          ││Proof: Survives restart                                   │
-│                                                          ││                                                          │
+│                                                          ││Execution: unconfigured                                   │
 │                    ╭ Supersede #1 Replaced work ────────────────────────────────────────────────╮                    │
 │                    │Name the tasks that replace this one. It moves to History as superseded.    │                    │
 │                    │                                                                            │                    │
@@ -79,7 +79,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Task created                                            ││Goal: Persist a real task                                 │
 │                                                          ││Proof: Survives restart                                   │
-│                                                          ││                                                          │
+│                                                          ││Execution: unconfigured                                   │
 │                    ╭ Supersede #1 Replaced work ────────────────────────────────────────────────╮                    │
 │                    │Name the tasks that replace this one. It moves to History as superseded.    │                    │
 │                    │                                                                            │                    │

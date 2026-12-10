@@ -7,17 +7,17 @@
 │→ ○ Validate → ○ Commit → – Push                                    │
 │Why: Pending revision 1                                             │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Task created                   ││Goal: Confirm direction          │
-│                                 ││Proof: Direction confirmed       │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Task created              ││Goal: Confirm direction               │
+│                            ││Proof: Direction confirmed            │
+│                            ││Execution: codex/execution / none     │
+│                            ││Review: codex/review / none           │
+│                            ││Validation: codex/validation / none   │
+│                            ││Remediation: codex/remediation / none │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [v Approve] [n Reject] [p Pause] [D Mark done] [c Models] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -53,17 +53,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ – Validate → – Commit → – Push                                    │
 │Why: This task is assigned to you                                   │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Task created                   ││Goal: Confirm direction          │
-│                                 ││Proof: Direction confirmed       │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Task created              ││Goal: Confirm direction               │
+│                            ││Proof: Direction confirmed            │
+│                            ││Execution: codex/execution / none     │
+│                            ││Review: codex/review / none           │
+│                            ││Validation: codex/validation / none   │
+│                            ││Remediation: codex/remediation / none │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [D Mark done] [B Stop after] [x Cancel] [c Models] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -85,8 +85,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Apply] [Cancel] [Up] [Down]                                 │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [D Mark done] [B Stop after] [x Cancel] [c Models] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

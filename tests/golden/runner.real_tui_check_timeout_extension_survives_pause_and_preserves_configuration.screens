@@ -8,10 +8,10 @@
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
 │• Pause requested; stopping worker                        ││Proof: result.txt contains verified                       │
-│• Current task attempt recorded                           ││                                                          │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│• Current task attempt recorded                           ││Execution: codex/execution / none                         │
+│• Task created                                            ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -78,10 +78,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
 │• Pause requested; stopping worker                        ││Proof: result.txt contains verified                       │
-│• Entered Implement                                       ││                                                          │
-│• Current task attempt recorded                           ││                                                          │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
+│• Entered Implement                                       ││Execution: codex/execution / none                         │
+│• Current task attempt recorded                           ││Review: codex/review / none                               │
+│• Task created                                            ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

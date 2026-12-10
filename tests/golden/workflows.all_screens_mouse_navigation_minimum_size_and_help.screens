@@ -9,10 +9,10 @@
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Check failed                                            ││Goal: Include every task on the final queue page.         │
 │• Execution stopped                                       ││Proof: All 240 tasks are reachable.                       │
-│• Stopped for a decision                                  ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│• Stopped for a decision                                  ││Execution: economy / medium                               │
+│                                                          ││Review: capable / high                                    │
+│                                                          ││Validation: capable / high                                │
+│                                                          ││Remediation: capable / high                               │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -185,17 +185,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → – Commit → – Push                                    │
 │Why: Failed: final row omitted                                      │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Check failed                   ││Goal: Include every task on the …│
-│• Execution stopped              ││Proof: All 240 tasks are reachab…│
-│• Stopped for a decision         ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Check failed              ││Goal: Include every task on the final…│
+│• Execution stopped         ││Proof: All 240 tasks are reachable.   │
+│• Stopped for a decision    ││Execution: economy / medium           │
+│                            ││Review: capable / high                │
+│                            ││Validation: capable / high            │
+│                            ││Remediation: capable / high           │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Retry] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 Mock workspace · changes last only for this session
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

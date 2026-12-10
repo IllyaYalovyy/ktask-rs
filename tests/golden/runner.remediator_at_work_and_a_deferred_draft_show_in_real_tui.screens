@@ -10,10 +10,10 @@
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Entered Verify                                ││Goal: Create result.txt containing verified     │
 │• Entered Verify                                ││Proof: result.txt contains verified             │
-│• Entered Verify                                ││                                                │
-│• Entered Verify                                ││                                                │
-│• Entered Verify                                ││                                                │
-│• Entered Verify                                ││                                                │
+│• Entered Verify                                ││Execution: codex/execution / none               │
+│• Entered Verify                                ││Review: codex/review / none                     │
+│• Entered Verify                                ││Validation: codex/validation / none             │
+│• Entered Verify                                ││Remediation: codex/remediation / none           │
 │• Entered Verify                                ││                                                │
 │• Entered Verify                                ││                                                │
 │• Entered Verify                                ││                                                │
@@ -41,10 +41,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Entered Verify                                ││Goal: Create result.txt containing verified     │
 │• Entered Verify                                ││Proof: result.txt contains verified             │
-│• Entered Verify                                ││                                                │
-│• Entered Verify                                ││                                                │
-│• Entered Verify                                ││                                                │
-│• Entered Verify                                ││                                                │
+│• Entered Verify                                ││Execution: codex/execution / none               │
+│• Entered Verify                                ││Review: codex/review / none                     │
+│• Entered Verify                                ││Validation: codex/validation / none             │
+│• Entered Verify                                ││Remediation: codex/remediation / none           │
 │• Entered Verify                                ││                                                │
 │• Entered Verify                                ││                                                │
 │• Entered Verify                                ││                                                │

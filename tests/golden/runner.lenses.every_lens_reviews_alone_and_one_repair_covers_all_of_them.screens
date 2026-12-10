@@ -7,17 +7,17 @@
 │→ ✗ Review <t> → ✗ Validate <t> → ▶ Repair <t> → ○ Commit → – Push  │
 │Validate failed. Repair summary unavailable. See the log.           │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Direction · round 0 ·          ││Goal: Create result.txt containi…│
-│  improving: The work is closer… ││Proof: result.txt contains verif…│
-│• Entered Validate               ││                                 │
-│• Entered Review                 ││                                 │
-│• Entered Verify                 ││                                 │
-│• Entered Implement              ││                                 │
-│• Current task attempt recorded  ││                                 │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Direction · round 0 ·     ││Goal: Create result.txt containing ve…│
+│  improving: The work is…   ││Proof: result.txt contains verified   │
+│• Entered Validate          ││Execution: codex/execution / none     │
+│• Entered Review            ││Review: codex/review / none           │
+│• Entered Verify            ││Validation: codex/validation / none   │
+│• Entered Implement         ││Remediation: codex/remediation / none │
+│• Current task attempt      ││                                      │
+│  recorded                  ││                                      │
+│• Task created              ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -33,10 +33,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Direction · round 0 · improving: The work is closer to  ││Goal: Create result.txt containing verified               │
 │  done.                                                   ││Proof: result.txt contains verified                       │
-│• Entered Validate                                        ││                                                          │
-│• Entered Review                                          ││                                                          │
-│• Entered Verify                                          ││                                                          │
-│• Entered Implement                                       ││                                                          │
+│• Entered Validate                                        ││Execution: codex/execution / none                         │
+│• Entered Review                                          ││Review: codex/review / none                               │
+│• Entered Verify                                          ││Validation: codex/validation / none                       │
+│• Entered Implement                                       ││Remediation: codex/remediation / none                     │
 │• Current task attempt recorded                           ││                                                          │
 │• Task created                                            ││                                                          │
 │                                                          ││                                                          │

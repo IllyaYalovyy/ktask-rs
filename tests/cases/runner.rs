@@ -11019,8 +11019,10 @@ fn worker_workflow_markers_cannot_change_supervisor_phase_or_model() -> Result {
             .screen("real check phase despite forged worker markers", |screen| {
                 screen.contains("│Running") && screen.contains("▶ Verify")
             })?;
+        // The Task brief names the pinned executor; the Workflow panel must not claim it runs.
+        let panel = workflow.split("╭ Activity").next().unwrap_or_default();
         assert!(
-            !workflow.contains("Why: fabricated") && !workflow.contains("codex/execution"),
+            !panel.contains("Why: fabricated") && !panel.contains("codex/execution"),
             "{workflow}"
         );
         terminal.send("o")?;
@@ -14509,7 +14511,8 @@ fn real_tui_queue_runs_current_with_keyboard_and_mouse_with_or_without_stop() ->
                 press(&mut t, mouse, "1 Current", "1")?;
                 let outcome = t.screen("Current shows the run outcome", |s| {
                     if marked {
-                        s.contains("Stopped after task #2 completed")
+                        // Activity wraps the receipt at 70 columns after "#2".
+                        s.contains("Stopped after task #2")
                     } else {
                         crate::support::finished(s) && s.contains("Queue complete.")
                     }

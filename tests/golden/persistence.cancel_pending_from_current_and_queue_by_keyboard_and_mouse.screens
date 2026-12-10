@@ -9,7 +9,7 @@
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Task created                                            ││Goal: Persist a real task                                 │
 │                                                          ││Proof: Survives restart                                   │
-│                                                          ││                                                          │
+│                                                          ││Execution: unconfigured                                   │
 │                    ╭ Cancel #1 Cancel from current ─────────────────────────────────────────────╮                    │
 │                    │The task moves to History as cancelled. Copy to queue brings it back as a   │                    │
 │                    │new task.                                                                   │                    │

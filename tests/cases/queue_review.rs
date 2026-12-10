@@ -1453,7 +1453,8 @@ fn queue_review_pty_shows_background_review_and_its_outcome() -> Result {
             terminal.screen("details closed", |s| !s.contains("[Close]"))?;
             press(&mut terminal, mouse, "1 Current", "1")?;
             let activity = terminal.screen("approval in Activity", |s| {
-                s.contains("Activity") && s.contains("Approved by AI")
+                // Activity wraps the event at 70 columns: "Approved by" / "AI planner".
+                s.contains("Activity") && s.contains("Approved by") && s.contains("AI planner")
             })?;
             support::record("ACTIVITY PLANNER APPROVAL", mouse, &activity);
             terminal.send("q")?;
@@ -1511,7 +1512,9 @@ fn queue_review_pty_shows_a_ready_task_returned_to_draft_with_its_question() -> 
             press(&mut terminal, mouse, "1 Current", "1")?;
             let activity = terminal.screen("return in Activity", |s| {
                 s.contains("Activity")
-                    && s.contains("Returned to draft")
+                    // Activity wraps the event at 70 columns: "Returned to" / "draft by …".
+                    && s.contains("Returned to")
+                    && s.contains("draft by AI planner")
                     && s.contains("Queue review complete")
             })?;
             support::record("ACTIVITY PLANNER RETURN", mouse, &activity);

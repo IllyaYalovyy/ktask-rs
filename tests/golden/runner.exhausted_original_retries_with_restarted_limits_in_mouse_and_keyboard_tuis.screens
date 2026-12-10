@@ -11,10 +11,10 @@
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Direction · round 10 · improving: The work is ││Goal: Create result.txt containing verified     │
 │  closer to done.                               ││Proof: result.txt contains verified             │
-│• Entered Validate                              ││                                                │
-│• Entered Review                                ││                                                │
-│• Entered Verify                                ││                                                │
-│• Direction · round 9 · improving: The work is  ││                                                │
+│• Entered Validate                              ││Execution: codex/execution / none               │
+│• Entered Review                                ││Review: codex/review / none                     │
+│• Entered Verify                                ││Validation: codex/validation / none             │
+│• Direction · round 9 · improving: The work is  ││Remediation: codex/remediation / none           │
 │  closer to done.                               ││                                                │
 │• Entered Validate                              ││                                                │
 │• Entered Review                                ││                                                │

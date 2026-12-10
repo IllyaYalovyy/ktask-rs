@@ -8,10 +8,10 @@
 ╭ Activity ───────────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• Follow-up #4 filed                               ││Goal: Create result.txt containing verified       │
 │• Follow-up #3 filed                               ││Proof: result.txt contains verified               │
-│• Current task attempt recorded                    ││                                                  │
-│• Task created                                     ││                                                  │
-│                                                   ││                                                  │
-│                                                   ││                                                  │
+│• Current task attempt recorded                    ││Execution: codex/execution / none                 │
+│• Task created                                     ││Review: codex/review / none                       │
+│                                                   ││Validation: codex/validation / none               │
+│                                                   ││Remediation: codex/remediation / none             │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
@@ -99,18 +99,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review    │
 │→ ○ Validate → ○ Commit → – Push                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Follow-up #4 filed             ││Goal: Create result.txt containi…│
-│• Follow-up #3 filed             ││Proof: result.txt contains verif…│
-│• Current task attempt recorded  ││                                 │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Follow-up #4 filed        ││Goal: Create result.txt containing ve…│
+│• Follow-up #3 filed        ││Proof: result.txt contains verified   │
+│• Current task attempt      ││Execution: codex/execution / none     │
+│  recorded                  ││Review: codex/review / none           │
+│• Task created              ││Validation: codex/validation / none   │
+│                            ││Remediation: codex/remediation / none │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -171,10 +171,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ───────────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• Task created                                     ││Goal: Investigate discovered work                 │
 │                                                   ││Proof: Review the discovery                       │
-│                                                   ││                                                  │
-│                                                   ││                                                  │
-│                                                   ││                                                  │
-│                                                   ││                                                  │
+│                                                   ││Execution: codex/execution / none                 │
+│                                                   ││Review: codex/review / none                       │
+│                                                   ││Validation: codex/validation / none               │
+│                                                   ││Remediation: codex/remediation / none             │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │

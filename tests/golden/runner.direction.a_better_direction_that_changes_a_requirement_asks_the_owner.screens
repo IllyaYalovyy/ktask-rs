@@ -11,10 +11,10 @@
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• final judge codex/validation asks: Keep the   ││Goal: Create result.txt containing verified     │
 │  legacy export format? The smaller alternative…││Proof: result.txt contains verified             │
-│• Asked the owner: Keep the legacy export       ││                                                │
-│  format? The smaller alternative is the csv…   ││                                                │
-│• Uncommitted changes saved as git stash        ││                                                │
-│  "ktask: task #1 attempt #1"                   ││                                                │
+│• Asked the owner: Keep the legacy export       ││Execution: codex/execution / none               │
+│  format? The smaller alternative is the csv…   ││Review: codex/review / none                     │
+│• Uncommitted changes saved as git stash        ││Validation: codex/validation / none             │
+│  "ktask: task #1 attempt #1"                   ││Remediation: codex/remediation / none           │
 │• Direction · round 0 · question for the owner: ││                                                │
 │  Criterion 1 was blocked again in every round,…││                                                │
 │• Entered Review                                ││                                                │

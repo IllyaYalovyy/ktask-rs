@@ -9,10 +9,10 @@
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Task created                                  ││Goal: Goal with {{context}} kept literally      │
 │                                                ││Proof: First; Second                            │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│                                                ││Execution: unconfigured                         │
+│                                                ││Review: claude/opus / high                      │
+│                                                ││Validation: claude/opus / high                  │
+│                                                ││Remediation: claude/opus / high                 │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │

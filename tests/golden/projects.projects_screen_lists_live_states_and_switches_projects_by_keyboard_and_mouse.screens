@@ -9,10 +9,10 @@
 ╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Task created                                       ││Goal: Show this project among the others             │
 │                                                     ││Proof: Listed on Projects                            │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
+│                                                     ││Execution: unconfigured                              │
+│                                                     ││Review: claude/opus / high                           │
+│                                                     ││Validation: claude/sonnet / high                     │
+│                                                     ││Remediation: claude/fable / high                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -133,10 +133,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Task created                                       ││Goal: Show this project among the others             │
 │                                                     ││Proof: Listed on Projects                            │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
+│                                                     ││Execution: unconfigured                              │
+│                                                     ││Review: claude/opus / high                           │
+│                                                     ││Validation: claude/sonnet / high                     │
+│                                                     ││Remediation: claude/fable / high                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │

@@ -10,10 +10,10 @@
 ╭ Activity ──────────────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
 │• Retained event                      ││Goal: Retained goal                   │
 │• Task created                        ││Proof: Retained check                 │
-│                                      ││                                      │
-│                                      ││                                      │
-│                                      ││                                      │
-│                                      ││                                      │
+│                                      ││Execution: unconfigured               │
+│                                      ││Review: claude/opus / high            │
+│                                      ││Validation: claude/sonnet / high      │
+│                                      ││Remediation: claude/fable / high      │
 │                                      ││                                      │
 │                                      ││                                      │
 │                                      ││                                      │

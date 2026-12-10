@@ -9,10 +9,10 @@
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Task created                                  ││Goal: Confirm direction                         │
 │                                                ││Proof: Direction confirmed                      │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│                                                ││Execution: codex/execution / none               │
+│                                                ││Review: codex/review / none                     │
+│                                                ││Validation: codex/validation / none             │
+│                                                ││Remediation: codex/remediation / none           │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -71,10 +71,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Task created                                  ││Goal: Confirm direction                         │
 │                                                ││Proof: Direction confirmed                      │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│                                                ││Execution: codex/execution / none               │
+│                                                ││Review: codex/review / none                     │
+│                                                ││Validation: codex/validation / none             │
+│                                                ││Remediation: codex/remediation / none           │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -133,10 +133,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Stopped after task #1 completed               ││Goal: Confirm direction                         │
 │• Task created                                  ││Proof: Direction confirmed                      │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│                                                ││Execution: codex/execution / none               │
+│                                                ││Review: codex/review / none                     │
+│                                                ││Validation: codex/validation / none             │
+│                                                ││Remediation: codex/remediation / none           │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -163,10 +163,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Stopped after task #1 completed               ││Goal: Create result.txt containing verified     │
 │• Task created                                  ││Proof: result.txt contains verified             │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│                                                ││Execution: codex/execution / none               │
+│                                                ││Review: codex/review / none                     │
+│                                                ││Validation: codex/validation / none             │
+│                                                ││Remediation: codex/remediation / none           │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -195,10 +195,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Stopped after task #1 completed               ││Goal: Confirm direction                         │
 │• Task created                                  ││Proof: Direction confirmed                      │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│                                                ││Execution: codex/execution / none               │
+│                                                ││Review: codex/review / none                     │
+│                                                ││Validation: codex/validation / none             │
+│                                                ││Remediation: codex/remediation / none           │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -225,10 +225,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Stopped after task #1 completed               ││Goal: Confirm direction                         │
 │• revision 1 approved by human: owner           ││Proof: Direction confirmed                      │
-│• Task created                                  ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│• Task created                                  ││Execution: codex/execution / none               │
+│                                                ││Review: codex/review / none                     │
+│                                                ││Validation: codex/validation / none             │
+│                                                ││Remediation: codex/remediation / none           │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │

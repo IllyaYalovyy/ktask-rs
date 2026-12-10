@@ -1,0 +1,378 @@
+@@ CURRENT MODELS · 70x22 · keyboard+mouse
+ run-000000 : ○ #1 Models shown
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Run blocked                                                         │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Why: Missing check and role models                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Task created              ││Goal: Goal                            │
+│                            ││Proof: Check                          │
+│                            ││Execution: codex/exec / medium        │
+│                            ││Review: codex/rev / high              │
+│                            ││Validation: codex/val / none          │
+│                            ││Remediation: unconfigured             │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Storage: task output · 70x22 · keyboard+mouse
+ run-000000 : ○ #1 Models shown
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│› Mouse: Enabled                                                    │
+│  Planner approval: Automatic                                       │
+│  Agent network: Off                                                │
+│  Check before task: On                                             │
+│  Delivery: Local                                                   │
+│  Storage: task output · 30 days retention                          │
+│  Project checks: 0 enabled of 0                                    │
+│  Project profile: None                                             │
+│  Default review lenses: architecture                               │
+│  Planning model: unconfigured [unset]                              │
+│Mouse                                                               │
+│Enabled                                                             │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Project model defaults · 70x22 · keyboard+mouse
+ run-000000 : ○ #1 Models shown
+╭ Project model defaults ────────────────────────────────────────────╮
+│Effective models for tasks defined now, and where each comes from   │
+│(user defaults, then the selected profile, then these overrides):   │
+│planning provider/model                                             │
+│▏                                                                   │
+│planning effort (optional)                                          │
+│                                                                    │
+│execution provider/model                                            │
+│codex/exec                                                          │
+│execution effort (optional)                                         │
+│medium                                                              │
+│review provider/model                                               │
+│codex/rev                                                           │
+│review effort (optional)                                            │
+│high                                                                │
+│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
+│                                                                    │
+│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]           │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Project configuration saved · 70x22 · keyboard+mouse
+ run-000000 : ○ #1 Models shown
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance  [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                       [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────╮
+│› Mouse: Enabled                                                    │
+│  Planner approval: Automatic                                       │
+│  Agent network: Off                                                │
+│  Check before task: On                                             │
+│  Delivery: Local                                                   │
+│  Storage: task output · 30 days retention                          │
+│  Project checks: 0 enabled of 0                                    │
+│  Project profile: None                                             │
+│  Default review lenses: architecture                               │
+│  Planning model: unconfigured [unset]                              │
+│Mouse                                                               │
+│Enabled                                                             │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [F8 More]
+Project configuration saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Task brief · 70x22 · keyboard+mouse
+ run-000000 : ○ #1 Models shown
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Run blocked                                                         │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Why: Missing check and role models                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Task created              ││Goal: Goal                            │
+│                            ││Proof: Check                          │
+│                            ││Execution: codex/exec / medium        │
+│                            ││Review: codex/rev / high              │
+│                            ││Validation: codex/val / none          │
+│                            ││Remediation: codex/fix / high         │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+Project configuration saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ DEFAULTS CHANGED · 70x22 · keyboard+mouse
+ run-000000 : ○ #1 Models shown
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Run blocked                                                         │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Why: Missing check and role models                                  │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Task created              ││Goal: Goal                            │
+│                            ││Proof: Check                          │
+│                            ││Execution: codex/exec / medium        │
+│                            ││Review: codex/rev / high              │
+│                            ││Validation: codex/val / none          │
+│                            ││Remediation: codex/fix / high         │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+Project configuration saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ DEFAULTS CHANGED ELSEWHERE · 70x22 · keyboard+mouse
+ run-000000 : ○ #1 Models shown
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────╮
+│Run blocked                                                         │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│Why: Missing project check                                          │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Task created              ││Goal: Goal                            │
+│                            ││Proof: Check                          │
+│                            ││Execution: codex/exec / medium        │
+│                            ││Review: codex/rev / low               │
+│                            ││Validation: codex/val / none          │
+│                            ││Remediation: codex/fix / high         │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
+Project configuration saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT MODELS · 110x30 · keyboard+mouse
+ run-000000 : ○ #1 Models shown
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Run blocked                                                                                                 │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                   │
+│Why: Missing check and role models                                                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• Task created                                       ││Goal: Goal                                           │
+│                                                     ││Proof: Check                                         │
+│                                                     ││Execution: codex/exec / medium                       │
+│                                                     ││Review: codex/rev / high                             │
+│                                                     ││Validation: codex/val / none                         │
+│                                                     ││Remediation: unconfigured                            │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Storage: task output · 110x30 · keyboard+mouse
+ run-000000 : ○ #1 Models shown
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                          [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network: Off                                                                                        │
+│  Check before task: On                                                                                     │
+│  Delivery: Local                                                                                           │
+│  Storage: task output · 30 days retention                                                                  │
+│  Project checks: 0 enabled of 0                                                                            │
+│  Project profile: None                                                                                     │
+│  Default review lenses: architecture                                                                       │
+│  Planning model: unconfigured [unset]                                                                      │
+│  Execution model: codex/exec / medium [project override]                                                   │
+│  Review model: codex/rev / high [project override]                                                         │
+│  Validation model: codex/val [project override]                                                            │
+│  Remediation model: unconfigured [unset]                                                                   │
+│  Ops model: claude/haiku [user defaults]                                                                   │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                          │
+│  Build cache: Off                                                                                          │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
+│                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [c Checks] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Project model defaults · 110x30 · keyboard+mouse
+ run-000000 : ○ #1 Models shown
+ 1 Current  2 Qu╭ Project model defaults ────────────────────────────────────────────────────╮fig  0 Projects
+ This project   │Effective models for tasks defined now, and where each comes from (user     │       [h About]
+← → Scope · ↑ ↓ │defaults, then the selected profile, then these overrides):                 │    [Enter Edit]
+╭ Config · This │planning provider/model                                                     │───────────────╮
+│› Mouse: Enable│▏                                                                           │               │
+│  Planner appro│planning effort (optional)                                                  │               │
+│  Agent network│                                                                            │               │
+│  Check before │execution provider/model                                                    │               │
+│  Delivery: Loc│codex/exec                                                                  │               │
+│  Storage: task│execution effort (optional)                                                 │               │
+│  Project check│medium                                                                      │               │
+│  Project profi│review provider/model                                                       │               │
+│  Default revie│codex/rev                                                                   │               │
+│  Planning mode│review effort (optional)                                                    │               │
+│  Execution mod│high                                                                        │               │
+│  Review model:│validation provider/model                                                   │               │
+│  Validation mo│codex/val                                                                   │               │
+│  Remediation m│validation effort (optional)                                                │               │
+│  Ops model: cl│                                                                            │               │
+│  Work categori│remediation provider/model                                                  │               │
+│  Review lens o│                                                                            │               │
+│  Build cache: │remediation effort (optional)                                               │               │
+│Mouse          │                                                                            │               │
+│Enabled        │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │               │
+│               │                                                                            │               │
+╰───────────────│[Copy] [Apply] [Cancel] [Up] [Down] [Fields -] [Fields +]                   │───────────────╯
+[Enter Edit] [Es│                                                                            │ [F8 More]
+                ╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Project configuration saved · 110x30 · keyboard+mouse
+ run-000000 : ○ #1 Models shown
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+ This project   Defaults for new projects   Shared instance                                          [h About]
+← → Scope · ↑ ↓ Setting · PgUp/PgDn                                                               [Enter Edit]
+╭ Config · This project ─────────────────────────────────────────────────────────────────────────────────────╮
+│› Mouse: Enabled                                                                                            │
+│  Planner approval: Automatic                                                                               │
+│  Agent network: Off                                                                                        │
+│  Check before task: On                                                                                     │
+│  Delivery: Local                                                                                           │
+│  Storage: task output · 30 days retention                                                                  │
+│  Project checks: 0 enabled of 0                                                                            │
+│  Project profile: None                                                                                     │
+│  Default review lenses: architecture                                                                       │
+│  Planning model: unconfigured [unset]                                                                      │
+│  Execution model: codex/newexec / medium [project override]                                                │
+│  Review model: codex/rev / high [project override]                                                         │
+│  Validation model: codex/val [project override]                                                            │
+│  Remediation model: codex/fix / high [project override]                                                    │
+│  Ops model: claude/haiku [user defaults]                                                                   │
+│  Work categories: 0 project overrides · 0 user · 3 built-in                                                │
+│  Review lens overrides: 0 project overrides · 0 user · 7 built-in                                          │
+│  Build cache: Off                                                                                          │
+│Mouse                                                                                                       │
+│Enabled                                                                                                     │
+│                                                                                                            │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Enter Edit] [Esc Back] [e Preferences] [m Defaults] [u User defaults] [f Profiles] [c Checks] [F8 More]
+Project configuration saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Task brief · 110x30 · keyboard+mouse
+ run-000000 : ○ #1 Models shown
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Run blocked                                                                                                 │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                   │
+│Why: Missing check and role models                                                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• Task created                                       ││Goal: Goal                                           │
+│                                                     ││Proof: Check                                         │
+│                                                     ││Execution: codex/exec / medium                       │
+│                                                     ││Review: codex/rev / high                             │
+│                                                     ││Validation: codex/val / none                         │
+│                                                     ││Remediation: codex/fix / high                        │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
+Project configuration saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ DEFAULTS CHANGED · 110x30 · keyboard+mouse
+ run-000000 : ○ #1 Models shown
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Run blocked                                                                                                 │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                   │
+│Why: Missing check and role models                                                                          │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• Task created                                       ││Goal: Goal                                           │
+│                                                     ││Proof: Check                                         │
+│                                                     ││Execution: codex/exec / medium                       │
+│                                                     ││Review: codex/rev / high                             │
+│                                                     ││Validation: codex/val / none                         │
+│                                                     ││Remediation: codex/fix / high                        │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
+Project configuration saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ DEFAULTS CHANGED ELSEWHERE · 110x30 · keyboard+mouse
+ run-000000 : ○ #1 Models shown
+ 1 Current  2 Queue  3 History                                                           9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Run blocked                                                                                                 │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                   │
+│Why: Missing project check                                                                                  │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
+│• Task created                                       ││Goal: Goal                                           │
+│                                                     ││Proof: Check                                         │
+│                                                     ││Execution: codex/exec / medium                       │
+│                                                     ││Review: codex/rev / low                              │
+│                                                     ││Validation: codex/val / none                         │
+│                                                     ││Remediation: codex/fix / high                        │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+│                                                     ││                                                     │
+╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
+[u Readiness] [r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
+Project configuration saved
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -9,10 +9,10 @@
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Task created                                            ││Goal: Create result.txt containing verified               │
 │                                                          ││Proof: result.txt contains verified                       │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│                                                          ││Execution: codex/execution / none                         │
+│                                                          ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -83,10 +83,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• remediator codex/remediation asks: Can you fix this     ││Goal: Create result.txt containing verified               │
 │  project setup problem: command conflict: codex…         ││Proof: result.txt contains verified                       │
-│• Asked the owner: Can you fix this project setup         ││                                                          │
-│  problem: command conflict: codex executable not found…  ││                                                          │
-│• Current task attempt recorded                           ││                                                          │
-│• Task created                                            ││                                                          │
+│• Asked the owner: Can you fix this project setup         ││Execution: codex/execution / none                         │
+│  problem: command conflict: codex executable not found…  ││Review: codex/review / none                               │
+│• Current task attempt recorded                           ││Validation: codex/validation / none                       │
+│• Task created                                            ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

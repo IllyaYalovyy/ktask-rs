@@ -47,6 +47,8 @@ impl DemoWorkspace {
     /// The workspace with fixture `dataset` on `screen`.
     pub fn load(screen: &mut Screen, dataset: &str) -> Self {
         (screen.queue, screen.history) = mock::dataset(dataset);
+        let [_, review, validation, remediation] = crate::presentation::Settings::default().models;
+        screen.oversight_models = [review, validation, remediation];
         screen.queue_catalog.selected = screen.queue.first().map(|t| t.id);
         screen.history_catalog.selected = screen.history.first().map(|t| t.id);
         if !screen.queue.is_empty() {

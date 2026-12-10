@@ -8,10 +8,10 @@
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Entered Baseline                                        ││Goal: Create result.txt containing verified               │
 │• Current task attempt recorded                           ││Proof: result.txt contains verified                       │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│• Task created                                            ││Execution: codex/execution / none                         │
+│                                                          ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -42,18 +42,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │✓ Setup <t> → ✓ Baseline <t> → ▶ Implement <t> → ○ Verify → ○ Review│
 │→ ○ Validate → ○ Commit → – Push                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Entered Baseline               ││Goal: Create result.txt containi…│
-│• Current task attempt recorded  ││Proof: result.txt contains verif…│
-│• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Entered Baseline          ││Goal: Create result.txt containing ve…│
+│• Current task attempt      ││Proof: result.txt contains verified   │
+│  recorded                  ││Execution: codex/execution / none     │
+│• Task created              ││Review: codex/review / none           │
+│                            ││Validation: codex/validation / none   │
+│                            ││Remediation: codex/remediation / none │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

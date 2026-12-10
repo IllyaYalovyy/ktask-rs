@@ -10,10 +10,10 @@
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Task created                                            ││Goal: Create result.txt containing verified               │
 │                                                          ││Proof: result.txt contains verified                       │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│                                                          ││Execution: codex/execution / none                         │
+│                                                          ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -53,10 +53,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Task created                                            ││Goal: Create result.txt containing verified               │
 │                                                          ││Proof: result.txt contains verified                       │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│                                                          ││Execution: codex/execution / none                         │
+│                                                          ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                    ╭ Raise and resume ──────────────────────────────────────────────────────────╮                    │
 │                    │Storage capacity reserve reached. 0000000 of 1048576 bytes and 17 of 100000 │                    │
 │                    │files/directories projected at the pause.                                   │                    │
@@ -139,10 +139,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ───────────────────────────────[l Events]╮╭ Task brief ───────────────────────[Enter Details]╮
 │• Task created                                     ││Goal: Create result.txt containing verified       │
 │                                                   ││Proof: result.txt contains verified               │
-│                                                   ││                                                  │
-│                                                   ││                                                  │
-│                                                   ││                                                  │
-│                                                   ││                                                  │
+│                                                   ││Execution: codex/execution / none                 │
+│                                                   ││Review: codex/review / none                       │
+│                                                   ││Validation: codex/validation / none               │
+│                                                   ││Remediation: codex/remediation / none             │
 │                                                   ││                                                  │
 │                                                   ││                                                  │
 │                                                   ││                                                  │

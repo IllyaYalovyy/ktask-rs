@@ -10,10 +10,10 @@
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• remediator codex/remediation asks: Make the   ││Goal: Create result.txt containing verified     │
 │  tool available on PATH.                       ││Proof: result.txt contains verified             │
-│• Asked the owner: Make the tool available on   ││                                                │
-│  PATH.                                         ││                                                │
-│• Uncommitted changes saved as git stash        ││                                                │
-│  "ktask: task #1 attempt #1"                   ││                                                │
+│• Asked the owner: Make the tool available on   ││Execution: codex/execution / none               │
+│  PATH.                                         ││Review: codex/review / none                     │
+│• Uncommitted changes saved as git stash        ││Validation: codex/validation / none             │
+│  "ktask: task #1 attempt #1"                   ││Remediation: codex/remediation / none           │
 │• executable fixture-rg: fixture-rg. The probe  ││                                                │
 │  could not use it. The fixture check needs it.…││                                                │
 │• Existing attempt resumed                      ││                                                │

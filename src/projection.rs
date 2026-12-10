@@ -13,6 +13,13 @@ fn attempt_state(attempt: &domain::Attempt) -> Status {
         _ => Status::Cancelled,
     }
 }
+/// A stored role model as the screens show it; none is [`model::Model::unconfigured`].
+pub(crate) fn project_model(config: Option<&domain::ModelConfig>) -> model::Model {
+    config.map_or_else(model::Model::unconfigured, |config| model::Model {
+        name: config.identifier(),
+        effort: config.effort.clone(),
+    })
+}
 fn project_revision(revision: &domain::Revision) -> Result<model::Revision, String> {
     let d = &revision.definition;
     Ok(model::Revision {
@@ -33,12 +40,7 @@ fn project_revision(revision: &domain::Revision) -> Result<model::Revision, Stri
             domain::Kind::Docs => Kind::Docs,
         },
         settings: model::Settings {
-            models: std::array::from_fn(|i| model::Model {
-                name: d.models[i]
-                    .as_ref()
-                    .map_or("unconfigured".into(), domain::ModelConfig::identifier),
-                effort: d.models[i].as_ref().and_then(|m| m.effort.clone()),
-            }),
+            models: std::array::from_fn(|i| project_model(d.models[i].as_ref())),
             attempt_limit: d.attempt_limit.unwrap_or(0) as usize,
             timeout_ms: d.timeout_ms.unwrap_or(0) as u64,
             stage_timeout_ms: d.stage_timeout_ms.unwrap_or(0) as u64,

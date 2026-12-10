@@ -10,10 +10,10 @@
 ╭ Activity ───────────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume                   ││Goal: Create result.txt containing verified                    │
 │• Existing attempt resumed                                     ││Proof: result.txt contains verified                            │
-│• Supervisor yielded this attempt for resume                   ││                                                               │
-│• Direction · round 0 · improving: The work is closer to done. ││                                                               │
-│• Entered Validate                                             ││                                                               │
-│• Entered Review                                               ││                                                               │
+│• Supervisor yielded this attempt for resume                   ││Execution: codex/execution / none                              │
+│• Direction · round 0 · improving: The work is closer to done. ││Review: codex/review / none                                    │
+│• Entered Validate                                             ││Validation: codex/validation / none                            │
+│• Entered Review                                               ││Remediation: codex/remediation / none                          │
 │• Entered Verify                                               ││                                                               │
 │• Direction · round 0 · improving: The work is closer to done. ││                                                               │
 │• Entered Validate                                             ││                                                               │

@@ -10,10 +10,10 @@
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• command conflict: execution effort "hight" is invalid   ││Goal: Create result.txt containing verified               │
 │  accepted values: minimal, low, medium, high, xhigh,…    ││Proof: result.txt contains verified                       │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│• Task created                                            ││Execution: codex/typo-model / hight                       │
+│                                                          ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -47,10 +47,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• command conflict: review effort "hight" is invalid      ││Goal: Create result.txt containing verified               │
 │  accepted values: minimal, low, medium, high, xhigh,…    ││Proof: result.txt contains verified                       │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│• Task created                                            ││Execution: codex/execution / none                         │
+│                                                          ││Review: codex/typo-model / hight                          │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -84,10 +84,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• command conflict: validation effort "hight" is invalid  ││Goal: Create result.txt containing verified               │
 │  accepted values: minimal, low, medium, high, xhigh,…    ││Proof: result.txt contains verified                       │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│• Task created                                            ││Execution: codex/execution / none                         │
+│                                                          ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/typo-model / hight                      │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -121,10 +121,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• command conflict: remediation effort "hight" is invalid ││Goal: Create result.txt containing verified               │
 │  accepted values: minimal, low, medium, high, xhigh,…    ││Proof: result.txt contains verified                       │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│• Task created                                            ││Execution: codex/execution / none                         │
+│                                                          ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/typo-model / hight                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -158,10 +158,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• command conflict: execution effort "hight" is invalid   ││Goal: Create result.txt containing verified               │
 │  accepted values: minimal, low, medium, high, xhigh,…    ││Proof: result.txt contains verified                       │
-│• Fixture handoff                                         ││                                                          │
-│• Current task attempt recorded                           ││                                                          │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
+│• Fixture handoff                                         ││Execution: codex/typo-model / hight                       │
+│• Current task attempt recorded                           ││Review: codex/review / none                               │
+│• Task created                                            ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -195,10 +195,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• command conflict: review effort "hight" is invalid      ││Goal: Create result.txt containing verified               │
 │  accepted values: minimal, low, medium, high, xhigh,…    ││Proof: result.txt contains verified                       │
-│• Fixture handoff                                         ││                                                          │
-│• Current task attempt recorded                           ││                                                          │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
+│• Fixture handoff                                         ││Execution: codex/execution / none                         │
+│• Current task attempt recorded                           ││Review: codex/typo-model / hight                          │
+│• Task created                                            ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -232,10 +232,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• command conflict: validation effort "hight" is invalid  ││Goal: Create result.txt containing verified               │
 │  accepted values: minimal, low, medium, high, xhigh,…    ││Proof: result.txt contains verified                       │
-│• Fixture handoff                                         ││                                                          │
-│• Current task attempt recorded                           ││                                                          │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
+│• Fixture handoff                                         ││Execution: codex/execution / none                         │
+│• Current task attempt recorded                           ││Review: codex/review / none                               │
+│• Task created                                            ││Validation: codex/typo-model / hight                      │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -269,10 +269,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• command conflict: remediation effort "hight" is invalid ││Goal: Create result.txt containing verified               │
 │  accepted values: minimal, low, medium, high, xhigh,…    ││Proof: result.txt contains verified                       │
-│• Fixture handoff                                         ││                                                          │
-│• Current task attempt recorded                           ││                                                          │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
+│• Fixture handoff                                         ││Execution: codex/execution / none                         │
+│• Current task attempt recorded                           ││Review: codex/review / none                               │
+│• Task created                                            ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/typo-model / hight                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

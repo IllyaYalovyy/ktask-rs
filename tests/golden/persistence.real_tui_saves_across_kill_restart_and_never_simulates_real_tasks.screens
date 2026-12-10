@@ -55,15 +55,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │conflict: The registered project is not a Git repository root.      │
 │Initialize Git in the project or register the repository root?      │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• remediator claude/fable asks:  ││Goal: Goal                       │
-│  Can you fix this project setup…││Proof: Check                     │
-│• Asked the owner: Can you fix   ││                                 │
-│  this project setup problem:…   ││                                 │
-│• Current task attempt recorded  ││                                 │
-│• revision 2 saved               ││                                 │
-│• Task created                   ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• remediator claude/fable   ││Goal: Goal                            │
+│  asks: Can you fix this…   ││Proof: Check                          │
+│• Asked the owner: Can you  ││Execution: codex/worker-v2 / high     │
+│  fix this project setup…   ││Review: claude/opus / high            │
+│• Current task attempt      ││Validation: claude/sonnet / high      │
+│  recorded                  ││Remediation: claude/fable / high      │
+│• revision 2 saved          ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -78,15 +78,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │conflict: The registered project is not a Git repository root.      │
 │Initialize Git in the project or register the repository root?      │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• remediator claude/fable asks:  ││Goal: Goal                       │
-│  Can you fix this project setup…││Proof: Check                     │
-│• Asked the owner: Can you fix   ││                                 │
-│  this project setup problem:…   ││                                 │
-│• Current task attempt recorded  ││                                 │
-│• revision 2 saved               ││                                 │
-│• Task created                   ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• remediator claude/fable   ││Goal: Goal                            │
+│  asks: Can you fix this…   ││Proof: Check                          │
+│• Asked the owner: Can you  ││Execution: codex/worker-v2 / high     │
+│  fix this project setup…   ││Review: claude/opus / high            │
+│• Current task attempt      ││Validation: claude/sonnet / high      │
+│  recorded                  ││Remediation: claude/fable / high      │
+│• revision 2 saved          ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

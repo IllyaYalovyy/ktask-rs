@@ -211,10 +211,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Task created                                                      ││Goal: Create result.txt containing verified                         │
 │                                                                    ││Proof: result.txt contains verified                                 │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
+│                                                                    ││Execution: codex/execution / none                                   │
+│                                                                    ││Review: codex/review / none                                         │
+│                                                                    ││Validation: codex/validation / none                                 │
+│                                                                    ││Remediation: codex/remediation / none                               │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -257,10 +257,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Task created                                                      ││Goal: Create result.txt containing verified                         │
 │                                                                    ││Proof: result.txt contains verified                                 │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
+│                                                                    ││Execution: codex/execution / none                                   │
+│                                                                    ││Review: codex/review / none                                         │
+│                                                                    ││Validation: codex/validation / none                                 │
+│                                                                    ││Remediation: codex/remediation / none                               │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -303,10 +303,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Brief v1 not updated: the ops model is unavailable. The previous  ││Goal: Create result.txt containing verified                         │
 │  brief and the messages stand · AI claude/haiku                    ││Proof: result.txt contains verified                                 │
-│• Task created                                                      ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
+│• Task created                                                      ││Execution: codex/execution / none                                   │
+│                                                                    ││Review: codex/review / none                                         │
+│                                                                    ││Validation: codex/validation / none                                 │
+│                                                                    ││Remediation: codex/remediation / none                               │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
@@ -349,10 +349,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Brief v2 not updated: the ops model is unavailable. The previous  ││Goal: Create result.txt containing verified                         │
 │  brief and the messages stand · AI claude/haiku                    ││Proof: result.txt contains verified                                 │
-│• Brief v1 not updated: the ops model is unavailable. The previous  ││                                                                    │
-│  brief and the messages stand · AI claude/haiku                    ││                                                                    │
-│• Task created                                                      ││                                                                    │
-│                                                                    ││                                                                    │
+│• Brief v1 not updated: the ops model is unavailable. The previous  ││Execution: codex/execution / none                                   │
+│  brief and the messages stand · AI claude/haiku                    ││Review: codex/review / none                                         │
+│• Task created                                                      ││Validation: codex/validation / none                                 │
+│                                                                    ││Remediation: codex/remediation / none                               │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
 │                              │Brief v2 not updated through #2: the ops model is unavailable               │                              │
 │                              │────────────────────────────────────────────────────────────────────────────│                              │
@@ -395,10 +395,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Brief v2 not updated: the ops model is unavailable. The previous  ││Goal: Create result.txt containing verified                         │
 │  brief and the messages stand · AI claude/haiku                    ││Proof: result.txt contains verified                                 │
-│• Brief v1 not updated: the ops model is unavailable. The previous  ││                                                                    │
-│  brief and the messages stand · AI claude/haiku                    ││                                                                    │
-│• Task created                                                      ││                                                                    │
-│                                                                    ││                                                                    │
+│• Brief v1 not updated: the ops model is unavailable. The previous  ││Execution: codex/execution / none                                   │
+│  brief and the messages stand · AI claude/haiku                    ││Review: codex/review / none                                         │
+│• Task created                                                      ││Validation: codex/validation / none                                 │
+│                                                                    ││Remediation: codex/remediation / none                               │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -441,8 +441,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Brief v3 not updated: the ops model is unavailable. The previous  ││Goal: Create result.txt containing verified                         │
 │  brief and the messages stand · AI claude/haiku                    ││Proof: result.txt contains verified                                 │
-│• Brief v2 not updated: the ops model is unavailable. The previous  ││                                                                    │
-│  brief and the messages stand · AI claude/haiku                    ││                                                                    │
+│• Brief v2 not updated: the ops model is unavailable. The previous  ││Execution: codex/execution / none                                   │
+│  brief and the messages stand · AI claude/haiku                    ││Review: codex/review / none                                         │
 │• Brief v1 not updated: the op╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
 │  brief and the messages stand│Brief v3 not updated through #3: the ops model is unavailable               │                              │
 │• Task created                │────────────────────────────────────────────────────────────────────────────│                              │
@@ -487,8 +487,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Brief v3 not updated: the ops model is unavailable. The previous  ││Goal: Create result.txt containing verified                         │
 │  brief and the messages stand · AI claude/haiku                    ││Proof: result.txt contains verified                                 │
-│• Brief v2 not updated: the ops model is unavailable. The previous  ││                                                                    │
-│  brief and the messages stand · AI claude/haiku                    ││                                                                    │
+│• Brief v2 not updated: the ops model is unavailable. The previous  ││Execution: codex/execution / none                                   │
+│  brief and the messages stand · AI claude/haiku                    ││Review: codex/review / none                                         │
 │• Brief v1 not updated: the op╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
 │  brief and the messages stand│Brief v3 not updated through #3: the ops model is unavailable               │                              │
 │• Task created                │────────────────────────────────────────────────────────────────────────────│                              │

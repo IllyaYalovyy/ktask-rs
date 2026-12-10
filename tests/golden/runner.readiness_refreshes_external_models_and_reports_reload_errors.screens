@@ -82,8 +82,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• revision 3 saved                                        ││Goal: Create result.txt containing verified               │
 │• revision 2 saved                                        ││Proof: result.txt contains verified                       │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
+│• Task created                                            ││Execution: codex/execution / none                         │
+│                                                          ││Review: codex/review / none                               │
 │                    ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
 │                    │Run blocked · 1 blocker(s)                                                  │                    │
 │                    │                                                                            │                    │

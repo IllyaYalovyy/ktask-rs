@@ -10,10 +10,10 @@
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• remediator codex/remediation asks: Keep or    ││Goal: Create result.txt containing verified     │
 │  drop the legacy export?                       ││Proof: result.txt contains verified             │
-│• Asked the owner: Keep or drop the legacy      ││                                                │
-│  export?                                       ││                                                │
-│• Uncommitted changes saved as git stash        ││                                                │
-│  "ktask: task #1 attempt #1"                   ││                                                │
+│• Asked the owner: Keep or drop the legacy      ││Execution: codex/execution / none               │
+│  export?                                       ││Review: codex/review / none                     │
+│• Uncommitted changes saved as git stash        ││Validation: codex/validation / none             │
+│  "ktask: task #1 attempt #1"                   ││Remediation: codex/remediation / none           │
 │• Entered Verify                                ││                                                │
 │• Entered Verify                                ││                                                │
 │• Entered Verify                                ││                                                │
@@ -38,17 +38,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ✓ Repair×11 <t> → ○ Review → ○ Validate → ○ Commit → – Push       │
 │#1 asks you: Keep or drop the legacy export?                        │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• remediator codex/remediation   ││Goal: Create result.txt containi…│
-│  asks: Keep or drop the legacy… ││Proof: result.txt contains verif…│
-│• Asked the owner: Keep or drop  ││                                 │
-│  the legacy export?             ││                                 │
-│• Uncommitted changes saved as   ││                                 │
-│  git stash "ktask: task #1…     ││                                 │
-│• Entered Verify                 ││                                 │
-│• Entered Verify                 ││                                 │
-│• Entered Verify                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• remediator                ││Goal: Create result.txt containing ve…│
+│  codex/remediation asks:…  ││Proof: result.txt contains verified   │
+│• Asked the owner: Keep or  ││Execution: codex/execution / none     │
+│  drop the legacy export?   ││Review: codex/review / none           │
+│• Uncommitted changes saved ││Validation: codex/validation / none   │
+│  as git stash "ktask: task…││Remediation: codex/remediation / none │
+│• Entered Verify            ││                                      │
+│• Entered Verify            ││                                      │
+│• Entered Verify            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

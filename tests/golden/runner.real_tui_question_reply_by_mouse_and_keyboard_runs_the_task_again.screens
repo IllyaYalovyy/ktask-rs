@@ -10,10 +10,10 @@
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• remediator codex/remediation asks: Which      ││Goal: Create result.txt containing verified     │
 │  content?                                      ││Proof: result.txt contains verified             │
-│• Asked the owner: Which content?               ││                                                │
-│• Current task attempt recorded                 ││                                                │
-│• Task created                                  ││                                                │
-│                                                ││                                                │
+│• Asked the owner: Which content?               ││Execution: codex/execution / none               │
+│• Current task attempt recorded                 ││Review: codex/review / none                     │
+│• Task created                                  ││Validation: codex/validation / none             │
+│                                                ││Remediation: codex/remediation / none           │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │

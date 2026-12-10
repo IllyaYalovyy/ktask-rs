@@ -9,10 +9,10 @@
 ╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Task created                                       ││Goal: Show this project among the others             │
 │                                                     ││Proof: Listed on Projects                            │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
+│                                                     ││Execution: unconfigured                              │
+│                                                     ││Review: claude/opus / high                           │
+│                                                     ││Validation: claude/sonnet / high                     │
+│                                                     ││Remediation: claude/fable / high                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -40,10 +40,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Task created                                       ││Goal: Show this project among the others             │
 │                                                     ││Proof: Listed on Projects                            │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
+│                                                     ││Execution: unconfigured                              │
+│                                                     ││Review: claude/opus / high                           │
+│                                                     ││Validation: claude/sonnet / high                     │
+│                                                     ││Remediation: claude/fable / high                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -102,10 +102,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Task created                                       ││Goal: Show this project among the others             │
 │                                                     ││Proof: Listed on Projects                            │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
+│                                                     ││Execution: unconfigured                              │
+│                                                     ││Review: claude/opus / high                           │
+│                                                     ││Validation: claude/sonnet / high                     │
+│                                                     ││Remediation: claude/fable / high                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -379,17 +379,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Missing check and role models                                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Task created                   ││Goal: Show this project among th…│
-│                                 ││Proof: Listed on Projects        │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Task created              ││Goal: Show this project among the oth…│
+│                            ││Proof: Listed on Projects             │
+│                            ││Execution: unconfigured               │
+│                            ││Review: claude/opus / high            │
+│                            ││Validation: claude/sonnet / high      │
+│                            ││Remediation: claude/fable / high      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -402,17 +402,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Missing check and role models                 ╭ More actions ──╮
 ╰───────────────────────────────────────────────────│ Current        │
-╭ Activity ─────────────[l Events]╮╭ Task brief ────│› x  Cancel     │
-│• Task created                   ││Goal: Show this │  R  Supersede  │
-│                                 ││Proof: Listed on│  c  Models     │
-│                                 ││                │  b  Break down │
-│                                 ││                │  d  Discussion │
-│                                 ││                │  a  Add        │
-│                                 ││                │ ktask          │
-│                                 ││                │  S  Stats      │
-│                                 ││                │  ?  Help       │
-│                                 ││                │  q  Quit       │
-╰─────────────────────────────────╯╰────────────────╰────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ─────────│› x  Cancel     │
+│• Task created              ││Goal: Show this proje│  R  Supersede  │
+│                            ││Proof: Listed on Proj│  c  Models     │
+│                            ││Execution: unconfigur│  b  Break down │
+│                            ││Review: claude/opus /│  d  Discussion │
+│                            ││Validation: claude/so│  a  Add        │
+│                            ││Remediation: claude/f│ ktask          │
+│                            ││                     │  S  Stats      │
+│                            ││                     │  ?  Help       │
+│                            ││                     │  q  Quit       │
+╰────────────────────────────╯╰─────────────────────╰────────────────╯
 [u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -448,17 +448,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Missing check and role models                                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Task created                   ││Goal: Show this project among th…│
-│                                 ││Proof: Listed on Projects        │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Task created              ││Goal: Show this project among the oth…│
+│                            ││Proof: Listed on Projects             │
+│                            ││Execution: unconfigured               │
+│                            ││Review: claude/opus / high            │
+│                            ││Validation: claude/sonnet / high      │
+│                            ││Remediation: claude/fable / high      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

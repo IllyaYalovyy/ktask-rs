@@ -6,18 +6,18 @@
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → – Push                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Stop after completion set      ││Goal: Create result.txt containi…│
-│• Task created                   ││Proof: result.txt contains verif…│
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Stop after completion set ││Goal: Create result.txt containing ve…│
+│• Task created              ││Proof: result.txt contains verified   │
+│                            ││Execution: codex/execution / none     │
+│                            ││Review: codex/review / none           │
+│                            ││Validation: codex/validation / none   │
+│                            ││Remediation: codex/remediation / none │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Run] [D Mark done] [B Clear stop after] [x Cancel] [F8 More]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -29,18 +29,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review    │
 │→ ○ Validate → ○ Commit → – Push                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Stop after completion cleared  ││Goal: Create result.txt containi…│
-│• Current task attempt recorded  ││Proof: result.txt contains verif…│
-│• Stop after completion set      ││                                 │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Stop after completion     ││Goal: Create result.txt containing ve…│
+│  cleared                   ││Proof: result.txt contains verified   │
+│• Current task attempt      ││Execution: codex/execution / none     │
+│  recorded                  ││Review: codex/review / none           │
+│• Stop after completion set ││Validation: codex/validation / none   │
+│• Task created              ││Remediation: codex/remediation / none │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 Stop after completion cleared
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -52,18 +52,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review    │
 │→ ○ Validate → ○ Commit → – Push                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Stop after completion set      ││Goal: Create result.txt containi…│
-│• Stop after completion cleared  ││Proof: result.txt contains verif…│
-│• Current task attempt recorded  ││                                 │
-│• Stop after completion set      ││                                 │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Stop after completion set ││Goal: Create result.txt containing ve…│
+│• Stop after completion     ││Proof: result.txt contains verified   │
+│  cleared                   ││Execution: codex/execution / none     │
+│• Current task attempt      ││Review: codex/review / none           │
+│  recorded                  ││Validation: codex/validation / none   │
+│• Stop after completion set ││Remediation: codex/remediation / none │
+│• Task created              ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [T Restart] [a Add] [F8 More]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -85,8 +85,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Quit] [Cancel] [Up] [Down]                                  │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [T Restart] [a Add] [F8 More]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -98,18 +98,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review    │
 │→ ○ Validate → ○ Commit → – Push                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Supervisor yielded this        ││Goal: Create result.txt containi…│
-│  attempt for resume             ││Proof: result.txt contains verif…│
-│• Pause requested; stopping      ││                                 │
-│  worker                         ││                                 │
-│• Stop after completion set      ││                                 │
-│• Stop after completion cleared  ││                                 │
-│• Current task attempt recorded  ││                                 │
-│• Stop after completion set      ││                                 │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Supervisor yielded this   ││Goal: Create result.txt containing ve…│
+│  attempt for resume        ││Proof: result.txt contains verified   │
+│• Pause requested; stopping ││Execution: codex/execution / none     │
+│  worker                    ││Review: codex/review / none           │
+│• Stop after completion set ││Validation: codex/validation / none   │
+│• Stop after completion     ││Remediation: codex/remediation / none │
+│  cleared                   ││                                      │
+│• Current task attempt      ││                                      │
+│  recorded                  ││                                      │
+│• Stop after completion set ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Resume] [s Stop] [o Log] [D Mark done] [T Restart] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -123,10 +123,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Stop after completion set                               ││Goal: Create result.txt containing verified               │
 │• Task created                                            ││Proof: result.txt contains verified                       │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│                                                          ││Execution: codex/execution / none                         │
+│                                                          ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -154,10 +154,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Stop after completion cleared                           ││Goal: Create result.txt containing verified               │
 │• Current task attempt recorded                           ││Proof: result.txt contains verified                       │
-│• Stop after completion set                               ││                                                          │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│• Stop after completion set                               ││Execution: codex/execution / none                         │
+│• Task created                                            ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -185,10 +185,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Stop after completion set                               ││Goal: Create result.txt containing verified               │
 │• Stop after completion cleared                           ││Proof: result.txt contains verified                       │
-│• Current task attempt recorded                           ││                                                          │
-│• Stop after completion set                               ││                                                          │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
+│• Current task attempt recorded                           ││Execution: codex/execution / none                         │
+│• Stop after completion set                               ││Review: codex/review / none                               │
+│• Task created                                            ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -247,10 +247,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
 │• Pause requested; stopping worker                        ││Proof: result.txt contains verified                       │
-│• Stop after completion set                               ││                                                          │
-│• Stop after completion cleared                           ││                                                          │
-│• Current task attempt recorded                           ││                                                          │
-│• Stop after completion set                               ││                                                          │
+│• Stop after completion set                               ││Execution: codex/execution / none                         │
+│• Stop after completion cleared                           ││Review: codex/review / none                               │
+│• Current task attempt recorded                           ││Validation: codex/validation / none                       │
+│• Stop after completion set                               ││Remediation: codex/remediation / none                     │
 │• Task created                                            ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

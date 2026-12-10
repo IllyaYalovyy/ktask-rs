@@ -10,10 +10,10 @@
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Current task attempt recorded                 ││Goal: Persist a real task                       │
 │• Task created                                  ││Proof: Survives restart                         │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│                                                ││Execution: codex/fixture-model / high           │
+│                                                ││Review: claude/opus / high                      │
+│                                                ││Validation: claude/sonnet / high                │
+│                                                ││Remediation: claude/fable / high                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │

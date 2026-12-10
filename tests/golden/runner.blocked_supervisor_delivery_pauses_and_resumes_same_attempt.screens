@@ -10,10 +10,10 @@
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Stop after completion set                               ││Goal: Create result.txt containing verified               │
 │• Supervisor yielded this attempt for resume              ││Proof: result.txt contains verified                       │
-│• Current task attempt recorded                           ││                                                          │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│• Current task attempt recorded                           ││Execution: codex/execution / none                         │
+│• Task created                                            ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

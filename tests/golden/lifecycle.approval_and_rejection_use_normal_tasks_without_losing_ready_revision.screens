@@ -7,17 +7,17 @@
 │→ ○ Validate → – Commit → – Push                                    │
 │Why: Pending revision 1                                             │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Configuration applied ·        ││Goal: Include every task on the …│
-│  session only                   ││Proof: All 240 tasks are reachab…│
-│• Mock workspace reset           ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Configuration applied ·   ││Goal: Include every task on the final…│
+│  session only              ││Proof: All 240 tasks are reachable.   │
+│• Mock workspace reset      ││Execution: economy / medium           │
+│                            ││Review: capable / high                │
+│                            ││Validation: capable / high            │
+│                            ││Remediation: capable / high           │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [v Approve] [n Reject] [D Mark done] [B Stop after] [e Edit] [F8 More]
 Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

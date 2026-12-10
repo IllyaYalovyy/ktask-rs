@@ -8,10 +8,10 @@
 ╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Pause requested; stopping worker                   ││Goal: Create result.txt containing verified          │
 │• Current task attempt recorded                      ││Proof: result.txt contains verified                  │
-│• Task created                                       ││                                                     │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
+│• Task created                                       ││Execution: codex/execution / none                    │
+│                                                     ││Review: codex/review / none                          │
+│                                                     ││Validation: codex/validation / none                  │
+│                                                     ││Remediation: codex/remediation / none                │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -207,10 +207,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Current task attempt recorded                      ││Goal: Create result.txt containing verified          │
 │• Task created                                       ││Proof: result.txt contains verified                  │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
-│                                                     ││                                                     │
+│                                                     ││Execution: codex/execution / none                    │
+│                                                     ││Review: codex/review / none                          │
+│                                                     ││Validation: codex/validation / none                  │
+│                                                     ││Remediation: codex/remediation / none                │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
@@ -240,10 +240,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• The supervisor stopped unexpectedly; Resume        ││Goal: Create result.txt containing verified          │
 │  continues this attempt                             ││Proof: result.txt contains verified                  │
-│• Provider usage limit; resumes <date>99 <date>      ││                                                     │
-│  with the same attempt and session                  ││                                                     │
-│• Current task attempt recorded                      ││                                                     │
-│• Task created                                       ││                                                     │
+│• Provider usage limit; resumes <date>99 <date>      ││Execution: codex/execution / none                    │
+│  with the same attempt and session                  ││Review: codex/review / none                          │
+│• Current task attempt recorded                      ││Validation: codex/validation / none                  │
+│• Task created                                       ││Remediation: codex/remediation / none                │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │

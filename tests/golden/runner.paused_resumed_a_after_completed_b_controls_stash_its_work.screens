@@ -8,10 +8,10 @@
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh                        ││Goal: Create result.txt containing verified                         │
 │• Stopped: Paused resumed A verdict                                 ││Proof: result.txt contains verified                                 │
-│• Uncommitted changes saved as git stash "ktask: task #1 attempt #1"││                                                                    │
-│• Supervisor yielded this attempt for resume                        ││                                                                    │
-│• Paused; useful work and session retained                          ││                                                                    │
-│• Pause requested; stopping worker                                  ││                                                                    │
+│• Uncommitted changes saved as git stash "ktask: task #1 attempt #1"││Execution: codex/execution / none                                   │
+│• Supervisor yielded this attempt for resume                        ││Review: codex/review / none                                         │
+│• Paused; useful work and session retained                          ││Validation: codex/validation / none                                 │
+│• Pause requested; stopping worker                                  ││Remediation: codex/remediation / none                               │
 │• Existing attempt resumed                                          ││                                                                    │
 │• Supervisor yielded this attempt for resume                        ││                                                                    │
 │• Paused; useful work and session retained                          ││                                                                    │
@@ -49,10 +49,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh                        ││Goal: Create result.txt containing verified                         │
 │• Stopped: Paused resumed A verdict                                 ││Proof: result.txt contains verified                                 │
-│• Uncommitted changes saved as git stash "ktask: task #1 attempt #1"││                                                                    │
-│• Supervisor yielded this attempt for resume                        ││                                                                    │
-│• Paused; useful work and session retained                          ││                                                                    │
-│• Pause requested; stopping worker                                  ││                                                                    │
+│• Uncommitted changes saved as git stash "ktask: task #1 attempt #1"││Execution: codex/execution / none                                   │
+│• Supervisor yielded this attempt for resume                        ││Review: codex/review / none                                         │
+│• Paused; useful work and session retained                          ││Validation: codex/validation / none                                 │
+│• Pause requested; stopping worker                                  ││Remediation: codex/remediation / none                               │
 │• Existing attempt resumed                                          ││                                                                    │
 │• Supervisor yielded this attempt for resume                        ││                                                                    │
 │• Paused; useful work and session retained                          ││                                                                    │

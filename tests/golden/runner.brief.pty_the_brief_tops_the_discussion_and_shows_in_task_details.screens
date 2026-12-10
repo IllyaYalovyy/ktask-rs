@@ -77,10 +77,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Brief v1 covers the discussion through #1 · AI claude/haiku       ││Goal: Create result.txt containing verified                         │
 │• Task created                                                      ││Proof: result.txt contains verified                                 │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
+│                                                                    ││Execution: codex/execution / none                                   │
+│                                                                    ││Review: codex/review / none                                         │
+│                                                                    ││Validation: codex/validation / none                                 │
+│                                                                    ││Remediation: codex/remediation / none                               │
 │                                                                    ││                                                                    │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
 │                              │Brief v1 · ops (AI claude/haiku)                                            │                              │
@@ -123,9 +123,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Brief v2 not updated: the ops call failed. The previous brief and ││Goal: Create result.txt containing verified                         │
 │  the messages stand · AI claude/haiku                              ││Proof: result.txt contains verified                                 │
-│• Brief v1 covers the discussion through #1 · AI claude/haiku       ││                                                                    │
-│• Task created                                                      ││                                                                    │
-│                                                                    ││                                                                    │
+│• Brief v1 covers the discussion through #1 · AI claude/haiku       ││Execution: codex/execution / none                                   │
+│• Task created                                                      ││Review: codex/review / none                                         │
+│                                                                    ││Validation: codex/validation / none                                 │
 │                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
 │                              │Brief v2 · ops (AI claude/haiku)                                            │                              │
 │                              │Not updated through #2: the ops call failed                                 │                              │

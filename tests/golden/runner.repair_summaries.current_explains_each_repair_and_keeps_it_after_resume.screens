@@ -7,17 +7,17 @@
 │→ ▶ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
 │Verify check build failed. Repair summary pending. See the log.     │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Entered Verify                 ││Goal: Create result.txt containi…│
-│• Entered Implement              ││Proof: result.txt contains verif…│
-│• Current task attempt recorded  ││                                 │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Entered Verify            ││Goal: Create result.txt containing ve…│
+│• Entered Implement         ││Proof: result.txt contains verified   │
+│• Current task attempt      ││Execution: codex/execution / none     │
+│  recorded                  ││Review: codex/review / none           │
+│• Task created              ││Validation: codex/validation / none   │
+│                            ││Remediation: codex/remediation / none │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -32,10 +32,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Entered Verify                                                    ││Goal: Create result.txt containing verified                         │
 │• Entered Implement                                                 ││Proof: result.txt contains verified                                 │
-│• Current task attempt recorded                                     ││                                                                    │
-│• Task created                                                      ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
+│• Current task attempt recorded                                     ││Execution: codex/execution / none                                   │
+│• Task created                                                      ││Review: codex/review / none                                         │
+│                                                                    ││Validation: codex/validation / none                                 │
+│                                                                    ││Remediation: codex/remediation / none                               │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -72,16 +72,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │demo::adds and demo::totals fail on empty input. I will return zero │
 │so totals are correct.                                              │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Existing attempt resumed       ││Goal: Create result.txt containi…│
-│• Supervisor yielded this        ││Proof: result.txt contains verif…│
-│  attempt for resume             ││                                 │
-│• Paused; useful work and        ││                                 │
-│  session retained               ││                                 │
-│• Pause requested; stopping      ││                                 │
-│  worker                         ││                                 │
-│• Entered Verify                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Existing attempt resumed  ││Goal: Create result.txt containing ve…│
+│• Supervisor yielded this   ││Proof: result.txt contains verified   │
+│  attempt for resume        ││Execution: codex/execution / none     │
+│• Paused; useful work and   ││Review: codex/review / none           │
+│  session retained          ││Validation: codex/validation / none   │
+│• Pause requested; stopping ││Remediation: codex/remediation / none │
+│  worker                    ││                                      │
+│• Entered Verify            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -96,10 +96,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Existing attempt resumed                                          ││Goal: Create result.txt containing verified                         │
 │• Supervisor yielded this attempt for resume                        ││Proof: result.txt contains verified                                 │
-│• Paused; useful work and session retained                          ││                                                                    │
-│• Pause requested; stopping worker                                  ││                                                                    │
-│• Entered Verify                                                    ││                                                                    │
-│• Entered Implement                                                 ││                                                                    │
+│• Paused; useful work and session retained                          ││Execution: codex/execution / none                                   │
+│• Pause requested; stopping worker                                  ││Review: codex/review / none                                         │
+│• Entered Verify                                                    ││Validation: codex/validation / none                                 │
+│• Entered Implement                                                 ││Remediation: codex/remediation / none                               │
 │• Current task attempt recorded                                     ││                                                                    │
 │• Task created                                                      ││                                                                    │
 │                                                                    ││                                                                    │
@@ -138,14 +138,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Worker claim (unverified): I corrected empty-input totals. See the  │
 │log for the rest.                                                   │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Entered Repair                 ││Goal: Create result.txt containi…│
-│• Existing attempt resumed       ││Proof: result.txt contains verif…│
-│• Supervisor yielded this        ││                                 │
-│  attempt for resume             ││                                 │
-│• Paused; useful work and        ││                                 │
-│  session retained               ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Entered Repair            ││Goal: Create result.txt containing ve…│
+│• Existing attempt resumed  ││Proof: result.txt contains verified   │
+│• Supervisor yielded this   ││Execution: codex/execution / none     │
+│  attempt for resume        ││Review: codex/review / none           │
+│• Paused; useful work and   ││Validation: codex/validation / none   │
+│  session retained          ││Remediation: codex/remediation / none │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -162,10 +162,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Entered Repair                                                    ││Goal: Create result.txt containing verified                         │
 │• Existing attempt resumed                                          ││Proof: result.txt contains verified                                 │
-│• Supervisor yielded this attempt for resume                        ││                                                                    │
-│• Paused; useful work and session retained                          ││                                                                    │
-│• Pause requested; stopping worker                                  ││                                                                    │
-│• Entered Repair                                                    ││                                                                    │
+│• Supervisor yielded this attempt for resume                        ││Execution: codex/execution / none                                   │
+│• Paused; useful work and session retained                          ││Review: codex/review / none                                         │
+│• Pause requested; stopping worker                                  ││Validation: codex/validation / none                                 │
+│• Entered Repair                                                    ││Remediation: codex/remediation / none                               │
 │• Entered Implement                                                 ││                                                                    │
 │• Current task attempt recorded                                     ││                                                                    │
 │• Task created                                                      ││                                                                    │
@@ -200,16 +200,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │The Queue empty-state and footer screens differ. I will restore the │
 │layout so both views fit.                                           │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Entered Verify                 ││Goal: Create result.txt containi…│
-│• Existing attempt resumed       ││Proof: result.txt contains verif…│
-│• Supervisor yielded this        ││                                 │
-│  attempt for resume             ││                                 │
-│• Paused; useful work and        ││                                 │
-│  session retained               ││                                 │
-│• Pause requested; stopping      ││                                 │
-│  worker                         ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Entered Verify            ││Goal: Create result.txt containing ve…│
+│• Existing attempt resumed  ││Proof: result.txt contains verified   │
+│• Supervisor yielded this   ││Execution: codex/execution / none     │
+│  attempt for resume        ││Review: codex/review / none           │
+│• Paused; useful work and   ││Validation: codex/validation / none   │
+│  session retained          ││Remediation: codex/remediation / none │
+│• Pause requested; stopping ││                                      │
+│  worker                    ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -224,10 +224,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Entered Verify                                                    ││Goal: Create result.txt containing verified                         │
 │• Existing attempt resumed                                          ││Proof: result.txt contains verified                                 │
-│• Supervisor yielded this attempt for resume                        ││                                                                    │
-│• Paused; useful work and session retained                          ││                                                                    │
-│• Pause requested; stopping worker                                  ││                                                                    │
-│• Entered Verify                                                    ││                                                                    │
+│• Supervisor yielded this attempt for resume                        ││Execution: codex/execution / none                                   │
+│• Paused; useful work and session retained                          ││Review: codex/review / none                                         │
+│• Pause requested; stopping worker                                  ││Validation: codex/validation / none                                 │
+│• Entered Verify                                                    ││Remediation: codex/remediation / none                               │
 │• Entered Implement                                                 ││                                                                    │
 │• Current task attempt recorded                                     ││                                                                    │
 │• Task created                                                      ││                                                                    │
@@ -266,14 +266,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │single-row reports and filtered exports that finish on a page       │
 │boundary. See the log for the rest.                                 │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Entered Review                 ││Goal: Create result.txt containi…│
-│• Entered Verify                 ││Proof: result.txt contains verif…│
-│• Entered Repair                 ││                                 │
-│• Entered Verify                 ││                                 │
-│• Entered Repair                 ││                                 │
-│• Existing attempt resumed       ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Entered Review            ││Goal: Create result.txt containing ve…│
+│• Entered Verify            ││Proof: result.txt contains verified   │
+│• Entered Repair            ││Execution: codex/execution / none     │
+│• Entered Verify            ││Review: codex/review / none           │
+│• Entered Repair            ││Validation: codex/validation / none   │
+│• Existing attempt resumed  ││Remediation: codex/remediation / none │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -290,10 +290,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Entered Review                                                    ││Goal: Create result.txt containing verified                         │
 │• Entered Verify                                                    ││Proof: result.txt contains verified                                 │
-│• Entered Repair                                                    ││                                                                    │
-│• Entered Verify                                                    ││                                                                    │
-│• Entered Repair                                                    ││                                                                    │
-│• Existing attempt resumed                                          ││                                                                    │
+│• Entered Repair                                                    ││Execution: codex/execution / none                                   │
+│• Entered Verify                                                    ││Review: codex/review / none                                         │
+│• Entered Repair                                                    ││Validation: codex/validation / none                                 │
+│• Existing attempt resumed                                          ││Remediation: codex/remediation / none                               │
 │• Supervisor yielded this attempt for resume                        ││                                                                    │
 │• Paused; useful work and session retained                          ││                                                                    │
 │• Pause requested; stopping worker                                  ││                                                                    │
@@ -328,16 +328,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Two blockers remain: missing last row and duplicate header. Keep    │
 │the row and emit one header so exports can be imported.             │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Direction · round 2 ·          ││Goal: Create result.txt containi…│
-│  improving: The work is closer… ││Proof: result.txt contains verif…│
-│• Entered Validate               ││                                 │
-│• Entered Review                 ││                                 │
-│• Entered Verify                 ││                                 │
-│• Entered Verify                 ││                                 │
-│• Existing attempt resumed       ││                                 │
-│• Supervisor yielded this        ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Direction · round 2 ·     ││Goal: Create result.txt containing ve…│
+│  improving: The work is…   ││Proof: result.txt contains verified   │
+│• Entered Validate          ││Execution: codex/execution / none     │
+│• Entered Review            ││Review: codex/review / none           │
+│• Entered Verify            ││Validation: codex/validation / none   │
+│• Entered Verify            ││Remediation: codex/remediation / none │
+│• Existing attempt resumed  ││                                      │
+│• Supervisor yielded this   ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -398,10 +398,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Direction · round 2 · improving: The work is closer to done.      ││Goal: Create result.txt containing verified                         │
 │• Entered Validate                                                  ││Proof: result.txt contains verified                                 │
-│• Entered Review                                                    ││                                                                    │
-│• Entered Verify                                                    ││                                                                    │
-│• Entered Verify                                                    ││                                                                    │
-│• Existing attempt resumed                                          ││                                                                    │
+│• Entered Review                                                    ││Execution: codex/execution / none                                   │
+│• Entered Verify                                                    ││Review: codex/review / none                                         │
+│• Entered Verify                                                    ││Validation: codex/validation / none                                 │
+│• Existing attempt resumed                                          ││Remediation: codex/remediation / none                               │
 │• Supervisor yielded this attempt for resume                        ││                                                                    │
 │• Paused; useful work and session retained                          ││                                                                    │
 │• Pause requested; stopping worker                                  ││                                                                    │

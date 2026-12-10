@@ -48,9 +48,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• revision 2 saved                                        ││Goal: Create result.txt containing verified               │
 │• Task created                                            ││Proof: result.txt contains verified                       │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│                                                          ││Execution: unconfigured                                   │
+│                                                          ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
 │                    ╭ Project checks ────────────────────────────────────────────────────────────╮                    │
 │                    │Select a check, then Apply to edit or enable/disable.                       │                    │
 │                    │build [disabled]: test -f result.txt                                        │                    │

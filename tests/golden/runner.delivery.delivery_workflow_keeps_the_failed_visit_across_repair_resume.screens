@@ -8,16 +8,16 @@
 │→ ○ Push                                                            │
 │Why: The checked release manifest is missing                        │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containi…│
-│  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…││Proof: result.txt contains verif…│
-│• Direction · round 0 ·          ││                                 │
-│  improving: The work is closer… ││                                 │
-│• Entered Validate               ││                                 │
-│• Entered Review                 ││                                 │
-│• Entered Verify                 ││                                 │
-│• Entered Implement              ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• xxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containing ve…│
+│  xxxxxxxxxxxxxxxxxxxxxxxxx…││Proof: result.txt contains verified   │
+│• Direction · round 0 ·     ││Execution: codex/execution / none     │
+│  improving: The work is…   ││Review: codex/review / none           │
+│• Entered Validate          ││Validation: codex/validation / none   │
+│• Entered Review            ││Remediation: codex/remediation / none │
+│• Entered Verify            ││                                      │
+│• Entered Implement         ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -56,10 +56,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containing verified               │
 │  xxxxxxxx                                                ││Proof: result.txt contains verified                       │
-│• Direction · round 0 · improving: The work is closer to  ││                                                          │
-│  done.                                                   ││                                                          │
-│• Entered Validate                                        ││                                                          │
-│• Entered Review                                          ││                                                          │
+│• Direction · round 0 · improving: The work is closer to  ││Execution: codex/execution / none                         │
+│  done.                                                   ││Review: codex/review / none                               │
+│• Entered Validate                                        ││Validation: codex/validation / none                       │
+│• Entered Review                                          ││Remediation: codex/remediation / none                     │
 │• Entered Verify                                          ││                                                          │
 │• Entered Implement                                       ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
@@ -208,16 +208,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ▶ Repair×2 <t>                                                    │
 │Why: The checked release manifest is missing                        │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containi…│
-│  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…││Proof: result.txt contains verif…│
-│• Direction · round 0 ·          ││                                 │
-│  improving: The work is closer… ││                                 │
-│• Entered Validate               ││                                 │
-│• Entered Review                 ││                                 │
-│• Entered Verify                 ││                                 │
-│• Entered Implement              ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• xxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containing ve…│
+│  xxxxxxxxxxxxxxxxxxxxxxxxx…││Proof: result.txt contains verified   │
+│• Direction · round 0 ·     ││Execution: codex/execution / none     │
+│  improving: The work is…   ││Review: codex/review / none           │
+│• Entered Validate          ││Validation: codex/validation / none   │
+│• Entered Review            ││Remediation: codex/remediation / none │
+│• Entered Verify            ││                                      │
+│• Entered Implement         ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -256,10 +256,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containing verified               │
 │  xxxxxxxx                                                ││Proof: result.txt contains verified                       │
-│• Direction · round 0 · improving: The work is closer to  ││                                                          │
-│  done.                                                   ││                                                          │
-│• Entered Validate                                        ││                                                          │
-│• Entered Review                                          ││                                                          │
+│• Direction · round 0 · improving: The work is closer to  ││Execution: codex/execution / none                         │
+│  done.                                                   ││Review: codex/review / none                               │
+│• Entered Validate                                        ││Validation: codex/validation / none                       │
+│• Entered Review                                          ││Remediation: codex/remediation / none                     │
 │• Entered Verify                                          ││                                                          │
 │• Entered Implement                                       ││                                                          │
 │• Current task attempt recorded                           ││                                                          │
@@ -408,16 +408,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ✗ PR <t> → ▶ Repair×2 <t>                                         │
 │Why: The checked release manifest is missing                        │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containi…│
-│  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…││Proof: result.txt contains verif…│
-│• Direction · round 0 ·          ││                                 │
-│  improving: The work is closer… ││                                 │
-│• Entered Validate               ││                                 │
-│• Entered Review                 ││                                 │
-│• Entered Verify                 ││                                 │
-│• Entered Implement              ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• xxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containing ve…│
+│  xxxxxxxxxxxxxxxxxxxxxxxxx…││Proof: result.txt contains verified   │
+│• Direction · round 0 ·     ││Execution: codex/execution / none     │
+│  improving: The work is…   ││Review: codex/review / none           │
+│• Entered Validate          ││Validation: codex/validation / none   │
+│• Entered Review            ││Remediation: codex/remediation / none │
+│• Entered Verify            ││                                      │
+│• Entered Implement         ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -456,10 +456,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containing verified               │
 │  xxxxxxxx                                                ││Proof: result.txt contains verified                       │
-│• Direction · round 0 · improving: The work is closer to  ││                                                          │
-│  done.                                                   ││                                                          │
-│• Entered Validate                                        ││                                                          │
-│• Entered Review                                          ││                                                          │
+│• Direction · round 0 · improving: The work is closer to  ││Execution: codex/execution / none                         │
+│  done.                                                   ││Review: codex/review / none                               │
+│• Entered Validate                                        ││Validation: codex/validation / none                       │
+│• Entered Review                                          ││Remediation: codex/remediation / none                     │
 │• Entered Verify                                          ││                                                          │
 │• Entered Implement                                       ││                                                          │
 │• Current task attempt recorded                           ││                                                          │

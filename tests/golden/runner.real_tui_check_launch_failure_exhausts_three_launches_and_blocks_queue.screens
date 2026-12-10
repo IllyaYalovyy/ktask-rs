@@ -80,10 +80,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Instance observer assessment unavailable: storage:      ││Goal: Create result.txt containing verified               │
 │  Permission denied (os error 13)                         ││Proof: result.txt contains verified                       │
-│• Current task attempt recorded                           ││                                                          │
-│• storage: Permission denied (os error 13)                ││                                                          │
-│• Entered Repair                                          ││                                                          │
-│• Current task attempt recorded                           ││                                                          │
+│• Current task attempt recorded                           ││Execution: codex/execution / none                         │
+│• storage: Permission denied (os error 13)                ││Review: codex/review / none                               │
+│• Entered Repair                                          ││Validation: codex/validation / none                       │
+│• Current task attempt recorded                           ││Remediation: codex/remediation / none                     │
 │• storage: Permission denied (os error 13)                ││                                                          │
 │  Full log:…                                              ││                                                          │
 │• Entered Verify                                          ││                                                          │
@@ -115,10 +115,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Instance observer assessment unavailable: storage:      ││Goal: Create result.txt containing verified               │
 │  Permission denied (os error 13)                         ││Proof: result.txt contains verified                       │
-│• Current task attempt recorded                           ││                                                          │
-│• storage: Permission denied (os error 13)                ││                                                          │
-│• Entered Repair                                          ││                                                          │
-│• Current task attempt recorded                           ││                                                          │
+│• Current task attempt recorded                           ││Execution: codex/execution / none                         │
+│• storage: Permission denied (os error 13)                ││Review: codex/review / none                               │
+│• Entered Repair                                          ││Validation: codex/validation / none                       │
+│• Current task attempt recorded                           ││Remediation: codex/remediation / none                     │
 │• storage: Permission denied (os error 13)                ││                                                          │
 │  Full log:…                                              ││                                                          │
 │• Entered Verify                                          ││                                                          │

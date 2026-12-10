@@ -7,17 +7,17 @@
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Missing project check                                          │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Latest event detailed context  ││Goal: Persist a real task        │
-│  continues here                 ││Proof: Survives restart          │
-│• Event 8                        ││                                 │
-│• Event 7                        ││                                 │
-│• Event 6                        ││                                 │
-│• Event 5                        ││                                 │
-│• Event 4                        ││                                 │
-│• Event 3                        ││                                 │
-│• Event 2                        ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Latest event detailed     ││Goal: Persist a real task             │
+│  context continues here    ││Proof: Survives restart               │
+│• Event 8                   ││Execution: codex/activity-fixture-0 /…│
+│• Event 7                   ││Review: claude/opus / high            │
+│• Event 6                   ││Validation: claude/sonnet / high      │
+│• Event 5                   ││Remediation: claude/fable / high      │
+│• Event 4                   ││                                      │
+│• Event 3                   ││                                      │
+│• Event 2                   ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -32,10 +32,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Latest event detailed context continues here  ││Goal: Persist a real task                       │
 │• Event 8                                       ││Proof: Survives restart                         │
-│• Event 7                                       ││                                                │
-│• Event 6                                       ││                                                │
-│• Event 5                                       ││                                                │
-│• Event 4                                       ││                                                │
+│• Event 7                                       ││Execution: codex/activity-fixture-0 / none      │
+│• Event 6                                       ││Review: claude/opus / high                      │
+│• Event 5                                       ││Validation: claude/sonnet / high                │
+│• Event 4                                       ││Remediation: claude/fable / high                │
 │• Event 3                                       ││                                                │
 │• Event 2                                       ││                                                │
 │• Event 1                                       ││                                                │
@@ -61,17 +61,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Recorded failure · All 1 coding attempts are used.             │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Stop event visible             ││Goal: Persist a real task        │
-│• Current task attempt recorded  ││Proof: Survives restart          │
-│• Latest event detailed context  ││                                 │
-│  continues here                 ││                                 │
-│• Event 8                        ││                                 │
-│• Event 7                        ││                                 │
-│• Event 6                        ││                                 │
-│• Event 5                        ││                                 │
-│• Event 4                        ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Stop event visible        ││Goal: Persist a real task             │
+│• Current task attempt      ││Proof: Survives restart               │
+│  recorded                  ││Execution: codex/activity-fixture-0 /…│
+│• Latest event detailed     ││Review: claude/opus / high            │
+│  context continues here    ││Validation: claude/sonnet / high      │
+│• Event 8                   ││Remediation: claude/fable / high      │
+│• Event 7                   ││                                      │
+│• Event 6                   ││                                      │
+│• Event 5                   ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Retry] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

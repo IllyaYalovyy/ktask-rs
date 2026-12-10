@@ -30,6 +30,7 @@ pub(crate) struct ProjectData {
     pub observer_alive: bool,
     pub runner_registered: bool,
     pub planner_review: Option<String>,
+    pub oversight_models: [model::Model; 3],
 }
 
 pub(crate) fn read(service: &mut Service, paths: &Paths) -> Result<ProjectData, String> {
@@ -45,6 +46,7 @@ pub(crate) fn read(service: &mut Service, paths: &Paths) -> Result<ProjectData, 
         let snapshot = service.snapshot_brief().map_err(|e| e.to_string())?;
         let launch_storage_pause = service.launch_storage_pause().map_err(|e| e.to_string())?;
         Ok(ProjectData {
+            oversight_models: oversight_models(service)?,
             session: snapshot.session,
             workflow_config: snapshot.workflow_config,
             launch_storage_pause,
@@ -67,6 +69,12 @@ pub(crate) fn read(service: &mut Service, paths: &Paths) -> Result<ProjectData, 
             },
         })
     })
+}
+
+/// The review, validation and remediation models the project's runs use now.
+pub(crate) fn oversight_models(service: &Service) -> Result<[model::Model; 3], String> {
+    let [_, oversight @ ..] = service.defaults().map_err(|e| e.to_string())?;
+    Ok(oversight.map(|config| crate::projection::project_model(config.as_ref())))
 }
 
 /// Reads again until the supervisor's liveness is the same before and after, so
@@ -118,6 +126,7 @@ pub(crate) fn show(
         .collect();
     screen.execution_session = data.session;
     screen.workflow_config = data.workflow_config;
+    screen.oversight_models = data.oversight_models;
     screen.launch_storage_pause = data.launch_storage_pause;
     screen.supervisor_alive = Some(data.supervisor_alive);
     screen.queue = queue;

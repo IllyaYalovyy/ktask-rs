@@ -7,17 +7,17 @@
 │→ ○ Review → ○ Validate → ○ Commit → – Push                         │
 │#1 asks you: Run ktask check-set build --command true.              │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• remediator codex/remediation   ││Goal: Create result.txt containi…│
-│  asks: Run ktask check-set…     ││Proof: result.txt contains verif…│
-│• Asked the owner: Run ktask     ││                                 │
-│  check-set build --command true.││                                 │
-│• registered_tool Project        ││                                 │
-│  execution setup: Project…      ││                                 │
-│• Current task attempt recorded  ││                                 │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• remediator                ││Goal: Create result.txt containing ve…│
+│  codex/remediation asks:…  ││Proof: result.txt contains verified   │
+│• Asked the owner: Run      ││Execution: codex/execution / none     │
+│  ktask check-set build…    ││Review: codex/review / none           │
+│• registered_tool Project   ││Validation: codex/validation / none   │
+│  execution setup: Project… ││Remediation: codex/remediation / none │
+│• Current task attempt      ││                                      │
+│  recorded                  ││                                      │
+│• Task created              ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -31,16 +31,16 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Why: Configure the execution model in Models (codex, claude or      │
 │opencode)                                                           │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• command conflict: Configure    ││Goal: Create result.txt containi…│
-│  the execution model in Models… ││Proof: result.txt contains verif…│
-│• revision 3 saved               ││                                 │
-│• revision 2 rejected by human:  ││                                 │
-│  owner                          ││                                 │
-│• remediator codex/remediation   ││                                 │
-│  asks: Run ktask check-set…     ││                                 │
-│• Asked the owner: Run ktask     ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• command conflict:         ││Goal: Create result.txt containing ve…│
+│  Configure the execution…  ││Proof: result.txt contains verified   │
+│• revision 3 saved          ││Execution: unconfigured               │
+│• revision 2 rejected by    ││Review: codex/review / none           │
+│  human: owner              ││Validation: codex/validation / none   │
+│• remediator                ││Remediation: codex/remediation / none │
+│  codex/remediation asks:…  ││                                      │
+│• Asked the owner: Run      ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [u Readiness] [r Run] [p Pause] [o Results] [D Mark done] [F8 More]
 command conflict: Configure the execution model in Models (codex, cla…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

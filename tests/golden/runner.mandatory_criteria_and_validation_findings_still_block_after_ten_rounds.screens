@@ -9,15 +9,15 @@
 │Why: Remediation did not finish the task after 3 remediator turns.  │
 │Work and evidence are retained. · The worker's rounds and the…      │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Direction · round 10 ·         ││Goal: Create result.txt containi…│
-│  improving: The work is closer… ││Proof: result.txt contains verif…│
-│• Entered Validate               ││                                 │
-│• Entered Review                 ││                                 │
-│• Entered Verify                 ││                                 │
-│• Direction · round 9 ·          ││                                 │
-│  improving: The work is closer… ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Direction · round 10 ·    ││Goal: Create result.txt containing ve…│
+│  improving: The work is…   ││Proof: result.txt contains verified   │
+│• Entered Validate          ││Execution: codex/execution / none     │
+│• Entered Review            ││Review: codex/review / none           │
+│• Entered Verify            ││Validation: codex/validation / none   │
+│• Direction · round 9 ·     ││Remediation: codex/remediation / none │
+│  improving: The work is…   ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Retry] [p Pause] [s Stop] [o Results] [D Mark done] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -55,15 +55,15 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Why: Remediation did not finish the task after 3 remediator turns.  │
 │Work and evidence are retained. · The worker's rounds and the…      │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Direction · round 10 ·         ││Goal: Create result.txt containi…│
-│  improving: The work is closer… ││Proof: result.txt contains verif…│
-│• Entered Validate               ││                                 │
-│• Entered Review                 ││                                 │
-│• Entered Verify                 ││                                 │
-│• Direction · round 9 ·          ││                                 │
-│  improving: The work is closer… ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Direction · round 10 ·    ││Goal: Create result.txt containing ve…│
+│  improving: The work is…   ││Proof: result.txt contains verified   │
+│• Entered Validate          ││Execution: codex/execution / none     │
+│• Entered Review            ││Review: codex/review / none           │
+│• Entered Verify            ││Validation: codex/validation / none   │
+│• Direction · round 9 ·     ││Remediation: codex/remediation / none │
+│  improving: The work is…   ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Retry] [p Pause] [s Stop] [o Results] [D Mark done] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

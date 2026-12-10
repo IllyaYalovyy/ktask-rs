@@ -6,18 +6,18 @@
 │✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review    │
 │→ ○ Validate → ○ Commit → – Push                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Current task attempt recorded  ││Goal: Create result.txt containi…│
-│• Task created                   ││Proof: result.txt contains verif…│
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Current task attempt      ││Goal: Create result.txt containing ve…│
+│  recorded                  ││Proof: result.txt contains verified   │
+│• Task created              ││Execution: codex/execution / none     │
+│                            ││Review: codex/review / none           │
+│                            ││Validation: codex/validation / none   │
+│                            ││Remediation: codex/remediation / none │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -29,18 +29,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review    │
 │→ ○ Validate → ○ Commit → – Push                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Supervisor yielded this        ││Goal: Create result.txt containi…│
-│  attempt for resume             ││Proof: result.txt contains verif…│
-│• Pause requested; stopping      ││                                 │
-│  worker                         ││                                 │
-│• Current task attempt recorded  ││                                 │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Supervisor yielded this   ││Goal: Create result.txt containing ve…│
+│  attempt for resume        ││Proof: result.txt contains verified   │
+│• Pause requested; stopping ││Execution: codex/execution / none     │
+│  worker                    ││Review: codex/review / none           │
+│• Current task attempt      ││Validation: codex/validation / none   │
+│  recorded                  ││Remediation: codex/remediation / none │
+│• Task created              ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 Pause requested
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -8,10 +8,10 @@
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Task created                                  ││Goal: Create result.txt containing verified     │
 │                                                ││Proof: result.txt contains verified             │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│                                                ││Execution: codex/execution / none               │
+│                                                ││Review: codex/review / none                     │
+│                                                ││Validation: codex/validation / none             │
+│                                                ││Remediation: codex/remediation / none           │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │

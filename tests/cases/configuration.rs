@@ -1959,3 +1959,139 @@ fn project_template_scope(
     })?;
     Ok(())
 }
+
+fn codex(model: &str, effort: Option<&str>) -> Option<ModelConfig> {
+    Some(ModelConfig {
+        provider: "codex".into(),
+        model: model.into(),
+        effort: effort.map(Into::into),
+    })
+}
+
+/// Clicks a form field, first paging to it when the short form does not show it.
+fn click_field(t: &mut Terminal, label: &str) -> Result {
+    if !t.current_screen().contains(label) {
+        t.click("Fields +")?;
+        t.screen(label, |s| s.contains(label))?;
+    }
+    t.click(label)
+}
+
+/// The brief's line for `role`, whole: the pane is wide enough for every role line.
+fn brief_line<'a>(s: &'a str, role: &str) -> &'a str {
+    let prefix = format!("{role}: ");
+    s.lines()
+        .find_map(|line| line.split('│').find(|cell| cell.starts_with(&prefix)))
+        .map(str::trim_end)
+        .unwrap_or_else(|| panic!("no {role} line in the brief:\n{s}"))
+}
+
+/// Current shows the executor the task pinned and the review, validation and remediation
+/// models the project uses now, so a change to the defaults shows without a new revision.
+#[test]
+fn current_task_brief_shows_the_pinned_executor_and_current_defaults() -> Result {
+    for (cols, rows) in [(70, 22), (110, 30)] {
+        for mouse in [false, true] {
+            let scratch = support::sandbox()?;
+            let root = scratch.path();
+            offline_setup(root)?;
+            let mut setup = service(root)?;
+            let blank = setup.project_overrides()?;
+            let mut defaults = blank.clone();
+            defaults[1] = codex("exec", Some("medium"));
+            defaults[2] = codex("rev", Some("high"));
+            // Validation has no effort; remediation has no model at all.
+            defaults[3] = codex("val", None);
+            setup.save_project_overrides(&blank, &defaults)?;
+            let id = setup.create(
+                &[ktask_rs_mk3::application::Definition {
+                    title: "Models shown".into(),
+                    goal: "Goal".into(),
+                    criteria: vec!["Check".into()],
+                    kind: ktask_rs_mk3::application::Kind::Ai,
+                    category: None,
+                    lenses: None,
+                    models: setup.defaults()?,
+                    attempt_limit: Some(3),
+                    timeout_ms: None,
+                    stage_timeout_ms: None,
+                    check_runs: 1,
+                }],
+                None,
+                true,
+            )?[0];
+            let mut t = Terminal::open_real(BIN, root, cols, rows)?;
+            let first = screen_with_text(&t, mouse, "CURRENT MODELS", "Remediation: unconfigured")?;
+            assert_eq!(
+                brief_line(&first, "Execution"),
+                "Execution: codex/exec / medium"
+            );
+            assert_eq!(brief_line(&first, "Review"), "Review: codex/rev / high");
+            // An unset effort reads "none", as on every other screen.
+            assert_eq!(
+                brief_line(&first, "Validation"),
+                "Validation: codex/val / none"
+            );
+            assert_eq!(
+                brief_line(&first, "Remediation"),
+                "Remediation: unconfigured"
+            );
+
+            // The owner changes the defaults in Configuration: the executor stays pinned.
+            open(&mut t, mouse, "9", "9 Config", "Storage: task output")?;
+            open(&mut t, mouse, "m", "m Defaults", "Project model defaults")?;
+            if mouse {
+                t.click("execution provider/model")?;
+                t.send("\x01codex/newexec")?;
+                t.screen("execution set", |s| {
+                    field(s, "execution provider/model").contains("codex/newexec")
+                })?;
+                click_field(&mut t, "remediation provider/model")?;
+                t.send("\x01codex/fix")?;
+                t.screen("remediation model set", |s| {
+                    field(s, "remediation provider/model").contains("codex/fix")
+                })?;
+                click_field(&mut t, "remediation effort")?;
+                t.send("high")?;
+            } else {
+                // Planning model and effort come first, then two fields for each role.
+                t.send("\t\t\x01codex/newexec\t\t\t\t\t\t\x01codex/fix\thigh")?;
+            }
+            t.screen("remediation set", |s| {
+                field(s, "remediation effort").contains("high")
+            })?;
+            apply(&mut t, mouse)?;
+            open(&mut t, mouse, "1", "1 Current", "Task brief")?;
+            let changed = screen_with_text(
+                &t,
+                mouse,
+                "DEFAULTS CHANGED",
+                "Remediation: codex/fix / high",
+            )?;
+            assert_eq!(
+                brief_line(&changed, "Execution"),
+                "Execution: codex/exec / medium"
+            );
+            assert_eq!(
+                brief_line(&changed, "Remediation"),
+                "Remediation: codex/fix / high"
+            );
+            assert_eq!(service(root)?.task(id)?.unwrap().revisions.len(), 1);
+
+            // Another writer, such as the CLI, changes them too.
+            let saved = setup.project_overrides()?;
+            let mut elsewhere = saved.clone();
+            elsewhere[2] = codex("rev", Some("low"));
+            setup.save_project_overrides(&saved, &elsewhere)?;
+            screen_with_text(
+                &t,
+                mouse,
+                "DEFAULTS CHANGED ELSEWHERE",
+                "Review: codex/rev / low",
+            )?;
+            assert_eq!(service(root)?.task(id)?.unwrap().revisions.len(), 1);
+            quit(&mut t)?;
+        }
+    }
+    Ok(())
+}

@@ -11,8 +11,8 @@
 │• revision 2 sa│Revision 1 · Historical intent                                              │               │
 │• Historical fa│Approval: ready · ai: Evidence AI · Category: code (built-in, checks apply) │               │
 │• Current task │· Review lenses: architecture                                               │               │
-│• revision 1 ap│Goal: Original pinned goal                                                  │               │
-│• Task created │Acceptance: 1: Original pinned criterion                                    │               │
+│• revision 1 ap│Goal: Original pinned goal                                                  │h              │
+│• Task created │Acceptance: 1: Original pinned criterion                                    │gh             │
 │               │execution: codex/old-role-0 / high                                          │               │
 │               │Attempt limit: 7 · Task limit: 2 min 3 s · Stage limit: Off                 │               │
 │               │Active <t> · waiting <t>                                                    │               │
@@ -50,8 +50,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• revision 2 sa│Usage: 1 calls · uncached unknown · cache read unknown · cache write        │               │
 │• Historical fa│unknown · output unknown · ? new tokens                                     │               │
 │• Current task │execution: codex/old-role-0 / high · 1 calls · uncached unknown · cache     │               │
-│• revision 1 ap│read unknown · cache write unknown · output unknown · ? new tokens ·        │               │
-│• Task created │provider time <t>                                                           │               │
+│• revision 1 ap│read unknown · cache write unknown · output unknown · ? new tokens ·        │h              │
+│• Task created │provider time <t>                                                           │gh             │
 │               │                                                                            │               │
 │               │#1 v6 · Draft · ai                                                          │               │
 │               │New ready intent                                                            │               │
@@ -89,8 +89,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• revision 2 sa│Actions: Approve, Reject, Edit, Move, Mark done, Set or clear stop after    │               │
 │• Historical fa│completion                                                                  │               │
 │• Current task │Current Revision 2 · New ready intent                                       │               │
-│• revision 1 ap│Approval: ready · ai: Evidence AI · Category: code (built-in, checks apply) │               │
-│• Task created │· Review lenses: architecture                                               │               │
+│• revision 1 ap│Approval: ready · ai: Evidence AI · Category: code (built-in, checks apply) │h              │
+│• Task created │· Review lenses: architecture                                               │gh             │
 │               │Goal: New ready goal                                                        │               │
 │               │Acceptance: 1: Survives restart                                             │               │
 │               │execution: codex/new-default-1 / xhigh                                      │               │

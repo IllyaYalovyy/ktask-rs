@@ -7,17 +7,17 @@
 │→ ○ Review → ○ Validate → ○ Commit → – Push                         │
 │#1 asks you: Run ./setup-runtime.                                   │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• remediator codex/remediation   ││Goal: Create result.txt containi…│
-│  asks: Run ./setup-runtime.     ││Proof: result.txt contains verif…│
-│• Asked the owner: Run           ││                                 │
-│  ./setup-runtime.               ││                                 │
-│• Uncommitted changes saved as   ││                                 │
-│  git stash "ktask: task #1…     ││                                 │
-│• executable                     ││                                 │
-│  missing-runtime-tool:…         ││                                 │
-│• executable                     ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• remediator                ││Goal: Create result.txt containing ve…│
+│  codex/remediation asks:…  ││Proof: result.txt contains verified   │
+│• Asked the owner: Run      ││Execution: codex/execution / none     │
+│  ./setup-runtime.          ││Review: codex/review / none           │
+│• Uncommitted changes saved ││Validation: codex/validation / none   │
+│  as git stash "ktask: task…││Remediation: codex/remediation / none │
+│• executable                ││                                      │
+│  missing-runtime-tool:…    ││                                      │
+│• executable                ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -79,10 +79,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• remediator codex/remediation asks: Run        ││Goal: Create result.txt containing verified     │
 │  ./setup-runtime.                              ││Proof: result.txt contains verified             │
-│• Asked the owner: Run ./setup-runtime.         ││                                                │
-│• Uncommitted changes saved as git stash        ││                                                │
-│  "ktask: task #1 attempt #1"                   ││                                                │
-│• executable missing-runtime-tool:              ││                                                │
+│• Asked the owner: Run ./setup-runtime.         ││Execution: codex/execution / none               │
+│• Uncommitted changes saved as git stash        ││Review: codex/review / none                     │
+│  "ktask: task #1 attempt #1"                   ││Validation: codex/validation / none             │
+│• executable missing-runtime-tool:              ││Remediation: codex/remediation / none           │
 │  missing-runtime-tool. Missing from PATH. The… ││                                                │
 │• executable missing-runtime-tool ≥1.2.3 · The  ││                                                │
 │  fixture requires the tool API in version…     ││                                                │

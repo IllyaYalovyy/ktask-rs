@@ -7,17 +7,17 @@
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: The runner exited before the attempt finished                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Current task attempt recorded  ││Goal: Persist a real task        │
-│• Task created                   ││Proof: Survives restart          │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Current task attempt      ││Goal: Persist a real task             │
+│  recorded                  ││Proof: Survives restart               │
+│• Task created              ││Execution: codex/fixture-model / none │
+│                            ││Review: claude/opus / high            │
+│                            ││Validation: claude/sonnet / high      │
+│                            ││Remediation: claude/fable / high      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -168,17 +168,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Paused for inspection                                          │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Supervisor yielded this        ││Goal: Persist a real task        │
-│  attempt for resume             ││Proof: Survives restart          │
-│• Current task attempt recorded  ││                                 │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Supervisor yielded this   ││Goal: Persist a real task             │
+│  attempt for resume        ││Proof: Survives restart               │
+│• Current task attempt      ││Execution: codex/fixture-model / none │
+│  recorded                  ││Review: claude/opus / high            │
+│• Task created              ││Validation: claude/sonnet / high      │
+│                            ││Remediation: claude/fable / high      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -191,17 +191,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Check failed for fixture                                       │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Existing attempt resumed       ││Goal: Persist a real task        │
-│• Supervisor yielded this        ││Proof: Survives restart          │
-│  attempt for resume             ││                                 │
-│• Paused for inspection          ││                                 │
-│• Current task attempt recorded  ││                                 │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Existing attempt resumed  ││Goal: Persist a real task             │
+│• Supervisor yielded this   ││Proof: Survives restart               │
+│  attempt for resume        ││Execution: codex/fixture-model / none │
+│• Paused for inspection     ││Review: claude/opus / high            │
+│• Current task attempt      ││Validation: claude/sonnet / high      │
+│  recorded                  ││Remediation: claude/fable / high      │
+│• Task created              ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Retry] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -308,10 +308,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Current task attempt recorded                 ││Goal: Persist a real task                       │
 │• Task created                                  ││Proof: Survives restart                         │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│                                                ││Execution: codex/fixture-model / none           │
+│                                                ││Review: claude/opus / high                      │
+│                                                ││Validation: claude/sonnet / high                │
+│                                                ││Remediation: claude/fable / high                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -525,10 +525,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume    ││Goal: Persist a real task                       │
 │• Current task attempt recorded                 ││Proof: Survives restart                         │
-│• Task created                                  ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│• Task created                                  ││Execution: codex/fixture-model / none           │
+│                                                ││Review: claude/opus / high                      │
+│                                                ││Validation: claude/sonnet / high                │
+│                                                ││Remediation: claude/fable / high                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -556,10 +556,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Existing attempt resumed                      ││Goal: Persist a real task                       │
 │• Supervisor yielded this attempt for resume    ││Proof: Survives restart                         │
-│• Paused for inspection                         ││                                                │
-│• Current task attempt recorded                 ││                                                │
-│• Task created                                  ││                                                │
-│                                                ││                                                │
+│• Paused for inspection                         ││Execution: codex/fixture-model / none           │
+│• Current task attempt recorded                 ││Review: claude/opus / high                      │
+│• Task created                                  ││Validation: claude/sonnet / high                │
+│                                                ││Remediation: claude/fable / high                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │

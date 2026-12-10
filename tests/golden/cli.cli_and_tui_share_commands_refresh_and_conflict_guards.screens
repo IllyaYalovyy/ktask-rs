@@ -7,17 +7,17 @@
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Missing project check                                          │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Task created                   ││Goal: Goal                       │
-│                                 ││Proof: Check                     │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Task created              ││Goal: Goal                            │
+│                            ││Proof: Check                          │
+│                            ││Execution: claude/sonnet / high       │
+│                            ││Review: claude/opus / high            │
+│                            ││Validation: claude/sonnet / high      │
+│                            ││Remediation: claude/fable / high      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

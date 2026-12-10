@@ -8,10 +8,10 @@
 ╭ Activity ───────────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh                   ││Goal: Create result.txt containing verified                    │
 │• Stopped: Change delivery settings                            ││Proof: result.txt contains verified                            │
-│• Supervisor yielded this attempt for resume                   ││                                                               │
-│• Paused; useful work and session retained                     ││                                                               │
-│• Pause requested; stopping worker                             ││                                                               │
-│• Direction · round 0 · improving: The work is closer to done. ││                                                               │
+│• Supervisor yielded this attempt for resume                   ││Execution: codex/execution / none                              │
+│• Paused; useful work and session retained                     ││Review: codex/review / none                                    │
+│• Pause requested; stopping worker                             ││Validation: codex/validation / none                            │
+│• Direction · round 0 · improving: The work is closer to done. ││Remediation: codex/remediation / none                          │
 │• Entered Validate                                             ││                                                               │
 │• Entered Review                                               ││                                                               │
 │• Entered Verify                                               ││                                                               │

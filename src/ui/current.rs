@@ -8,7 +8,7 @@ use super::{
 use crate::{
     app::{Action, App, Output},
     application::{explanation::Message, situation::Situation},
-    presentation::{Kind, Status, Task},
+    presentation::{Kind, Model, ROLES, Status, Task},
 };
 use ratatui::{
     Frame,
@@ -17,6 +17,10 @@ use ratatui::{
     text::Line,
     widgets::Paragraph,
 };
+
+/// The brief's narrowest width: room for a role line such as
+/// "Remediation: codex/remediation / high".
+const BRIEF_WIDTH: u16 = 40;
 
 /// Rows the owner's question may take; its discussion keeps the whole text.
 const QUESTION_ROWS: usize = 3;
@@ -100,19 +104,30 @@ pub(super) fn has_panel_action(app: &App, action: Action) -> bool {
     }
 }
 
-fn brief(task: &Task, width: u16) -> Vec<Line<'static>> {
+/// The goal, the proof, and the models that handle the task: its pinned executor and the
+/// project's current review, validation and remediation defaults. One line each, so a
+/// narrow pane under a tall Workflow panel still shows every role.
+fn brief(task: &Task, oversight: &[Model; 3], width: u16) -> Vec<Line<'static>> {
     let revision = task.approvable_draft().unwrap_or_else(|| task.definition());
-    vec![
-        Line::raw(shortened(
-            &format!("Goal: {}", revision.goal),
-            width.saturating_sub(2) as usize,
-        )),
+    let columns = width.saturating_sub(2) as usize;
+    let mut lines = vec![
+        Line::raw(shortened(&format!("Goal: {}", revision.goal), columns)),
         Line::raw(shortened(
             // Criteria are stored one per line; the one-line brief separates them.
             &format!("Proof: {}", revision.check.replace('\n', "; ")),
-            width.saturating_sub(2) as usize,
+            columns,
         )),
-    ]
+    ];
+    let models = std::iter::once(&revision.settings.models[0]).chain(oversight);
+    lines.extend(ROLES.iter().zip(models).map(|(role, model)| {
+        let line = shortened(&model.role_line(role), columns);
+        if model.configured() {
+            Line::raw(line)
+        } else {
+            Line::styled(line, Style::new().fg(WARN))
+        }
+    }));
+    lines
 }
 
 fn capacity_reason(app: &App, task: &Task) -> String {
@@ -208,10 +223,14 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
         return;
     }
     let [left, right] =
-        Layout::horizontal([Constraint::Percentage(50), Constraint::Min(0)]).areas(body);
+        Layout::horizontal([Constraint::Percentage(50), Constraint::Min(BRIEF_WIDTH)]).areas(body);
     frame.render_widget(
-        Paragraph::new(brief(app.current().expect("current task"), right.width))
-            .block(panel(" Task brief ")),
+        Paragraph::new(brief(
+            app.current().expect("current task"),
+            &app.oversight_models,
+            right.width,
+        ))
+        .block(panel(" Task brief ")),
         right,
     );
     panel_button(frame, app, right, "Enter Details", Action::Inspect);

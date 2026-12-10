@@ -7,17 +7,17 @@
 │→ ○ Validate → – Commit → – Push                                    │
 │Why: Provider limit · resumes in <t>                                │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Provider rate limit ·          ││Goal: Include every task on the …│
-│  scheduled resume in 3 seconds… ││Proof: All 240 tasks are reachab…│
-│• Current running · simulation   ││                                 │
-│  only                           ││                                 │
-│• Workspace #1: retained for     ││                                 │
-│  same-task retry/resume (mock)  ││                                 │
-│• Configuration applied ·        ││                                 │
-│  session only                   ││                                 │
-│• Mock workspace reset           ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Provider rate limit ·     ││Goal: Include every task on the final…│
+│  scheduled resume in 3…    ││Proof: All 240 tasks are reachable.   │
+│• Current running ·         ││Execution: economy / medium           │
+│  simulation only           ││Review: capable / high                │
+│• Workspace #1: retained    ││Validation: capable / high            │
+│  for same-task…            ││Remediation: capable / high           │
+│• Configuration applied ·   ││                                      │
+│  session only              ││                                      │
+│• Mock workspace reset      ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 Provider rate limit · scheduled resume in 3 seconds (mock)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

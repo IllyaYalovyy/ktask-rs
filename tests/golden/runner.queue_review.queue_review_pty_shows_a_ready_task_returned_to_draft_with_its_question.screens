@@ -53,17 +53,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → – Push                                    │
 │#1 asks you: Who reads the export?                                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Queue review complete · 1      ││Goal: Export the report          │
-│  reviewed                       ││Proof: The export exists         │
-│• revision 2 · Returned to draft ││                                 │
-│  by AI planner · Only the owner…││                                 │
-│• queue planner                  ││                                 │
-│  codex/queue-planner asks: Who… ││                                 │
-│• Reviewing 1 task with the      ││                                 │
-│  planning model.                ││                                 │
-│• Task created                   ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Queue review complete · 1 ││Goal: Export the report               │
+│  reviewed                  ││Proof: The export exists              │
+│• revision 2 · Returned to  ││Execution: codex/execution / none     │
+│  draft by AI planner ·…    ││Review: codex/review / none           │
+│• queue planner             ││Validation: codex/validation / none   │
+│  codex/queue-planner asks:…││Remediation: codex/remediation / none │
+│• Reviewing 1 task with the ││                                      │
+│  planning model.           ││                                      │
+│• Task created              ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [w Reply] [D Mark done] [B Stop after] [c Models] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -140,10 +140,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Queue review complete · 1 reviewed                      ││Goal: Export the report                                   │
 │• revision 2 · Returned to draft by AI planner · Only the ││Proof: The export exists                                  │
-│  owner can pick the audience.                            ││                                                          │
-│• queue planner codex/queue-planner asks: Who reads the   ││                                                          │
-│  export?                                                 ││                                                          │
-│• Reviewing 1 task with the planning model.               ││                                                          │
+│  owner can pick the audience.                            ││Execution: codex/execution / none                         │
+│• queue planner codex/queue-planner asks: Who reads the   ││Review: codex/review / none                               │
+│  export?                                                 ││Validation: codex/validation / none                       │
+│• Reviewing 1 task with the planning model.               ││Remediation: codex/remediation / none                     │
 │• Task created                                            ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │

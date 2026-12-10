@@ -9,10 +9,10 @@
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Stopped after task #112 completed             ││Goal: Persist a real task                       │
 │• Task created                                  ││Proof: Survives restart                         │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│                                                ││Execution: codex/execution / none               │
+│                                                ││Review: codex/review / none                     │
+│                                                ││Validation: codex/validation / none             │
+│                                                ││Remediation: codex/remediation / none           │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -96,10 +96,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Stopped after task #112 completed             ││Goal: Persist a real task                       │
 │• revision 3 saved by planner codex/planning:   ││Proof: Survives restart                         │
-│  Owner reply #3: The owner answered the…       ││                                                │
-│• Brief v2 not updated: the ops model is        ││                                                │
-│  unavailable. The previous brief and the…      ││                                                │
-│• remediator codex/remediation asks: Make the   ││                                                │
+│  Owner reply #3: The owner answered the…       ││Execution: codex/execution / none               │
+│• Brief v2 not updated: the ops model is        ││Review: codex/review / none                     │
+│  unavailable. The previous brief and the…      ││Validation: codex/validation / none             │
+│• remediator codex/remediation asks: Make the   ││Remediation: codex/remediation / none           │
 │  tool available on PATH.                       ││                                                │
 │• Asked the owner: Make the tool available on   ││                                                │
 │  PATH.                                         ││                                                │

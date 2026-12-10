@@ -8,16 +8,16 @@
 │Why: The remediator could not check missing-runtime-tool: resume    │
 │when it answers. (ops summary)                                      │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Supervisor yielded this        ││Goal: Create result.txt containi…│
-│  attempt for resume             ││Proof: result.txt contains verif…│
-│• executable                     ││                                 │
-│  missing-runtime-tool ≥1.2.3 ·… ││                                 │
-│• Current task attempt recorded  ││                                 │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Supervisor yielded this   ││Goal: Create result.txt containing ve…│
+│  attempt for resume        ││Proof: result.txt contains verified   │
+│• executable                ││Execution: codex/execution / none     │
+│  missing-runtime-tool…     ││Review: codex/review / none           │
+│• Current task attempt      ││Validation: codex/validation / none   │
+│  recorded                  ││Remediation: codex/remediation / none │
+│• Task created              ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Resume] [! Full text] [p Pause] [s Stop] [o Log] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -39,8 +39,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Resume] [! Full text] [p Pause] [s Stop] [o Log] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -85,8 +85,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Ask] [Cancel] [Up] [Down]                                   │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Resume] [! Full text] [p Pause] [s Stop] [o Log] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -98,18 +98,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │✓ Setup <t> → – Baseline → × Implement <t> → ✗ Repair <t> → ○ Verify│
 │→ ○ Review → ○ Validate → ○ Commit → – Push                         │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Ops acted: Stop task #1. The   ││Goal: Create result.txt containi…│
-│  owner wants the task stopped.… ││Proof: result.txt contains verif…│
-│• Back to Pending; the next Run  ││                                 │
-│  starts fresh                   ││                                 │
-│• Stopped: Owner request: Halt   ││                                 │
-│  this one                       ││                                 │
-│• Uncommitted changes saved as   ││                                 │
-│  git stash "ktask: task #1…     ││                                 │
-│• Supervisor yielded this        ││                                 │
-│  attempt for resume             ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Ops acted: Stop task #1.  ││Goal: Create result.txt containing ve…│
+│  The owner wants the task… ││Proof: result.txt contains verified   │
+│• Back to Pending; the next ││Execution: codex/execution / none     │
+│  Run starts fresh          ││Review: codex/review / none           │
+│• Stopped: Owner request:   ││Validation: codex/validation / none   │
+│  Halt this one             ││Remediation: codex/remediation / none │
+│• Uncommitted changes saved ││                                      │
+│  as git stash "ktask: task…││                                      │
+│• Supervisor yielded this   ││                                      │
+│  attempt for resume        ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [F8 More]
 Ops: #1 stopped · back to Pending · changes stashed as "ktask: task #…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -124,10 +124,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume                        ││Goal: Create result.txt containing verified                         │
 │• executable missing-runtime-tool ≥1.2.3 · The fixture requires the ││Proof: result.txt contains verified                                 │
-│  tool API in version 1.2.3 required for execution: fixture tool:…  ││                                                                    │
-│• Current task attempt recorded                                     ││                                                                    │
-│• Task created                                                      ││                                                                    │
-│                                                                    ││                                                                    │
+│  tool API in version 1.2.3 required for execution: fixture tool:…  ││Execution: codex/execution / none                                   │
+│• Current task attempt recorded                                     ││Review: codex/review / none                                         │
+│• Task created                                                      ││Validation: codex/validation / none                                 │
+│                                                                    ││Remediation: codex/remediation / none                               │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -165,10 +165,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume                        ││Goal: Create result.txt containing verified                         │
 │• executable missing-runtime-tool ≥1.2.3 · The fixture requires the ││Proof: result.txt contains verified                                 │
-│  tool API in version 1.2.3 required for execution: fixture tool:…  ││                                                                    │
-│• Current task attempt recorded                                     ││                                                                    │
-│• Task created                                                      ││                                                                    │
-│                                                                    ││                                                                    │
+│  tool API in version 1.2.3 required for execution: fixture tool:…  ││Execution: codex/execution / none                                   │
+│• Current task attempt recorded                                     ││Review: codex/review / none                                         │
+│• Task created                                                      ││Validation: codex/validation / none                                 │
+│                                                                    ││Remediation: codex/remediation / none                               │
 │                              ╭ Full text · #1 ────────────────────────────────────────────────────────────╮                              │
 │                              │Attempt 1 · ops summary: The remediator could not check                     │                              │
 │                              │missing-runtime-tool: resume when it answers.                               │                              │
@@ -247,10 +247,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume                        ││Goal: Create result.txt containing verified                         │
 │• executable missing-runtime-tool ≥1.2.3 · The fixture requires the ││Proof: result.txt contains verified                                 │
-│  tool API in version 1.2.3 required for execution: fixture tool:…  ││                                                                    │
-│• Current task attempt recorded                                     ││                                                                    │
-│• Task created                                                      ││                                                                    │
-│                                                                    ││                                                                    │
+│  tool API in version 1.2.3 required for execution: fixture tool:…  ││Execution: codex/execution / none                                   │
+│• Current task attempt recorded                                     ││Review: codex/review / none                                         │
+│• Task created                                                      ││Validation: codex/validation / none                                 │
+│                                                                    ││Remediation: codex/remediation / none                               │
 │                              ╭ Ask ops · #1 Wait for a runtime tool ──────────────────────────────────────╮                              │
 │                              │Say what to do with this task: stop, resume or retry.                       │                              │
 │                              │A small model reads your words and ktask runs that one command as ops;      │                              │
@@ -287,10 +287,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Ops acted: Stop task #1. The owner wants the task stopped. ·      ││Goal: Create result.txt containing verified                         │
 │  Evidence: Owner request: Halt this one · AI claude/haiku          ││Proof: result.txt contains verified                                 │
-│• Back to Pending; the next Run starts fresh                        ││                                                                    │
-│• Stopped: Owner request: Halt this one                             ││                                                                    │
-│• Uncommitted changes saved as git stash "ktask: task #1 attempt #1"││                                                                    │
-│• Supervisor yielded this attempt for resume                        ││                                                                    │
+│• Back to Pending; the next Run starts fresh                        ││Execution: codex/execution / none                                   │
+│• Stopped: Owner request: Halt this one                             ││Review: codex/review / none                                         │
+│• Uncommitted changes saved as git stash "ktask: task #1 attempt #1"││Validation: codex/validation / none                                 │
+│• Supervisor yielded this attempt for resume                        ││Remediation: codex/remediation / none                               │
 │• Dependency diagnosis unavailable (transport):                     ││                                                                    │
 │  missing-runtime-tool: Codex exited 1: remediator transport lost.… ││                                                                    │
 │• executable missing-runtime-tool ≥1.2.3 · The fixture requires the ││                                                                    │

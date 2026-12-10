@@ -8,10 +8,10 @@
 ╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh         ││Goal: Create result.txt containing verified          │
 │• Stopped: Resumed A verdict                         ││Proof: result.txt contains verified                  │
-│• Uncommitted changes saved as git stash "ktask:     ││                                                     │
-│  task #1 attempt #1"                                ││                                                     │
-│• Supervisor yielded this attempt for resume         ││                                                     │
-│• Paused; useful work and session retained           ││                                                     │
+│• Uncommitted changes saved as git stash "ktask:     ││Execution: codex/execution / none                    │
+│  task #1 attempt #1"                                ││Review: codex/review / none                          │
+│• Supervisor yielded this attempt for resume         ││Validation: codex/validation / none                  │
+│• Paused; useful work and session retained           ││Remediation: codex/remediation / none                │
 │• Pause requested; stopping worker                   ││                                                     │
 │• Existing attempt resumed                           ││                                                     │
 │• Supervisor yielded this attempt for resume         ││                                                     │
@@ -39,10 +39,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Pause requested; stopping worker                                  ││Goal: Create result.txt containing verified                         │
 │• Existing attempt resumed                                          ││Proof: result.txt contains verified                                 │
-│• Supervisor yielded this attempt for resume                        ││                                                                    │
-│• Paused; useful work and session retained                          ││                                                                    │
-│• Pause requested; stopping worker                                  ││                                                                    │
-│• Current task attempt recorded                                     ││                                                                    │
+│• Supervisor yielded this attempt for resume                        ││Execution: codex/execution / none                                   │
+│• Paused; useful work and session retained                          ││Review: codex/review / none                                         │
+│• Pause requested; stopping worker                                  ││Validation: codex/validation / none                                 │
+│• Current task attempt recorded                                     ││Remediation: codex/remediation / none                               │
 │• Task created                                                      ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -80,10 +80,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh         ││Goal: Create result.txt containing verified          │
 │• Stopped: Resumed A verdict                         ││Proof: result.txt contains verified                  │
-│• Uncommitted changes saved as git stash "ktask:     ││                                                     │
-│  task #1 attempt #1"                                ││                                                     │
-│• Supervisor yielded this attempt for resume         ││                                                     │
-│• Paused; useful work and session retained           ││                                                     │
+│• Uncommitted changes saved as git stash "ktask:     ││Execution: codex/execution / none                    │
+│  task #1 attempt #1"                                ││Review: codex/review / none                          │
+│• Supervisor yielded this attempt for resume         ││Validation: codex/validation / none                  │
+│• Paused; useful work and session retained           ││Remediation: codex/remediation / none                │
 │• Pause requested; stopping worker                   ││                                                     │
 │• Existing attempt resumed                           ││                                                     │
 │• Supervisor yielded this attempt for resume         ││                                                     │
@@ -111,10 +111,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Pause requested; stopping worker                                  ││Goal: Create result.txt containing verified                         │
 │• Existing attempt resumed                                          ││Proof: result.txt contains verified                                 │
-│• Supervisor yielded this attempt for resume                        ││                                                                    │
-│• Paused; useful work and session retained                          ││                                                                    │
-│• Pause requested; stopping worker                                  ││                                                                    │
-│• Current task attempt recorded                                     ││                                                                    │
+│• Supervisor yielded this attempt for resume                        ││Execution: codex/execution / none                                   │
+│• Paused; useful work and session retained                          ││Review: codex/review / none                                         │
+│• Pause requested; stopping worker                                  ││Validation: codex/validation / none                                 │
+│• Current task attempt recorded                                     ││Remediation: codex/remediation / none                               │
 │• Task created                                                      ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -152,10 +152,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh         ││Goal: Create result.txt containing verified          │
 │• Stopped: Resumed A verdict                         ││Proof: result.txt contains verified                  │
-│• Uncommitted changes saved as git stash "ktask:     ││                                                     │
-│  task #1 attempt #1"                                ││                                                     │
-│• Supervisor yielded this attempt for resume         ││                                                     │
-│• Paused; useful work and session retained           ││                                                     │
+│• Uncommitted changes saved as git stash "ktask:     ││Execution: codex/execution / none                    │
+│  task #1 attempt #1"                                ││Review: codex/review / none                          │
+│• Supervisor yielded this attempt for resume         ││Validation: codex/validation / none                  │
+│• Paused; useful work and session retained           ││Remediation: codex/remediation / none                │
 │• Pause requested; stopping worker                   ││                                                     │
 │• Existing attempt resumed                           ││                                                     │
 │• Supervisor yielded this attempt for resume         ││                                                     │
@@ -214,10 +214,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Pause requested; stopping worker                                  ││Goal: Create result.txt containing verified                         │
 │• Existing attempt resumed                                          ││Proof: result.txt contains verified                                 │
-│• Supervisor yielded this attempt for resume                        ││                                                                    │
-│• Paused; useful work and session retained                          ││                                                                    │
-│• Pause requested; stopping worker                                  ││                                                                    │
-│• Current task attempt recorded                                     ││                                                                    │
+│• Supervisor yielded this attempt for resume                        ││Execution: codex/execution / none                                   │
+│• Paused; useful work and session retained                          ││Review: codex/review / none                                         │
+│• Pause requested; stopping worker                                  ││Validation: codex/validation / none                                 │
+│• Current task attempt recorded                                     ││Remediation: codex/remediation / none                               │
 │• Task created                                                      ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
@@ -286,10 +286,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Pause requested; stopping worker                                  ││Goal: Create result.txt containing verified                         │
 │• Existing attempt resumed                                          ││Proof: result.txt contains verified                                 │
-│• Supervisor yielded this attempt for resume                        ││                                                                    │
-│• Paused; useful work and session retained                          ││                                                                    │
-│• Pause requested; stopping worker                                  ││                                                                    │
-│• Current task attempt recorded                                     ││                                                                    │
+│• Supervisor yielded this attempt for resume                        ││Execution: codex/execution / none                                   │
+│• Paused; useful work and session retained                          ││Review: codex/review / none                                         │
+│• Pause requested; stopping worker                                  ││Validation: codex/validation / none                                 │
+│• Current task attempt recorded                                     ││Remediation: codex/remediation / none                               │
 │• Task created                                                      ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │

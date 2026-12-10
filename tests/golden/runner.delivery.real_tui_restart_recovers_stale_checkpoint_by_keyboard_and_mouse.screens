@@ -8,10 +8,10 @@
 ╭ Activity ───────────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
 │• Fixture handoff                                              ││Goal: Create result.txt containing verified                    │
 │• Current task attempt recorded                                ││Proof: result.txt contains verified                            │
-│• Task created                                                 ││                                                               │
-│                                                               ││                                                               │
-│                                                               ││                                                               │
-│                                                               ││                                                               │
+│• Task created                                                 ││Execution: codex/execution / none                              │
+│                                                               ││Review: codex/review / none                                    │
+│                                                               ││Validation: codex/validation / none                            │
+│                                                               ││Remediation: codex/remediation / none                          │
 │                                                               ││                                                               │
 │                                                               ││                                                               │
 │                                                               ││                                                               │
@@ -45,9 +45,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ───────────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────[Enter Details]╮
 │• Fixture handoff                                              ││Goal: Create result.txt containing verified                    │
 │• Current task attempt recorded                                ││Proof: result.txt contains verified                            │
-│• Task created                                                 ││                                                               │
-│                                                               ││                                                               │
-│                                                               ││                                                               │
+│• Task created                                                 ││Execution: codex/execution / none                              │
+│                                                               ││Review: codex/review / none                                    │
+│                                                               ││Validation: codex/validation / none                            │
 │                         ╭ Restart #1 Recover stale checkpoint intent ────────────────────────────────╮                         │
 │                         │The worker stops and this attempt ends. Uncommitted changes are saved as a  │                         │
 │                         │named git stash. The task then starts fresh from the current HEAD with      │                         │

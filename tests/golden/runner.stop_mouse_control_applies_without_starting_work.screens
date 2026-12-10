@@ -39,10 +39,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Back to Pending; the next Run starts fresh    ││Goal: Create result.txt containing verified     │
 │• Stopped by owner                              ││Proof: result.txt contains verified             │
-│• Fixture handoff                               ││                                                │
-│• Current task attempt recorded                 ││                                                │
-│• Task created                                  ││                                                │
-│                                                ││                                                │
+│• Fixture handoff                               ││Execution: codex/execution / none               │
+│• Current task attempt recorded                 ││Review: codex/review / none                     │
+│• Task created                                  ││Validation: codex/validation / none             │
+│                                                ││Remediation: codex/remediation / none           │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │

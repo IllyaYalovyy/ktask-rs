@@ -341,6 +341,9 @@ pub struct Screen {
     log_follow_before_mouse_down: Option<bool>,
     pub(crate) output: Output,
     pub(crate) workflow_config: crate::application::workflow::Config,
+    /// The project's review, validation and remediation models now: every run uses them,
+    /// whatever revision it runs.
+    pub(crate) oversight_models: [crate::presentation::Model; 3],
     pub quit: bool,
     pub last_tick: Instant,
     /// Test synchronisation (`crate::sync`): the simulated steps still to take. Simulated
@@ -477,6 +480,7 @@ impl Screen {
             log_follow_before_mouse_down: None,
             output: Output::Hidden,
             workflow_config: Default::default(),
+            oversight_models: std::array::from_fn(|_| crate::presentation::Model::unconfigured()),
             quit: false,
             last_tick: Instant::now(),
             simulated_steps: crate::sync::enabled().then_some(0),

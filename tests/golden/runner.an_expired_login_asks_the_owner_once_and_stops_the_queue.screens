@@ -11,10 +11,10 @@
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Task created                                  ││Goal: Create result.txt containing verified     │
 │                                                ││Proof: result.txt contains verified             │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│                                                ││Execution: codex/execution / none               │
+│                                                ││Review: codex/review / none                     │
+│                                                ││Validation: codex/validation / none             │
+│                                                ││Remediation: codex/remediation / none           │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -41,14 +41,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │#1 asks you: Can you sign in to Codex again (run codex login) and   │
 │reply here?                                                         │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Task created                   ││Goal: Create result.txt containi…│
-│                                 ││Proof: result.txt contains verif…│
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Task created              ││Goal: Create result.txt containing ve…│
+│                            ││Proof: result.txt contains verified   │
+│                            ││Execution: codex/execution / none     │
+│                            ││Review: codex/review / none           │
+│                            ││Validation: codex/validation / none   │
+│                            ││Remediation: codex/remediation / none │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Run] [w Reply] [p Pause] [D Mark done] [B Stop after] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

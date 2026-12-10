@@ -9,10 +9,10 @@
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Current task attempt recorded                 ││Goal: Create result.txt containing verified     │
 │• executable /bin/sh required for baseline: The ││Proof: result.txt contains verified             │
-│  owner explicitly requires a shell for this…   ││                                                │
-│• Task created                                  ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│  owner explicitly requires a shell for this…   ││Execution: codex/execution / none               │
+│• Task created                                  ││Review: codex/review / none                     │
+│                                                ││Validation: codex/validation / none             │
+│                                                ││Remediation: codex/remediation / none           │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -67,10 +67,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Current task attempt recorded                                     ││Goal: Create result.txt containing verified                         │
 │• executable /bin/sh required for baseline: The owner explicitly    ││Proof: result.txt contains verified                                 │
-│  requires a shell for this task                                    ││                                                                    │
-│• Task created                                                      ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
+│  requires a shell for this task                                    ││Execution: codex/execution / none                                   │
+│• Task created                                                      ││Review: codex/review / none                                         │
+│                                                                    ││Validation: codex/validation / none                                 │
+│                                                                    ││Remediation: codex/remediation / none                               │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │

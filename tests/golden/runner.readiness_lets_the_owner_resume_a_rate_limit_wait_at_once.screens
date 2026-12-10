@@ -9,8 +9,8 @@
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Current task attempt recorded                           ││Goal: Create result.txt containing verified               │
 │• Task created                                            ││Proof: result.txt contains verified                       │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│                                                          ││Execution: codex/execution / none                         │
+│                                                          ││Review: codex/review / none                               │
 │                    ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
 │                    │Waiting for provider reset · Codex limit · Until <date>99 <date> ·          │                    │
 │                    │continues automatically                                                     │                    │

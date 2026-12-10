@@ -9,10 +9,10 @@
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Check failed                                  ││Goal: Include every task on the final queue pag…│
 │• Execution stopped                             ││Proof: All 240 tasks are reachable.             │
-│• Stopped for a decision                        ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│• Stopped for a decision                        ││Execution: economy / medium                     │
+│                                                ││Review: capable / high                          │
+│                                                ││Validation: capable / high                      │
+│                                                ││Remediation: capable / high                     │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -36,10 +36,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask)
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Check failed                                  ││Goal: Include every task on the final queue pag…│
 │• Execution stopped                             ││Proof: All 240 tasks are reachable.             │
-│• Stopped for a decision                        ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│• Stopped for a decision                        ││Execution: economy / medium                     │
+│                                                ││Review: capable / high                          │
+│                                                ││Validation: capable / high                      │
+│                                                ││Remediation: capable / high                     │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │

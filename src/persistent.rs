@@ -1541,7 +1541,14 @@ impl Backend for StoredWorkspace {
                 | DialogKind::BuildCache(_)
                 | DialogKind::BuildCacheConfirm(_)
         ) {
-            return self.save_project_config(screen, dialog);
+            let saved = self.save_project_config(screen, dialog);
+            // A form that changed the model defaults changes no stored task, so nothing
+            // else reloads them for Current.
+            match project_view::oversight_models(&self.service) {
+                Ok(models) => screen.oversight_models = models,
+                Err(error) => screen.message(format!("Model defaults not refreshed: {error}")),
+            }
+            return saved;
         }
         if matches!(
             dialog.kind,

@@ -9,10 +9,10 @@
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
 │• Resource limit scratch_bytes: measured 3022848 against  ││Proof: result.txt contains verified                       │
-│  1048576; decision escalate: The use is not something a… ││                                                          │
-│• Truncated evidence 2/5                                  ││                                                          │
-│• Entered Implement                                       ││                                                          │
-│• Current task attempt recorded                           ││                                                          │
+│  1048576; decision escalate: The use is not something a… ││Execution: codex/execution / none                         │
+│• Truncated evidence 2/5                                  ││Review: codex/review / none                               │
+│• Entered Implement                                       ││Validation: codex/validation / none                       │
+│• Current task attempt recorded                           ││Remediation: codex/remediation / none                     │
 │• Resource limit artifact_attempt_files (project) set to  ││                                                          │
 │  2 with ceiling 2 by human owner                         ││                                                          │
 │• Task created                                            ││                                                          │
@@ -84,10 +84,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
 │• Supervisor yielded this attempt for ││Goal: Create result.txt containing ve…│
 │  resume                              ││Proof: result.txt contains verified   │
-│• Resource limit scratch_bytes:       ││                                      │
-│  measured 3022848 against 1048576;…  ││                                      │
-│• Truncated evidence 2/5              ││                                      │
-│• Entered Implement                   ││                                      │
+│• Resource limit scratch_bytes:       ││Execution: codex/execution / none     │
+│  measured 3022848 against 1048576;…  ││Review: codex/review / none           │
+│• Truncated evidence 2/5              ││Validation: codex/validation / none   │
+│• Entered Implement                   ││Remediation: codex/remediation / none │
 │• Current task attempt recorded       ││                                      │
 │• Resource limit                      ││                                      │
 │  artifact_attempt_files (project)…   ││                                      │

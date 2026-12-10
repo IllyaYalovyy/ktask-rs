@@ -9,10 +9,10 @@
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
 │• Entered Implement                                       ││Proof: result.txt contains verified                       │
-│• Current task attempt recorded                           ││                                                          │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│• Current task attempt recorded                           ││Execution: codex/execution / none                         │
+│• Task created                                            ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -46,7 +46,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• command conflict: Resume refused: storage_max_bytes is  ││Goal: Create result.txt containing verified               │
 │  1048576 bytes, needed 0000000 bytes and nothing that…   ││Proof: result.txt contains verified                       │
-│• Supervisor yielded this attempt for resume              ││                                                          │
+│• Supervisor yielded this attempt for resume              ││Execution: codex/execution / none                         │
 │• Entered Implement ╭ Raise and resume ──────────────────────────────────────────────────────────╮                    │
 │• Current task attem│Resume refused: storage_max_bytes is 1048576 bytes, needed 0000000 bytes    │                    │
 │• Task created      │and nothing that caused the pause has changed, so the same work would pause │                    │
@@ -83,8 +83,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• command conflict: Resume refused: storage_max_bytes is  ││Goal: Create result.txt containing verified               │
 │  1048576 bytes, needed 0000000 bytes and nothing that…   ││Proof: result.txt contains verified                       │
-│• Supervisor yielded this attempt for resume              ││                                                          │
-│• Entered Implement                                       ││                                                          │
+│• Supervisor yielded this attempt for resume              ││Execution: codex/execution / none                         │
+│• Entered Implement                                       ││Review: codex/review / none                               │
 │• Current task attem╭ Raise and resume ──────────────────────────────────────────────────────────╮                    │
 │• Task created      │Task #1 is paused on a resource limit: storage_max_bytes is 1048576 bytes,  │                    │
 │                    │needed 0000000 bytes.                                                       │                    │
@@ -158,10 +158,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
 │• Supervisor yielded this attempt for ││Goal: Create result.txt containing ve…│
 │  resume                              ││Proof: result.txt contains verified   │
-│• Entered Implement                   ││                                      │
-│• Current task attempt recorded       ││                                      │
-│• Task created                        ││                                      │
-│                                      ││                                      │
+│• Entered Implement                   ││Execution: codex/execution / none     │
+│• Current task attempt recorded       ││Review: codex/review / none           │
+│• Task created                        ││Validation: codex/validation / none   │
+│                                      ││Remediation: codex/remediation / none │
 │                                      ││                                      │
 │                                      ││                                      │
 │                                      ││                                      │

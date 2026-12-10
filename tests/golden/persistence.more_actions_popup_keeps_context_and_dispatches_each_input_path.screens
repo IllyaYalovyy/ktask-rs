@@ -7,17 +7,17 @@
 │→ ✗ Validate <t> → ○ Commit → ○ Push               ╭ More actions ──╮
 │Why: Failed check with review finding              │ Current        │
 ╰───────────────────────────────────────────────────│› T  Restart    │
-╭ Activity ─────────────[l Events]╮╭ Task brief ────│  c  Models     │
-│• Current task attempt recorded  ││Goal: Persist a │  e  Edit       │
-│• Task created                   ││Proof: Survives │  d  Discussion │
-│                                 ││                │  u  Readiness  │
-│                                 ││                │  a  Add        │
-│                                 ││                │  O  Ask ops    │
-│                                 ││                │ ktask          │
-│                                 ││                │  S  Stats      │
-│                                 ││                │  ?  Help       │
-│                                 ││                │  q  Quit       │
-╰─────────────────────────────────╯╰────────────────╰────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ─────────│  c  Models     │
+│• Current task attempt      ││Goal: Persist a real │  e  Edit       │
+│  recorded                  ││Proof: Survives resta│  d  Discussion │
+│• Task created              ││Execution: codex/fixt│  u  Readiness  │
+│                            ││Review: claude/opus /│  a  Add        │
+│                            ││Validation: claude/so│  O  Ask ops    │
+│                            ││Remediation: claude/f│ ktask          │
+│                            ││                     │  S  Stats      │
+│                            ││                     │  ?  Help       │
+│                            ││                     │  q  Quit       │
+╰────────────────────────────╯╰─────────────────────╰────────────────╯
 [r Retry] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -171,10 +171,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
 │• Current task attempt recorded                 ││Goal: Persist a real task                       │
 │• Task created                                  ││Proof: Survives restart                         │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
+│                                                ││Execution: codex/fixture-model / high           │
+│                                                ││Review: claude/opus / high                      │
+│                                                ││Validation: claude/sonnet / high                │
+│                                                ││Remediation: claude/fable / high                │
 │                                                ││                                                │
 │                                                ││                               ╭ More actions ──╮
 │                                                ││                               │ Current        │

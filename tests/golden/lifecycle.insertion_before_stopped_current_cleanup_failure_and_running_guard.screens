@@ -6,18 +6,18 @@
 │○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → – Commit → – Push                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Cleanup blocked (mock) · work  ││Goal: Goal                       │
-│  preserved · retry Run/Retry to…││Proof: Check                     │
-│• Workspace #241: useful work    ││                                 │
-│  checkpointed (mock); existing… ││                                 │
-│• #241 saved · mock workspace    ││                                 │
-│• Configuration applied ·        ││                                 │
-│  session only                   ││                                 │
-│• Check failed                   ││                                 │
-│• Execution stopped              ││                                 │
-│• Stopped for a decision         ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Cleanup blocked (mock) ·  ││Goal: Goal                            │
+│  work preserved · retry…   ││Proof: Check                          │
+│• Workspace #241: useful    ││Execution: economy / medium           │
+│  work checkpointed (mock);…││Review: capable / high                │
+│• #241 saved · mock         ││Validation: capable / high            │
+│  workspace                 ││Remediation: capable / high           │
+│• Configuration applied ·   ││                                      │
+│  session only              ││                                      │
+│• Check failed              ││                                      │
+│• Execution stopped         ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Run] [D Mark done] [B Stop after] [x Cancel] [c Models] [F8 More]
 Cleanup blocked (mock) · work preserved · retry Run/Retry to check ag…
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -52,18 +52,18 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │○ Setup → – Baseline → ‖ Implement   ? → ○ Verify → ○ Review        │
 │→ ○ Validate → – Commit → – Push                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• #242 done · Marked done by     ││Goal: Goal                       │
-│  owner                          ││Proof: Check                     │
-│• #242 saved · mock workspace    ││                                 │
-│• Current paused · later tasks   ││                                 │
-│  will not start                 ││                                 │
-│• Current running · simulation   ││                                 │
-│  only                           ││                                 │
-│• Workspace #241: owned scratch  ││                                 │
-│  cleaned (mock)                 ││                                 │
-│• Workspace #241: useful work    ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• #242 done · Marked done   ││Goal: Goal                            │
+│  by owner                  ││Proof: Check                          │
+│• #242 saved · mock         ││Execution: economy / medium           │
+│  workspace                 ││Review: capable / high                │
+│• Current paused · later    ││Validation: capable / high            │
+│  tasks will not start      ││Remediation: capable / high           │
+│• Current running ·         ││                                      │
+│  simulation only           ││                                      │
+│• Workspace #241: owned     ││                                      │
+│  scratch cleaned (mock)    ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 #242 done · Marked done by owner
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

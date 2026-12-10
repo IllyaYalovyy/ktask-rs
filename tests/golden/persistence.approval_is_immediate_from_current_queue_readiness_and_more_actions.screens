@@ -7,17 +7,17 @@
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Pending revision 1                                             │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• Task created                   ││Goal: Persist a real task        │
-│                                 ││Proof: Survives restart          │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Task created              ││Goal: Persist a real task             │
+│                            ││Proof: Survives restart               │
+│                            ││Execution: unconfigured               │
+│                            ││Review: claude/opus / high            │
+│                            ││Validation: claude/sonnet / high      │
+│                            ││Remediation: claude/fable / high      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [v Approve] [n Reject] [D Mark done] [B Stop after] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -30,17 +30,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Missing check and role models                                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• revision 1 approved by human:  ││Goal: Persist a real task        │
-│  owner                          ││Proof: Survives restart          │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• revision 1 approved by    ││Goal: Persist a real task             │
+│  human: owner              ││Proof: Survives restart               │
+│• Task created              ││Execution: unconfigured               │
+│                            ││Review: claude/opus / high            │
+│                            ││Validation: claude/sonnet / high      │
+│                            ││Remediation: claude/fable / high      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
 #1 revision 1 approved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -53,17 +53,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Pending revision 2 · Draft to approve                          │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• revision 2 saved               ││Goal: Persist a real task        │
-│• Task created                   ││Proof: Survives restart          │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• revision 2 saved          ││Goal: Persist a real task             │
+│• Task created              ││Proof: Survives restart               │
+│                            ││Execution: unconfigured               │
+│                            ││Review: claude/opus / high            │
+│                            ││Validation: claude/sonnet / high      │
+│                            ││Remediation: claude/fable / high      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [v Approve] [n Reject] [D Mark done] [B Stop after] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -76,17 +76,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Missing check and role models                                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• revision 2 approved by human:  ││Goal: Persist a real task        │
-│  owner                          ││Proof: Survives restart          │
-│• revision 2 saved               ││                                 │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• revision 2 approved by    ││Goal: Persist a real task             │
+│  human: owner              ││Proof: Survives restart               │
+│• revision 2 saved          ││Execution: unconfigured               │
+│• Task created              ││Review: claude/opus / high            │
+│                            ││Validation: claude/sonnet / high      │
+│                            ││Remediation: claude/fable / high      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
 #1 revision 2 approved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -214,17 +214,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Missing check and role models                                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• revision 1 approved by human:  ││Goal: Persist a real task        │
-│  owner                          ││Proof: Survives restart          │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• revision 1 approved by    ││Goal: Persist a real task             │
+│  human: owner              ││Proof: Survives restart               │
+│• Task created              ││Execution: unconfigured               │
+│                            ││Review: claude/opus / high            │
+│                            ││Validation: claude/sonnet / high      │
+│                            ││Remediation: claude/fable / high      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
 #1 revision 1 approved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -260,17 +260,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Missing check and role models                                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• revision 2 approved by human:  ││Goal: Persist a real task        │
-│  owner                          ││Proof: Survives restart          │
-│• revision 2 saved               ││                                 │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• revision 2 approved by    ││Goal: Persist a real task             │
+│  human: owner              ││Proof: Survives restart               │
+│• revision 2 saved          ││Execution: unconfigured               │
+│• Task created              ││Review: claude/opus / high            │
+│                            ││Validation: claude/sonnet / high      │
+│                            ││Remediation: claude/fable / high      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
 #1 revision 2 approved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -283,17 +283,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Pending revision 1                                             │
 ╰───────────────────────────────────────────────────╭ More actions ──╮
-╭ Activity ─────────────[l Events]╮╭ Task brief ────│ Current        │
-│• Task created                   ││Goal: Persist a │› v  Approve    │
-│                                 ││Proof: Survives │  c  Models     │
-│                                 ││                │  d  Discussion │
-│                                 ││                │  u  Readiness  │
-│                                 ││                │  a  Add        │
-│                                 ││                │ ktask          │
-│                                 ││                │  S  Stats      │
-│                                 ││                │  ?  Help       │
-│                                 ││                │  q  Quit       │
-╰─────────────────────────────────╯╰────────────────╰────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ─────────│ Current        │
+│• Task created              ││Goal: Persist a real │› v  Approve    │
+│                            ││Proof: Survives resta│  c  Models     │
+│                            ││Execution: unconfigur│  d  Discussion │
+│                            ││Review: claude/opus /│  u  Readiness  │
+│                            ││Validation: claude/so│  a  Add        │
+│                            ││Remediation: claude/f│ ktask          │
+│                            ││                     │  S  Stats      │
+│                            ││                     │  ?  Help       │
+│                            ││                     │  q  Quit       │
+╰────────────────────────────╯╰─────────────────────╰────────────────╯
 [v Approve] [n Reject] [D Mark done] [B Stop after] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -306,17 +306,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Missing check and role models                                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• revision 1 approved by human:  ││Goal: Persist a real task        │
-│  owner                          ││Proof: Survives restart          │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• revision 1 approved by    ││Goal: Persist a real task             │
+│  human: owner              ││Proof: Survives restart               │
+│• Task created              ││Execution: unconfigured               │
+│                            ││Review: claude/opus / high            │
+│                            ││Validation: claude/sonnet / high      │
+│                            ││Remediation: claude/fable / high      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
 #1 revision 1 approved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -329,17 +329,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Pending revision 2 · Draft to approve                          │
 ╰───────────────────────────────────────────────────╭ More actions ──╮
-╭ Activity ─────────────[l Events]╮╭ Task brief ────│ Current        │
-│• revision 2 saved               ││Goal: Persist a │› v  Approve    │
-│• Task created                   ││Proof: Survives │  c  Models     │
-│                                 ││                │  d  Discussion │
-│                                 ││                │  u  Readiness  │
-│                                 ││                │  a  Add        │
-│                                 ││                │ ktask          │
-│                                 ││                │  S  Stats      │
-│                                 ││                │  ?  Help       │
-│                                 ││                │  q  Quit       │
-╰─────────────────────────────────╯╰────────────────╰────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ─────────│ Current        │
+│• revision 2 saved          ││Goal: Persist a real │› v  Approve    │
+│• Task created              ││Proof: Survives resta│  c  Models     │
+│                            ││Execution: unconfigur│  d  Discussion │
+│                            ││Review: claude/opus /│  u  Readiness  │
+│                            ││Validation: claude/so│  a  Add        │
+│                            ││Remediation: claude/f│ ktask          │
+│                            ││                     │  S  Stats      │
+│                            ││                     │  ?  Help       │
+│                            ││                     │  q  Quit       │
+╰────────────────────────────╯╰─────────────────────╰────────────────╯
 [v Approve] [n Reject] [D Mark done] [B Stop after] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -352,17 +352,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: Missing check and role models                                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ─────────────[l Events]╮╭ Task brief ──────[Enter Details]╮
-│• revision 2 approved by human:  ││Goal: Persist a real task        │
-│  owner                          ││Proof: Survives restart          │
-│• revision 2 saved               ││                                 │
-│• Task created                   ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-│                                 ││                                 │
-╰─────────────────────────────────╯╰─────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• revision 2 approved by    ││Goal: Persist a real task             │
+│  human: owner              ││Proof: Survives restart               │
+│• revision 2 saved          ││Execution: unconfigured               │
+│• Task created              ││Review: claude/opus / high            │
+│                            ││Validation: claude/sonnet / high      │
+│                            ││Remediation: claude/fable / high      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
 [u Readiness] [r Run] [D Mark done] [B Stop after] [e Edit] [F8 More]
 #1 revision 2 approved
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -377,10 +377,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Task created                                            ││Goal: Persist a real task                                 │
 │                                                          ││Proof: Survives restart                                   │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│                                                          ││Execution: unconfigured                                   │
+│                                                          ││Review: claude/opus / high                                │
+│                                                          ││Validation: claude/sonnet / high                          │
+│                                                          ││Remediation: claude/fable / high                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -412,10 +412,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• revision 1 approved by human: owner                     ││Goal: Persist a real task                                 │
 │• Task created                                            ││Proof: Survives restart                                   │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│                                                          ││Execution: unconfigured                                   │
+│                                                          ││Review: claude/opus / high                                │
+│                                                          ││Validation: claude/sonnet / high                          │
+│                                                          ││Remediation: claude/fable / high                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -447,10 +447,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• revision 2 saved                                        ││Goal: Persist a real task                                 │
 │• Task created                                            ││Proof: Survives restart                                   │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│                                                          ││Execution: unconfigured                                   │
+│                                                          ││Review: claude/opus / high                                │
+│                                                          ││Validation: claude/sonnet / high                          │
+│                                                          ││Remediation: claude/fable / high                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -482,10 +482,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• revision 2 approved by human: owner                     ││Goal: Persist a real task                                 │
 │• revision 2 saved                                        ││Proof: Survives restart                                   │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│• Task created                                            ││Execution: unconfigured                                   │
+│                                                          ││Review: claude/opus / high                                │
+│                                                          ││Validation: claude/sonnet / high                          │
+│                                                          ││Remediation: claude/fable / high                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -692,10 +692,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• revision 1 approved by human: owner                     ││Goal: Persist a real task                                 │
 │• Task created                                            ││Proof: Survives restart                                   │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│                                                          ││Execution: unconfigured                                   │
+│                                                          ││Review: claude/opus / high                                │
+│                                                          ││Validation: claude/sonnet / high                          │
+│                                                          ││Remediation: claude/fable / high                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -762,10 +762,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• revision 2 approved by human: owner                     ││Goal: Persist a real task                                 │
 │• revision 2 saved                                        ││Proof: Survives restart                                   │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│• Task created                                            ││Execution: unconfigured                                   │
+│                                                          ││Review: claude/opus / high                                │
+│                                                          ││Validation: claude/sonnet / high                          │
+│                                                          ││Remediation: claude/fable / high                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -797,10 +797,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Task created                                            ││Goal: Persist a real task                                 │
 │                                                          ││Proof: Survives restart                                   │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│                                                          ││Execution: unconfigured                                   │
+│                                                          ││Review: claude/opus / high                                │
+│                                                          ││Validation: claude/sonnet / high                          │
+│                                                          ││Remediation: claude/fable / high                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -832,10 +832,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• revision 1 approved by human: owner                     ││Goal: Persist a real task                                 │
 │• Task created                                            ││Proof: Survives restart                                   │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│                                                          ││Execution: unconfigured                                   │
+│                                                          ││Review: claude/opus / high                                │
+│                                                          ││Validation: claude/sonnet / high                          │
+│                                                          ││Remediation: claude/fable / high                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -867,10 +867,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• revision 2 saved                                        ││Goal: Persist a real task                                 │
 │• Task created                                            ││Proof: Survives restart                                   │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│                                                          ││Execution: unconfigured                                   │
+│                                                          ││Review: claude/opus / high                                │
+│                                                          ││Validation: claude/sonnet / high                          │
+│                                                          ││Remediation: claude/fable / high                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
@@ -902,10 +902,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• revision 2 approved by human: owner                     ││Goal: Persist a real task                                 │
 │• revision 2 saved                                        ││Proof: Survives restart                                   │
-│• Task created                                            ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
-│                                                          ││                                                          │
+│• Task created                                            ││Execution: unconfigured                                   │
+│                                                          ││Review: claude/opus / high                                │
+│                                                          ││Validation: claude/sonnet / high                          │
+│                                                          ││Remediation: claude/fable / high                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                                          │
