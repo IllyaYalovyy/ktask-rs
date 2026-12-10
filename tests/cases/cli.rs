@@ -687,6 +687,50 @@ fn cli_crud_order_versions_cancel_copy_and_human_completion() -> Result {
 }
 
 #[test]
+fn cli_stale_approval_asks_to_review_the_draft_and_approve_again() -> Result {
+    let scratch = support::sandbox()?;
+    let root = scratch.path();
+    add(root, "Ready revision")?;
+    json(
+        root,
+        &[
+            "edit",
+            "1",
+            "--title",
+            "Replacement draft",
+            "--approval",
+            "draft",
+        ],
+        0,
+    )?;
+
+    let stale = ["approve", "1", "--if-version", "1"];
+    let message = "Task changed. Review the draft and approve again";
+    let error = json(root, &stale, 4)?;
+    assert_eq!(error["error"]["code"], "conflict");
+    assert_eq!(error["error"]["message"], message);
+    let plain = run(root, &stale)?;
+    assert_eq!(plain.status.code(), Some(4));
+    assert_eq!(
+        String::from_utf8(plain.stderr)?.trim_end(),
+        format!("conflict: {message}")
+    );
+    assert_eq!(
+        json(root, &["move", "1", "--if-version", "1"], 4)?["error"]["message"],
+        "Task #1 is version 2, not 1; read it again before retrying"
+    );
+
+    let task = json(root, &["show", "1"], 0)?;
+    assert_eq!(task["data"]["version"], 2);
+    assert_eq!(task["data"]["revisions"][1]["lifecycle"], "draft");
+    json(root, &["approve", "1", "--if-version", "2"], 0)?;
+    let task = json(root, &["show", "1"], 0)?;
+    assert_eq!(task["data"]["version"], 3);
+    assert_eq!(task["data"]["revisions"][1]["lifecycle"], "ready");
+    Ok(())
+}
+
+#[test]
 fn cli_copies_done_task_as_new_pending_and_keeps_its_history() -> Result {
     let scratch = support::sandbox()?;
     let root = scratch.path();

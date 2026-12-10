@@ -19,5 +19,98 @@
 │                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
 [v Approve] [n Reject] [D Mark done] [B Stop after] [e Edit] [F8 More]
-Approval refused: task changed since the click began
+Approval refused: Task changed. Review the draft and approve again
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE APPROVAL CLICK REFUSED AFTER REDRAW · 70x22 · mouse
+ project : ! #1 Replacement draft
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 1 shown / 1 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 ─────────────────────────────────────────────────────╮
+│› #1   Draft    Rev 2 · Replacement draft                           │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [F8 More]
+Approval refused: Task changed. Review the draft and approve again
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ APPROVAL CLICK REFUSED AFTER REDRAW · 120x34 · mouse
+ project : ! #1 Replacement draft
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Draft                                                                                                                 │
+│‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                             │
+│Why: Pending revision 2                                                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• revision 2 saved                                        ││Goal: Persist a real task                                 │
+│• Task created                                            ││Proof: Survives restart                                   │
+│                                                          ││Execution: unconfigured                                   │
+│                                                          ││Review: claude/opus / high                                │
+│                                                          ││Validation: claude/sonnet / high                          │
+│                                                          ││Remediation: claude/fable / high                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[v Approve] [n Reject] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+Approval refused: Task changed. Review the draft and approve again
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE APPROVAL CLICK REFUSED AFTER REDRAW · 120x34 · mouse
+ project : ! #1 Replacement draft
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 1 shown / 1 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│› #1   Draft    Rev 2 · Replacement draft                             unconfigured││Replacement draft                 │
+│                                                                                  ││#1 · Draft · AI                   │
+│                                                                                  ││                                  │
+│                                                                                  ││Goal: Persist a real task         │
+│                                                                                  ││                                  │
+│                                                                                  ││Check: Survives restart           │
+│                                                                                  ││                                  │
+│                                                                                  ││Attempts: 0 · none yet            │
+│                                                                                  ││                                  │
+│                                                                                  ││Execution: unconfigured / none    │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#1 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [B Stop after] [a Add] [i Insert] [F8 More]
+Approval refused: Task changed. Review the draft and approve again
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -1009,7 +1009,11 @@ pub(super) fn command(
             Ok(receipt("moved", target))
         }
         Command::Approve { target: input } => {
-            let (_, target) = target(service, input)?;
+            let task = task(service, input.id)?;
+            let target = VersionedTask {
+                id: task.id,
+                version: input.if_version.unwrap_or(task.version),
+            };
             service.decide(target, true, "Approved via CLI")?;
             Ok(receipt("approved", target))
         }

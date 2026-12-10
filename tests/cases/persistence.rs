@@ -774,7 +774,7 @@ fn approval_refuses_stale_readiness_and_succeeds_after_refresh() -> Result {
             writer.revise(old, &definition("Replacement draft"), false)?;
             control(&mut t, mouse, "v Approve")?;
             let refused = t.screen("stale approval refused", |s| {
-                s.contains("Task changed elsewhere; refresh the task")
+                s.contains("Approval refused: Task changed. Review the draft and approve again")
                     && s.contains("Pending revision 2")
             })?;
             support::record("STALE APPROVAL REFUSED", mouse, &refused);
@@ -799,31 +799,46 @@ fn approval_refuses_stale_readiness_and_succeeds_after_refresh() -> Result {
 
 #[test]
 fn approval_mouse_release_does_not_adopt_a_changed_task() -> Result {
-    let scratch = support::sandbox()?;
-    let root = scratch.path();
-    let mut writer = service(root)?;
-    let id = writer.create(&[definition("Inspected draft")], None, false)?[0];
-    let mut t = terminal_at(root, 70, 22)?;
-    let shown = t.screen("current draft", |s| s.contains("[v Approve]"))?;
-    let (col, row) = location(&shown, "[v Approve]")?;
-    t.send(&format!("\x1b[<0;{};{}M", col + 1, row + 1))?;
-    // The press changes nothing shown; the UI has handled it once it answers this wait.
-    t.still("mouse press handled", |s| s.contains("[v Approve]"))?;
+    for (cols, rows) in [(70, 22), (120, 34)] {
+        for queue in [false, true] {
+            let scratch = support::sandbox()?;
+            let root = scratch.path();
+            let mut writer = service(root)?;
+            let id = writer.create(&[definition("Inspected draft")], None, false)?[0];
+            let mut t = terminal_at(root, cols, rows)?;
+            t.screen("current draft", on_current)?;
+            if queue {
+                tab(&mut t, true, "2 Queue")?;
+                t.screen("queue loaded", on_queue)?;
+            }
+            let shown = t.screen("approve offered", |s| s.contains("[v Approve]"))?;
+            let (col, row) = location(&shown, "[v Approve]")?;
+            t.send(&format!("\x1b[<0;{};{}M", col + 1, row + 1))?;
+            // The press changes nothing shown; the UI has handled it once it answers this wait.
+            t.still("mouse press handled", |s| s.contains("[v Approve]"))?;
 
-    let old = target(&mut writer, id)?;
-    writer.revise(old, &definition("Replacement draft"), false)?;
-    t.screen("current draft refreshed during click", |s| {
-        s.contains("Replacement draft")
-    })?;
-    t.send(&format!("\x1b[<0;{};{}m", col + 1, row + 1))?;
-    let refused = t.screen("changed task refused on release", |s| {
-        s.contains("Approval refused: task changed since the click began")
-    })?;
-    support::record("APPROVAL CLICK REFUSED AFTER REDRAW", true, &refused);
-    let task = writer.task(id)?.unwrap();
-    assert_eq!(task.version, old.version + 1);
-    assert!(task.revisions.iter().all(|r| r.lifecycle == "draft"));
-    quit(&mut t)
+            let old = target(&mut writer, id)?;
+            writer.revise(old, &definition("Replacement draft"), false)?;
+            t.screen("current draft refreshed during click", |s| {
+                s.contains("Replacement draft")
+            })?;
+            t.send(&format!("\x1b[<0;{};{}m", col + 1, row + 1))?;
+            let refused = t.screen("changed task refused on release", |s| {
+                s.contains("Approval refused: Task changed. Review the draft and approve again")
+            })?;
+            let step = if queue {
+                "QUEUE APPROVAL CLICK REFUSED AFTER REDRAW"
+            } else {
+                "APPROVAL CLICK REFUSED AFTER REDRAW"
+            };
+            support::record(step, true, &refused);
+            let task = writer.task(id)?.unwrap();
+            assert_eq!(task.version, old.version + 1);
+            assert!(task.revisions.iter().all(|r| r.lifecycle == "draft"));
+            quit(&mut t)?;
+        }
+    }
+    Ok(())
 }
 
 #[test]

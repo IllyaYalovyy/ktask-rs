@@ -66,6 +66,7 @@ pub(crate) mod repeat_checks;
 pub(crate) mod resource_breach;
 pub mod resource_limits;
 mod review_bundle;
+pub(crate) use commands::STALE_APPROVAL;
 pub use commands::{Filing, FollowUp, PlannedTask};
 pub use evidence::{EvidenceCursor, EvidenceMatch, EvidenceSearch};
 pub(crate) use output_text::visible_controls;

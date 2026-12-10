@@ -5,6 +5,7 @@ use crate::storage::ordering;
 
 const REOPEN_FORM: &str = "Task changed elsewhere; cancel and reopen this form";
 const REFRESH_TASK: &str = "Task changed elsewhere; refresh the task";
+pub(crate) const STALE_APPROVAL: &str = "Task changed. Review the draft and approve again";
 
 pub struct PlannedTask {
     pub definition: Definition,
@@ -1124,7 +1125,9 @@ pub(super) fn decide_in(
     } else {
         Action::Reject
     };
-    let stale = if expected_revision.is_some() && !approve {
+    let stale = if approve {
+        STALE_APPROVAL
+    } else if expected_revision.is_some() {
         REOPEN_FORM
     } else {
         REFRESH_TASK
@@ -1138,7 +1141,7 @@ pub(super) fn decide_in(
     let revision = revision.ok_or_else(|| Error::Conflict("No pending revision".into()))?;
     if expected_revision.is_some_and(|expected| expected != revision) {
         let message = if approve {
-            "Pending revision changed; review the current draft"
+            STALE_APPROVAL
         } else {
             "Pending revision changed; cancel and reopen this form"
         };

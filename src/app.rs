@@ -1,4 +1,5 @@
 use crate::{
+    application::STALE_APPROVAL,
     backend::Backend,
     dialog::Dialog,
     instance::Instance,
@@ -1230,7 +1231,7 @@ impl App {
                 if let Some((rect, target)) = self.screen.approval_pressed.take() {
                     if rect.contains(point) {
                         if self.approval_target() != Some(target) {
-                            self.message("Approval refused: task changed since the click began");
+                            self.message(format!("Approval refused: {STALE_APPROVAL}"));
                         } else if self.hits.contains(&(rect, Action::Approve)) {
                             self.act(Action::Approve);
                         }
