@@ -110,7 +110,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [F8 More]
+#2 [v Approve] [n Reject] [e Edit] [Enter Details] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue approved revision 1 · 70x22 · keyboard+mouse
@@ -156,7 +156,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#2 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [F8 More]
+#2 [v Approve] [n Reject] [e Edit] [Enter Details] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ Queue approved revision 2 · 70x22 · keyboard+mouse

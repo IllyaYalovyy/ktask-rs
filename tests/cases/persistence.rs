@@ -7916,6 +7916,36 @@ fn action_line_command(
     }
 }
 
+fn move_selected_draft(t: &mut Terminal, mouse: bool) -> Result {
+    let moving_draft =
+        |s: &str| s.contains("Move pending task") && s.contains("Moving #3 Draft third");
+    if mouse {
+        t.click("m Move")?;
+    } else {
+        t.send("m")?;
+    }
+    t.screen("Queue Move opens for the selected draft", moving_draft)?;
+    t.send("\x1b")?;
+    t.screen("Move closes", |s| on_queue(s) && !moving_draft(s))?;
+
+    if mouse {
+        t.click("F8 More")?;
+    } else {
+        t.send("\x1b[19~")?;
+    }
+    let more = t.screen("Queue More opens for the draft", |s| {
+        s.contains("╭ More actions ")
+    })?;
+    let popup = support::dialog_text(&more, "More actions", None);
+    assert!(popup.contains("m  Move"), "{more}");
+    support::record("QUEUE DRAFT MORE ACTIONS", mouse, &more);
+    control(t, mouse, "m Move")?;
+    t.screen("More opens Move for the selected draft", moving_draft)?;
+    t.send("\x1b")?;
+    t.screen("Move closes", |s| on_queue(s) && !moving_draft(s))?;
+    Ok(())
+}
+
 fn about_from_configuration(t: &mut Terminal, mouse: bool) -> Result {
     let selection = |s: &str| s.lines().any(|row| row.contains("› Mouse:"));
     t.still("Mouse is selected in Configuration", selection)?;
@@ -8030,10 +8060,10 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
                     (
                         3,
                         "Draft third",
-                        "#3 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move]",
-                        "m Move",
-                        "m",
-                        "Move pending task",
+                        "#3 [v Approve] [n Reject] [e Edit] [Enter Details]",
+                        "a Add",
+                        "a",
+                        "Add task",
                     ),
                 ] {
                     if id > 1 {
@@ -8050,9 +8080,7 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
                     })?;
                     let actions = bar(&selected);
                     assert_eq!(actions.matches(&format!("#{id} ")).count(), 1, "{selected}");
-                    if id != 3 || cols == 100 {
-                        assert!(actions.contains("[a Add]"), "{selected}");
-                    }
+                    assert!(actions.contains("[a Add]"), "{selected}");
                     assert!(!actions.contains("[p Pause]"), "{selected}");
                     if cols == 100 {
                         assert_eq!(actions.contains("[r Resume]"), !running, "{selected}");
@@ -8065,6 +8093,10 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
                         on_queue(s) && !s.contains(dialog)
                     })?;
                 }
+            }
+
+            if cols == 70 {
+                move_selected_draft(&mut t, mouse)?;
             }
 
             tab(&mut t, mouse, "1 Current")?;

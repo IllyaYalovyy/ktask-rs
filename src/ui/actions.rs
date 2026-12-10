@@ -67,6 +67,8 @@ fn queue_controls(app: &App) -> Vec<(&'static str, Action)> {
     let details = ("Enter Details", Inspect);
     let edit = ("e Edit", Edit);
     let stop = ("s Stop", Stop);
+    let add = ("a Add", Add);
+    let move_task = ("m Move", Move);
     let selected = app.selected_task();
     let mut commands = if offered(app, Approve) {
         vec![
@@ -74,20 +76,21 @@ fn queue_controls(app: &App) -> Vec<(&'static str, Action)> {
             ("n Reject", Reject),
             edit,
             details,
-            ("m Move", Move),
+            add,
+            move_task,
         ]
     } else if selected.is_some_and(|task| task.status() == Status::Running) {
-        vec![details, stop]
+        vec![details, stop, add]
     } else {
         vec![
             details,
             edit,
-            ("m Move", Move),
+            move_task,
             ("x Cancel", CancelTask),
             stop,
+            add,
         ]
     };
-    commands.push(("a Add", Add));
     let (run, alternate) = run_controls(app);
     commands.push(run);
     commands.extend(alternate);

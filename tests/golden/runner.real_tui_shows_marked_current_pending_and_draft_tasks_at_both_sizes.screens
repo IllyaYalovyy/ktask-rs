@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#3 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [F8 More]
+#3 [v Approve] [n Reject] [e Edit] [Enter Details] [a Add] [F8 More]
 Stop after completion set
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT WORKFLOW MARKER · 120x30 · keyboard+mouse

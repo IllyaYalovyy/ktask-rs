@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [F8 More]
+#1 [v Approve] [n Reject] [e Edit] [Enter Details] [a Add] [F8 More]
 Approval refused: Task changed. Review the draft and approve again
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ APPROVAL CLICK REFUSED AFTER REDRAW · 120x34 · mouse

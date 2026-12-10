@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#3 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [F8 More]
+#3 [v Approve] [n Reject] [e Edit] [Enter Details] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE Paused · Active first · 70x22 · keyboard+mouse
@@ -156,7 +156,30 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#3 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [F8 More]
+#3 [v Approve] [n Reject] [e Edit] [Enter Details] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE DRAFT MORE ACTIONS · 70x22 · keyboard+mouse
+ project : ‖ #1 Active first
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 3 shown / 3 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 3 / 3 ────────────────────────────────╮ ╭ More actions ────╮
+│  #1   Paused   Active first                   │ │ Task #3          │
+│  #2   Pending  Ready second                   │ │› v  Approve      │
+│› #3   Draft    Draft third                    │ │  m  Move         │
+│                                               │ │  D  Mark done    │
+│                                               │ │  B  Stop after   │
+│                                               │ │  c  Models       │
+│                                               │ │  d  Discussion   │
+│                                               │ │ Current #1       │
+│                                               │ │  r  Resume       │
+│                                               │ │ Queue            │
+│                                               │ │  i  Insert       │
+│                                               │ │  /  Search       │
+│                                               │ │  f  Filter       │
+╰───────────────────────────────────────────────╯ ╰ 1–10 of 17 ──────╯
+#3 [v Approve] [n Reject] [e Edit] [Enter Details] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT PAUSED · 70x22 · keyboard+mouse

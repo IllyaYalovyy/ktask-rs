@@ -18,7 +18,7 @@
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [F8 More]
+#1 [v Approve] [n Reject] [e Edit] [Enter Details] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK DETAILS PLANNER RETURN · 70x22 · keyboard+mouse
