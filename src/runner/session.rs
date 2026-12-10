@@ -32,6 +32,7 @@ use std::{
     io::{BufRead, Write},
     os::unix::process::ExitStatusExt,
     process::{Command, Stdio},
+    sync::{Arc, Mutex},
     time::Duration,
 };
 
@@ -145,33 +146,91 @@ pub(crate) enum TerminalLaunch {
     Pending,
 }
 
+/// An early control waits for the detached runner to publish the generation it owns.
+/// A control after that point goes through the same guarded application command.
+#[derive(Clone, Default)]
+pub(crate) struct TerminalStartup(Arc<Mutex<StartupState>>);
+
+#[derive(Default)]
+struct StartupState {
+    step: Option<String>,
+    generation: Option<i64>,
+    control: Option<bool>,
+}
+
+impl TerminalStartup {
+    pub(crate) fn take_step(&self) -> Option<String> {
+        self.0.lock().unwrap().step.take()
+    }
+
+    fn step(&self, step: &str) {
+        self.0.lock().unwrap().step = Some(step.into());
+    }
+
+    pub(crate) fn control(&self, service: &mut Service, stop: bool) -> Result<()> {
+        let generation = {
+            let mut state = self.0.lock().unwrap();
+            if state.generation.is_none() {
+                state.control = Some(stop || state.control == Some(true));
+            }
+            state.generation
+        };
+        if let Some(generation) = generation {
+            service.request_startup_control(generation, stop)?;
+        }
+        Ok(())
+    }
+
+    fn admitted(&self, generation: i64) -> Option<bool> {
+        let mut state = self.0.lock().unwrap();
+        state.generation = Some(generation);
+        state.control.take()
+    }
+}
+
 pub(crate) fn background_from_terminal(
     service: &mut Service,
     paths: &Paths,
     previous: Option<&ExecutionSession>,
     restarted: bool,
+    startup: &TerminalStartup,
 ) -> Result<TerminalLaunch> {
     if let Some(previous) = previous
         && let Some(launch) = terminal_queue_start(service, paths, previous)?
     {
-        return Ok(launch);
+        return join_terminal_launch(service, previous.generation, startup, launch);
     }
     let options = Options {
         restarted,
+        terminal_startup: true,
         ..Options::default()
     };
-    match background_run(service, paths, &options) {
+    match prepare_background(service, &options, Some(startup))
+        .and_then(|()| launch_background(service, paths, &options, Some(startup)))
+    {
         Ok(()) => Ok(TerminalLaunch::Admitted),
         Err(error) => {
             if matches!(&error, Error::Conflict(message) if message == WORKSPACE_BUSY)
                 && let Some(previous) = previous
                 && let Some(launch) = terminal_queue_start(service, paths, previous)?
             {
-                return Ok(launch);
+                return join_terminal_launch(service, previous.generation, startup, launch);
             }
             Err(error)
         }
     }
+}
+
+fn join_terminal_launch(
+    service: &mut Service,
+    generation: i64,
+    startup: &TerminalStartup,
+    launch: TerminalLaunch,
+) -> Result<TerminalLaunch> {
+    if let Some(stop) = startup.admitted(generation) {
+        service.request_startup_control(generation, stop)?;
+    }
+    Ok(launch)
 }
 
 pub(crate) fn terminal_queue_start(
@@ -213,10 +272,20 @@ pub(super) fn background_observed(
             fixture_startup_clock,
             ..Options::default()
         },
+        None,
     )
 }
 
 pub fn background_run(service: &mut Service, paths: &Paths, options: &Options) -> Result<()> {
+    prepare_background(service, options, None)?;
+    launch_background(service, paths, options, None)
+}
+
+fn prepare_background(
+    service: &mut Service,
+    options: &Options,
+    startup: Option<&TerminalStartup>,
+) -> Result<()> {
     if service.launch_storage_pause()?.is_some() {
         // Match the observer's preflight before attempting to join a storage continuation.
         let workspace = Workspace::acquire(&service.project_root()?)?;
@@ -225,9 +294,12 @@ pub fn background_run(service: &mut Service, paths: &Paths, options: &Options) -
         }
         workspace::git_identity(&workspace.root)?;
         drop(workspace);
+        if let Some(startup) = startup {
+            startup.step("Checking preflight");
+        }
         check_run_environment(service)?;
     }
-    launch_background(service, paths, options)
+    Ok(())
 }
 
 pub(super) fn check_observed_start(service: &mut Service, task: &Task) -> Result<()> {
@@ -277,7 +349,18 @@ pub(super) fn notify_startup_busy<T>(check: Result<T>, notify: bool) -> Result<T
     check
 }
 
-fn launch_background(service: &mut Service, paths: &Paths, options: &Options) -> Result<()> {
+enum StartupMessage {
+    Step(String),
+    Session(i64),
+    Finished(Result<()>),
+}
+
+fn launch_background(
+    service: &mut Service,
+    paths: &Paths,
+    options: &Options,
+    terminal: Option<&TerminalStartup>,
+) -> Result<()> {
     std::fs::create_dir_all(&paths.state)?;
     let log_path = paths
         .state
@@ -306,7 +389,7 @@ fn launch_background(service: &mut Service, paths: &Paths, options: &Options) ->
     }
     command
         .args(["run", "--notify"])
-        .stdin(Stdio::null())
+        .stdin(terminal.map_or_else(Stdio::null, |_| Stdio::piped()))
         .stdout(Stdio::piped())
         .stderr(Stdio::from(log_pipe));
     if options.continue_session {
@@ -314,6 +397,9 @@ fn launch_background(service: &mut Service, paths: &Paths, options: &Options) ->
     }
     if options.restarted {
         command.arg("--restarted");
+    }
+    if options.terminal_startup {
+        command.arg("--terminal-startup");
     }
     if let Some(claim) = &options.observed_launch {
         command
@@ -336,65 +422,103 @@ fn launch_background(service: &mut Service, paths: &Paths, options: &Options) ->
     // sees EOF when the detached runner exits, including before startup readiness.
     drop(command);
     let output = child.stdout.take().expect("piped stdout");
+    let mut input = child.stdin.take();
     let (tx, rx) = std::sync::mpsc::channel();
     let observed = options.observed_launch.is_some();
     std::thread::spawn(move || {
         let mut reader = std::io::BufReader::new(output);
         let mut line = String::new();
-        let _ = reader.read_line(&mut line);
+        while reader.read_line(&mut line).is_ok_and(|bytes| bytes != 0) {
+            let message = line.trim_end();
+            if let Some(step) = message.strip_prefix("step ") {
+                let _ = tx.send(StartupMessage::Step(step.into()));
+            } else if let Some(generation) = message
+                .strip_prefix("session ")
+                .and_then(|id| id.parse().ok())
+            {
+                let _ = tx.send(StartupMessage::Session(generation));
+            } else {
+                break;
+            }
+            line.clear();
+        }
         let startup = line.trim();
         let ready = startup == "ready";
         if ready {
-            let _ = tx.send(Ok(()));
+            let _ = tx.send(StartupMessage::Finished(Ok(())));
         }
         let _ = std::io::copy(&mut reader, &mut std::io::sink());
         let status = child.wait();
         let _ = logger.wait();
         if !ready {
             if startup == STARTUP_BUSY {
-                let _ = tx.send(Err(Error::Conflict(WORKSPACE_BUSY.into())));
+                let _ = tx.send(StartupMessage::Finished(Err(Error::Conflict(
+                    WORKSPACE_BUSY.into(),
+                ))));
                 return;
             }
             // A declared prerequisite can stop a run before its first attempt and
             // before the usual startup notification. That is a completed handoff.
             if let Ok(status) = status {
                 if status.success() {
-                    let _ = tx.send(Ok(()));
+                    let _ = tx.send(StartupMessage::Finished(Ok(())));
                     return;
                 }
                 if observed && let Some(signal) = status.signal() {
-                    let _ = tx.send(Err(std::io::Error::new(
+                    let _ = tx.send(StartupMessage::Finished(Err(std::io::Error::new(
                         std::io::ErrorKind::Interrupted,
                         format!("Observed runner exited before startup on signal {signal}"),
                     )
-                    .into()));
+                    .into())));
                     return;
                 }
             }
             // Stderr stays attached to a file so a detached runner survives its
             // launching CLI. Read bytes appended since startup, never old errors.
             let error = log::tail_since(&log_path, log_start).unwrap_or_default();
-            let _ = tx.send(Err(Error::Conflict(if error.trim().is_empty() {
-                format!("Runner exited before startup: {}", line.trim())
-            } else {
-                error
-                    .trim()
-                    .strip_prefix("conflict: ")
-                    .unwrap_or(error.trim())
-                    .to_owned()
-            })));
+            let _ = tx.send(StartupMessage::Finished(Err(Error::Conflict(
+                if error.trim().is_empty() {
+                    format!("Runner exited before startup: {}", line.trim())
+                } else {
+                    error
+                        .trim()
+                        .strip_prefix("conflict: ")
+                        .unwrap_or(error.trim())
+                        .to_owned()
+                },
+            ))));
         }
     });
-    let answer = if options.fixture_startup_clock {
-        rx.recv().ok()
-    } else {
-        rx.recv_timeout(STARTUP_PATIENCE).ok()
-    };
-    answer.ok_or_else(|| {
-        Error::Conflict(
-            "Runner startup still pending; inspect runner log before starting again".into(),
-        )
-    })?
+    loop {
+        let answer = if terminal.is_some() || options.fixture_startup_clock {
+            rx.recv().ok()
+        } else {
+            rx.recv_timeout(STARTUP_PATIENCE).ok()
+        };
+        match answer {
+            Some(StartupMessage::Step(step)) => {
+                if let Some(terminal) = terminal {
+                    terminal.step(&step);
+                }
+            }
+            Some(StartupMessage::Session(generation)) => {
+                if let (Some(terminal), Some(mut input)) = (terminal, input.take()) {
+                    let command = match terminal.admitted(generation) {
+                        Some(true) => "stop",
+                        Some(false) => "pause",
+                        None => "run",
+                    };
+                    let _ = writeln!(input, "{command}");
+                }
+            }
+            Some(StartupMessage::Finished(result)) => return result,
+            None => {
+                return Err(Error::Conflict(
+                    "Runner startup still pending; inspect runner log before starting again".into(),
+                ));
+            }
+        }
+    }
 }
 
 #[cfg(test)]

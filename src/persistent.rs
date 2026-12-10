@@ -19,7 +19,7 @@ use crate::{
     project_view::{
         self, APPROVAL, EvidencePageAt, FormChoices, before_id, control_notice, versioned,
     },
-    runner::TerminalLaunch,
+    runner::{TerminalLaunch, TerminalStartup},
 };
 use std::{
     collections::BTreeMap,
@@ -49,6 +49,7 @@ pub(crate) struct StoredWorkspace {
         Option<Job<VersionedTask, Result<crate::runner::agent::BreakdownProposal, String>>>,
     queue_review: Option<queue_review::Job>,
     pending_control: Option<PendingControl>,
+    startup: Option<StartingRun>,
     pending_queue_launch: Option<ExecutionSession>,
     pr_check: Option<Job<(usize, String), crate::storage::Result<domain::delivery::PrObservation>>>,
     ops_job: Option<Job<(), (crate::runner::ops::Request, crate::runner::ops::Understood)>>,
@@ -107,6 +108,16 @@ struct PendingControl {
     action: Action,
     id: usize,
 }
+
+struct StartingRun {
+    task: i64,
+    previous: Option<ExecutionSession>,
+    startup: TerminalStartup,
+    result: std::sync::mpsc::Receiver<Result<TerminalLaunch, String>>,
+    control_requested: bool,
+    ops: Option<crate::runner::ops::Order>,
+}
+
 impl StoredWorkspace {
     pub fn open(screen: &mut Screen, service: Service) -> Result<Self, String> {
         let mut workspace = Self {
@@ -115,6 +126,7 @@ impl StoredWorkspace {
             proposal_job: None,
             queue_review: None,
             pending_control: None,
+            startup: None,
             pending_queue_launch: None,
             pr_check: None,
             ops_job: None,
@@ -461,7 +473,8 @@ impl StoredWorkspace {
 
     /// What the jobs this workspace started have finished since the last look.
     fn poll(&mut self, screen: &mut Screen) -> bool {
-        self.poll_history_pr(screen)
+        self.poll_start(screen)
+            || self.poll_history_pr(screen)
             || self.poll_proposal(screen)
             || self.poll_queue_review(screen)
             || self.poll_control(screen)
@@ -471,6 +484,13 @@ impl StoredWorkspace {
     /// The read `tick` makes every [`REFRESH_INTERVAL`]: what other processes stored, and
     /// whether the runner still lives.
     fn read_again(&mut self, screen: &mut Screen) -> bool {
+        if self.startup.is_some() && screen.dialog.is_none() {
+            // A planner can return a task to draft before the first attempt.
+            // Refresh that handoff without reloading the project on every startup tick.
+            let refreshed = self.refresh_startup_current(screen);
+            screen.last_tick = Instant::now();
+            return refreshed;
+        }
         if let Some(dialog) = &mut screen.dialog {
             if matches!(dialog.kind, DialogKind::QueueReview { .. }) {
                 screen.last_tick = Instant::now();
@@ -504,6 +524,19 @@ impl StoredWorkspace {
         // snapshot. Leave an input-processing interval after refresh finishes.
         screen.last_tick = Instant::now();
         changed
+    }
+
+    fn refresh_startup_current(&mut self, screen: &mut Screen) -> bool {
+        let shown = screen.current().map(|task| task.id as i64);
+        let refreshed = match self.service.current_id() {
+            Ok(current) if current == shown => return false,
+            Ok(_) => self.reload(screen),
+            Err(error) => Err(error.to_string()),
+        };
+        if let Err(error) = refreshed {
+            screen.message(error);
+        }
+        true
     }
 
     /// Whether the screen of work whose runner is gone needs a new read: its pending pause or
@@ -647,11 +680,23 @@ impl StoredWorkspace {
         let owner = order
             .begin(&mut self.service)
             .map_err(|error| error.to_string())?;
-        let done = if order.action == domain::lifecycle::Action::Stop {
-            self.control(screen, Action::Stop, id, order.target, &order.reason)
-        } else {
-            self.start(screen, false).map_or(Ok(()), Err)
-        };
+        if order.action != domain::lifecycle::Action::Stop {
+            let error = self.start(screen, false);
+            if let Some(starting) = &mut self.startup
+                && starting.ops.is_none()
+                && error.is_none()
+            {
+                self.service.set_actor(owner).map_err(|e| e.to_string())?;
+                starting.ops = Some(order);
+                return Ok(());
+            }
+            let error = error.unwrap_or_else(|| "A run is already starting".into());
+            order
+                .finish(&mut self.service, owner, Some(&error))
+                .map_err(|e| e.to_string())?;
+            return Err(error);
+        }
+        let done = self.control(screen, Action::Stop, id, order.target, &order.reason);
         order
             .finish(
                 &mut self.service,
@@ -670,47 +715,143 @@ impl StoredWorkspace {
 
     /// `restarted` marks the start that completes a Restart. Returns the refusal shown.
     fn start(&mut self, screen: &mut Screen, restarted: bool) -> Option<String> {
-        if self.pending_queue_launch.is_some() {
-            return None;
+        if self.startup.is_some() || self.pending_queue_launch.is_some() {
+            return Some("A run is already starting".into());
         }
-        let result = screen
-            .instance
-            .paths()
-            .map_err(|e| e.to_string())
-            .and_then(|paths| {
-                crate::runner::background_from_terminal(
-                    &mut self.service,
-                    &paths,
-                    screen.execution_session.as_ref(),
-                    restarted,
-                )
-                .map_err(|e| e.to_string())
-            });
-        let current = screen.current().map(|task| task.id as i64);
-        match result {
-            Ok(TerminalLaunch::Admitted) => {
-                self.committed(screen, RUN_STARTED);
-            }
-            Ok(TerminalLaunch::Pending) => {
-                self.pending_queue_launch = screen.execution_session.clone();
-                self.committed(screen, QUEUE_CONTINUATION_PENDING);
-            }
+        let Some(task) = screen.current().map(|task| task.id as i64) else {
+            return Some("Queue is empty".into());
+        };
+        let paths = match screen.instance.paths() {
+            Ok(paths) => paths,
             Err(error) => {
-                if let Some(id) = current {
-                    let _ = self.service.record_launch_result(id, &error);
-                    let _ = self.reload(screen);
-                    // A refused repeat of a resource pause explains itself and offers the raise.
-                    if let Some(at) = error.find("Resume refused")
-                        && let Ok(dialog) = self.raise_dialog(id as usize, Some(&error[at..]))
-                    {
-                        screen.dialog = Some(dialog);
-                    }
-                }
+                let error = error.to_string();
                 screen.message(error.clone());
                 return Some(error);
             }
-        }
+        };
+        let previous = screen.execution_session.clone();
+        let startup = TerminalStartup::default();
+        let (answer, result) = std::sync::mpsc::channel();
+        let (progress, prior) = (startup.clone(), previous.clone());
+        let (project, name, actor) = (
+            self.service.project_id,
+            self.service.project_name.clone(),
+            self.service.actor().clone(),
+        );
+        std::thread::spawn(move || {
+            let result = (|| {
+                let db = crate::storage::Database::open_existing(&paths)?.ok_or_else(|| {
+                    crate::storage::Error::Conflict("Workspace disappeared".into())
+                })?;
+                let mut service = Service::for_inspection(db, project, name);
+                service.set_actor(actor)?;
+                crate::runner::background_from_terminal(
+                    &mut service,
+                    &paths,
+                    prior.as_ref(),
+                    restarted,
+                    &progress,
+                )
+            })();
+            let _ = answer.send(result.map_err(|e| e.to_string()));
+        });
+        self.startup = Some(StartingRun {
+            task,
+            previous,
+            startup,
+            result,
+            control_requested: false,
+            ops: None,
+        });
+        screen.terminal_startup = Some("Acquiring runner lease".into());
+        screen.message("Run requested");
         None
+    }
+
+    fn poll_start(&mut self, screen: &mut Screen) -> bool {
+        let Some(starting) = &self.startup else {
+            return false;
+        };
+        let step = starting.startup.take_step();
+        let result = match starting.result.try_recv() {
+            Ok(result) => result,
+            Err(std::sync::mpsc::TryRecvError::Empty) => {
+                if let Some(step) = step
+                    && !starting.control_requested
+                {
+                    screen.terminal_startup = Some(step);
+                    return true;
+                }
+                return false;
+            }
+            Err(std::sync::mpsc::TryRecvError::Disconnected) => {
+                Err("Runner launcher exited before reporting startup".into())
+            }
+        };
+        let starting = self.startup.take().unwrap();
+        screen.terminal_startup = None;
+        let ops = starting.ops.is_some();
+        if let Some(order) = starting.ops {
+            let failure = result.as_ref().err().map(String::as_str).or(starting
+                .control_requested
+                .then_some("An owner control interrupted startup"));
+            let owner = self.service.actor().clone();
+            if let Err(error) = order.finish(&mut self.service, owner, failure) {
+                screen.message(error.to_string());
+            }
+        }
+        if starting.control_requested && result.is_ok() {
+            let _ = self.reload(screen);
+            return true;
+        }
+        match result {
+            Ok(TerminalLaunch::Admitted) => {
+                self.committed(screen, if ops { "Ops: Run started" } else { RUN_STARTED });
+            }
+            Ok(TerminalLaunch::Pending) => {
+                self.pending_queue_launch = starting.previous;
+                self.committed(screen, QUEUE_CONTINUATION_PENDING);
+            }
+            Err(error) => {
+                let id = self
+                    .service
+                    .current_id()
+                    .ok()
+                    .flatten()
+                    .unwrap_or(starting.task);
+                let _ = self.service.record_launch_result(id, &error);
+                let _ = self.reload(screen);
+                if let Some(at) = error.find("Resume refused")
+                    && let Ok(dialog) = self.raise_dialog(id as usize, Some(&error[at..]))
+                {
+                    screen.dialog = Some(dialog);
+                }
+                screen.message(error);
+            }
+        }
+        true
+    }
+
+    fn startup_control(&mut self, screen: &mut Screen, stop: bool) {
+        let Some(starting) = &mut self.startup else {
+            return;
+        };
+        if starting.control_requested {
+            return;
+        }
+        match starting.startup.control(&mut self.service, stop) {
+            Ok(()) => {
+                starting.control_requested = true;
+                let requested = if stop {
+                    "Stop requested"
+                } else {
+                    "Pause requested"
+                };
+                screen.terminal_startup = Some(requested.into());
+                screen.message(requested);
+            }
+            Err(error) => screen.message(error.to_string()),
+        }
     }
 
     fn poll_queue_launch(&mut self, screen: &mut Screen) -> bool {
@@ -1362,6 +1503,10 @@ impl Backend for StoredWorkspace {
                 }
             }
             Action::Pause => {
+                if self.startup.is_some() {
+                    self.startup_control(screen, false);
+                    return;
+                }
                 self.pending_queue_launch = None;
                 match self.pause(screen) {
                     Ok(()) => self.committed(screen, "Pause requested"),
@@ -1395,6 +1540,10 @@ impl Backend for StoredWorkspace {
     fn open(&mut self, screen: &mut Screen, action: Action) -> Result<Option<Dialog>, String> {
         let target = screen.target(action);
         Ok(match action {
+            Action::Stop if self.startup.is_some() && screen.view == View::Current => {
+                self.startup_control(screen, true);
+                None
+            }
             Action::Configure
             | Action::ProjectModels
             | Action::UserDefaults
@@ -1542,11 +1691,18 @@ impl Backend for StoredWorkspace {
                 | DialogKind::BuildCacheConfirm(_)
         ) {
             let saved = self.save_project_config(screen, dialog);
-            // A form that changed the model defaults changes no stored task, so nothing
-            // else reloads them for Current.
-            match project_view::oversight_models(&self.service) {
-                Ok(models) => screen.oversight_models = models,
-                Err(error) => screen.message(format!("Model defaults not refreshed: {error}")),
+            let refreshed = if saved.is_ok()
+                && screen.current().is_some()
+                && matches!(dialog.kind, DialogKind::ProjectModels(_))
+            {
+                // Readiness and the brief must both reflect the saved role defaults.
+                self.reload(screen)
+            } else {
+                project_view::oversight_models(&self.service)
+                    .map(|models| screen.oversight_models = models)
+            };
+            if let Err(error) = refreshed {
+                screen.message(format!("Model defaults not refreshed: {error}"));
             }
             return saved;
         }
@@ -1677,7 +1833,7 @@ impl Backend for StoredWorkspace {
     }
 
     fn busy(&self) -> bool {
-        self.pending_control.is_some() || self.pr_check.is_some()
+        self.startup.is_some() || self.pending_control.is_some() || self.pr_check.is_some()
     }
 
     fn inspect_body(&self, screen: &Screen, dialog: &Dialog) -> InspectBody {

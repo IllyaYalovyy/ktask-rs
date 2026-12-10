@@ -22,10 +22,10 @@ fn require_queue_admission(tx: &Transaction<'_>, task: i64) -> Result<()> {
     let halted: bool = tx.query_row(
         "SELECT EXISTS (
              SELECT 1 FROM execution_sessions s JOIN tasks t ON t.project_id=s.project_id
-             WHERE t.id=?1 AND (s.state='paused' OR
+             WHERE t.id=?1 AND (s.state='paused' OR (s.state='stopped' AND s.reason=?2) OR
                  (s.stopped_after_task IS NOT NULL AND s.completion_continuation_task IS NOT t.id))
          )",
-        [task],
+        params![task, crate::application::session::STOPPED_DURING_STARTUP],
         |row| row.get(0),
     )?;
     require(

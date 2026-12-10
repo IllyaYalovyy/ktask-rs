@@ -306,6 +306,9 @@ fn launch_error(app: &App) -> Option<&str> {
 }
 
 fn status<'a>(app: &'a App, task: &Task) -> (&'a str, Color) {
+    if app.terminal_startup.is_some() {
+        return ("Starting", ACCENT);
+    }
     let label = match &app.current_situation {
         Some(Situation::Setup(_)) => "Run blocked",
         Some(Situation::Starting) => "Starting",
@@ -347,6 +350,9 @@ pub(super) fn ops_reason(app: &App, task: &Task) -> Option<String> {
 }
 
 fn reason(app: &App, task: &Task, status: &str) -> Option<String> {
+    if let Some(step) = &app.terminal_startup {
+        return Some(step.clone());
+    }
     // The question row says why this task waits.
     if task.escalation.is_some() {
         return None;
@@ -383,7 +389,11 @@ fn reason(app: &App, task: &Task, status: &str) -> Option<String> {
                 .execution_session
                 .as_ref()
                 .filter(|session| {
-                    session.state == "waiting" || status != "Ready" && session.state == "stopped"
+                    session.state == "waiting"
+                        || session.state == "stopped"
+                            && (status != "Ready"
+                                || session.reason
+                                    == crate::application::session::STOPPED_DURING_STARTUP)
                 })
                 .map(|session| super::stop_error(&session.reason).unwrap_or(&session.reason))
                 .filter(|reason| !reason.starts_with("Stopped after task #"));

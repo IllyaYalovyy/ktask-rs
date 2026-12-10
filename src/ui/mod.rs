@@ -163,8 +163,12 @@ fn draw_header(frame: &mut Frame, app: &mut App, identity: Rect, navigation: Rec
     ];
     let title = match app.current() {
         Some(task) => {
-            let (glyph, color) =
-                run_glyph(app.current_situation.as_ref(), task, app.asking().is_some());
+            let situation = if app.terminal_startup.is_some() {
+                Some(&Situation::Starting)
+            } else {
+                app.current_situation.as_ref()
+            };
+            let (glyph, color) = run_glyph(situation, task, app.asking().is_some());
             spans.push(Span::styled(glyph, Style::new().fg(color).bold()));
             spans.push(Span::raw(format!(" #{} ", task.id)));
             task.definition().title.replace(['\r', '\n', '\t'], " ")

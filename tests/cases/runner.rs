@@ -1819,6 +1819,99 @@ const CAPACITY_TERMINALS: [(u16, u16, bool); 4] = [
     (105, 32, true),
 ];
 
+fn hold_terminal_start_in_git(f: &Fixture) -> Result<(PathBuf, PathBuf)> {
+    let gate = f.scratch.path().join("startup-gate");
+    nix::unistd::mkfifo(&gate, nix::sys::stat::Mode::S_IRWXU)?;
+    let held = f.scratch.path().join("startup-held");
+    support::write_executable(
+        &f.scratch.path().join("bin/git"),
+        br#"#!/bin/sh
+case "$(tr '\000' ' ' </proc/$PPID/cmdline)" in
+  *' --terminal-startup '*)
+    if [ "$3" = status ] && [ ! -f "$HOME/startup-held" ]; then
+        touch "$HOME/startup-held"
+        read -r release < "$HOME/startup-gate"
+    fi
+    ;;
+esac
+exec /usr/bin/git "$@"
+"#,
+    )?;
+    Ok((gate, held))
+}
+
+#[test]
+fn run_start_draws_and_accepts_pause_and_stop_at_both_sizes() -> Result {
+    for (cols, rows, mouse) in CAPACITY_TERMINALS {
+        let f = Fixture::new()?;
+        f.add("Keep Current responsive during startup")?;
+        let (gate, held) = hold_terminal_start_in_git(&f)?;
+        let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+        terminal.screen("before Run", |s| s.contains("[r Run]"))?;
+        if mouse {
+            terminal.click_action("r Run")?;
+        } else {
+            terminal.send("r")?;
+        }
+        support::eventually("the runner is held in Git", || {
+            Ok(held.exists().then_some(()))
+        })?;
+        let starting = terminal.screen("Current draws the startup step", |s| {
+            s.contains("Starting")
+                && s.contains("Inspecting working tree")
+                && s.contains("[p Pause]")
+        })?;
+        crate::support::record("STARTING", mouse, &starting);
+        if mouse {
+            terminal.click_action("p Pause")?;
+        } else {
+            terminal.send("p")?;
+        }
+        let requested = terminal.screen("Pause acknowledged while Git is still held", |s| {
+            s.lines().any(|line| line.trim() == "Pause requested")
+        })?;
+        crate::support::record("PAUSE REQUESTED", mouse, &requested);
+        assert_eq!(f.ok(&["show", "1"])?["attempts"], serde_json::json!([]));
+        use std::io::Write as _;
+        writeln!(OpenOptions::new().write(true).open(&gate)?, "release")?;
+        f.supervisor_exited()?;
+        let paused = terminal.screen("Pause prevents attempt admission", |s| {
+            s.contains("│Paused") && s.contains("[r Run]") && !s.contains("[p Pause]")
+        })?;
+        crate::support::record("PAUSED BEFORE ATTEMPT", mouse, &paused);
+        assert_eq!(f.ok(&["show", "1"])?["attempts"], serde_json::json!([]));
+
+        fs::remove_file(&held)?;
+        if mouse {
+            terminal.click_action("r Run")?;
+        } else {
+            terminal.send("r")?;
+        }
+        support::eventually("a new Run reaches the same admission point", || {
+            Ok(held.exists().then_some(()))
+        })?;
+        terminal.screen("startup Stop is enabled", |s| s.contains("[s Stop]"))?;
+        if mouse {
+            terminal.click_action("s Stop")?;
+        } else {
+            terminal.send("s")?;
+        }
+        terminal.screen("Stop acknowledged while Git is held", |s| {
+            s.contains("Stop requested")
+        })?;
+        writeln!(OpenOptions::new().write(true).open(&gate)?, "release")?;
+        f.supervisor_exited()?;
+        terminal.screen("Stop leaves the task ready to run again", |s| {
+            s.contains("│Ready") && s.contains("[r Run]") && s.contains("Stopped during startup")
+        })?;
+        assert_eq!(f.ok(&["show", "1"])?["attempts"], serde_json::json!([]));
+        terminal.send("q")?;
+        terminal.finish()?;
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
 fn launch_capacity_fixture() -> Result<Fixture> {
     let f = Fixture::new()?;
     f.add("Wait for shared capacity")?;

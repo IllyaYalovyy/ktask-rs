@@ -283,6 +283,7 @@ pub(super) fn lines(
         stages.insert(position + 1, (Stage::Repair, true));
     }
     let overlay = match app.current_situation.as_ref() {
+        _ if app.terminal_startup.is_some() => Some(State::Active),
         _ if status == "Runner stopped" => Some(State::Waiting),
         Some(
             Situation::Question

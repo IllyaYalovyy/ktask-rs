@@ -847,6 +847,25 @@ impl Service {
         record_launch_result(self.db.connection(), self.project_id, task, message)
     }
 
+    pub(crate) fn record_startup_steps(&mut self, steps: &[(i64, String)]) -> Result<()> {
+        if steps.is_empty() {
+            return Ok(());
+        }
+        let task = self.current_id()?;
+        let tx = self.db.connection_mut().transaction()?;
+        {
+            let mut insert = tx.prepare(
+                "INSERT INTO events(project_id,task_id,occurred_at_ms,kind,level,message)
+                 VALUES (?1,?2,?3,'startup.step','info',?4)",
+            )?;
+            for (time, message) in steps {
+                insert.execute(params![self.project_id, task, time, message])?;
+            }
+        }
+        tx.commit()?;
+        Ok(())
+    }
+
     pub fn latest_launch_issue(&self, task: i64) -> Result<Option<String>> {
         latest_launch_issue(self.db.connection(), self.project_id, task)
     }
@@ -981,6 +1000,7 @@ impl Service {
         let events = {
             let mut stmt = tx.prepare(
                 "SELECT id,task_id,attempt_id,occurred_at_ms,kind,level,message FROM events WHERE project_id = ?1
+                 AND kind<>'startup.step'
                    AND kind NOT IN ('recovery.preparation_tree','workflow.delivery','workflow.recheck','workflow.publish') ORDER BY id DESC LIMIT 500",
             )?;
             stmt.query_map([self.project_id], Event::from_row)?

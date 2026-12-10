@@ -207,6 +207,16 @@ impl Service {
         self.housekeeping_project(self.project_id, 1, false)
     }
 
+    /// Admission needs a settled allocation. Retention previews, pruning and
+    /// checkpointing are only needed here when that allocation exhausts the reserve.
+    pub(crate) fn probe_launch_allocation(&self) -> Result<()> {
+        probe_known_allocation(&self.db, self.project_id)
+    }
+
+    pub(crate) fn scan_launch_allocation(&self) -> Result<ScanProgress> {
+        bounded_allocation_scan(&self.db)
+    }
+
     fn housekeeping_project(
         &mut self,
         project: i64,

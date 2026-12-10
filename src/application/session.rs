@@ -11,6 +11,7 @@ const LAUNCH_CLAIM_GRACE_MS: i64 = 30_000;
 
 pub(crate) const ORPHANED: &str =
     "The supervisor stopped unexpectedly; Resume continues this attempt";
+pub(crate) const STOPPED_DURING_STARTUP: &str = "Stopped during startup; no attempt started";
 /// An attempt that waited on the owner before questions became discussion messages.
 pub(crate) const RETIRED_WAIT: &str =
     "The owner wait moved to the task discussion; Resume continues this attempt";
@@ -866,6 +867,32 @@ mod tests {
                 |row| row.get(0),
             )?,
         })
+    }
+
+    #[test]
+    fn late_startup_controls_cannot_change_a_new_run() -> Result<()> {
+        let scratch =
+            crate::scratch::Scratch::new(&std::env::temp_dir().join("ktask-test-scratch"))?;
+        let root = scratch.path().join("project");
+        std::fs::create_dir(&root)?;
+        let db = Database::open_in(&scratch.path().join("state"))?;
+        let mut service = Service::open(db, &root, None)?;
+        service.create(&[queue_stop_task()], None, true)?;
+        service.start_execution_session()?;
+        let first = service.execution_session()?.unwrap().generation;
+        service.request_startup_control(first, false)?;
+        service.start_execution_session()?;
+        let retried = service.execution_session()?.unwrap();
+        assert_ne!(retried.generation, first);
+        for stop in [false, true] {
+            let error = service.request_startup_control(first, stop).unwrap_err();
+            assert_eq!(
+                error.to_string(),
+                "command conflict: The startup session changed"
+            );
+            assert_eq!(service.execution_session()?, Some(retried.clone()));
+        }
+        Ok(())
     }
 
     #[test]

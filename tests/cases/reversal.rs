@@ -280,6 +280,79 @@ fn an_unchecked_task_is_checked_before_its_baseline() -> Result {
 }
 
 #[test]
+fn startup_controls_follow_the_queue_after_the_planner_asks() -> Result {
+    use std::io::Write as _;
+
+    for mouse in [false, true] {
+        let f = checking()?;
+        planner_says(&f, json!({"verdict": "clear"}))?;
+        f.add("The next ready task")?;
+        let mut service = Service::open(f.db()?, &f.root, None)?;
+        let mut unchecked = service.task(1)?.unwrap().definition().definition.clone();
+        unchecked.title = "Settle the earlier decision".into();
+        // Add through the application so that the planner first checks this revision at Run.
+        assert_eq!(service.create(&[unchecked], Some(1), true)?, [2]);
+        planner_says(
+            &f,
+            json!({
+                "verdict": "undecidable",
+                "evidence": "The requested result conflicts with an earlier decision.",
+                "concern": "The notes disagree about the requested result.",
+                "question": "Which result should we keep?",
+            }),
+        )?;
+        let (gate, held) = hold_terminal_start_in_git(&f)?;
+        let mut release = OpenOptions::new().read(true).write(true).open(gate)?;
+        let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 42)?;
+        terminal.screen("the original task is current", |s| {
+            s.contains("#2 Settle the earlier decision") && s.contains("[r Run]")
+        })?;
+        press(&mut terminal, mouse, "r Run", "r")?;
+        support::eventually("the next task reaches the startup Git check", || {
+            Ok(held.exists().then_some(()))
+        })?;
+        assert_eq!(f.question(2)?, "Which result should we keep?");
+        let advanced = terminal.screen("the next task is shown as Starting", |s| {
+            s.lines()
+                .next()
+                .is_some_and(|line| line.contains("#1 The next ready task"))
+                && s.contains("Starting")
+                && s.contains("Inspecting working tree")
+        })?;
+        support::record("NEXT TASK STARTING", mouse, &advanced);
+
+        let (button, key, requested, settled) = if mouse {
+            ("s Stop", "s", "Stop requested", "Stopped during startup")
+        } else {
+            ("p Pause", "p", "Pause requested", "│Paused")
+        };
+        press(&mut terminal, mouse, button, key)?;
+        terminal.screen(
+            "the startup control is acknowledged while Git is held",
+            |s| s.lines().any(|line| line.trim() == requested),
+        )?;
+        writeln!(release, "continue")?;
+        f.supervisor_exited()?;
+        let idle = terminal.screen("the next task did not start", |s| {
+            s.contains(settled) && s.contains("[r Run]") && !s.contains("[p Pause]")
+        })?;
+        support::record(if mouse { "STOPPED" } else { "PAUSED" }, mouse, &idle);
+        for id in ["1", "2"] {
+            assert_eq!(f.ok(&["show", id])?["attempts"], json!([]));
+        }
+
+        terminal.send("q")?;
+        terminal.finish()?;
+        f.ok(&["run"])?;
+        let done = f.wait_task_state("done")?;
+        assert_eq!(done["attempts"].as_array().unwrap().len(), 1, "{done}");
+        assert_eq!(f.question(2)?, "Which result should we keep?");
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+#[test]
 fn a_planner_that_cannot_answer_holds_no_work() -> Result {
     let f = checking()?;
     planner_says(&f, json!({"verdict": "no such verdict"}))?;

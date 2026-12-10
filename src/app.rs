@@ -319,6 +319,7 @@ pub struct Screen {
     pub(crate) launch_storage_pause: Option<crate::application::retention::LaunchStoragePause>,
     pub readiness: Option<crate::readiness::Readiness>,
     pub(crate) current_situation: Option<crate::application::situation::Situation>,
+    pub(crate) terminal_startup: Option<String>,
     pub(crate) current_explanation: Option<crate::application::explanation::Explanation>,
     pub hits: Vec<(Rect, Action)>,
     pub list_rect: Rect,
@@ -458,6 +459,7 @@ impl Screen {
             launch_storage_pause: None,
             readiness: None,
             current_situation: None,
+            terminal_startup: None,
             current_explanation: None,
             hits: Vec::new(),
             list_rect: Rect::default(),
@@ -517,9 +519,11 @@ impl Screen {
 
     pub(crate) fn forward_action(&self) -> Option<crate::presentation::TaskAction> {
         let task = self.current()?;
-        (self.supervisor_alive != Some(true) && task.definition().kind.runs_ai())
-            .then(|| task.status().forward())
-            .flatten()
+        (self.terminal_startup.is_none()
+            && self.supervisor_alive != Some(true)
+            && task.definition().kind.runs_ai())
+        .then(|| task.status().forward())
+        .flatten()
     }
     pub fn catalog(&self) -> &Catalog {
         if self.view == View::History {

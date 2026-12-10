@@ -92,6 +92,7 @@ impl App {
         match action {
             Action::RaiseResume => {
                 matches!(self.view, View::Current | View::Queue)
+                    && self.terminal_startup.is_none()
                     && self.supervisor_alive != Some(true)
                     && current.is_some_and(|t| {
                         match self
@@ -127,16 +128,22 @@ impl App {
             }
             // A live run can be paused from every screen, not only Current.
             Action::Pause => {
-                allows(current, TaskAction::Pause)
+                self.terminal_startup.is_some()
+                    || allows(current, TaskAction::Pause)
                     || self.execution_session.as_ref().is_some_and(|session| {
                         // A dormant queue can still start after an intervention.
                         session.observer_enabled
                             || matches!(session.state.as_str(), "running" | "resume_requested")
                     })
             }
-            Action::Stop => queue_or_current && allows(self.stop_target(), TaskAction::Stop),
+            Action::Stop => {
+                queue_or_current
+                    && (self.view == View::Current && self.terminal_startup.is_some()
+                        || allows(self.stop_target(), TaskAction::Stop))
+            }
             Action::Restart => {
                 queue_or_current
+                    && self.terminal_startup.is_none()
                     && self.stop_target().is_some_and(|task| {
                         self.current().is_some_and(|current| current.id == task.id)
                             && task.status().allows(TaskAction::Restart)
@@ -274,7 +281,10 @@ impl App {
             Some(_) if action == Action::Run && step == TaskAction::Approve => {
                 "Approve a revision first · v approves, n rejects".into()
             }
-            Some(_) if action == Action::Run && self.supervisor_alive == Some(true) => {
+            Some(_)
+                if action == Action::Run
+                    && (self.terminal_startup.is_some() || self.supervisor_alive == Some(true)) =>
+            {
                 "The runner is already working · p pauses, s stops".into()
             }
             Some(task) if matches!(action, Action::Approve | Action::Reject) => {

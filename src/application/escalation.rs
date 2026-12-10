@@ -278,14 +278,15 @@ impl Service {
     }
 
     /// The task already asking about this project setup problem, if one is.
-    pub(crate) fn asked_about_setup(&self, problem: &str) -> Result<Option<i64>> {
+    pub(crate) fn asked_about_setup(&self, problem: Option<&str>) -> Result<Option<i64>> {
         Ok(self
             .db
             .connection()
             .query_row(
                 "SELECT t.id FROM task_details t JOIN escalations e
                      ON e.task_id=t.id AND e.revision=t.pending_revision
-                 WHERE t.project_id=?1 AND t.escalation IS NOT NULL AND e.setup_problem=?2
+                 WHERE t.project_id=?1 AND t.escalation IS NOT NULL AND e.setup_problem IS NOT NULL
+                   AND (?2 IS NULL OR e.setup_problem=?2)
                  ORDER BY t.order_key LIMIT 1",
                 params![self.project_id, problem],
                 |row| row.get(0),

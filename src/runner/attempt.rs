@@ -6,7 +6,7 @@ use super::{
 };
 use crate::{
     application::{
-        Definition, Service, Task, VersionedTask,
+        Definition, Service, Task,
         delivery::Stage,
         escalation::Escalation,
         execution::{ObserverHandoff, ObserverStop, Run},
@@ -50,8 +50,8 @@ pub(super) struct Begun {
     maintain_cache: bool,
     /// The control cursor the attempt resumes from.
     cursor: i64,
-    /// Whether the attempt's delivery settings could be pinned.
-    delivery: Result<()>,
+    has_git: bool,
+    resumed: bool,
 }
 
 /// Starts the task's next attempt, or resumes its live one, from `opening`.
@@ -60,10 +60,11 @@ pub(super) fn begin(
     workspace: &Workspace,
     task: &Task,
     opening: cycle::Opening,
+    clean: bool,
 ) -> Result<Begun> {
     let base = if workspace.setup_problem.is_none() {
         let base = workspace.head()?;
-        require_own_work(service, workspace, task, opening, &base)?;
+        require_own_work(service, workspace, task, opening, &base, clean)?;
         Some(base)
     } else {
         None
@@ -72,40 +73,25 @@ pub(super) fn begin(
         && task.attempts.is_empty()
         && !service.inherits_delivery_handoff(task.id)?;
     let token = format!("{}:{}:{}", service.project_id, std::process::id(), now_ms());
-    let cursor = if matches!(task.status.as_str(), "paused" | "waiting") {
+    let resumed = matches!(task.status.as_str(), "paused" | "waiting");
+    let cursor = if resumed {
         service.pause_cursor(task.attempts.last().expect("live attempt").id)?
     } else {
         0
     };
-    let run = service.begin_run_for(
-        VersionedTask {
-            id: task.id,
-            version: task.version,
-        },
+    let run = service.begin_loaded_run(
+        task,
         &token,
         base.as_deref(),
         opening != cycle::Opening::Repair,
     )?;
-    // A live attempt blocks configuration changes before settings are read or Git mutates.
-    let delivery = if base.is_some() {
-        pin_delivery(service, workspace, &run)
-    } else {
-        Ok(())
-    };
-    if !matches!(task.status.as_str(), "paused" | "waiting") {
-        for warning in service.limit_warnings()? {
-            service.note(
-                &run,
-                &format!("Limit warning: {warning}; raise it in Configuration → Resource limits or with ktask limits"),
-            )?;
-        }
-    }
     Ok(Begun {
         run,
         opening,
         maintain_cache: maintain_cache && base.is_some(),
         cursor,
-        delivery,
+        has_git: base.is_some(),
+        resumed,
     })
 }
 
@@ -117,12 +103,13 @@ fn require_own_work(
     task: &Task,
     opening: cycle::Opening,
     base: &str,
+    clean: bool,
 ) -> Result<()> {
     let own_work = !matches!(opening, cycle::Opening::Fresh { .. })
         || holds_own_work(task)
         || service.inherits_delivery_handoff(task.id)?;
     require(
-        workspace.clean()?
+        clean
             || own_work
                 && (service.pending_delivery_handoff(task.id)?
                     || workspace::retains_work_from(
@@ -242,8 +229,23 @@ pub(super) fn run(service: &mut Service, launch: &Launch<'_>, begun: Begun) -> R
         opening,
         maintain_cache,
         cursor,
-        delivery,
+        has_git,
+        resumed,
     } = begun;
+    // A live attempt blocks configuration changes before settings are read or Git mutates.
+    let delivery = if has_git {
+        pin_delivery(service, launch.workspace, &run)
+    } else {
+        Ok(())
+    };
+    if !resumed {
+        for warning in service.limit_warnings()? {
+            service.note(
+                &run,
+                &format!("Limit warning: {warning}; raise it in Configuration → Resource limits or with ktask limits"),
+            )?;
+        }
+    }
     let mut context = Context {
         paths: launch.paths,
         workspace: launch.workspace,
@@ -447,15 +449,20 @@ pub(super) fn setup_already_asked(
     task: &Task,
 ) -> Result<Option<i64>> {
     let revision = task.definition();
+    if service.asked_about_setup(None)?.is_none() {
+        // The attempt's dependency admission runs preflight before any producer.
+        // Before recording it, only a matching open setup question can stop it.
+        return Ok(None);
+    }
     let definition = service.inheriting_oversight(&revision.definition)?;
     if let Err(error) = check_setup(service, workspace, &definition, revision.runs_checks())
-        && let Some(asking) = service.asked_about_setup(&setup_problem(&error))?
+        && let Some(asking) = service.asked_about_setup(Some(&setup_problem(&error)))?
     {
         return Ok(Some(asking));
     }
     for model in definition.models.iter().flatten() {
         if let Ok(provider) = super::provider::Provider::of(model)
-            && let Some(asking) = service.asked_about_setup(&provider.login_problem())?
+            && let Some(asking) = service.asked_about_setup(Some(&provider.login_problem()))?
         {
             return Ok(Some(asking));
         }

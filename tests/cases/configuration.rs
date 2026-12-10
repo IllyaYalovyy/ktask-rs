@@ -2068,6 +2068,7 @@ fn current_task_brief_shows_the_pinned_executor_and_current_defaults() -> Result
                 "DEFAULTS CHANGED",
                 "Remediation: codex/fix / high",
             )?;
+            assert!(changed.contains("Why: Missing project check"), "{changed}");
             assert_eq!(
                 brief_line(&changed, "Execution"),
                 "Execution: codex/exec / medium"

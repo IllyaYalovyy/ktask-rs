@@ -24,24 +24,48 @@ use crate::{
     storage::{Error, Result},
 };
 use std::{
+    cell::{Cell, RefCell},
     io::Write,
     ops::ControlFlow,
     path::Path,
     sync::atomic::{AtomicBool, Ordering},
+    time::Instant,
 };
 
 pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<String> {
-    let mut registration = session::notify_startup_busy(
-        Registration::start(paths, service.project_id),
-        options.notify,
-    )?;
-    let workspace = session::retry_startup_check(
-        service,
-        options.observed_launch.as_ref(),
-        options.fixture_startup_clock,
-        Workspace::for_run(service),
-    );
-    let workspace = session::notify_startup_busy(workspace, options.notify)?;
+    let startup = Startup {
+        terminal: options.terminal_startup,
+        timings: RefCell::default(),
+        reclaimed_scratch: Cell::default(),
+    };
+    let result = run_queue(service, paths, options, &startup);
+    startup.flush(service);
+    result
+}
+
+fn run_queue(
+    service: &mut Service,
+    paths: &Paths,
+    options: &Options,
+    startup: &Startup,
+) -> Result<String> {
+    let (mut registration, workspace) =
+        startup.step(service, "Acquiring runner lease", |service| {
+            let registration = session::notify_startup_busy(
+                Registration::start(paths, service.project_id),
+                options.notify,
+            )?;
+            let workspace = session::retry_startup_check(
+                service,
+                options.observed_launch.as_ref(),
+                options.fixture_startup_clock,
+                Workspace::for_run(service),
+            );
+            Ok((
+                registration,
+                session::notify_startup_busy(workspace, options.notify)?,
+            ))
+        })?;
     if let Some(request) = &options.storage_resume {
         service.require_storage_resume(&request.pause)?;
     }
@@ -63,14 +87,15 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
             workspace::git_identity(&workspace.root),
         )?;
     }
-    // Before anything reclaims scratch: evidence a stopped guardian kept is archived now.
-    evidence::finish(service, &workspace, &paths.cache.join("workers"))?;
     let stop = process::stopped()?;
-    reclaim_scratch(paths);
     let raising_storage = options.storage_resume.is_some();
-    require_resume_ready(service, paths, &workspace, &stop, options)?;
+    require_resume_ready(service, paths, &workspace, &stop, options, startup)?;
     if raising_storage {
-        if let ControlFlow::Break(halt) = reconcile_before_resume(service, &stop)? {
+        if let ControlFlow::Break(halt) =
+            startup.step(service, "Reconciling storage allocation", |service| {
+                reconcile_before_resume(service, &stop)
+            })?
+        {
             return Ok(halt);
         }
         if stop.load(Ordering::Relaxed) {
@@ -92,20 +117,26 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
         .execution_session()?
         .map(|session| session.generation);
     registration.admitted();
+    let control = startup.open(service);
     if options.observed_launch.is_none() {
         super::observer::ensure(paths);
     }
-    let result = run_inner(
-        service,
-        paths,
-        options,
-        &attempt::Launch {
+    let result = control.and_then(|()| {
+        run_inner(
+            service,
             paths,
-            workspace: &workspace,
-            stop: &stop,
-            fixture_active_clock: options.fixture_active_clock,
-        },
-    );
+            options,
+            &attempt::Launch {
+                paths,
+                workspace: &workspace,
+                stop: &stop,
+                fixture_active_clock: options.fixture_active_clock,
+            },
+            startup,
+        )
+    });
+    // Runs that admitted no attempt still own recovery until they release the leases.
+    startup.recover_scratch(service, paths, &workspace);
     if stop.load(Ordering::Relaxed) {
         service.disable_observer()?;
     }
@@ -144,6 +175,15 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
                 super::checks::archive_pending(service, paths, &stop);
                 if !stop.load(Ordering::Relaxed) {
                     service.compact_retained_evidence();
+                    match service.enable_incremental_vacuum() {
+                        Ok(Some(freed)) => note!(
+                            "storage: enabled incremental vacuum; the SQLite file shrank by {freed} bytes"
+                        ),
+                        Ok(None) => {}
+                        Err(error) => {
+                            note!("storage: incremental-vacuum conversion deferred ({error})")
+                        }
+                    }
                 }
             }
             Ok(_) => {}
@@ -157,6 +197,82 @@ pub fn run(service: &mut Service, paths: &Paths, options: &Options) -> Result<St
         note!("Planner review could not be requested: {error}");
     }
     result
+}
+
+struct Startup {
+    terminal: bool,
+    timings: RefCell<Vec<(i64, String)>>,
+    reclaimed_scratch: Cell<bool>,
+}
+
+impl Startup {
+    fn open(&self, service: &mut Service) -> Result<()> {
+        if self.terminal
+            && let Some(session) = service.execution_session()?
+        {
+            self.notify(format_args!("session {}", session.generation));
+            let mut command = String::new();
+            // EOF means the launcher closed its window. Its Run continues.
+            std::io::stdin().read_line(&mut command)?;
+            if let "pause" | "stop" = command.trim() {
+                service.request_startup_control(session.generation, command.trim() == "stop")?;
+            }
+        }
+        Ok(())
+    }
+
+    fn notify(&self, message: std::fmt::Arguments<'_>) {
+        if self.terminal {
+            let mut stdout = std::io::stdout().lock();
+            let _ = writeln!(stdout, "{message}").and_then(|()| stdout.flush());
+        }
+    }
+
+    fn step<T>(
+        &self,
+        service: &mut Service,
+        label: &str,
+        run: impl FnOnce(&mut Service) -> Result<T>,
+    ) -> Result<T> {
+        self.notify(format_args!("step {label}"));
+        let start = Instant::now();
+        let result = run(service);
+        let status = if result.is_ok() { "finished" } else { "failed" };
+        let message = format!(
+            "Startup · {label} {status} in {} ms",
+            start.elapsed().as_millis()
+        );
+        self.timings
+            .borrow_mut()
+            .push((crate::application::now_ms(), message));
+        result
+    }
+
+    fn flush(&self, service: &mut Service) {
+        let steps = self.timings.take();
+        if let Err(error) = service.record_startup_steps(&steps) {
+            note!("Could not record startup timings ({error})");
+            for (_, message) in steps {
+                note!("{message}");
+            }
+        }
+    }
+
+    fn recover_scratch(&self, service: &mut Service, paths: &Paths, workspace: &Workspace) {
+        if self.reclaimed_scratch.replace(true) {
+            return;
+        }
+        // Recover this project's evidence before reclaiming abandoned scratch.
+        // Neither job is required for an attempt receipt or consumes active time.
+        let _ = self.step(service, "Reclaiming scratch", |service| {
+            if let Err(error) = evidence::finish(service, workspace, &paths.cache.join("workers")) {
+                note!("Deferred evidence recovery could not finish ({error})");
+            }
+            reclaim_scratch(paths);
+            Ok(())
+        });
+        self.flush(service);
+    }
 }
 
 /// Reclaim abandoned instance runs without touching scratch with a live lease.
@@ -177,6 +293,7 @@ fn require_resume_ready(
     workspace: &Workspace,
     stop: &AtomicBool,
     options: &Options,
+    startup: &Startup,
 ) -> Result<()> {
     let Some(task) = service.current_task()? else {
         return Ok(());
@@ -203,10 +320,18 @@ fn require_resume_ready(
             // The storage transaction checks this claim against the candidate budgets.
             return Ok(());
         }
-        let _ = reconcile_before_resume(service, stop)?;
+        let _ = startup.step(service, "Reconciling storage allocation", |service| {
+            reconcile_before_resume(service, stop)
+        })?;
     }
-    let tree = workspace.fingerprint(&paths.cache.join("workers"))?;
-    service.require_changed_cause(attempt.id, &tree)
+    if pause.source_tree.is_some() {
+        startup.step(service, "Fingerprinting working tree", |service| {
+            let tree = workspace.fingerprint(&paths.cache.join("workers"))?;
+            service.require_changed_cause(attempt.id, &tree)
+        })
+    } else {
+        service.require_changed_cause(attempt.id, "")
+    }
 }
 
 fn reconcile_before_resume(
@@ -266,6 +391,7 @@ fn run_inner(
     paths: &Paths,
     options: &Options,
     launch: &attempt::Launch<'_>,
+    startup: &Startup,
 ) -> Result<String> {
     let workspace = launch.workspace;
     let stop = launch.stop;
@@ -322,14 +448,30 @@ fn run_inner(
         if let Some(stopped) = admit(service, &task, notified)? {
             return Ok(stopped);
         }
-        if let Some(halt) = check_launch_capacity(service, stop, task.id)? {
+        let capacity = |service: &mut Service| check_launch_capacity(service, stop, task.id);
+        let halt = if !notified {
+            startup.step(service, "Reconciling storage allocation", capacity)?
+        } else {
+            capacity(service)?
+        };
+        if let Some(halt) = halt {
+            if let Some(control) = halted(service, stop)? {
+                return Ok(control);
+            }
             if let Some(start) = start {
                 service.record_start(task.id, start)?;
             }
             service.await_owner(task.id)?;
             return Ok(halt);
         }
-        if let Some(asking) = attempt::setup_already_asked(service, workspace, &task)? {
+        let preflight =
+            |service: &mut Service| attempt::setup_already_asked(service, workspace, &task);
+        let asking = if !notified {
+            startup.step(service, "Checking preflight", preflight)?
+        } else {
+            preflight(service)?
+        };
+        if let Some(asking) = asking {
             if !notified && act_on_replies(service, paths, stop) {
                 // The revised task may be current now: it is the one this run starts.
                 unrecorded_start = start.is_some();
@@ -344,11 +486,16 @@ fn run_inner(
         let revision = (task.id, task.definition().number);
         if checked != Some(revision) && reversal::needed_before_start(service, &task)? {
             checked = Some(revision);
-            // The planner's turn can outlast the launcher's wait.
-            announce(service, options, &mut announced, task.id)?;
+            // CLI launchers have a bounded wait. A terminal can keep showing
+            // which prerequisite is running until an attempt is recorded.
+            if !startup.terminal {
+                announce(service, options, &mut announced, task.id)?;
+            }
             let changed =
-                reversal::before_start(service, paths, &workspace.root, task.id, |service| {
-                    !stop.load(Ordering::Relaxed) && !session_paused(service).unwrap_or(false)
+                startup.step(service, "Checking earlier project decisions", |service| {
+                    reversal::before_start(service, paths, &workspace.root, task.id, |service| {
+                        !stop.load(Ordering::Relaxed) && !session_paused(service).unwrap_or(false)
+                    })
                 })?;
             if changed {
                 observed_target = None;
@@ -372,36 +519,57 @@ fn run_inner(
                     || service
                         .observer_plan_key(task.id, task.definition().number)?
                         .is_some());
-        if workspace.setup_problem.is_none()
-            && !repair
-            && !revised
-            && !retains_task_work(service, &task)?
-        {
-            session::retry_startup_check(
-                service,
-                observed_opening,
-                options.fixture_startup_clock,
-                check_fresh_git(service, &workspace.root, &task),
-            )?;
-            if !workspace.clean()? {
-                workspace.preserve_owner_work()?;
+        let inspect = |service: &mut Service| {
+            if workspace.setup_problem.is_some() {
+                return Ok(true);
             }
+            let fresh = !repair && !revised && !retains_task_work(service, &task)?;
+            if fresh {
+                session::retry_startup_check(
+                    service,
+                    observed_opening,
+                    options.fixture_startup_clock,
+                    check_fresh_git(service, &workspace.root, &task),
+                )?;
+            }
+            let clean = workspace.clean()?;
+            if fresh && !clean {
+                workspace.preserve_owner_work()?;
+                return workspace.clean();
+            }
+            Ok(clean)
+        };
+        let clean = if !notified {
+            startup.step(service, "Inspecting working tree", inspect)?
+        } else {
+            inspect(service)?
+        };
+        if let Some(halt) = halted(service, stop)? {
+            return Ok(halt);
         }
-        let opening = opening(service, workspace, &task, revised, repair)?;
+        let opening = opening(service, clean, &task, revised, repair)?;
         // Before the attempt moves, so the owner's action ends the wait it answers.
         if let Some(start) = start {
             service.record_start(task.id, start)?;
         }
-        let begun = match attempt::begin(service, workspace, &task, opening) {
+        let begin =
+            |service: &mut Service| attempt::begin(service, workspace, &task, opening, clean);
+        let begun = match if !notified {
+            startup.step(service, "Recording attempt", begin)
+        } else {
+            begin(service)
+        } {
             Ok(begun) => begun,
             // The planner revised the task or returned it to draft as this run reached it.
             Err(_) if changed(service, &task)? => continue,
-            Err(error) => return completion_stop(service)?.ok_or(error),
+            Err(error) => return halted(service, stop)?.ok_or(error),
         };
         expected = None;
         observed_target = None;
+        startup.flush(service);
         announce(service, options, &mut announced, task.id)?;
         notified = true;
+        startup.recover_scratch(service, paths, workspace);
         let result = attempt::run(service, launch, begun);
         super::ops::summarize(service, paths, task.id, None, stop);
         super::ops::tag_causes(service, paths, task.id, stop);
@@ -522,9 +690,9 @@ const SETUP_ASKED: &str = "Waiting for your reply about the project setup";
 const STOPPED: &str = "Runner stopped; no next task started";
 
 fn session_paused(service: &Service) -> Result<bool> {
-    Ok(service
-        .execution_session()?
-        .is_some_and(|s| s.state == "paused"))
+    Ok(service.execution_session()?.is_some_and(|s| {
+        s.state == "paused" || s.reason == crate::application::session::STOPPED_DURING_STARTUP
+    }))
 }
 
 fn completion_stop(service: &mut Service) -> Result<Option<String>> {
@@ -539,6 +707,11 @@ fn halted(service: &mut Service, stop: &AtomicBool) -> Result<Option<String>> {
     let session = service.session_before_admission()?;
     Ok(if session.as_ref().is_some_and(|s| s.state == "paused") {
         Some(PAUSED.into())
+    } else if session
+        .as_ref()
+        .is_some_and(|s| s.reason == crate::application::session::STOPPED_DURING_STARTUP)
+    {
+        Some(crate::application::session::STOPPED_DURING_STARTUP.into())
     } else if stop.load(Ordering::Relaxed) {
         Some(STOPPED.into())
     } else {
@@ -567,6 +740,21 @@ fn check_launch_capacity(
     stop: &AtomicBool,
     task: i64,
 ) -> Result<Option<String>> {
+    service.probe_launch_allocation()?;
+    let mut contentions = 0;
+    loop {
+        if let Some(halt) = halted(service, stop)? {
+            return Ok(Some(halt));
+        }
+        match service.scan_launch_allocation()? {
+            ScanProgress::Settled => break,
+            ScanProgress::Contended => contention_backoff(&mut contentions),
+            ScanProgress::Visited => contentions = 0,
+        }
+    }
+    if !service.launch_capacity_reached()? {
+        return Ok(None);
+    }
     // Safe point: no worker of this runner is live. The conversion also requires that no
     // other attempt, pin or reservation exists in the instance.
     if let Some(freed) = service.enable_incremental_vacuum()? {
@@ -740,7 +928,7 @@ fn continuing_failed_revision(task: &Task) -> bool {
 /// How the task's next attempt begins.
 fn opening(
     service: &Service,
-    workspace: &Workspace,
+    clean: bool,
     task: &Task,
     revised: bool,
     repairing: bool,
@@ -756,7 +944,7 @@ fn opening(
             verify: task.origin_task_id.is_none()
                 && task.definition().runs_checks()
                 && service.check_before_task()?
-                && (workspace.setup_problem.is_some() || workspace.clean()?),
+                && clean,
         }
     })
 }

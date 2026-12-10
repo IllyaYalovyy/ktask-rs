@@ -604,6 +604,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
     if let Command::Run {
         background,
         notify,
+        terminal_startup,
         continue_session,
         observed_launch,
         storage_resume,
@@ -644,6 +645,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         let options = crate::runner::Options {
             restarted: *restarted,
             notify: *notify,
+            terminal_startup: *terminal_startup,
             continue_session: *continue_session,
             observed_launch: observed_launch.clone(),
             storage_resume,

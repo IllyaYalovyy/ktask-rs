@@ -97,7 +97,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Run blocked                                                         │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → – Push                                    │
-│Why: Missing check and role models                                  │
+│Why: Missing project check                                          │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
 │• Task created              ││Goal: Goal                            │
@@ -120,7 +120,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Run blocked                                                         │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → – Push                                    │
-│Why: Missing check and role models                                  │
+│Why: Missing project check                                          │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
 │• Task created              ││Goal: Goal                            │
@@ -289,7 +289,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                 │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                   │
-│Why: Missing check and role models                                                                          │
+│Why: Missing project check                                                                                  │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Task created                                       ││Goal: Goal                                           │
@@ -320,7 +320,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow ──────────────────────────────────────────────────────────────────────────────────────────────────╮
 │Run blocked                                                                                                 │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                   │
-│Why: Missing check and role models                                                                          │
+│Why: Missing project check                                                                                  │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ─────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────[Enter Details]╮
 │• Task created                                       ││Goal: Goal                                           │

@@ -869,6 +869,18 @@ impl Service {
             task.id == target.id && task.version == target.version,
             "Current task changed before execution",
         )?;
+        self.begin_loaded_run(&task, token, base, restart_limits)
+    }
+
+    /// The queue already loaded and checked this task. The storage transaction
+    /// still verifies current, version and session before recording admission.
+    pub(crate) fn begin_loaded_run(
+        &mut self,
+        task: &Task,
+        token: &str,
+        base: Option<&str>,
+        restart_limits: bool,
+    ) -> Result<Run> {
         let resume = matches!(task.status.as_str(), "paused" | "waiting");
         let effective =
             if resume {
@@ -1164,7 +1176,7 @@ impl Service {
         )?)
     }
     pub fn request_pause(&mut self, target: VersionedTask) -> Result<()> {
-        self.request_pause_for(Some(target), None).map(drop)
+        self.request_pause_for(Some(target), None, None).map(drop)
     }
     /// Persist the owner's final control before signalling the runner. The runner completes
     /// this request under its workspace lease even if the requesting process disappears.
@@ -1180,17 +1192,32 @@ impl Service {
             Action::MarkDone => ("done", Intervention::MarkDone),
             _ => return Err(Error::Conflict("Invalid control action".into())),
         };
-        self.request_pause_for(Some(target), Some((stored, reason)))
+        self.request_pause_for(Some(target), Some((stored, reason)), None)
             .map(drop)
     }
     pub(crate) fn request_current_pause(&mut self) -> Result<PauseRequest> {
-        self.request_pause_for(None, None)
+        self.request_pause_for(None, None, None)
+    }
+
+    /// A startup control belongs to the run's generation. The transaction finds
+    /// the current task, which can change while the supervisor checks admission.
+    pub(crate) fn request_startup_control(&mut self, generation: i64, stop: bool) -> Result<()> {
+        self.request_pause_for(
+            None,
+            stop.then_some((
+                ("stop", Intervention::Stop),
+                "Stop requested during startup",
+            )),
+            Some(generation),
+        )
+        .map(drop)
     }
 
     fn request_pause_for(
         &mut self,
         target: Option<VersionedTask>,
         control: Option<((&str, Intervention), &str)>,
+        startup: Option<i64>,
     ) -> Result<PauseRequest> {
         let tx = self
             .db
@@ -1226,6 +1253,12 @@ impl Service {
                 |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
             )
             .optional()?;
+        if let Some(generation) = startup {
+            require(
+                session.as_ref().is_some_and(|s| s.0 == generation),
+                "The startup session changed",
+            )?;
+        }
         // Repeating a Pause that is still pending changes nothing.
         let pending = session.as_ref().is_some_and(|session| session.3);
         let active = session.as_ref().is_some_and(|(_, state, observes, _)| {
@@ -1240,26 +1273,37 @@ impl Service {
             attempt.is_some() || active,
             "Only an active current or queue handoff can pause",
         )?;
+        let mut stopped_before_attempt = false;
         if let Some(((action, _), control_reason)) = control {
+            let phase = lifecycle::State::of(&status);
+            let stoppable = phase == lifecycle::State::Running
+                || startup.is_some()
+                    && matches!(phase, lifecycle::State::Paused | lifecycle::State::Failed);
+            let control_attempt = if stoppable { latest } else { None };
+            stopped_before_attempt = startup.is_some() && control_attempt.is_none();
             require(
-                lifecycle::State::of(&status) == lifecycle::State::Running && attempt.is_some(),
+                control_attempt.is_some() || stopped_before_attempt,
                 "Only a running task can defer a control",
             )?;
-            let existing: Option<String> = tx
-                .query_row(
-                    "SELECT state FROM pending_controls WHERE project_id=?1",
-                    [self.project_id],
-                    |r| r.get(0),
-                )
-                .optional()?;
-            require(
-                existing.as_deref() != Some("requested"),
-                "A Stop or Mark done is already pending",
-            )?;
-            tx.execute("INSERT INTO pending_controls(project_id,task_id,attempt_id,action,reason,actor_kind,actor,state) VALUES (?1,?2,?3,?4,?5,?6,?7,'requested') ON CONFLICT(project_id) DO UPDATE SET task_id=excluded.task_id,attempt_id=excluded.attempt_id,action=excluded.action,reason=excluded.reason,actor_kind=excluded.actor_kind,actor=excluded.actor,state='requested',stash=NULL,stash_checked=0,completed_version=NULL",
-                params![self.project_id,id,attempt,action,control_reason,self.actor.kind.as_str(),self.actor.name])?;
+            if let Some(control_attempt) = control_attempt {
+                let existing: Option<String> = tx
+                    .query_row(
+                        "SELECT state FROM pending_controls WHERE project_id=?1",
+                        [self.project_id],
+                        |r| r.get(0),
+                    )
+                    .optional()?;
+                require(
+                    existing.as_deref() != Some("requested"),
+                    "A Stop or Mark done is already pending",
+                )?;
+                tx.execute("INSERT INTO pending_controls(project_id,task_id,attempt_id,action,reason,actor_kind,actor,state) VALUES (?1,?2,?3,?4,?5,?6,?7,'requested') ON CONFLICT(project_id) DO UPDATE SET task_id=excluded.task_id,attempt_id=excluded.attempt_id,action=excluded.action,reason=excluded.reason,actor_kind=excluded.actor_kind,actor=excluded.actor,state='requested',stash=NULL,stash_checked=0,completed_version=NULL",
+                params![self.project_id,id,control_attempt,action,control_reason,self.actor.kind.as_str(),self.actor.name])?;
+            }
         }
-        let reason = if attempt.is_some() {
+        let reason = if stopped_before_attempt {
+            super::session::STOPPED_DURING_STARTUP
+        } else if attempt.is_some() {
             "Pause requested; stopping worker"
         } else {
             "Pause requested; no later task will start"
@@ -1267,7 +1311,15 @@ impl Service {
         if let Some(id) = id {
             tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'runner.pause','info',?5)", params![self.project_id,id,attempt,now_ms(),reason])?;
         }
-        tx.execute("UPDATE execution_sessions SET state='paused',reason=?2,updated_at_ms=?3 WHERE project_id=?1", params![self.project_id,reason,now_ms()])?;
+        let state = if stopped_before_attempt {
+            "stopped"
+        } else {
+            "paused"
+        };
+        tx.execute(
+            "UPDATE execution_sessions SET state=?4,reason=?2,updated_at_ms=?3 WHERE project_id=?1",
+            params![self.project_id, reason, now_ms(), state],
+        )?;
         super::session::revoke_observer(&tx, self.project_id, None)?;
         let intervention = control.map(|((_, intervention), _)| intervention);
         if let Some(id) = id
