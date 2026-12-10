@@ -133,6 +133,64 @@ fn ctrl_shift_c_copies_selected_add_task_text_without_closing_form() -> Result {
 }
 
 #[test]
+fn global_shortcuts_work_with_more_actions_open() -> Result {
+    const MENU: &str = "╭ More actions ";
+    for (cols, rows) in [(70, 22), (100, 30)] {
+        for mouse in [false, true] {
+            let mut t = Terminal::open(cols, rows)?;
+            ready(&t)?;
+            let queue = key(&mut t, "2j", "› #2 ")?;
+            let first_task = "#1   Failed";
+            let first_row = location(&queue, first_task)?;
+            select(
+                &mut t,
+                |t| {
+                    t.send(&format!(
+                        "\x1b[12~{}",
+                        "\x1b[1;2C".repeat(first_task.len() - 1)
+                    ))
+                },
+                |h| h.contains(&first_row) && h.len() > 1,
+            )?;
+
+            if mouse {
+                t.click("F8 More")?;
+            } else {
+                t.send("\x1b[19~")?;
+            }
+            t.screen("More actions opens with text selected", |s| {
+                s.contains(MENU)
+            })?;
+            t.send("\x1b[17~")?;
+            let after_copy = t.still("More actions after F6", |s| s.contains(MENU))?;
+            assert!(after_copy.contains("via OSC 52"), "{after_copy}");
+            let copied = support::copied(&t)?;
+            assert_eq!(copied, first_task);
+            support::record("Copy with More actions open", mouse, &after_copy);
+            assert_eq!(copy_key(&mut t, "\x03")?, copied);
+
+            t.send("\x1b[18~")?;
+            let native = t.screen("F7 disables capture with More actions open", |s| {
+                s.contains(MENU) && s.contains("Mouse capture off")
+            })?;
+            assert!(!t.mouse_capture());
+            support::record("Native selection with More actions open", mouse, &native);
+            t.send("\x1b[18~")?;
+            t.screen("F7 restores capture with More actions open", |s| {
+                s.contains(MENU) && s.contains("Mouse capture on")
+            })?;
+            assert!(t.mouse_capture());
+
+            t.send("\x1b[19~")?;
+            closed(&t, MENU, "› #2 ")?;
+            key(&mut t, "\x1b[19~", MENU)?;
+            quit(&mut t)?;
+        }
+    }
+    Ok(())
+}
+
+#[test]
 fn text_selection_copy_and_native_fallback_in_real_terminals() -> Result {
     for (cols, rows) in [(70, 22), (120, 30)] {
         let mut t = Terminal::open(cols, rows)?;

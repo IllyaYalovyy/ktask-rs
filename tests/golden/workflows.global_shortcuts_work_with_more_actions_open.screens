@@ -1,0 +1,108 @@
+@@ Copy with More actions open · 70x22 · keyboard+mouse
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 120 shown / 120 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 120 ────────────────────────────────╮ ╭ More actions ──╮
+│  #1   Failed   Recover a failed check           │ │ Task #2        │
+│› #2   Pending  [Human] Approve the queue intera…│ │› D  Mark done  │
+│  #3   Pending  Choose the export format         │ │  B  Stop after │
+│  #4   Pending  Failure recovery · case 4        │ │  c  Models     │
+│  #5   Pending  Workspace cleanup · case 5       │ │  b  Break down │
+│  #6   Pending  Instance isolation · case 6      │ │  R  Supersede  │
+│  #7   Pending  Queue pagination · case 7        │ │ Current #1     │
+│  #8   Pending  Keyboard navigation · case 8     │ │  r  Retry      │
+│  #9   Pending  Search matching · case 9         │ │ Queue          │
+│  #10  Pending  Failure recovery · case 10       │ │  a  Add        │
+│  #11  Pending  Workspace cleanup · case 11      │ │  i  Insert     │
+│  #12  Pending  Instance isolation · case 12     │ │  /  Search     │
+│  #13  Pending  Queue pagination · case 13       │ │  f  Filter     │
+╰─────────────────────────────────────────────────╯ ╰ 1–10 of 16 ────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [Copy] [F8 More]
+Sent 11 characters via OSC 52 · F7: native selection fallback
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Native selection with More actions open · 70x22 · keyboard+mouse
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 120 shown / 120 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 120 ────────────────────────────────╮ ╭ More actions ──╮
+│  #1   Failed   Recover a failed check           │ │ Task #2        │
+│› #2   Pending  [Human] Approve the queue intera…│ │› D  Mark done  │
+│  #3   Pending  Choose the export format         │ │  B  Stop after │
+│  #4   Pending  Failure recovery · case 4        │ │  c  Models     │
+│  #5   Pending  Workspace cleanup · case 5       │ │  b  Break down │
+│  #6   Pending  Instance isolation · case 6      │ │  R  Supersede  │
+│  #7   Pending  Queue pagination · case 7        │ │ Current #1     │
+│  #8   Pending  Keyboard navigation · case 8     │ │  r  Retry      │
+│  #9   Pending  Search matching · case 9         │ │ Queue          │
+│  #10  Pending  Failure recovery · case 10       │ │  a  Add        │
+│  #11  Pending  Workspace cleanup · case 11      │ │  i  Insert     │
+│  #12  Pending  Instance isolation · case 12     │ │  /  Search     │
+│  #13  Pending  Queue pagination · case 13       │ │  f  Filter     │
+╰─────────────────────────────────────────────────╯ ╰ 1–10 of 16 ────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [Copy] [F8 More]
+Mouse capture off · use the terminal's native text selection
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Copy with More actions open · 100x30 · keyboard+mouse
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Queue · 120 shown / 120 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 120 ───────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│  #1   Failed   Recover a failed check                              ││Approve the queue           │
+│› #2   Pending  [Human] Approve the queue interaction               ││interaction                 │
+│  #3   Pending  Choose the export format                            ││#2 · Pending · Human        │
+│  #4   Pending  Failure recovery · case 4                           │╰────────────────────────────╯
+│  #5   Pending  Workspace cleanup · case 5                          │            ╭ More actions ──╮
+│  #6   Pending  Instance isolation · case 6                         │            │ Task #2        │
+│  #7   Pending  Queue pagination · case 7                           │            │› B  Stop after │
+│  #8   Pending  Keyboard navigation · case 8                        │            │  c  Models     │
+│  #9   Pending  Search matching · case 9                            │            │  b  Break down │
+│  #10  Pending  Failure recovery · case 10                          │            │  R  Supersede  │
+│  #11  Pending  Workspace cleanup · case 11                         │            │ Queue          │
+│  #12  Pending  Instance isolation · case 12                        │            │  i  Insert     │
+│  #13  Pending  Queue pagination · case 13                          │            │  /  Search     │
+│  #14  Pending  Keyboard navigation · case 14                       │            │  f  Filter     │
+│  #15  Pending  Search matching · case 15                           │            │  o  Import     │
+│  #16  Pending  Failure recovery · case 16                          │            │  E  Export     │
+│  #17  Pending  Workspace cleanup · case 17                         │            │ ktask          │
+│  #18  Pending  Instance isolation · case 18                        │            │  S  Stats      │
+│  #19  Pending  Queue pagination · case 19                          │            │  l  Events     │
+│  #20  Pending  Keyboard navigation · case 20                       │            │  ?  Help       │
+│  #21  Pending  Search matching · case 21                           │            │  q  Quit       │
+╰────────────────────────────────────────────────────────────────────╯            ╰────────────────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [a Add] #1 [r Retry] [Copy] [F8 More]
+Sent 11 characters via OSC 52 · F7: native selection fallback
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Native selection with More actions open · 100x30 · keyboard+mouse
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Queue · 120 shown / 120 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 120 ───────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│  #1   Failed   Recover a failed check                              ││Approve the queue           │
+│› #2   Pending  [Human] Approve the queue interaction               ││interaction                 │
+│  #3   Pending  Choose the export format                            ││#2 · Pending · Human        │
+│  #4   Pending  Failure recovery · case 4                           │╰────────────────────────────╯
+│  #5   Pending  Workspace cleanup · case 5                          │            ╭ More actions ──╮
+│  #6   Pending  Instance isolation · case 6                         │            │ Task #2        │
+│  #7   Pending  Queue pagination · case 7                           │            │› B  Stop after │
+│  #8   Pending  Keyboard navigation · case 8                        │            │  c  Models     │
+│  #9   Pending  Search matching · case 9                            │            │  b  Break down │
+│  #10  Pending  Failure recovery · case 10                          │            │  R  Supersede  │
+│  #11  Pending  Workspace cleanup · case 11                         │            │ Queue          │
+│  #12  Pending  Instance isolation · case 12                        │            │  i  Insert     │
+│  #13  Pending  Queue pagination · case 13                          │            │  /  Search     │
+│  #14  Pending  Keyboard navigation · case 14                       │            │  f  Filter     │
+│  #15  Pending  Search matching · case 15                           │            │  o  Import     │
+│  #16  Pending  Failure recovery · case 16                          │            │  E  Export     │
+│  #17  Pending  Workspace cleanup · case 17                         │            │ ktask          │
+│  #18  Pending  Instance isolation · case 18                        │            │  S  Stats      │
+│  #19  Pending  Queue pagination · case 19                          │            │  l  Events     │
+│  #20  Pending  Keyboard navigation · case 20                       │            │  ?  Help       │
+│  #21  Pending  Search matching · case 21                           │            │  q  Quit       │
+╰────────────────────────────────────────────────────────────────────╯            ╰────────────────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [a Add] #1 [r Retry] [Copy] [F8 More]
+Mouse capture off · use the terminal's native text selection
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

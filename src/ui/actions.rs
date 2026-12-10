@@ -566,7 +566,7 @@ impl ActionMenu {
 }
 
 pub fn draw_menu(frame: &mut Frame, app: &mut App) {
-    // The action bar remains visible. The popup owns input until closed.
+    // The action bar remains visible, with only More clickable while the popup is open.
     app.hits
         .retain(|(_, action)| *action == Action::MoreActions);
     let screen = &mut app.screen;
