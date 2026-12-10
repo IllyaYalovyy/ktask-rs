@@ -1218,6 +1218,7 @@ Per-project maintenance schedule and a stable identity for portable source links
 | `origin` | TEXT | no | Random catalog identity, stable across project moves and renames. |
 | `interval_ms` | INTEGER | no | Review interval. Zero disables scheduling. |
 | `due_at_ms` | INTEGER | no | Persisted due time for the next review. |
+| `source_review_only` | INTEGER | no | 1 when the next batch covers outstanding early source reviews after a completed batch. |
 | `generation` | INTEGER | no | Guards applying a review against changes since its input was captured. |
 | `last_error` | TEXT | yes | Reason the previous review was deferred. |
 
@@ -1266,6 +1267,7 @@ One reusable decision or fix, with scope and provenance preserved on import.
 | `reviewed_at_ms` | INTEGER | yes | Last scheduled review that considered the entry. |
 | `source_checked_at_ms` | INTEGER | yes | Last time the scheduler reached the entry in its source rotation. |
 | `source_withheld` | INTEGER | no | 1 when a lookup has already requested early review for a loss of confirmed evidence. Resets when evidence is verified again, the entry changes status, or scheduling is disabled. |
+| `source_review_pending` | INTEGER | no | 1 when a lookup requested early review and a batch has yet to cover that request. Clears when that batch finishes or the withholding ends. |
 | `reason` | TEXT | no | Reason for the current status. |
 
 - PK `(project_id, id)`.

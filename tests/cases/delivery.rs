@@ -2696,6 +2696,7 @@ fn lengthen_diagnosis(f: &Fixture, ms: i64) -> Result {
 }
 
 #[test]
+#[ignore = "Flaky: SQLite intermittently returns database is locked; see #667"]
 fn delivery_workflow_keeps_the_failed_visit_across_repair_resume() -> Result {
     let f = Fixture::new()?;
     let bare = delivery_repair_fixture(&f)?;

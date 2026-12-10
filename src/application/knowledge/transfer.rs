@@ -247,6 +247,7 @@ fn import_entry(
         created_at_ms: audit.now,
         reviewed_at_ms: None,
         source_withheld: false,
+        source_review_pending: false,
         reason: match incoming.status {
             Status::Archived => "Archived in the source project",
             Status::Conflicted => "Unresolved in the source project. Verify the claim here.",

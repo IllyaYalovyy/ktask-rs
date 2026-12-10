@@ -105,13 +105,18 @@ impl Service {
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
         ensure_catalog(&tx, self.project_id, now)?;
         let changed = tx.execute(
-            "UPDATE knowledge_catalogs SET interval_ms=?2,due_at_ms=?3,generation=generation+1,last_error=NULL
+            "UPDATE knowledge_catalogs SET interval_ms=?2,due_at_ms=?3,source_review_only=0,
+                 generation=generation+1,last_error=NULL
              WHERE project_id=?1 AND interval_ms<>?2",
-            params![self.project_id,interval_ms,now.saturating_add(interval_ms)],
+            params![
+                self.project_id,
+                interval_ms,
+                now.saturating_add(interval_ms)
+            ],
         )?;
         if changed != 0 && interval_ms == 0 {
             tx.execute(
-                "UPDATE knowledge_entries SET source_withheld=0
+                "UPDATE knowledge_entries SET source_withheld=0,source_review_pending=0
                  WHERE project_id=?1 AND source_withheld=1",
                 [self.project_id],
             )?;
@@ -132,11 +137,18 @@ impl Service {
         else {
             return Ok(None);
         };
-        let (mut pool, probed) = review_pool(&tx, &catalog)?;
-        let chosen = choose(&tx, &catalog, &mut pool)?;
-        let mut candidates = Vec::new();
-        for id in chosen {
-            let mut candidate = pool.remove(&id).ok_or(rusqlite::Error::InvalidQuery)?;
+        let (mut candidates, probed) = if catalog.source_review_only {
+            source_review_batch(&tx, &catalog)?
+        } else {
+            let (mut pool, probed) = review_pool(&tx, &catalog)?;
+            let chosen = choose(&tx, &catalog, &mut pool)?;
+            let candidates = chosen
+                .iter()
+                .map(|id| pool.remove(id).ok_or(rusqlite::Error::InvalidQuery))
+                .collect::<rusqlite::Result<_>>()?;
+            (candidates, probed)
+        };
+        for candidate in &mut candidates {
             // Keep the prompt compact while retaining stable source indices for citations.
             let mut excerpts = 0;
             for status in [Verification::Verified, Verification::Changed] {
@@ -151,7 +163,6 @@ impl Service {
                     }
                 }
             }
-            candidates.push(candidate);
         }
         tx.commit()?;
         Ok(Some(Batch {
@@ -211,16 +222,30 @@ impl Service {
                 params![project,id,now],
             )?;
         }
+        // Requests made after preparation belong to the next batch.
         for candidate in &batch.candidates {
             tx.execute(
-                "UPDATE knowledge_entries SET reviewed_at_ms=?3 WHERE project_id=?1 AND id=?2",
-                params![project, candidate.entry.id, now],
+                "UPDATE knowledge_entries SET reviewed_at_ms=?3,
+                     source_review_pending=source_review_pending AND NOT ?4
+                 WHERE project_id=?1 AND id=?2",
+                params![
+                    project,
+                    candidate.entry.id,
+                    now,
+                    candidate.entry.source_review_pending
+                ],
             )?;
         }
+        let pending = tx
+            .prepare(
+                "SELECT 1 FROM knowledge_entries WHERE project_id=?1 AND source_review_pending=1",
+            )?
+            .exists([project])?;
         tx.execute(
-            "UPDATE knowledge_catalogs SET due_at_ms=?2+interval_ms,last_error=NULL,generation=generation+1
+            "UPDATE knowledge_catalogs SET due_at_ms=CASE WHEN ?3 THEN ?2 ELSE ?2+interval_ms END,
+                 source_review_only=?3,last_error=NULL,generation=generation+1
              WHERE project_id=?1",
-            params![project,now],
+            params![project, now, pending],
         )?;
         tx.commit()?;
         Ok(true)
@@ -261,6 +286,26 @@ fn matching_catalog(db: &Connection, project: i64, batch: &Batch) -> Result<Opti
     Ok(matches.then_some(catalog))
 }
 
+fn source_review_batch(
+    db: &Connection,
+    catalog: &Catalog,
+) -> Result<(Vec<Candidate>, Vec<String>)> {
+    let mut stmt = db.prepare(
+        "SELECT id FROM knowledge_entries WHERE project_id=?1 AND source_review_pending=1
+         ORDER BY reviewed_at_ms NULLS FIRST,created_at_ms,id LIMIT ?2",
+    )?;
+    let ids = stmt
+        .query_map(params![catalog.project, REVIEW_LIMIT as i64], |row| {
+            row.get(0)
+        })?
+        .collect::<rusqlite::Result<Vec<String>>>()?;
+    let candidates = ids
+        .iter()
+        .map(|id| read_candidate(db, catalog, id))
+        .collect::<Result<_>>()?;
+    Ok((candidates, ids))
+}
+
 fn review_pool(
     db: &Connection,
     catalog: &Catalog,
@@ -282,7 +327,7 @@ fn review_pool(
     )?;
     let oldest = select(
         "status='active'",
-        "source_withheld DESC,reviewed_at_ms NULLS FIRST",
+        "source_review_pending DESC,source_withheld DESC,reviewed_at_ms NULLS FIRST",
         REVIEW_LIMIT,
     )?;
     let urgent = select(
@@ -349,13 +394,19 @@ fn choose(
         .iter()
         .filter(|candidate| {
             candidate.entry.status == Status::Active
-                && candidate
-                    .sources
-                    .iter()
-                    .any(|source| source_changed(source, &candidate.sources))
+                && (candidate.entry.source_review_pending
+                    || candidate
+                        .sources
+                        .iter()
+                        .any(|source| source_changed(source, &candidate.sources)))
         })
         .collect();
-    changed.sort_by_key(|candidate| !candidate.entry.source_withheld);
+    changed.sort_by_key(|candidate| {
+        (
+            !candidate.entry.source_review_pending,
+            !candidate.entry.source_withheld,
+        )
+    });
     let mut chosen: Vec<_> = changed
         .into_iter()
         .take(PRIORITY_LIMIT / 2)
@@ -856,12 +907,80 @@ mod tests {
     }
 
     #[test]
+    fn lookup_during_review_keeps_the_batch_and_schedules_the_withheld_entry() -> Result<()> {
+        let temp = tempfile::tempdir_in(std::env::temp_dir())?;
+        let state = temp.path().join("state");
+        let root = temp.path().join("project");
+        fs::create_dir(&root)?;
+        write_review_sources(&root)?;
+        crate::application::set_test_clock(Some(10_000));
+        let mut planner = open(&state, &root)?;
+        let withheld = record(
+            &mut planner,
+            "journal",
+            "Use a sidecar journal",
+            "obsolete",
+            "",
+        )?;
+        planner.decide_knowledge(&withheld, true, "Verified journal guidance")?;
+        planner.set_knowledge_schedule(1000, 10_000)?;
+        let model = ModelConfig {
+            provider: "codex".into(),
+            model: "planning".into(),
+            effort: None,
+        };
+        let first = planner.prepare_knowledge_review(11_000)?.unwrap();
+        assert!(planner.finish_knowledge_review(&first, &model, Vec::new(), 11_000)?);
+
+        let proposal = record(&mut planner, "atomic", "Use atomic rename", "safe", "")?;
+        for index in 1..REVIEW_LIMIT {
+            let topic = format!("checkpoint-{index}");
+            let id = record(&mut planner, &topic, "Use atomic rename", "safe", "")?;
+            planner.decide_knowledge(&id, true, "Verified checkpoint guidance")?;
+        }
+        let batch = planner.prepare_knowledge_review(12_000)?.unwrap();
+        assert_eq!(batch.candidates.len(), REVIEW_LIMIT);
+        assert!(batch.candidates.iter().all(|c| c.entry.id != withheld));
+
+        let reader = open(&state, &root)?;
+        fs::write(root.join("obsolete"), "The sidecar journal was removed.")?;
+        crate::application::set_test_clock(Some(12_001));
+        assert!(reader.get_knowledge(&withheld, false)?.is_none());
+        assert_eq!(reader.knowledge_schedule()?.due_at_ms, Some(12_000));
+
+        let activate = review_decision(&proposal, Action::Activate, None, "Current evidence");
+        assert!(planner.finish_knowledge_review(&batch, &model, vec![activate], 12_002)?);
+        assert_eq!(detail(&reader, &proposal)?.entry.status, Status::Active);
+        assert_eq!(
+            detail(&reader, &withheld)?.entry.reviewed_at_ms,
+            Some(11_000)
+        );
+        drop(reader);
+        drop(planner);
+
+        let mut planner = open(&state, &root)?;
+        assert!(!planner.finish_knowledge_review(&batch, &model, Vec::new(), 12_002)?);
+        let follow_up = planner.prepare_knowledge_review(12_002)?.unwrap();
+        assert_eq!(follow_up.candidates.len(), 1);
+        assert_eq!(follow_up.candidates[0].entry.id, withheld);
+        assert!(planner.finish_knowledge_review(&follow_up, &model, Vec::new(), 12_002)?);
+        assert_eq!(
+            detail(&planner, &withheld)?.entry.reviewed_at_ms,
+            Some(12_002)
+        );
+        assert!(planner.get_knowledge(&withheld, false)?.is_none());
+        assert_eq!(planner.knowledge_schedule()?.due_at_ms, Some(13_002));
+        Ok(())
+    }
+
+    #[test]
     fn lookup_accelerates_review_once_per_detected_source_loss() -> Result<()> {
         let temp = tempfile::tempdir_in(std::env::temp_dir())?;
         let state = temp.path().join("state");
         let root = temp.path().join("project");
         fs::create_dir(&root)?;
         write_review_sources(&root)?;
+        crate::application::set_test_clock(Some(10_000));
         let mut service = open(&state, &root)?;
         let id = record(&mut service, "atomic", "Use atomic rename", "safe", "")?;
         service.decide_knowledge(&id, true, "Safe after interruption")?;
@@ -869,9 +988,14 @@ mod tests {
         let proof = root.join("safe");
         let original = fs::read(&proof)?;
         fs::write(&proof, "Use atomic rename after syncing the file.")?;
+        // A clock moved back during review lets a lookup advance even a prepared batch's due time.
+        let stale = service.prepare_knowledge_review(periodic)?.unwrap();
         assert!(service.get_knowledge(&id, false)?.is_none());
         let due = service.knowledge_schedule()?.due_at_ms.unwrap();
         assert!(due < periodic);
+        let current = service.prepare_knowledge_review(due)?.unwrap();
+        assert_eq!(current.catalog_generation, stale.catalog_generation + 1);
+        assert!(!service.complete_knowledge_review(&stale, &Actor::default(), &[], due)?);
         assert!(service.prepare_knowledge_review(due - 1)?.is_none());
         drop(service);
 

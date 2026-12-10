@@ -134,6 +134,8 @@ pub(super) struct Entry {
     reason: String,
     #[serde(skip)]
     source_withheld: bool,
+    #[serde(skip)]
+    source_review_pending: bool,
 }
 
 #[derive(Debug, Serialize)]
@@ -207,11 +209,12 @@ struct Catalog {
     origin: String,
     generation: i64,
     review_enabled: bool,
+    source_review_only: bool,
 }
 
 const ENTRY_COLUMNS: &str = "id,kind,topic,title,applicability,version_scope,environment_scope,
     guidance,reusable_because,origin_id,origin,origin_project,author_kind,author,status,
-    created_at_ms,reviewed_at_ms,reason,source_withheld";
+    created_at_ms,reviewed_at_ms,reason,source_withheld,source_review_pending";
 
 impl Entry {
     fn read(row: &Row<'_>) -> rusqlite::Result<Self> {
@@ -239,6 +242,7 @@ impl Entry {
             reviewed_at_ms: row.get(16)?,
             reason: row.get(17)?,
             source_withheld: row.get(18)?,
+            source_review_pending: row.get(19)?,
         })
     }
 
@@ -300,7 +304,8 @@ fn field(value: &str, max: usize, label: &str) -> Result<()> {
 fn catalog(db: &Connection, project: i64) -> Result<Option<Catalog>> {
     Ok(db
         .query_row(
-            "SELECT p.name,p.root_path,c.origin,c.generation,c.interval_ms>0 FROM knowledge_catalogs c
+            "SELECT p.name,p.root_path,c.origin,c.generation,c.interval_ms>0,c.source_review_only
+             FROM knowledge_catalogs c
              JOIN projects p ON p.id=c.project_id WHERE c.project_id=?1",
             [project],
             |r| {
@@ -312,6 +317,7 @@ fn catalog(db: &Connection, project: i64) -> Result<Option<Catalog>> {
                     origin: r.get(2)?,
                     generation: r.get(3)?,
                     review_enabled: r.get(4)?,
+                    source_review_only: r.get(5)?,
                 })
             },
         )
@@ -426,13 +432,12 @@ fn verification(sources: &[Observation], confirmed_only: bool) -> Verification {
     }
 }
 
-fn expedite_review(db: &Connection, project: i64, now: i64) -> Result<()> {
-    db.execute(
+fn expedite_review(db: &Connection, project: i64, now: i64) -> Result<bool> {
+    Ok(db.execute(
         "UPDATE knowledge_catalogs SET due_at_ms=?2
          WHERE project_id=?1 AND interval_ms>0 AND due_at_ms>?2",
         params![project, now],
-    )?;
-    Ok(())
+    )? != 0)
 }
 
 // Persist transitions after releasing the read snapshot. The generation guard
@@ -480,7 +485,7 @@ impl SourceChecks {
         let mut urgent = std::collections::BTreeSet::new();
         for check in self.0 {
             let changed = tx.execute(
-                "UPDATE knowledge_entries SET source_withheld=?3
+                "UPDATE knowledge_entries SET source_withheld=?3,source_review_pending=?3
                  WHERE project_id=?1 AND id=?2 AND status='active' AND source_withheld<>?3
                    AND EXISTS (SELECT 1 FROM knowledge_catalogs WHERE project_id=?1
                                AND generation=?4 AND (interval_ms>0 OR NOT ?3))",
@@ -492,8 +497,9 @@ impl SourceChecks {
         }
         let now = now_ms();
         for project in urgent {
-            expedite_review(&tx, project, now)?;
-            generation_changed(&tx, project)?;
+            if expedite_review(&tx, project, now)? {
+                generation_changed(&tx, project)?;
+            }
         }
         tx.commit()?;
         Ok(())
@@ -570,7 +576,8 @@ impl Audit<'_> {
     fn status(&self, id: &str, status: Status, reason: &str, related: Option<&str>) -> Result<()> {
         if self.db.execute(
             "UPDATE knowledge_entries SET status=?3,reason=?4,
-                 source_withheld=CASE WHEN status<>?3 THEN 0 ELSE source_withheld END
+                 source_withheld=CASE WHEN status<>?3 THEN 0 ELSE source_withheld END,
+                 source_review_pending=CASE WHEN status<>?3 THEN 0 ELSE source_review_pending END
              WHERE project_id=?1 AND id=?2 AND (status<>?3 OR reason<>?4)",
             params![self.project, id, status, reason],
         )? != 0
@@ -602,6 +609,11 @@ impl Audit<'_> {
                 .exists(params![self.project, first, second])?
             {
                 expedite_review(self.db, self.project, self.now)?;
+                self.db.execute(
+                    "UPDATE knowledge_catalogs SET source_review_only=0
+                     WHERE project_id=?1 AND source_review_only=1",
+                    [self.project],
+                )?;
             }
             self.status(first, Status::Conflicted, reason, Some(second))?;
             self.status(second, Status::Conflicted, reason, Some(first))?;
@@ -611,7 +623,7 @@ impl Audit<'_> {
 
     fn confirm_source(&self, id: &str, source: &Source, reason: &str) -> Result<()> {
         self.db.execute(
-            "UPDATE knowledge_entries SET source_withheld=0
+            "UPDATE knowledge_entries SET source_withheld=0,source_review_pending=0
              WHERE project_id=?1 AND id=?2 AND source_withheld=1",
             params![self.project, id],
         )?;
@@ -822,6 +834,7 @@ fn propose(
         created_at_ms: audit.now,
         reviewed_at_ms: None,
         source_withheld: false,
+        source_review_pending: false,
         reason: "Awaiting project admission".into(),
     };
     candidate.provenance.validate()?;
@@ -988,6 +1001,7 @@ pub(super) fn adopt(
         created_at_ms: now,
         reviewed_at_ms: None,
         source_withheld: false,
+        source_review_pending: false,
         reason: reason.clone(),
     };
     entry.provenance.validate()?;

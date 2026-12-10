@@ -456,6 +456,7 @@ CREATE TABLE knowledge_catalogs (
     origin TEXT NOT NULL UNIQUE DEFAULT (lower(hex(randomblob(16)))),
     interval_ms INTEGER NOT NULL CHECK (interval_ms >= 0),
     due_at_ms INTEGER NOT NULL,
+    source_review_only INTEGER NOT NULL DEFAULT 0 CHECK (source_review_only IN (0,1)),
     generation INTEGER NOT NULL DEFAULT 0,
     last_error TEXT
 ) STRICT;
@@ -481,6 +482,7 @@ CREATE TABLE knowledge_entries (
     reviewed_at_ms INTEGER,
     source_checked_at_ms INTEGER,
     source_withheld INTEGER NOT NULL DEFAULT 0 CHECK (source_withheld IN (0,1)),
+    source_review_pending INTEGER NOT NULL DEFAULT 0 CHECK (source_review_pending IN (0,1)),
     reason TEXT NOT NULL,
     PRIMARY KEY (project_id,id)
 ) STRICT;

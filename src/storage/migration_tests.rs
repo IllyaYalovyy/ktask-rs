@@ -264,7 +264,15 @@ fn v1_reconciliation_makes_knowledge_strict_and_preserves_linked_rows() -> Resul
             "interval_ms INTEGER NOT NULL DEFAULT 604800000",
         )
         .replace(
+            "    source_review_only INTEGER NOT NULL DEFAULT 0 CHECK (source_review_only IN (0,1)),\n",
+            "",
+        )
+        .replace(
             "    source_withheld INTEGER NOT NULL DEFAULT 0 CHECK (source_withheld IN (0,1)),\n",
+            "",
+        )
+        .replace(
+            "    source_review_pending INTEGER NOT NULL DEFAULT 0 CHECK (source_review_pending IN (0,1)),\n",
             "",
         )
         .replace("    previous_wording_digest TEXT,\n", "");
@@ -329,6 +337,14 @@ fn v1_reconciliation_makes_knowledge_strict_and_preserves_linked_rows() -> Resul
         assert_eq!(count(&db, table), rows, "{table}");
     }
     assert_eq!(strict_tables(&db)?, 8);
+    assert_eq!(
+        db.query_row(
+            "SELECT count(*) FROM knowledge_entries WHERE source_review_pending=0",
+            [],
+            |row| row.get::<_, i64>(0),
+        )?,
+        2
+    );
     assert!(!db.prepare("PRAGMA foreign_key_check")?.exists([])?);
     assert!(
         db.execute("UPDATE knowledge_history SET reason=x'01'", [])
