@@ -511,6 +511,35 @@ impl ActionMenu {
         usize::from(self.area.height.saturating_sub(2)).max(1)
     }
 
+    fn page_end(&self, start: usize) -> usize {
+        // A page starting inside a group reserves one row for its heading.
+        let pinned = usize::from(self.rows[start].action().is_some());
+        (start + self.page() - pinned).min(self.rows.len())
+    }
+
+    fn page_start_for(&self, row: usize) -> usize {
+        let start = (row + 1).saturating_sub(self.page());
+        start + usize::from(row >= self.page_end(start))
+    }
+
+    fn last_page_start(&self) -> usize {
+        self.page_start_for(self.rows.len() - 1)
+    }
+
+    fn reveal_selection(&mut self) {
+        let previous = self.selected - 1;
+        let top = if matches!(self.rows[previous], MenuRow::Heading(_)) {
+            previous
+        } else {
+            self.selected
+        };
+        self.offset = self
+            .offset
+            .min(top)
+            .max(self.page_start_for(self.selected))
+            .min(self.last_page_start());
+    }
+
     fn select_from(&mut self, row: usize, forward: bool) {
         // The first row is a heading. The next and last rows are always entries.
         let last = self.rows.len() - 1;
@@ -524,15 +553,15 @@ impl ActionMenu {
     }
 
     pub fn scroll(&mut self, delta: isize) {
-        let page = self.page();
         self.offset = self
             .offset
             .saturating_add_signed(delta)
-            .min(self.rows.len().saturating_sub(page));
+            .min(self.last_page_start());
+        let end = self.page_end(self.offset);
         if self.selected < self.offset {
             self.select_from(self.offset, true);
-        } else if self.selected >= self.offset + page {
-            self.select_from(self.offset + page - 1, false);
+        } else if self.selected >= end {
+            self.select_from(end - 1, false);
         }
     }
 
@@ -574,15 +603,10 @@ pub fn draw_menu(frame: &mut Frame, app: &mut App) {
         .retain(|(_, action)| *action == Action::MoreActions);
     let screen = &mut app.screen;
     let menu = screen.action_menu.as_mut().expect("menu is open");
-    let page = menu.page();
-    menu.offset = menu
-        .offset
-        .min(menu.selected)
-        .max((menu.selected + 1).saturating_sub(page));
-    menu.offset = menu.offset.min(menu.rows.len().saturating_sub(page));
-    let end = (menu.offset + page).min(menu.rows.len());
+    menu.reveal_selection();
+    let end = menu.page_end(menu.offset);
     let mut block = panel(" More actions ");
-    if page < menu.rows.len() {
+    if menu.page() < menu.rows.len() {
         let count_entries = |rows: &[MenuRow]| rows.iter().filter_map(MenuRow::action).count();
         let first = count_entries(&menu.rows[..menu.offset]) + 1;
         let last = count_entries(&menu.rows[..end]);
@@ -591,10 +615,18 @@ pub fn draw_menu(frame: &mut Frame, app: &mut App) {
     frame.render_widget(Clear, menu.area);
     let list = block.inner(menu.area);
     frame.render_widget(block, menu.area);
-    let items = menu.rows[menu.offset..end]
-        .iter()
+    let heading = if matches!(menu.rows[menu.offset], MenuRow::Entry { .. }) {
+        menu.rows[..menu.offset]
+            .iter()
+            .rposition(|row| matches!(row, MenuRow::Heading(_)))
+    } else {
+        None
+    };
+    let items = heading
+        .into_iter()
+        .chain(menu.offset..end)
         .enumerate()
-        .map(|(index, row)| match *row {
+        .map(|(index, row)| match menu.rows[row] {
             MenuRow::Heading(ref title) => {
                 ListItem::new(format!(" {title}")).style(Style::new().fg(ACCENT).bold())
             }
@@ -608,7 +640,7 @@ pub fn draw_menu(frame: &mut Frame, app: &mut App) {
                     Rect::new(list.x, list.y + index as u16, list.width, 1),
                     action,
                 ));
-                let selected = index + menu.offset == menu.selected;
+                let selected = row == menu.selected;
                 let cursor = if selected { "› " } else { "  " };
                 let mut item = ListItem::new(format!(
                     "{cursor}{key_label:<column$}  {label}",

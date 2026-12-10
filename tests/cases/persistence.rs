@@ -8236,30 +8236,12 @@ fn more_actions_popup_keeps_context_and_dispatches_each_input_path() -> Result {
             support::record("QUEUE MORE ACTIONS", mouse, &queue);
 
             if mouse {
-                if let Some((first, _, _)) = position {
-                    let (left, top) = location(&queue, MENU)?;
-                    t.wheel(true, (left + 2) as u16, (top + 1) as u16)?;
-                    let scrolled = t.screen("wheel advances the overflow", |s| {
-                        support::more_position(s).is_some_and(|(next, _, _)| next > first)
-                    })?;
-                    support::record("QUEUE MORE ACTIONS SCROLLED", mouse, &scrolled);
+                if cols == 70 {
+                    scroll_queue_more_with_wheel(&mut t, &queue)?;
                 }
                 t.click_action("? Help")?;
             } else {
-                t.send("e")?;
-                t.still("a shortcut from the bar leaves the popup alone", |s| {
-                    s == queue
-                })?;
-                t.send("\x1b[F")?;
-                let end = t.screen("End selects Quit", |s| s.contains("│› q"))?;
-                if cols == 70 {
-                    let (first, last, total) = support::more_position(&end).unwrap();
-                    assert!(first > 1 && last == total, "{end}");
-                    support::record("QUEUE MORE ACTIONS SCROLLED", mouse, &end);
-                }
-                t.send("\x1b[A")?;
-                t.screen("Up selects Help", |s| s.contains("│› ?"))?;
-                t.send("\r")?;
+                open_queue_more_help_with_keys(&mut t, &queue, position.is_some())?;
             }
             t.screen("More opens Help", |s| {
                 s.contains("Keyboard help") && !s.contains(MENU)
@@ -8329,6 +8311,118 @@ fn more_actions_popup_keeps_context_and_dispatches_each_input_path() -> Result {
             t.send("\x1b")?;
             t.screen("Storage closes", |s| !s.contains("╭ Storage retention"))?;
             quit(&mut t)?;
+        }
+    }
+    Ok(())
+}
+
+fn open_queue_more_help_with_keys(t: &mut Terminal, initial: &str, scrollable: bool) -> Result {
+    t.send("e")?;
+    t.still("a shortcut from the bar leaves the popup alone", |s| {
+        s == initial
+    })?;
+    if scrollable {
+        assert_queue_more_page(initial)?;
+        for shortcut in [
+            'B', 'c', 'b', 'R', 'd', 'r', 'i', '/', 'f', 'o', 'E', 'w', 'S', 'l', '?',
+        ] {
+            t.send("\x1b[B")?;
+            let page = t.screen("Down selects the next More action", |s| {
+                s.contains(&format!("│› {shortcut}  "))
+            })?;
+            assert_queue_more_page(&page)?;
+        }
+    }
+    t.send("\x1b[F")?;
+    let end = t.screen("End selects Quit", |s| s.contains("│› q"))?;
+    if scrollable {
+        let (first, last, total) = assert_queue_more_page(&end)?;
+        assert!(first > 1 && last == total, "{end}");
+        support::record("QUEUE MORE ACTIONS SCROLLED", false, &end);
+
+        t.send("\x1b[H")?;
+        let home = t.screen("Home selects the first More action", |s| {
+            s.contains("│› D  Mark done")
+        })?;
+        assert_eq!(home, initial);
+        support::record("QUEUE MORE ACTIONS HOME", false, &home);
+        t.send("\x1b[F")?;
+        t.screen("End returns to Quit", |s| s.contains("│› q"))?;
+    }
+    t.send("\x1b[A")?;
+    t.screen("Up selects Help", |s| s.contains("│› ?"))?;
+    t.send("\r")
+}
+
+fn assert_queue_more_page(screen: &str) -> Result<(usize, usize, usize)> {
+    let actions = [
+        ("Task #3", "D Mark done"),
+        ("Task #3", "B Stop after"),
+        ("Task #3", "c Models"),
+        ("Task #3", "b Break down"),
+        ("Task #3", "R Supersede"),
+        ("Task #3", "d Discussion"),
+        ("Current #2", "r Retry"),
+        ("Queue", "i Insert"),
+        ("Queue", "/ Search"),
+        ("Queue", "f Filter"),
+        ("Queue", "o Import"),
+        ("Queue", "E Export"),
+        ("Queue", "w Review queue"),
+        ("ktask", "S Stats"),
+        ("ktask", "l Events"),
+        ("ktask", "? Help"),
+        ("ktask", "q Quit"),
+    ];
+    let position = support::more_position(screen).expect("scrollable More actions range");
+    let (first, last, total) = position;
+    assert!(1 <= first && first <= last && last <= total, "{screen}");
+    assert_eq!(total, actions.len(), "{screen}");
+    let (left, top) = location(screen, "╭ More actions ")?;
+    let mut heading = String::new();
+    let mut entries = Vec::new();
+    for row in screen.lines().skip(top + 1) {
+        let cells: String = row.chars().skip(left).collect();
+        let Some(cells) = cells.strip_prefix('│') else {
+            break;
+        };
+        let cells = cells.trim_end_matches('│').trim_end();
+        if let Some(entry) = cells
+            .strip_prefix("  ")
+            .or_else(|| cells.strip_prefix("› "))
+        {
+            entries.push((
+                heading.clone(),
+                entry.split_whitespace().collect::<Vec<_>>().join(" "),
+            ));
+        } else if !cells.is_empty() {
+            heading = cells.trim().into();
+        }
+    }
+    let visible: Vec<_> = entries
+        .iter()
+        .map(|(group, action)| (group.as_str(), action.as_str()))
+        .collect();
+    assert_eq!(visible, actions[first - 1..last], "{screen}");
+    Ok(position)
+}
+
+fn scroll_queue_more_with_wheel(t: &mut Terminal, initial: &str) -> Result {
+    let (left, top) = location(initial, "╭ More actions ")?;
+    let (mut first, mut last, total) = assert_queue_more_page(initial)?;
+    for down in [true, false] {
+        while if down { last < total } else { first > 1 } {
+            t.wheel(down, (left + 2) as u16, (top + 1) as u16)?;
+            let page = t.screen("wheel moves the More actions page", |s| {
+                support::more_position(s).is_some_and(|(next, _, _)| {
+                    if down { next > first } else { next < first }
+                })
+            })?;
+            let (next, end, _) = assert_queue_more_page(&page)?;
+            if down && first == 1 {
+                support::record("QUEUE MORE ACTIONS SCROLLED", true, &page);
+            }
+            (first, last) = (next, end);
         }
     }
     Ok(())

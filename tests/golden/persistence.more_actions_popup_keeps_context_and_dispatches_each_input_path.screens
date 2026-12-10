@@ -50,9 +50,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Queued ───────────────────────╮ ╭ More actions ────╮
-│  #2   Failed   Failed current                 │ │  r  Retry        │
-│› #3   Pending  Queued next task               │ │ Queue            │
-│                                               │ │  i  Insert       │
+│  #2   Failed   Failed current                 │ │ Queue            │
+│› #3   Pending  Queued next task               │ │  i  Insert       │
 │                                               │ │  /  Search       │
 │                                               │ │  f  Filter       │
 │                                               │ │  o  Import       │
@@ -63,7 +62,31 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                               │ │  l  Events       │
 │                                               │ │  ?  Help         │
 │                                               │ │› q  Quit         │
-╰───────────────────────────────────────────────╯ ╰ 7–17 of 17 ──────╯
+│                                               │ │                  │
+╰───────────────────────────────────────────────╯ ╰ 8–17 of 17 ──────╯
+#3 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE MORE ACTIONS HOME · 70x22 · keyboard
+ project : ✗ #2 Failed current
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Queued ───────────────────────╮ ╭ More actions ────╮
+│  #2   Failed   Failed current                 │ │ Task #3          │
+│› #3   Pending  Queued next task               │ │› D  Mark done    │
+│                                               │ │  B  Stop after   │
+│                                               │ │  c  Models       │
+│                                               │ │  b  Break down   │
+│                                               │ │  R  Supersede    │
+│                                               │ │  d  Discussion   │
+│                                               │ │ Current #2       │
+│                                               │ │  r  Retry        │
+│                                               │ │ Queue            │
+│                                               │ │  i  Insert       │
+│                                               │ │  /  Search       │
+│                                               │ │  f  Filter       │
+╰───────────────────────────────────────────────╯ ╰ 1–10 of 17 ──────╯
 #3 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -142,8 +165,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
 ╭ Queue · 2 / 2 · Queued ───────────────────────╮ ╭ More actions ────╮
-│  #2   Failed   Failed current                 │ │› c  Models       │
-│› #3   Pending  Queued next task               │ │  b  Break down   │
+│  #2   Failed   Failed current                 │ │ Task #3          │
+│› #3   Pending  Queued next task               │ │› c  Models       │
+│                                               │ │  b  Break down   │
 │                                               │ │  R  Supersede    │
 │                                               │ │  d  Discussion   │
 │                                               │ │ Current #2       │
@@ -154,8 +178,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                               │ │  f  Filter       │
 │                                               │ │  o  Import       │
 │                                               │ │  E  Export       │
-│                                               │ │  w  Review queue │
-╰───────────────────────────────────────────────╯ ╰ 3–13 of 17 ──────╯
+╰───────────────────────────────────────────────╯ ╰ 3–12 of 17 ──────╯
 #3 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
