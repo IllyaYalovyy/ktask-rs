@@ -1,0 +1,108 @@
+@@ MARK DONE DIALOG · 70x22 · keyboard+mouse
+ project : ‖ #1 Paused current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Queued ────────────────────────────────────────────╮
+╭ Mark done #2 Manually completed task ──────────────────────────────╮
+│Records the task as done by your decision and moves it to History.  │
+│A live attempt stops first and its uncommitted changes are stashed; │
+│commit them first to keep them in the tree.                         │
+│                                                                    │
+│Reason (optional)                                                   │
+│▏                                                                   │
+│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
+│                                                                    │
+│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT STILL PAUSED · 70x22 · keyboard+mouse
+ project : ‖ #1 Paused current task
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Paused · <t> · attempt 1 of 3                                       │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review    │
+│→ ○ Validate → ○ Commit → – Push                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Supervisor yielded this   ││Goal: Create result.txt containing ve…│
+│  attempt for resume        ││Proof: result.txt contains verified   │
+│• Pause requested; stopping ││Execution: codex/execution / none     │
+│  worker                    ││Review: codex/review / none           │
+│• Current task attempt      ││Validation: codex/validation / none   │
+│  recorded                  ││Remediation: codex/remediation / none │
+│• Task created              ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
+#2 marked done
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ MARK DONE DIALOG · 120x30 · keyboard+mouse
+ project : ‖ #1 Paused current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #1   Paused   Paused current task                                codex/execution││Stop after completion             │
+│› #2   Pending  [Stop after] Manually completed task               codex/execution││Manually completed task           │
+│                                                                                  ││#2 · Queued · AI                  │
+│                                                                                  ││                                  │
+│                    ╭ Mark done #2 Manually completed task ──────────────────────────────────────╮esult.txt containing│
+│                    │Records the task as done by your decision and moves it to History.          │                    │
+│                    │A live attempt stops first and its uncommitted changes are stashed; commit  │                    │
+│                    │them first to keep them in the tree.                                        │txt contains        │
+│                    │                                                                            │                    │
+│                    │Reason (optional)                                                           │                    │
+│                    │▏                                                                           │none yet            │
+│                    │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                    │
+│                    │                                                                            │ex/execution / none │
+│                    │[Copy] [Apply] [Cancel] [Up] [Down]                                         │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+│                                                                                  ││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Clear stop after] [a Add] #1 [r Resume] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT STILL PAUSED · 120x30 · keyboard+mouse
+ project : ‖ #1 Paused current task
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Paused · <t> · attempt 1 of 3                                                                                         │
+│✓ Setup <t> → – Baseline → ‖ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Supervisor yielded this attempt for resume              ││Goal: Create result.txt containing verified               │
+│• Pause requested; stopping worker                        ││Proof: result.txt contains verified                       │
+│• Current task attempt recorded                           ││Execution: codex/execution / none                         │
+│• Task created                                            ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[r Resume] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [d Discussion] [F8 More]
+#2 marked done
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

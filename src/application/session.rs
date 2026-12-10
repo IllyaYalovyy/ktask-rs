@@ -157,6 +157,7 @@ pub(super) fn stop_after_completion(
 
 /// Once the allowed task leaves current, retire the stop at the admission boundary.
 /// A pending Pause keeps its receipt until the runner and workspace leases are released.
+/// A settled Pause keeps its reason while a different current attempt can resume.
 fn settle_completion_stop(
     tx: &Transaction<'_>,
     project: i64,
@@ -165,14 +166,21 @@ fn settle_completion_stop(
     now: i64,
 ) -> Result<()> {
     let changed = tx.execute(
-        "UPDATE execution_sessions
-         SET reason=CASE WHEN state='paused' AND reason LIKE 'Pause requested;%' THEN reason
-                    ELSE printf('Stopped after task #%d completed', stopped_after_task) END,
-             state=CASE WHEN state='paused' AND reason LIKE 'Pause requested;%' THEN state
-                    ELSE 'stopped' END,
+        "UPDATE execution_sessions AS session
+         SET reason=CASE WHEN pause.keep THEN session.reason
+                    ELSE printf('Stopped after task #%d completed', session.stopped_after_task) END,
+             state=CASE WHEN pause.keep THEN session.state ELSE 'stopped' END,
              completion_continuation_task=NULL, updated_at_ms=?4
+         FROM (
+             SELECT current.id AS current_task,
+                    s.state='paused' AND (s.reason LIKE 'Pause requested;%' OR
+                       (current.id IS NOT ?2 AND current.status IN ('paused','waiting'))) AS keep
+             FROM execution_sessions s LEFT JOIN current_tasks current ON current.project_id=s.project_id
+             WHERE s.project_id=?1
+         ) AS pause
          WHERE project_id=?1 AND stopped_after_task IS NOT NULL
-           AND (completion_continuation_task IS NOT NULL OR ?3)
+           AND (completion_continuation_task IS NOT NULL OR ?3
+                OR (session.state='paused' AND pause.current_task=?2))
            AND NOT EXISTS (SELECT 1 FROM current_tasks WHERE project_id=?1
                            AND id=completion_continuation_task AND id IS NOT ?2)",
         params![project, closing, newly_marked, now],
@@ -1096,6 +1104,74 @@ mod tests {
         assert_eq!(paused.stopped_after_task, Some(first));
         owner.start_execution_session()?;
         owner.begin_run(next, "owner Run", "base", true)?;
+        Ok(())
+    }
+
+    #[test]
+    fn marking_a_later_task_done_preserves_a_settled_pause() -> Result<()> {
+        for (attempt_state, resume) in [("paused", true), ("waiting", true), ("paused", false)] {
+            let scratch =
+                crate::scratch::Scratch::new(&std::env::temp_dir().join("ktask-test-scratch"))?;
+            let root = scratch.path().join("project");
+            let state = scratch.path().join("state");
+            std::fs::create_dir(&root)?;
+            let open = || Service::open(Database::open_in(&state)?, &root, None);
+            let mut runner = open()?;
+            let ids = runner.create(&[queue_stop_task(), queue_stop_task()], None, true)?;
+            let (first, marked) = (ids[0], ids[1]);
+            runner.start_execution_session()?;
+            let run = runner.begin_run(target(&runner, first)?, "first", "base", true)?;
+            if attempt_state == "waiting" {
+                runner.rate_wait(&run, None)?;
+            }
+            let mut owner = open()?;
+            owner.request_current_pause()?;
+            if attempt_state == "paused" {
+                runner.finish_run(&run, "paused", None, "worker stopped", None)?;
+            }
+            drop(runner);
+
+            let generation = owner.execution_session()?.unwrap().generation;
+            assert!(owner.pause_settled(generation, false)?);
+            let paused = owner.execution_session()?.unwrap();
+            owner.set_stop_after(target(&owner, marked)?, true)?;
+            owner.mark_done(target(&owner, marked)?, "already complete")?;
+            drop(owner);
+
+            let mut owner = open()?;
+            let session = owner.session_before_admission()?.unwrap();
+            assert_eq!(session.state, "paused", "{attempt_state} attempt");
+            assert_eq!(session.reason, paused.reason);
+            assert_eq!(session.generation, generation);
+            assert_eq!(session.stopped_after_task, Some(marked));
+            assert!(session.completion_stop_applied());
+            assert!(!session.observer_enabled);
+            assert!(!owner.task(marked)?.unwrap().stop_after_completion);
+            let current = owner.current_task()?.unwrap();
+            assert_eq!(current.id, first);
+            assert_eq!(current.status, attempt_state);
+            assert!(
+                owner
+                    .begin_run(target(&owner, first)?, "stale runner", "base", false)
+                    .is_err()
+            );
+
+            if resume {
+                owner.start_execution_session()?;
+                owner.end_limit_wait()?;
+                let resumed =
+                    owner.begin_run(target(&owner, first)?, "owner Resume", "base", false)?;
+                assert_eq!(resumed.attempt, run.attempt);
+            } else {
+                owner.mark_done(target(&owner, first)?, "completed while paused")?;
+                let session = owner.execution_session()?.unwrap();
+                assert_eq!(session.state, "stopped");
+                assert_eq!(
+                    session.reason,
+                    format!("Stopped after task #{marked} completed")
+                );
+            }
+        }
         Ok(())
     }
 

@@ -16784,6 +16784,47 @@ fn real_tui_pause_during_connection_recovery_stops_queue() -> Result {
 }
 
 #[test]
+fn real_tui_marking_a_later_task_done_preserves_a_settled_pause() -> Result {
+    for (columns, rows) in [(70, 22), (120, 30)] {
+        for mouse in [false, true] {
+            let f = Fixture::new()?;
+            f.add("Paused current task")?;
+            f.add("Manually completed task")?;
+            f.ok(&["stop-after", "2"])?;
+            f.provider("held-execution")?;
+            f.ok(&["run", "--background"])?;
+            support::eventually("the execution turn is held", || execution_held(&f))?;
+            f.ok(&["pause"])?;
+            f.supervisor_stopped()?;
+
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, columns, rows)?;
+            t.screen("current task paused", support::paused)?;
+            press(&mut t, mouse, "2 Queue", "2")?;
+            t.screen("queue open", |s| shows_view(s, "Queue"))?;
+            press(&mut t, mouse, "#2   Pending", "j")?;
+            t.screen("marked task selected", |s| {
+                s.contains("› #2   Pending  [Stop after]")
+            })?;
+            mark_done(&mut t, mouse, "#2 Manually completed task")?;
+            t.screen("marked task removed from queue", |s| {
+                s.contains("Queue · 1 shown / 1 total")
+            })?;
+
+            press(&mut t, mouse, "1 Current", "1")?;
+            let paused = t.screen("current task still paused", |s| {
+                s.contains("╭ Workflow ") && support::paused(s)
+            })?;
+            assert!(!paused.contains("Stopped after task #2"), "{paused}");
+            support::record("CURRENT STILL PAUSED", mouse, &paused);
+            t.send("q")?;
+            t.finish()?;
+            f.no_scratch()?;
+        }
+    }
+    Ok(())
+}
+
+#[test]
 fn cli_sets_and_clears_stop_after_in_every_unfinished_state() -> Result {
     let toggle = |f: &Fixture, id: &str, state: &str| -> Result {
         for enabled in [true, false] {
