@@ -315,6 +315,8 @@ impl Outcome {
 pub(crate) struct Recorded {
     pub task_id: i64,
     pub revision: i64,
+    /// The task version after applying the outcome, for guarded edits.
+    pub version: i64,
     #[serde(flatten)]
     pub outcome: Outcome,
 }
@@ -349,6 +351,7 @@ pub(super) struct Published {
 #[derive(Serialize)]
 pub(crate) struct ReviewedTask {
     pub id: i64,
+    /// The task version read by the planner.
     pub version: i64,
     pub revision: i64,
     pub pending_revision: Option<i64>,
@@ -879,10 +882,11 @@ impl Snapshot {
                 merge_task_id,
                 planner: actor.name.clone(),
             };
-            record(tx, self.project_id, task, revision, &result, now)?;
+            let version = record(tx, self.project_id, task, revision, &result, now)?;
             recorded.push(Recorded {
                 task_id: task.id,
                 revision,
+                version,
                 outcome: result,
             });
         }
@@ -912,7 +916,7 @@ fn record(
     revision: i64,
     outcome: &Outcome,
     now: i64,
-) -> Result<()> {
+) -> Result<i64> {
     tx.execute(
         "INSERT INTO draft_preparations(task_id,revision,decision,reason,merge_task_id,planner,brief_version)
          VALUES (?1,?2,?3,?4,?5,?6,?7)
@@ -929,7 +933,11 @@ fn record(
             task.brief.as_ref().map(|brief| brief.version),
         ],
     )?;
-    tx.execute("UPDATE tasks SET planner_review=0 WHERE id=?1", [task.id])?;
+    let version = tx.query_row(
+        "UPDATE tasks SET planner_review=0 WHERE id=?1 RETURNING row_version",
+        [task.id],
+        |row| row.get(0),
+    )?;
     event(
         tx,
         project,
@@ -942,7 +950,8 @@ fn record(
             outcome.label(),
             outcome.reason
         ),
-    )
+    )?;
+    Ok(version)
 }
 
 fn one_line(text: &str) -> String {

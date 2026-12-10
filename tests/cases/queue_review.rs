@@ -430,6 +430,7 @@ fn queue_review_cli_leaves_revisions_to_an_owner_who_reserved_approval() -> Resu
         review["outcomes"][1],
         json!({
             "task_id": 2, "revision": 1, "decision": "merge", "merge_task_id": 1,
+            "version": before["tasks"][1]["version"].as_i64().unwrap() + 1,
             "reason": "Task #1 already exports every report column.",
             "planner": "queue planner codex/queue-planner",
         })
@@ -462,7 +463,34 @@ fn queue_review_cli_leaves_revisions_to_an_owner_who_reserved_approval() -> Resu
     let on_ready = f.ok(&["show", "3"])?;
     assert_eq!(on_ready["revisions"][0], ready, "approved definition");
     assert_eq!(on_ready["pending_revision"], 3);
+    assert_eq!(
+        f.ok(&["show", "2"])?["revisions"][0]["preparation"]["merge_task_id"],
+        1
+    );
+    assert_eq!(f.ok(&["show", "5"])?["state"], "needs_approval");
+
+    assert_prepared_draft_is_editable_after_review_retry(&f, &before, &after, &review)?;
+    f.ok(&["project-delete", "1", "--confirm", "project"])?;
+    assert!(f.root.join("README.md").is_file());
+    f.no_scratch()
+}
+
+fn assert_prepared_draft_is_editable_after_review_retry(
+    f: &Fixture,
+    before: &Value,
+    after: &Value,
+    review: &Value,
+) -> Result {
     let revised = f.ok(&["show", "4"])?;
+    let reviewed_version = review["reviewed_queue"][3]["version"].as_i64().unwrap();
+    assert_eq!(
+        review["reviewed_queue"][3]["version"],
+        before["tasks"][3]["version"]
+    );
+    assert_eq!(revised["version"], reviewed_version + 1);
+    let prepared = &review["outcomes"][2];
+    assert_eq!(prepared["task_id"], 4);
+    assert_eq!(prepared["version"], revised["version"]);
     assert_eq!(revised["state"], "needs_approval");
     assert_eq!(revised["revisions"][0]["lifecycle"], "retired");
     assert_eq!(revised["revisions"][1]["lifecycle"], "draft");
@@ -471,15 +499,10 @@ fn queue_review_cli_leaves_revisions_to_an_owner_who_reserved_approval() -> Resu
         "ai: queue planner codex/queue-planner"
     );
     assert_eq!(revised["definition"]["lenses"], json!(["concurrency"]));
-    assert_eq!(
-        f.ok(&["show", "2"])?["revisions"][0]["preparation"]["merge_task_id"],
-        1
-    );
-    assert_eq!(f.ok(&["show", "5"])?["state"], "needs_approval");
 
     // The owner's next request keeps what it already decided and adds no revision.
     reply(
-        &f,
+        f,
         review_with(vec![
             kept(1, 1),
             kept(2, 1),
@@ -488,21 +511,32 @@ fn queue_review_cli_leaves_revisions_to_an_owner_who_reserved_approval() -> Resu
             kept(5, 1),
         ]),
     )?;
-    assert_eq!(
-        f.ok(&["queue-review"])?["outcomes"]
-            .as_array()
-            .unwrap()
-            .len(),
-        5
-    );
-    assert_eq!(f.ok(&["list", "--scope", "queue"])?, after);
+    let retried = f.ok(&["queue-review"])?;
+    let outcomes = retried["outcomes"].as_array().unwrap();
+    assert_eq!(outcomes.len(), 5);
+    assert_eq!(outcomes[3]["task_id"], 4);
+    assert_eq!(outcomes[3]["version"], prepared["version"]);
+    assert_eq!(&f.ok(&["list", "--scope", "queue"])?, after);
     assert_eq!(
         f.ok(&["show", "4"])?["revisions"][1]["preparation"]["decision"],
         "keep"
     );
-    f.ok(&["project-delete", "1", "--confirm", "project"])?;
-    assert!(f.root.join("README.md").is_file());
-    f.no_scratch()
+    let prepared_version = prepared["version"].as_i64().unwrap();
+    let version = prepared_version.to_string();
+    let edit = [
+        "edit",
+        "4",
+        "--if-version",
+        &version,
+        "--goal",
+        "Remove scratch after cancellation",
+    ];
+    let edited = f.ok(&edit)?;
+    assert_eq!(edited["version"], prepared_version + 1);
+    let conflict = f.process().args(edit).output()?;
+    assert_eq!(conflict.status.code(), Some(4), "{conflict:?}");
+    assert!(String::from_utf8_lossy(&conflict.stderr).contains("read it again before retrying"));
+    Ok(())
 }
 
 #[test]
