@@ -1396,6 +1396,25 @@ fn a_task_edited_during_its_review_is_reviewed_again() -> Result {
 }
 
 #[test]
+fn a_draft_moved_during_its_review_is_reviewed_again() -> Result {
+    let f = observed(&["Existing ready task"])?;
+    reply(&f, review_with(vec![kept(2, 1)]))?;
+    pending_review(&f)?;
+    add_draft(&f, "Draft cleanup", "Make cleanup reliable")?;
+    review_started(&f)?;
+    assert_eq!(snapshot_prompt(&f)?.1["tasks"][0]["id"], 1);
+
+    f.ok(&["move", "2", "--before", "1"])?;
+    release_review(&f)?;
+    let shown = recorded(&f, "2", 1)?;
+    assert_eq!(shown["revisions"][0]["preparation"]["decision"], "keep");
+    assert_eq!(snapshot_prompt(&f)?.1["tasks"][0]["id"], 2);
+    assert!(event_messages(&f)?.contains("because the queue changed"));
+    assert_eq!(planner_calls(&f), 2);
+    finish_observed(&f)
+}
+
+#[test]
 fn shutdown_cancels_a_background_review_and_leaves_it_due() -> Result {
     let f = observed(&[])?;
     reply(&f, review_with(vec![kept(1, 1)]))?;

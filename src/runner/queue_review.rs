@@ -13,7 +13,6 @@ use crate::{
         knowledge::Audience,
         preferences::PlannerApproval,
         queue_review::{Decision, Decisions, Proposal, Review, Snapshot},
-        require,
     },
     instance::Paths,
     scratch::Scratch,
@@ -228,21 +227,33 @@ fn planner(service: &Service) -> Result<ModelConfig> {
     Ok(model)
 }
 
+fn database_busy(error: &Error) -> bool {
+    use rusqlite::ErrorCode::{DatabaseBusy, DatabaseLocked};
+    let Error::Sql(error) = error else {
+        return false;
+    };
+    matches!(
+        error.sqlite_error_code(),
+        Some(DatabaseBusy | DatabaseLocked)
+    )
+}
+
 /// Whoever added or edited tasks calls this, so the instance observer reviews them. With no
 /// planner to run, the reviews wait for the next Run instead.
 pub(crate) fn request(service: &Service, paths: &Paths) -> Result<()> {
     if !service.planner_review_due()? {
         return Ok(());
     }
-    if planner(service).is_err() {
-        return service.defer_planner_reviews();
+    match planner(service) {
+        Ok(_) => observer::ensure(paths),
+        Err(error) if database_busy(&error) => return Err(error),
+        Err(_) => service.defer_planner_reviews()?,
     }
-    observer::ensure(paths);
     Ok(())
 }
 
-/// Reviews what is due in one project. A failed review is recorded and not repeated by
-/// itself; one that `stop` or a changed queue cut short stays due.
+/// Reviews what is due in one project. A failed review waits for the next Run.
+/// Stale reviews, changes to approval policy, shutdown and database contention leave it due.
 pub(super) fn review_due(service: &mut Service, paths: &Paths, stop: &AtomicBool) -> Result<()> {
     let go_on = || Ok::<_, Error>(!stop.load(Ordering::Relaxed));
     // One due review of a project at a time, and a sign for its screens that one runs.
@@ -251,8 +262,10 @@ pub(super) fn review_due(service: &mut Service, paths: &Paths, stop: &AtomicBool
         Err(Error::Conflict(reason)) if reason == process::WORKSPACE_BUSY => return Ok(()),
         Err(error) => return Err(error),
     };
-    let Ok(model) = planner(service) else {
-        return service.defer_planner_reviews();
+    let model = match planner(service) {
+        Ok(model) => model,
+        Err(error) if database_busy(&error) => return Err(error),
+        Err(_) => return service.defer_planner_reviews(),
     };
     // A task the runner or a judge filed is checked against earlier decisions first.
     reversal::check_due(service, paths, |_| !stop.load(Ordering::Relaxed))?;
@@ -282,26 +295,42 @@ pub(super) fn review_due(service: &mut Service, paths: &Paths, stop: &AtomicBool
         {
             note!("Planner review could not record its usage: {error}");
         }
-        result?.finish(service, paths)
+        result?.finish_if_current(service, paths)
     })();
+    settle_due(service, paths, stop, &reviewed, outcome)
+}
+
+fn settle_due(
+    service: &mut Service,
+    paths: &Paths,
+    stop: &AtomicBool,
+    reviewed: &[(i64, i64)],
+    outcome: Result<Option<Review>>,
+) -> Result<()> {
     match outcome {
-        Ok(review) if review.stale => progress(
+        Ok(None) => progress(
+            service,
+            "Queue review left tasks unchanged because planner approval changed",
+        ),
+        Ok(Some(review)) if review.stale => progress(
             service,
             "Queue review left tasks unchanged because the queue changed",
         ),
-        Ok(review) => {
+        Ok(Some(review)) => {
             progress(
                 service,
                 &format!("Queue review complete · {} reviewed", review.outcomes.len()),
             );
             for receipt in &review.discussion {
-                super::brief::refresh(service, paths, receipt.task_id, |_| go_on());
+                super::brief::refresh(service, paths, receipt.task_id, |_| {
+                    Ok(!stop.load(Ordering::Relaxed))
+                });
             }
             continue_queue(service, paths, &review);
         }
         Err(error) => {
-            if go_on()? {
-                service.planner_review_failed(&reviewed)?;
+            if !stop.load(Ordering::Relaxed) && !database_busy(&error) {
+                service.planner_review_failed(reviewed)?;
             }
             progress(
                 service,
@@ -443,19 +472,25 @@ fn progress(service: &Service, message: &str) {
 
 impl Response {
     pub(crate) fn finish(self, service: &mut Service, paths: &Paths) -> Result<Review> {
+        self.finish_if_current(service, paths)?
+            .ok_or_else(|| Error::Conflict("Planner approval changed during the review".into()))
+    }
+
+    fn finish_if_current(self, service: &mut Service, paths: &Paths) -> Result<Option<Review>> {
         // The owner may have changed the approval policy while the planner worked.
-        require(
-            may_approve(service, paths)? == self.request.may_approve,
-            "Planner approval changed during the review",
-        )?;
-        service.finish_queue_review(
-            self.request.snapshot,
-            self.request.model,
-            self.proposal,
-            self.request.due,
-            self.request.may_approve,
-            &self.request.decisions,
-        )
+        if may_approve(service, paths)? != self.request.may_approve {
+            return Ok(None);
+        }
+        service
+            .finish_queue_review(
+                self.request.snapshot,
+                self.request.model,
+                self.proposal,
+                self.request.due,
+                self.request.may_approve,
+                &self.request.decisions,
+            )
+            .map(Some)
     }
 }
 
@@ -548,4 +583,151 @@ fn schema() -> Value {
             }},
         },
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{
+        application::{
+            Definition, Kind,
+            queue_review::{Change, TaskDecision},
+        },
+        storage::Database,
+    };
+
+    fn draft_fixture() -> Result<(tempfile::TempDir, Paths, Service, i64)> {
+        let scratch = tempfile::tempdir()?;
+        let root = scratch.path();
+        let paths = Paths {
+            config: root.join("config"),
+            state: root.join("state"),
+            cache: root.join("cache"),
+            data: root.join("data"),
+            runtime: root.join("runtime"),
+            executable: root.join("ktask-dev"),
+        };
+        let project = root.join("project");
+        std::fs::create_dir(&project)?;
+        let db = Database::open_in(&paths.state)?;
+        db.connection().busy_timeout(Duration::ZERO)?;
+        let mut service = Service::open(db, &project, None)?;
+        let task = service.create(
+            &[Definition {
+                title: "Clean up cancelled work".into(),
+                goal: "Remove worker scratch after cancellation".into(),
+                kind: Kind::Human,
+                category: None,
+                lenses: None,
+                criteria: vec!["Cancel a worker and verify its scratch disappears".into()],
+                models: Default::default(),
+                attempt_limit: None,
+                timeout_ms: None,
+                stage_timeout_ms: None,
+                check_runs: 1,
+            }],
+            None,
+            false,
+        )?[0];
+        Ok((scratch, paths, service, task))
+    }
+
+    #[test]
+    fn busy_publication_leaves_the_same_draft_due_for_the_observer() -> Result<()> {
+        let (_scratch, paths, mut service, task) = draft_fixture()?;
+        let model = ModelConfig {
+            provider: "codex".into(),
+            model: "queue-planner".into(),
+            effort: None,
+        };
+        let response = |service: &Service| -> Result<Response> {
+            let may_approve = may_approve(service, &paths)?;
+            let snapshot = service.read_queue_review(true, may_approve)?;
+            assert_eq!(snapshot.reviewed().collect::<Vec<_>>(), [(task, 1)]);
+            let request = Request::with_decisions(
+                service,
+                model.clone(),
+                snapshot,
+                true,
+                may_approve,
+                Decisions::default(),
+            )?;
+            let proposal = Proposal {
+                summary: "The draft is clear.".into(),
+                findings: vec![],
+                questions: vec![],
+                proposed_order: None,
+                outcomes: vec![TaskDecision {
+                    task_id: task,
+                    revision: 1,
+                    reason: "The result is observable.".into(),
+                    action: Change::Keep,
+                }],
+                draft_order: None,
+                reversals: vec![],
+            };
+            Ok(Response { request, proposal })
+        };
+
+        let stop = AtomicBool::new(false);
+        let reviewed = [(task, 1)];
+        let first = response(&service)?;
+        let mut writer = Database::open_in(&paths.state)?;
+        let write = writer
+            .connection_mut()
+            .transaction_with_behavior(rusqlite::TransactionBehavior::Immediate)?;
+        let blocked = first.finish_if_current(&mut service, &paths);
+        assert!(matches!(
+            &blocked,
+            Err(Error::Sql(error)) if error.sqlite_error_code() == Some(rusqlite::ErrorCode::DatabaseBusy)
+        ));
+        // Contention ends before failure handling could write to the same store.
+        write.rollback()?;
+        settle_due(&mut service, &paths, &stop, &reviewed, blocked)?;
+        let due = Service::observed_projects(&writer)?;
+        assert_eq!(due.len(), 1);
+        assert!(due[0].review_due);
+        let preparations = || {
+            writer.connection().query_row(
+                "SELECT count(*) FROM draft_preparations WHERE task_id=?1",
+                [task],
+                |row| row.get::<_, i64>(0),
+            )
+        };
+        assert_eq!(preparations()?, 0);
+
+        let retried = response(&service)?.finish_if_current(&mut service, &paths);
+        settle_due(&mut service, &paths, &stop, &reviewed, retried)?;
+        assert_eq!(preparations()?, 1);
+        assert!(Service::observed_projects(&writer)?.is_empty());
+        Ok(())
+    }
+
+    #[test]
+    fn scratch_breach_defers_review_until_the_next_run() -> Result<()> {
+        let (_scratch, paths, mut service, task) = draft_fixture()?;
+        assert!(service.planner_review_due()?);
+        let breach = crate::resource::Breach {
+            limit: crate::resource::Limit::ScratchBytes,
+            configured: 4096,
+            measured: 8192,
+            cause: "planner scratch".into(),
+            summary: String::new(),
+            reason: "Planner scratch exceeded its byte limit".into(),
+        };
+        settle_due(
+            &mut service,
+            &paths,
+            &AtomicBool::new(false),
+            &[(task, 1)],
+            Err(Error::Breach(Box::new(breach))),
+        )?;
+
+        let db = Database::open_in(&paths.state)?;
+        assert!(Service::observed_projects(&db)?.is_empty());
+        service.retry_planner_reviews()?;
+        let snapshot = service.read_queue_review(true, may_approve(&service, &paths)?)?;
+        assert_eq!(snapshot.reviewed().collect::<Vec<_>>(), [(task, 1)]);
+        Ok(())
+    }
 }
