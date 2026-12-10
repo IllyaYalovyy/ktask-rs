@@ -153,7 +153,8 @@ fn restart_failed_streak(remediator_accepts: bool) -> Result {
         "--command",
         r#"
 echo run >> "$HOME/order"
-if [ "$(wc -l < "$HOME/order")" = 2 ]; then
+n=$(wc -l < "$HOME/order")
+if [ "$n" = 2 ] || { [ "$n" = 4 ] && [ -f "$HOME/remediator-turns" ]; }; then
     echo 'transient check failure'
     exit 7
 fi
@@ -174,14 +175,31 @@ echo 'passed'
         .query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?
         .collect::<rusqlite::Result<_>>()?;
     let results: Vec<_> = checks.iter().map(|(run, exit, _)| (*run, *exit)).collect();
-    assert_eq!(results, [(1, 0), (2, 7), (1, 0), (2, 0), (3, 0)]);
+    let expected: &[(i64, i64)] = if remediator_accepts {
+        &[(1, 0), (2, 7), (1, 0), (2, 7), (1, 0), (2, 0), (3, 0)]
+    } else {
+        &[(1, 0), (2, 7), (1, 0), (2, 0), (3, 0)]
+    };
+    assert_eq!(results, expected);
     assert!(checks.iter().all(|(_, _, tree)| tree == &checks[0].2));
     let remediations = db.connection().query_row(
         "SELECT count(*) FROM attempt_steps WHERE role='remediation'",
         [],
         |row| row.get::<_, i64>(0),
     )?;
-    assert_eq!(remediations, i64::from(remediator_accepts));
+    assert_eq!(remediations, if remediator_accepts { 2 } else { 0 });
+    if remediator_accepts {
+        let escalation: String = db.connection().query_row(
+            "SELECT content FROM attempt_output WHERE stream='system'
+             AND content LIKE '% · the remediator takes over' ORDER BY sequence DESC LIMIT 1",
+            [],
+            |row| row.get(0),
+        )?;
+        assert_eq!(
+            escalation,
+            "The accepted work did not pass the repeat checks · the remediator takes over"
+        );
+    }
     f.no_scratch()
 }
 

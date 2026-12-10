@@ -251,7 +251,7 @@ fn phases(
                     progress.evidence.push_str(&report);
                     // The live explanation kept the trigger. The verified decision is now
                     // the outcome, including when verification resumed in a new process.
-                    if !progress.why.starts_with("Accepted by the remediator:") {
+                    if !progress.why.starts_with(ACCEPTED_BY_REMEDIATOR) {
                         progress.why = service
                             .remediator_report(run)?
                             .as_deref()
@@ -301,13 +301,12 @@ fn phases(
             // as long as the task has repair rounds; then the remediator takes over.
             Outcome::VerificationFailed { check, report } => {
                 if progress.phase == Phase::VerifyFix {
-                    escalate(
-                        service,
-                        run,
-                        progress,
-                        "The remediator's fix did not pass the checks",
-                        &report,
-                    )?;
+                    let why = if progress.why.starts_with(ACCEPTED_BY_REMEDIATOR) {
+                        "The accepted work did not pass the repeat checks"
+                    } else {
+                        "The remediator's fix did not pass the checks"
+                    };
+                    escalate(service, run, progress, why, &report)?;
                 } else if progress.round >= REPAIR_ROUNDS {
                     escalate(
                         service,
@@ -608,7 +607,7 @@ fn remediated(
             progress
                 .evidence
                 .push_str(&format!("\nremediator: accepted the work: {reason}"));
-            progress.why = format!("Accepted by the remediator: {}", headline(&reason));
+            progress.why = format!("{ACCEPTED_BY_REMEDIATOR} {}", headline(&reason));
             service.note(run, &progress.why)?;
             if run.definition.check_runs > 1 && !service.at_starting_state(run)? {
                 progress.phase = Phase::VerifyFix;
@@ -693,6 +692,7 @@ fn settle_by_remediator(service: &Service, run: &Run, progress: &mut Progress) -
 
 const STARTING_CHECKS_FAIL: &str = "The starting checks fail before any work began";
 const NOT_CAUSED: &str = "The worker reports that the failure is not caused by this task";
+const ACCEPTED_BY_REMEDIATOR: &str = "Accepted by the remediator:";
 
 /// The normal loop did not finish the task: the remediator takes over in this attempt.
 fn escalate(
