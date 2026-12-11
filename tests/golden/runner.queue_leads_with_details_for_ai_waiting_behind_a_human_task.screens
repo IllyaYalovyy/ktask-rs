@@ -134,29 +134,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
-╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│  #1   Pending  [Human] Owner decision                             codex/execution││AI work waiting behind the owner  │
-│› #2   Pending  AI work waiting behind the owner                   codex/execution││#2 · Queued · AI                  │
-│                                                                                  ││                                  │
-│                                                                                  ││Goal: Create result.txt containing│
-│                                                                                  │╰──────────────────────────────────╯
-│                                                                                  │                ╭ More actions ────╮
-│                                                                                  │                │ Task #2          │
-│                                                                                  │                │› b  Break down   │
-│                                                                                  │                │  R  Supersede    │
-│                                                                                  │                │  d  Discussion   │
-│                                                                                  │                │ Queue            │
-│                                                                                  │                │  /  Search       │
-│                                                                                  │                │  f  Filter       │
-│                                                                                  │                │  o  Import       │
-│                                                                                  │                │  E  Export       │
-│                                                                                  │                │  w  Review queue │
-│                                                                                  │                │ ktask            │
-│                                                                                  │                │  S  Stats        │
-│                                                                                  │                │  l  Events       │
-│                                                                                  │                │  ?  Help         │
-│                                                                                  │                │  q  Quit         │
-╰──────────────────────────────────────────────────────────────────────────────────╯                ╰──────────────────╯
+╭ Queue · 2 / 2 · Model ───────────────────────────────────────────────────────────────────────────╮
+│  #1   Pending  [Human] Owner decision                                             codex/execution│
+│› #2   Pending  AI work waiting behind the owner                                   codex/execution│
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │
+│                                                                                                  │╭ More actions ────╮
+│                                                                                                  ││ Task #2          │
+│                                                                                                  ││› b  Break down   │
+│                                                                                                  ││  R  Supersede    │
+│                                                                                                  ││  d  Discussion   │
+│                                                                                                  ││ Queue            │
+│                                                                                                  ││  /  Search       │
+│                                                                                                  ││  f  Filter       │
+│                                                                                                  ││  o  Import       │
+│                                                                                                  ││  E  Export       │
+│                                                                                                  ││  w  Review queue │
+│                                                                                                  ││ ktask            │
+│                                                                                                  ││  S  Stats        │
+│                                                                                                  ││  l  Events       │
+│                                                                                                  ││  ?  Help         │
+│                                                                                                  ││  q  Quit         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯╰──────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

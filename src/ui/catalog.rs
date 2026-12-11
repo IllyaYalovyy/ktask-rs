@@ -351,9 +351,15 @@ pub(super) fn draw(
         .areas(area)
     };
     if let Some(menu) = menu {
-        list.width = list.width.min((menu.x - list.x).saturating_sub(1));
-        if menu.x < detail.right() {
-            detail.height = detail.height.min(menu.y.saturating_sub(detail.y));
+        let beside_menu = menu.x.saturating_sub(list.x);
+        if app.view == View::Queue && !compact {
+            list.width = beside_menu;
+            detail = Rect::default();
+        } else {
+            list.width = list.width.min(beside_menu.saturating_sub(1));
+            if menu.x < detail.right() {
+                detail.height = detail.height.min(menu.y.saturating_sub(detail.y));
+            }
         }
     }
     let position = visible

@@ -34,29 +34,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 3 shown / 3 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
-╭ Queue · 2 / 3 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
-│  #1   Runner stopped Running first                                 ││Pending second              │
-│› #2   Pending        Pending second                                ││#2 · Queued · AI            │
-│  #3   Pending        Pending third                                 │╰────────────────────────────╯
-│                                                                    │          ╭ More actions ────╮
-│                                                                    │          │ Task #2          │
-│                                                                    │          │› c  Models       │
-│                                                                    │          │  b  Break down   │
-│                                                                    │          │  R  Supersede    │
-│                                                                    │          │  d  Discussion   │
-│                                                                    │          │ Queue            │
-│                                                                    │          │  i  Insert       │
-│                                                                    │          │  /  Search       │
-│                                                                    │          │  f  Filter       │
-│                                                                    │          │  o  Import       │
-│                                                                    │          │  E  Export       │
-│                                                                    │          │  w  Review queue │
-│                                                                    │          │ ktask            │
-│                                                                    │          │  S  Stats        │
-│                                                                    │          │  l  Events       │
-│                                                                    │          │  ?  Help         │
-│                                                                    │          │  q  Quit         │
-╰────────────────────────────────────────────────────────────────────╯          ╰──────────────────╯
+╭ Queue · 2 / 3 ───────────────────────────────────────────────────────────────╮
+│  #1   Runner stopped Running first                                           │
+│› #2   Pending        Pending second                                          │
+│  #3   Pending        Pending third                                           │
+│                                                                              │╭ More actions ────╮
+│                                                                              ││ Task #2          │
+│                                                                              ││› c  Models       │
+│                                                                              ││  b  Break down   │
+│                                                                              ││  R  Supersede    │
+│                                                                              ││  d  Discussion   │
+│                                                                              ││ Queue            │
+│                                                                              ││  i  Insert       │
+│                                                                              ││  /  Search       │
+│                                                                              ││  f  Filter       │
+│                                                                              ││  o  Import       │
+│                                                                              ││  E  Export       │
+│                                                                              ││  w  Review queue │
+│                                                                              ││ ktask            │
+│                                                                              ││  S  Stats        │
+│                                                                              ││  l  Events       │
+│                                                                              ││  ?  Help         │
+│                                                                              ││  q  Quit         │
+╰──────────────────────────────────────────────────────────────────────────────╯╰──────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

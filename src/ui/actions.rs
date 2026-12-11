@@ -601,9 +601,11 @@ impl ActionMenu {
 }
 
 pub fn draw_menu(frame: &mut Frame, app: &mut App) {
-    // The action bar remains visible, with only More clickable while the popup is open.
-    app.hits
-        .retain(|(_, action)| *action == Action::MoreActions);
+    // A visible Queue row can also be clicked to select it and dismiss the popup.
+    let queue = app.view == ScreenView::Queue;
+    app.hits.retain(|(_, action)| {
+        *action == Action::MoreActions || (queue && matches!(action, Action::Select(_)))
+    });
     let screen = &mut app.screen;
     let menu = screen.action_menu.as_mut().expect("menu is open");
     menu.reveal_selection();

@@ -1402,6 +1402,9 @@ fn pending_queue_selection_shows_every_enabled_control_at_both_sizes_and_quit_cl
             let popup = support::dialog_text(&menu, "More actions", None);
             assert_eq!(popup.contains("Retry"), cols == 70, "{menu}");
             assert!(!popup.contains("Edit"), "{menu}");
+            if cols >= 100 {
+                check_wide_queue_menu(&mut t, &menu, mouse)?;
+            }
             if cols == 100 {
                 t.resize(70, 22)?;
                 let narrow = closed(&t, "╭ More actions ", "› #2 ")?;
@@ -1480,6 +1483,20 @@ fn pending_queue_selection_shows_every_enabled_control_at_both_sizes_and_quit_cl
                 quit(&mut t)?;
             }
         }
+    }
+    Ok(())
+}
+
+fn check_wide_queue_menu(t: &mut Terminal, menu: &str, mouse: bool) -> Result {
+    assert!(!menu.contains("╭ Details "), "{menu}");
+    assert!(menu.contains("│╭ More actions "), "{menu}");
+    if mouse {
+        t.click_after("╭ More actions ", "#10  Pending")?;
+        let selected = closed(t, "╭ More actions ", "› #10 ")?;
+        assert!(selected.contains("╭ Details "), "{selected}");
+        support::record("QUEUE ROW SELECTED BESIDE MORE ACTIONS", mouse, &selected);
+        click(t, "#2   Pending", "› #2 ")?;
+        click(t, "F8 More", "╭ More actions ")?;
     }
     Ok(())
 }

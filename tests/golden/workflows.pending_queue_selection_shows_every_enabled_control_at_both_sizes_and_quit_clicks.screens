@@ -149,29 +149,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 120 shown / 120 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
-╭ Queue · 2 / 120 ───────────────────────────────────────────────────╮╭ Details ───────────────────╮
-│  #1   Failed   Recover a failed check                              ││Approve the queue           │
-│› #2   Pending  [Human] Approve the queue interaction               ││interaction                 │
-│  #3   Pending  Choose the export format                            ││#2 · Pending · Human        │
-│  #4   Pending  Failure recovery · case 4                           │╰────────────────────────────╯
-│  #5   Pending  Workspace cleanup · case 5                          │            ╭ More actions ──╮
-│  #6   Pending  Instance isolation · case 6                         │            │ Task #2        │
-│  #7   Pending  Queue pagination · case 7                           │            │› B  Stop after │
-│  #8   Pending  Keyboard navigation · case 8                        │            │  c  Models     │
-│  #9   Pending  Search matching · case 9                            │            │  b  Break down │
-│  #10  Pending  Failure recovery · case 10                          │            │  R  Supersede  │
-│  #11  Pending  Workspace cleanup · case 11                         │            │ Queue          │
-│  #12  Pending  Instance isolation · case 12                        │            │  i  Insert     │
-│  #13  Pending  Queue pagination · case 13                          │            │  /  Search     │
-│  #14  Pending  Keyboard navigation · case 14                       │            │  f  Filter     │
-│  #15  Pending  Search matching · case 15                           │            │  o  Import     │
-│  #16  Pending  Failure recovery · case 16                          │            │  E  Export     │
-│  #17  Pending  Workspace cleanup · case 17                         │            │ ktask          │
-│  #18  Pending  Instance isolation · case 18                        │            │  S  Stats      │
-│  #19  Pending  Queue pagination · case 19                          │            │  l  Events     │
-│  #20  Pending  Keyboard navigation · case 20                       │            │  ?  Help       │
-│  #21  Pending  Search matching · case 21                           │            │  q  Quit       │
-╰────────────────────────────────────────────────────────────────────╯            ╰────────────────╯
+╭ Queue · 2 / 120 · Model ───────────────────────────────────────────────────────╮
+│  #1   Failed   Recover a failed check                            economy medium│
+│› #2   Pending  [Human] Approve the queue interaction             economy medium│
+│  #3   Pending  Choose the export format                          economy medium│
+│  #4   Pending  Failure recovery · case 4                         economy medium│
+│  #5   Pending  Workspace cleanup · case 5                        economy medium│╭ More actions ──╮
+│  #6   Pending  Instance isolation · case 6                       economy medium││ Task #2        │
+│  #7   Pending  Queue pagination · case 7                         economy medium││› B  Stop after │
+│  #8   Pending  Keyboard navigation · case 8                      economy medium││  c  Models     │
+│  #9   Pending  Search matching · case 9                          economy medium││  b  Break down │
+│  #10  Pending  Failure recovery · case 10                        economy medium││  R  Supersede  │
+│  #11  Pending  Workspace cleanup · case 11                       economy medium││ Queue          │
+│  #12  Pending  Instance isolation · case 12                      economy medium││  i  Insert     │
+│  #13  Pending  Queue pagination · case 13                        economy medium││  /  Search     │
+│  #14  Pending  Keyboard navigation · case 14                     economy medium││  f  Filter     │
+│  #15  Pending  Search matching · case 15                         economy medium││  o  Import     │
+│  #16  Pending  Failure recovery · case 16                        economy medium││  E  Export     │
+│  #17  Pending  Workspace cleanup · case 17                       economy medium││ ktask          │
+│  #18  Pending  Instance isolation · case 18                      economy medium││  S  Stats      │
+│  #19  Pending  Queue pagination · case 19                        economy medium││  l  Events     │
+│  #20  Pending  Keyboard navigation · case 20                     economy medium││  ?  Help       │
+│  #21  Pending  Search matching · case 21                         economy medium││  q  Quit       │
+╰────────────────────────────────────────────────────────────────────────────────╯╰────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [a Add] #1 [r Retry] [F8 More]
 Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -265,31 +265,62 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 120 shown / 120 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
-╭ Queue · 2 / 120 ───────────────────────────────────────────────────╮╭ Details ───────────────────╮
-│  #1   Running  Recover a failed check                              ││Approve the queue           │
-│› #2   Pending  [Human] Approve the queue interaction               ││interaction                 │
-│  #3   Pending  Choose the export format                            ││#2 · Pending · Human        │
-│  #4   Pending  Failure recovery · case 4                           ││                            │
-│  #5   Pending  Workspace cleanup · case 5                          │╰────────────────────────────╯
-│  #6   Pending  Instance isolation · case 6                         │            ╭ More actions ──╮
-│  #7   Pending  Queue pagination · case 7                           │            │ Task #2        │
-│  #8   Pending  Keyboard navigation · case 8                        │            │› c  Models     │
-│  #9   Pending  Search matching · case 9                            │            │  b  Break down │
-│  #10  Pending  Failure recovery · case 10                          │            │  R  Supersede  │
-│  #11  Pending  Workspace cleanup · case 11                         │            │ Queue          │
-│  #12  Pending  Instance isolation · case 12                        │            │  i  Insert     │
-│  #13  Pending  Queue pagination · case 13                          │            │  /  Search     │
-│  #14  Pending  Keyboard navigation · case 14                       │            │  f  Filter     │
-│  #15  Pending  Search matching · case 15                           │            │  o  Import     │
-│  #16  Pending  Failure recovery · case 16                          │            │  E  Export     │
-│  #17  Pending  Workspace cleanup · case 17                         │            │ ktask          │
-│  #18  Pending  Instance isolation · case 18                        │            │  S  Stats      │
-│  #19  Pending  Queue pagination · case 19                          │            │  l  Events     │
-│  #20  Pending  Keyboard navigation · case 20                       │            │  ?  Help       │
-│  #21  Pending  Search matching · case 21                           │            │  q  Quit       │
-╰────────────────────────────────────────────────────────────────────╯            ╰────────────────╯
+╭ Queue · 2 / 120 · Model ───────────────────────────────────────────────────────╮
+│  #1   Running  Recover a failed check                            economy medium│
+│› #2   Pending  [Human] Approve the queue interaction             economy medium│
+│  #3   Pending  Choose the export format                          economy medium│
+│  #4   Pending  Failure recovery · case 4                         economy medium│
+│  #5   Pending  Workspace cleanup · case 5                        economy medium│
+│  #6   Pending  Instance isolation · case 6                       economy medium│╭ More actions ──╮
+│  #7   Pending  Queue pagination · case 7                         economy medium││ Task #2        │
+│  #8   Pending  Keyboard navigation · case 8                      economy medium││› c  Models     │
+│  #9   Pending  Search matching · case 9                          economy medium││  b  Break down │
+│  #10  Pending  Failure recovery · case 10                        economy medium││  R  Supersede  │
+│  #11  Pending  Workspace cleanup · case 11                       economy medium││ Queue          │
+│  #12  Pending  Instance isolation · case 12                      economy medium││  i  Insert     │
+│  #13  Pending  Queue pagination · case 13                        economy medium││  /  Search     │
+│  #14  Pending  Keyboard navigation · case 14                     economy medium││  f  Filter     │
+│  #15  Pending  Search matching · case 15                         economy medium││  o  Import     │
+│  #16  Pending  Failure recovery · case 16                        economy medium││  E  Export     │
+│  #17  Pending  Workspace cleanup · case 17                       economy medium││ ktask          │
+│  #18  Pending  Instance isolation · case 18                      economy medium││  S  Stats      │
+│  #19  Pending  Queue pagination · case 19                        economy medium││  l  Events     │
+│  #20  Pending  Keyboard navigation · case 20                     economy medium││  ?  Help       │
+│  #21  Pending  Search matching · case 21                         economy medium││  q  Quit       │
+╰────────────────────────────────────────────────────────────────────────────────╯╰────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] [F8 More]
 Current running · simulation only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE ROW SELECTED BESIDE MORE ACTIONS · 100x30 · mouse
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Queue · 120 shown / 120 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 10 / 120 ──────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│  #1   Failed   Recover a failed check                              ││Failure recovery · case 10  │
+│  #2   Pending  [Human] Approve the queue interaction               ││#10 · Pending · AI          │
+│  #3   Pending  Choose the export format                            ││                            │
+│  #4   Pending  Failure recovery · case 4                           ││Goal: Make the requested    │
+│  #5   Pending  Workspace cleanup · case 5                          ││change.                     │
+│  #6   Pending  Instance isolation · case 6                         ││                            │
+│  #7   Pending  Queue pagination · case 7                           ││Check: Automated checks     │
+│  #8   Pending  Keyboard navigation · case 8                        ││pass.                       │
+│  #9   Pending  Search matching · case 9                            ││                            │
+│› #10  Pending  Failure recovery · case 10                          ││Attempts: 0 · $0.00         │
+│  #11  Pending  Workspace cleanup · case 11                         ││                            │
+│  #12  Pending  Instance isolation · case 12                        ││Execution: economy / medium │
+│  #13  Pending  Queue pagination · case 13                          ││                            │
+│  #14  Pending  Keyboard navigation · case 14                       ││                            │
+│  #15  Pending  Search matching · case 15                           ││                            │
+│  #16  Pending  Failure recovery · case 16                          ││                            │
+│  #17  Pending  Workspace cleanup · case 17                         ││                            │
+│  #18  Pending  Instance isolation · case 18                        ││                            │
+│  #19  Pending  Queue pagination · case 19                          ││                            │
+│  #20  Pending  Keyboard navigation · case 20                       ││                            │
+│  #21  Pending  Search matching · case 21                           ││                            │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
+#10 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [a Add] #1 [r Retry] [F8 More]
+Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PENDING QUEUE · 120x30 · keyboard+mouse
  demo workspace : ✗ #1 Recover a failed check
@@ -327,29 +358,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 120 shown / 120 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
-╭ Queue · 2 / 120 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│  #1   Failed   Recover a failed check                              economy medium││Approve the queue interaction     │
-│› #2   Pending  [Human] Approve the queue interaction               economy medium││#2 · Pending · Human              │
-│  #3   Pending  Choose the export format                            economy medium││                                  │
-│  #4   Pending  Failure recovery · case 4                           economy medium││Goal: Inspect the queue and mark  │
-│  #5   Pending  Workspace cleanup · case 5                          economy medium││the result done.                  │
-│  #6   Pending  Instance isolation · case 6                         economy medium│╰──────────────────────────────────╯
-│  #7   Pending  Queue pagination · case 7                           economy medium│                  ╭ More actions ──╮
-│  #8   Pending  Keyboard navigation · case 8                        economy medium│                  │ Task #2        │
-│  #9   Pending  Search matching · case 9                            economy medium│                  │› c  Models     │
-│  #10  Pending  Failure recovery · case 10                          economy medium│                  │  b  Break down │
-│  #11  Pending  Workspace cleanup · case 11                         economy medium│                  │  R  Supersede  │
-│  #12  Pending  Instance isolation · case 12                        economy medium│                  │ Queue          │
-│  #13  Pending  Queue pagination · case 13                          economy medium│                  │  /  Search     │
-│  #14  Pending  Keyboard navigation · case 14                       economy medium│                  │  f  Filter     │
-│  #15  Pending  Search matching · case 15                           economy medium│                  │  o  Import     │
-│  #16  Pending  Failure recovery · case 16                          economy medium│                  │  E  Export     │
-│  #17  Pending  Workspace cleanup · case 17                         economy medium│                  │ ktask          │
-│  #18  Pending  Instance isolation · case 18                        economy medium│                  │  S  Stats      │
-│  #19  Pending  Queue pagination · case 19                          economy medium│                  │  l  Events     │
-│  #20  Pending  Keyboard navigation · case 20                       economy medium│                  │  ?  Help       │
-│  #21  Pending  Search matching · case 21                           economy medium│                  │  q  Quit       │
-╰──────────────────────────────────────────────────────────────────────────────────╯                  ╰────────────────╯
+╭ Queue · 2 / 120 · Model ───────────────────────────────────────────────────────────────────────────╮
+│  #1   Failed   Recover a failed check                                                economy medium│
+│› #2   Pending  [Human] Approve the queue interaction                                 economy medium│
+│  #3   Pending  Choose the export format                                              economy medium│
+│  #4   Pending  Failure recovery · case 4                                             economy medium│
+│  #5   Pending  Workspace cleanup · case 5                                            economy medium│
+│  #6   Pending  Instance isolation · case 6                                           economy medium│
+│  #7   Pending  Queue pagination · case 7                                             economy medium│╭ More actions ──╮
+│  #8   Pending  Keyboard navigation · case 8                                          economy medium││ Task #2        │
+│  #9   Pending  Search matching · case 9                                              economy medium││› c  Models     │
+│  #10  Pending  Failure recovery · case 10                                            economy medium││  b  Break down │
+│  #11  Pending  Workspace cleanup · case 11                                           economy medium││  R  Supersede  │
+│  #12  Pending  Instance isolation · case 12                                          economy medium││ Queue          │
+│  #13  Pending  Queue pagination · case 13                                            economy medium││  /  Search     │
+│  #14  Pending  Keyboard navigation · case 14                                         economy medium││  f  Filter     │
+│  #15  Pending  Search matching · case 15                                             economy medium││  o  Import     │
+│  #16  Pending  Failure recovery · case 16                                            economy medium││  E  Export     │
+│  #17  Pending  Workspace cleanup · case 17                                           economy medium││ ktask          │
+│  #18  Pending  Instance isolation · case 18                                          economy medium││  S  Stats      │
+│  #19  Pending  Queue pagination · case 19                                            economy medium││  l  Events     │
+│  #20  Pending  Keyboard navigation · case 20                                         economy medium││  ?  Help       │
+│  #21  Pending  Search matching · case 21                                             economy medium││  q  Quit       │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────╯╰────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #1 [r Retry] [i Insert] [F8 More]
 Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
@@ -420,29 +451,60 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
  Queue · 120 shown / 120 total · execution order
 [f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
-╭ Queue · 2 / 120 · Model ─────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│  #1   Running  Recover a failed check                              economy medium││Approve the queue interaction     │
-│› #2   Pending  [Human] Approve the queue interaction               economy medium││#2 · Pending · Human              │
-│  #3   Pending  Choose the export format                            economy medium││                                  │
-│  #4   Pending  Failure recovery · case 4                           economy medium││Goal: Inspect the queue and mark  │
-│  #5   Pending  Workspace cleanup · case 5                          economy medium││the result done.                  │
-│  #6   Pending  Instance isolation · case 6                         economy medium││                                  │
-│  #7   Pending  Queue pagination · case 7                           economy medium│╰──────────────────────────────────╯
-│  #8   Pending  Keyboard navigation · case 8                        economy medium│                  ╭ More actions ──╮
-│  #9   Pending  Search matching · case 9                            economy medium│                  │ Task #2        │
-│  #10  Pending  Failure recovery · case 10                          economy medium│                  │› b  Break down │
-│  #11  Pending  Workspace cleanup · case 11                         economy medium│                  │  R  Supersede  │
-│  #12  Pending  Instance isolation · case 12                        economy medium│                  │ Queue          │
-│  #13  Pending  Queue pagination · case 13                          economy medium│                  │  /  Search     │
-│  #14  Pending  Keyboard navigation · case 14                       economy medium│                  │  f  Filter     │
-│  #15  Pending  Search matching · case 15                           economy medium│                  │  o  Import     │
-│  #16  Pending  Failure recovery · case 16                          economy medium│                  │  E  Export     │
-│  #17  Pending  Workspace cleanup · case 17                         economy medium│                  │ ktask          │
-│  #18  Pending  Instance isolation · case 18                        economy medium│                  │  S  Stats      │
-│  #19  Pending  Queue pagination · case 19                          economy medium│                  │  l  Events     │
-│  #20  Pending  Keyboard navigation · case 20                       economy medium│                  │  ?  Help       │
-│  #21  Pending  Search matching · case 21                           economy medium│                  │  q  Quit       │
-╰──────────────────────────────────────────────────────────────────────────────────╯                  ╰────────────────╯
+╭ Queue · 2 / 120 · Model ───────────────────────────────────────────────────────────────────────────╮
+│  #1   Running  Recover a failed check                                                economy medium│
+│› #2   Pending  [Human] Approve the queue interaction                                 economy medium│
+│  #3   Pending  Choose the export format                                              economy medium│
+│  #4   Pending  Failure recovery · case 4                                             economy medium│
+│  #5   Pending  Workspace cleanup · case 5                                            economy medium│
+│  #6   Pending  Instance isolation · case 6                                           economy medium│
+│  #7   Pending  Queue pagination · case 7                                             economy medium│
+│  #8   Pending  Keyboard navigation · case 8                                          economy medium│╭ More actions ──╮
+│  #9   Pending  Search matching · case 9                                              economy medium││ Task #2        │
+│  #10  Pending  Failure recovery · case 10                                            economy medium││› b  Break down │
+│  #11  Pending  Workspace cleanup · case 11                                           economy medium││  R  Supersede  │
+│  #12  Pending  Instance isolation · case 12                                          economy medium││ Queue          │
+│  #13  Pending  Queue pagination · case 13                                            economy medium││  /  Search     │
+│  #14  Pending  Keyboard navigation · case 14                                         economy medium││  f  Filter     │
+│  #15  Pending  Search matching · case 15                                             economy medium││  o  Import     │
+│  #16  Pending  Failure recovery · case 16                                            economy medium││  E  Export     │
+│  #17  Pending  Workspace cleanup · case 17                                           economy medium││ ktask          │
+│  #18  Pending  Instance isolation · case 18                                          economy medium││  S  Stats      │
+│  #19  Pending  Queue pagination · case 19                                            economy medium││  l  Events     │
+│  #20  Pending  Keyboard navigation · case 20                                         economy medium││  ?  Help       │
+│  #21  Pending  Search matching · case 21                                             economy medium││  q  Quit       │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────╯╰────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [a Add] [i Insert] [F8 More]
 Current running · simulation only
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE ROW SELECTED BESIDE MORE ACTIONS · 120x30 · mouse
+ demo workspace : ✗ #1 Recover a failed check
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+ Queue · 120 shown / 120 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 10 / 120 · Model ────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
+│  #1   Failed   Recover a failed check                              economy medium││Failure recovery · case 10        │
+│  #2   Pending  [Human] Approve the queue interaction               economy medium││#10 · Pending · AI                │
+│  #3   Pending  Choose the export format                            economy medium││                                  │
+│  #4   Pending  Failure recovery · case 4                           economy medium││Goal: Make the requested change.  │
+│  #5   Pending  Workspace cleanup · case 5                          economy medium││                                  │
+│  #6   Pending  Instance isolation · case 6                         economy medium││Check: Automated checks pass.     │
+│  #7   Pending  Queue pagination · case 7                           economy medium││                                  │
+│  #8   Pending  Keyboard navigation · case 8                        economy medium││Attempts: 0 · $0.00               │
+│  #9   Pending  Search matching · case 9                            economy medium││                                  │
+│› #10  Pending  Failure recovery · case 10                          economy medium││Execution: economy / medium       │
+│  #11  Pending  Workspace cleanup · case 11                         economy medium││                                  │
+│  #12  Pending  Instance isolation · case 12                        economy medium││                                  │
+│  #13  Pending  Queue pagination · case 13                          economy medium││                                  │
+│  #14  Pending  Keyboard navigation · case 14                       economy medium││                                  │
+│  #15  Pending  Search matching · case 15                           economy medium││                                  │
+│  #16  Pending  Failure recovery · case 16                          economy medium││                                  │
+│  #17  Pending  Workspace cleanup · case 17                         economy medium││                                  │
+│  #18  Pending  Instance isolation · case 18                        economy medium││                                  │
+│  #19  Pending  Queue pagination · case 19                          economy medium││                                  │
+│  #20  Pending  Keyboard navigation · case 20                       economy medium││                                  │
+│  #21  Pending  Search matching · case 21                           economy medium││                                  │
+╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
+#10 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [a Add] #1 [r Retry] [i Insert] [F8 More]
+Configuration applied · session only
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

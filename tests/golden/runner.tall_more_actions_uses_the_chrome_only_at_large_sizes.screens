@@ -26,29 +26,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
  Queue · 2 shown / 2 total · execution order
 [f Filter: All] [/ Search: capacity] [Enter Details] [m Move]                 ╭ More actions ──────╮
-╭ Queue · 2 / 2 ─────────────────────────────────────────────────────╮        │ Task #2            │
-│  #1   Pending  Wait for shared capacity                            │        │› D    Mark done    │
-│› #2   Pending  Next capacity task                                  │        │  B    Stop after   │
-│                                                                    │        │  c    Models       │
-│                                                                    │        │  b    Break down   │
-│                                                                    │        │  R    Supersede    │
-│                                                                    │        │  d    Discussion   │
-│                                                                    │        │ Current #1         │
-│                                                                    │        │  r    Run          │
-│                                                                    │        │ Queue              │
-│                                                                    │        │  i    Insert       │
-│                                                                    │        │  /    Search       │
-│                                                                    │        │  f    Filter       │
-│                                                                    │        │  Del  Clear        │
-│                                                                    │        │  o    Import       │
-│                                                                    │        │  E    Export       │
-│                                                                    │        │  w    Review queue │
-│                                                                    │        │ ktask              │
-│                                                                    │        │  S    Stats        │
-│                                                                    │        │  l    Events       │
-│                                                                    │        │  ?    Help         │
-│                                                                    │        │  q    Quit         │
-╰────────────────────────────────────────────────────────────────────╯        ╰────────────────────╯
+╭ Queue · 2 / 2 · Model ─────────────────────────────────────────────────────╮│ Task #2            │
+│  #1   Pending  Wait for shared capacity                     codex/execution││› D    Mark done    │
+│› #2   Pending  Next capacity task                           codex/execution││  B    Stop after   │
+│                                                                            ││  c    Models       │
+│                                                                            ││  b    Break down   │
+│                                                                            ││  R    Supersede    │
+│                                                                            ││  d    Discussion   │
+│                                                                            ││ Current #1         │
+│                                                                            ││  r    Run          │
+│                                                                            ││ Queue              │
+│                                                                            ││  i    Insert       │
+│                                                                            ││  /    Search       │
+│                                                                            ││  f    Filter       │
+│                                                                            ││  Del  Clear        │
+│                                                                            ││  o    Import       │
+│                                                                            ││  E    Export       │
+│                                                                            ││  w    Review queue │
+│                                                                            ││ ktask              │
+│                                                                            ││  S    Stats        │
+│                                                                            ││  l    Events       │
+│                                                                            ││  ?    Help         │
+│                                                                            ││  q    Quit         │
+╰────────────────────────────────────────────────────────────────────────────╯╰────────────────────╯
 #2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] #1 [+ Raise and resume] [Copy] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
