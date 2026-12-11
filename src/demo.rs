@@ -225,18 +225,14 @@ impl DemoWorkspace {
         Ok(())
     }
 
-    fn approve_revision(
-        &mut self,
-        screen: &mut Screen,
-        id: usize,
-        number: usize,
-    ) -> Result<(), String> {
+    fn approve_revision(&mut self, screen: &mut Screen, id: usize) {
         let task = screen
             .queue
             .iter_mut()
             .find(|t| t.id == id)
-            .ok_or("Task no longer queued")?;
-        let revision = Self::decision_target(task, number)?;
+            .expect("enabled queue task");
+        let revision = task.draft_mut().expect("enabled draft");
+        let number = revision.number;
         revision.state = RevisionState::Ready;
         revision.actor = "Human: owner".into();
         let notice = format!("#{id} revision {number} approved by Human · ready for execution");
@@ -249,7 +245,6 @@ impl DemoWorkspace {
             self.start_current(screen, false);
             screen.message(notice);
         }
-        Ok(())
     }
 
     fn decision_target(
@@ -885,11 +880,8 @@ impl Backend for DemoWorkspace {
         match action {
             Action::Run => self.start_current(screen, true),
             Action::Approve => {
-                let task = screen.target(action).expect("enabled task");
-                let number = task.draft().expect("enabled draft").number;
-                if let Err(error) = self.approve_revision(screen, task.id, number) {
-                    screen.message(format!("Approval refused: {error}"));
-                }
+                let id = screen.target(action).expect("enabled task").id;
+                self.approve_revision(screen, id);
             }
             Action::SetStopAfter => {
                 let id = screen.selected_task().expect("enabled task").id;
@@ -1575,4 +1567,36 @@ fn import_settings(parts: &[&str], task: &mut Task) -> Result<(), String> {
         .map_or(Ok(0), |stage| stage.parse())
         .map_err(|_| "Invalid imported stage time limit")?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn reject_dialog_refuses_a_superseded_draft() {
+        let mut screen = Screen::new(crate::instance::Instance::Development, "demo");
+        let mut demo = DemoWorkspace::load(&mut screen, "Empty");
+        let mut task = Task::pending(1, "Review planned work");
+        let mut draft = task.definition().clone();
+        draft.state = RevisionState::Draft;
+        task.revise(draft.clone());
+        let mut stale = DemoWorkspace::reject_form(&task).unwrap();
+        stale.fields[0].value = "Keep the ready inputs".into();
+        task.revise(draft);
+        screen.queue.push(task);
+
+        assert_eq!(
+            demo.apply(&mut screen, &mut stale).unwrap_err(),
+            "Pending revision changed; cancel and reopen this form"
+        );
+        let task = &screen.queue[0];
+        assert_eq!(task.drafts().map(|r| r.number).collect::<Vec<_>>(), [3, 2]);
+
+        let mut fresh = DemoWorkspace::reject_form(task).unwrap();
+        fresh.fields[0].value = "Keep the ready inputs".into();
+        assert!(demo.apply(&mut screen, &mut fresh).unwrap());
+        assert_eq!(screen.queue[0].draft().unwrap().number, 2);
+        assert_eq!(screen.queue[0].ready().unwrap().number, 1);
+    }
 }

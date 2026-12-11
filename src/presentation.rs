@@ -267,16 +267,21 @@ impl Task {
     pub fn draft(&self) -> Option<&Revision> {
         self.drafts().next()
     }
+    pub(crate) fn draft_mut(&mut self) -> Option<&mut Revision> {
+        let is_draft = self.draft_filter();
+        self.revisions.iter_mut().rfind(|r| is_draft(r))
+    }
     pub(crate) fn approvable_draft(&self) -> Option<&Revision> {
         self.draft()
             .filter(|_| self.status().allows(TaskAction::Approve))
     }
     pub(crate) fn drafts(&self) -> impl Iterator<Item = &Revision> {
+        let is_draft = self.draft_filter();
+        self.revisions.iter().rev().filter(move |r| is_draft(r))
+    }
+    fn draft_filter(&self) -> impl Fn(&Revision) -> bool + use<> {
         let ready = self.ready().map_or(0, |r| r.number);
-        self.revisions
-            .iter()
-            .rev()
-            .filter(move |r| r.state == RevisionState::Draft && r.number > ready)
+        move |r| r.state == RevisionState::Draft && r.number > ready
     }
     pub fn definition(&self) -> &Revision {
         self.ready()
