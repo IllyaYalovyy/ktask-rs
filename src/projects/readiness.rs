@@ -136,6 +136,7 @@ impl Inspections {
                     .checked
                     .is_none_or(|checked| checked.elapsed() >= RECHECK_INTERVAL)
             {
+                entry.checking = true;
                 due.push((project.id, project.name.clone(), task.id));
             }
             entry.readiness.clone()
@@ -162,12 +163,6 @@ impl Inspections {
     fn schedule(&mut self, paths: &Paths, due: Vec<(i64, String, i64)>) {
         if due.is_empty() {
             return;
-        }
-        for (project, _, _) in &due {
-            self.entries
-                .get_mut(project)
-                .expect("due inspection")
-                .checking = true;
         }
         let paths = paths.clone();
         let cancelled = Arc::clone(&self.cancelled);
