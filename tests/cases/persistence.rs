@@ -8206,9 +8206,29 @@ fn more_actions_popup_keeps_context_and_dispatches_each_input_path() -> Result {
             let current = t.screen("Current overflow", |s| s.contains(MENU))?;
             assert!(current.contains("#2 Failed current"), "{current}");
             assert!(cols == 70 || support::more_position(&current).is_none());
+            let popup = support::dialog_text(&current, "More actions", None);
+            let groups = popup
+                .split_whitespace()
+                .filter(|word| *word != "›")
+                .collect::<Vec<_>>()
+                .join(" ");
+            let expected = if cols == 70 {
+                "Current #2 T Restart c Models e Edit d Discussion u Readiness O Ask ops Project a Add ktask S Stats ? Help q Quit"
+            } else {
+                "Current #2 e Edit d Discussion u Readiness O Ask ops ktask S Stats ? Help q Quit"
+            };
+            assert_eq!(groups, expected, "{current}");
             support::record("CURRENT MORE ACTIONS", mouse, &current);
             t.send("\x1b[19~")?;
             t.screen("F8 closes More", |s| !s.contains(MENU))?;
+            open_more(&mut t)?;
+            t.screen("Current More reopens", |s| s.contains(MENU))?;
+            control(&mut t, mouse, "d Discussion")?;
+            t.screen("More opens the current task's discussion", |s| {
+                s.contains("Task #2 · Discussion") && !s.contains(MENU)
+            })?;
+            t.send("\x1b")?;
+            t.screen("Discussion closes", |s| !s.contains("Task #2 · Discussion"))?;
 
             tab(&mut t, mouse, "2 Queue")?;
             t.screen("Queue opens", on_queue)?;

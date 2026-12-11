@@ -281,13 +281,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Draft                                                               │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
-│Why: Pending revision 1                                             │
-╰───────────────────────────────────────────────────╭ More actions ──╮
-╭ Activity ────────[l Events]╮╭ Task brief ─────────│ Current        │
-│• Task created              ││Goal: Persist a real │› v  Approve    │
-│                            ││Proof: Survives resta│  c  Models     │
-│                            ││Execution: unconfigur│  d  Discussion │
-│                            ││Review: claude/opus /│  u  Readiness  │
+│Why: Pending revision 1                            ╭ More actions ──╮
+╰───────────────────────────────────────────────────│ Current #1     │
+╭ Activity ────────[l Events]╮╭ Task brief ─────────│› v  Approve    │
+│• Task created              ││Goal: Persist a real │  c  Models     │
+│                            ││Proof: Survives resta│  d  Discussion │
+│                            ││Execution: unconfigur│  u  Readiness  │
+│                            ││Review: claude/opus /│ Project        │
 │                            ││Validation: claude/so│  a  Add        │
 │                            ││Remediation: claude/f│ ktask          │
 │                            ││                     │  S  Stats      │
@@ -327,13 +327,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Draft                                                               │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
-│Why: Pending revision 2 · Draft to approve                          │
-╰───────────────────────────────────────────────────╭ More actions ──╮
-╭ Activity ────────[l Events]╮╭ Task brief ─────────│ Current        │
-│• revision 2 saved          ││Goal: Persist a real │› v  Approve    │
-│• Task created              ││Proof: Survives resta│  c  Models     │
-│                            ││Execution: unconfigur│  d  Discussion │
-│                            ││Review: claude/opus /│  u  Readiness  │
+│Why: Pending revision 2 · Draft to approve         ╭ More actions ──╮
+╰───────────────────────────────────────────────────│ Current #1     │
+╭ Activity ────────[l Events]╮╭ Task brief ─────────│› v  Approve    │
+│• revision 2 saved          ││Goal: Persist a real │  c  Models     │
+│• Task created              ││Proof: Survives resta│  d  Discussion │
+│                            ││Execution: unconfigur│  u  Readiness  │
+│                            ││Review: claude/opus /│ Project        │
 │                            ││Validation: claude/so│  a  Add        │
 │                            ││Remediation: claude/f│ ktask          │
 │                            ││                     │  S  Stats      │
@@ -811,7 +811,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                           ╭ More actions ╮
-│                                                          ││                                           │ Current      │
+│                                                          ││                                           │ Current #1   │
 │                                                          ││                                           │› v  Approve  │
 │                                                          ││                                           │ ktask        │
 │                                                          ││                                           │  S  Stats    │
@@ -881,7 +881,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 │                                                          ││                                           ╭ More actions ╮
-│                                                          ││                                           │ Current      │
+│                                                          ││                                           │ Current #1   │
 │                                                          ││                                           │› v  Approve  │
 │                                                          ││                                           │ ktask        │
 │                                                          ││                                           │  S  Stats    │

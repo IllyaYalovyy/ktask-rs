@@ -630,6 +630,11 @@ fn current_more_actions(t: &mut Terminal, mouse: bool, started: &str) -> Result 
         !more.contains("Investigate") && !more.contains("f Fix"),
         "{more}"
     );
+    let popup = support::dialog_text(&more, "More actions", None);
+    assert!(
+        popup.starts_with("Current #2 ") && popup.contains("d  Discussion Project a  Add ktask"),
+        "{more}"
+    );
     crate::support::record("CURRENT MORE ACTIONS", mouse, &more);
     t.send("\x1b")?;
     t.screen("Current More actions closed", |s| {

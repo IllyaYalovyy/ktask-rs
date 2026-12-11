@@ -46,11 +46,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││Remediation: claude/fable / high                     │
 │                                                     ││                                                     │
 │                                                     ││                                                     │
-│                                                     ││                                                     │
 │                                                     ││                                    ╭ More actions ──╮
-│                                                     ││                                    │ Current        │
+│                                                     ││                                    │ Current #2     │
 │                                                     ││                                    │› b  Break down │
 │                                                     ││                                    │  d  Discussion │
+│                                                     ││                                    │ Project        │
 │                                                     ││                                    │  a  Add        │
 │                                                     ││                                    │ ktask          │
 │                                                     ││                                    │  S  Stats      │
@@ -399,14 +399,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow ──────────────────────────────────────────────────────────╮
 │Run blocked                                                         │
 │‖ Setup → ○ Baseline → ○ Implement → ○ Verify → ○ Review            │
-│→ ○ Validate → ○ Commit → ○ Push                                    │
-│Why: Missing check and role models                 ╭ More actions ──╮
-╰───────────────────────────────────────────────────│ Current        │
-╭ Activity ────────[l Events]╮╭ Task brief ─────────│› x  Cancel     │
-│• Task created              ││Goal: Show this proje│  R  Supersede  │
-│                            ││Proof: Listed on Proj│  c  Models     │
-│                            ││Execution: unconfigur│  b  Break down │
-│                            ││Review: claude/opus /│  d  Discussion │
+│→ ○ Validate → ○ Commit → ○ Push                   ╭ More actions ──╮
+│Why: Missing check and role models                 │ Current #2     │
+╰───────────────────────────────────────────────────│› x  Cancel     │
+╭ Activity ────────[l Events]╮╭ Task brief ─────────│  R  Supersede  │
+│• Task created              ││Goal: Show this proje│  c  Models     │
+│                            ││Proof: Listed on Proj│  b  Break down │
+│                            ││Execution: unconfigur│  d  Discussion │
+│                            ││Review: claude/opus /│ Project        │
 │                            ││Validation: claude/so│  a  Add        │
 │                            ││Remediation: claude/f│ ktask          │
 │                            ││                     │  S  Stats      │

@@ -3,16 +3,16 @@
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
 │Failed · <t> · attempt 1 of 3                                       │
-│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
-│→ ✗ Validate <t> → ○ Commit → ○ Push               ╭ More actions ──╮
-│Why: Failed check with review finding              │ Current        │
-╰───────────────────────────────────────────────────│› T  Restart    │
-╭ Activity ────────[l Events]╮╭ Task brief ─────────│  c  Models     │
-│• Current task attempt      ││Goal: Persist a real │  e  Edit       │
-│  recorded                  ││Proof: Survives resta│  d  Discussion │
-│• Task created              ││Execution: codex/fixt│  u  Readiness  │
-│                            ││Review: claude/opus /│  a  Add        │
-│                            ││Validation: claude/so│  O  Ask ops    │
+│✓ Setup <t> → – Baseline → ○ Implement → ○ Verify →╭ More actions ──╮
+│→ ✗ Validate <t> → ○ Commit → ○ Push               │ Current #2     │
+│Why: Failed check with review finding              │› T  Restart    │
+╰───────────────────────────────────────────────────│  c  Models     │
+╭ Activity ────────[l Events]╮╭ Task brief ─────────│  e  Edit       │
+│• Current task attempt      ││Goal: Persist a real │  d  Discussion │
+│  recorded                  ││Proof: Survives resta│  u  Readiness  │
+│• Task created              ││Execution: codex/fixt│  O  Ask ops    │
+│                            ││Review: claude/opus /│ Project        │
+│                            ││Validation: claude/so│  a  Add        │
 │                            ││Remediation: claude/f│ ktask          │
 │                            ││                     │  S  Stats      │
 │                            ││                     │  ?  Help       │
@@ -200,7 +200,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││Remediation: claude/fable / high                │
 │                                                ││                                                │
 │                                                ││                               ╭ More actions ──╮
-│                                                ││                               │ Current        │
+│                                                ││                               │ Current #2     │
 │                                                ││                               │› e  Edit       │
 │                                                ││                               │  d  Discussion │
 │                                                ││                               │  u  Readiness  │

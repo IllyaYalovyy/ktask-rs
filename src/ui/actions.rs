@@ -29,8 +29,9 @@ impl Control {
         }
     }
 
-    fn new_task(self, shown: &[usize]) -> Option<usize> {
-        self.task.filter(|id| !shown.contains(id))
+    fn bar_task(self, view: ScreenView, shown: &[usize]) -> Option<usize> {
+        self.task
+            .filter(|id| view != ScreenView::Current && !shown.contains(id))
     }
 }
 
@@ -171,8 +172,9 @@ fn available(app: &App) -> Vec<Control> {
         })
         .map(|(label, action)| {
             let task = match action {
-                Run | Pause | RaiseResume | Readiness | Output | Follow => app.current(),
+                Run | Pause | RaiseResume | Readiness | Output | Follow | AskOps => app.current(),
                 Reply => app.asking(),
+                FullText if app.view == ScreenView::Current => app.target(action),
                 Approve | Reject | MarkDone | SetStopAfter | CancelTask | Supersede | Models
                 | Edit | Move | Breakdown | Discussion | Inspect | InspectSection(_)
                 | CopyToQueue | Stop | Restart | Workflow => app.target(action),
@@ -181,9 +183,7 @@ fn available(app: &App) -> Vec<Control> {
             Control {
                 label,
                 action,
-                task: task
-                    .filter(|_| app.view != ScreenView::Current)
-                    .map(|t| t.id),
+                task: task.map(|t| t.id),
             }
         })
         .collect()
@@ -255,7 +255,7 @@ struct Bar {
     overflow: Vec<Control>,
 }
 
-fn fit(commands: &[Control], mut remaining: usize) -> Bar {
+fn fit(commands: &[Control], view: ScreenView, mut remaining: usize) -> Bar {
     // Reserve the Current output button before fitting the run controls in front of it.
     let mut output_width = commands
         .iter()
@@ -268,7 +268,7 @@ fn fit(commands: &[Control], mut remaining: usize) -> Bar {
         if control.action == Action::Output {
             output_width = 0;
         }
-        let task = control.new_task(&tasks);
+        let task = control.bar_task(view, &tasks);
         let cells = width(&control.drawn_label(task)) + 1;
         if cells <= remaining.saturating_sub(output_width) {
             visible.push(control);
@@ -290,10 +290,11 @@ fn bar(app: &App, columns: u16) -> Bar {
     let pinned_width: usize = pinned.iter().map(|c| width(&c.drawn_label(None)) + 1).sum();
     // Each control budgets its trailing space, so allow one extra cell for the last one.
     let remaining = (usize::from(columns) + 1).saturating_sub(pinned_width);
-    let mut partition = fit(&commands, remaining);
+    let mut partition = fit(&commands, app.view, remaining);
     if !partition.overflow.is_empty() {
         partition = fit(
             &commands,
+            app.view,
             remaining.saturating_sub(width(&MORE.drawn_label(None)) + 1),
         );
     }
@@ -324,7 +325,7 @@ pub fn draw_bar(frame: &mut Frame, app: &mut App, area: Rect) {
     let mut tasks = Vec::new();
     let mut x = area.x;
     for control in bar(app, area.width).visible {
-        let task = control.new_task(&tasks);
+        let task = control.bar_task(app.view, &tasks);
         tasks.extend(task);
         let label = control.drawn_label(task);
         let cells = width(&label) as u16;
@@ -403,10 +404,13 @@ impl MenuRow {
 
 fn menu_rows(app: &App, controls: &[Control]) -> Vec<MenuRow> {
     let selected = app.selected_task().map(|task| task.id);
+    let on_current = app.view == ScreenView::Current;
     let group = |control: &Control| match control.task {
-        Some(id) if Some(id) == selected => MenuGroup::Selected(id),
+        Some(id) if on_current && Some(id) == selected => MenuGroup::Current(id),
+        Some(id) if on_current || Some(id) == selected => MenuGroup::Selected(id),
         Some(id) => MenuGroup::Current(id),
         None => match control.action {
+            Action::Events if on_current => MenuGroup::Screen,
             Action::Stats | Action::Events | Action::Help | Action::Quit => MenuGroup::Ktask,
             _ => MenuGroup::Screen,
         },
@@ -418,6 +422,7 @@ fn menu_rows(app: &App, controls: &[Control]) -> Vec<MenuRow> {
         let heading = match group(&section[0]) {
             MenuGroup::Selected(id) => format!("Task #{id}"),
             MenuGroup::Current(id) => format!("Current #{id}"),
+            MenuGroup::Screen if on_current => "Project".into(),
             MenuGroup::Screen => app.view.label().into(),
             MenuGroup::Ktask => "ktask".into(),
         };
