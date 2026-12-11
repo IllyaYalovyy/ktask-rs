@@ -751,7 +751,7 @@ dependencies = [
 
 [[package]]
 name = "ktask-rs-mk3"
-version = "0.105.37"
+version = "0.105.38"
 dependencies = [
  "clap",
  "crossterm",
@@ -768,6 +768,7 @@ dependencies = [
  "signal-hook 0.4.5",
  "tempfile",
  "time",
+ "unicode-width",
  "vt100",
 ]
 

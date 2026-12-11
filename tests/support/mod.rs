@@ -20,6 +20,7 @@ use std::{
 
 use ktask_rs_mk3::scratch::Scratch;
 use portable_pty::{ChildKiller, CommandBuilder, MasterPty, PtySize, native_pty_system};
+use unicode_width::UnicodeWidthChar;
 
 pub type Result<T = ()> = std::result::Result<T, Box<dyn std::error::Error>>;
 /// How long a test waits for something it expects. A wait ends as soon as the condition
@@ -316,53 +317,108 @@ pub fn paused(screen: &str) -> bool {
     screen.contains(" : ‖ #") && screen.contains("[r Resume]")
 }
 
+fn terminal_width(text: &str) -> usize {
+    // vt100 advances by character widths and omits wide continuation cells from its text.
+    text.chars().map(|ch| ch.width().unwrap_or(1)).sum()
+}
+
 pub fn location(screen: &str, needle: &str) -> Result<(usize, usize)> {
     screen
         .lines()
         .enumerate()
         .find_map(|(row, line)| {
             line.find(needle)
-                .map(|byte| (line[..byte].chars().count(), row))
+                .map(|byte| (terminal_width(&line[..byte]), row))
         })
         .ok_or_else(|| format!("missing {needle:?} in screen:\n{screen}").into())
 }
 
-/// Join wrapped dialog rows without pulling in the screen behind the modal.
-pub fn dialog_text(screen: &str, title: &str, stop_at: Option<&str>) -> String {
-    let Ok((left, top)) = location(screen, &format!("╭ {title}")) else {
-        return String::new();
-    };
+fn after_border(line: &str, column: usize, border: char) -> Option<&str> {
+    line.match_indices(border).find_map(|(byte, symbol)| {
+        (terminal_width(&line[..byte]) == column).then_some(&line[byte + symbol.len()..])
+    })
+}
+
+pub(super) fn dialog_rows(
+    screen: &str,
+    (left, top): (usize, usize),
+) -> impl Iterator<Item = (usize, &str)> {
     screen
         .lines()
+        .enumerate()
         .skip(top + 1)
-        .map(|row| row.chars().skip(left))
-        .map_while(|mut row| {
-            (row.next() == Some('│'))
-                .then(|| row.take_while(|&cell| cell != '│').collect::<String>())
+        .map_while(move |(row, line)| {
+            let cells = after_border(line, left, '│')?;
+            Some((row, cells.split_once('│').map_or(cells, |(body, _)| body)))
         })
-        .take_while(|row| Some(row.trim()) != stop_at)
-        .filter_map(|row| {
-            let text = row.trim();
-            (!text.is_empty()).then(|| text.to_owned())
-        })
+}
+
+/// Join wrapped dialog rows without pulling in the screen behind the modal.
+pub fn dialog_text(screen: &str, title: &str, stop_at: Option<&str>) -> String {
+    let Ok(corner) = location(screen, &format!("╭ {title}")) else {
+        return String::new();
+    };
+    dialog_rows(screen, corner)
+        .map(|(_, row)| row.trim())
+        .take_while(|row| Some(*row) != stop_at)
+        .filter(|row| !row.is_empty())
         .collect::<Vec<_>>()
         .join(" ")
 }
 
+const MORE_ACTIONS: &str = "╭ More actions ";
+
 pub fn more_position(screen: &str) -> Option<(usize, usize, usize)> {
-    let (left, top) = location(screen, "╭ More actions ").ok()?;
+    let (left, top) = location(screen, MORE_ACTIONS).ok()?;
     let bottom = screen
         .lines()
         .skip(top + 1)
-        .map(|line| line.chars().skip(left).collect::<String>())
-        .find(|line| line.starts_with('╰'))?;
-    let (first, rest) = bottom.strip_prefix("╰ ")?.split_once('–')?;
+        .find_map(|line| after_border(line, left, '╰'))?;
+    let (first, rest) = bottom.strip_prefix(' ')?.split_once('–')?;
     let (last, rest) = rest.split_once(" of ")?;
     Some((
         first.parse().ok()?,
         last.parse().ok()?,
         rest.split_whitespace().next()?.parse().ok()?,
     ))
+}
+
+fn more_action_entries(
+    screen: &str,
+    corner: (usize, usize),
+) -> impl Iterator<Item = (usize, &str)> {
+    dialog_rows(screen, corner).filter_map(|(row, cells)| {
+        let entry = cells
+            .strip_prefix("  ")
+            .or_else(|| cells.strip_prefix("› "))?;
+        let (_, label) = entry.split_once("  ")?;
+        Some((row, label.trim()))
+    })
+}
+
+pub(super) fn unique_more_action(
+    screen: &str,
+    corner: (usize, usize),
+    name: &str,
+    mut found: Option<usize>,
+) -> Result<Option<usize>> {
+    let first = more_position(screen).map_or(1, |(first, _, _)| first);
+    for (offset, (_, label)) in more_action_entries(screen, corner).enumerate() {
+        if label == name {
+            let entry = first + offset;
+            // The same entry can appear on consecutive pages.
+            if let Some(previous) = found
+                && previous != entry
+            {
+                return Err(format!(
+                    "More actions label {name:?} is ambiguous (entries {previous} and {entry}):\n{screen}"
+                )
+                .into());
+            }
+            found = Some(entry);
+        }
+    }
+    Ok(found)
 }
 
 pub fn drag(t: &mut Terminal, from: (usize, usize), to: (usize, usize)) -> Result {
@@ -835,7 +891,7 @@ impl Terminal {
             .enumerate()
             .find_map(|(row, line)| {
                 line.find(label)
-                    .map(|byte| (row, line[..byte].chars().count()))
+                    .map(|byte| (row, terminal_width(&line[..byte])))
             })
             .ok_or_else(|| format!("click target {label:?} missing:\n{screen}"))?;
         self.send(&format!(
@@ -849,65 +905,82 @@ impl Terminal {
 
     /// Click a main-screen command, opening and scrolling More actions if needed.
     pub fn click_action(&mut self, label: &str) -> Result {
+        if label == "F8 More" {
+            return self.click(label);
+        }
         let button = format!("[{label}]");
-        let mut screen = self.current_screen();
-        let has_shortcut = label.split_once(' ').is_some_and(|(key, _)| {
-            (key.len() == 1
-                && (key.as_bytes()[0].is_ascii_alphabetic()
-                    || matches!(key, "/" | "?" | "+" | "!")))
-                || matches!(key, "Enter" | "Esc" | "End")
-        });
-        if has_shortcut && screen.contains("[F8 More]") {
-            if !screen.contains("╭ More actions ") {
-                if screen.contains(&button) {
-                    return self.click(label);
-                }
-                self.click("F8 More")?;
-                screen = self.screen("More actions opens", |s| s.contains("╭ More actions "))?;
-            }
-            let (col, top) = location(&screen, "╭ More actions ")?;
-            let (key, name) = label.split_once(' ').unwrap();
-            let key = match key {
-                "Enter" => "Space",
-                "Esc" if name == "Clear" => "Del",
-                "Esc" => "←",
-                _ => key,
-            };
-            loop {
-                let row = screen
-                    .lines()
-                    .enumerate()
-                    .skip(top + 1)
-                    .take_while(|(_, line)| line.chars().nth(col) == Some('│'))
-                    .find_map(|(row, line)| {
-                        let line = line.chars().skip(col + 3).collect::<String>();
-                        let (entry, _) = line.split_once('│')?;
-                        let (shortcut, text) = entry.trim().split_once(' ')?;
-                        (shortcut == key && text.trim() == name).then_some(row)
-                    });
-                if let Some(row) = row {
-                    return self.send(&format!(
-                        "\x1b[<0;{};{}M\x1b[<0;{};{}m",
-                        col + 2,
-                        row + 1,
-                        col + 2,
-                        row + 1
-                    ));
-                }
-                let position = more_position(&screen);
-                let Some((_, last, total)) = position else {
-                    return Err(format!("action {label:?} missing:\n{screen}").into());
-                };
-                if last == total {
-                    return Err(format!("action {label:?} missing:\n{screen}").into());
-                }
-                self.wheel(true, (col + 1) as u16, (top + 1) as u16)?;
-                screen = self.screen("More actions scrolls", |s| {
-                    more_position(s).is_some_and(|next| Some(next) != position)
-                })?;
-            }
+        let screen = self.current_screen();
+        let action_name = label
+            .split_once(' ')
+            .filter(|&(key, _)| {
+                (key.len() == 1
+                    && (key.as_bytes()[0].is_ascii_alphabetic()
+                        || matches!(key, "/" | "?" | "+" | "!")))
+                    || matches!(key, "Enter" | "Esc" | "End")
+            })
+            .map(|(_, name)| name);
+        if screen.contains(MORE_ACTIONS) {
+            return self.click_more_action(screen, action_name.unwrap_or(label));
+        }
+        if let Some(name) = action_name
+            && screen.contains("[F8 More]")
+            && !screen.contains(&button)
+        {
+            self.click("F8 More")?;
+            let menu = self.screen("More actions opens", |s| s.contains(MORE_ACTIONS))?;
+            return self.click_more_action(menu, name);
         }
         self.click(label)
+    }
+
+    fn click_more_action(&mut self, mut screen: String, name: &str) -> Result {
+        let corner = location(&screen, MORE_ACTIONS)?;
+        // Check the whole menu before dispatching, even if it was already scrolled open.
+        while more_position(&screen).is_some_and(|(first, _, _)| first > 1) {
+            screen = self.scroll_more_actions(&screen, corner, false)?;
+        }
+        let mut found = None;
+        loop {
+            found = unique_more_action(&screen, corner, name, found)?;
+            let Some((_, last, total)) = more_position(&screen) else {
+                break;
+            };
+            if last == total {
+                break;
+            }
+            screen = self.scroll_more_actions(&screen, corner, true)?;
+            if more_position(&screen).is_some_and(|(first, _, _)| first > last + 1) {
+                return Err(format!("scroll skipped entries in More actions:\n{screen}").into());
+            }
+        }
+        let entry =
+            found.ok_or_else(|| format!("action {name:?} missing from More actions:\n{screen}"))?;
+        while more_position(&screen).is_some_and(|(first, _, _)| first > entry) {
+            screen = self.scroll_more_actions(&screen, corner, false)?;
+        }
+        let first = more_position(&screen).map_or(1, |(first, _, _)| first);
+        let (row, _) = more_action_entries(&screen, corner)
+            .nth(entry - first)
+            .filter(|(_, label)| *label == name)
+            .ok_or_else(|| format!("action {name:?} missing from More actions:\n{screen}"))?;
+        let col = corner.0 + 2;
+        self.send(&format!(
+            "\x1b[<0;{col};{row}M\x1b[<0;{col};{row}m",
+            row = row + 1
+        ))
+    }
+
+    fn scroll_more_actions(
+        &mut self,
+        screen: &str,
+        (col, top): (usize, usize),
+        down: bool,
+    ) -> Result<String> {
+        let position = more_position(screen);
+        self.wheel(down, (col + 1) as u16, (top + 1) as u16)?;
+        self.screen("More actions scrolls", |s| {
+            more_position(s).is_some_and(|next| Some(next) != position)
+        })
     }
 
     /// Click the first `label` below the line holding `anchor`, such as one field's choice.
