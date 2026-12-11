@@ -20,19 +20,6 @@ pub(crate) enum Lookup {
 }
 
 impl Lookup {
-    fn read(&self, service: &Service, all: bool) -> crate::storage::Result<Value> {
-        match self {
-            Self::Search { query, limit } => Ok(json!({
-                "project": service.project_name,
-                "entries": service.search_knowledge(query, *limit, all)?,
-            })),
-            Self::Get { id } => Ok(json!(service.get_knowledge(id, all)?)),
-            Self::ProposeDiscussion { .. } => Err(crate::storage::Error::Conflict(
-                "A knowledge proposal is not a lookup".into(),
-            )),
-        }
-    }
-
     pub(crate) fn execute(
         &self,
         service: &mut Service,
@@ -42,6 +29,8 @@ impl Lookup {
     ) -> crate::storage::Result<Value> {
         service.require_knowledge_worker(task, attempt, token)?;
         match self {
+            Self::Search { query, limit } => search(service, query, *limit, false),
+            Self::Get { id } => Ok(json!(service.get_knowledge(id, false)?)),
             Self::ProposeDiscussion { advice, source } => {
                 let id = service.propose_worker_knowledge(
                     task,
@@ -52,9 +41,15 @@ impl Lookup {
                 )?;
                 Ok(json!({"id":id, "scope":"project"}))
             }
-            Self::Search { .. } | Self::Get { .. } => self.read(service, false),
         }
     }
+}
+
+fn search(service: &Service, query: &str, limit: u32, all: bool) -> crate::storage::Result<Value> {
+    Ok(json!({
+        "project": service.project_name,
+        "entries": service.search_knowledge(query, limit, all)?,
+    }))
 }
 
 pub(super) fn worker_lookup(action: &KnowledgeAction) -> Option<Lookup> {
@@ -140,13 +135,7 @@ fn reply(data: Value) -> Result<Reply> {
 pub(super) fn command(service: &mut Service, action: &KnowledgeAction) -> Result<Reply> {
     use KnowledgeAction::*;
     match action {
-        Search { query, limit, all } => lookup_reply(
-            Lookup::Search {
-                query: query.clone(),
-                limit: *limit,
-            }
-            .read(service, *all)?,
-        ),
+        Search { query, limit, all } => lookup_reply(search(service, query, *limit, *all)?),
         Get { id, all } => {
             let mut diagnostic = None;
             let detail = service.get_knowledge_reporting(id, *all, |message| {
