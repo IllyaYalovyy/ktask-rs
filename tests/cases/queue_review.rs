@@ -373,6 +373,26 @@ fn queue_review_cli_rolls_back_all_preparation_on_an_invalid_revision() -> Resul
     f.no_scratch()
 }
 
+#[test]
+fn show_refuses_an_unknown_stored_queue_review_decision() -> Result {
+    let f = setup()?;
+    add_draft(
+        &f,
+        "Review stored outcomes",
+        "Read a saved planner decision",
+    )?;
+    database(&f)?.execute_batch(
+        "PRAGMA ignore_check_constraints=ON;
+         INSERT INTO draft_preparations(task_id,revision,decision,reason,planner)
+         VALUES (1,1,'unknown','fixture outcome','fixture planner');",
+    )?;
+
+    let refused = f.process().args(["--json", "show", "1"]).output()?;
+    assert_eq!(refused.status.code(), Some(4), "{refused:?}");
+    assert!(String::from_utf8_lossy(&refused.stderr).contains("Unknown stored review outcome"));
+    f.no_scratch()
+}
+
 fn assert_draft_review_input(f: &Fixture) -> Result {
     let (_, input) = snapshot_prompt(f)?;
     assert_eq!(
@@ -446,6 +466,14 @@ fn queue_review_cli_leaves_revisions_to_an_owner_who_reserved_approval() -> Resu
     assert_eq!(review["reviewed_queue"][2]["pending_revision"], 2);
     assert_draft_review_input(&f)?;
 
+    let stored = database(&f)?
+        .prepare(
+            "SELECT decision FROM draft_preparations WHERE task_id IN (2,4,5) ORDER BY task_id",
+        )?
+        .query_map([], |row| row.get::<_, String>(0))?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+    assert_eq!(stored, ["merge", "revise", "propose_rejection"]);
+
     let after = f.ok(&["list", "--scope", "queue"])?;
     let tasks = after["tasks"].as_array().expect("queue list");
     assert_eq!(
@@ -463,11 +491,15 @@ fn queue_review_cli_leaves_revisions_to_an_owner_who_reserved_approval() -> Resu
     let on_ready = f.ok(&["show", "3"])?;
     assert_eq!(on_ready["revisions"][0], ready, "approved definition");
     assert_eq!(on_ready["pending_revision"], 3);
+    let merged = f.ok(&["show", "2"])?;
+    assert_eq!(merged["revisions"][0]["preparation"]["decision"], "merge");
+    assert_eq!(merged["revisions"][0]["preparation"]["merge_task_id"], 1);
+    let rejection = f.ok(&["show", "5"])?;
+    assert_eq!(rejection["state"], "needs_approval");
     assert_eq!(
-        f.ok(&["show", "2"])?["revisions"][0]["preparation"]["merge_task_id"],
-        1
+        rejection["revisions"][0]["preparation"]["decision"],
+        "propose_rejection"
     );
-    assert_eq!(f.ok(&["show", "5"])?["state"], "needs_approval");
 
     assert_prepared_draft_is_editable_after_review_retry(&f, &before, &after, &review)?;
     f.ok(&["project-delete", "1", "--confirm", "project"])?;
@@ -494,6 +526,7 @@ fn assert_prepared_draft_is_editable_after_review_retry(
     assert_eq!(revised["state"], "needs_approval");
     assert_eq!(revised["revisions"][0]["lifecycle"], "retired");
     assert_eq!(revised["revisions"][1]["lifecycle"], "draft");
+    assert_eq!(revised["revisions"][1]["preparation"]["decision"], "revise");
     assert_eq!(
         revised["revisions"][1]["actor"],
         "ai: queue planner codex/queue-planner"

@@ -211,23 +211,10 @@ pub(crate) enum Decision {
 }
 
 impl Decision {
-    const ALL: [Self; 6] = [
-        Self::Approve,
-        Self::Keep,
-        Self::Revise,
-        Self::Return,
-        Self::Merge,
-        Self::ProposeRejection,
-    ];
-
-    fn as_str(self) -> &'static str {
-        match self {
-            Self::Approve => "approve",
-            Self::Keep => "keep",
-            Self::Revise => "revise",
-            Self::Return => "return",
-            Self::Merge => "merge",
-            Self::ProposeRejection => "propose_rejection",
+    fn name(self) -> String {
+        match serde_json::to_value(self) {
+            Ok(serde_json::Value::String(name)) => name,
+            _ => unreachable!("queue review decisions serialize as strings"),
         }
     }
 
@@ -296,10 +283,8 @@ impl Outcome {
         })
         .optional()?
         .map(|(decision, reason, merge_task_id, planner)| {
-            let decision = Decision::ALL
-                .into_iter()
-                .find(|known| known.as_str() == decision)
-                .ok_or_else(|| Error::Conflict("Unknown stored review outcome".into()))?;
+            let decision = serde_json::from_value(serde_json::Value::String(decision))
+                .map_err(|_| Error::Conflict("Unknown stored review outcome".into()))?;
             Ok(Self {
                 decision,
                 reason,
@@ -683,7 +668,7 @@ impl Snapshot {
                 task.outcomes.contains(&decision),
                 &format!(
                     "Queue review cannot {} task #{} in its state",
-                    decision.as_str(),
+                    decision.name(),
                     task.id
                 ),
             )?;
@@ -926,7 +911,7 @@ fn record(
         params![
             task.id,
             revision,
-            outcome.decision.as_str(),
+            outcome.decision.name(),
             outcome.reason,
             outcome.merge_task_id,
             outcome.planner,
