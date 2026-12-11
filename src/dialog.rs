@@ -114,6 +114,7 @@ pub enum DialogKind {
     /// The stored text behind ops summaries.
     FullText,
     Readiness,
+    ProjectKnowledge,
     /// Add the folder the TUI started in as a project, under the name entered.
     RegisterProject,
     /// Point the project selected on the Projects screen at another folder.
@@ -768,6 +769,7 @@ impl Dialog {
         matches!(
             self.kind,
             DialogKind::Readiness
+                | DialogKind::ProjectKnowledge
                 | DialogKind::QueueReviewPending
                 | DialogKind::QueueReview { .. }
                 | DialogKind::BreakdownPending

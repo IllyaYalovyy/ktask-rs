@@ -1263,20 +1263,29 @@ impl Service {
         )?;
         require(query.chars().count() <= 240, "Search query is too long")?;
         let words: Vec<_> = sharing::words(query).take(16).collect();
-        let tx = self.db.connection().unchecked_transaction()?;
-        let mut checks = SourceChecks::default();
-        let results = search(
-            &tx,
+        search(
+            self.db.connection(),
             self.project_id,
             &words,
             limit as usize,
             all,
             true,
-            &mut checks,
+        )
+    }
+
+    pub(crate) fn project_knowledge_cards(&self) -> Result<(Vec<Summary>, bool)> {
+        let limit = MAX_SEARCH as usize;
+        let mut cards = search(
+            self.db.connection(),
+            self.project_id,
+            &[],
+            limit + 1,
+            true,
+            false,
         )?;
-        tx.commit()?;
-        checks.persist(self.db.connection(), log_source_check_error);
-        Ok(results)
+        let has_more = cards.len() > limit;
+        cards.truncate(limit);
+        Ok((cards, has_more))
     }
 }
 
@@ -1303,27 +1312,30 @@ fn search(
     limit: usize,
     all: bool,
     include_shared: bool,
-    checks: &mut SourceChecks,
 ) -> Result<Vec<Summary>> {
     use std::cmp::Reverse;
-    let mut stmt = db.prepare(&format!(
-        "SELECT {ENTRY_COLUMNS} FROM knowledge_entries
-         WHERE project_id=?1 AND (?2 OR status='active')"
-    ))?;
+    let tx = db.unchecked_transaction()?;
+    let mut checks = SourceChecks::default();
     let mut ranked = Vec::new();
-    for row in stmt.query_map(params![project, all], Entry::read)? {
-        let entry = row?;
-        let score = relevance(&entry.advice, words);
-        if words.is_empty() || score > 0 {
-            ranked.push((score, entry, project));
+    {
+        let mut stmt = tx.prepare(&format!(
+            "SELECT {ENTRY_COLUMNS} FROM knowledge_entries
+             WHERE project_id=?1 AND (?2 OR status='active')"
+        ))?;
+        for row in stmt.query_map(params![project, all], Entry::read)? {
+            let entry = row?;
+            let score = relevance(&entry.advice, words);
+            if words.is_empty() || score > 0 {
+                ranked.push((score, entry, project));
+            }
         }
     }
     if include_shared {
-        for (origin, id) in sharing::visible_keys(db, project, false)? {
-            if all && entry(db, project, &id)?.is_some() {
+        for (origin, id) in sharing::visible_keys(&tx, project, false)? {
+            if all && entry(&tx, project, &id)?.is_some() {
                 continue;
             }
-            let entry = required_entry(db, origin, &id)?;
+            let entry = required_entry(&tx, origin, &id)?;
             let score = relevance(&entry.advice, words);
             if words.is_empty() || score > 0 {
                 ranked.push((score, entry, origin));
@@ -1349,15 +1361,15 @@ fn search(
     let mut matches = Vec::new();
     for (_, entry, origin) in ranked {
         let verified = if origin == project {
-            let catalog = catalog(db, project)?.ok_or(rusqlite::Error::InvalidQuery)?;
+            let catalog = catalog(&tx, project)?.ok_or(rusqlite::Error::InvalidQuery)?;
             let verified = verification(
-                &observations(db, &catalog, &entry.id, false)?,
+                &observations(&tx, &catalog, &entry.id, false)?,
                 entry.status == Status::Active,
             );
             checks.record(&catalog, &entry, verified);
             verified
         } else {
-            if !sharing::eligible(db, project, origin, &entry, checks)? {
+            if !sharing::eligible(&tx, project, origin, &entry, &mut checks)? {
                 continue;
             }
             Verification::Verified
@@ -1366,13 +1378,15 @@ fn search(
             continue;
         }
         if all || entry.visible_by_default(verified) {
-            let target = sharing::active_target(db, origin, &entry)?;
+            let target = sharing::active_target(&tx, origin, &entry)?;
             matches.push(entry.summary(verified, target));
             if matches.len() == limit {
                 break;
             }
         }
     }
+    tx.commit()?;
+    checks.persist(db, log_source_check_error);
     Ok(matches)
 }
 

@@ -163,6 +163,7 @@ pub enum Action {
     BuildCache,
     /// Open the project selected on the Projects screen.
     OpenProject,
+    ProjectKnowledge,
     /// Offer to add the folder the TUI started in as a project.
     RegisterProject,
     /// Offer to point the selected project at another folder.
@@ -945,6 +946,7 @@ impl App {
             },
             View::Projects => match code {
                 KeyCode::Enter => Some(Action::OpenProject),
+                KeyCode::Char('K') => Some(Action::ProjectKnowledge),
                 KeyCode::Char('n') => Some(Action::RegisterProject),
                 KeyCode::Char('m') => Some(Action::MoveProject),
                 KeyCode::Char('D') => Some(Action::DeleteProject),

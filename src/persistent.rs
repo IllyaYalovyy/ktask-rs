@@ -1328,6 +1328,7 @@ impl StoredWorkspace {
             | DialogKind::Help
             | DialogKind::Events
             | DialogKind::FullText
+            | DialogKind::ProjectKnowledge
             | DialogKind::OpsRequest
             // The application applies these: they act on projects, not on this one's tasks.
             | DialogKind::RegisterProject

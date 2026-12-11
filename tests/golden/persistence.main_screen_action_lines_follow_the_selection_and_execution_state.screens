@@ -317,7 +317,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        ││History: 1 finished       │
 │                                        ││                          │
 ╰────────────────────────────────────────╯╰──────────────────────────╯
-[Enter Open] [m Move] [? Help] [q Quit] [S Stats]
+[Enter Open] [m Move] [? Help] [q Quit] [S Stats] [K Knowledge]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT RUNNING · 100x30 · keyboard+mouse
@@ -720,6 +720,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                      │
 │                                                          ││                                      │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────╯
-[Enter Open] [m Move] [? Help] [q Quit] [S Stats]
+[Enter Open] [m Move] [? Help] [q Quit] [S Stats] [K Knowledge]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -61,6 +61,91 @@ pub(super) fn save(f: &Fixture, root: &Path, id: &str, options: &[&str]) -> Resu
     f.ok_in(root, &args)
 }
 
+fn insert_catalog_entry(db: &Database, number: u32) -> Result {
+    // Fixed IDs and timestamps make the ranked cards identical in every recorded screen.
+    db.connection().execute(
+        "INSERT INTO knowledge_entries (
+             project_id,id,origin_id,origin,origin_project,author_kind,author,kind,topic,title,
+             applicability,version_scope,environment_scope,guidance,reusable_because,
+             status,created_at_ms,reason
+         )
+         SELECT c.project_id,?1,?1,c.origin,p.name,'human','owner','fix',?2,?3,
+                'Catalog fixture','','','Use atomic rename','Repeatable recovery',
+                'proposed',?4,'Awaiting project admission'
+         FROM knowledge_catalogs c JOIN projects p ON p.id=c.project_id",
+        rusqlite::params![
+            format!("a{number:031x}"),
+            format!("fixture-{number}"),
+            format!("Catalog entry {number:02}"),
+            number
+        ],
+    )?;
+    Ok(())
+}
+
+#[test]
+fn project_catalog_shows_overflow_only_after_twenty_entries() -> Result {
+    for (cols, rows) in [(110, 30), (70, 22)] {
+        for mouse in [false, true] {
+            let f = Fixture::new()?;
+            let db = f.db()?;
+            db.connection().execute(
+                "INSERT INTO knowledge_catalogs (project_id,interval_ms,due_at_ms)
+                 SELECT id,0,0 FROM projects",
+                [],
+            )?;
+            for number in 1..20 {
+                insert_catalog_entry(&db, number)?;
+            }
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            t.screen("starts on Current", |s| s.contains("0 Projects"))?;
+            if mouse {
+                t.click("0 Projects")?;
+            } else {
+                t.send("0")?;
+            }
+            t.screen("Projects presents actions", |s| s.contains("[Enter Open]"))?;
+
+            for (count, last) in [(20, "Catalog entry 01"), (21, "Catalog entry 02")] {
+                insert_catalog_entry(&db, count)?;
+                if mouse {
+                    t.click_action("K Knowledge")?;
+                } else {
+                    t.send("K")?;
+                }
+                let top = t.screen("catalog lists newest entry first", |s| {
+                    s.contains("Project knowledge") && s.contains(&format!("Catalog entry {count}"))
+                })?;
+                assert_eq!(top.contains("Showing 20 entries."), count == 21, "{top}");
+                support::record(&format!("CATALOG WITH {count} ENTRIES"), mouse, &top);
+
+                if mouse {
+                    for _ in 0..20 {
+                        t.wheel(true, cols / 2, rows / 2)?;
+                    }
+                } else {
+                    t.send("\x1b[F")?;
+                }
+                let bottom = t.screen("catalog reaches the final card", |s| s.contains(last))?;
+                assert_eq!(bottom.contains("Catalog entry 01"), count == 20, "{bottom}");
+                support::record(&format!("LAST CARD WITH {count} ENTRIES"), mouse, &bottom);
+
+                if mouse {
+                    t.click("Close")?;
+                } else {
+                    t.send("\x1b")?;
+                }
+                t.screen("catalog closes to Projects", |s| {
+                    s.contains("[Enter Open]") && !s.contains("Project knowledge")
+                })?;
+            }
+            t.send("q")?;
+            t.finish()?;
+        }
+    }
+    Ok(())
+}
+
 #[test]
 fn cli_knowledge_get_keeps_json_when_recording_a_source_change_fails() -> Result {
     let f = Fixture::new()?;

@@ -230,6 +230,42 @@ impl Hub {
         stored_workspace(instance, service)
     }
 
+    fn knowledge_dialog(&self) -> Result<Dialog, String> {
+        let row = self.selected_row().ok_or("No project selected")?;
+        let source = self.source.as_ref().ok_or("No stored projects")?;
+        let db = Database::open(&source.paths).map_err(|error| error.to_string())?;
+        let service = Service::for_inspection(db, row.project.id, row.project.name.clone());
+        let (cards, has_more) = service
+            .project_knowledge_cards()
+            .map_err(|error| error.to_string())?;
+        let body = if cards.is_empty() {
+            "No entries in this project.".into()
+        } else {
+            cards
+                .iter()
+                .map(|entry| {
+                    format!(
+                        "{} · {} · {}\n{}",
+                        entry.title,
+                        entry.status,
+                        entry.scope.label(),
+                        entry.id
+                    )
+                })
+                .collect::<Vec<_>>()
+                .join("\n\n")
+        };
+        let title = format!("Project knowledge · {}", row.project.name);
+        let mut dialog = Dialog::new(DialogKind::ProjectKnowledge, &title, &body, vec![]);
+        if has_more {
+            dialog.pinned = format!(
+                "Showing {} entries. Find others with ktask knowledge search QUERY --all.",
+                cards.len()
+            );
+        }
+        Ok(dialog)
+    }
+
     /// The project a Move or Delete form applies to, once nothing of it is on screen or
     /// still finishing in a parked workspace.
     fn managed(&self) -> Result<(i64, Database, &Paths), String> {
@@ -494,5 +530,12 @@ impl App {
             controls.push(("n Add this folder", Action::RegisterProject));
         }
         controls
+    }
+
+    pub(crate) fn show_project_knowledge(&mut self) {
+        match self.hub.knowledge_dialog() {
+            Ok(dialog) => self.dialog = Some(dialog),
+            Err(error) => self.message(error),
+        }
     }
 }

@@ -208,9 +208,10 @@ impl App {
             | Action::StatsScope(_)
             | Action::StatsRefresh
             | Action::StatsRow(_) => self.view == View::Stats,
-            Action::OpenProject | Action::MoveProject | Action::DeleteProject => {
-                self.view == View::Projects && self.hub.selected.is_some()
-            }
+            Action::OpenProject
+            | Action::ProjectKnowledge
+            | Action::MoveProject
+            | Action::DeleteProject => self.view == View::Projects && self.hub.selected.is_some(),
             Action::OpenProjectRow(id) => {
                 self.view == View::Projects && self.hub.rows.iter().any(|row| row.project.id == id)
             }
@@ -455,6 +456,7 @@ impl App {
             }
             Action::BrowseProjects(key) => self.navigate_projects(key),
             Action::OpenProject => self.open_project(),
+            Action::ProjectKnowledge => self.show_project_knowledge(),
             Action::RegisterProject => self.register_form(),
             Action::MoveProject => self.move_form(),
             Action::DeleteProject => self.delete_form(),
