@@ -325,15 +325,20 @@ impl Report {
         check: &str,
         shown: &'a str,
     ) -> impl Iterator<Item = String> + 'a {
-        let check_message = shown
-            .strip_prefix("Check ")
-            .and_then(|message| message.strip_prefix(check));
-        let mut shown = check_message.unwrap_or(shown).lines();
-        let headline = shown.next();
-        let error_shown = check_message.is_some()
-            && self.errors.first().is_some_and(|error| {
-                headline.and_then(|line| line.strip_prefix(": ")) == Some(error.as_str())
-            });
+        // A configured check name can itself span lines. Find the headline's end after it.
+        let mut offset = 0;
+        if check.contains('\n') {
+            let prefix = format!("Check {check}");
+            if shown.starts_with(&prefix) {
+                offset = prefix.len();
+            }
+        }
+        let mut shown_lines = shown[offset..].lines();
+        let headline = shown_lines.next().map(|line| &shown[..offset + line.len()]);
+        let error_shown = self
+            .errors
+            .first()
+            .is_some_and(|error| headline == Some(format!("Check {check}: {error}").as_str()));
         self.errors
             .iter()
             .skip(usize::from(error_shown))
@@ -357,7 +362,7 @@ impl Report {
                         .map(|reference| format!("Evidence: {}", reference.escape_debug())),
                 )
             }))
-            .skip_while(move |detail| shown.next() == Some(detail.as_str()))
+            .skip_while(move |detail| shown_lines.next() == Some(detail.as_str()))
     }
 }
 
@@ -367,6 +372,45 @@ mod tests {
 
     const SUITE: &str = r#"KTASK_CHECK_RESULT {"version":1,"check":"verify","name":"unit","status":"passed","passed":5,"failed":0,"skipped":1,"evidence":"transcript"}"#;
     const END: &str = r#"KTASK_CHECK_RESULT {"version":1,"check":"verify","suites":["unit"]}"#;
+
+    #[test]
+    fn details_skip_the_error_in_the_check_headline_and_any_shown_details() {
+        let report = Report::parse("verify", true, SUITE, "");
+        let shown = "Check verify: Missing check completion record\nSuite unit · passed";
+        assert_eq!(
+            report.details_after("verify", shown).collect::<Vec<_>>(),
+            ["Evidence: transcript"]
+        );
+    }
+
+    #[test]
+    fn details_keep_the_error_if_an_unrelated_headline_displays_the_same_text() {
+        let report = Report::parse("verify", true, SUITE, "");
+        let shown = "Missing check completion record";
+        assert_eq!(
+            report.details_after("verify", shown).collect::<Vec<_>>(),
+            [
+                "Missing check completion record",
+                "Suite unit · passed",
+                "Evidence: transcript",
+            ]
+        );
+    }
+
+    #[test]
+    fn details_skip_shown_suite_lines_even_without_errors() {
+        let report = Report::parse("verify", true, &format!("{SUITE}\n{END}"), "");
+        let shown = "Check verify failed (exit 1)\nSuite unit · passed\nEvidence: transcript";
+        assert_eq!(report.details_after("verify", shown).next(), None);
+    }
+
+    #[test]
+    fn details_recognize_a_headline_with_a_multiline_check_name() {
+        let check = "verify\nproject";
+        let report = Report::parse(check, true, "", "");
+        let shown = "Check verify\nproject: Required version 1 check report is missing";
+        assert_eq!(report.details_after(check, shown).next(), None);
+    }
 
     #[test]
     fn versioned_completion_guards_coverage_and_check_identity() {
