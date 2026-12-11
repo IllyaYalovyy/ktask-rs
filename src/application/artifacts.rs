@@ -21,7 +21,10 @@ use std::{
 };
 
 use super::resource_breach::effective_limit;
-use crate::resource::{Breach, Limit};
+use crate::{
+    evidence_path::EvidencePath,
+    resource::{Breach, Limit},
+};
 
 #[path = "artifact_compaction.rs"]
 mod compaction;
@@ -241,7 +244,7 @@ fn artifact_target(
     relative: &str,
     create_parent: bool,
 ) -> Result<Option<ArtifactTarget>> {
-    let path = super::evidence_path::EvidencePath::parse(relative)
+    let path = EvidencePath::parse(relative)
         .ok_or_else(|| Error::Conflict("Unsafe artifact destination".into()))?;
     let mut parent = root.try_clone()?;
     let flags = OFlag::O_RDONLY | OFlag::O_DIRECTORY | OFlag::O_NOFOLLOW | OFlag::O_CLOEXEC;
@@ -316,7 +319,7 @@ fn generated_target(
     attempt: i64,
     relative: &str,
 ) -> Result<Option<ArtifactTarget>> {
-    if !super::evidence_path::EvidencePath::parse(relative)
+    if !EvidencePath::parse(relative)
         .is_some_and(|path| path.attempt == attempt && path.generated())
     {
         return Ok(None);

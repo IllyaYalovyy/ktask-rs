@@ -3,7 +3,7 @@ use super::database::vacuum_note;
 use super::measure::Allocation;
 use super::policy::{Reserve, instance_limits, policy};
 use super::*;
-use crate::application::evidence_path::EvidencePath;
+use crate::evidence_path::EvidencePath;
 use rusqlite::Connection;
 use std::{
     collections::{BTreeMap, BTreeSet},

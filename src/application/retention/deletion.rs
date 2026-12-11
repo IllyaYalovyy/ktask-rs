@@ -7,7 +7,7 @@ use super::candidates::{OUTPUT_BYTES, PreviewMode, preview};
 use super::database::{sync_wal, unsynced, vacuum_free_pages};
 use super::measure::Allocation;
 use super::*;
-use crate::application::evidence_path::EvidencePath;
+use crate::evidence_path::EvidencePath;
 use nix::{
     errno::Errno,
     fcntl::{OFlag, openat},

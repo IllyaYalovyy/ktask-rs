@@ -6,7 +6,7 @@ use super::candidates::protected;
 use super::database::unsynced;
 use super::policy::policy;
 use super::*;
-use crate::application::evidence_path::EvidencePath;
+use crate::evidence_path::EvidencePath;
 use nix::{
     errno::Errno,
     fcntl::{OFlag, openat},

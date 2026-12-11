@@ -13,6 +13,7 @@ use crate::{
         repeat_checks::{RecordedRepeatCheck, RepeatCheck},
         require,
     },
+    evidence_path::check_transcript_path,
     storage::{Error, Result},
 };
 use std::{
@@ -234,7 +235,7 @@ fn recorded_repeat(
             ),
         });
     }
-    let relative = format!("evidence/attempt-{}/step-{}.log", run.attempt, record.step);
+    let relative = check_transcript_path(run.attempt, record.step);
     let log = if let Some(path) = service
         .retained_check_transcript(run.attempt, &ctx.paths.state, &relative)?
         .filter(|path| path.is_file())
@@ -503,7 +504,7 @@ fn run_one(
         Some(check.timeout_ms),
         None,
     );
-    let relative = format!("evidence/attempt-{}/step-{}.log", run.attempt, step.id);
+    let relative = check_transcript_path(run.attempt, step.id);
     if matches!(finish, Ok(Finish::Stopped(Outcome::CheckTimedOut))) {
         let end = service.output_cursor(run)?;
         let report = format!(
@@ -956,6 +957,7 @@ mod tests {
     use super::*;
     use crate::{
         application::{CheckCounts, Definition, Kind, ModelConfig, VersionedTask},
+        evidence_path::EvidencePath,
         instance::Paths,
         scratch::Scratch,
         storage::{Database, OutputReference},
@@ -995,12 +997,7 @@ mod tests {
             })
         }
 
-        fn record(
-            &mut self,
-            code: i32,
-            chunks: &[&str],
-            known_size: bool,
-        ) -> Result<(Run, i64, String)> {
+        fn begin_run(&mut self) -> Result<Run> {
             let definition = Definition {
                 title: "Retain the check".into(),
                 goal: "Finish the check".into(),
@@ -1023,12 +1020,22 @@ mod tests {
             let service = &mut self.service;
             let id = service.create(&[definition], None, true)?[0];
             let version = service.current_task()?.unwrap().version;
-            let run = service.begin_run(
+            service.begin_run(
                 VersionedTask { id, version },
                 &format!("check-{id}"),
                 "base",
                 false,
-            )?;
+            )
+        }
+
+        fn record(
+            &mut self,
+            code: i32,
+            chunks: &[&str],
+            known_size: bool,
+        ) -> Result<(Run, i64, String)> {
+            let run = self.begin_run()?;
+            let service = &mut self.service;
             let check = service.checks()?.remove(0);
             let step = service.start_check(&run, &check)?;
             for chunk in chunks {
@@ -1042,7 +1049,7 @@ mod tests {
                 Outcome::Failed("check", report) => (false, report),
                 _ => panic!("unexpected check verdict"),
             };
-            let relative = format!("evidence/attempt-{}/step-{}.log", run.attempt, step.id);
+            let relative = check_transcript_path(run.attempt, step.id);
             service.finish_check_with_output(
                 &step,
                 CheckResult {
@@ -1062,6 +1069,39 @@ mod tests {
             )?;
             Ok((run, step.id, relative))
         }
+    }
+
+    #[test]
+    fn transcript_path_survives_recovery_and_matches_check_reuse() -> Result<()> {
+        let mut f = Fixture::new()?;
+        // Use distinct attempt and step IDs so swapping them breaks the test.
+        let unchecked = f.begin_run()?;
+        f.service
+            .finish_run(&unchecked, "succeeded", None, "Done", None)?;
+        let (original, step, relative) = f.record(0, &["check output\n"], true)?;
+        assert_eq!(relative, "evidence/attempt-2/step-1.log");
+        let parsed = EvidencePath::parse(&relative).expect("transcript path parses");
+        assert_eq!(parsed.attempt, original.attempt);
+        assert_eq!(parsed.step(), Some(step as u64));
+        assert!(parsed.directory.is_none() && parsed.generated());
+        assert!(!f.paths.state.join(&relative).exists());
+
+        f.service
+            .finish_run(&original, "succeeded", None, "Done", None)?;
+        let retry = f.begin_run()?;
+        drop(f.service);
+        let mut service = Service::open(Database::open_in(&f.paths.state)?, &f.project, None)?;
+        let stop = AtomicBool::new(false);
+        recover_logs(&mut service, &f.paths, &stop, 64, || false)?;
+
+        let check = service.checks()?.remove(0);
+        let reused = service
+            .reuse_check(&retry, &check, (TREE, None), &f.paths.state)?
+            .expect("check reuse SQL finds the transcript at the generated path");
+        assert_eq!((reused.attempt, reused.step), (original.attempt, step));
+        assert_eq!(reused.transcript, f.paths.state.join(relative));
+        assert_eq!(fs::read(reused.transcript)?, b"check output\n");
+        Ok(())
     }
 
     #[test]

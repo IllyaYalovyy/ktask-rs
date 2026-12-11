@@ -58,7 +58,6 @@ pub(crate) mod check_report;
 pub(crate) mod check_timeout;
 mod commands;
 mod evidence;
-mod evidence_path;
 pub mod evidence_pin;
 mod model_validation;
 mod output_text;

@@ -1,9 +1,12 @@
-//! The one parser of evidence paths. Publication, accounting, deletion and the empty-directory
-//! sweep all resolve `artifacts.relative_path` through it, component by component.
+//! The stored paths of retained evidence, relative to the instance state directory.
+
+pub(crate) fn check_transcript_path(attempt: i64, step: i64) -> String {
+    format!("evidence/attempt-{attempt}/step-{step}.log")
+}
 
 /// `evidence/attempt-<id>/<name>` or `evidence/attempt-<id>/<directory>/<name>`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(super) struct EvidencePath<'a> {
+pub(crate) struct EvidencePath<'a> {
     pub attempt: i64,
     pub attempt_directory: &'a str,
     /// The step directory of a published file; absent for a check transcript.

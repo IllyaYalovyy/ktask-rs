@@ -22,6 +22,7 @@ mod configuration_ui;
 mod demo;
 mod dialog;
 mod discussion_ui;
+mod evidence_path;
 mod forms;
 pub mod instance;
 mod lens_ui;

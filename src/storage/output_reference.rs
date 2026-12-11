@@ -1,5 +1,6 @@
 //! Read an exact, retained check output range without opening a writable instance.
 use super::{Error, Result};
+use crate::evidence_path::check_transcript_path;
 use rusqlite::{Connection, OpenFlags, OptionalExtension, params};
 use serde::{Deserialize, Serialize};
 use std::{
@@ -100,7 +101,7 @@ impl OutputReference {
     }
 
     fn archived(&self, db: &Connection, offset: u64, limit: usize) -> Result<Vec<u8>> {
-        let relative = format!("evidence/attempt-{}/step-{}.log", self.attempt, self.step);
+        let relative = check_transcript_path(self.attempt, self.step);
         let archived: Option<(bool, i64)> = db
             .query_row(
                 "SELECT pruned_at_ms IS NOT NULL OR pruning_requested_at_ms IS NOT NULL,size_bytes

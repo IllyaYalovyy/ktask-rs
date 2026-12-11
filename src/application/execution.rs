@@ -1645,6 +1645,8 @@ impl Service {
         // Retention cannot mark the transcript for deletion between finding it and
         // recording the reference that protects it.
         let tx = Transaction::new_unchecked(self.db.connection(), TransactionBehavior::Immediate)?;
+        // transcript_path_survives_recovery_and_matches_check_reuse ties this join
+        // to check_transcript_path and EvidencePath.
         let source = tx.query_row(
             "SELECT s.id,s.attempt_id,a.relative_path,s.passed_count,s.failed_count,s.ignored_count,s.check_report
              FROM attempt_steps s JOIN artifacts a ON a.attempt_id=s.attempt_id

@@ -1,5 +1,6 @@
 //! A navigation packet, not a transcript dump. Full evidence stays in the archive.
 use super::*;
+use crate::evidence_path::check_transcript_path;
 use rusqlite::OptionalExtension;
 use serde_json::{Value, json};
 use std::{
@@ -338,8 +339,7 @@ impl Service {
                 item["repeat_check_after_step"] = json!(after_step);
                 item["repeat_check_run"] = json!(run_number);
                 if exit.is_some() {
-                    item["transcript_artifact"] =
-                        json!(format!("evidence/attempt-{origin}/step-{id}.log"));
+                    item["transcript_artifact"] = json!(check_transcript_path(origin, id));
                 }
             }
             if let Some(output) = pending {

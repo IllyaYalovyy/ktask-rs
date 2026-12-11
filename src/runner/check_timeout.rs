@@ -19,6 +19,7 @@ use crate::{
         stop::CHECK_TIMEOUT_STOP,
         workflow::Stage,
     },
+    evidence_path::check_transcript_path,
     storage::Result,
 };
 
@@ -201,7 +202,7 @@ fn archive_timeout(
     ctx: &Context<'_>,
     timeout: &CheckTimeout,
 ) -> Result<String> {
-    let relative = format!("evidence/attempt-{}/step-{}.log", run.attempt, timeout.step);
+    let relative = check_transcript_path(run.attempt, timeout.step);
     let path = match service.retained_check_transcript(run.attempt, &ctx.paths.state, &relative)? {
         Some(path) => path,
         None => archive_transcript(
