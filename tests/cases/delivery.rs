@@ -2984,23 +2984,27 @@ fn completed_supervisor_repair_is_not_replayed_after_a_crash() -> Result {
     drop(db);
     assert_eq!(recheck_sources(&f)?, ["repair"]);
     for (cols, rows) in [(70, 22), (120, 35)] {
-        let mut t = Terminal::open_project(BIN, scratch, &f.root, cols, rows)?;
-        t.screen("rail shows verification after supervisor repair", |s| {
-            s.contains("▶ Verify") && s.contains("✓ Repair")
-        })?;
-        t.send("g")?;
-        t.screen("path explains verification after supervisor repair", |s| {
-            s.contains("Attempt workflow")
-                && s.contains("↶ Repair → Verify · Worktree changed since verification")
-        })?;
-        t.send("\x1b")?;
-        t.screen("path closed", |s| !s.contains("Attempt workflow"))?;
-        t.send("q")?;
-        t.screen("quit confirmation during verification", |s| {
-            s.contains("Quit ktask?") && s.contains("The background supervisor keeps running")
-        })?;
-        t.send("\r")?;
-        t.finish()?;
+        for mouse in [false, true] {
+            let mut t = Terminal::open_project(BIN, scratch, &f.root, cols, rows)?;
+            let rail = t.screen("rail shows verification after supervisor repair", |s| {
+                s.contains("▶ Verify") && s.contains("✓ Repair")
+            })?;
+            support::record("CURRENT · VERIFY AFTER REPAIR", mouse, &rail);
+            press(&mut t, mouse, "g Path", "g")?;
+            let path = t.screen("path explains verification after supervisor repair", |s| {
+                s.contains("Attempt workflow")
+                    && s.contains("↶ Repair → Verify · Worktree changed since verification")
+            })?;
+            support::record("PATH · VERIFY AFTER REPAIR", mouse, &path);
+            press(&mut t, mouse, "Close", "\x1b")?;
+            t.screen("path closed", |s| !s.contains("Attempt workflow"))?;
+            t.send("q")?;
+            t.screen("quit confirmation during verification", |s| {
+                s.contains("Quit ktask?") && s.contains("The background supervisor keeps running")
+            })?;
+            t.send("\r")?;
+            t.finish()?;
+        }
     }
     supervisor.0.kill()?;
     supervisor.0.wait()?;

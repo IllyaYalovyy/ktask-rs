@@ -1,0 +1,118 @@
+@@ CURRENT · VERIFY AFTER REPAIR · 70x22 · keyboard+mouse
+ project : ▶ #1 Deliver the approved release
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1 of 3 · repair round 1 of 10               │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify×2 <t>         │
+│→ ✓ Review <t> → ✓ Validate <t> → ✓ Commit <t> → ✗ Push <t>         │
+│→ ✓ Repair×2 <t>                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• xxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containing ve…│
+│  xxxxxxxxxxxxxxxxxxxxxxxxx…││Proof: result.txt contains verified   │
+│• Direction · round 0 ·     ││Execution: codex/execution / none     │
+│  improving: The work is…   ││Review: codex/review / none           │
+│• Entered Validate          ││Validation: codex/validation / none   │
+│• Entered Review            ││Remediation: codex/remediation / none │
+│• Entered Implement         ││                                      │
+│• Current task attempt      ││                                      │
+│  recorded                  ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PATH · VERIFY AFTER REPAIR · 70x22 · keyboard+mouse
+ project : ▶ #1 Deliver the approved release
+╭ Attempt workflow ──────────────────────────────────────────────────╮
+│#1 Deliver the approved release                                     │
+│                                                                    │
+│Attempt 1 · Running                                                 │
+│✓ Setup · passed · <t>                                              │
+│✓ Implement · passed · <t>                                          │
+│✓ Verify · passed · <t> · build · executed                          │
+│✓ Review · passed · <t>                                             │
+│✓ Validate · passed · <t>                                           │
+│✓ Commit · passed · <t>                                             │
+│✗ Push · failed · <t>                                               │
+│✓ Repair · passed · <t>                                             │
+│↶ Push → Repair · The checked release manifest is missing           │
+│✓ Repair · passed · <t>                                             │
+│↶ Repair → Verify · Worktree changed since verification · expected  │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ CURRENT · VERIFY AFTER REPAIR · 120x35 · keyboard+mouse
+ project : ▶ #1 Deliver the approved release
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1 of 3 · repair round 1 of 10                                                                 │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify×2 <t> → ✓ Review <t> → ✓ Validate <t> → ✓ Commit <t>            │
+│→ ✗ Push <t> → ✓ Repair×2 <t>                                                                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx││Goal: Create result.txt containing verified               │
+│  xxxxxxxx                                                ││Proof: result.txt contains verified                       │
+│• Direction · round 0 · improving: The work is closer to  ││Execution: codex/execution / none                         │
+│  done.                                                   ││Review: codex/review / none                               │
+│• Entered Validate                                        ││Validation: codex/validation / none                       │
+│• Entered Review                                          ││Remediation: codex/remediation / none                     │
+│• Entered Implement                                       ││                                                          │
+│• Current task attempt recorded                           ││                                                          │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ PATH · VERIFY AFTER REPAIR · 120x35 · keyboard+mouse
+ project : ▶ #1 Deliver the approved release
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1 of 3 · repair round 1 of 10                                                                 │
+│✓ Setup <t> → – Base╭ Attempt workflow ──────────────────────────────────────────────────────────╮mmit <t>            │
+│→ ✗ Push <t> → ✓ Rep│#1 Deliver the approved release                                             │                    │
+╰────────────────────│                                                                            │────────────────────╯
+╭ Activity ──────────│Attempt 1 · Running                                                         │─────[Enter Details]╮
+│• xxxxxxxxxxxxxxxxxx│✓ Setup · passed · <t>                                                      │ified               │
+│  xxxxxxxx          │✓ Implement · passed · <t>                                                  │                    │
+│• Direction · round │✓ Verify · passed · <t> · build · executed                                  │                    │
+│  done.             │✓ Review · passed · <t>                                                     │                    │
+│• Entered Validate  │✓ Validate · passed · <t>                                                   │                    │
+│• Entered Review    │✓ Commit · passed · <t>                                                     │                    │
+│• Entered Implement │✗ Push · failed · <t>                                                       │                    │
+│• Current task attem│✓ Repair · passed · <t>                                                     │                    │
+│• Task created      │↶ Push → Repair · The checked release manifest is missing                   │                    │
+│                    │✓ Repair · passed · <t>                                                     │                    │
+│                    │↶ Repair → Verify · Worktree changed since verification · expected tree     │                    │
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; observed tree                     │                    │
+│                    │xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx; differing paths: A                │                    │
+│                    │release-manifest · rerunning checks, review and validation; repair count    │                    │
+│                    │retained                                                                    │                    │
+│                    │▶ Verify · active · <t> · build · executed                                  │                    │
+│                    │                                                                            │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
+│                    │[Copy] [Close] [Up] [Down]                                                  │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
