@@ -16,6 +16,7 @@ use std::{
 
 pub(super) const SUPERVISOR_CUSTODY_EVENTS: &str = "('attempt.started','attempt.resumed','attempt.paused','attempt.waiting','supervisor.released')";
 pub(super) const ORPHANED_PAUSE: &str = "orphaned";
+pub(crate) const SUPERVISOR_DIAGNOSIS_SCOPE: &str = "supervisor-diagnosis";
 
 pub(super) fn legacy_orphan_report(report: &str) -> bool {
     matches!(
@@ -495,11 +496,11 @@ impl Service {
               AND NOT EXISTS (SELECT 1 FROM resource_breaches b
                               WHERE b.attempt_id=a.id AND (b.decision IS NULL OR b.decision='escalate'))
               AND (?3 OR EXISTS (SELECT 1 FROM attempt_steps s JOIN ai_sessions ai ON ai.id=s.session_id
-                                 WHERE s.attempt_id=a.id AND s.role='remediation' AND ai.provider_scope LIKE '%#supervisor-diagnosis')
+                                 WHERE s.attempt_id=a.id AND s.role='remediation' AND ai.provider_scope LIKE ('%#' || ?4))
                       OR EXISTS (SELECT 1 FROM attempt_output o WHERE o.attempt_id=a.id AND o.stream='system'
                                  AND o.content GLOB 'Supervisor needs remediation:*'))
              FROM attempts a WHERE a.id=?1 AND a.project_id=?2",
-            params![attempt, self.project_id, stalled_checks],
+            params![attempt, self.project_id, stalled_checks, SUPERVISOR_DIAGNOSIS_SCOPE],
             |r| r.get(0),
         )?)
     }

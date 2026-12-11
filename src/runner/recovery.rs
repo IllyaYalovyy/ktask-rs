@@ -4,7 +4,7 @@ use crate::{
     application::{
         Service,
         escalation::Escalation,
-        execution::{ObserverHandoff, Run},
+        execution::{ObserverHandoff, Run, SUPERVISOR_DIAGNOSIS_SCOPE},
         ops::digest,
         progress::REPAIR_ROUNDS,
         prompt::TemplateHash,
@@ -150,7 +150,7 @@ pub(super) fn run(
                         diagnosis::schema(repair_available, true),
                         template.clone(),
                     ),
-                    ("supervisor-diagnosis", "Diagnosing supervisor stop"),
+                    (SUPERVISOR_DIAGNOSIS_SCOPE, "Diagnosing supervisor stop"),
                 ) {
                     Ok(decision) => decision,
                     Err(error) if super::resource_limit(&error).is_some() => return Err(error),

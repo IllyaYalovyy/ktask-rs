@@ -2,7 +2,7 @@
 //! their own authority. A resumed attempt reads the same records as before the pause.
 use super::{
     delivery, direction,
-    execution::{ORPHANED_PAUSE, Run, legacy_orphan_report},
+    execution::{ORPHANED_PAUSE, Run, SUPERVISOR_DIAGNOSIS_SCOPE, legacy_orphan_report},
     progress::{Decision, Phase, Progress},
     repair_round::{self, RepairRound},
     *,
@@ -348,10 +348,16 @@ impl Stages {
                 "SELECT min(s.started_at_ms)
                  FROM attempt_steps s JOIN ai_sessions ai ON ai.id=s.session_id
                  WHERE s.attempt_id=?1 AND s.role='remediation'
-                   AND ai.provider_scope LIKE '%#supervisor-diagnosis'
+                   AND ai.provider_scope LIKE ('%#' || ?5)
                    AND s.started_at_ms BETWEEN ?2 AND ?3
                    AND (s.workflow_event_id IS NULL OR s.workflow_event_id<?4)",
-                params![attempt, timing.last_try, reserved_at, reserve_id],
+                params![
+                    attempt,
+                    timing.last_try,
+                    reserved_at,
+                    reserve_id,
+                    SUPERVISOR_DIAGNOSIS_SCOPE
+                ],
                 |row| row.get(0),
             )?;
             self.close_delivery(State::Failed, Some(diagnosis_start.unwrap_or(reserved_at)));
