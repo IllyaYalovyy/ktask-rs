@@ -12401,9 +12401,9 @@ fn press(t: &mut Terminal, mouse: bool, label: &str, keys: &str) -> Result {
         t.send(keys)
     }
 }
-/// Answers the question Current shows, which is all its owner does. The planner is held
+/// Posts a reply to the open question. The planner is held
 /// until the discussion has shown the posted reply.
-fn answer_in_current(f: &Fixture, t: &mut Terminal, mouse: bool, body: &str) -> Result {
+fn answer_question(f: &Fixture, t: &mut Terminal, mouse: bool, body: &str) -> Result {
     let hold = f.scratch.path().join("hold-planner");
     fs::write(&hold, "")?;
     t.send(body)?;
@@ -12473,7 +12473,7 @@ fn remediator_may_ask_the_owner_when_checks_keep_failing() -> Result {
             s.contains(&format!("Question: {QUESTION}")) && s.contains("[Save]")
         })?;
         crate::support::record("ANSWER REMEDIATOR QUESTION", mouse, &form);
-        answer_in_current(&f, &mut t, mouse, "Human answer: keep it")?;
+        answer_question(&f, &mut t, mouse, "Human answer: keep it")?;
         let complete = t.screen("complete", |s| {
             support::finished(s) && s.contains("Queue complete.")
         })?;
@@ -13862,7 +13862,7 @@ fn real_tui_question_reply_by_mouse_and_keyboard_runs_the_task_again() -> Result
         assert_eq!(fs::read_to_string(&invocations)?, calls_before);
         press(&mut t, mouse, "w Reply", "w")?;
         t.screen("reply form again", |s| s.contains("[Save]"))?;
-        answer_in_current(&f, &mut t, mouse, "Human answer: verified")?;
+        answer_question(&f, &mut t, mouse, "Human answer: verified")?;
         let complete = t.screen("complete", |s| {
             crate::support::finished(s) && s.contains("Queue complete.")
         })?;
@@ -14925,7 +14925,7 @@ fn readiness_launch_failure_reopens_and_retries_with_mouse_and_keyboard() -> Res
             reopened.send("w")?;
         }
         reopened.screen("reply form", |s| s.contains("[Save]"))?;
-        answer_in_current(&f, &mut reopened, mouse, "Installed codex")?;
+        answer_question(&f, &mut reopened, mouse, "Installed codex")?;
         let completed = reopened.screen("run after repair", |s| {
             support::finished(s) && s.contains("Queue complete.")
         })?;
@@ -15803,12 +15803,61 @@ fn readiness_offers_the_reply_and_the_reply_runs_the_task_again() -> Result {
             t.send("w")?;
         }
         t.screen("reply form", |s| s.contains("[Save]"))?;
-        answer_in_current(&f, &mut t, mouse, "Human answer: verified")?;
+        answer_question(&f, &mut t, mouse, "Human answer: verified")?;
         t.screen("the task runs again", |s| s.contains("Queue complete."))?;
         assert_eq!(f.ok(&["show", "1"])?["status"], "succeeded");
         t.send("q")?;
         t.finish()?;
         f.no_scratch()?;
+    }
+    Ok(())
+}
+
+#[test]
+fn queue_answers_current_while_the_session_waits_by_keyboard_and_mouse() -> Result {
+    for (cols, rows) in [(100, 30), (70, 22)] {
+        for mouse in [false, true] {
+            let f = Fixture::new()?;
+            f.provider("question")?;
+            f.planner()?;
+            f.add("Question while queue waits")?;
+            f.ok(&["run"])?;
+            assert_eq!(f.question(1)?, "Which content?");
+            let db = f.db()?;
+            let can_pause: bool = db.connection().query_row(
+                "SELECT EXISTS(SELECT 1 FROM execution_sessions
+                 WHERE state='waiting' AND observer_enabled=1)",
+                [],
+                |row| row.get(0),
+            )?;
+            assert!(can_pause, "the queue must still be able to continue");
+
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            t.screen("Current offers Answer and Pause", |s| {
+                s.contains("#1 asks you: Which content?")
+                    && s.contains("[r Answer]")
+                    && s.contains("[p Pause]")
+            })?;
+            press(&mut t, mouse, "2 Queue", "2")?;
+            let queue = t.screen("Queue offers the current task's Answer", |s| {
+                shows_view(s, "Queue")
+                    && s.lines()
+                        .nth(usize::from(rows - 3))
+                        .is_some_and(|line| line.starts_with("#1 ") && line.contains("[r Answer]"))
+            })?;
+            support::record("QUEUE WAITING FOR ANSWER", mouse, &queue);
+
+            press(&mut t, mouse, "r Answer", "r")?;
+            let form = t.screen("Answer opens the current task's reply", |s| {
+                s.contains("Question: Which content?") && s.contains("[Save]")
+            })?;
+            support::record("QUEUE ANSWER OPENS REPLY", mouse, &form);
+            answer_question(&f, &mut t, mouse, "Human answer: verified")?;
+            f.wait_task_state("done")?;
+            t.send("q")?;
+            t.finish()?;
+            f.no_scratch()?;
+        }
     }
     Ok(())
 }
@@ -20099,7 +20148,7 @@ fn an_expired_login_asks_the_owner_once_and_stops_the_queue() -> Result {
         t.screen("reply form", |s| {
             s.contains(&format!("Question: {QUESTION}")) && s.contains("[Save]")
         })?;
-        answer_in_current(&f, &mut t, mouse, "Signed in again")?;
+        answer_question(&f, &mut t, mouse, "Signed in again")?;
         let complete = t.screen("complete", |s| {
             support::finished(s) && s.contains("Queue complete.")
         })?;

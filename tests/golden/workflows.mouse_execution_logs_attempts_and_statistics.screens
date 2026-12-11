@@ -87,7 +87,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  checkpointed (mock);…     ││                                      │
 │• #2 done · Marked done by  ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[w Reply] [o Log] [D Mark done] [B Stop after] [c Models] [F8 More]
+[w Reply] [r Answer] [o Log] [D Mark done] [B Stop after] [F8 More]
 #3 asks you a question · the queue goes on
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ MINIMUM QUESTION · 70x22 · mouse
@@ -110,7 +110,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │• #2 done · Marked done by  ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[w Reply] [o Log] [D Mark done] [B Stop after] [c Models] [F8 More]
+[w Reply] [r Answer] [o Log] [D Mark done] [B Stop after] [F8 More]
 Sent 19 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STATISTICS · 70x22 · mouse

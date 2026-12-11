@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Current running · simulation only                       ││                                                          │
 │• Workspace #1: retained for same-task retry/resume (mock)││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[w Reply] [o Log] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [a Add] [S Stats] [? Help] [q Quit]
+[w Reply] [r Answer] [o Log] [D Mark done] [B Stop after] [c Models] [e Edit] [u Readiness] [a Add] [S Stats] [F8 More]
 #3 asks you a question · the queue goes on
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE COMPLETE · 120x30 · keyboard

@@ -106,7 +106,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS REOPENED · 120x36 · keyboard+mouse
@@ -143,7 +143,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[c Checks] [m Models] [w Reply] [p Pause] [u Refresh] [Close]               │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[w Reply] [p Pause] [╰────────────────────────────────────────────────────────────────────────────╯Readiness] [F8 More]
+[w Reply] [r Answer] ╰────────────────────────────────────────────────────────────────────────────╯ussion] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS REPAIRED · 120x36 · keyboard+mouse
@@ -180,7 +180,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[c Checks] [m Models] [w Reply] [p Pause] [u Refresh] [Close]               │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[w Reply] [p Pause] [╰────────────────────────────────────────────────────────────────────────────╯Readiness] [F8 More]
+[w Reply] [r Answer] ╰────────────────────────────────────────────────────────────────────────────╯ussion] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS RETRIED · 120x36 · keyboard+mouse

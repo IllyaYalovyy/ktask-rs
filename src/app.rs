@@ -538,6 +538,17 @@ impl Screen {
         .then(|| task.status().forward())
         .flatten()
     }
+
+    pub(crate) fn run_shortcut(&self) -> Action {
+        if self
+            .current()
+            .is_some_and(|task| task.status() == Status::NeedsApproval && task.escalation.is_some())
+        {
+            Action::Reply
+        } else {
+            Action::Run
+        }
+    }
     pub fn catalog(&self) -> &Catalog {
         if self.view == View::History {
             &self.history_catalog
@@ -824,7 +835,7 @@ impl App {
         match self.view {
             View::Current => match code {
                 KeyCode::Char('u') => Some(Action::Readiness),
-                KeyCode::Char('r') => Some(Action::Run),
+                KeyCode::Char('r') => Some(self.run_shortcut()),
                 KeyCode::Char('O') => Some(Action::AskOps),
                 KeyCode::Char('B') => Some(Action::SetStopAfter),
                 KeyCode::Char('p') => Some(Action::Pause),
@@ -857,7 +868,7 @@ impl App {
                 Some(Action::InspectSection(EvidenceSection::Failures.index()))
             }
             View::Queue | View::History => match code {
-                KeyCode::Char('r') if self.view == View::Queue => Some(Action::Run),
+                KeyCode::Char('r') if self.view == View::Queue => Some(self.run_shortcut()),
                 KeyCode::Char('u') if self.view == View::Queue => Some(Action::Readiness),
                 KeyCode::Char('B') if self.view == View::Queue => Some(Action::SetStopAfter),
                 KeyCode::Char('/') => Some(Action::Search),

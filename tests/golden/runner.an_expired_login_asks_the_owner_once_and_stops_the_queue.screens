@@ -80,7 +80,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││none                        │
 │                                                                    ││Attempt 1 · Cancelled ·     │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#1 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] [? Help] [F8 More]
+#1 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [a Add] #2 [r Run] [i Insert] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOGIN QUESTION QUEUE · 70x22 · keyboard+mouse

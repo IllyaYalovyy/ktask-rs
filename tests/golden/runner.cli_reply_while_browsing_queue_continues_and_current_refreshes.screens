@@ -26,7 +26,7 @@
 │                                                                    ││Active <t>                  │
 │                                                                    ││3 calls · uncached 60 ·     │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
-#1 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [a Add] [? Help] [F8 More]
+#1 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [a Add] [r Answer] [i Insert] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT AFTER QUEUE ANSWER · 100x30 · keyboard

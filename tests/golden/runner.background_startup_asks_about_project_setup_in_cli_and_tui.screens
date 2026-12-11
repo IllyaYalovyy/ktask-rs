@@ -18,7 +18,7 @@
 │• Current task attempt      ││                                      │
 │  recorded                  ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STARTUP ERROR · 120x30 · mouse
@@ -49,6 +49,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

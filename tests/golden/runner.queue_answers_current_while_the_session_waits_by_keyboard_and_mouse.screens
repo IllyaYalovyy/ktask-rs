@@ -1,0 +1,108 @@
+@@ QUEUE WAITING FOR ANSWER · 100x30 · keyboard+mouse
+ project : ! #1 Question while queue waits
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Queue · 1 shown / 1 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│› #1   Draft    Rev 2 · Question while queue waits              1 +1││Question while queue waits  │
+│                                                                    ││#1 · Question for you · AI  │
+│                                                                    ││                            │
+│                                                                    ││Asks you: Which content?    │
+│                                                                    ││                            │
+│                                                                    ││Discussion: 1 total · 1 new │
+│                                                                    ││                            │
+│                                                                    ││Goal: Create result.txt     │
+│                                                                    ││containing verified         │
+│                                                                    ││                            │
+│                                                                    ││Check: result.txt contains  │
+│                                                                    ││verified                    │
+│                                                                    ││                            │
+│                                                                    ││Attempts: 1 · 70 new tokens │
+│                                                                    ││+ 1 call(s) unreported      │
+│                                                                    ││                            │
+│                                                                    ││Execution: codex/execution /│
+│                                                                    ││none                        │
+│                                                                    ││Attempt 1 · Cancelled ·     │
+│                                                                    ││Active <t>                  │
+│                                                                    ││3 calls · uncached 60 ·     │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
+#1 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [a Add] [r Answer] [i Insert] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE ANSWER OPENS REPLY · 100x30 · keyboard+mouse
+ project : ! #1 Question while queue waits
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Queue · 1 shown / 1 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 ─────────────────────────────────────────────────────╮╭ Details ───────────────────╮
+│› #1   Draft    Rev 2 · Question while queue waits              1 +1││Question while queue waits  │
+│                                                                    ││#1 · Question for you · AI  │
+│          ╭ Question: Which content? ──────────────────────────────────────────────────╮          │
+│          │#1 · remediator (codex/remediation) · <date>                                │ntent?    │
+│          │Owner action is required before delivery can continue                       │          │
+│          │                                                                            │l · 1 new │
+│          │Question: Which content?                                                    │          │
+│          │                                                                            │t.txt     │
+│          │Reply here: the planner revises the task from your answer and makes it      │d         │
+│          │ready.                                                                      │          │
+│          │Message                                                                     │contains  │
+│          │▏                                                                           │          │
+│          │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │          │
+│          │                                                                            │ew tokens │
+│          │[Copy] [Save] [Cancel] [Up] [Down]                                          │rted      │
+│          │                                                                            │          │
+│          ╰────────────────────────────────────────────────────────────────────────────╯xecution /│
+│                                                                    ││none                        │
+│                                                                    ││Attempt 1 · Cancelled ·     │
+│                                                                    ││Active <t>                  │
+│                                                                    ││3 calls · uncached 60 ·     │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────╯
+#1 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [a Add] [r Answer] [i Insert] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE WAITING FOR ANSWER · 70x22 · keyboard+mouse
+ project : ! #1 Question while queue waits
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 1 shown / 1 total · execution order
+[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
+╭ Queue · 1 / 1 · Question for you ──────────────────────────────────╮
+│› #1   Draft    Rev 2 · Question while queue waits              1 +1│
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+#1 [v Approve] [n Reject] [e Edit] [a Add] [r Answer] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ QUEUE ANSWER OPENS REPLY · 70x22 · keyboard+mouse
+ project : ! #1 Question while queue waits
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 1 shown / 1 total · execution order
+╭ Question: Which content? ──────────────────────────────────────────╮
+│#1 · remediator (codex/remediation) · <date>                        │
+│Owner action is required before delivery can continue               │
+│                                                                    │
+│Question: Which content?                                            │
+│                                                                    │
+│Reply here: the planner revises the task from your answer and makes │
+│it ready.                                                           │
+│Message                                                             │
+│▏                                                                   │
+│Enter / Ctrl-S: save · Tab: field · Esc: cancel                     │
+│                                                                    │
+│[Copy] [Save] [Cancel] [Up] [Down]                                  │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╰────────────────────────────────────────────────────────────────────╯
+#1 [v Approve] [n Reject] [e Edit] [a Add] [r Answer] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

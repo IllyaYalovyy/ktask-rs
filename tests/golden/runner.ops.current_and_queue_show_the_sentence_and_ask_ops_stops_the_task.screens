@@ -233,7 +233,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                ││                                        │
 │                                                                                                ││                                        │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [c Models] [T Restart] [a Add] [i Insert] [/ Search] [f Filter] [F8 More]
+#1 [Enter Details] [e Edit] [s Stop] [D Mark done] [B Stop after] [c Models] [T Restart] [a Add] [r Resume] [i Insert] [/ Search] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ OPS REQUEST · 140x40 · keyboard+mouse

@@ -114,7 +114,11 @@ impl App {
                         .forward_action()
                         .is_some_and(|step| step != TaskAction::Approve)
             }
-            Action::Reply => self.view == View::Current && self.asking().is_some(),
+            Action::Reply => match self.view {
+                View::Current => self.asking().is_some(),
+                View::Queue => self.run_shortcut() == Action::Reply,
+                _ => false,
+            },
             Action::FullText => {
                 matches!(self.view, View::Current | View::Queue | View::History)
                     && selected.is_some_and(|task| !self.summarized(task.id).is_empty())

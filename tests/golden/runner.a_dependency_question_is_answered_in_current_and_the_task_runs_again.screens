@@ -18,7 +18,7 @@
 │  missing-runtime-tool:…    ││                                      │
 │• executable                ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency reply form · 70x22 · keyboard+mouse
@@ -93,7 +93,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [a Add] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency reply form · 100x28 · keyboard+mouse
@@ -122,7 +122,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [a Add] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency question answered · 100x28 · keyboard+mouse

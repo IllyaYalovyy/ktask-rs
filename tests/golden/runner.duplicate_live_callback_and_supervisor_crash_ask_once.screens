@@ -24,6 +24,6 @@
 │• executable fixture-rg: The supervisor's       ││                                                │
 │  direct check reported the executable missing  ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [a Add] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

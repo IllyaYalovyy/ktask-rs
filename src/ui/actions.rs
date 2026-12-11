@@ -93,7 +93,12 @@ fn queue_controls(app: &App) -> Vec<(&'static str, Action)> {
         ]
     };
     let (run, alternate) = run_controls(app);
-    commands.push(run);
+    // Keep the asking task's reply visible beside its draft controls at narrow widths.
+    if run.1 == Reply {
+        commands.insert(0, run);
+    } else {
+        commands.push(run);
+    }
     commands.extend(alternate);
     if shows_readiness(app) {
         commands.push(("u Readiness", Readiness));
@@ -193,6 +198,9 @@ type Command = (&'static str, Action);
 
 /// The first control leads. The alternate is offered when both can act on the wait.
 pub(super) fn run_controls(app: &App) -> (Command, Option<Command>) {
+    if app.run_shortcut() == Action::Reply {
+        return (("r Answer", Action::Reply), None);
+    }
     let run = (run_label(app), Action::Run);
     let raise = ("+ Raise and resume", Action::RaiseResume);
     let Some(task) = app.current().filter(|_| app.enabled(Action::RaiseResume)) else {
@@ -233,7 +241,6 @@ pub(super) fn offered(app: &App, action: Action) -> bool {
     app.enabled(action)
         && match action {
             Action::Clear => app.catalog().filter != 0 || !app.catalog().query.is_empty(),
-            Action::Run if app.view == ScreenView::Queue => !app.enabled(Action::Pause),
             Action::Pause => app.view == ScreenView::Current,
             Action::Follow => app.enabled(Action::Output) && !app.follow,
             Action::OpenProject => app
@@ -307,7 +314,7 @@ fn bar(app: &App, columns: u16) -> Bar {
         // Keep the chosen row commands together. Add and the current task's
         // run control get space before less common commands for the selected row.
         visible.sort_by_key(|control| match control.action {
-            Action::Run | Action::RaiseResume | Action::Readiness => 2,
+            Action::Run | Action::Reply | Action::RaiseResume | Action::Readiness => 2,
             _ if control.task.is_some() => 0,
             Action::Add => 1,
             _ => 3,

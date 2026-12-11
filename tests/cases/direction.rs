@@ -360,7 +360,7 @@ fn a_better_direction_that_changes_a_requirement_asks_the_owner() -> Result {
         assert_eq!(calls[0]["question"], QUESTION);
         press(&mut t, mouse, "w Reply", "w")?;
         t.screen("reply form", |s| s.contains("[Save]"))?;
-        super::answer_in_current(&f, &mut t, mouse, "Human answer: keep the legacy format")?;
+        super::answer_question(&f, &mut t, mouse, "Human answer: keep the legacy format")?;
         t.screen("complete", |s| {
             support::finished(s) && s.contains("Queue complete.")
         })?;

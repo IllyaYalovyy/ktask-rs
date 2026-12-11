@@ -45,6 +45,9 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
     // With nothing to run, the reply is the next step.
     let reply_leads = app.enabled(Reply) && !app.enabled(Run);
     let mut controls = vec![if reply_leads { reply } else { run }];
+    if reply_leads && run.1 == Reply {
+        controls.push(run);
+    }
     if alternate_before_output {
         controls.extend(alternate);
     }

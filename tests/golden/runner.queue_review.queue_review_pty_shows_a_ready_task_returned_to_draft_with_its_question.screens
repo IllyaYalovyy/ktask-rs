@@ -18,7 +18,7 @@
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-#1 [v Approve] [n Reject] [e Edit] [Enter Details] [a Add] [F8 More]
+#1 [v Approve] [n Reject] [e Edit] [a Add] [r Answer] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK DETAILS PLANNER RETURN · 70x22 · keyboard+mouse
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  planning model.           ││                                      │
 │• Task created              ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[w Reply] [D Mark done] [B Stop after] [c Models] [e Edit] [F8 More]
+[w Reply] [r Answer] [D Mark done] [B Stop after] [c Models] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ PLANNER RETURNED TASK TO DRAFT · 120x30 · keyboard+mouse
@@ -95,7 +95,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                  ││                                  │
 │                                                                                  ││                                  │
 ╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#1 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [B Stop after] [a Add] [i Insert] [F8 More]
+#1 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [B Stop after] [a Add] [r Answer] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TASK DETAILS PLANNER RETURN · 120x30 · keyboard+mouse
@@ -126,7 +126,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
 │                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │                    │
 ╰────────────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │────────────────────╯
-#1 [v Approve] [n Rej│[Refresh] [Up] [Down] [Close] [Copy]                                        │ Insert] [F8 More]
+#1 [v Approve] [n Rej│[Refresh] [Up] [Down] [Close] [Copy]                                        │ Answer] [F8 More]
                      ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ACTIVITY PLANNER RETURN · 120x30 · keyboard+mouse
@@ -157,6 +157,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[w Reply] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [S Stats] [F8 More]
+[w Reply] [r Answer] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

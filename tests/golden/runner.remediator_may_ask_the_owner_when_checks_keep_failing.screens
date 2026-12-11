@@ -26,7 +26,7 @@
 │• Entered Verify                                ││                                                │
 │• Entered Verify                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [a Add] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [a Add] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REMEDIATOR QUESTION · 70x22 · keyboard+mouse
@@ -49,7 +49,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Entered Verify            ││                                      │
 │• Entered Verify            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWER REMEDIATOR QUESTION · 100x30 · keyboard+mouse
@@ -80,7 +80,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Entered Verify                                ││                                                │
 │• Entered Verify                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[w Reply] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [a Add] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [a Add] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWERED REMEDIATION COMPLETE · 100x30 · keyboard+mouse
