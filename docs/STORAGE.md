@@ -2744,8 +2744,9 @@ Never reset/delete user work to satisfy cleanup. Installed production supervises
 development and tests use independent application roots/private test checkouts.
 
 Codex sessions are reused only for matching project/task/role/provider/scope/model/effort. Attempts
-pin revisions; pause and rate-limit resumption retain the attempt. Rate limits wait for the
-provider's named reset time, else a capped backoff; queue mode automatically resumes when eligible.
+pin revisions; pause and rate-limit resumption retain the attempt. For rate limits, the attempt
+waits until the provider's named reset time or uses a capped backoff. The run resumes automatically
+when eligible unless the owner has paused it.
 Waiting time is excluded from active time. Infrastructure failures do not spend the coding budget.
 Execution/remediation, supervisor checks, independent review and validation create separate steps.
 Structured criterion evidence is required before success; process exit zero alone is insufficient.

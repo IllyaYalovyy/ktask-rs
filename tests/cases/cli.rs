@@ -541,6 +541,7 @@ fn cli_help_usage_and_read_commands_do_not_create_storage() -> Result {
         match args.as_slice() {
             ["--help"] => {
                 assert!(text.contains("Draft           no approved revision"));
+                assert!(text.contains("A run keeps its intent after the terminal closes."));
                 assert!(!text.contains("ktask agent") && !text.contains("AGENT REPORTS"));
             }
             ["edit", "--help"] => assert!(text.contains("Pending, Draft, Paused")),
