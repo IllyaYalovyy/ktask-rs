@@ -488,7 +488,7 @@ impl ActionMenu {
         controls
     }
 
-    pub fn layout(&mut self, body: Rect) -> Rect {
+    pub fn layout(&mut self, bounds: Rect) -> Rect {
         let cols = self
             .rows
             .iter()
@@ -499,16 +499,14 @@ impl ActionMenu {
             .max()
             .unwrap_or(0)
             .max(width(" More actions "));
-        let cols = (cols as u16 + 2).min(body.width);
-        // A large terminal can lend a long popup the right side of the toolbar
-        // and status lines. Smaller terminals keep the menu inside the body.
-        let extra = if body.width >= 100 && body.height >= 21 {
-            4
-        } else {
-            0
-        };
-        let height = (self.rows.len() as u16 + 2).min(body.height + extra);
-        self.area = Rect::new(body.right() - cols, body.bottom() - height, cols, height);
+        let cols = (cols as u16 + 2).min(bounds.width);
+        let height = (self.rows.len() as u16 + 2).min(bounds.height);
+        self.area = Rect::new(
+            bounds.right() - cols,
+            bounds.bottom() - height,
+            cols,
+            height,
+        );
         self.area
     }
 

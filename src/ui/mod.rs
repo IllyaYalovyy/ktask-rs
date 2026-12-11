@@ -128,11 +128,16 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
     if app.action_bar.width != actions.width {
         app.screen.action_menu = None;
     }
+    let menu_bounds = if area.width >= 100 && area.height >= 30 {
+        header.union(body)
+    } else {
+        body
+    };
     let menu_area = app
         .screen
         .action_menu
         .as_mut()
-        .map(|menu| menu.layout(body));
+        .map(|menu| menu.layout(menu_bounds));
     draw_header(frame, app, header, tabs);
     match app.view {
         View::Current => current::draw(frame, app, body),

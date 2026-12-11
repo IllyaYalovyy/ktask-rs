@@ -1923,6 +1923,48 @@ fn launch_capacity_fixture() -> Result<Fixture> {
     Ok(f)
 }
 
+#[test]
+fn tall_more_actions_uses_the_chrome_only_at_large_sizes() -> Result {
+    const MENU: &str = "╭ More actions ";
+    let f = launch_capacity_fixture()?;
+    f.add("Next capacity task")?;
+    assert_eq!(f.ok(&["run"])?["storage_pause"]["task"], 1);
+    // Pausing the queue makes both Run and Raise and resume available.
+    f.ok(&["pause"])?;
+    for (cols, rows) in [(70, 22), (100, 30)] {
+        for mouse in [false, true] {
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            t.screen("current task opens", |s| s.contains("╭ Workflow "))?;
+            press(&mut t, mouse, "2 Queue", "2")?;
+            t.screen("queue shows both tasks", |s| s.contains("╭ Queue ·"))?;
+            t.send("/capacity\r")?;
+            t.screen("search adds Clear to the available actions", |s| {
+                s.contains("[/ Search: capacity]")
+            })?;
+            press(&mut t, mouse, "Next capacity task", "j")?;
+            t.screen("the second task is selected", |s| s.contains("› #2 "))?;
+
+            // Copy takes a slot on the action bar and pushes another command into More.
+            t.send("\x1b[12~\x1b[1;2C")?;
+            let queue = t.screen("Copy is on the action bar", |s| s.contains("[Copy]"))?;
+            let (_, body_top) = support::location(&queue, "╭ Queue ·")?;
+            press(&mut t, mouse, "F8 More", "\x1b[19~")?;
+            let menu = t.screen("tall More actions opens", |s| s.contains(MENU))?;
+            let (_, menu_top) = support::location(&menu, MENU)?;
+            assert_eq!(menu_top < body_top, cols == 100, "{menu}");
+            support::record("Tall More actions", mouse, &menu);
+
+            press(&mut t, mouse, "F8 More", "\x1b[19~")?;
+            t.screen("More closes back to the queue", |s| {
+                s.contains("› #2 ") && !s.contains(MENU)
+            })?;
+            t.send("q")?;
+            t.finish()?;
+        }
+    }
+    Ok(())
+}
+
 /// The Development instance's fixture startup clock (`KTASK_TEST_STARTUP_CLOCK`): the test
 /// holds a runner back before it answers its launcher, so no startup wait may end by time.
 const STARTUP_CLOCK: (&str, &str) = ("KTASK_TEST_STARTUP_CLOCK", "1");

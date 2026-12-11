@@ -1,0 +1,54 @@
+@@ Tall More actions · 70x22 · keyboard+mouse
+ project : ! #1 Wait for shared capacity
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: capacity] [Enter Details] [m Move]
+╭ Queue · 2 / 2 · Queued ─────────────────╮ ╭ More actions ──────────╮
+│  #1   Pending  Wait for shared capacity │ │ Task #2                │
+│› #2   Pending  Next capacity task       │ │› D    Mark done        │
+│                                         │ │  B    Stop after       │
+│                                         │ │  c    Models           │
+│                                         │ │  b    Break down       │
+│                                         │ │  R    Supersede        │
+│                                         │ │  d    Discussion       │
+│                                         │ │ Current #1             │
+│                                         │ │  +    Raise and resume │
+│                                         │ │  r    Run              │
+│                                         │ │ Queue                  │
+│                                         │ │  a    Add              │
+│                                         │ │  i    Insert           │
+╰─────────────────────────────────────────╯ ╰ 1–10 of 20 ────────────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [Copy] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ Tall More actions · 100x30 · keyboard+mouse
+ project : ! #1 Wait for shared capacity
+ 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
+ Queue · 2 shown / 2 total · execution order
+[f Filter: All] [/ Search: capacity] [Enter Details] [m Move]                 ╭ More actions ──────╮
+╭ Queue · 2 / 2 ─────────────────────────────────────────────────────╮        │ Task #2            │
+│  #1   Pending  Wait for shared capacity                            │        │› D    Mark done    │
+│› #2   Pending  Next capacity task                                  │        │  B    Stop after   │
+│                                                                    │        │  c    Models       │
+│                                                                    │        │  b    Break down   │
+│                                                                    │        │  R    Supersede    │
+│                                                                    │        │  d    Discussion   │
+│                                                                    │        │ Current #1         │
+│                                                                    │        │  r    Run          │
+│                                                                    │        │ Queue              │
+│                                                                    │        │  i    Insert       │
+│                                                                    │        │  /    Search       │
+│                                                                    │        │  f    Filter       │
+│                                                                    │        │  Del  Clear        │
+│                                                                    │        │  o    Import       │
+│                                                                    │        │  E    Export       │
+│                                                                    │        │  w    Review queue │
+│                                                                    │        │ ktask              │
+│                                                                    │        │  S    Stats        │
+│                                                                    │        │  l    Events       │
+│                                                                    │        │  ?    Help         │
+│                                                                    │        │  q    Quit         │
+╰────────────────────────────────────────────────────────────────────╯        ╰────────────────────╯
+#2 [Enter Details] [e Edit] [m Move] [x Cancel] [a Add] #1 [+ Raise and resume] [Copy] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
