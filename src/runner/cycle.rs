@@ -427,6 +427,10 @@ fn starting_state(
     Ok(None)
 }
 
+fn requires_repeat_checks(service: &Service, run: &Run) -> Result<bool> {
+    Ok(run.definition.check_runs > 1 && !service.at_starting_state(run)?)
+}
+
 fn verify_work(
     service: &mut Service,
     run: &Run,
@@ -444,7 +448,7 @@ fn verify_work(
 
     let base = review_range(service, run, ctx, &before)?;
     let source = (before.as_str(), base.base());
-    let verification = if run.definition.check_runs > 1 && !service.at_starting_state(run)? {
+    let verification = if requires_repeat_checks(service, run)? {
         checks::repeat(service, run, ctx, checks, source)?
     } else {
         checks::run(
@@ -609,7 +613,7 @@ fn remediated(
                 .push_str(&format!("\nremediator: accepted the work: {reason}"));
             progress.why = format!("{ACCEPTED_BY_REMEDIATOR} {}", headline(&reason));
             service.note(run, &progress.why)?;
-            if run.definition.check_runs > 1 && !service.at_starting_state(run)? {
+            if requires_repeat_checks(service, run)? {
                 progress.phase = Phase::VerifyFix;
                 progress.verified_tree.clear();
                 return Ok(());
