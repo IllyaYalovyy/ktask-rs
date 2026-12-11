@@ -73,6 +73,57 @@ fn repeat_checks_execute_each_suite_even_after_an_unchanged_repair() -> Result {
 }
 
 #[test]
+fn worktree_change_reports_share_the_same_details() -> Result {
+    for (runs, check, when) in [
+        ("1", "source stability", "during supervisor checks"),
+        (
+            "1",
+            "second",
+            "after an earlier check, before the next check launched",
+        ),
+        ("2", "build", "during repeat verification"),
+    ] {
+        let f = Fixture::new()?;
+        f.ok(&[
+            "check-set",
+            "build",
+            "--command",
+            r#"set -e
+if [ ! -f "$HOME/expected-tree" ]; then
+    export GIT_INDEX_FILE="$TMPDIR/verification-index"
+    git add -A
+    git write-tree > "$HOME/expected-tree"
+    printf 'changed during verification\n' > README.md
+fi"#,
+        ])?;
+        if check == "second" {
+            f.ok(&["check-set", "second", "--command", "true"])?;
+        }
+        f.add("Reject a check that changes the worktree")?;
+        f.ok(&["edit", "1", "--check-runs", runs])?;
+        f.ok(&["run"])?;
+        f.state("succeeded")?;
+
+        let task = f.ok(&["show", "1"])?;
+        let rounds = task["attempts"][0]["repair_rounds"].as_array().unwrap();
+        assert_eq!(rounds.len(), 1, "{task}");
+        assert_eq!(rounds[0]["check"], check);
+        let expected = fs::read_to_string(f.scratch.path().join("expected-tree"))?;
+        let observed = f.git(&["rev-parse", "HEAD^{tree}"])?;
+        assert_ne!(expected.trim(), observed.trim());
+        let report = format!(
+            "Worktree changed {when}. Check {check} cannot verify a stable source state. Expected tree {}; observed tree {}; differing paths: M README.md. Make verification read-only with respect to project source.",
+            expected.trim(),
+            observed.trim(),
+        );
+        let prompt = fs::read_to_string(f.scratch.path().join("prompt-repair-worker"))?;
+        assert!(prompt.lines().any(|line| line == report), "{prompt}");
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+#[test]
 fn repeat_checks_resume_on_the_same_tree_and_restart_on_a_changed_tree() -> Result {
     for edit_tree in [false, true] {
         let f = Fixture::new()?;

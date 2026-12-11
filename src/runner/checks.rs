@@ -1,5 +1,5 @@
 use super::{
-    Context, Outcome,
+    Context, Outcome, Workspace,
     backoff::{self, Notice},
     check_output,
     worker_io::{Finish, execute, producer_notice},
@@ -50,19 +50,12 @@ pub(super) fn run(
     for (index, check) in checks.iter().enumerate() {
         let observed = ctx.workspace.fingerprint(&ctx.scratch_root())?;
         if observed != tree {
-            let paths = ctx.workspace.tree_difference(tree, &observed)?;
             let when = if index == 0 {
                 "before the first check launched"
             } else {
                 "after an earlier check, before the next check launched"
             };
-            return Ok(Outcome::VerificationFailed {
-                check: check.name.clone(),
-                report: format!(
-                    "Worktree changed {when}; check {} cannot verify a stable source state. Expected tree {tree}; observed tree {observed}; differing paths: {paths}. Make verification read-only with respect to project source.",
-                    check.name
-                ),
-            });
+            return worktree_changed(ctx.workspace, &check.name, tree, &observed, when);
         }
         let check = effective_check(service, run, check)?;
         match recorded_result(service, run, ctx, &check, (tree, base))? {
@@ -159,18 +152,18 @@ pub(super) fn repeat(
     Ok(Outcome::Passed(evidence))
 }
 
-fn unstable_repeat_tree(
-    ctx: &Context<'_>,
-    check: &Check,
-    tree: &str,
+pub(super) fn worktree_changed(
+    workspace: &Workspace,
+    check: &str,
+    expected: &str,
     observed: &str,
+    when: &str,
 ) -> Result<Outcome> {
-    let paths = ctx.workspace.tree_difference(tree, observed)?;
+    let paths = workspace.tree_difference(expected, observed)?;
     Ok(Outcome::VerificationFailed {
-        check: check.name.clone(),
+        check: check.to_owned(),
         report: format!(
-            "Worktree changed during repeat verification with check {}. Expected tree {tree}; observed tree {observed}; differing paths: {paths}. Make verification read-only with respect to project source.",
-            check.name
+            "Worktree changed {when}. Check {check} cannot verify a stable source state. Expected tree {expected}; observed tree {observed}; differing paths: {paths}. Make verification read-only with respect to project source."
         ),
     })
 }
@@ -210,7 +203,13 @@ fn launch(
             if repeat.is_some() {
                 let observed = ctx.workspace.fingerprint(&ctx.scratch_root())?;
                 if observed != source.0 {
-                    return unstable_repeat_tree(ctx, check, source.0, &observed);
+                    return worktree_changed(
+                        ctx.workspace,
+                        &check.name,
+                        source.0,
+                        &observed,
+                        "before a repeat check launched",
+                    );
                 }
             }
             run_recorded(service, run, ctx, check, source, repeat)
@@ -607,7 +606,13 @@ fn run_one(
     }
     if repeat.is_some() && transcript_tree != tree && matches!(outcome, Outcome::Passed(_)) {
         return Ok((
-            unstable_repeat_tree(ctx, check, tree, &transcript_tree)?,
+            worktree_changed(
+                ctx.workspace,
+                &check.name,
+                tree,
+                &transcript_tree,
+                "during repeat verification",
+            )?,
             log,
             check_report,
         ));

@@ -466,13 +466,13 @@ fn verify_work(
     };
     let after = ctx.workspace.fingerprint(&workers)?;
     if before != after {
-        let paths = ctx.workspace.tree_difference(&before, &after)?;
-        return Ok(Outcome::VerificationFailed {
-            check: "source stability".into(),
-            report: format!(
-                "Worktree changed during supervisor checks; their results do not verify a stable source state. Expected tree {before}; observed tree {after}; differing paths: {paths}. Make verification read-only with respect to project source."
-            ),
-        });
+        return checks::worktree_changed(
+            ctx.workspace,
+            "source stability",
+            &before,
+            &after,
+            "during supervisor checks",
+        );
     }
     let scope = review_scope(service, run, ctx, &after)?;
     progress.verified_tree = after;
