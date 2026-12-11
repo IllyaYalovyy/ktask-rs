@@ -57,9 +57,10 @@ the next launch reclaims abandoned scratch directories; ownership locks protect 
 Tests use private homes and app roots under `$TMPDIR/ktask-test-scratch/` (system temporary
 directory when unset), cleaned on success or panic. The next test reclaims crash debris.
 
-The TUI opens **Current Task**, with separate **Projects**, **Queue**, **History**,
-**Configuration** and **About** screens. Normal startup opens real SQLite tasks for the
-current directory. **Projects** lists every project of the instance with its state, queue size and
+The TUI opens **Current Task**, with separate **Projects**, **Queue**, **History**, and
+**Configuration** screens. The **About** dialog opens from **Configuration**.
+Normal startup opens real SQLite tasks for the current directory.
+**Projects** lists every project of the instance with its state, queue size and
 current task; Enter opens one in the same terminal, and each project keeps its own queue,
 background runner and place on screen. Started in a directory that is not a project, while
 other projects exist, the TUI opens **Projects** and registers nothing until **n Add this
