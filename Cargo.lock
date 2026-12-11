@@ -764,7 +764,7 @@ dependencies = [
 
 [[package]]
 name = "ktask-rs-mk3"
-version = "0.105.46"
+version = "0.105.47"
 dependencies = [
  "clap",
  "crossterm",

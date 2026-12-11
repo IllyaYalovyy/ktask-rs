@@ -11,7 +11,7 @@ use crate::{
         Service,
         delivery::Stage,
         execution::{Check, Run},
-        progress::{PLAN_ROUNDS, Phase, Progress, REPAIR_ROUNDS},
+        progress::{Decision, PLAN_ROUNDS, Phase, Progress, REPAIR_ROUNDS},
         repair_round,
         stop::CHECKS_STILL_FAIL,
         workflow::Stage as WorkflowStage,
@@ -316,17 +316,7 @@ fn phases(
                         &report,
                     )?;
                 } else {
-                    prepare_check_repair(progress, &report);
-                    service.save_repair_round(
-                        run,
-                        progress,
-                        &repair_round::Start {
-                            stage: WorkflowStage::Verify,
-                            check: Some(&check),
-                            summary: None,
-                        },
-                        None,
-                    )?;
+                    start_verify_repair(service, run, progress, &check, &report, None)?;
                     continue;
                 }
             }
@@ -835,6 +825,27 @@ fn finding_headline(report: &str) -> String {
         .to_owned()
 }
 
+pub(super) fn start_verify_repair(
+    service: &mut Service,
+    run: &Run,
+    progress: &mut Progress,
+    check: &str,
+    report: &str,
+    decision: Option<&dyn Decision>,
+) -> Result<()> {
+    prepare_check_repair(progress, report);
+    service.save_repair_round(
+        run,
+        progress,
+        &repair_round::Start {
+            stage: WorkflowStage::Verify,
+            check: Some(check),
+            summary: None,
+        },
+        decision,
+    )
+}
+
 pub(super) fn fix_checks(
     service: &Service,
     run: &Run,
@@ -856,7 +867,7 @@ pub(super) fn fix_checks(
     )
 }
 
-pub(super) fn prepare_check_repair(progress: &mut Progress, report: &str) {
+fn prepare_check_repair(progress: &mut Progress, report: &str) {
     progress.round += 1;
     progress.context = format!(
         "Supervisor checks failed, repair round {}/{REPAIR_ROUNDS}. Make every check pass by fixing the cause; never weaken or delete a test, and disable one only as the flaky-test rule allows. Preserve useful work and the full goal.\nPrior failure context (scope only; not proof of current success):\n{report}",

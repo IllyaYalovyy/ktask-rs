@@ -15,9 +15,7 @@ use crate::{
         execution::Run,
         progress::{Phase, Progress, REPAIR_ROUNDS},
         prompt::Turn,
-        repair_round,
         stop::CHECK_TIMEOUT_STOP,
-        workflow::Stage,
     },
     evidence_path::check_transcript_path,
     storage::Result,
@@ -144,20 +142,32 @@ pub(super) fn resolve(
         judgment => judgment,
     };
     let reason = judgment.reason();
-    let verification_repair =
-        progress.phase != Phase::Baseline && matches!(&judgment, Judgment::Repair { .. });
     let (action, extension_ms, stop) = match &judgment {
         Judgment::Repair { plan, .. } => {
             let context = format!(
                 "Check {} timed out after {} ms\n{reason}\nAuthorized timeout repair plan:\n{plan}\n{report}",
                 timeout.name, timeout.timeout_ms
             );
-            if verification_repair {
-                cycle::prepare_check_repair(progress, &context);
-            } else {
+            let decision = TimeoutDecision {
+                step: timeout.step,
+                action: "repair",
+                reason,
+                extension_ms: None,
+            };
+            if progress.phase == Phase::Baseline {
                 diagnosis::apply_repair(service, run, progress, &context)?;
+                service.save_decision(run, progress, &decision)?;
+            } else {
+                cycle::start_verify_repair(
+                    service,
+                    run,
+                    progress,
+                    &timeout.name,
+                    &context,
+                    Some(&decision),
+                )?;
             }
-            ("repair", None, None)
+            return Ok(None);
         }
         Judgment::Extend { .. } => {
             let limit = extension.expect("extension availability checked");
@@ -179,20 +189,7 @@ pub(super) fn resolve(
         reason,
         extension_ms,
     };
-    if verification_repair {
-        service.save_repair_round(
-            run,
-            progress,
-            &repair_round::Start {
-                stage: Stage::Verify,
-                check: Some(&timeout.name),
-                summary: None,
-            },
-            Some(&decision),
-        )?;
-    } else {
-        service.save_decision(run, progress, &decision)?;
-    }
+    service.save_decision(run, progress, &decision)?;
     Ok(stop)
 }
 
