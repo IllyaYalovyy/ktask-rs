@@ -370,11 +370,7 @@ pub fn draw_bar(frame: &mut Frame, app: &mut App, area: Rect) {
         tasks.extend(task);
         let label = control.drawn_label(task);
         let cells = width(&label) as u16;
-        let button_width = if task.is_some() {
-            width(&control.drawn_label(None)) as u16
-        } else {
-            cells
-        };
+        let button_width = width(&control.drawn_label(None)) as u16;
         let rect = Rect::new(x, area.y, cells, 1);
         debug_assert!(rect.right() <= area.right());
         frame.render_widget(
