@@ -2840,6 +2840,175 @@ fn live_sqlite_log_selection_survives_new_output_and_mouse_copy() -> Result {
     }
     Ok(())
 }
+
+#[test]
+fn current_log_stays_on_its_rows_when_repair_text_arrives() -> Result {
+    use ktask_rs_mk3::application::progress::{Phase, Progress};
+
+    const ANCHOR: &str = "ANCHOR retained log text";
+    const BEFORE: &str = "Output before the anchor";
+    const AFTER: &str = "Output after the anchor";
+    const REVIEW: &str = "The export drops its footer. Restore the footer before writing the file.";
+    const CLAIM: &str = "I restored the footer. I also corrected the totals shown for empty groups and confirmed that the export contains every group from the source data, including groups with no recorded values and groups with a zero total.";
+    const SUMMARY: &str = "The export drops its final row. Keep the final row and emit one header. The export must still contain the footer and the correct totals for every group, including groups with zero recorded values. Compare the generated report against the source.";
+
+    for (cols, rows) in [(70, 22), (140, 40)] {
+        for mouse in [false, true] {
+            for stage in ["verify", "review", "validate"] {
+                let scratch = support::sandbox()?;
+                let root = scratch.path();
+                let (mut writer, run) = running_fixture(root, "Read the repair log")?;
+                let db = Database::open_in(&root.join("state/ktask-dev"))?;
+                let mut progress = Progress {
+                    round: 0,
+                    phase: match stage {
+                        "verify" => Phase::Check,
+                        "review" => Phase::Review,
+                        _ => Phase::Validate,
+                    },
+                    context: String::new(),
+                    evidence: String::new(),
+                    verified_tree: String::new(),
+                    why: String::new(),
+                };
+                writer.save_progress(&run, &progress)?;
+                let review = (stage == "review")
+                    .then(|| {
+                        writer.start_ai_step(
+                            &run,
+                            "review",
+                            &ModelConfig {
+                                provider: "codex".into(),
+                                model: "fixture-reviewer".into(),
+                                effort: None,
+                            },
+                            "fixture",
+                            false,
+                            &TemplateHash::of("fixture"),
+                        )
+                    })
+                    .transpose()?;
+                for line in [BEFORE, ANCHOR, AFTER] {
+                    writer.output(&run, "stdout", line)?;
+                }
+
+                let mut t = terminal_at(root, cols, rows)?;
+                t.screen("gate visible before its verdict", |s| s.contains("[o Log]"))?;
+                let opened = if mouse {
+                    t.click("o Log")?;
+                    let open = t.screen("log opened by mouse", |s| s.contains(ANCHOR))?;
+                    let (x, y) = location(&open, ANCHOR)?;
+                    drag(&mut t, (x, y), (x + ANCHOR.len() - 1, y))?;
+                    t.still("marked log text selected", |s| {
+                        s.contains("Log · scrolled") && t.selected_at(x, y)
+                    })?
+                } else {
+                    t.send("o")?;
+                    t.screen("log opened by keyboard", |s| s.contains(ANCHOR))?
+                };
+                let anchor = location(&opened, ANCHOR)?;
+                let assert_log = |t: &Terminal, screen: &str| -> Result {
+                    for line in [BEFORE, ANCHOR, AFTER] {
+                        assert_eq!(
+                            location(screen, line)?,
+                            location(&opened, line)?,
+                            "{screen}"
+                        );
+                    }
+                    if mouse {
+                        assert!(t.selected_at(anchor.0, anchor.1), "{screen}");
+                        assert!(
+                            t.selected_at(anchor.0 + ANCHOR.len() - 1, anchor.1),
+                            "{screen}"
+                        );
+                    }
+                    Ok(())
+                };
+                support::record(&format!("{stage} before summary"), mouse, &opened);
+
+                if let Some(review) = review {
+                    // Review advice is visible during validation. Only the judge starts
+                    // a repair round for findings that survive validation.
+                    db.connection().execute(
+                        "UPDATE attempt_steps SET state='changes_requested',
+                         finished_at_ms=started_at_ms,repair_summary=?2 WHERE id=?1",
+                        rusqlite::params![review.id, REVIEW],
+                    )?;
+                    progress.phase = Phase::Validate;
+                    writer.save_progress(&run, &progress)?;
+                    let advice = t.screen("review advice arrived", |s| {
+                        s.contains("The export drops its footer.")
+                            && s.contains("footer before writing the file.")
+                    })?;
+                    assert_log(&t, &advice)?;
+                    support::record("review advice during validation", mouse, &advice);
+                }
+                progress.phase = Phase::Fix;
+                progress.round = 1;
+                writer.save_progress(&run, &progress)?;
+                db.connection().execute(
+                    "INSERT INTO repair_rounds(event_id,round,stage,check_name,summary)
+                     SELECT id,1,?2,?3,?4 FROM events
+                     WHERE attempt_id=?1 AND kind='workflow.progress' AND workflow_key='fix'
+                     ORDER BY id DESC LIMIT 1",
+                    rusqlite::params![
+                        run.attempt,
+                        if stage == "verify" {
+                            "verify"
+                        } else {
+                            "validate"
+                        },
+                        (stage == "verify").then_some("export"),
+                        (stage != "verify").then_some(SUMMARY),
+                    ],
+                )?;
+                if stage == "verify" {
+                    let pending = t.screen("Verify is waiting for the summary", |s| {
+                        s.contains("Repair summary pending.")
+                    })?;
+                    assert_log(&t, &pending)?;
+                    db.connection()
+                        .execute("UPDATE repair_rounds SET summary=?1", [SUMMARY])?;
+                }
+                let summary = t.screen("repair summary arrived", |s| {
+                    s.contains("The export drops its final row.")
+                        && s.contains("Keep the final row")
+                })?;
+                assert_eq!(summary.contains("See the log."), cols == 70, "{summary}");
+                assert_log(&t, &summary)?;
+                support::record(&format!("{stage} with summary"), mouse, &summary);
+
+                writer.output(&run, "stdout", "New output during the repair")?;
+                db.connection()
+                    .execute("UPDATE repair_rounds SET worker_claim=?1", [CLAIM])?;
+                let claim = t.screen("worker claim arrived", |s| {
+                    s.contains("Worker claim (unverified): I restored the footer.")
+                })?;
+                assert_log(&t, &claim)?;
+                support::record(&format!("{stage} with claim"), mouse, &claim);
+                if mouse {
+                    assert_eq!(mouse_copy(&mut t)?, ANCHOR);
+                }
+                if stage == "verify" {
+                    if mouse {
+                        t.click("Esc Close")?;
+                    } else {
+                        t.send("\x1b")?;
+                    }
+                    let closed = t.screen("closed log shows expanded repair and claim", |s| {
+                        !s.contains("╭ Log ·")
+                            && s.contains("Compare the generated report")
+                            && s.contains("a zero total.")
+                    })?;
+                    support::record("verify with log closed", mouse, &closed);
+                }
+                t.send("q")?;
+                t.finish()?;
+            }
+        }
+    }
+    Ok(())
+}
 /// Sends `keys` and waits for `text`, which only their result may show: not typed text,
 /// a tab label or the global status line.
 fn key(t: &mut Terminal, keys: &str, text: &str) -> Result<String> {

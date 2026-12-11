@@ -52,12 +52,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify <t> → ○ Review│
 │→ ○ Validate → ○ Commit → – Push                                    │
 │                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ────────────────────────────────────[Enter Details]╮
-│result.txt                                                          │
-│Check build: if [ -f result.txt ] && [ ! -f "$HOME/verify-ran" ];   │
-│then                                                                │
-│                    : > "$HOME/verify-ran"                          │
 │                    until [ -f "$HOME/release-verify" ]; do sleep   │
 │0.05; done                                                          │
 │                    echo 'Verify needs one repair'                  │
@@ -75,12 +75,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t>           │
 │→ ▶ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
 │Verify check build failed. Repair summary pending. See the log.     │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ────────────────────────────────────[Enter Details]╮
-│                    : > "$HOME/verify-ran"                          │
-│                    until [ -f "$HOME/release-verify" ]; do sleep   │
-│0.05; done                                                          │
-│                    echo 'Verify needs one repair'                  │
 │                    exit 7                                          │
 │                fi (timeout 3600000 ms)                             │
 │Verify needs one repair                                             │
@@ -205,6 +205,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Running · <t> · attempt 1 of 3                                                                                        │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push                 │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Execution started; results require checks, review and validation                                                      │
@@ -220,11 +225,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
 Run started
@@ -236,6 +236,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t> → ▶ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
 │Verify check build failed. Repair summary pending. See the log.                                                       │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Execution started; results require checks, review and validation                                                      │
@@ -251,11 +256,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Verify needs one repair                                                                                               │
 │                                                                                                                      │
 │repair: codex/execution · resume session                                                                              │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
 Run started

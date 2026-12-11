@@ -5,6 +5,11 @@
 │Running · <t> · attempt 1 of 3                                                                                        │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push                 │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Execution started; results require checks, review and validation                                                      │
@@ -16,11 +21,6 @@
 │Worker criterion claim (unverified) #1 · claimed pass: Workflow · Validate                                            │
 │Check build: touch "$HOME/check-started"; while [ ! -f "$HOME/release-check" ]; do sleep 0.05; done; test -f          │
 │result.txt (timeout 3600000 ms)                                                                                       │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │

@@ -215,20 +215,22 @@ fn terminals(f: &Fixture, mut inspect: impl FnMut(&mut Terminal, bool, u16) -> R
     Ok(())
 }
 
+fn workflow_text(screen: &str) -> Option<String> {
+    let (_, body) = screen.split_once(" Workflow ")?;
+    let (workflow, _) = body.split_once("\n╰")?;
+    Some(
+        workflow
+            .replace('│', " ")
+            .split_whitespace()
+            .collect::<Vec<_>>()
+            .join(" "),
+    )
+}
+
 fn stage_frame(f: &Fixture, label: &str, predicate: impl Fn(&str, u16) -> bool) -> Result {
     terminals(f, |t, mouse, cols| {
         let screen = t.screen(label, |s| {
-            s.split_once(" Workflow ").is_some_and(|(_, body)| {
-                let workflow = body
-                    .split_once(" Task brief ")
-                    .map_or(body, |(workflow, _)| workflow);
-                let text = workflow
-                    .replace('│', " ")
-                    .split_whitespace()
-                    .collect::<Vec<_>>()
-                    .join(" ");
-                predicate(&text, cols)
-            })
+            workflow_text(s).is_some_and(|text| predicate(&text, cols))
         })?;
         support::record(label, mouse, &screen);
         Ok(())
@@ -446,11 +448,22 @@ fn current_counts_blocking_lenses_and_keeps_their_names_after_resume() -> Result
         } else {
             "TWO BLOCKING LENSES"
         };
-        stage_frame(&f, label, |s, _| {
-            s.contains("Review found 2 blockers · awaiting validation")
-                && s.contains("Concurrent retries overwrite data.")
-                && s.contains("Expired invites still work.")
-                && !s.contains("Repair summary unavailable")
+        let shows_blockers = |screen: &str| {
+            workflow_text(screen).is_some_and(|text| {
+                text.contains("Review found 2 blockers · awaiting validation")
+                    && text.contains("Concurrent retries overwrite data.")
+                    && text.contains("Expired invites still work.")
+                    && !text.contains("Repair summary unavailable")
+            })
+        };
+        terminals(&f, |t, mouse, _| {
+            let closed = t.screen(label, shows_blockers)?;
+            support::record(label, mouse, &closed);
+            press(t, mouse, "o Log", "o")?;
+            let open = t.screen("log open while validation waits", |s| s.contains("╭ Log ·"))?;
+            assert!(shows_blockers(&open), "{open}");
+            support::record(&format!("{label} WITH LOG OPEN"), mouse, &open);
+            Ok(())
         })?;
         release(&f, "release-validation")?;
         assert!(runner.0.wait()?.success());

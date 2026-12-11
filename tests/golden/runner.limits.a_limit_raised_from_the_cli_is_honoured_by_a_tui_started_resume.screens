@@ -105,12 +105,12 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t>           │
 │→ ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
 │Why: Limit scratch_bytes · now 4194304 · needed 3002368             │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ────────────────────────────────────[Enter Details]╮
-│Worker criterion claim (unverified) #1 · claimed pass: Inspected    │
-│result.txt                                                          │
-│Check build: printf x >> "$HOME/check-runs"; head -c 3000000        │
-│/dev/zero > "$TMPDIR/flood.bin"; if [ ! -f "$HOME/flooded" ]; then  │
 │touch "$HOME/flooded"; exec sleep infinity; fi; test -f result.txt  │
 │(timeout 3600000 ms)                                                │
 │Diagnosing resource limit breach: codex/remediation · read-only     │

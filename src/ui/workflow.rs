@@ -21,6 +21,8 @@ use ratatui::{
 };
 use std::borrow::Cow;
 
+const SUMMARY_ROWS: usize = 4;
+
 fn symbol(state: State) -> (&'static str, Color) {
     match state {
         State::Active => ("▶", ACCENT),
@@ -334,29 +336,14 @@ pub(super) fn lines(
         .filter(|_| recorded_current.is_some())
         .and_then(|p| p.live_repair.as_ref());
     let review = path.and_then(|p| p.review_summary.as_deref());
-    if let Some(repair) = active {
-        append_summary(&mut lines, &repair.reason(), columns, tone);
-        if let Some(claim) = &repair.worker_claim {
-            append_summary(
-                &mut lines,
-                &format!("Worker claim (unverified): {claim}"),
-                columns,
-                tone,
-            );
-        }
-    } else if let Some(review) = review {
-        append_summary(&mut lines, review, columns, tone);
-    }
-    if let Some(redirect) = path
+    let detail = active.map(|repair| repair.reason());
+    let detail = detail.as_deref().or(review);
+    let claim = active
+        .and_then(|repair| repair.worker_claim.as_deref())
+        .map(|claim| format!("Worker claim (unverified): {claim}"));
+    let redirect = path
         .filter(|_| recorded_current.is_some())
-        .and_then(|p| p.redirect.as_ref())
-    {
-        lines.extend(
-            redirect_rows(redirect, columns)
-                .into_iter()
-                .map(|line| Line::styled(line, Style::new().fg(tone))),
-        );
-    }
+        .and_then(|p| p.redirect.as_ref());
     let reason = reason.or_else(|| {
         if active.is_some() || review.is_some() {
             return None;
@@ -379,6 +366,37 @@ pub(super) fn lines(
             reason.split_whitespace().collect::<Vec<_>>().join(" ")
         )
     });
+    if app.output == Output::Log
+        && attempt.is_some_and(|attempt| attempt.workflow.is_some())
+        && matches!(task.status(), Status::Running | Status::Paused)
+        && (active.is_some()
+            || matches!(
+                current,
+                Stage::Verify | Stage::Review | Stage::Validate | Stage::Repair
+            ))
+    {
+        let direction = redirect.map(redirect_text);
+        // Review advice can include a count above the individual blocker names.
+        let detail_limit = if active.is_some() { 2 } else { SUMMARY_ROWS };
+        let sections = [
+            (detail, detail_limit, "See the log."),
+            (claim.as_deref(), 2, "See the log."),
+            (direction.as_deref(), 2, "See Path."),
+            (reason.as_deref(), 2, "See the log."),
+        ];
+        append_open_log_details(&mut lines, &sections, columns, tone);
+        return lines;
+    }
+    for summary in [detail, claim.as_deref()].into_iter().flatten() {
+        append_summary(&mut lines, summary, columns, tone);
+    }
+    if let Some(redirect) = redirect {
+        lines.extend(
+            redirect_rows(redirect, columns)
+                .into_iter()
+                .map(|line| Line::styled(line, Style::new().fg(tone))),
+        );
+    }
     // An ops sentence is written once for its text, so it can wrap in full.
     let summarized = super::current::ops_reason(app, task).is_some();
     if !summarized && app.output != Output::Hidden && active.is_none() && review.is_none() {
@@ -404,19 +422,68 @@ pub(super) fn lines(
     lines
 }
 
-/// The judge's evidence for a redirect in force, at most two rows.
-fn redirect_rows(redirect: &Recorded, columns: usize) -> Vec<String> {
-    let text = format!(
+fn redirect_text(redirect: &Recorded) -> String {
+    format!(
         "Direction · round {} · not improving, redirected: {}",
         redirect.round,
         one_line(&redirect.evidence)
-    );
-    let mut rows = wrapped(&text, columns.max(1));
+    )
+}
+
+/// The judge's evidence for a redirect in force, at most two rows.
+fn redirect_rows(redirect: &Recorded, columns: usize) -> Vec<String> {
+    let mut rows = wrapped(&redirect_text(redirect), columns.max(1));
     if rows.len() > 2 {
         rows.truncate(2);
         if let Some(last) = rows.last_mut() {
             *last = shortened(&format!("{last}…"), columns);
         }
+    }
+    rows
+}
+
+fn append_open_log_details(
+    lines: &mut Vec<Line<'static>>,
+    sections: &[(Option<&str>, usize, &str)],
+    columns: usize,
+    tone: Color,
+) {
+    // Reserve space before a verdict enters Repair, since that transition can
+    // wrap the rail as well as introduce a summary. Selections use screen rows.
+    const WORKFLOW_ROWS: usize = 8;
+    const HEADER_ROWS: usize = 4;
+    if lines.len() > HEADER_ROWS {
+        lines.truncate(HEADER_ROWS - 1);
+        lines.push(Line::styled("More stages in Path.", Style::new().fg(MUTED)));
+    }
+    let mut remaining = sections
+        .iter()
+        .filter(|(text, _, _)| text.is_some())
+        .count();
+    for &(text, max_rows, pointer) in sections {
+        if let Some(text) = text {
+            remaining -= 1;
+            // Leave at least one row for each of the remaining sections.
+            let limit = (WORKFLOW_ROWS - lines.len() - remaining).min(max_rows);
+            lines.extend(
+                compact_rows(text, columns, limit, pointer)
+                    .into_iter()
+                    .map(|line| Line::styled(line, Style::new().fg(tone))),
+            );
+        }
+    }
+    lines.resize_with(WORKFLOW_ROWS, Line::default);
+}
+
+fn compact_rows(text: &str, columns: usize, limit: usize, pointer: &str) -> Vec<String> {
+    let mut rows = wrapped(text.trim(), columns);
+    if rows.len() > limit {
+        rows.truncate(limit);
+        let last = rows
+            .last_mut()
+            .expect("a compact summary allows at least one row");
+        let preview = super::text::clip(last, columns.saturating_sub(width(pointer) + 2));
+        *last = format!("{}… {pointer}", preview.trim_end());
     }
     rows
 }
@@ -430,22 +497,21 @@ fn append_summary(lines: &mut Vec<Line<'static>>, summary: &str, columns: usize,
 }
 
 fn summary_rows(summary: &str, columns: usize) -> Vec<String> {
-    const MAX_ROWS: usize = 4;
     const MORE: &str = "See the log for the rest.";
     let width = columns.max(1);
     let summary = summary.trim();
     let mut rows = wrapped(summary, width);
-    if rows.len() <= MAX_ROWS {
+    if rows.len() <= SUMMARY_ROWS {
         return rows;
     }
     let complete_sentences = sentence_ends(summary)
         .map(|end| wrapped(&format!("{} {MORE}", &summary[..end]), width))
-        .take_while(|rows| rows.len() <= MAX_ROWS)
+        .take_while(|rows| rows.len() <= SUMMARY_ROWS)
         .last();
     complete_sentences.unwrap_or_else(|| {
         // If even the first sentence is too long, keep a preview and a separate log pointer.
         let pointer = wrapped(MORE, width);
-        rows.truncate(MAX_ROWS.saturating_sub(pointer.len()));
+        rows.truncate(SUMMARY_ROWS.saturating_sub(pointer.len()));
         rows.extend(pointer);
         rows
     })

@@ -5,6 +5,11 @@
 │Running · <t> · attempt 1 of 1                                                                                        │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify! <t> → ○ Review → ○ Validate → ○ Commit → – Push                │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Execution started; results require checks, review and validation                                                      │
@@ -13,11 +18,6 @@
 │Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt                                           │
 │Check build: test -f result.txt (timeout 3600000 ms)                                                                  │
 │Check infrastructure failed · automatic retry 1/2 after 1s · transcript retained; Pause cancels                       │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -40,6 +40,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Paused · <t> · attempt 1 of 1                                                                                         │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ‖ Verify! <t> → ○ Review → ○ Validate → ○ Commit → – Push                │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Execution started; results require checks, review and validation                                                      │
@@ -48,11 +53,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt                                           │
 │Check build: test -f result.txt (timeout 3600000 ms)                                                                  │
 │Check infrastructure failed · automatic retry 1/2 after 1s · transcript retained; Pause cancels                       │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -110,6 +110,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Running · <t> · attempt 1 of 1                                                                                        │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify! <t> → ○ Review → ○ Validate → ○ Commit → – Push                │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Execution started; results require checks, review and validation                                                      │
@@ -120,11 +125,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Check infrastructure failed · automatic retry 1/2 after 1s · transcript retained; Pause cancels                       │
 │Check build: test -f result.txt (timeout 3600000 ms)                                                                  │
 │Check infrastructure failed · automatic retry 2/2 after 2s · transcript retained; Pause cancels                       │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
@@ -145,6 +145,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Paused · <t> · attempt 1 of 1                                                                                         │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ‖ Verify! <t> → ○ Review → ○ Validate → ○ Commit → – Push                │
 │                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
 │Execution started; results require checks, review and validation                                                      │
@@ -155,11 +160,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Check infrastructure failed · automatic retry 1/2 after 1s · transcript retained; Pause cancels                       │
 │Check build: test -f result.txt (timeout 3600000 ms)                                                                  │
 │Check infrastructure failed · automatic retry 2/2 after 2s · transcript retained; Pause cancels                       │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
-│                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
 │                                                                                                                      │
