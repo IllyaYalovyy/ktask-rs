@@ -92,7 +92,11 @@ fn queue_controls(app: &App) -> Vec<(&'static str, Action)> {
             add,
         ]
     };
-    let (run, alternate) = run_controls(app);
+    let RunControls {
+        leading: run,
+        alternate,
+        ..
+    } = run_controls(app);
     // Keep the asking task's reply visible beside its draft controls at narrow widths.
     if run.1 == Reply {
         commands.insert(0, run);
@@ -198,15 +202,30 @@ fn available(app: &App) -> Vec<Control> {
 
 type Command = (&'static str, Action);
 
-/// The first control leads. The alternate is offered when both can act on the wait.
-pub(super) fn run_controls(app: &App) -> (Command, Option<Command>) {
+pub(super) struct RunControls {
+    pub(super) leading: Command,
+    pub(super) alternate: Option<Command>,
+    /// The Pause candidate on Current, still subject to ordinary action eligibility.
+    pub(super) pause: Option<Command>,
+}
+
+pub(super) fn run_controls(app: &App) -> RunControls {
+    let pause = Some(("p Pause", Action::Pause));
     if app.run_shortcut() == Action::Reply {
-        return (("r Answer", Action::Reply), None);
+        return RunControls {
+            leading: ("r Answer", Action::Reply),
+            alternate: None,
+            pause,
+        };
     }
     let run = (run_label(app), Action::Run);
     let raise = ("+ Raise and resume", Action::RaiseResume);
     let Some(task) = app.current().filter(|_| app.enabled(Action::RaiseResume)) else {
-        return (run, None);
+        return RunControls {
+            leading: run,
+            alternate: None,
+            pause,
+        };
     };
     if app
         .launch_storage_pause
@@ -214,7 +233,11 @@ pub(super) fn run_controls(app: &App) -> (Command, Option<Command>) {
         .is_some_and(|pause| pause.task == task.id as i64)
     {
         // Ordinary cleanup or an external limit change can clear a launch reserve.
-        return (raise, Some(run));
+        return RunControls {
+            leading: raise,
+            alternate: Some(run),
+            pause,
+        };
     }
     if task
         .attempts
@@ -222,9 +245,18 @@ pub(super) fn run_controls(app: &App) -> (Command, Option<Command>) {
         .and_then(|attempt| attempt.resource.as_ref())
         .is_some_and(|pause| pause.repeats() && pause.proposal.is_some())
     {
-        (raise, None)
+        // A repeated breach with a proposed increase makes Raise and resume the only run control.
+        RunControls {
+            leading: raise,
+            alternate: None,
+            pause: None,
+        }
     } else {
-        (run, Some(raise))
+        RunControls {
+            leading: run,
+            alternate: Some(raise),
+            pause,
+        }
     }
 }
 

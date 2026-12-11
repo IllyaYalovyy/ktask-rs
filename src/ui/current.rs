@@ -1,7 +1,7 @@
 //! Current Task: the first unfinished task, its status, activity, and output or report.
 use super::{
     ACCENT, BAD, MUTED, TEXT, WARN,
-    actions::{run_controls, shows_readiness},
+    actions::{RunControls, run_controls, shows_readiness},
     content, panel, panel_button,
     text::{shortened, width, wrapped},
 };
@@ -28,7 +28,11 @@ const QUESTION_ROWS: usize = 3;
 /// Current Task commands, with the task's next step first.
 pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
     use Action::*;
-    let (run, alternate) = run_controls(app);
+    let RunControls {
+        leading: run,
+        alternate,
+        pause,
+    } = run_controls(app);
     let raise_leads = run.1 == RaiseResume;
     let has_output = app.enabled(Output);
     let alternate_before_output = !raise_leads || has_output;
@@ -37,7 +41,6 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
             .current()
             .is_some_and(|task| !task.definition().kind.runs_ai());
     let done = ("D Mark done", MarkDone);
-    let pause = (!raise_leads || alternate.is_some()).then_some(("p Pause", Pause));
     let has_forward = [Run, Reply, Approve]
         .into_iter()
         .any(|action| app.enabled(action));
