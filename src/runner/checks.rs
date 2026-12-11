@@ -260,17 +260,12 @@ fn recorded_repeat(
     } else {
         CheckLog::Unarchived
     };
-    let outcome = if record.passed {
-        Outcome::Passed(record.report.clone())
-    } else {
-        Outcome::Failed("check", record.report.clone())
-    };
-    report_with_log(
+    report_recorded_result(
         service,
         run,
         ctx,
         check,
-        outcome,
+        (record.passed, record.report.clone()),
         &log,
         Some(&record.check_report),
     )
@@ -313,21 +308,33 @@ fn recorded_result(
             ),
         )?;
     }
-    let outcome = if pending.passed {
-        Outcome::Passed(pending.report)
-    } else {
-        Outcome::Failed("check", pending.report)
-    };
-    report_with_log(
+    report_recorded_result(
         service,
         run,
         ctx,
         check,
-        outcome,
+        (pending.passed, pending.report),
         &log,
         pending.check_report.as_ref(),
     )
     .map(Some)
+}
+
+fn report_recorded_result(
+    service: &Service,
+    run: &Run,
+    ctx: &Context<'_>,
+    check: &Check,
+    (passed, message): (bool, String),
+    log: &CheckLog,
+    report: Option<&CheckReport>,
+) -> Result<Outcome> {
+    let outcome = if passed {
+        Outcome::Passed(message)
+    } else {
+        Outcome::Failed("check", message)
+    };
+    report_with_log(service, run, ctx, check, outcome, log, report)
 }
 
 enum CheckLog {
