@@ -432,6 +432,21 @@ fn verification(sources: &[Observation], confirmed_only: bool) -> Verification {
     }
 }
 
+fn check_sources(
+    db: &Connection,
+    catalog: &Catalog,
+    entry: &Entry,
+    confirmed_only: bool,
+    checks: Option<&mut SourceChecks>,
+) -> Result<(Verification, Vec<Observation>)> {
+    let sources = observations(db, catalog, &entry.id, false)?;
+    let verified = verification(&sources, confirmed_only);
+    if let Some(checks) = checks {
+        checks.record(catalog, entry, verified);
+    }
+    Ok((verified, sources))
+}
+
 fn expedite_review(db: &Connection, project: i64, now: i64) -> Result<bool> {
     Ok(db.execute(
         "UPDATE knowledge_catalogs SET due_at_ms=?2
@@ -684,11 +699,8 @@ fn detail(
     if !all && entry.status != Status::Active {
         return Ok(None);
     }
-    let mut sources = observations(db, catalog, &entry.id, false)?;
-    let verification = verification(&sources, entry.status == Status::Active);
-    if let Some(checks) = checks {
-        checks.record(catalog, &entry, verification);
-    }
+    let (verification, mut sources) =
+        check_sources(db, catalog, &entry, entry.status == Status::Active, checks)?;
     if !all && !entry.visible_by_default(verification) {
         return Ok(None);
     }
@@ -1362,11 +1374,13 @@ fn search(
     for (_, entry, origin) in ranked {
         let verified = if origin == project {
             let catalog = catalog(&tx, project)?.ok_or(rusqlite::Error::InvalidQuery)?;
-            let verified = verification(
-                &observations(&tx, &catalog, &entry.id, false)?,
+            let (verified, _) = check_sources(
+                &tx,
+                &catalog,
+                &entry,
                 entry.status == Status::Active,
-            );
-            checks.record(&catalog, &entry, verified);
+                Some(&mut checks),
+            )?;
             verified
         } else {
             if !sharing::eligible(&tx, project, origin, &entry, &mut checks)? {

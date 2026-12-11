@@ -226,8 +226,7 @@ pub(super) fn eligible(
     let Some(source) = catalog(db, origin)? else {
         return Ok(false);
     };
-    let verified = verification(&observations(db, &source, &entry.id, false)?, true);
-    checks.record(&source, entry, verified);
+    let (verified, _) = check_sources(db, &source, entry, true, Some(checks))?;
     if !entry.visible_by_default(verified) {
         return Ok(false);
     }
@@ -244,8 +243,7 @@ pub(super) fn eligible(
     for row in stmt.query_map(params![project, entry.advice.topic, entry.id], Entry::read)? {
         let local_entry = row?;
         if local_entry.id == entry.id || local_entry.advice.overlaps(&entry.advice) {
-            let verified = verification(&observations(db, &local, &local_entry.id, false)?, true);
-            checks.record(&local, &local_entry, verified);
+            let (verified, _) = check_sources(db, &local, &local_entry, true, Some(checks))?;
             if local_entry.visible_by_default(verified) {
                 return Ok(false);
             }
