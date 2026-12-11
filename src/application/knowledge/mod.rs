@@ -493,7 +493,10 @@ impl SourceChecks {
     fn record(&mut self, catalog: &Catalog, entry: &Entry, verification: Verification) {
         if entry.status == Status::Active {
             let withheld = !entry.visible_by_default(verification);
-            if withheld != entry.source_withheld && (!withheld || catalog.review_enabled) {
+            // Skip the write lock when the read snapshot already rules out withholding.
+            // source_check_prefilter_matches_persistence checks this against the SQL guard.
+            let schedule_allows_recording = !withheld || catalog.review_enabled;
+            if withheld != entry.source_withheld && schedule_allows_recording {
                 self.0.push(SourceCheck {
                     project: catalog.project,
                     generation: catalog.generation,

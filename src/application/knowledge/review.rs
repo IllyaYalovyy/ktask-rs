@@ -974,6 +974,56 @@ mod tests {
     }
 
     #[test]
+    fn source_check_prefilter_matches_persistence() -> Result<()> {
+        let temp = tempfile::tempdir_in(std::env::temp_dir())?;
+        let root = temp.path().join("project");
+        fs::create_dir(&root)?;
+        fs::write(root.join("safe"), "Use atomic rename.")?;
+        let mut service = open(&temp.path().join("state"), &root)?;
+        let id = record(&mut service, "atomic", "Use atomic rename", "safe", "")?;
+        service.decide_knowledge(&id, true, "Safe after interruption")?;
+
+        for (interval, can_withhold) in [(0, false), (DEFAULT_INTERVAL_MS, true)] {
+            service.set_knowledge_schedule(interval, now_ms())?;
+            let db = service.db.connection();
+            let project = service.project_id;
+            for (observed, withheld, expected) in [
+                (Verification::Changed, true, can_withhold),
+                (Verification::Verified, false, true),
+            ] {
+                db.execute(
+                    "UPDATE knowledge_entries SET source_withheld=?3,source_review_pending=?3
+                     WHERE project_id=?1 AND id=?2",
+                    params![project, id, !withheld],
+                )?;
+                let snapshot = catalog(db, project)?.unwrap();
+                let before = required_entry(db, project, &id)?;
+                let mut queued = SourceChecks::default();
+                queued.record(&snapshot, &before, observed);
+
+                // Send every transition to SQL independently of the pre-filter.
+                SourceChecks(vec![SourceCheck {
+                    project,
+                    generation: snapshot.generation,
+                    id: id.clone(),
+                    withheld,
+                }])
+                .try_persist(db)?;
+                let after = required_entry(db, project, &id)?;
+                let persisted = after.source_withheld != before.source_withheld;
+                assert_eq!(
+                    !queued.0.is_empty(),
+                    persisted,
+                    "interval {interval}, {observed:?}"
+                );
+                assert_eq!(persisted, expected, "interval {interval}, {observed:?}");
+                assert_eq!(after.source_review_pending, after.source_withheld);
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
     fn lookup_accelerates_review_once_per_detected_source_loss() -> Result<()> {
         let temp = tempfile::tempdir_in(std::env::temp_dir())?;
         let state = temp.path().join("state");
@@ -991,6 +1041,8 @@ mod tests {
         // A clock moved back during review lets a lookup advance even a prepared batch's due time.
         let stale = service.prepare_knowledge_review(periodic)?.unwrap();
         assert!(service.get_knowledge(&id, false)?.is_none());
+        let withheld = required_entry(service.db.connection(), service.project_id, &id)?;
+        assert!(withheld.source_withheld && withheld.source_review_pending);
         let due = service.knowledge_schedule()?.due_at_ms.unwrap();
         assert!(due < periodic);
         let current = service.prepare_knowledge_review(due)?.unwrap();
@@ -1012,9 +1064,25 @@ mod tests {
 
         fs::write(&proof, original)?;
         assert!(service.get_knowledge(&id, false)?.is_some());
+        let restored = required_entry(service.db.connection(), service.project_id, &id)?;
+        assert!(!restored.source_withheld && !restored.source_review_pending);
         service.set_knowledge_schedule(0, due)?;
-        fs::remove_file(&proof)?;
-        assert!(service.get_knowledge(&id, false)?.is_none());
+        fs::write(&proof, "Use atomic rename after syncing the file.")?;
+
+        let mut writer = Database::open_in(&state)?;
+        let lock = writer
+            .connection_mut()
+            .transaction_with_behavior(TransactionBehavior::Immediate)?;
+        let db = service.db.connection();
+        db.busy_timeout(std::time::Duration::ZERO)?;
+        assert!(
+            service
+                .get_knowledge_reporting(&id, false, |error| panic!("{error}"))?
+                .is_none()
+        );
+        lock.rollback()?;
+        let disabled = required_entry(db, service.project_id, &id)?;
+        assert!(!disabled.source_withheld && !disabled.source_review_pending);
         assert!(service.knowledge_schedule()?.due_at_ms.is_none());
         service.set_knowledge_schedule(DEFAULT_INTERVAL_MS, due)?;
         assert!(service.search_knowledge("atomic", 20, false)?.is_empty());
