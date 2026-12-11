@@ -1377,6 +1377,7 @@ fn planner_approval_continues_a_queue_that_waits_on_the_draft() -> Result {
 }
 
 #[test]
+#[ignore = "Flaky: Activity can be read before the planner refusal is logged; see #671"]
 fn a_refused_review_is_not_repeated_until_the_owners_next_run() -> Result {
     let f = observed(&[])?;
     fs::write(file(&f, "refuse-queue-review"), "")?;

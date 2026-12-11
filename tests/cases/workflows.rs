@@ -882,6 +882,21 @@ fn keyboard_execution_retry_pause_resume_stop_human_question_and_completion() ->
     quit(&mut t)
 }
 
+fn assert_header_glyph(
+    t: &Terminal,
+    screen: &str,
+    glyph_and_task: &str,
+    rgb: (u8, u8, u8),
+) -> Result {
+    let header = screen.lines().next().unwrap_or_default();
+    let (col, row) = location(header, glyph_and_task)?;
+    assert!(
+        t.foreground_at(col, row, rgb),
+        "expected foreground {rgb:?} for {glyph_and_task:?} in {header:?}"
+    );
+    Ok(())
+}
+
 #[test]
 fn mouse_execution_logs_attempts_and_statistics() -> Result {
     let sandbox = support::sandbox()?;
@@ -910,12 +925,12 @@ fn mouse_execution_logs_attempts_and_statistics() -> Result {
     })?;
     key(&mut t, "\x1b[5~", "PASS  queue fixture 01")?;
     click(&mut t, "End Follow", "Log · following")?;
-    crate::support::record(
-        "MINIMUM RUNNING",
-        true,
-        &click(&mut t, "r Retry", " : ▶ #1 ")?,
-    );
-    crate::support::record("MINIMUM PAUSED", true, &pause_click(&mut t)?);
+    let running = click(&mut t, "r Retry", " : ▶ #1 ")?;
+    assert_header_glyph(&t, &running, "▶ #1 ", (94, 218, 210))?;
+    crate::support::record("MINIMUM RUNNING", true, &running);
+    let paused = pause_click(&mut t)?;
+    assert_header_glyph(&t, &paused, "‖ #1 ", (255, 199, 105))?;
+    crate::support::record("MINIMUM PAUSED", true, &paused);
     click(&mut t, "r Resume", " : ▶ #1 ")?;
     pause_click(&mut t)?;
     click(&mut t, "s Stop", "Stop #1 Recover a failed check")?;
@@ -925,11 +940,13 @@ fn mouse_execution_logs_attempts_and_statistics() -> Result {
     click(&mut t, "Apply", " : ○ #1 ")?;
     std::fs::remove_file(tick_hold)?;
     click(&mut t, "r Run", " : ▶ #1 ")?;
-    t.screen("fresh run failed", |s| {
+    let failed = t.screen("fresh run failed", |s| {
         s.contains(" : ✗ #1 ") && s.contains("· attempt 1 of 3")
     })?;
+    assert_header_glyph(&t, &failed, "✗ #1 ", (255, 128, 128))?;
     click(&mut t, "D Mark done", "Mark done #1 Recover a failed check")?;
     let marked = click(&mut t, "Apply", " : ! #2 ")?;
+    assert_header_glyph(&t, &marked, "! #2 ", (255, 199, 105))?;
     crate::support::record("MINIMUM HUMAN", true, &marked);
     click(
         &mut t,
@@ -941,6 +958,7 @@ fn mouse_execution_logs_attempts_and_statistics() -> Result {
     let open_question = t.screen("question", |s| {
         s.contains(" : ! #3 ") && s.contains("Which export format")
     })?;
+    assert_header_glyph(&t, &open_question, "! #3 ", (255, 199, 105))?;
     let question_at = location(&open_question, "Which export format")?;
     let selected_question = select(
         &mut t,
