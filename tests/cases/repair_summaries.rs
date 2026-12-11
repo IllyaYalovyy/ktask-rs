@@ -7,7 +7,7 @@ const SCREENS: &str =
     "The Queue empty-state and footer screens differ. I will restore the layout so both views fit.";
 const REVIEW: &str = "The export drops its last row. Restore the row so results include every record, including single-row reports and filtered exports that finish on a page boundary. Recheck the generated file against the source records to verify the exported count.";
 const VALIDATION: &str = "Two blockers remain: missing last row and duplicate header. Keep the row and emit one header so exports can be imported.";
-const CLAIM: &str = "I corrected empty-input totals. The verification now covers empty groups as well as groups containing a zero, with the total rendered consistently for each group in the footer and exported data so downstream consumers receive the same result.";
+const CLAIM: &str = "1. I corrected issue No. 42 during the Jan. 1 rollover and expanded verification to cover empty groups, groups containing a zero and reports with multiple groups, with the total rendered consistently in the footer and exported data and with a regression test that compares the exported rows against the displayed totals so downstream consumers receive the same result.";
 
 fn reply(summary: &str, repair: Option<&str>, blockers: &[&str], criterion_met: bool) -> String {
     json!({
@@ -274,12 +274,10 @@ fn current_explains_each_repair_and_keeps_it_after_resume() -> Result {
     wait_for(&f, "verifying-totals")?;
     stage_frame(&f, "WORKER CLAIM WHILE VERIFYING", |s, cols| {
         s.contains("demo::adds and demo::totals fail")
-            && s.contains("Worker claim (unverified): I corrected empty-input totals.")
             && if cols == 70 {
-                s.contains("See the log for the rest.") && !s.contains("The verification now")
+                s.ends_with("Worker claim (unverified): See the log for the rest.")
             } else {
-                s.contains("consumers receive the same result.")
-                    && !s.contains("See the log for the rest.")
+                s.ends_with(&format!("Worker claim (unverified): {CLAIM}"))
             }
     })?;
     release(&f, "release-check")?;

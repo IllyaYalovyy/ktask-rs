@@ -1,6 +1,6 @@
 [package]
 name = "ktask-rs-mk3"
-version = "0.105.45"
+version = "0.105.46"
 edition = "2024"
 rust-version = "1.97"
 publish = false
@@ -32,6 +32,7 @@ signal-hook = "0.4"
 time = { version = "0.3.55", default-features = false, features = ["std", "local-offset"] }
 sha2 = "0.10"
 sha2-checkpoint = { package = "sha2", version = "0.11" }
+english-pos-tagger = "0.2.0"
 
 [dev-dependencies]
 portable-pty = "0.9.0"

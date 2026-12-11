@@ -135,8 +135,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ✓ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
 │demo::adds and demo::totals fail on empty input. I will return zero │
 │so totals are correct.                                              │
-│Worker claim (unverified): I corrected empty-input totals. See the  │
-│log for the rest.                                                   │
+│Worker claim (unverified): See the log for the rest.                │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
 │• Entered Repair            ││Goal: Create result.txt containing ve…│
@@ -145,6 +144,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  attempt for resume        ││Review: codex/review / none           │
 │• Paused; useful work and   ││Validation: codex/validation / none   │
 │  session retained          ││Remediation: codex/remediation / none │
+│• Pause requested; stopping ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
 
@@ -156,8 +156,9 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10                                                                                     │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ▶ Verify!×2 <t> → ✓ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push                   │
 │demo::adds and demo::totals fail on empty input. I will return zero so totals are correct.                                                │
-│Worker claim (unverified): I corrected empty-input totals. The verification now covers empty groups as well as groups containing a zero,  │
-│with the total rendered consistently for each group in the footer and exported data so downstream consumers receive the same result.      │
+│Worker claim (unverified): 1. I corrected issue No. 42 during the Jan. 1 rollover and expanded verification to cover empty groups, groups │
+│containing a zero and reports with multiple groups, with the total rendered consistently in the footer and exported data and with a       │
+│regression test that compares the exported rows against the displayed totals so downstream consumers receive the same result.             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Entered Repair                                                    ││Goal: Create result.txt containing verified                         │
@@ -169,7 +170,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Entered Implement                                                 ││                                                                    │
 │• Current task attempt recorded                                     ││                                                                    │
 │• Task created                                                      ││                                                                    │
-│                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │

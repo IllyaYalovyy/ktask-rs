@@ -338,9 +338,10 @@ pub(super) fn lines(
     let review = path.and_then(|p| p.review_summary.as_deref());
     let detail = active.map(|repair| repair.reason());
     let detail = detail.as_deref().or(review);
+    const CLAIM_LABEL: &str = "Worker claim (unverified):";
     let claim = active
         .and_then(|repair| repair.worker_claim.as_deref())
-        .map(|claim| format!("Worker claim (unverified): {claim}"));
+        .map(|claim| format!("{CLAIM_LABEL} {claim}"));
     let redirect = path
         .filter(|_| recorded_current.is_some())
         .and_then(|p| p.redirect.as_ref());
@@ -387,9 +388,13 @@ pub(super) fn lines(
         append_open_log_details(&mut lines, &sections, columns, tone);
         return lines;
     }
-    for summary in [detail, claim.as_deref()].into_iter().flatten() {
-        append_summary(&mut lines, summary, columns, tone);
-    }
+    let detail_label = if active.is_some() {
+        "Repair summary:"
+    } else {
+        "Review summary:"
+    };
+    append_summary(&mut lines, detail, detail_label, columns, tone);
+    append_summary(&mut lines, claim.as_deref(), CLAIM_LABEL, columns, tone);
     if let Some(redirect) = redirect {
         lines.extend(
             redirect_rows(redirect, columns)
@@ -488,33 +493,37 @@ fn compact_rows(text: &str, columns: usize, limit: usize, pointer: &str) -> Vec<
     rows
 }
 
-fn append_summary(lines: &mut Vec<Line<'static>>, summary: &str, columns: usize, tone: Color) {
-    lines.extend(
-        summary_rows(summary, columns)
-            .into_iter()
-            .map(|line| Line::styled(line, Style::new().fg(tone))),
-    );
+fn append_summary(
+    lines: &mut Vec<Line<'static>>,
+    summary: Option<&str>,
+    label: &str,
+    columns: usize,
+    tone: Color,
+) {
+    if let Some(summary) = summary {
+        lines.extend(
+            summary_rows(summary, label, columns)
+                .into_iter()
+                .map(|line| Line::styled(line, Style::new().fg(tone))),
+        );
+    }
 }
 
-fn summary_rows(summary: &str, columns: usize) -> Vec<String> {
+fn summary_rows(summary: &str, label: &str, columns: usize) -> Vec<String> {
     const MORE: &str = "See the log for the rest.";
     let width = columns.max(1);
     let summary = summary.trim();
-    let mut rows = wrapped(summary, width);
+    let rows = wrapped(summary, width);
     if rows.len() <= SUMMARY_ROWS {
         return rows;
     }
-    let complete_sentences = sentence_ends(summary)
-        .map(|end| wrapped(&format!("{} {MORE}", &summary[..end]), width))
+    let body = summary.strip_prefix(label).unwrap_or(summary);
+    let label_len = summary.len() - body.len();
+    let complete_sentences = sentence_ends(body)
+        .map(|end| wrapped(&format!("{} {MORE}", &summary[..label_len + end]), width))
         .take_while(|rows| rows.len() <= SUMMARY_ROWS)
         .last();
-    complete_sentences.unwrap_or_else(|| {
-        // If even the first sentence is too long, keep a preview and a separate log pointer.
-        let pointer = wrapped(MORE, width);
-        rows.truncate(SUMMARY_ROWS.saturating_sub(pointer.len()));
-        rows.extend(pointer);
-        rows
-    })
+    complete_sentences.unwrap_or_else(|| wrapped(&format!("{label} {MORE}"), width))
 }
 
 fn loop_label(repair: &crate::application::workflow::Loop) -> String {
@@ -602,19 +611,187 @@ mod tests {
     use super::*;
 
     #[test]
-    fn overflow_preserves_a_sentence_and_keeps_a_preview_when_none_fits() {
-        let sentence = "I fixed the missing row in result.txt.";
-        let oversized = format!("{}ends here.", "The long second sentence ".repeat(12));
-        let text = format!("Worker claim (unverified): {sentence} {oversized}");
-        let rows = summary_rows(&text, 68);
+    fn summary_rows_preserves_fitting_text_and_complete_sentences() {
+        let label = "Worker claim (unverified):";
+        let sentences = "I fixed issue No. 42 in result.txt. I also fixed the header.";
+        let fitting = format!("{label}\n{sentences}\nI checked the export.\nThe test is ready.");
         assert_eq!(
-            rows.join(" "),
-            format!("Worker claim (unverified): {sentence} See the log for the rest.")
+            summary_rows(&fitting, label, 70),
+            [
+                label,
+                sentences,
+                "I checked the export.",
+                "The test is ready."
+            ]
         );
-        let rows = summary_rows(&oversized, 68);
-        assert_eq!(rows.len(), 4);
-        assert!(rows[0].starts_with("The long second sentence"));
-        assert_eq!(rows[3], "See the log for the rest.");
+        let oversized = format!("{}ends here.", "The long last sentence ".repeat(24));
+        let text = format!("{label} {sentences} {oversized}");
+        assert_eq!(
+            summary_rows(&text, label, 70).join(" "),
+            format!("{label} {sentences} See the log for the rest.")
+        );
+        let answer = "I changed the default answer to no.";
+        for (first, next) in [
+            (answer, "42 regression cases now cover"),
+            (answer, "The regression tests now cover"),
+            (
+                "I finished the update in Jan.",
+                "12 regression cases now cover",
+            ),
+            (
+                "I finished the update on 1 Jan.",
+                "12 regression cases now cover",
+            ),
+            ("I restored the export.", "ktask now lists every record in"),
+        ] {
+            let text = format!("{label} {first} {next} {oversized}");
+            for columns in [70, 100] {
+                assert_eq!(
+                    summary_rows(&text, label, columns).join(" "),
+                    format!("{label} {first} See the log for the rest."),
+                    "{first} at {columns} columns"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn summary_rows_shows_only_label_and_pointer_when_first_sentence_overflows() {
+        let claim_label = "Worker claim (unverified):";
+        for start in [
+            "I corrected empty-input totals",
+            "1. Restore the missing export rows",
+            "I fixed the Jan. 1 rollover by comparing the exported totals",
+            "I repaired the 1 Jan. rollover by comparing the exported totals",
+            "I fixed the Sept. 30 rollover by comparing the exported totals",
+            "I corrected issue No. 42",
+            "I corrected issue no. 42",
+            "I corrected issue no. 42 regression cases now cover",
+            "I checked rows up to no. 42",
+            "I moved the default option to no. 42 in the list",
+            "I corrected the difference between . and the project root",
+            "I corrected the difference between .. and the project root",
+            "I fixed the handling of ! in shell conditions",
+            "I fixed the handling of ? in glob patterns",
+            "I compared expected vs. actual totals",
+            "I checked the totals for Dr. Smith",
+            "I checked the totals for multiple cases, e.g. empty groups",
+        ] {
+            let text = format!("{start} {}ends here.", "and its export ".repeat(30));
+            let claim = format!("{claim_label} {text}");
+            for columns in [70, 100] {
+                assert_eq!(
+                    summary_rows(&text, "Repair summary:", columns),
+                    ["Repair summary: See the log for the rest."],
+                    "{start} at {columns} columns"
+                );
+                assert_eq!(
+                    summary_rows(&claim, claim_label, columns),
+                    ["Worker claim (unverified): See the log for the rest."],
+                    "{start} at {columns} columns"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn summary_rows_distinguishes_continuing_abbreviations_from_sentence_endings() {
+        let label = "Worker claim (unverified):";
+        let tail = format!("{}this week.", "the results and the export ".repeat(24));
+        for (continuation, first_sentence, new_clause) in [
+            (
+                "I moved the default option to no. 42 before release and verified",
+                "I changed the default answer to no.",
+                "42 regression cases now cover",
+            ),
+            (
+                "I fixed the U.S. English locale and verified",
+                "The nightly job now runs at 9 p.m.",
+                "The regression tests now cover",
+            ),
+            (
+                "I changed the default option to no. 42 because it can handle",
+                "I set the answer to no.",
+                "42 cases cover",
+            ),
+            (
+                "I checked rows up to no. 42 in the export and compared",
+                "The confirmation dialog now defaults to no.",
+                "42 regression cases now cover",
+            ),
+            (
+                "I replayed the Jan. 1 rollover and compared",
+                "I finished the update in Jan.",
+                "42 regression cases now cover",
+            ),
+            (
+                "The nightly job runs at 9 p.m. UTC and processes",
+                "The nightly job now runs at 9 p.m.",
+                "Retries begin after checking",
+            ),
+            (
+                "The nightly job runs at 9 p.m. Tuesday and processes",
+                "The nightly job now runs at 9:30 p.m.",
+                "Backups start after checking",
+            ),
+            (
+                "I corrected the conversion from 9 p.m. London time to UTC and verified",
+                "The nightly job now runs at 9 p.m.",
+                "Retries begin after checking",
+            ),
+            (
+                "I fixed the U.S. English locale and verified",
+                "I enabled exports in the U.S.",
+                "Retries now cover",
+            ),
+            (
+                "I corrected the conversion from 9 p.m. New York Time to UTC and verified",
+                "The nightly job now runs at 9 p.m.",
+                "The time changed after testing",
+            ),
+            (
+                "I corrected the U.S. English translation of the export dialog and verified",
+                "I enabled exports in the U.S.",
+                "CI now checks every exported row in",
+            ),
+            (
+                "I corrected the U.S. English translations of the export dialogs and verified",
+                "I enabled exports in the U.S.",
+                "CI checks every exported row in",
+            ),
+            (
+                "I corrected the U.S. English translations used by the export dialog and verified",
+                "I enabled exports in the U.S.",
+                "Each row now includes the results for",
+            ),
+        ] {
+            let one_sentence = format!("{label} {continuation} {tail}");
+            let two_sentences = format!("{label} {first_sentence} {new_clause} {tail}");
+            for columns in [70, 100] {
+                assert_eq!(
+                    summary_rows(&one_sentence, label, columns),
+                    ["Worker claim (unverified): See the log for the rest."],
+                    "{continuation} at {columns} columns"
+                );
+                assert_eq!(
+                    summary_rows(&two_sentences, label, columns).join(" "),
+                    format!("{label} {first_sentence} See the log for the rest."),
+                    "{first_sentence} at {columns} columns"
+                );
+            }
+        }
+
+        let first_sentence = "I changed the export.";
+        let text = format!(
+            "{label} {first_sentence} I moved the default option to no. 42 which will affect {tail}"
+        );
+        for columns in [70, 100] {
+            assert_eq!(
+                summary_rows(&text, label, columns).join(" "),
+                format!("{label} {first_sentence} See the log for the rest."),
+                "a numbered reference in the second sentence at {columns} columns"
+            );
+        }
     }
 
     #[test]
