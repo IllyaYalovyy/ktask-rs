@@ -434,7 +434,7 @@ fn interrupt_maintenance(kill: bool) -> Result {
         command.push_str("touch recovery-stray; ");
     }
     command.push_str(r#"sleep infinity & child=$!; printf '%s\n' "$TMPDIR" "$child" > target/starting; mv target/starting target/started; wait "$child""#);
-    f.ok(&["cache", "set", "--command", &command])?;
+    let enabled = f.ok(&["cache", "set", "--command", &command])?;
     f.add("Resume after interrupted maintenance")?;
     let mut runner = Running(
         f.process()
@@ -461,6 +461,9 @@ fn interrupt_maintenance(kill: bool) -> Result {
             .code(),
         Some(4),
     );
+    let disable = f.process().args(["cache", "disable"]).output()?;
+    assert_eq!(disable.status.code(), Some(4));
+    assert_eq!(f.ok(&["cache"])?, enabled);
 
     if kill {
         runner.0.kill()?;
@@ -531,6 +534,12 @@ fn settings_require_a_fresh_owner_opt_in_after_relocation() -> Result {
         .args(["cache", "set", "--timeout-ms", "22000", "--if-version", "0"])
         .output()?;
     assert_eq!(stale.status.code(), Some(4));
+    assert_eq!(f.ok(&["cache"])?, enabled);
+    let disable = f
+        .process()
+        .args(["cache", "disable", "--if-version", "0"])
+        .output()?;
+    assert_eq!(disable.status.code(), Some(4));
     assert_eq!(f.ok(&["cache"])?, enabled);
     let destination = f.scratch.path().join("relocated");
     fs::rename(&f.root, &destination)?;
