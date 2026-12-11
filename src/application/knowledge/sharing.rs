@@ -218,7 +218,7 @@ pub(super) fn visible_keys(
 
 pub(super) fn eligible(
     db: &Connection,
-    project: i64,
+    local_catalog: &mut LocalCatalog,
     origin: i64,
     entry: &Entry,
     checks: &mut SourceChecks,
@@ -230,20 +230,23 @@ pub(super) fn eligible(
     if !entry.visible_by_default(verified) {
         return Ok(false);
     }
-    if origin == project {
+    if origin == local_catalog.project {
         return Ok(true);
     }
-    let Some(local) = catalog(db, project)? else {
+    let Some(local) = local_catalog.get(db)? else {
         return Ok(true);
     };
     let mut stmt = db.prepare(&format!(
         "SELECT {ENTRY_COLUMNS} FROM knowledge_entries
          WHERE project_id=?1 AND (topic=?2 OR id=?3) AND status='active'"
     ))?;
-    for row in stmt.query_map(params![project, entry.advice.topic, entry.id], Entry::read)? {
+    for row in stmt.query_map(
+        params![local.project, entry.advice.topic, entry.id],
+        Entry::read,
+    )? {
         let local_entry = row?;
         if local_entry.id == entry.id || local_entry.advice.overlaps(&entry.advice) {
-            let (verified, _) = check_sources(db, &local, &local_entry, true, Some(checks))?;
+            let (verified, _) = check_sources(db, local, &local_entry, true, Some(checks))?;
             if local_entry.visible_by_default(verified) {
                 return Ok(false);
             }
@@ -272,7 +275,7 @@ pub(super) fn get(
         return Ok(None);
     };
     let mut entry = required_entry(db, origin, id)?;
-    if !eligible(db, project, origin, &entry, checks)? {
+    if !eligible(db, &mut LocalCatalog::new(project), origin, &entry, checks)? {
         return Ok(None);
     }
     entry.reason = "Published by the instance owner".into();
@@ -735,9 +738,10 @@ impl Service {
         ranked.sort_unstable_by_key(|(matches, entry, _)| {
             (std::cmp::Reverse(*matches), entry.id.clone())
         });
+        let mut local_catalog = LocalCatalog::new(self.project_id);
         let mut selected = Vec::new();
         for (_, entry, origin) in ranked {
-            if eligible(&tx, self.project_id, origin, &entry, &mut checks)? {
+            if eligible(&tx, &mut local_catalog, origin, &entry, &mut checks)? {
                 selected.push(TurnGuidance {
                     id: entry.id,
                     title: entry.advice.title,

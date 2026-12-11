@@ -1023,6 +1023,104 @@ mod tests {
     }
 
     #[test]
+    fn search_reads_the_local_catalog_once_for_shared_and_local_matches() -> Result<()> {
+        use rusqlite::trace::{TraceEvent, TraceEventCodes};
+        use std::sync::{
+            Arc,
+            atomic::{AtomicUsize, Ordering},
+        };
+
+        let scratch =
+            crate::scratch::Scratch::new(&std::env::temp_dir().join("ktask-test-scratch"))?;
+        let state = scratch.path().join("state");
+        let root = scratch.path().join("origin");
+        let second = scratch.path().join("reader");
+        fs::create_dir(&root)?;
+        fs::create_dir(&second)?;
+        for dir in [&root, &second] {
+            fs::write(dir.join("README"), "Recovery rules for checkpoint files")?;
+        }
+        let mut owner = open(&state, &root)?;
+        let mut reader = Service::open(Database::open_in(&state)?, &second, Some("reader"))?;
+        let shared_high = record(
+            &mut owner,
+            "checkpoint-recovery",
+            "Verify recovery",
+            "README",
+            "",
+        )?;
+        let shared_low = record(&mut owner, "recovery", "Record recovery", "README", "")?;
+        let publish = Save {
+            share: true,
+            title: None,
+            guidance: None,
+            applicability: None,
+            reusable_because: None,
+            role: None,
+            category: None,
+            keywords: None,
+            exceptions: None,
+            reason: "Both rules apply to other projects".into(),
+        };
+        for id in [&shared_high, &shared_low] {
+            let token = owner.preview_knowledge_save(id, &publish)?.token;
+            owner.save_knowledge(id, &publish, &token)?;
+        }
+
+        assert!(catalog(reader.db.connection(), reader.project_id)?.is_none());
+        let reads = Arc::new(AtomicUsize::new(0));
+        reader.db.connection_mut().trace_v2(
+            TraceEventCodes::SQLITE_TRACE_STMT,
+            Some({
+                let reads = Arc::clone(&reads);
+                let project_filter = format!("WHERE c.project_id={}", reader.project_id);
+                move |event: TraceEvent<'_>| {
+                    if let TraceEvent::Stmt(statement, _) = event
+                        && statement.sql().contains("FROM knowledge_catalogs c")
+                        && statement
+                            .expanded_sql()
+                            .is_some_and(|sql| sql.ends_with(&project_filter))
+                    {
+                        reads.fetch_add(1, Ordering::Relaxed);
+                    }
+                }
+            }),
+        )?;
+        let shared = reader.search_knowledge("checkpoint", 20, false)?;
+        assert_eq!(
+            shared.into_iter().map(|entry| entry.id).collect::<Vec<_>>(),
+            [shared_high.clone(), shared_low.clone()]
+        );
+        assert_eq!(reads.load(Ordering::Relaxed), 1);
+
+        let local_high = record(
+            &mut reader,
+            "checkpoint-writes",
+            "Write atomically",
+            "README",
+            "",
+        )?;
+        let local_low = record(
+            &mut reader,
+            "journal",
+            "Journal each checkpoint",
+            "README",
+            "",
+        )?;
+        for id in [&local_high, &local_low] {
+            reader.decide_knowledge(id, true, "Verified from the project documentation")?;
+        }
+        reads.store(0, Ordering::Relaxed);
+        let mixed = reader.search_knowledge("checkpoint", 20, false)?;
+        assert_eq!(
+            mixed.into_iter().map(|entry| entry.id).collect::<Vec<_>>(),
+            [local_high, shared_high, local_low, shared_low]
+        );
+        assert_eq!(reads.load(Ordering::Relaxed), 1);
+        Ok(())
+    }
+
+    #[test]
     fn knowledge_lookups_keep_results_when_source_updates_are_locked() -> Result<()> {
         let temp = tempfile::tempdir_in(std::env::temp_dir())?;
         let state = temp.path().join("state");

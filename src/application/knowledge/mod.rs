@@ -324,6 +324,28 @@ fn catalog(db: &Connection, project: i64) -> Result<Option<Catalog>> {
         .optional()?)
 }
 
+// Share one destination catalog lookup, including a missing row, within a read transaction.
+struct LocalCatalog {
+    project: i64,
+    loaded: Option<Option<Catalog>>,
+}
+
+impl LocalCatalog {
+    fn new(project: i64) -> Self {
+        Self {
+            project,
+            loaded: None,
+        }
+    }
+
+    fn get(&mut self, db: &Connection) -> Result<Option<&Catalog>> {
+        if self.loaded.is_none() {
+            self.loaded = Some(catalog(db, self.project)?);
+        }
+        Ok(self.loaded.as_ref().and_then(Option::as_ref))
+    }
+}
+
 fn ensure_catalog(db: &Connection, project: i64, now: i64) -> Result<Catalog> {
     db.execute(
         "INSERT INTO knowledge_catalogs(project_id,interval_ms,due_at_ms) VALUES (?1,?2,?3)
@@ -1370,20 +1392,23 @@ fn search(
                 &b.id,
             ))
     });
+    let mut local_catalog = LocalCatalog::new(project);
     let mut matches = Vec::new();
     for (_, entry, origin) in ranked {
         let verified = if origin == project {
-            let catalog = catalog(&tx, project)?.ok_or(rusqlite::Error::InvalidQuery)?;
+            let catalog = local_catalog
+                .get(&tx)?
+                .ok_or(rusqlite::Error::InvalidQuery)?;
             let (verified, _) = check_sources(
                 &tx,
-                &catalog,
+                catalog,
                 &entry,
                 entry.status == Status::Active,
                 Some(&mut checks),
             )?;
             verified
         } else {
-            if !sharing::eligible(&tx, project, origin, &entry, &mut checks)? {
+            if !sharing::eligible(&tx, &mut local_catalog, origin, &entry, &mut checks)? {
                 continue;
             }
             Verification::Verified
