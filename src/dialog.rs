@@ -821,6 +821,7 @@ pub struct BuildCachePlan {
     pub expected: crate::application::configuration::CacheMaintenance,
     pub command: Option<String>,
     pub timeout_ms: i64,
+    pub saved_message: &'static str,
 }
 
 #[cfg(test)]

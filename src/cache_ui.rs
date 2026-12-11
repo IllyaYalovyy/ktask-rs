@@ -48,20 +48,23 @@ impl StoredWorkspace {
                     .ok()
                     .filter(|&timeout| timeout > 0)
                     .ok_or("Enter a positive timeout in milliseconds")?;
-                if command == expected.command && timeout_ms == expected.timeout_ms {
-                    return Ok(true);
-                }
-                let project = format!("Project {}\n{}", expected.project, expected.root.display());
-                let (title, detail) = match command.as_deref() {
-                    _ if command == expected.command => (
-                        "Change build cache timeout?",
-                        format!("Timeout: {} ms → {timeout_ms} ms", expected.timeout_ms),
-                    ),
+                let (title, detail, saved_message) = match command.as_deref() {
+                    _ if command == expected.command => {
+                        if timeout_ms == expected.timeout_ms {
+                            return Ok(true);
+                        }
+                        (
+                            "Change build cache timeout?",
+                            format!("Timeout: {} ms → {timeout_ms} ms", expected.timeout_ms),
+                            "Build cache timeout saved",
+                        )
+                    }
                     Some(command) => (
                         "Enable build cache maintenance?",
                         format!(
                             "Run before fresh tasks from this folder\nTimeout: {timeout_ms} ms\n\n{command}"
                         ),
+                        "Build cache maintenance enabled",
                     ),
                     None => (
                         "Disable build cache maintenance?",
@@ -69,13 +72,16 @@ impl StoredWorkspace {
                             "Stop running this command\nSaved timeout: {timeout_ms} ms\n\n{}",
                             expected.command.as_deref().unwrap_or("")
                         ),
+                        "Build cache maintenance disabled",
                     ),
                 };
+                let project = format!("Project {}\n{}", expected.project, expected.root.display());
                 *dialog = Dialog::new(
                     DialogKind::BuildCacheConfirm(BuildCachePlan {
                         expected: expected.clone(),
                         command,
                         timeout_ms,
+                        saved_message,
                     }),
                     title,
                     &format!("{project}\n{detail}"),
@@ -93,13 +99,7 @@ impl StoredWorkspace {
                         plan.timeout_ms,
                     )
                     .map_err(|e| e.to_string())?;
-                screen.message(if plan.command == plan.expected.command {
-                    "Build cache timeout saved"
-                } else if plan.command.is_some() {
-                    "Build cache maintenance enabled"
-                } else {
-                    "Build cache maintenance disabled"
-                });
+                screen.message(plan.saved_message);
                 Ok(true)
             }
             _ => Ok(true),
