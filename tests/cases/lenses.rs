@@ -461,40 +461,18 @@ fn json_names(names: &[&str]) -> Value {
     Value::Array(names.iter().map(|n| Value::String((*n).into())).collect())
 }
 
-fn assert_every_lens_ran_in_a_session_of_its_own(f: &Fixture) -> Result {
-    // Every lens ran in every round, one at a time and in the selected order, each in a
-    // session of its own.
+fn assert_lens_sessions(f: &Fixture, expected_lenses: &[&str]) -> Result {
     let log = lens_log(f)?;
-    let lenses: Vec<&str> = log.iter().map(|l| l.split(' ').next().unwrap()).collect();
-    assert_eq!(
-        lenses,
-        [
-            "concurrency",
-            "security",
-            "simplicity",
-            "concurrency",
-            "security",
-            "simplicity"
-        ]
-    );
-    let sessions: std::collections::BTreeSet<_> =
-        log.iter().map(|l| l.split(' ').nth(1).unwrap()).collect();
-    assert_eq!(sessions.len(), 6, "{log:?}");
-    assert!(log.iter().all(|l| l.ends_with("resumed=")), "{log:?}");
-    let invocations = fs::read_to_string(f.scratch.path().join("provider-invocations"))?;
-    let turns = |role: &str| invocations.lines().filter(|l| *l == role).count();
-    assert_eq!(
-        turns("review"),
-        6,
-        "the configured review model ran each lens"
-    );
-    assert_eq!(turns("remediation"), 0, "the remediator was not needed");
-    assert_eq!(turns("execution"), 2, "one implementation and one repair");
-    assert_eq!(
-        turns("validation"),
-        2,
-        "the final judge confirmed the blockers once, then accepted the repair"
-    );
+    assert_eq!(log.len(), expected_lenses.len(), "{log:?}");
+    let mut sessions = std::collections::BTreeSet::new();
+    for (line, &lens) in log.iter().zip(expected_lenses) {
+        let mut fields = line.split_whitespace();
+        assert_eq!(fields.next(), Some(lens), "{line}");
+        let session = fields.next().expect("missing session ID in lens log");
+        assert!(sessions.insert(session), "reused session ID in {log:?}");
+        assert_eq!(fields.next(), Some("resumed="), "{line}");
+        assert_eq!(fields.next(), None, "{line}");
+    }
     Ok(())
 }
 
@@ -647,7 +625,31 @@ fn every_lens_reviews_alone_and_one_repair_covers_all_of_them() -> Result {
     assert!(runner.0.wait()?.success());
     f.guardian_finished()?;
 
-    assert_every_lens_ran_in_a_session_of_its_own(&f)?;
+    assert_lens_sessions(
+        &f,
+        &[
+            "concurrency",
+            "security",
+            "simplicity",
+            "concurrency",
+            "security",
+            "simplicity",
+        ],
+    )?;
+    let invocations = fs::read_to_string(f.scratch.path().join("provider-invocations"))?;
+    let turns = |role: &str| invocations.lines().filter(|l| *l == role).count();
+    assert_eq!(
+        turns("review"),
+        6,
+        "the configured review model ran each lens"
+    );
+    assert_eq!(turns("remediation"), 0, "the remediator was not needed");
+    assert_eq!(turns("execution"), 2, "one implementation and one repair");
+    assert_eq!(
+        turns("validation"),
+        2,
+        "the final judge confirmed the blockers once, then accepted the repair"
+    );
     assert_lens_prompt_holds_only_its_own_instructions(&f, "security")?;
     assert_one_repair_covered_every_lens(&f)?;
     assert_results_name_each_lens_and_its_findings(&f)?;
@@ -767,14 +769,8 @@ fn clean_code_libraries_and_test_quality_review_in_separate_sessions() -> Result
     );
     f.guardian_finished()?;
 
-    let log = lens_log(&f)?;
-    assert_eq!(log.len(), names.len(), "{log:?}");
-    let mut sessions = std::collections::BTreeSet::new();
-    for (line, name) in log.iter().zip(names) {
-        let mut fields = line.split_whitespace();
-        assert_eq!(fields.next(), Some(name), "{line}");
-        assert!(sessions.insert(fields.next().unwrap()), "{log:?}");
-        assert_eq!(fields.next(), Some("resumed="), "{line}");
+    assert_lens_sessions(&f, &names)?;
+    for name in names {
         assert_lens_prompt_holds_only_its_own_instructions(&f, name)?;
     }
     let task = f.ok(&["show", "1"])?;
@@ -999,8 +995,7 @@ fn paused_lens_review_resumes_without_repeating_finished_lenses_in_real_terminal
         assert_eq!(lens_count(&f, "security"), 2, "mouse={mouse}");
         assert_eq!(query::<i64>(&f, "SELECT count(*) FROM lens_reviews")?, 2);
         assert_eq!(query::<i64>(&f, "SELECT count(*) FROM attempts")?, 1);
-        let log = lens_log(&f)?;
-        assert!(log.iter().all(|l| l.ends_with("resumed=")), "{log:?}");
+        assert_lens_sessions(&f, &["concurrency", "security", "security"])?;
 
         // Task details list each lens verdict and its findings.
         after_supervisor(&f, &t, "completed lens task", |s| {
