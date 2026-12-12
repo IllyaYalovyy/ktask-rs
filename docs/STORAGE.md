@@ -90,7 +90,8 @@ provider or promise a model's availability.
 
 Review lenses are specialist reviews and follow the same pinning rule. A lens name
 resolves through the project's own `review_lenses` row, then the user-scope row, then the
-built-in lenses. A project's ordered default selection is
+built-in lenses. `ktask lens list` shows the lenses available to the project.
+A project's ordered default selection is
 `project_lens_defaults`, which a new project starts with the built-in architecture lens in; no rows means the ordinary single review. A new revision of AI-run work
 copies the task's own selection, or the project defaults when it makes none, into
 `revision_lenses` with the instructions each lens had, so editing a lens or the defaults never
@@ -2140,7 +2141,7 @@ A storage limit that stopped its producer in an attempt, and the remediation mod
 
 ### review_lenses
 
-User-scope (`project_id` NULL) and project-scope review lenses: named specialist review instructions. A project row overrides the user row, and both override the built-in lenses, by name. Instructions use `{{title}}`, `{{goal}}`, `{{criteria}}`, `{{category}}` and `{{context}}` like category templates and are checked when saved. `row_version` guards concurrent edits. The supervisor's rules, evidence handling and response schema are not stored here.
+User-scope (`project_id` NULL) and project-scope review lenses: named specialist review instructions. A project row overrides the user row, and both override the built-in lenses, by name. See `ktask lens list` for the effective list. Instructions use `{{title}}`, `{{goal}}`, `{{criteria}}`, `{{category}}` and `{{context}}` like category templates and are checked when saved. `row_version` guards concurrent edits. The supervisor's rules, evidence handling and response schema are not stored here.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |

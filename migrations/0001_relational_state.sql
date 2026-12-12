@@ -185,9 +185,9 @@ CREATE TABLE work_categories (
 CREATE UNIQUE INDEX ux_work_categories_user ON work_categories(name) WHERE project_id IS NULL;
 CREATE UNIQUE INDEX ux_work_categories_project ON work_categories(project_id, name) WHERE project_id IS NOT NULL;
 
--- Review lenses: named specialist review instructions (concurrency, security, simplicity or the
--- user's own). A row with a NULL project_id is user scope; a row with a project_id overrides the
--- user scope and the built-in lenses of that project by name. Selected lenses are copied into
+-- Review lenses: named specialist review instructions. A row with a NULL project_id is user
+-- scope; a row with a project_id overrides the user scope and the built-in lenses by name.
+-- ktask lens list shows the lenses available to the project. Selected lenses are copied into
 -- revision_lenses, never followed through a mutable reference.
 CREATE TABLE review_lenses (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

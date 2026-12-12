@@ -610,9 +610,9 @@ pub enum Command {
     },
     /// Manage review lenses: named specialist reviews a task can opt into.
     ///
-    /// Built-in lenses are concurrency, security, simplicity, architecture, clean-code, libraries and
-    /// test-quality. Simplicity and architecture judge the design and may require a redesign; the
-    /// others ask for proportionate corrections. Select architecture like any lens, for example
+    /// Use `ktask lens list` to see the built-in and custom lenses available to the project.
+    /// Simplicity and architecture judge the design and may require a redesign; the others
+    /// ask for proportionate corrections. Select architecture like any lens, for example
     /// `lens defaults --set simplicity architecture`. A new project starts with architecture as its
     /// default; `lens defaults --clear` keeps the ordinary review. Save your own in the user
     /// scope, override any of them per project, choose the project's defaults with

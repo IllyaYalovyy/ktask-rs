@@ -1,9 +1,10 @@
 //! Review lenses: named specialist instructions for one extra, independent review turn.
 //!
 //! A lens is a name and an editable instruction template. A name resolves through the
-//! project's own override, then the user scope, then the built-in lenses. A task revision pins
-//! the ordered selection with the instructions the lenses had when it was defined, so editing a
-//! lens never changes a running or resumed attempt. A selection that names no lens keeps the ordinary single review.
+//! project's own override, then the user scope, then the [built-in lenses](builtin::all).
+//! A task revision pins the ordered selection with the instructions the lenses had when it was
+//! defined, so editing a lens never changes a running or resumed attempt. A selection that names
+//! no lens keeps the ordinary single review.
 use super::{
     categories::{self, MAX_TEMPLATE_CHARS, Scope, template},
     execution::Run,
