@@ -293,6 +293,40 @@ fn read_finding(row: &rusqlite::Row<'_>) -> rusqlite::Result<Finding> {
     })
 }
 
+pub(super) struct CriticalFinding {
+    pub lens: String,
+    pub description: String,
+    pub repair_summary: Option<String>,
+    pub critical_in_lens: i64,
+}
+
+/// Critical findings for the current verified tree and repair round, in lens and finding order.
+/// Review steps may span several visits after a pause, so use their recorded source and round.
+pub(super) fn current_critical_findings(
+    db: &Connection,
+    attempt: i64,
+) -> Result<Vec<CriticalFinding>> {
+    let mut statement = db.prepare_cached(
+        "SELECT l.lens,f.description,s.repair_summary,count(*) OVER (PARTITION BY l.ordinal)
+         FROM attempt_progress p JOIN lens_reviews l ON l.attempt_id=p.attempt_id
+             AND l.repair_round=p.repair_round AND l.source_tree=p.verified_tree
+         JOIN lens_review_findings f ON f.attempt_id=l.attempt_id AND f.repair_round=l.repair_round
+             AND f.source_tree=l.source_tree AND f.ordinal=l.ordinal
+         JOIN attempt_steps s ON s.id=l.step_id
+         WHERE p.attempt_id=?1 AND f.severity='critical' ORDER BY l.ordinal,f.finding",
+    )?;
+    Ok(statement
+        .query_map([attempt], |row| {
+            Ok(CriticalFinding {
+                lens: row.get(0)?,
+                description: row.get(1)?,
+                repair_summary: row.get(2)?,
+                critical_in_lens: row.get(3)?,
+            })
+        })?
+        .collect::<rusqlite::Result<_>>()?)
+}
+
 /// Updates `existing`, or adds `lens` to the project's own layer or, with no project,
 /// to the user scope.
 fn write(

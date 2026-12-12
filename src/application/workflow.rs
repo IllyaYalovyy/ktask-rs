@@ -3,6 +3,7 @@
 use super::{
     delivery, direction,
     execution::{ORPHANED_PAUSE, Run, SUPERVISOR_DIAGNOSIS_SCOPE, legacy_orphan_report},
+    lenses,
     progress::{Decision, Phase, Progress},
     repair_round::{self, RepairRound},
     *,
@@ -814,33 +815,18 @@ pub(super) fn read(
 }
 
 fn review_summary(db: &Connection, attempt: i64, visits: &[Visit]) -> Result<Option<String>> {
-    // Review steps can span several visits after a pause. Use the same source and round
-    // identity as the runner when it carries completed lenses into validation.
-    let mut statement = db.prepare_cached(
-        "SELECT l.lens,f.description,s.repair_summary,count(*) OVER (PARTITION BY l.ordinal)
-         FROM attempt_progress p JOIN lens_reviews l ON l.attempt_id=p.attempt_id
-             AND l.repair_round=p.repair_round AND l.source_tree=p.verified_tree
-         JOIN lens_review_findings f ON f.attempt_id=l.attempt_id AND f.repair_round=l.repair_round
-             AND f.source_tree=l.source_tree AND f.ordinal=l.ordinal
-         JOIN attempt_steps s ON s.id=l.step_id
-         WHERE p.attempt_id=?1 AND f.severity='critical' ORDER BY l.ordinal,f.finding",
-    )?;
-    let blockers = statement
-        .query_map([attempt], |row| {
-            Ok((
-                row.get::<_, String>(0)?,
-                row.get::<_, String>(1)?,
-                row.get::<_, Option<String>>(2)?,
-                row.get::<_, i64>(3)?,
-            ))
-        })?
-        .collect::<rusqlite::Result<Vec<_>>>()?;
+    let blockers = lenses::current_critical_findings(db, attempt)?;
     if blockers.len() > 1 {
         use std::fmt::Write as _;
         let mut text = String::new();
         let mut details = String::new();
-        for (lens, finding, summary, count) in &blockers {
-            let summary = summary.as_deref().filter(|_| *count == 1);
+        for blocker in &blockers {
+            let lens = &blocker.lens;
+            let finding = &blocker.description;
+            let summary = blocker
+                .repair_summary
+                .as_deref()
+                .filter(|_| blocker.critical_in_lens == 1);
             let name = blocker_name(finding).or_else(|| summary.and_then(blocker_name));
             let (out, wording) = match name {
                 Some(name) => (&mut text, name),
@@ -864,8 +850,8 @@ fn review_summary(db: &Connection, attempt: i64, visits: &[Visit]) -> Result<Opt
             text.trim_start()
         )));
     }
-    let message = if let Some((_, _, summary, _)) = blockers.first() {
-        Some(summary.as_deref())
+    let message = if let Some(blocker) = blockers.first() {
+        Some(blocker.repair_summary.as_deref())
     } else {
         visits
             .iter()
