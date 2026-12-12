@@ -39,6 +39,8 @@ When the files do not fit the per-attempt limits, ktask archives a deterministic
 The supervisor's own check transcripts are counted only against each other, so worker evidence cannot crowd them out. **A check transcript that cannot be archived is the one case that leaves evidence incomplete.** The check's result is already recorded: once the transcript fits, it is archived from the retained output and the check is not run again.
 
 Supervisor notes written after work has ended are dropped, with a line in the runner log, when the output budget has no room; they never pause.
+Each repair round stores one short workflow marker in the ordered attempt log. The marker records
+the transition even at the producer's output limit and counts toward retained storage.
 
 ## Growth
 

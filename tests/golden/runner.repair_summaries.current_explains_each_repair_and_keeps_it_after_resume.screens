@@ -318,6 +318,64 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [? Help] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ VALIDATE REPAIR START IN LOG · 70x22 · keyboard+mouse
+ project : ▶ #1 Repair tests, screens and the export
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+│Running · <t> · attempt 1 of 3 · repair round 3 of 10               │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify!×3 <t>        │
+│→ ✗ Review <t> → ✗ Validate <t> → ▶ Repair×3 <t> → ○ Commit → – Push│
+│Two blockers remain: missing last row and duplicate header. Keep    │
+│the row and emit one header so exports can be imported.             │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · following ────────────────────────────────────[Enter Details]╮
+│Validation verdict · direction · improving: The work is closer to   │
+│done.                                                               │
+│Validation criterion verdict #1 · needs work: Export fixture        │
+│Repair round 3/10 · Validate final judge requested changes          │
+│repair: codex/execution · new session                               │
+╰────────────────────────────────────────────────────────────────────╯
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ VALIDATE REPAIR START IN LOG · 120x34 · keyboard+mouse
+ project : ▶ #1 Repair tests, screens and the export
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+│Running · <t> · attempt 1 of 3 · repair round 3 of 10                                                                 │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify!×3 <t> → ✗ Review <t> → ✗ Validate <t> → ▶ Repair×3 <t>         │
+│→ ○ Commit → – Push                                                                                                   │
+│Two blockers remain: missing last row and duplicate header. Keep the row and emit one header so exports can be        │
+│imported.                                                                                                             │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│KTASK_CHECK_RESULT {"version":1,"check":"build","suites":["unittests"]}                                               │
+│                                                                                                                      │
+│Check build: 13 passed, 0 failed, 0 ignored                                                                           │
+│review: codex/review · new session                                                                                    │
+│Review verdict · changes requested: Detailed review                                                                   │
+│Review verdict · repair summary: The export drops its last row. Restore the row so results include every record,      │
+│including single-row reports and filtered exports that finish on a page boundary. Recheck the generated file against  │
+│the source records to verify the exported count.                                                                      │
+│Review criterion verdict #1 · needs work: Export fixture                                                              │
+│validation: codex/validation · new session                                                                            │
+│Validation verdict · changes requested: Detailed validation                                                           │
+│Validation verdict · repair summary: Two blockers remain: missing last row and duplicate header. Keep the row and     │
+│emit one header so exports can be imported.                                                                           │
+│Validation verdict · direction · improving: The work is closer to done.                                               │
+│Validation criterion verdict #1 · needs work: Export fixture                                                          │
+│Repair round 3/10 · Validate final judge requested changes                                                            │
+│repair: codex/execution · new session                                                                                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ VALIDATION BLOCKERS · 70x22 · keyboard+mouse
  project : ▶ #1 Repair tests, screens and the export
  1 Current  2 Queue  3 History                   9 Config  0 Projects

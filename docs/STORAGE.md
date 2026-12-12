@@ -378,6 +378,8 @@ erDiagram
     attempts ||--o{ direction_calls : "attempt_id, task_id"
     attempts ||--o{ attempt_output : "attempt_id"
     attempts ||--o| attempt_output_usage : "attempt_id"
+    attempt_output ||--o| repair_round_output : "attempt_id, sequence"
+    repair_rounds ||--o| repair_round_output : "event_id"
     attempts ||--o| output_pruning : "attempt_id"
     attempts ||--o| output_pruning_progress : "attempt_id"
     attempts ||--o| evidence_cleanup_admissions : "attempt_id"
@@ -2070,6 +2072,23 @@ and replans of the same task. A redirect never marks the task remediated.
 - FK `(step_id)` → `attempt_steps(id)`.
 - FK `(attempt_id, task_id)` → `attempts(id, task_id)`.
 
+### repair_round_output
+
+Links each new repair round to its bounded start marker in the ordered attempt log. The marker
+is written with the round and ages out with the log. It occupies storage while retained and is
+excluded from the producer's output budget.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `event_id` | INTEGER | no | Starting workflow event of the repair round. |
+| `attempt_id` | INTEGER | no | Attempt whose log contains the marker. |
+| `sequence` | INTEGER | no | Position of the marker in the attempt log. |
+
+- PK `(event_id)`.
+- FK `(event_id)` → `repair_rounds(event_id)` ON DELETE CASCADE.
+- FK `(attempt_id, sequence)` → `attempt_output(attempt_id, sequence)` ON DELETE CASCADE.
+- UNIQUE `(attempt_id, sequence)`.
+
 ### repair_rounds
 
 Owner-facing explanations for repairs after a Baseline timeout, Verify, or Validate. The workflow event
@@ -2386,6 +2405,7 @@ User-scope (`project_id` NULL) and project-scope work categories: how to execute
 
 | View | Definition |
 | --- | --- |
+| `attempt_metered_output` | Output bytes and rows charged to the attempt's producer budget, with repair-round start markers excluded. |
 | `open_escalations` | The questions still open: an `escalations` row whose revision is its unclosed task's pending draft |
 | `task_details` | Task + newest ready revision + newer pending draft + latest attempt. Derives status, the open escalation, attempts_used, discussion_messages, and new_discussion_messages. |
 | `queue_tasks` | task_details with NULL closed_at_ms |

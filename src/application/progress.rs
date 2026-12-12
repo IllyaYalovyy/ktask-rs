@@ -1,6 +1,9 @@
 //! Persisted progress within an attempt; a review finding is ordinary work.
-use super::repair_round::Start;
-use super::{execution::Run, *};
+use super::{
+    execution::{Run, append_output_record},
+    repair_round::Start,
+    *,
+};
 
 /// A decision recorded in the same transaction as the progress that follows from it.
 pub(crate) trait Decision {
@@ -321,17 +324,25 @@ impl Service {
             params![self.project_id, run.task, run.attempt, now_ms(), label, progress.phase],
         )?;
         if let Some(start) = start {
+            let event = tx.last_insert_rowid();
             tx.execute(
                 "INSERT INTO repair_rounds(event_id,round,stage,check_name,summary,timeout_reason)
                  VALUES (?1,?2,?3,?4,?5,?6)",
                 params![
-                    tx.last_insert_rowid(),
+                    event,
                     progress.round,
                     start.stage,
                     start.check,
                     start.summary,
                     start.timeout_reason
                 ],
+            )?;
+            // The bounded workflow marker uses the log's order even at its producer limit.
+            let sequence =
+                append_output_record(&tx, run.attempt, "system", &start.log_line(progress.round))?;
+            tx.execute(
+                "INSERT INTO repair_round_output(event_id,attempt_id,sequence) VALUES (?1,?2,?3)",
+                params![event, run.attempt, sequence],
             )?;
         }
         if let Some(decision) = decision {

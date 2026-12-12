@@ -99,7 +99,7 @@ fn reserve_output(tx: &Transaction<'_>, attempt: i64, bytes: u64, rows: u64) -> 
     // An attempt another binary recorded after this one opened has no counters yet.
     tx.execute(BACKFILL_OUTPUT_USAGE, [attempt])?;
     let (used_bytes, used_rows): (i64, i64) = tx.query_row(
-        "SELECT bytes,rows FROM attempt_output_usage WHERE attempt_id=?1",
+        "SELECT bytes,rows FROM attempt_metered_output WHERE attempt_id=?1",
         [attempt],
         |r| Ok((r.get(0)?, r.get(1)?)),
     )?;
@@ -125,6 +125,21 @@ fn reserve_output(tx: &Transaction<'_>, attempt: i64, bytes: u64, rows: u64) -> 
             "Resource limit: attempt output exceeds {byte_limit} bytes or {row_limit} rows; captured output retained. Raise the limit or free capacity, then resume"
         ),
     })))
+}
+
+pub(super) fn append_output_record(
+    tx: &Transaction<'_>,
+    attempt: i64,
+    stream: &str,
+    text: &str,
+) -> Result<i64> {
+    Ok(tx.query_row(
+        "INSERT INTO attempt_output(attempt_id,sequence,stream,recorded_at_ms,content)
+         SELECT ?1,coalesce(max(sequence),0)+1,?2,?3,?4 FROM attempt_output WHERE attempt_id=?1
+         RETURNING sequence",
+        params![attempt, stream, now_ms(), text],
+        |row| row.get(0),
+    )?)
 }
 
 /// What filled an attempt's output: its totals per stream and the line it repeats most.
@@ -1021,7 +1036,7 @@ impl Service {
             tx.commit()?;
             return Err(error);
         }
-        tx.execute("INSERT INTO attempt_output(attempt_id,sequence,stream,recorded_at_ms,content) SELECT ?1,coalesce(max(sequence),0)+1,?2,?3,?4 FROM attempt_output WHERE attempt_id=?1", params![run.attempt,stream,now_ms(),text])?;
+        append_output_record(&tx, run.attempt, stream, text)?;
         tx.commit()?;
         Ok(())
     }

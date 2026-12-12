@@ -291,11 +291,11 @@ pub(super) fn record_high_water(db: &Connection, attempt: i64) -> Result<()> {
         ),
         (
             Limit::OutputBytes,
-            "SELECT bytes FROM attempt_output_usage WHERE attempt_id=?1",
+            "SELECT bytes FROM attempt_metered_output WHERE attempt_id=?1",
         ),
         (
             Limit::OutputRows,
-            "SELECT rows FROM attempt_output_usage WHERE attempt_id=?1",
+            "SELECT rows FROM attempt_metered_output WHERE attempt_id=?1",
         ),
     ];
     for (limit, query) in MEASURED {

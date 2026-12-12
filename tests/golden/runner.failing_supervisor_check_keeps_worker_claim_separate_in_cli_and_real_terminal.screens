@@ -49,9 +49,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Why: Remediation did not finish the task after 3 remediator turns. Work and evidence are retained. · The worker's rou…│
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
-│repair: codex/execution · resume session                                                                              │
-│Worker claim (unverified) · complete: all checks pass                                                                 │
-│Worker criterion claim (unverified) #1 · claimed pass: worker says so                                                 │
 │Check build: test ! -f wrong.txt (timeout 3600000 ms)                                                                 │
 │Checks still fail after 10 repair rounds · the remediator takes over                                                  │
 │Remediation: codex/remediation                                                                                        │
@@ -62,14 +59,17 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Worker claim (unverified) · complete: all checks pass                                                                 │
 │Worker criterion claim (unverified) #1 · claimed pass: worker says so                                                 │
 │Check build: test ! -f wrong.txt (timeout 3600000 ms)                                                                 │
+│Repair round 8/10 · Verify check build failed                                                                         │
 │repair: codex/execution · resume session                                                                              │
 │Worker claim (unverified) · complete: all checks pass                                                                 │
 │Worker criterion claim (unverified) #1 · claimed pass: worker says so                                                 │
 │Check build: test ! -f wrong.txt (timeout 3600000 ms)                                                                 │
+│Repair round 9/10 · Verify check build failed                                                                         │
 │repair: codex/execution · resume session                                                                              │
 │Worker claim (unverified) · complete: all checks pass                                                                 │
 │Worker criterion claim (unverified) #1 · claimed pass: worker says so                                                 │
 │Check build: test ! -f wrong.txt (timeout 3600000 ms)                                                                 │
+│Repair round 10/10 · Verify check build failed                                                                        │
 │repair: codex/execution · resume session                                                                              │
 │Worker claim (unverified) · complete: all checks pass                                                                 │
 │Worker criterion claim (unverified) #1 · claimed pass: worker says so                                                 │
@@ -86,33 +86,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╭ Workflow ──────────│Attempt 1 / 1 · #1 · revision 2 · failed                                    │[g Path]─[o Results]╮
 │Failed · <t> · attem│Outcome: Remediation did not finish the task after 3 remediator turns. Work │                    │
 │✓ Setup <t> → – Base│and evidence are retained.                                                  │date → ○ Commit     │
-│→ – Push            │Output page 1 / 2 · chunk 1 / 1 · 84 records · newest first · snapshot #84  │                    │
+│→ – Push            │Output page 1 / 2 · chunk 1 / 1 · 103 records · newest first · snapshot #103│                    │
 │Why: Remediation did│                                                                            │ · The worker's rou…│
-╰────────────────────│#84 [system] Attempt failed (check); evaluating automatic recovery          │────────────────────╯
-╭ Log · following ───│#83 [system] Checks still fail after 10 repair rounds · the remediator      │─────[Enter Details]╮
-│repair: codex/execut│takes over                                                                  │                    │
-│Worker claim (unveri│#82 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)          │                    │
-│Worker criterion cla│#81 [stdout] Worker claim (unverified) · complete: all checks pass          │                    │
-│Check build: test ! │Worker criterion claim (unverified) #1 · claimed pass: worker says so       │                    │
-│Checks still fail af│#80 [system] repair: codex/execution · resume session                       │                    │
-│Remediation: codex/r│#79 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)          │                    │
-│{"judgment":{"action│#78 [stdout] Worker claim (unverified) · complete: all checks pass          │ck failed on a      │
-│missing file"}}     │Worker criterion claim (unverified) #1 · claimed pass: worker says so       │                    │
-│Remediator: back to │#77 [system] repair: codex/execution · resume session                       │                    │
-│repair: codex/execut│#76 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)          │                    │
-│Worker claim (unveri│#75 [stdout] Worker claim (unverified) · complete: all checks pass          │                    │
+╰────────────────────│#103 [system] Attempt failed (check); evaluating automatic recovery         │────────────────────╯
+╭ Log · following ───│#102 [system] Checks still fail after 10 repair rounds · the remediator     │─────[Enter Details]╮
+│Check build: test ! │takes over                                                                  │                    │
+│Checks still fail af│#101 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)         │                    │
+│Remediation: codex/r│#100 [stdout] Worker claim (unverified) · complete: all checks pass         │                    │
+│{"judgment":{"action│Worker criterion claim (unverified) #1 · claimed pass: worker says so       │ck failed on a      │
+│missing file"}}     │#99 [system] repair: codex/execution · resume session                       │                    │
+│Remediator: back to │#98 [system] Repair round 10/10 · Verify check build failed                 │                    │
+│repair: codex/execut│#97 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)          │                    │
+│Worker claim (unveri│#96 [stdout] Worker claim (unverified) · complete: all checks pass          │                    │
 │Worker criterion cla│Worker criterion claim (unverified) #1 · claimed pass: worker says so       │                    │
-│Check build: test ! │#74 [system] repair: codex/execution · resume session                       │                    │
-│repair: codex/execut│#73 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)          │                    │
-│Worker claim (unveri│#72 [stdout] Worker claim (unverified) · complete: all checks pass          │                    │
+│Check build: test ! │#95 [system] repair: codex/execution · resume session                       │                    │
+│Repair round 8/10 · │#94 [system] Repair round 9/10 · Verify check build failed                  │                    │
+│repair: codex/execut│#93 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)          │                    │
+│Worker claim (unveri│#92 [stdout] Worker claim (unverified) · complete: all checks pass          │                    │
 │Worker criterion cla│Worker criterion claim (unverified) #1 · claimed pass: worker says so       │                    │
-│Check build: test ! │#71 [system] repair: codex/execution · resume session                       │                    │
-│repair: codex/execut│#70 [system] Remediator: back to the worker · The check failed on a missing │                    │
-│Worker claim (unveri│file                                                                        │                    │
-│Worker criterion cla│#69 [stdout] {"judgment":{"action":"repair","plan":"Rerun the check after   │                    │
-│Check build: test ! │writing result.txt","reason":"The check failed on a missing file"}}         │                    │
-│repair: codex/execut│#68 [system] Remediation: codex/remediation                                 │                    │
-│Worker claim (unveri│#67 [system] Checks still fail after 10 repair rounds · the remediator      │                    │
+│Check build: test ! │#91 [system] repair: codex/execution · resume session                       │                    │
+│Repair round 9/10 · │#90 [system] Repair round 8/10 · Verify check build failed                  │                    │
+│repair: codex/execut│#89 [system] Check build: test ! -f wrong.txt (timeout 3600000 ms)          │                    │
+│Worker claim (unveri│#88 [stdout] Worker claim (unverified) · complete: all checks pass          │                    │
+│Worker criterion cla│Worker criterion claim (unverified) #1 · claimed pass: worker says so       │                    │
+│Check build: test ! │#87 [system] repair: codex/execution · resume session                       │                    │
+│Repair round 10/10 ·│#86 [system] Remediator: back to the worker · The check failed on a missing │                    │
+│repair: codex/execut│file                                                                        │                    │
+│Worker claim (unveri│#85 [stdout] {"judgment":{"action":"repair","plan":"Rerun the check after   │                    │
 │Worker criterion cla│Find output                                                                 │                    │
 │Check build: test ! │▏                                                                           │                    │
 │Checks still fail af│[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │                    │
@@ -131,27 +131,27 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Why: Remediation did│                                                                            │ · The worker's rou…│
 ╰────────────────────│Step 1 · execution · codex/execution · succeeded                            │────────────────────╯
 ╭ Log · following ───│Worker claim (unverified): all checks pass                                  │─────[Enter Details]╮
-│repair: codex/execut│Criterion 1 · passed: worker says so                                        │                    │
-│Worker claim (unveri│                                                                            │                    │
-│Worker criterion cla│Step 2 · check · build · failed                                             │                    │
-│Check build: test ! │Supervisor check result: Check build failed (exit 1)                        │                    │
-│Checks still fail af│Command: test ! -f wrong.txt                                                │                    │
-│Remediation: codex/r│Exit code: 1                                                                │                    │
-│{"judgment":{"action│                                                                            │ck failed on a      │
-│missing file"}}     │Step 3 · execution · codex/execution · succeeded                            │                    │
-│Remediator: back to │Worker claim (unverified): all checks pass                                  │                    │
-│repair: codex/execut│Criterion 1 · passed: worker says so                                        │                    │
-│Worker claim (unveri│                                                                            │                    │
-│Worker criterion cla│Step 4 · check · build · failed                                             │                    │
-│Check build: test ! │Supervisor check result: Check build failed (exit 1)                        │                    │
-│repair: codex/execut│Command: test ! -f wrong.txt                                                │                    │
-│Worker claim (unveri│Exit code: 1                                                                │                    │
-│Worker criterion cla│                                                                            │                    │
-│Check build: test ! │Step 5 · execution · codex/execution · succeeded                            │                    │
-│repair: codex/execut│Worker claim (unverified): all checks pass                                  │                    │
-│Worker claim (unveri│Criterion 1 · passed: worker says so                                        │                    │
-│Worker criterion cla│                                                                            │                    │
-│Check build: test ! │Step 6 · check · build · failed                                             │                    │
+│Check build: test ! │Criterion 1 · passed: worker says so                                        │                    │
+│Checks still fail af│                                                                            │                    │
+│Remediation: codex/r│Step 2 · check · build · failed                                             │                    │
+│{"judgment":{"action│Supervisor check result: Check build failed (exit 1)                        │ck failed on a      │
+│missing file"}}     │Command: test ! -f wrong.txt                                                │                    │
+│Remediator: back to │Exit code: 1                                                                │                    │
+│repair: codex/execut│                                                                            │                    │
+│Worker claim (unveri│Step 3 · execution · codex/execution · succeeded                            │                    │
+│Worker criterion cla│Worker claim (unverified): all checks pass                                  │                    │
+│Check build: test ! │Criterion 1 · passed: worker says so                                        │                    │
+│Repair round 8/10 · │                                                                            │                    │
+│repair: codex/execut│Step 4 · check · build · failed                                             │                    │
+│Worker claim (unveri│Supervisor check result: Check build failed (exit 1)                        │                    │
+│Worker criterion cla│Command: test ! -f wrong.txt                                                │                    │
+│Check build: test ! │Exit code: 1                                                                │                    │
+│Repair round 9/10 · │                                                                            │                    │
+│repair: codex/execut│Step 5 · execution · codex/execution · succeeded                            │                    │
+│Worker claim (unveri│Worker claim (unverified): all checks pass                                  │                    │
+│Worker criterion cla│Criterion 1 · passed: worker says so                                        │                    │
+│Check build: test ! │                                                                            │                    │
+│Repair round 10/10 ·│Step 6 · check · build · failed                                             │                    │
 │repair: codex/execut│Supervisor check result: Check build failed (exit 1)                        │                    │
 │Worker claim (unveri│Command: test ! -f wrong.txt                                                │                    │
 │Worker criterion cla│Find results                                                                │                    │

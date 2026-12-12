@@ -1,6 +1,6 @@
 [package]
 name = "ktask-rs-mk3"
-version = "0.105.48"
+version = "0.105.49"
 edition = "2024"
 rust-version = "1.97"
 publish = false
@@ -33,13 +33,13 @@ time = { version = "0.3.55", default-features = false, features = ["std", "local
 sha2 = "0.10"
 sha2-checkpoint = { package = "sha2", version = "0.11" }
 english-pos-tagger = "0.2.0"
+unicode-width = "0.2"
 
 [dev-dependencies]
 portable-pty = "0.9.0"
 regex = "1"
 rusqlite = { version = "0.41", features = ["hooks"] }
 rustix = { version = "1.1", features = ["time"] }
-unicode-width = "0.2"
 vt100 = "0.16.2"
 
 [lints.rust]

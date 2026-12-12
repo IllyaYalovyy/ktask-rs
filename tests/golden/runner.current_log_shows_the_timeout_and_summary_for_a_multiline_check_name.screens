@@ -12,10 +12,10 @@
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ────────────────────────────────────[Enter Details]╮
-│Diagnosing check timeout: codex/remediation · read-only             │
 │{"judgment":{"action":"repair","plan":"Supply the missing setup     │
 │file with the fixture input so the build can continue once the      │
 │setup process signals readiness.","reason":"Setup stalled."}}       │
+│Repair round 1/10 · Verify check build integration linux timed out  │
 │repair: codex/execution · resume session                            │
 ╰────────────────────────────────────────────────────────────────────╯
 [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
@@ -35,15 +35,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
-│Worker claim (unverified) · complete: Verified result                                                                 │
-│Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt                                           │
-│Check build                                                                                                           │
 │integration                                                                                                           │
-│linux: test -f check-ready.txt || { : > "$TMPDIR/check-clock-ready"; exec sleep infinity; } (timeout 400 ms)          │
+│linux: test -f check-ready.txt || { read -r release < "$HOME/check-timeout-gate"; : > "$TMPDIR/check-clock-ready";    │
+│exec sleep infinity; } (timeout 400 ms)                                                                               │
 │Check build                                                                                                           │
 │integration                                                                                                           │
 │linux timed out after 400 ms.                                                                                         │
-│Command: test -f check-ready.txt || { : > "$TMPDIR/check-clock-ready"; exec sleep infinity; }                         │
+│Command: test -f check-ready.txt || { read -r release < "$HOME/check-timeout-gate"; : > "$TMPDIR/check-clock-ready";  │
+│exec sleep infinity; }                                                                                                │
 │Partial output:                                                                                                       │
 │(no output captured)                                                                                                  │
 │Full log:                                                                                                             │
@@ -51,6 +50,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Diagnosing check timeout: codex/remediation · read-only                                                               │
 │{"judgment":{"action":"repair","plan":"Supply the missing setup file with the fixture input so the build can continue │
 │once the setup process signals readiness.","reason":"Setup stalled."}}                                                │
+│Repair round 1/10 · Verify check build integration linux timed out                                                    │
 │repair: codex/execution · resume session                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
@@ -70,7 +70,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ────────────────────────────────────[Enter Details]╮
-│setup process signals readiness.","reason":"Setup stalled."}}       │
+│Repair round 1/10 · Verify check build integration linux timed out  │
 │repair: codex/execution · resume session                            │
 │Execution started; results require checks, review and validation    │
 │repair: codex/execution · resume session                            │
@@ -93,12 +93,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
-│integration                                                                                                           │
-│linux: test -f check-ready.txt || { : > "$TMPDIR/check-clock-ready"; exec sleep infinity; } (timeout 400 ms)          │
 │Check build                                                                                                           │
 │integration                                                                                                           │
 │linux timed out after 400 ms.                                                                                         │
-│Command: test -f check-ready.txt || { : > "$TMPDIR/check-clock-ready"; exec sleep infinity; }                         │
+│Command: test -f check-ready.txt || { read -r release < "$HOME/check-timeout-gate"; : > "$TMPDIR/check-clock-ready";  │
+│exec sleep infinity; }                                                                                                │
 │Partial output:                                                                                                       │
 │(no output captured)                                                                                                  │
 │Full log:                                                                                                             │
@@ -106,6 +105,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Diagnosing check timeout: codex/remediation · read-only                                                               │
 │{"judgment":{"action":"repair","plan":"Supply the missing setup file with the fixture input so the build can continue │
 │once the setup process signals readiness.","reason":"Setup stalled."}}                                                │
+│Repair round 1/10 · Verify check build integration linux timed out                                                    │
 │repair: codex/execution · resume session                                                                              │
 │Execution started; results require checks, review and validation                                                      │
 │repair: codex/execution · resume session                                                                              │

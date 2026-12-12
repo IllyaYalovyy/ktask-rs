@@ -11809,6 +11809,7 @@ fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> R
                 log_open(s)
                     && s.contains("▶ Repair")
                     && s.contains("repair round 1 of 10")
+                    && log_contains(s, "Repair round 1/10 · Verify check build failed")
                     && s.contains("repair: codex/execution · resume session")
             })?;
             assert!(
@@ -11864,6 +11865,147 @@ fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> R
         }
     }
     Ok(())
+}
+
+fn log_contains(screen: &str, text: &str) -> bool {
+    screen
+        .split_once("╭ Log · following")
+        .is_some_and(|(_, log)| log.contains(text))
+}
+
+fn open_following_logs(f: &Fixture, phase: &str) -> Result<Vec<(Terminal, bool)>> {
+    let mut terminals = Vec::new();
+    for (cols, rows) in [(70, 22), (120, 34)] {
+        for mouse in [false, true] {
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            t.screen("before the repair round", |s| {
+                s.contains(phase) && s.contains("[o Log]")
+            })?;
+            press(&mut t, mouse, "o Log", "o")?;
+            t.screen("Log open before the repair round", |s| {
+                s.contains("╭ Log · following")
+            })?;
+            terminals.push((t, mouse));
+        }
+    }
+    Ok(terminals)
+}
+
+fn repair_log(f: &Fixture) -> Result<Vec<String>> {
+    Ok(f.db()?.connection().prepare(
+        "SELECT content FROM attempt_output WHERE stream='system' AND content LIKE 'Repair round %' ORDER BY attempt_id,sequence",
+    )?.query_map([], |row| row.get(0))?.collect::<rusqlite::Result<_>>()?)
+}
+
+#[test]
+fn repair_start_stays_visible_when_a_failed_check_fills_output() -> Result {
+    use std::io::Write as _;
+
+    const LAST_ROW: &str = "Check filled the output budget";
+    const START: &str = "Repair round 1/10 · Verify check integration-linux-界界界界… failed";
+    let f = Fixture::new()?;
+    f.add("Keep the repair start at the output limit")?;
+    let gate = f.scratch.path().join("capacity-check-gate");
+    nix::unistd::mkfifo(&gate, nix::sys::stat::Mode::S_IRWXU)?;
+    let held = f.scratch.path().join("capacity-check-held");
+    {
+        let mut service = Service::open(f.db()?, &f.root, None)?;
+        let checks = service.project_checks()?;
+        let mut check = checks[0].clone();
+        check.name = format!("integration-linux-{}", "界".repeat(200));
+        check.command = format!(
+            r#"if [ ! -f "$HOME/capacity-check-held" ]; then
+                touch "$HOME/capacity-check-held"
+                read -r release < "$HOME/capacity-check-gate"
+                printf '%s\n' '{LAST_ROW}'
+                exit 7
+            fi"#
+        );
+        service.save_check(&checks, &check)?;
+    }
+    let mut runner = Running(f.process().arg("run").spawn()?);
+    support::eventually("check waiting for its output budget", || {
+        Ok(held.exists().then_some(()))
+    })?;
+    let terminals = open_following_logs(&f, "▶ Verify")?;
+    let db = f.db()?;
+    let budget: i64 = db.connection().query_row(
+        "SELECT rows+1 FROM attempt_output_usage WHERE attempt_id=1",
+        [],
+        |row| row.get(0),
+    )?;
+    f.ok(&["limits", "output_rows", "--value", &budget.to_string()])?;
+    writeln!(OpenOptions::new().write(true).open(gate)?, "release")?;
+    let status = support::eventually("runner yields at the output limit", || {
+        Ok(runner.0.try_wait()?)
+    })?;
+    assert!(status.success(), "{status:?}");
+    let paused = f.ok(&["current"])?;
+    assert_eq!(paused["attempts"][0]["state"], "paused", "{paused}");
+    let usage: (i64, i64, i64) = db.connection().query_row(
+        "SELECT m.rows,u.rows,u.bytes-m.bytes FROM attempt_metered_output m
+         JOIN attempt_output_usage u USING (attempt_id) WHERE m.attempt_id=1",
+        [],
+        |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)),
+    )?;
+    assert_eq!(usage, (budget, budget + 1, START.len() as i64));
+    let log = paused["attempts"][0]["logs"].as_array().unwrap();
+    assert!(
+        log.ends_with(&[format!("{LAST_ROW}\n").into(), START.into()]),
+        "{log:?}"
+    );
+    for (mut t, mouse) in terminals {
+        let screen = t.screen("full Log shows the complete repair marker", |s| {
+            log_contains(s, START) && s.contains(" : ‖ #1 ") && s.contains("[+ Raise and resume]")
+        })?;
+        support::record("VERIFY MARKER AT OUTPUT LIMIT", mouse, &screen);
+        t.send("q\r")?;
+        t.finish()?;
+    }
+    f.ok(&["limits", "output_rows", "--reset"])?;
+    f.ok(&["run"])?;
+    let finished = f.ok(&["show", "1"])?;
+    assert_eq!(finished["status"], "succeeded");
+    assert_eq!(finished["attempts"].as_array().unwrap().len(), 1);
+    assert_eq!(repair_log(&f)?, [START]);
+    f.no_scratch()
+}
+
+#[test]
+fn repair_log_keeps_one_start_after_runner_crash() -> Result {
+    const START: &str = "Repair round 1/10 · Verify check build failed";
+    let f = Fixture::new()?;
+    f.fail_first_check()?;
+    f.provider("hold-repair")?;
+    f.add("Keep the logged repair start after a runner crash")?;
+    let mut runner = Running(f.process().arg("run").spawn()?);
+    support::eventually("repair worker held", || {
+        turn_held(&f, "execution", "repair-started")
+    })?;
+    let attempt = f.ok(&["current"])?["attempts"][0]["id"].clone();
+    assert_eq!(repair_log(&f)?, [START]);
+
+    runner.0.kill()?;
+    assert!(!runner.0.wait()?.success());
+    f.guardian_finished()?;
+    f.supervisor_stopped()?;
+    age_attempt_timestamps(&f)?;
+    f.provider("normal")?;
+    f.ok(&["run"])?;
+
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["status"], "succeeded");
+    assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
+    assert_eq!(task["attempts"][0]["id"], attempt);
+    assert_eq!(
+        task["attempts"][0]["repair_rounds"]
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+    assert_eq!(repair_log(&f)?, [START]);
+    f.no_scratch()
 }
 
 #[test]
@@ -18076,6 +18218,10 @@ fn baseline_timeout_repair_keeps_its_diagnosis_and_worker_summary() -> Result {
     assert_eq!(rounds[0]["stage"], "baseline");
     assert_eq!(rounds[0]["timeout_reason"], DIAGNOSIS);
     assert_eq!(rounds[0]["summary"], TIMEOUT_WORKER_SUMMARY);
+    assert_eq!(
+        repair_log(&f)?,
+        ["Repair round 1/10 · Baseline check build timed out"]
+    );
     inspect_timeout_repair(
         &f,
         "BASELINE TIMEOUT REPAIR IN HISTORY",
@@ -18212,7 +18358,10 @@ exec /usr/bin/git "$@"
 
 #[test]
 fn current_log_shows_the_timeout_and_summary_for_a_multiline_check_name() -> Result {
+    use std::io::Write as _;
+
     const DIAGNOSIS: &str = "Setup stalled.";
+    const START: &str = "Repair round 1/10 · Verify check build integration linux timed out";
     let f = Fixture::new()?;
     f.provider("check-timeout")?;
     f.timeout_judgment(serde_json::json!({
@@ -18221,13 +18370,17 @@ fn current_log_shows_the_timeout_and_summary_for_a_multiline_check_name() -> Res
     }))?;
     fs::write(f.scratch.path().join("hold-repair"), "")?;
     fs::write(f.scratch.path().join("repair-timeout-source"), "")?;
+    let gate = f.scratch.path().join("check-timeout-gate");
+    nix::unistd::mkfifo(&gate, nix::sys::stat::Mode::S_IRWXU)?;
     f.add("Repair a multiline check timeout")?;
     {
         let mut service = Service::open(f.db()?, &f.root, None)?;
         let checks = service.project_checks()?;
         let mut check = checks[0].clone();
         check.name = "build\nintegration\nlinux".into();
-        check.command = format!("test -f check-ready.txt || {{ {ADVANCE_CHECK_CLOCK}; }}");
+        check.command = format!(
+            r#"test -f check-ready.txt || {{ read -r release < "$HOME/check-timeout-gate"; {ADVANCE_CHECK_CLOCK}; }}"#
+        );
         check.timeout_ms = 400;
         service.save_check(&checks, &check)?;
     }
@@ -18239,6 +18392,8 @@ fn current_log_shows_the_timeout_and_summary_for_a_multiline_check_name() -> Res
             .map(Running)
     };
     let mut runner = start()?;
+    let mut terminals = open_following_logs(&f, "▶ Verify")?;
+    writeln!(OpenOptions::new().write(true).open(&gate)?, "release")?;
     support::eventually("timeout repair worker started", || {
         Ok(f.scratch
             .path()
@@ -18246,7 +18401,12 @@ fn current_log_shows_the_timeout_and_summary_for_a_multiline_check_name() -> Res
             .exists()
             .then_some(()))
     })?;
-    record_multiline_timeout_log(&f, "TIMEOUT DIAGNOSIS WITH LOG OPEN", DIAGNOSIS)?;
+    record_multiline_timeout_log(
+        &mut terminals,
+        "TIMEOUT DIAGNOSIS WITH LOG OPEN",
+        DIAGNOSIS,
+        START,
+    )?;
     f.ok(&["pause"])?;
     assert!(runner.0.wait()?.success());
 
@@ -18260,46 +18420,36 @@ fn current_log_shows_the_timeout_and_summary_for_a_multiline_check_name() -> Res
         )
     })?;
     record_multiline_timeout_log(
-        &f,
+        &mut terminals,
         "TIMEOUT WORKER SUMMARY WITH LOG OPEN",
         TIMEOUT_WORKER_SUMMARY,
+        TIMEOUT_WORKER_SUMMARY,
     )?;
+    for (mut t, _) in terminals {
+        t.send("q\r")?;
+        t.finish()?;
+    }
     fs::write(f.scratch.path().join("repair-released"), "")?;
     let status = support::eventually("repair and verification finished", || {
         Ok(resumed.0.try_wait()?)
     })?;
     assert!(status.success(), "{status:?}");
+    assert_eq!(repair_log(&f)?, [START]);
     f.no_scratch()
 }
 
-fn record_multiline_timeout_log(f: &Fixture, label: &str, explanation: &str) -> Result {
-    let worker_message = (explanation == TIMEOUT_WORKER_SUMMARY)
-        .then(|| format!("Repair summary: {TIMEOUT_WORKER_SUMMARY}"));
-    for (columns, rows) in [(70, 22), (120, 34)] {
-        for mouse in [false, true] {
-            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, columns, rows)?;
-            t.screen("Log can be opened", |screen| screen.contains("[o Log]"))?;
-            press(&mut t, mouse, "o Log", "o")?;
-            let screen = t.screen(label, |screen| {
-                screen
-                    .split_once("╭ Log · following")
-                    .is_some_and(|(_, log)| {
-                        worker_message
-                            .as_ref()
-                            .is_none_or(|text| log.contains(text))
-                    })
-            })?;
-            let (workflow, _) = screen.split_once("╭ Log · following").unwrap();
-            assert!(
-                workflow.contains(&format!(
-                    "Verify check build integration linux timed out. {explanation}"
-                )),
-                "{screen}"
-            );
-            support::record(label, mouse, &screen);
-            t.send("q\r")?;
-            t.finish()?;
-        }
+fn record_multiline_timeout_log(
+    terminals: &mut [(Terminal, bool)],
+    label: &str,
+    explanation: &str,
+    log_text: &str,
+) -> Result {
+    let reason = format!("Verify check build integration linux timed out. {explanation}");
+    for (t, mouse) in terminals {
+        let screen = t.screen(label, |screen| log_contains(screen, log_text))?;
+        let (workflow, _) = screen.split_once("╭ Log · following").unwrap();
+        assert!(workflow.contains(&reason), "{screen}");
+        support::record(label, *mouse, &screen);
     }
     Ok(())
 }

@@ -6,12 +6,49 @@ use super::{
     workflow::{Stage, phase_event},
     *,
 };
+use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
 pub(crate) struct Start<'a> {
     pub stage: Stage,
     pub check: Option<&'a str>,
     pub summary: Option<&'a str>,
     pub timeout_reason: Option<&'a str>,
+}
+
+impl Start<'_> {
+    pub(super) fn log_line(&self, round: i64) -> String {
+        let stage = self.stage.label();
+        let prefix = format!("Repair round {round}/{REPAIR_ROUNDS} · {stage}");
+        let Some(check) = self.check else {
+            return format!("{prefix} final judge requested changes");
+        };
+        let prefix = format!("{prefix} check ");
+        let suffix = if self.timeout_reason.is_some() {
+            " timed out"
+        } else {
+            " failed"
+        };
+        // Leave room for the pane border and padding at 70 columns.
+        const LOG_COLUMNS: usize = 67;
+        let available = LOG_COLUMNS - prefix.width() - suffix.width();
+        let normalized = check.split_whitespace().collect::<Vec<_>>().join(" ");
+        let mut name = super::output_text::visible_controls(&normalized);
+        // Count zero-width characters as one too, to bound the stored text.
+        let cells = |ch: char| ch.width().unwrap_or(0).max(1);
+        if name.chars().map(cells).sum::<usize>() > available {
+            let mut used = 0;
+            let end = name
+                .char_indices()
+                .find_map(|(index, ch)| {
+                    used += cells(ch);
+                    (used >= available).then_some(index)
+                })
+                .expect("name exceeds available columns");
+            name.truncate(end);
+            name.push('…');
+        }
+        format!("{prefix}{name}{suffix}")
+    }
 }
 
 #[derive(Clone, Debug, Serialize)]

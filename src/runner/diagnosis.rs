@@ -11,7 +11,7 @@ use crate::{
     application::{
         Service,
         execution::Run,
-        progress::{BASELINE_FAILURE_NOTE, Phase, Progress},
+        progress::{BASELINE_FAILURE_NOTE, Phase, Progress, REPAIR_ROUNDS},
         prompt::{self, TemplateHash, Turn},
         stop::CHECK_TIMEOUT_DIAGNOSIS_LIMIT,
     },
@@ -140,13 +140,25 @@ pub(super) fn apply_repair(
     progress: &mut Progress,
     report: &str,
 ) -> Result<()> {
+    prepare_repair(progress, report);
+    let headline = report.lines().next().unwrap_or(report);
+    service.note(
+        run,
+        &format!(
+            "{headline} · worker fixing, round {}/{REPAIR_ROUNDS}",
+            progress.round
+        ),
+    )
+}
+
+pub(super) fn prepare_repair(progress: &mut Progress, report: &str) {
     let baseline = progress.phase == Phase::Baseline;
-    cycle::fix_checks(service, run, progress, report)?;
+    cycle::prepare_check_repair(progress, report);
+    progress.why = report.lines().take(2).collect::<Vec<_>>().join(" · ");
     if baseline {
         progress.context.push('\n');
         progress.context.push_str(BASELINE_FAILURE_NOTE);
     }
-    Ok(())
 }
 
 pub(super) fn disposition_schema(action: &str) -> Value {

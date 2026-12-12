@@ -1,4 +1,7 @@
-use super::{BIN, Fixture, Result, Running, Terminal, fs, press, support};
+use super::{
+    BIN, Fixture, Result, Running, Terminal, fs, log_contains, open_following_logs, press,
+    repair_log, support,
+};
 use serde_json::{Value, json};
 
 const TESTS: &str =
@@ -239,6 +242,7 @@ fn stage_frame(f: &Fixture, label: &str, predicate: impl Fn(&str, u16) -> bool) 
 
 #[test]
 fn current_explains_each_repair_and_keeps_it_after_resume() -> Result {
+    const JUDGE_START: &str = "Repair round 3/10 · Validate final judge requested changes";
     let f = Fixture::new()?;
     configure(&f)?;
     f.add("Repair tests, screens and the export")?;
@@ -317,8 +321,20 @@ fn current_explains_each_repair_and_keeps_it_after_resume() -> Result {
             .any(|row| row.as_str().is_some_and(|line| line.contains(REVIEW))),
         "the log retains the complete Review summary"
     );
+    let logs = open_following_logs(&f, "▶ Validate")?;
     release(&f, "release-validation")?;
     let judge = current(&f, VALIDATION)?;
+    for (mut t, mouse) in logs {
+        let screen = t.screen("Log shows the final judge's repair round start", |s| {
+            log_contains(s, JUDGE_START)
+                && s.split_once(JUDGE_START).is_some_and(|(_, after)| {
+                    after.contains("repair: codex/execution · new session")
+                })
+        })?;
+        support::record("VALIDATE REPAIR START IN LOG", mouse, &screen);
+        t.send("q\r")?;
+        t.finish()?;
+    }
     assert_eq!(
         judge["attempts"][0]["repair_rounds"][2]["stage"],
         "validate"
@@ -364,6 +380,14 @@ fn current_explains_each_repair_and_keeps_it_after_resume() -> Result {
     let rounds = task["attempts"][0]["repair_rounds"].as_array().unwrap();
     assert_eq!(rounds.len(), 3);
     assert!(rounds.iter().all(|round| round["active"] == false));
+    assert_eq!(
+        repair_log(&f)?,
+        [
+            "Repair round 1/10 · Verify check build failed",
+            "Repair round 2/10 · Verify check build failed",
+            JUDGE_START,
+        ]
+    );
     assert_eq!(
         fs::read_to_string(f.scratch.path().join("calls"))?,
         "execution\nexecution\nexecution\nexecution\nreview\nvalidation\nexecution\nreview\nvalidation\n"

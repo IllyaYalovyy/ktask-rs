@@ -24,7 +24,7 @@
 │  Build cache: Off       │Action                                                                      │                         │
 │  scratch_bytes: 42949672│< Save policy >   click / Space to change                                   │                         │
 │  scratch_entries: 200000│Maximum allocated bytes                                                     │                         │
-│  artifact_file_bytes: 13│2203648                                                                     │                         │
+│  artifact_file_bytes: 13│2211840                                                                     │                         │
 │  artifact_attempt_bytes:│Maximum files and directories                                               │                         │
 │  artifact_attempt_files:│100000                                                                      │                         │
 │  output_bytes: 67108864 │Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │                         │
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  Ops mode│Action                                                                      │          │
 │  Work cat│< Save policy >   click / Space to change                                   │          │
 │  Review l│Maximum allocated bytes                                                     │          │
-│  Build ca│2203648                                                                     │          │
+│  Build ca│2211840                                                                     │          │
 │  scratch_│Maximum files and directories                                               │          │
 │  scratch_│100000                                                                      │          │
 │  artifact│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply                  │          │

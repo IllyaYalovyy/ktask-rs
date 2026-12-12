@@ -81,10 +81,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ────────────────────────────────────[Enter Details]╮
-│                    exit 7                                          │
 │                fi (timeout 3600000 ms)                             │
 │Verify needs one repair                                             │
 │                                                                    │
+│Repair round 1/10 · Verify check build failed                       │
 │repair: codex/execution · resume session                            │
 ╰────────────────────────────────────────────────────────────────────╯
 [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
@@ -243,7 +243,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
-│Execution started; results require checks, review and validation                                                      │
 │execution: codex/execution · new session                                                                              │
 │Worker claim (unverified) · complete: Verified result                                                                 │
 │Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt                                           │
@@ -255,6 +254,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                fi (timeout 3600000 ms)                                                                               │
 │Verify needs one repair                                                                                               │
 │                                                                                                                      │
+│Repair round 1/10 · Verify check build failed                                                                         │
 │repair: codex/execution · resume session                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]

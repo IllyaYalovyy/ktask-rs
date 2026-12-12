@@ -1250,6 +1250,23 @@ CREATE TABLE attempt_output_usage (
     rows INTEGER NOT NULL CHECK (rows >= 0)
 ) STRICT;
 
+-- A round start is bounded workflow metadata. It shares the log's order and retention,
+-- while the producer budget measures the other output it can limit.
+CREATE TABLE repair_round_output (
+    event_id INTEGER PRIMARY KEY REFERENCES repair_rounds(event_id) ON DELETE CASCADE,
+    attempt_id INTEGER NOT NULL,
+    sequence INTEGER NOT NULL,
+    UNIQUE (attempt_id, sequence),
+    FOREIGN KEY (attempt_id, sequence) REFERENCES attempt_output(attempt_id, sequence) ON DELETE CASCADE
+) STRICT;
+
+CREATE VIEW attempt_metered_output AS
+SELECT u.attempt_id,
+       u.bytes - coalesce((SELECT sum(octet_length(o.content)) FROM repair_round_output r
+           JOIN attempt_output o USING (attempt_id, sequence) WHERE r.attempt_id=u.attempt_id), 0) AS bytes,
+       u.rows - (SELECT count(*) FROM repair_round_output r WHERE r.attempt_id=u.attempt_id) AS rows
+FROM attempt_output_usage u;
+
 -- Counters follow every output mutation in the same transaction.
 CREATE TRIGGER attempt_output_usage_insert AFTER INSERT ON attempt_output
 BEGIN

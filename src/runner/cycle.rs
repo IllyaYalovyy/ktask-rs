@@ -836,7 +836,7 @@ pub(super) fn start_check_repair(
     timeout: Option<&TimeoutDecision<'_>>,
 ) -> Result<()> {
     let stage = if progress.phase == Phase::Baseline {
-        diagnosis::apply_repair(service, run, progress, report)?;
+        diagnosis::prepare_repair(progress, report);
         WorkflowStage::Baseline
     } else {
         prepare_check_repair(progress, report);
@@ -855,28 +855,7 @@ pub(super) fn start_check_repair(
     )
 }
 
-pub(super) fn fix_checks(
-    service: &Service,
-    run: &Run,
-    progress: &mut Progress,
-    report: &str,
-) -> Result<()> {
-    prepare_check_repair(progress, report);
-    let headline = report.lines().next().unwrap_or(report);
-    progress.why = match report.split_once('\n') {
-        Some((first, rest)) => format!("{first} · {}", rest.lines().next().unwrap_or_default()),
-        None => headline.to_owned(),
-    };
-    service.note(
-        run,
-        &format!(
-            "{headline} · worker fixing, round {}/{REPAIR_ROUNDS}",
-            progress.round
-        ),
-    )
-}
-
-fn prepare_check_repair(progress: &mut Progress, report: &str) {
+pub(super) fn prepare_check_repair(progress: &mut Progress, report: &str) {
     progress.round += 1;
     progress.context = format!(
         "Supervisor checks failed, repair round {}/{REPAIR_ROUNDS}. Make every check pass by fixing the cause; never weaken or delete a test, and disable one only as the flaky-test rule allows. Preserve useful work and the full goal.\nPrior failure context (scope only; not proof of current success):\n{report}",
