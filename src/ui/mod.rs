@@ -140,7 +140,10 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
         .map(|menu| menu.layout(menu_bounds));
     draw_header(frame, app, header, tabs);
     match app.view {
-        View::Current => current::draw(frame, app, body),
+        View::Current => {
+            let details_on_bar = actions::draw_bar(frame, app, actions);
+            current::draw(frame, app, body, details_on_bar);
+        }
         View::Queue | View::History => catalog::draw(frame, app, toolbar, body, menu_area),
         View::Config => {
             let mut settings = body;
@@ -152,7 +155,9 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
         View::Projects => projects::draw(frame, app, toolbar, body),
         View::Stats => stats::draw(frame, app, toolbar, body),
     }
-    actions::draw_bar(frame, app, actions);
+    if app.view != View::Current {
+        actions::draw_bar(frame, app, actions);
+    }
     frame.render_widget(
         Paragraph::new(shortened(&app.notice, notice.width as usize)),
         notice,

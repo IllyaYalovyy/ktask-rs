@@ -264,7 +264,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                            │
 │ANCHOR retained log text                                            │
 │Output after the anchor                                             │
@@ -287,7 +287,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                            │
 │ANCHOR retained log text                                            │
 │Output after the anchor                                             │
@@ -310,7 +310,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │the totals shown for empty groups and confirmed that t… See the log.│
 │Why: The runner exited before the attempt finished                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                            │
 │ANCHOR retained log text                                            │
 │Output after the anchor                                             │
@@ -356,7 +356,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                            │
 │ANCHOR retained log text                                            │
 │Output after the anchor                                             │
@@ -379,7 +379,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                            │
 │ANCHOR retained log text                                            │
 │Output after the anchor                                             │
@@ -402,7 +402,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                            │
 │ANCHOR retained log text                                            │
 │Output after the anchor                                             │
@@ -425,7 +425,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │the totals shown for empty groups and confirmed that t… See the log.│
 │Why: The runner exited before the attempt finished                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                            │
 │ANCHOR retained log text                                            │
 │Output after the anchor                                             │
@@ -448,7 +448,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                            │
 │ANCHOR retained log text                                            │
 │Output after the anchor                                             │
@@ -471,7 +471,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                            │
 │ANCHOR retained log text                                            │
 │Output after the anchor                                             │
@@ -494,7 +494,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │the totals shown for empty groups and confirmed that t… See the log.│
 │Why: The runner exited before the attempt finished                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                            │
 │ANCHOR retained log text                                            │
 │Output after the anchor                                             │
@@ -968,7 +968,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ───────────────────────────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ──────────────────────────────────────────────────────────────────────────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                                                                                                  │
 │ANCHOR retained log text                                                                                                                  │
 │Output after the anchor                                                                                                                   │
@@ -993,7 +993,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [u Readiness] [a Add] [? Help] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ verify with summary · 140x40 · mouse
@@ -1009,7 +1009,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ───────────────────────────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ──────────────────────────────────────────────────────────────────────────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                                                                                                  │
 │ANCHOR retained log text                                                                                                                  │
 │Output after the anchor                                                                                                                   │
@@ -1034,7 +1034,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [u Readiness] [a Add] [? Help] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ verify with claim · 140x40 · mouse
@@ -1050,7 +1050,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Why: The runner exited before the attempt finished                                                                                        │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ───────────────────────────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ──────────────────────────────────────────────────────────────────────────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                                                                                                  │
 │ANCHOR retained log text                                                                                                                  │
 │Output after the anchor                                                                                                                   │
@@ -1075,7 +1075,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [u Readiness] [a Add] [? Help] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ verify with log closed · 140x40 · mouse
@@ -1116,7 +1116,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [u Readiness] [a Add] [S Stats] [F8 More]
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [? Help] [F8 More]
 Sent 24 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review before summary · 140x40 · mouse
@@ -1132,7 +1132,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ───────────────────────────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ──────────────────────────────────────────────────────────────────────────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                                                                                                  │
 │ANCHOR retained log text                                                                                                                  │
 │Output after the anchor                                                                                                                   │
@@ -1157,7 +1157,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [u Readiness] [a Add] [? Help] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review advice during validation · 140x40 · mouse
@@ -1173,7 +1173,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ───────────────────────────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ──────────────────────────────────────────────────────────────────────────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                                                                                                  │
 │ANCHOR retained log text                                                                                                                  │
 │Output after the anchor                                                                                                                   │
@@ -1198,7 +1198,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [u Readiness] [a Add] [? Help] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review with summary · 140x40 · mouse
@@ -1214,7 +1214,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ───────────────────────────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ──────────────────────────────────────────────────────────────────────────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                                                                                                  │
 │ANCHOR retained log text                                                                                                                  │
 │Output after the anchor                                                                                                                   │
@@ -1239,7 +1239,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [u Readiness] [a Add] [? Help] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review with claim · 140x40 · mouse
@@ -1255,7 +1255,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Why: The runner exited before the attempt finished                                                                                        │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ───────────────────────────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ──────────────────────────────────────────────────────────────────────────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                                                                                                  │
 │ANCHOR retained log text                                                                                                                  │
 │Output after the anchor                                                                                                                   │
@@ -1280,7 +1280,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [u Readiness] [a Add] [? Help] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validate before summary · 140x40 · mouse
@@ -1296,7 +1296,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ───────────────────────────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ──────────────────────────────────────────────────────────────────────────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                                                                                                  │
 │ANCHOR retained log text                                                                                                                  │
 │Output after the anchor                                                                                                                   │
@@ -1321,7 +1321,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [u Readiness] [a Add] [? Help] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validate with summary · 140x40 · mouse
@@ -1337,7 +1337,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ───────────────────────────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ──────────────────────────────────────────────────────────────────────────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                                                                                                  │
 │ANCHOR retained log text                                                                                                                  │
 │Output after the anchor                                                                                                                   │
@@ -1362,7 +1362,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [u Readiness] [a Add] [? Help] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validate with claim · 140x40 · mouse
@@ -1378,7 +1378,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Why: The runner exited before the attempt finished                                                                                        │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ───────────────────────────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ──────────────────────────────────────────────────────────────────────────────────────────────[End Follow]─[Enter Details]╮
 │Output before the anchor                                                                                                                  │
 │ANCHOR retained log text                                                                                                                  │
 │Output after the anchor                                                                                                                   │
@@ -1403,6 +1403,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [u Readiness] [a Add] [? Help] [F8 More]
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

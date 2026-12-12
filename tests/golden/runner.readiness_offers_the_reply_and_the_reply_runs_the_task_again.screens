@@ -6,7 +6,7 @@
 │‖ Setup <t> → – Base│Question for you · reply to continue                                        │ommit → – Push      │
 │#1 asks you: Which c│                                                                            │                    │
 ╰────────────────────│BLOCK · Execution state: This task asks you: Which content? → w Reply       │────────────────────╯
-╭ Activity ──────────│OK · Project checks                                                         │─────[Enter Details]╮
+╭ Activity ──────────│OK · Project checks                                                         │────────────────────╮
 │• remediator codex/r│Ready revision 1 · Revision 2 needs approval                                │ified               │
 │• Asked the owner: W│Draft: Reply from Readiness                                                 │                    │
 │• Current task attem│OK · Task                                                                   │                    │
@@ -32,6 +32,6 @@
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -45,7 +45,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │‖ Setup <t> → – Baseline → ○ Implement →│Question for you · reply to continue                                        │                                        │
 │#1 asks you: Run git config user.name NA│                                                                            │                                        │
 ╰────────────────────────────────────────│BLOCK · Execution state: This task asks you: Run git config user.name NAME  │────────────────────────────────────────╯
-╭ Activity ──────────────────────────────│&& git config user.email EMAIL. → w Reply                                   │─────────────────────────[Enter Details]╮
+╭ Activity ──────────────────────────────│&& git config user.email EMAIL. → w Reply                                   │────────────────────────────────────────╮
 │• remediator codex/remediation asks: Run│OK · Project checks                                                         │ified                                   │
 │  config user.email EMAIL.              │Ready revision 1 · Revision 2 needs approval                                │                                        │
 │• Asked the owner: Run git config user.n│Draft: Needs a commit identity                                              │                                        │
@@ -73,6 +73,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        │                                                                            │                                        │
 │                                        ╰────────────────────────────────────────────────────────────────────────────╯                                        │
 ╰──────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [S Stats] [? Help] [q Quit]
+[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

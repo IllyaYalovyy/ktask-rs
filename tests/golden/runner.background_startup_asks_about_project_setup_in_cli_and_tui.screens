@@ -8,7 +8,7 @@
 │#1 asks you: Run git config user.name NAME && git config user.email │
 │EMAIL.                                                              │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+╭ Activity ────────[l Events]╮╭ Task brief ──────────────────────────╮
 │• remediator                ││Goal: Create result.txt containing ve…│
 │  codex/remediation asks:…  ││Proof: result.txt contains verified   │
 │• Asked the owner: Run git  ││Execution: codex/execution / none     │
@@ -18,7 +18,7 @@
 │• Current task attempt      ││                                      │
 │  recorded                  ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STARTUP ERROR · 120x30 · mouse
@@ -29,7 +29,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │‖ Setup <t> → – Baseline → ○ Implement → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push          │
 │#1 asks you: Run git config user.name NAME && git config user.email EMAIL.                                            │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ──────────────────────────────────────────────╮
 │• remediator codex/remediation asks: Run git config       ││Goal: Create result.txt containing verified               │
 │  user.name NAME && git config user.email EMAIL.          ││Proof: result.txt contains verified                       │
 │• Asked the owner: Run git config user.name NAME && git   ││Execution: codex/execution / none                         │
@@ -49,6 +49,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -35,6 +35,117 @@
 [r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [c Models] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RESUME WITH LOG OPEN · 120x36 · keyboard+mouse
+ project : ‖ #1 Resume from the terminal
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+│Capacity limit · <t> · attempt 1 of 3                                                                                 │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
+│Why: Limit scratch_bytes · now 4194304 · needed 3002368                                                               │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Execution started; results require checks, review and validation                                                      │
+│execution: codex/execution · new session                                                                              │
+│Worker claim (unverified) · complete: Verified result                                                                 │
+│Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt                                           │
+│Check build: printf x >> "$HOME/check-runs"; head -c 3000000 /dev/zero > "$TMPDIR/flood.bin"; if [ ! -f               │
+│"$HOME/flooded" ]; then touch "$HOME/flooded"; exec sleep infinity; fi; test -f result.txt (timeout 3600000 ms)       │
+│Diagnosing resource limit breach: codex/remediation · read-only                                                       │
+│{"judgment":{"action":"escalate","reason":"The use is not something a worker repair would change"}}                   │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RESUME WITH LOG SCROLLED · 120x36 · keyboard+mouse
+ project : ‖ #1 Resume from the terminal
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+│Capacity limit · <t> · attempt 1 of 3                                                                                 │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
+│Why: Limit scratch_bytes · now 4194304 · needed 3002368                                                               │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · scrolled ──────────────────────────────────────────────────────────────────────────[End Follow]─[Enter Details]╮
+│Execution started; results require checks, review and validation                                                      │
+│execution: codex/execution · new session                                                                              │
+│Worker claim (unverified) · complete: Verified result                                                                 │
+│Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt                                           │
+│Check build: printf x >> "$HOME/check-runs"; head -c 3000000 /dev/zero > "$TMPDIR/flood.bin"; if [ ! -f               │
+│"$HOME/flooded" ]; then touch "$HOME/flooded"; exec sleep infinity; fi; test -f result.txt (timeout 3600000 ms)       │
+│Diagnosing resource limit breach: codex/remediation · read-only                                                       │
+│{"judgment":{"action":"escalate","reason":"The use is not something a worker repair would change"}}                   │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RESUME WITH LOG FOLLOWING · 120x36 · keyboard+mouse
+ project : ‖ #1 Resume from the terminal
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+│Capacity limit · <t> · attempt 1 of 3                                                                                 │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
+│Why: Limit scratch_bytes · now 4194304 · needed 3002368                                                               │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Execution started; results require checks, review and validation                                                      │
+│execution: codex/execution · new session                                                                              │
+│Worker claim (unverified) · complete: Verified result                                                                 │
+│Worker criterion claim (unverified) #1 · claimed pass: Inspected result.txt                                           │
+│Check build: printf x >> "$HOME/check-runs"; head -c 3000000 /dev/zero > "$TMPDIR/flood.bin"; if [ ! -f               │
+│"$HOME/flooded" ]; then touch "$HOME/flooded"; exec sleep infinity; fi; test -f result.txt (timeout 3600000 ms)       │
+│Diagnosing resource limit breach: codex/remediation · read-only                                                       │
+│{"judgment":{"action":"escalate","reason":"The use is not something a worker repair would change"}}                   │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME AND RAISE EXPLANATION · 120x36 · keyboard+mouse
  project : ‖ #1 Resume from the terminal
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
@@ -120,6 +231,52 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [r Resume] [+ Raise and resume] [p Pause] [o Results] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RESUME WITH LOG SCROLLED · 70x22 · keyboard
+ project : ‖ #1 Resume from the terminal
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+│Capacity limit · <t> · attempt 1 of 3                               │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t>           │
+│→ ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
+│Why: Limit scratch_bytes · now 4194304 · needed 3002368             │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
+│/dev/zero > "$TMPDIR/flood.bin"; if [ ! -f "$HOME/flooded" ]; then  │
+│touch "$HOME/flooded"; exec sleep infinity; fi; test -f result.txt  │
+│(timeout 3600000 ms)                                                │
+│Diagnosing resource limit breach: codex/remediation · read-only     │
+│{"judgment":{"action":"escalate","reason":"The use is not something │
+╰────────────────────────────────────────────────────────────────────╯
+[r Resume] [+ Raise and resume] [p Pause] [o Results] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RESUME WITH LOG FOLLOWING · 70x22 · keyboard+mouse
+ project : ‖ #1 Resume from the terminal
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+│Capacity limit · <t> · attempt 1 of 3                               │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t>           │
+│→ ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
+│Why: Limit scratch_bytes · now 4194304 · needed 3002368             │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · following ────────────────────────────────────[Enter Details]╮
+│touch "$HOME/flooded"; exec sleep infinity; fi; test -f result.txt  │
+│(timeout 3600000 ms)                                                │
+│Diagnosing resource limit breach: codex/remediation · read-only     │
+│{"judgment":{"action":"escalate","reason":"The use is not something │
+│a worker repair would change"}}                                     │
+╰────────────────────────────────────────────────────────────────────╯
+[r Resume] [+ Raise and resume] [p Pause] [o Results] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME AND RAISE EXPLANATION · 80x24 · keyboard+mouse
  project : ‖ #1 Resume from the terminal
  1 Current  2 Queue  3 History                             9 Config  0 Projects
@@ -143,5 +300,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Task created                        ││                                      │
 ╰──────────────────────────────────────╯╰──────────────────────────────────────╯
 [r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Log] [T Restart] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RESUME WITH LOG SCROLLED · 70x22 · mouse
+ project : ‖ #1 Resume from the terminal
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+│Capacity limit · <t> · attempt 1 of 3                               │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t>           │
+│→ ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
+│Why: Limit scratch_bytes · now 4194304 · needed 3002368             │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
+│result.txt                                                          │
+│Check build: printf x >> "$HOME/check-runs"; head -c 3000000        │
+│/dev/zero > "$TMPDIR/flood.bin"; if [ ! -f "$HOME/flooded" ]; then  │
+│touch "$HOME/flooded"; exec sleep infinity; fi; test -f result.txt  │
+│(timeout 3600000 ms)                                                │
+╰────────────────────────────────────────────────────────────────────╯
+[r Resume] [+ Raise and resume] [p Pause] [o Results] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

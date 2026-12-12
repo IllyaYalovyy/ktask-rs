@@ -55,7 +55,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │conflict: The registered project is not a Git repository root.      │
 │Initialize Git in the project or register the repository root?      │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+╭ Activity ────────[l Events]╮╭ Task brief ──────────────────────────╮
 │• remediator claude/fable   ││Goal: Goal                            │
 │  asks: Can you fix this…   ││Proof: Check                          │
 │• Asked the owner: Can you  ││Execution: codex/worker-v2 / high     │
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  recorded                  ││Remediation: claude/fable / high      │
 │• revision 2 saved          ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REAL RESTART · 70x22 · keyboard
@@ -78,7 +78,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │conflict: The registered project is not a Git repository root.      │
 │Initialize Git in the project or register the repository root?      │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+╭ Activity ────────[l Events]╮╭ Task brief ──────────────────────────╮
 │• remediator claude/fable   ││Goal: Goal                            │
 │  asks: Can you fix this…   ││Proof: Check                          │
 │• Asked the owner: Can you  ││Execution: codex/worker-v2 / high     │
@@ -87,6 +87,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  recorded                  ││Remediation: claude/fable / high      │
 │• revision 2 saved          ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

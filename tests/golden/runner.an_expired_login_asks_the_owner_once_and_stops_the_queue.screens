@@ -8,7 +8,7 @@
 │until the project setup is fixed                                                                  │
 │#1 asks you: Can you sign in to Codex again (run codex login) and reply here?                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────╮
 │• Task created                                  ││Goal: Create result.txt containing verified     │
 │                                                ││Proof: result.txt contains verified             │
 │                                                ││Execution: codex/execution / none               │
@@ -26,7 +26,7 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Run] [w Reply] [p Pause] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [e Edit] [F8 More]
+[r Run] [w Reply] [p Pause] [Enter Details] [D Mark done] [B Stop after] [x Cancel] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOGIN QUESTION · 70x22 · keyboard+mouse
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │#1 asks you: Can you sign in to Codex again (run codex login) and   │
 │reply here?                                                         │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+╭ Activity ────────[l Events]╮╭ Task brief ──────────────────────────╮
 │• Task created              ││Goal: Create result.txt containing ve…│
 │                            ││Proof: result.txt contains verified   │
 │                            ││Execution: codex/execution / none     │
@@ -49,7 +49,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                            ││Validation: codex/validation / none   │
 │                            ││Remediation: codex/remediation / none │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[r Run] [w Reply] [p Pause] [D Mark done] [B Stop after] [F8 More]
+[r Run] [w Reply] [p Pause] [Enter Details] [D Mark done] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOGIN QUESTION QUEUE · 100x30 · keyboard+mouse

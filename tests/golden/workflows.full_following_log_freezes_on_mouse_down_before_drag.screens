@@ -30,7 +30,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ▶ Validate   ? → – Commit → – Push                                │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
 │Executor: inspected the task                                        │
 │Executor: implementing                                              │
 │Paused by user; progress retained                                   │
@@ -53,7 +53,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → – Commit → – Push                                    │
 │Why: Failed: boundary error                                         │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
 │Executor: inspected the task                                        │
 │Executor: implementing                                              │
 │Paused by user; progress retained                                   │
@@ -76,7 +76,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → – Commit → – Push                                    │
 │Why: Failed: boundary error                                         │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
 │Executor: inspected the task                                        │
 │Executor: implementing                                              │
 │Paused by user; progress retained                                   │

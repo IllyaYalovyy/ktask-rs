@@ -30,7 +30,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: The runner exited before the attempt finished                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
 │Persistent line 10                                                  │
 │Persistent line 11                                                  │
 │Persistent line 12                                                  │
@@ -53,7 +53,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: The runner exited before the attempt finished                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
 │Persistent line 10                                                  │
 │Persistent line 11                                                  │
 │Persistent line 12                                                  │
@@ -129,7 +129,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
 │Why: The runner exited before the attempt finished                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ───────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ──────────────────────────────────────────────────────────────────────────[End Follow]─[Enter Details]╮
 │Persistent line 01                                                                                                    │
 │Persistent line 02                                                                                                    │
 │Persistent line 03                                                                                                    │
@@ -149,7 +149,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Persistent line 17                                                                                                    │
 │ANCHOR fixed text for mouse copy                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE UPDATED release_over_copy=false · 120x30 · mouse
@@ -160,7 +160,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
 │Why: The runner exited before the attempt finished                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ───────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ──────────────────────────────────────────────────────────────────────────[End Follow]─[Enter Details]╮
 │Persistent line 01                                                                                                    │
 │Persistent line 02                                                                                                    │
 │Persistent line 03                                                                                                    │
@@ -180,7 +180,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Persistent line 17                                                                                                    │
 │ANCHOR fixed text for mouse copy                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE FOLLOWED release_over_copy=false · 120x30 · mouse
@@ -246,7 +246,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: The runner exited before the attempt finished                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
 │Persistent line 10                                                  │
 │Persistent line 11                                                  │
 │Persistent line 12                                                  │
@@ -269,7 +269,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Validate → ○ Commit → ○ Push                                    │
 │Why: The runner exited before the attempt finished                  │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ─────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
 │Persistent line 10                                                  │
 │Persistent line 11                                                  │
 │Persistent line 12                                                  │
@@ -345,7 +345,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
 │Why: The runner exited before the attempt finished                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ───────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ──────────────────────────────────────────────────────────────────────────[End Follow]─[Enter Details]╮
 │Persistent line 01                                                                                                    │
 │Persistent line 02                                                                                                    │
 │Persistent line 03                                                                                                    │
@@ -365,7 +365,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Persistent line 17                                                                                                    │
 │ANCHOR fixed text for mouse copy                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE UPDATED release_over_copy=true · 120x30 · mouse
@@ -376,7 +376,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │‖ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                         │
 │Why: The runner exited before the attempt finished                                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Log · scrolled ───────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+╭ Log · scrolled ──────────────────────────────────────────────────────────────────────────[End Follow]─[Enter Details]╮
 │Persistent line 01                                                                                                    │
 │Persistent line 02                                                                                                    │
 │Persistent line 03                                                                                                    │
@@ -396,7 +396,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Persistent line 17                                                                                                    │
 │ANCHOR fixed text for mouse copy                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [End Follow] [d Discussion] [F8 More]
+[p Pause] [s Stop] [o Close output] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [F8 More]
 Sent 12 characters via OSC 52 · F7: native selection fallback
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LIVE SQLITE FOLLOWED release_over_copy=true · 120x30 · mouse

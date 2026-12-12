@@ -183,7 +183,7 @@ fn available(app: &App) -> Vec<Control> {
         })
         .map(|(label, action)| {
             let task = match action {
-                Run | Pause | RaiseResume | Readiness | Output | Follow | AskOps => app.current(),
+                Run | Pause | RaiseResume | Readiness | Output | AskOps => app.current(),
                 Reply => app.asking(),
                 FullText if app.view == ScreenView::Current => app.target(action),
                 Approve | Reject | MarkDone | SetStopAfter | CancelTask | Supersede | Models
@@ -276,7 +276,6 @@ pub(super) fn offered(app: &App, action: Action) -> bool {
         && match action {
             Action::Clear => app.catalog().filter != 0 || !app.catalog().query.is_empty(),
             Action::Pause => app.view == ScreenView::Current,
-            Action::Follow => app.enabled(Action::Output) && !app.follow,
             Action::OpenProject => app
                 .hub
                 .selected_row()
@@ -341,9 +340,13 @@ fn bar(app: &App, columns: u16) -> Bar {
     }
     let Bar {
         mut visible,
-        overflow,
+        mut overflow,
     } = partition;
 
+    if app.view == ScreenView::Current {
+        // Current draws Details on its panel whenever it doesn't fit on the bar.
+        overflow.retain(|control| control.action != Action::Inspect);
+    }
     if app.view == ScreenView::Queue {
         // Keep the chosen row commands together. Add and the current task's
         // run control get space before less common commands for the selected row.
@@ -361,11 +364,13 @@ fn bar(app: &App, columns: u16) -> Bar {
     Bar { visible, overflow }
 }
 
-pub fn draw_bar(frame: &mut Frame, app: &mut App, area: Rect) {
+pub fn draw_bar(frame: &mut Frame, app: &mut App, area: Rect) -> bool {
     app.screen.action_bar = area;
+    let mut details_on_bar = false;
     let mut tasks = Vec::new();
     let mut x = area.x;
     for control in bar(app, area.width).visible {
+        details_on_bar |= control.action == Action::Inspect;
         let task = control.bar_task(app.view, &tasks);
         tasks.extend(task);
         let label = control.drawn_label(task);
@@ -383,6 +388,7 @@ pub fn draw_bar(frame: &mut Frame, app: &mut App, area: Rect) {
         ));
         x = rect.right() + 1;
     }
+    details_on_bar
 }
 
 fn selected_project(app: &App) -> Option<i64> {
@@ -420,7 +426,6 @@ impl MenuRow {
             "Enter" => ("Space", KeyCode::Char(' ')),
             "Esc" if control.action == Action::Clear => ("Del", KeyCode::Delete),
             "Esc" => ("←", KeyCode::Left),
-            "End" => (key, KeyCode::End),
             _ => (key, KeyCode::Char(key.chars().next().expect("shortcut"))),
         };
         Self::Entry {

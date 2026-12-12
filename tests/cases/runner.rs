@@ -11790,6 +11790,34 @@ fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> R
             press(&mut t, mouse, "1 Current", "1")?;
             let returned = t.screen("log is still open after visiting Queue", log_open)?;
             crate::support::record("LOG AFTER NAVIGATION", mouse, &returned);
+            if mouse {
+                let (_, row) = support::location(&returned, "╭ Log · following")?;
+                t.wheel(false, 2, row as u16 + 1)?;
+            } else {
+                t.send("\x1b[A")?;
+            }
+            let frame = t.current_screen();
+            assert!(frame.contains("╭ Log · scrolled"), "{frame}");
+            let scrolled = t.screen("running log offers Follow", |s| {
+                s.contains("╭ Log · scrolled")
+            })?;
+            assert!(
+                bar(&scrolled).starts_with("[p Pause] [s Stop] [o Results]"),
+                "{scrolled}"
+            );
+            assert_eq!(scrolled.matches("[End Follow]").count(), 1, "{scrolled}");
+            assert_eq!(scrolled.matches("[Enter Details]").count(), 1, "{scrolled}");
+            support::record("RUNNING LOG SCROLLED", mouse, &scrolled);
+            if mouse {
+                t.click("[End Follow]")?;
+            } else {
+                t.send("\x1b[F")?;
+            }
+            let frame = t.current_screen();
+            assert!(log_open(&frame), "{frame}");
+            let following = t.screen("running log follows again", log_open)?;
+            assert!(!following.contains("[End Follow]"), "{following}");
+            support::record("RUNNING LOG FOLLOWING", mouse, &following);
 
             f.release("execution")?;
             // The check holds once its step and the notice of its start are stored.
@@ -11826,9 +11854,10 @@ fn current_output_actions_keep_the_log_open_through_navigation_and_repair() -> R
             bar_output(&mut t, &report, "[o Log]")?;
             t.observe("Log action switches back from report", log_open)?;
             press(&mut t, mouse, "Esc Close", "\x1b")?;
-            t.observe("Esc closes the log", |s| {
+            let closed = t.screen("Esc closes the log", |s| {
                 !log_open(s) && !s.contains("╭ Report ") && !s.contains("[Esc Close]")
             })?;
+            assert!(!closed.contains("[End Follow]"), "{closed}");
             if mouse {
                 t.click("o Log")?; // The Workflow button is the first match.
             } else {
@@ -15989,11 +16018,30 @@ fn queue_answers_current_while_the_session_waits_by_keyboard_and_mouse() -> Resu
             assert!(can_pause, "the queue must still be able to continue");
 
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
-            t.screen("Current offers Answer and Pause", |s| {
+            let current = t.screen("Current offers Answer and Pause", |s| {
                 s.contains("#1 asks you: Which content?")
                     && s.contains("[r Answer]")
                     && s.contains("[p Pause]")
             })?;
+            let bar = current.lines().nth(usize::from(rows - 3)).unwrap();
+            assert!(
+                bar.contains("[p Pause]") && bar.contains("[o Results]"),
+                "{current}"
+            );
+            assert!(bar.contains("[Enter Details]"), "{current}");
+            assert_eq!(current.matches("[Enter Details]").count(), 1, "{current}");
+            support::record("CURRENT WAITING FOR ANSWER", mouse, &current);
+            if mouse {
+                t.click("[Enter Details]")?;
+            } else {
+                t.send("\r")?;
+            }
+            let details = t.screen("Details opens on Current", |s| {
+                s.contains("Task details / attempts") && s.contains("Question while queue waits")
+            })?;
+            support::record("CURRENT QUESTION DETAILS", mouse, &details);
+            t.send("\x1b")?;
+            t.screen("Details closes", |s| !s.contains("Task details / attempts"))?;
             press(&mut t, mouse, "2 Queue", "2")?;
             let queue = t.screen("Queue offers the current task's Answer", |s| {
                 shows_view(s, "Queue")

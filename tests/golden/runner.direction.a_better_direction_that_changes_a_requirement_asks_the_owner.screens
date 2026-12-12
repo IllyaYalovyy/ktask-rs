@@ -8,7 +8,7 @@
 │#1 asks you: Keep the legacy export format? The smaller alternative is the csv crate's default    │
 │format, which costs one migration of the saved exports.                                           │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────╮
 │• final judge codex/validation asks: Keep the   ││Goal: Create result.txt containing verified     │
 │  legacy export format? The smaller alternative…││Proof: result.txt contains verified             │
 │• Asked the owner: Keep the legacy export       ││Execution: codex/execution / none               │
@@ -26,6 +26,6 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [a Add] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

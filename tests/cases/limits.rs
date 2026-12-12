@@ -301,21 +301,45 @@ fn a_limit_raised_from_the_cli_is_honoured_by_a_tui_started_resume() -> Result {
                 t.screen("minimum size with output closed", |s| {
                     s.lines().count() == 22 && s.contains("[o Log]")
                 })?;
-                press(&mut t, mouse, "o Log", "o")?;
-                let compact = t.screen("open log at minimum size", |s| {
-                    s.contains("╭ Log · following") && s.contains("[o Results]")
-                })?;
-                let bar = compact.lines().nth(19).unwrap();
-                assert!(
-                    bar.starts_with("[r Resume] [+ Raise and resume]")
-                        && bar.contains("[o Results]"),
-                    "{compact}"
-                );
-                crate::support::record("RESUME WITH LOG OPEN", mouse, &compact);
-                press(&mut t, mouse, "Esc Close", "\x1b")?;
-                t.screen("log closes before resizing back", |s| {
-                    !s.contains("╭ Log ·") && s.contains("[o Log]")
-                })?;
+            }
+            press(&mut t, mouse, "o Log", "o")?;
+            let opened = t.screen("open capacity log", |s| s.contains("╭ Log · following"))?;
+            assert!(!opened.contains("[End Follow]"), "{opened}");
+            support::record("RESUME WITH LOG OPEN", mouse, &opened);
+            if mouse {
+                let (_, row) = support::location(&opened, "╭ Log · following")?;
+                t.wheel(false, 2, row as u16 + 1)?;
+            } else {
+                t.send("\x1b[A")?;
+            }
+            let scrolled = t.screen("capacity log offers Follow", |s| {
+                s.contains("╭ Log · scrolled")
+            })?;
+            assert_eq!(scrolled.matches("[End Follow]").count(), 1, "{scrolled}");
+            assert_eq!(scrolled.matches("[Enter Details]").count(), 1, "{scrolled}");
+            let bar = scrolled.lines().rev().nth(2).unwrap();
+            assert!(
+                bar.starts_with("[r Resume] [+ Raise and resume] [p Pause]")
+                    && bar.contains("[o Results]"),
+                "{scrolled}"
+            );
+            support::record("RESUME WITH LOG SCROLLED", mouse, &scrolled);
+            if mouse {
+                t.click("[End Follow]")?;
+            } else {
+                t.send("\x1b[F")?;
+            }
+            let following = t.screen("capacity log follows again", |s| {
+                s.contains("╭ Log · following")
+            })?;
+            assert!(!following.contains("[End Follow]"), "{following}");
+            support::record("RESUME WITH LOG FOLLOWING", mouse, &following);
+            press(&mut t, mouse, "Esc Close", "\x1b")?;
+            let closed = t.screen("capacity log closes", |s| {
+                !s.contains("╭ Log ·") && s.contains("[o Log]")
+            })?;
+            assert!(!closed.contains("[End Follow]"), "{closed}");
+            if cols == 80 {
                 t.resize(cols, rows)?;
                 t.screen("original size restored", |s| {
                     s.lines().count() == usize::from(rows)

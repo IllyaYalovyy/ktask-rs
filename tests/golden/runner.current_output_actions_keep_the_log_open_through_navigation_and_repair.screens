@@ -44,6 +44,52 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RUNNING LOG SCROLLED · 70x22 · keyboard+mouse
+ project : ▶ #1 Keep the current log open
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+│Running · <t> · attempt 1 of 3                                      │
+│✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review    │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · scrolled ────────────────────────[End Follow]─[Enter Details]╮
+│Execution started; results require checks, review and validation    │
+│execution: codex/execution · new session                            │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+Run started
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RUNNING LOG FOLLOWING · 70x22 · keyboard+mouse
+ project : ▶ #1 Keep the current log open
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+│Running · <t> · attempt 1 of 3                                      │
+│✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review    │
+│→ ○ Validate → ○ Commit → – Push                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Log · following ────────────────────────────────────[Enter Details]╮
+│Execution started; results require checks, review and validation    │
+│execution: codex/execution · new session                            │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+Run started
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG DURING VERIFY · 70x22 · keyboard+mouse
  project : ▶ #1 Keep the current log open
  1 Current  2 Queue  3 History                   9 Config  0 Projects
@@ -168,6 +214,68 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LOG AFTER NAVIGATION · 120x30 · keyboard+mouse
+ project : ▶ #1 Keep the current log open
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+│Running · <t> · attempt 1 of 3                                                                                        │
+│✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · following ──────────────────────────────────────────────────────────────────────────────────────[Enter Details]╮
+│Execution started; results require checks, review and validation                                                      │
+│execution: codex/execution · new session                                                                              │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+Run started
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RUNNING LOG SCROLLED · 120x30 · keyboard+mouse
+ project : ▶ #1 Keep the current log open
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+│Running · <t> · attempt 1 of 3                                                                                        │
+│✓ Setup <t> → – Baseline → ▶ Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                     │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Log · scrolled ──────────────────────────────────────────────────────────────────────────[End Follow]─[Enter Details]╮
+│Execution started; results require checks, review and validation                                                      │
+│execution: codex/execution · new session                                                                              │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+│                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+Run started
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RUNNING LOG FOLLOWING · 120x30 · keyboard+mouse
  project : ▶ #1 Keep the current log open
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮

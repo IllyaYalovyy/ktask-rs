@@ -25,6 +25,8 @@ const BRIEF_WIDTH: u16 = 40;
 /// Rows the owner's question may take; its discussion keeps the whole text.
 const QUESTION_ROWS: usize = 3;
 
+const DETAILS: &str = "Enter Details";
+
 /// Current Task commands, with the task's next step first.
 pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
     use Action::*;
@@ -69,12 +71,13 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
         controls.extend(pause);
     }
     controls.extend([("s Stop", Stop), (output_label(app), Output)]);
+    if app.asking().is_some() && app.enabled(Pause) {
+        controls.push((DETAILS, Inspect));
+    }
     controls.extend((!manual_without_output).then_some(done));
     controls.extend([
         (super::stop_after_label(app), SetStopAfter),
         ("T Restart", Restart),
-        ("Enter Details", Inspect),
-        ("End Follow", Follow),
         ("x Cancel", CancelTask),
         ("R Supersede", Supersede),
         ("c Models", Models),
@@ -100,14 +103,10 @@ pub(super) fn controls(app: &App) -> Vec<(&'static str, Action)> {
 }
 
 pub(super) fn has_panel_action(app: &App, action: Action) -> bool {
-    let Some(task) = app.current() else {
-        return false;
-    };
-    match action {
-        Action::Inspect => true,
-        Action::Events => task.attempts.is_empty() || app.output == Output::Hidden,
-        _ => false,
-    }
+    action == Action::Events
+        && app
+            .current()
+            .is_some_and(|task| task.attempts.is_empty() || app.output == Output::Hidden)
 }
 
 /// The goal, the proof, and the models that handle the task: its pinned executor and the
@@ -156,7 +155,7 @@ fn capacity_reason(app: &App, task: &Task) -> String {
     "The project has reached a resource limit".into()
 }
 
-pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
+pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect, details_on_bar: bool) {
     let columns = usize::from(area.width.saturating_sub(2));
     let Some(task) = app.current() else {
         let (first, second) = if !app.history.is_empty() {
@@ -225,7 +224,14 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
     }
     if output_visible {
         draw_output(frame, app, body);
-        panel_button(frame, app, body, "Enter Details", Action::Inspect);
+        let mut before_details = body;
+        if !details_on_bar {
+            panel_button(frame, app, body, DETAILS, Action::Inspect);
+            before_details.width -= width(DETAILS) as u16 + 3;
+        }
+        if app.output == Output::Log && !app.follow {
+            panel_button(frame, app, before_details, "End Follow", Action::Follow);
+        }
         return;
     }
     let [left, right] =
@@ -239,7 +245,9 @@ pub(super) fn draw(frame: &mut Frame, app: &mut App, area: Rect) {
         .block(panel(" Task brief ")),
         right,
     );
-    panel_button(frame, app, right, "Enter Details", Action::Inspect);
+    if !details_on_bar {
+        panel_button(frame, app, right, DETAILS, Action::Inspect);
+    }
     app.selection.zone(content(right));
     let activity = activity_lines(
         &app.task_events,

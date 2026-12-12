@@ -7,7 +7,7 @@
 │→ ○ Review → ○ Validate → ○ Commit → – Push                         │
 │#1 asks you: Run ./setup-runtime.                                   │
 ╰────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+╭ Activity ────────[l Events]╮╭ Task brief ──────────────────────────╮
 │• remediator                ││Goal: Create result.txt containing ve…│
 │  codex/remediation asks:…  ││Proof: result.txt contains verified   │
 │• Asked the owner: Run      ││Execution: codex/execution / none     │
@@ -18,7 +18,7 @@
 │  missing-runtime-tool:…    ││                                      │
 │• executable                ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency reply form · 70x22 · keyboard+mouse
@@ -76,7 +76,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Commit → – Push                                                                               │
 │#1 asks you: Run ./setup-runtime.                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
+╭ Activity ────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────╮
 │• remediator codex/remediation asks: Run        ││Goal: Create result.txt containing verified     │
 │  ./setup-runtime.                              ││Proof: result.txt contains verified             │
 │• Asked the owner: Run ./setup-runtime.         ││Execution: codex/execution / none               │
@@ -93,7 +93,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [a Add] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency reply form · 100x28 · keyboard+mouse
@@ -105,7 +105,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │→ ○ Commit╭ Question: Run ./setup-runtime. ────────────────────────────────────────────╮          │
 │#1 asks yo│#2 · remediator (codex/remediation) · <date>                                │          │
 ╰──────────│missing-runtime-tool. Missing from PATH. The fixture check needs it.        │──────────╯
-╭ Activity │Acceptable versions: 1.2.3 or newer                                         │r Details]╮
+╭ Activity │Acceptable versions: 1.2.3 or newer                                         │──────────╮
 │• remediat│                                                                            │ified     │
 │  ./setup-│Question: Run ./setup-runtime.                                              │          │
 │• Asked th│                                                                            │          │
@@ -122,7 +122,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [a Add] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency question answered · 100x28 · keyboard+mouse

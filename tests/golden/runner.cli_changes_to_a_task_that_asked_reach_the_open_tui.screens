@@ -6,7 +6,7 @@
 │‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                          │
 │#1 asks you: Which content?                                                                                                               │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ────────────────────────────────────────────────────────╮
 │• remediator codex/remediation asks: Which content?                 ││Goal: Create result.txt containing verified                         │
 │• Asked the owner: Which content?                                   ││Proof: result.txt contains verified                                 │
 │• Current task attempt recorded                                     ││Execution: codex/execution / none                                   │
@@ -36,7 +36,7 @@
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [a Add] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ASKING TASK CANCELLED · 140x40 · keyboard+mouse
