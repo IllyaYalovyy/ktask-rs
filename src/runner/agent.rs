@@ -40,6 +40,14 @@ pub struct Assessment {
     pub direction: Option<Direction>,
 }
 
+impl Assessment {
+    pub(super) fn filtered_repair_summary(&self) -> Option<String> {
+        self.repair_summary
+            .as_deref()
+            .and_then(repair_round::summary)
+    }
+}
+
 /// Whether the work is getting closer to done, as the final judge states it.
 #[derive(Clone, Copy, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
@@ -713,7 +721,7 @@ pub fn display(reply: &str, role: &str) -> String {
         .lines()
         .map(|line| format!("{claim} · {outcome}: {line}"))
         .collect::<Vec<_>>();
-    if let Some(summary) = a.repair_summary.as_deref().and_then(repair_round::summary) {
+    if let Some(summary) = a.filtered_repair_summary() {
         lines.push(format!("{claim} · repair summary: {summary}"));
     }
     if role == "validation"

@@ -279,6 +279,10 @@ fn the_same_criterion_failing_on_new_edge_cases_is_redirected_by_round_three() -
     let task = f.ok(&["show", "1"])?;
     assert_eq!(task["status"], "succeeded", "{task}");
     assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
+    assert_eq!(
+        task["attempts"][0]["repair_rounds"][2]["summary"],
+        format!("Redirect: {REDIRECT_SUMMARY}")
+    );
     let calls = task["attempts"][0]["direction_calls"].as_array().unwrap();
     let kinds: Vec<_> = calls.iter().map(|c| c["call"].as_str().unwrap()).collect();
     assert_eq!(kinds, ["improving", "improving", "redirect", "improving"]);

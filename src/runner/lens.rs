@@ -174,7 +174,10 @@ fn aggregate(run: &Run, reviews: &[Review]) -> Outcome {
     })
     .to_string();
     if failed {
-        Outcome::Changes { report }
+        Outcome::Changes {
+            report,
+            repair_summary: None,
+        }
     } else {
         Outcome::Passed(report)
     }
@@ -316,7 +319,7 @@ mod tests {
 
     #[test]
     fn one_critical_lens_requests_changes_and_every_finding_keeps_its_lens() {
-        let Outcome::Changes { report } = aggregate(
+        let Outcome::Changes { report, .. } = aggregate(
             &run(),
             &[
                 review("concurrency", true, "race at a.rs:1"),

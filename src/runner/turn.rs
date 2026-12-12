@@ -17,7 +17,6 @@ use crate::{
         escalation::Escalation,
         execution::{AssessmentNote, Run, Step},
         knowledge::Audience,
-        repair_round,
     },
     instance::Paths,
     storage::Result,
@@ -653,10 +652,7 @@ fn record_assessment(
         && role == "repair"
         && ask.supervisor_repair.is_none();
     let claim = assessment.summary.clone();
-    let explanation = assessment
-        .repair_summary
-        .as_deref()
-        .and_then(repair_round::summary);
+    let repair_summary = assessment.filtered_repair_summary();
     if let Some(prompt) = ask.supervisor_repair {
         service.finish_supervisor_repair_assessment(step, prompt, &summary, preparation_tree)?;
     } else {
@@ -664,9 +660,9 @@ fn record_assessment(
         let note = match (role, &direction) {
             ("repair", _) if !not_caused => Some(AssessmentNote::Repair {
                 claim: &claim,
-                summary: explanation.as_deref(),
+                summary: repair_summary.as_deref(),
             }),
-            ("review", _) if needs_work => explanation.as_deref().map(AssessmentNote::Review),
+            ("review", _) if needs_work => repair_summary.as_deref().map(AssessmentNote::Review),
             (_, Some(direction)) => Some(AssessmentNote::Direction { round, direction }),
             _ => None,
         };
@@ -695,7 +691,10 @@ fn record_assessment(
     Ok(if not_caused {
         Outcome::NotCaused(claim)
     } else if needs_work {
-        Outcome::Changes { report }
+        Outcome::Changes {
+            report,
+            repair_summary,
+        }
     } else {
         Outcome::Passed(report)
     })

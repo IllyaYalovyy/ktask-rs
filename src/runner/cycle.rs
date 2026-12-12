@@ -322,7 +322,10 @@ fn phases(
                 }
             }
             // The final judge kept blockers: the worker fixes them, round after round.
-            Outcome::Changes { report, .. } => {
+            Outcome::Changes {
+                report,
+                repair_summary,
+            } => {
                 if progress.round >= REPAIR_ROUNDS {
                     escalate(
                         service,
@@ -333,18 +336,13 @@ fn phases(
                     )?;
                 } else if matches!(progress.phase, Phase::Validate | Phase::Decide) {
                     prepare_blocker_repair(progress, &report);
-                    let explanation = serde_json::from_str::<serde_json::Value>(&report)
-                        .ok()
-                        .and_then(|result| {
-                            repair_round::summary(result["assessment"]["repair_summary"].as_str()?)
-                        });
                     // A redirect is an ordinary repair round with a different plan: the
                     // remediator is not involved and the task is not remediated.
                     let summary = match redirect(&report) {
                         Some((_, plan)) => {
-                            repair_round::redirect_summary(explanation.as_deref(), &plan)
+                            repair_round::redirect_summary(repair_summary.as_deref(), &plan)
                         }
-                        None => explanation,
+                        None => repair_summary,
                     };
                     service.save_repair_round(
                         run,
@@ -406,7 +404,7 @@ fn starting_state(
             )?;
             progress.evidence = report;
         }
-        Outcome::NotCaused(claim) | Outcome::Changes { report: claim } => {
+        Outcome::NotCaused(claim) | Outcome::Changes { report: claim, .. } => {
             let report = format!(
                 "{}\nThe worker found no flaky test to disable (verify it): {}",
                 progress.evidence,
