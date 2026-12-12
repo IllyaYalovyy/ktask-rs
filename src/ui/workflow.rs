@@ -9,7 +9,10 @@ use crate::{
         direction::{Recorded, one_line},
         limits,
         progress::REPAIR_ROUNDS,
-        repair_round::sentence_ends,
+        repair_round::{
+            CLAIM_LABEL, REPAIR_SUMMARY_LABEL, REVIEW_SUMMARY_LABEL, SUMMARY_LOG_POINTER,
+            sentence_ends,
+        },
         situation::Situation,
         workflow::{Current, Delivery, Stage, State, Visit, Workflow},
     },
@@ -341,7 +344,6 @@ pub(super) fn lines(
         None => repair.reason(),
     });
     let detail = detail.as_deref().or(review);
-    const CLAIM_LABEL: &str = "Worker claim (unverified):";
     let claim = active
         .and_then(|repair| repair.worker_claim.as_deref())
         .map(|claim| format!("{CLAIM_LABEL} {claim}"));
@@ -392,13 +394,13 @@ pub(super) fn lines(
         return lines;
     }
     let detail_label = if active.is_some() {
-        "Repair summary:"
+        REPAIR_SUMMARY_LABEL
     } else {
-        "Review summary:"
+        REVIEW_SUMMARY_LABEL
     };
     if let Some(detail) = detail.filter(|_| active.is_some_and(|r| r.timeout_reason.is_some())) {
         lines.extend(
-            compact_rows(detail, columns, SUMMARY_ROWS, "See the log for the rest.")
+            compact_rows(detail, columns, SUMMARY_ROWS, SUMMARY_LOG_POINTER)
                 .into_iter()
                 .map(|line| Line::styled(line, Style::new().fg(tone))),
         );
@@ -536,7 +538,6 @@ fn append_summary(
 }
 
 fn summary_rows(summary: &str, label: &str, columns: usize) -> Vec<String> {
-    const MORE: &str = "See the log for the rest.";
     let width = columns.max(1);
     let summary = summary.trim();
     let rows = wrapped(summary, width);
@@ -546,10 +547,15 @@ fn summary_rows(summary: &str, label: &str, columns: usize) -> Vec<String> {
     let body = summary.strip_prefix(label).unwrap_or(summary);
     let label_len = summary.len() - body.len();
     let complete_sentences = sentence_ends(body)
-        .map(|end| wrapped(&format!("{} {MORE}", &summary[..label_len + end]), width))
+        .map(|end| {
+            wrapped(
+                &format!("{} {SUMMARY_LOG_POINTER}", &summary[..label_len + end]),
+                width,
+            )
+        })
         .take_while(|rows| rows.len() <= SUMMARY_ROWS)
         .last();
-    complete_sentences.unwrap_or_else(|| wrapped(&format!("{label} {MORE}"), width))
+    complete_sentences.unwrap_or_else(|| wrapped(&format!("{label} {SUMMARY_LOG_POINTER}"), width))
 }
 
 fn loop_label(repair: &crate::application::workflow::Loop) -> String {

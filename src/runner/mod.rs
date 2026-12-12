@@ -116,7 +116,6 @@ enum Outcome {
     },
     Changes {
         report: String,
-        repair_summary: Option<String>,
     },
     VerificationFailed {
         check: String,

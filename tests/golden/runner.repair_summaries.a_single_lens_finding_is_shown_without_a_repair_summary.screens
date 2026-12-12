@@ -1,0 +1,64 @@
+@@ SINGLE LENS FINDING AWAITS VALIDATION · 70x22 · keyboard+mouse
+ project : ▶ #1 Summarize the Current input blocker
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1 of 3                                      │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t>           │
+│→ ✗ Review <t> → ▶ Validate <t> → ○ Commit → – Push                 │
+│Review · awaiting validation · Typing ‘Stop. Go’ crashes Current.   │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Entered Review            ││Goal: Create result.txt containing ve…│
+│• Entered Verify            ││Proof: result.txt contains verified   │
+│• Entered Implement         ││Execution: codex/execution / none     │
+│• Current task attempt      ││Review: codex/review / none           │
+│  recorded                  ││Validation: codex/validation / none   │
+│• Task created              ││Remediation: codex/remediation / none │
+│                            ││                                      │
+│                            ││                                      │
+│                            ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ SINGLE LENS FINDING AWAITS VALIDATION · 140x40 · keyboard+mouse
+ project : ▶ #1 Summarize the Current input blocker
+ 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1 of 3                                                                                                            │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✗ Review <t> → ▶ Validate <t> → ○ Commit → – Push                             │
+│Review · awaiting validation · Typing ‘Stop. Go’ crashes Current.                                                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
+│• Entered Review                                                    ││Goal: Create result.txt containing verified                         │
+│• Entered Verify                                                    ││Proof: result.txt contains verified                                 │
+│• Entered Implement                                                 ││Execution: codex/execution / none                                   │
+│• Current task attempt recorded                                     ││Review: codex/review / none                                         │
+│• Task created                                                      ││Validation: codex/validation / none                                 │
+│                                                                    ││Remediation: codex/remediation / none                               │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+│                                                                    ││                                                                    │
+╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [? Help] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

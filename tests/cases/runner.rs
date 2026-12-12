@@ -12688,7 +12688,7 @@ fn paused_repair_resumes_its_reserved_round_and_same_attempt() -> Result {
                 && s.contains("attempt 1 of 3")
                 && s.contains("repair round 1 of 10")
                 && s.contains("▶ Repair")
-                && s.contains("Validate failed. Repair summary unavailable.")
+                && s.contains("result.txt:1: the reviewers finding is real and in scope;")
                 && s.contains("[l Events]")
         };
         let running = t.screen("repair running", repair_visible)?;
@@ -12732,6 +12732,17 @@ fn paused_repair_resumes_its_reserved_round_and_same_attempt() -> Result {
         let after = f.ok(&["show", "1"])?;
         assert_eq!(after["attempts"].as_array().unwrap().len(), 1);
         assert_eq!(after["attempts"][0]["id"], attempt);
+        assert_eq!(
+            after["attempts"][0]["repair_rounds"]
+                .as_array()
+                .unwrap()
+                .len(),
+            1
+        );
+        assert_eq!(
+            after["attempts"][0]["repair_rounds"][0]["summary"],
+            "result.txt:1: the reviewers finding is real and in scope; fix it"
+        );
         assert_eq!(after["lifecycle"], "succeeded");
         assert_eq!(
             fs::read_to_string(f.scratch.path().join("provider-invocations"))?,

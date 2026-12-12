@@ -174,10 +174,7 @@ fn aggregate(run: &Run, reviews: &[Review]) -> Outcome {
     })
     .to_string();
     if failed {
-        Outcome::Changes {
-            report,
-            repair_summary: None,
-        }
+        Outcome::Changes { report }
     } else {
         Outcome::Passed(report)
     }

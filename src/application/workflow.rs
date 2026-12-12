@@ -4,7 +4,7 @@ use super::{
     delivery, direction,
     execution::{ORPHANED_PAUSE, Run, SUPERVISOR_DIAGNOSIS_SCOPE, legacy_orphan_report},
     lenses,
-    progress::{Decision, Phase, Progress},
+    progress::{BLOCKING_REVIEW_HEADER, Decision, Phase, Progress},
     repair_round::{self, RepairRound},
     *,
 };
@@ -128,7 +128,6 @@ pub(crate) struct Visit {
     pub trigger: Option<String>,
     pub at: Option<i64>,
     pub pass: Option<i64>,
-    repair_summary: Option<String>,
 }
 
 impl Visit {
@@ -142,7 +141,6 @@ impl Visit {
             reused_from_task: None,
             trigger: None,
             pass: None,
-            repair_summary: None,
         }
     }
 }
@@ -791,7 +789,7 @@ pub(super) fn read(
     }
     visits.sort_by_key(|v| v.at.unwrap_or(i64::MAX));
     let review_summary = (phase == Some(Phase::Validate) && running)
-        .then(|| review_summary(db, attempt, &visits))
+        .then(|| review_summary(db, attempt))
         .transpose()?
         .flatten();
     Ok(Workflow {
@@ -814,7 +812,7 @@ pub(super) fn read(
     })
 }
 
-fn review_summary(db: &Connection, attempt: i64, visits: &[Visit]) -> Result<Option<String>> {
+fn review_summary(db: &Connection, attempt: i64) -> Result<Option<String>> {
     let blockers = lenses::current_critical_findings(db, attempt)?;
     if blockers.len() > 1 {
         use std::fmt::Write as _;
@@ -822,24 +820,30 @@ fn review_summary(db: &Connection, attempt: i64, visits: &[Visit]) -> Result<Opt
         let mut details = String::new();
         for blocker in &blockers {
             let lens = &blocker.lens;
-            let finding = &blocker.description;
+            let finding = repair_round::finding_summary(&blocker.description);
             let summary = blocker
                 .repair_summary
                 .as_deref()
-                .filter(|_| blocker.critical_in_lens == 1);
-            let name = blocker_name(finding).or_else(|| summary.and_then(blocker_name));
+                .filter(|_| blocker.critical_in_lens == 1)
+                .map(repair_round::without_summary_notices)
+                .filter(|text| !text.is_empty());
+            let summary_name = summary.and_then(repair_round::finding_summary);
+            let fits_name = |name: &&str| name.chars().count() <= 64;
+            let name = finding
+                .as_deref()
+                .filter(fits_name)
+                .or_else(|| summary_name.as_deref().filter(fits_name));
             let (out, wording) = match name {
                 Some(name) => (&mut text, name),
                 None => (
                     &mut details,
                     summary
-                        .map(str::to_owned)
-                        .or_else(|| repair_round::summary(finding))
-                        .unwrap_or_else(|| "Finding details are in the log.".into()),
+                        .or(finding.as_deref())
+                        .unwrap_or("Finding details are in the log."),
                 ),
             };
             let _ = write!(out, " {lens} · {wording}");
-            if !wording.ends_with(['.', '!', '?']) {
+            if !repair_round::ends_with_sentence_punctuation(wording) {
                 out.push('.');
             }
         }
@@ -850,31 +854,60 @@ fn review_summary(db: &Connection, attempt: i64, visits: &[Visit]) -> Result<Opt
             text.trim_start()
         )));
     }
-    let message = if let Some(blocker) = blockers.first() {
-        Some(blocker.repair_summary.as_deref())
+    let message = if let Some(blocker) = blockers.into_iter().next() {
+        blocker
+            .repair_summary
+            .as_deref()
+            .map(repair_round::without_summary_notices)
+            .filter(|text| !text.is_empty())
+            .map(str::to_owned)
+            .or_else(|| repair_round::finding_summary(&blocker.description))
     } else {
-        visits
-            .iter()
-            .rev()
-            .find(|visit| visit.stage == Stage::Review)
-            .filter(|review| review.state == State::ChangesRequested)
-            .map(|review| review.repair_summary.as_deref())
+        let review = db
+            .prepare_cached(
+                "SELECT id,repair_summary FROM attempt_steps
+                 WHERE id=(SELECT id FROM attempt_steps WHERE attempt_id=?1 AND role='review'
+                           ORDER BY ordinal DESC LIMIT 1) AND state='changes_requested'",
+            )?
+            .query_row([attempt], |row| {
+                Ok((row.get::<_, i64>(0)?, row.get::<_, Option<String>>(1)?))
+            })
+            .optional()?;
+        let Some((step, summary)) = review else {
+            return Ok(None);
+        };
+        match summary
+            .as_deref()
+            .map(repair_round::without_summary_notices)
+            .filter(|text| !text.is_empty())
+        {
+            Some(summary) => Some(summary.to_owned()),
+            None => saved_review_summary(db, attempt, step)?,
+        }
     };
-    Ok(message.map(|summary| match summary {
+    Ok(Some(match message {
         Some(summary) => format!("Review · awaiting validation · {summary}"),
         None => repair_round::unavailable(Stage::Review, None, false),
     }))
 }
 
-fn blocker_name(text: &str) -> Option<String> {
-    let text = text.trim();
-    let end = repair_round::sentence_ends(text)
-        .next()
-        .unwrap_or(text.len());
-    let name = &text[..end];
-    (name.chars().count() <= 64)
-        .then(|| repair_round::summary(name))
-        .flatten()
+/// Older ordinary reviews kept the verdict in progress evidence without saving a display summary.
+fn saved_review_summary(db: &Connection, attempt: i64, step: i64) -> Result<Option<String>> {
+    let evidence: Option<String> = db
+        .prepare_cached("SELECT evidence FROM attempt_progress WHERE attempt_id=?1")?
+        .query_row([attempt], |row| row.get(0))
+        .optional()?;
+    Ok(evidence.and_then(|evidence| {
+        let (_, report) = evidence.rsplit_once(BLOCKING_REVIEW_HEADER)?;
+        let verdict: serde_json::Value = serde_json::from_str(report.lines().next()?).ok()?;
+        if verdict["role"] != "review"
+            || verdict["attempt_id"] != attempt
+            || verdict["step_id"] != step
+        {
+            return None;
+        }
+        repair_round::recorded_verdict_summary(&verdict)
+    }))
 }
 
 fn steps(
@@ -885,7 +918,7 @@ fn steps(
 ) -> Result<Vec<Visit>> {
     let mut stmt = db.prepare_cached(
         "SELECT s.role,s.state,s.workflow_phase,s.started_at_ms,s.finished_at_ms,
-                s.check_name,source.task_id,substr(s.report,1,512),s.workflow_event_id,s.id,s.repair_summary
+                s.check_name,source.task_id,substr(s.report,1,512),s.workflow_event_id,s.id
          FROM attempt_steps s LEFT JOIN attempt_steps source ON source.id=s.reused_from_step_id
          WHERE s.attempt_id=?1 ORDER BY s.ordinal",
     )?;
@@ -924,7 +957,6 @@ fn steps(
             visit.at = Some(start);
             visit.check = r.get(5)?;
             visit.reused_from_task = reused;
-            visit.repair_summary = r.get(10)?;
             let step: i64 = r.get(9)?;
             let pass = event.map(|event| event.pass).unwrap_or_else(|| {
                 // Before phase history was recorded, only contiguous work in the

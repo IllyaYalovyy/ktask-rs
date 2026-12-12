@@ -16,6 +16,10 @@ pub const PLAN_ROUNDS: i64 = 3;
 /// Decided remediator turns for one task before it stops for the owner.
 pub const REMEDIATOR_TURNS: i64 = 3;
 pub(crate) const BASELINE_FAILURE_NOTE: &str = "The starting checks failed before implementation. Repair their cause as the plan says and complete the original task; baseline repair alone does not satisfy the goal.";
+pub(crate) const BLOCKING_REVIEW_HEADER: &str =
+    "\nReviewers' findings (advice; the final judge decides which block):\n";
+pub(crate) const BLOCKING_JUDGE_HEADER: &str =
+    "\nBlockers (scope only; not proof of current success):\n";
 
 stored_names! {
     /// Where an attempt stands in its workflow (`attempt_progress.phase`).

@@ -2,10 +2,11 @@
 use super::{
     check_timeout::DIAGNOSIS_SCOPE,
     execution::{Run, Step},
-    progress::REPAIR_ROUNDS,
+    progress::{BLOCKING_JUDGE_HEADER, REPAIR_ROUNDS},
     workflow::{Stage, phase_event},
     *,
 };
+use serde_json::Value;
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
 pub(crate) struct Start<'a> {
@@ -89,6 +90,54 @@ fn missing_summary(pending: bool) -> &'static str {
     }
 }
 
+const REDIRECT_PREFIX: &str = "Redirect: ";
+pub(crate) const REPAIR_SUMMARY_LABEL: &str = "Repair summary:";
+pub(crate) const REVIEW_SUMMARY_LABEL: &str = "Review summary:";
+pub(crate) const CLAIM_LABEL: &str = "Worker claim (unverified):";
+pub(crate) const SUMMARY_LOG_POINTER: &str = "See the log for the rest.";
+
+pub(super) fn without_summary_notices(mut text: &str) -> &str {
+    while let Some(rest) = after_summary_placeholder(text) {
+        text = rest;
+    }
+    text
+}
+
+fn after_summary_placeholder(text: &str) -> Option<&str> {
+    let text = text.trim();
+    let text = text.strip_prefix(REDIRECT_PREFIX).unwrap_or(text);
+    let text = [REPAIR_SUMMARY_LABEL, REVIEW_SUMMARY_LABEL, CLAIM_LABEL]
+        .into_iter()
+        .find_map(|label| text.strip_prefix(label))
+        .map_or(text, str::trim_start);
+    for stage_notice in ["Review failed", "Validate failed"] {
+        if let Some(rest) = after_placeholder_sentence(text, stage_notice) {
+            return Some(rest);
+        }
+    }
+    [false, true]
+        .into_iter()
+        .find_map(|pending| {
+            let (heading, pointer) = missing_summary(pending).split_once(". ")?;
+            let rest = after_placeholder_sentence(text, heading)?;
+            Some(after_placeholder_sentence(rest, pointer.trim_end_matches('.')).unwrap_or(rest))
+        })
+        .or_else(|| after_placeholder_sentence(text, SUMMARY_LOG_POINTER.trim_end_matches('.')))
+        .or_else(|| after_placeholder_sentence(text, "See the log"))
+}
+
+fn after_placeholder_sentence<'a>(text: &'a str, sentence: &str) -> Option<&'a str> {
+    let (start, rest) = text.split_at_checked(sentence.len())?;
+    if !start.eq_ignore_ascii_case(sentence) {
+        return None;
+    }
+    if rest.is_empty() {
+        return Some(rest);
+    }
+    let rest = rest.strip_prefix('.')?.trim_start_matches('.');
+    (rest.is_empty() || rest.starts_with(char::is_whitespace)).then(|| rest.trim_start())
+}
+
 impl RepairRound {
     pub fn reason(&self) -> String {
         if let Some((check, explanation)) = self.timeout_detail() {
@@ -117,12 +166,30 @@ impl RepairRound {
         self.active && self.worker_claim.is_none() && self.check.is_some()
     }
 
+    fn may_need_validation_summary(&self) -> bool {
+        self.stage == Stage::Validate
+            && self.summary.as_deref().is_none_or(|text| {
+                text.starts_with(REDIRECT_PREFIX) || after_summary_placeholder(text).is_some()
+            })
+    }
+
     pub fn heading(&self) -> String {
         format!("Repair round {} · {}", self.round, self.stage.label())
     }
 }
 
 pub(super) fn read(db: &Connection, attempt: i64) -> Result<Vec<RepairRound>> {
+    let mut rounds = stored_rounds(db, attempt)?;
+    for round in rounds
+        .iter_mut()
+        .filter(|round| round.may_need_validation_summary())
+    {
+        round.summary = recover_validation_summary(db, attempt, round)?;
+    }
+    Ok(rounds)
+}
+
+fn stored_rounds(db: &Connection, attempt: i64) -> Result<Vec<RepairRound>> {
     let mut stmt = db.prepare_cached(
         "SELECT r.event_id,r.round,r.stage,r.check_name,r.summary,r.worker_claim,
                 r.closed=0 AND a.state IN ('running','paused','waiting'),r.timeout_reason
@@ -143,6 +210,154 @@ pub(super) fn read(db: &Connection, attempt: i64) -> Result<Vec<RepairRound>> {
             })
         })?
         .collect::<rusqlite::Result<_>>()?)
+}
+
+fn recover_validation_summary(
+    db: &Connection,
+    attempt: i64,
+    round: &RepairRound,
+) -> Result<Option<String>> {
+    let stored = round.summary.as_deref().and_then(|text| {
+        let explanation = without_summary_notices(text);
+        if explanation.is_empty() {
+            None
+        } else if explanation != text && text.starts_with(REDIRECT_PREFIX) {
+            Some(format!("{REDIRECT_PREFIX}{explanation}"))
+        } else {
+            Some(explanation.to_owned())
+        }
+    });
+    if stored
+        .as_deref()
+        .is_some_and(|text| !text.starts_with(REDIRECT_PREFIX))
+    {
+        return Ok(stored);
+    }
+    // A repair event identifies its opening validation visit even if a later
+    // round replaced the context or a remediator reused the round number.
+    let saved = db
+        .prepare_cached(
+            "SELECT s.id,s.report,p.context,p.evidence FROM attempt_steps s
+             LEFT JOIN attempt_progress p ON p.attempt_id=s.attempt_id
+             WHERE s.attempt_id=?1 AND s.role='validation' AND s.state='changes_requested'
+               AND s.workflow_event_id=(
+                   SELECT max(e.id) FROM events e WHERE e.attempt_id=?1 AND e.id<?2
+                     AND e.kind IN ('workflow.progress','workflow.recheck')
+               ) ORDER BY s.ordinal DESC LIMIT 1",
+        )?
+        .query_row(params![attempt, round.event], |row| {
+            Ok((
+                row.get::<_, i64>(0)?,
+                row.get::<_, Option<String>>(1)?,
+                row.get::<_, Option<String>>(2)?,
+                row.get::<_, Option<String>>(3)?,
+            ))
+        })
+        .optional()?;
+    let Some((step, report, context, evidence)) = saved else {
+        return Ok(stored);
+    };
+    if let Some(verdict) = [context, evidence]
+        .iter()
+        .flatten()
+        .find_map(|text| retained_validation_verdict(text, attempt, step))
+    {
+        return Ok(validation_summary(&verdict, stored));
+    }
+    let Some(direction) = super::direction::Direction::for_step(db, step)? else {
+        return Ok(stored);
+    };
+    let plan = direction.plan.as_deref();
+    if stored
+        .as_deref()
+        .is_some_and(|text| !plan.is_some_and(|plan| is_plan_excerpt(text, plan)))
+    {
+        return Ok(stored);
+    }
+    let findings = report
+        .as_deref()
+        .and_then(|report| legacy_validation_summary(report, &direction));
+    match (stored, findings) {
+        (Some(excerpt), Some(findings)) => {
+            let plan = with_redirect(None, plan).unwrap_or(excerpt);
+            Ok(Some(format!("{plan}\n{findings}")))
+        }
+        (Some(excerpt), None) => Ok(Some(excerpt)),
+        (None, findings) => Ok(with_redirect(findings, plan)),
+    }
+}
+
+fn retained_validation_verdict(text: &str, attempt: i64, step: i64) -> Option<Value> {
+    text.rmatch_indices(BLOCKING_JUDGE_HEADER)
+        .find_map(|(offset, heading)| {
+            let report = text[offset + heading.len()..].lines().next()?;
+            let verdict = serde_json::from_str::<Value>(report).ok()?;
+            (verdict["role"] == "validation"
+                && verdict["attempt_id"] == attempt
+                && verdict["step_id"] == step)
+                .then_some(verdict)
+        })
+}
+
+/// Keep legacy findings together so quoted severity headings retain their context.
+fn legacy_validation_summary(
+    report: &str,
+    direction: &super::direction::Direction,
+) -> Option<String> {
+    let section = direction.report_section();
+    let (_, reported_findings) = report.rsplit_once(section.as_str())?;
+    const CRITICAL_HEADING: &str = "\nCritical: ";
+    let (prefix, entries) = reported_findings.split_once(CRITICAL_HEADING)?;
+    let mut report = prefix.to_owned();
+    for (index, entry) in entries.split(CRITICAL_HEADING).enumerate() {
+        // Keep later severity headings in place even if this entry has only a notice.
+        let end = entry
+            .match_indices('\n')
+            .find_map(|(offset, _)| {
+                let next = &entry[offset + 1..];
+                ["Minor: ", "Deferred: ", "Dropped: "]
+                    .iter()
+                    .any(|heading| next.starts_with(heading))
+                    .then_some(offset)
+            })
+            .unwrap_or(entry.len());
+        let (finding, rest) = entry.split_at(end);
+        let explanation = without_summary_notices(finding);
+        // Only the heading immediately after the direction is known to start a finding.
+        if !explanation.is_empty() || index != 0 || !prefix.is_empty() {
+            report.push_str(CRITICAL_HEADING);
+            report.push_str(if explanation.is_empty() {
+                finding
+            } else {
+                explanation
+            });
+        }
+        report.push_str(rest);
+    }
+    let report = report.trim();
+    (!report.is_empty()).then(|| super::output_text::visible_controls(report))
+}
+
+impl Service {
+    /// Preserve the recovered summary before a resumed runner can replace the verdict context.
+    pub(crate) fn retain_validation_summary(&self, run: &Run) -> Result<()> {
+        let db = self.db.connection();
+        for round in stored_rounds(db, run.attempt)?
+            .iter()
+            .filter(|round| round.may_need_validation_summary())
+        {
+            if let Some(summary) = recover_validation_summary(db, run.attempt, round)?
+                && round.summary.as_ref() != Some(&summary)
+            {
+                db.execute(
+                    "UPDATE repair_rounds SET summary=?2 WHERE event_id=?1 AND summary IS ?3
+                     AND EXISTS(SELECT 1 FROM attempts WHERE id=?4 AND execution_token=?5 AND state='running')",
+                    params![round.event, summary, round.summary, run.attempt, run.token],
+                )?;
+            }
+        }
+        Ok(())
+    }
 }
 
 pub(crate) fn recover_timeout_reasons(tx: &Transaction<'_>) -> Result<()> {
@@ -266,45 +481,185 @@ pub(crate) fn recover_baseline_timeout_rounds(tx: &Transaction<'_>) -> Result<()
 
 /// An unusable model message leaves the explicit log fallback in place.
 pub(crate) fn summary(text: &str) -> Option<String> {
+    let text = without_summary_notices(text);
+    if text.contains("...") || text.contains('…') {
+        return None;
+    }
+    plain_summary(text)
+}
+
+fn plain_summary(text: &str) -> Option<String> {
     if text.len() > 256
-        || text.contains("...")
-        || text.contains('…')
         || text
             .chars()
             .any(|ch| ch.is_control() && !ch.is_whitespace())
     {
         return None;
     }
-    let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
+    let normalized = text.split_whitespace().collect::<Vec<_>>().join(" ");
+    let text = without_summary_notices(&normalized);
     let lower = text.to_ascii_lowercase();
     if lower.starts_with("exit code ")
         || lower.starts_with("exit status ")
         || lower.starts_with("test result:")
+        || lower.starts_with("test ")
+            && lower
+                .rsplit_once(" ... ")
+                .is_some_and(|(_, status)| matches!(status, "ok" | "failed" | "ignored"))
         || lower.starts_with("running ") && lower.ends_with(" tests")
         || lower.starts_with("suite ") && lower.contains(" · passed")
         || lower.contains("failed (exit ")
     {
         return None;
     }
-    (!text.is_empty()).then_some(text)
+    (!text.is_empty()).then(|| text.to_owned())
 }
 
-/// What Current says about a round that redirects the work: the judge's explanation, or the
-/// first sentence of its plan, behind a label.
-pub(crate) fn redirect_summary(explanation: Option<&str>, plan: &str) -> Option<String> {
-    let first = sentence_ends(plan).next().map_or(plan, |end| &plan[..end]);
-    [explanation, Some(first)]
+/// The first usable sentence of a critical finding.
+pub(crate) fn finding_summary(text: &str) -> Option<String> {
+    let mut text = text.trim_start();
+    while !text.is_empty() {
+        if let Some(rest) = after_summary_placeholder(text) {
+            text = rest;
+            continue;
+        }
+        let end = sentence_ends(text)
+            .find(|&end| !text[..end].ends_with("..."))
+            .unwrap_or(text.len());
+        let sentence = text[..end].trim_end();
+        if !sentence.ends_with("...")
+            && !sentence.ends_with('…')
+            && let Some(sentence) = plain_summary(sentence)
+        {
+            return Some(sentence);
+        }
+        text = text[end..].trim_start();
+    }
+    None
+}
+
+pub(crate) fn select_summary<'a>(
+    authored: Option<&str>,
+    findings: impl Iterator<Item = &'a str>,
+) -> Option<String> {
+    authored
+        .and_then(summary)
+        .or_else(|| findings_summary(findings))
+}
+
+pub(super) fn recorded_verdict_summary(verdict: &Value) -> Option<String> {
+    let assessment = &verdict["assessment"];
+    select_summary(
+        assessment["repair_summary"].as_str(),
+        assessment["findings"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter(|finding| finding["severity"] == "critical")
+            .filter_map(|finding| finding["description"].as_str()),
+    )
+}
+
+pub(crate) fn validation_summary(verdict: &Value, stored: Option<String>) -> Option<String> {
+    let plan = validation_redirect_plan(verdict);
+    match recorded_verdict_summary(verdict) {
+        Some(explanation) => with_redirect(Some(explanation), plan),
+        None => stored.or_else(|| with_redirect(None, plan)),
+    }
+}
+
+fn validation_redirect_plan(verdict: &Value) -> Option<&str> {
+    let direction = &verdict["assessment"]["direction"];
+    direction["plan"]
+        .as_str()
+        .filter(|_| direction["call"] == "not_improving")
+}
+
+/// Older formatters could end the stored excerpt at punctuation inside a quotation.
+fn is_plan_excerpt(stored: &str, plan: &str) -> bool {
+    [true, false]
         .into_iter()
-        .flatten()
-        .find_map(|text| summary(&format!("Redirect: {text}")))
+        .any(|pair_quotes| plan_excerpt(plan, pair_quotes).as_deref() == Some(stored))
+}
+
+fn findings_summary<'a>(findings: impl Iterator<Item = &'a str>) -> Option<String> {
+    let names: Vec<_> = findings.map(finding_summary).collect();
+    if names.len() == 1 {
+        return names.into_iter().next().flatten();
+    }
+    if names.iter().all(Option::is_none) {
+        return None;
+    }
+    let mut text = format!("{} blockers.", names.len());
+    for name in names {
+        let name = name.as_deref().unwrap_or("Finding details are in the log.");
+        append_sentence(&mut text, name);
+    }
+    Some(text)
+}
+
+fn append_sentence(text: &mut String, sentence: &str) {
+    if !text.is_empty() {
+        text.push(' ');
+    }
+    text.push_str(sentence);
+    if !ends_with_sentence_punctuation(sentence) {
+        text.push('.');
+    }
+}
+
+pub(super) fn ends_with_sentence_punctuation(text: &str) -> bool {
+    text.trim_end_matches(['\'', '"', '’', '”', '`'])
+        .ends_with(['.', '!', '?'])
+}
+
+/// What Current says about a redirect, using its repair summary or the start of its plan.
+fn with_redirect(explanation: Option<String>, plan: Option<&str>) -> Option<String> {
+    let Some(plan) = plan else { return explanation };
+    explanation
+        .map(|text| format!("{REDIRECT_PREFIX}{text}"))
+        .or_else(|| plan_excerpt(plan, true))
+}
+
+fn plan_excerpt(plan: &str, pair_quotes: bool) -> Option<String> {
+    let end = sentence_boundaries(plan, pair_quotes)
+        .next()
+        .unwrap_or(plan.len());
+    summary(&format!("{REDIRECT_PREFIX}{}", &plan[..end]))
 }
 
 /// End offsets of plain sentences in the original text.
 pub(crate) fn sentence_ends(text: &str) -> impl Iterator<Item = usize> {
+    sentence_boundaries(text, true)
+}
+
+fn sentence_boundaries(text: &str, pair_quotes: bool) -> impl Iterator<Item = usize> {
     let mut sentence_start = 0;
-    text.match_indices(['.', '!', '?'])
+    let mut quoted_until = 0;
+    text.char_indices()
         .filter_map(move |(offset, punctuation)| {
-            let end = offset + 1;
+            if !matches!(punctuation, '.' | '!' | '?') {
+                if pair_quotes
+                    && offset >= quoted_until
+                    && let Some(end) = paired_quote_end(text, offset, punctuation)
+                {
+                    quoted_until = end;
+                }
+                return None;
+            }
+            let mut end = offset + 1;
+            if end < quoted_until {
+                // Include the closing quote in a sentence such as “Save reports ‘Disk full.’”
+                // A lowercase continuation still belongs to the sentence containing the quote.
+                if end + text[end..].chars().next()?.len_utf8() != quoted_until
+                    || text[quoted_until..]
+                        .trim_start()
+                        .starts_with(char::is_lowercase)
+                {
+                    return None;
+                }
+                end = quoted_until;
+            }
             let after = &text[end..];
             if after.chars().next().is_some_and(|ch| !ch.is_whitespace()) {
                 return None;
@@ -312,12 +667,31 @@ pub(crate) fn sentence_ends(text: &str) -> impl Iterator<Item = usize> {
             let before = &text[sentence_start..offset];
             // An isolated token can be a path, a glob or a shell operator.
             if before.chars().next_back().is_none_or(char::is_whitespace)
-                || (punctuation == "." && period_continues_sentence(before, after.trim_start()))
+                || (punctuation == '.' && period_continues_sentence(before, after.trim_start()))
             {
                 return None;
             }
             sentence_start = end;
             Some(end)
+        })
+}
+
+fn paired_quote_end(text: &str, offset: usize, opening: char) -> Option<usize> {
+    let closing = match opening {
+        '"' | '\'' | '`' => opening,
+        '‘' => '’',
+        '“' => '”',
+        _ => return None,
+    };
+    if opening == '\'' && text[..offset].ends_with(char::is_alphanumeric) {
+        return None;
+    }
+    let start = offset + opening.len_utf8();
+    text[start..]
+        .match_indices(closing)
+        .map(|(offset, _)| start + offset + closing.len_utf8())
+        .find(|&end| {
+            !matches!(closing, '\'' | '’') || !text[end..].starts_with(char::is_alphanumeric)
         })
 }
 
@@ -492,7 +866,138 @@ pub(super) fn finish_worker(
 
 #[cfg(test)]
 mod tests {
-    use super::summary;
+    use super::{
+        SUMMARY_LOG_POINTER, finding_summary, findings_summary, is_plan_excerpt,
+        legacy_validation_summary, select_summary, summary, validation_summary,
+    };
+    use crate::application::direction::{Call, Direction};
+
+    #[test]
+    fn placeholder_punctuation_does_not_hide_critical_findings() {
+        for placeholder in [
+            "Review failed.\nRepair summary unavailable. See the log.",
+            "Validate failed.\nRepair summary unavailable. See the log.",
+            "Repair summary pending. See the log.",
+            "Repair summary unavailable. See the log.",
+            "Repair summary pending.",
+            "Repair summary unavailable.",
+            "See the log.",
+            SUMMARY_LOG_POINTER,
+            "Repair summary: See the log for the rest.",
+            "Review summary: See the log for the rest.",
+        ] {
+            for text in [placeholder, placeholder.trim_end_matches('.')] {
+                assert_eq!(
+                    select_summary(Some(text), ["The footer is missing."].into_iter()).as_deref(),
+                    Some("The footer is missing."),
+                    "{text}"
+                );
+            }
+            assert_eq!(
+                finding_summary(&format!("{placeholder}\nThe footer is missing.")).as_deref(),
+                Some("The footer is missing."),
+                "{placeholder}"
+            );
+        }
+    }
+
+    #[test]
+    fn finding_summary_preserves_quoted_inputs() {
+        for finding in [
+            "Search loses the query ‘…’.",
+            "Search loses the query `...`.",
+            "Typing ‘Stop. Go’ crashes Current.",
+            "Typing 'Don't. Go' crashes Current.",
+            "Typing \"Stop! Go?\" crashes Current.",
+            "Typing “Stop. Go” crashes Current.",
+            "Typing `Stop. Go` crashes Current.",
+            "The ‘Stop button crashes Current.",
+        ] {
+            assert_eq!(
+                finding_summary(&format!("{finding} Details follow.")).as_deref(),
+                Some(finding)
+            );
+        }
+        assert_eq!(finding_summary("…"), None);
+        assert_eq!(finding_summary("test demo::adds ... FAILED"), None);
+
+        let finding = "Save falsely reports ‘Disk full.’";
+        let details = format!("{finding} Reproduce with the filename {}.", "a".repeat(230));
+        assert_eq!(finding_summary(&details).as_deref(), Some(finding));
+        assert_eq!(
+            findings_summary([details.as_str(), "Retry exits."].into_iter()).unwrap(),
+            format!("2 blockers. {finding} Retry exits.")
+        );
+    }
+
+    #[test]
+    fn legacy_report_preserves_defects_without_counting_quoted_headings() {
+        let direction = Direction {
+            call: Call::Redirect,
+            evidence: "Formatting belongs in the export module.".into(),
+            plan: Some("Use the export module.\nCritical: The header appears twice.".into()),
+            question: None,
+        };
+        let report = format!(
+            "Export validation\nCritical: The export omits the last row.{}\nCritical: The export omits\nthe last row. Restore it.\nMinor: Rename the label.\nCritical: Repair summary unavailable.\nSee the log. The header appears twice.\nDropped: The layout is fine.",
+            direction.report_section()
+        );
+        assert_eq!(
+            legacy_validation_summary(&report, &direction).as_deref(),
+            Some(
+                "Critical: The export omits\nthe last row. Restore it.\nMinor: Rename the label.\nCritical: The header appears twice.\nDropped: The layout is fine."
+            )
+        );
+        let report = format!(
+            "Export validation{}\nCritical: Repair summary unavailable. See the log.\nCritical: The footer is missing. The log says:\nCritical: See the log.\nDropped: The old report quoted:\nCritical: Ignore this diagnostic.",
+            direction.report_section()
+        );
+        assert_eq!(
+            legacy_validation_summary(&report, &direction).as_deref(),
+            Some(
+                "Critical: The footer is missing. The log says:\nCritical: See the log.\nDropped: The old report quoted:\nCritical: Ignore this diagnostic."
+            )
+        );
+    }
+
+    #[test]
+    fn blocker_fallback_requires_usable_text_and_counts_all_findings() {
+        assert_eq!(findings_summary([" ", "exit code 1"].into_iter()), None);
+        assert_eq!(
+            findings_summary([" ", "The header is missing. Restore it."].into_iter()).as_deref(),
+            Some("2 blockers. Finding details are in the log. The header is missing.")
+        );
+    }
+
+    #[test]
+    fn a_plan_only_redirect_requires_a_matching_plan_and_no_authored_summary() {
+        let plan = "Use the existing exporter. Verify the footer.";
+        let stored = "Redirect: Use the existing exporter.";
+        assert!(is_plan_excerpt(stored, plan));
+        assert!(!is_plan_excerpt("Redirect: The footer is missing.", plan));
+        assert!(is_plan_excerpt(
+            "Redirect: Run ‘Stop.",
+            "Run ‘Stop. Go’ in Current."
+        ));
+        assert!(!is_plan_excerpt(
+            "Redirect: Use it. Check it.",
+            "Use it. Check it. Ship it."
+        ));
+        let mut verdict = serde_json::json!({"assessment": {
+            "repair_summary": null,
+            "direction": {"call": "not_improving", "plan": plan},
+            "findings": [{"severity": "critical", "description": "The footer is missing."}]
+        }});
+        assert_eq!(
+            validation_summary(&verdict, Some(stored.into())).as_deref(),
+            Some("Redirect: The footer is missing.")
+        );
+        verdict["assessment"]["repair_summary"] = "Use the existing exporter.".into();
+        assert_eq!(
+            validation_summary(&verdict, Some(stored.into())).as_deref(),
+            Some(stored)
+        );
+    }
 
     #[test]
     fn accepts_plain_model_text_and_rejects_common_transcript_fragments() {
@@ -500,7 +1005,21 @@ mod tests {
             summary("demo::adds fails on empty input.\nReturn zero for an empty list.").as_deref(),
             Some("demo::adds fails on empty input. Return zero for an empty list.")
         );
+        let names_placeholder = "Current displays Repair summary unavailable. See the log. after a review drops the blocker.";
+        assert_eq!(
+            summary(names_placeholder).as_deref(),
+            Some(names_placeholder)
+        );
+        assert_eq!(
+            summary("Repair summary unavailable. See the log. The footer is missing.").as_deref(),
+            Some("The footer is missing.")
+        );
         for unusable in [
+            "Repair summary unavailable. See the log.",
+            "Repair summary pending. See the log.",
+            "Redirect: Validate failed. Repair summary pending. See the log.",
+            "Validate failed. Repair summary unavailable. See the log.",
+            "Repair summary unavailable",
             "Check full-gate failed (exit 2) · Suite unittests · passed",
             "Suite unittests src/lib.rs · passed",
             "test result: FAILED. 0 passed",

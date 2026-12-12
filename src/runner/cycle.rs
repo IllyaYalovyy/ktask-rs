@@ -12,7 +12,10 @@ use crate::{
         check_timeout::TimeoutDecision,
         delivery::Stage,
         execution::{Check, Run},
-        progress::{Decision, PLAN_ROUNDS, Phase, Progress, REPAIR_ROUNDS},
+        progress::{
+            BLOCKING_JUDGE_HEADER, BLOCKING_REVIEW_HEADER, Decision, PLAN_ROUNDS, Phase, Progress,
+            REPAIR_ROUNDS,
+        },
         repair_round,
         stop::CHECKS_STILL_FAIL,
         workflow::Stage as WorkflowStage,
@@ -39,6 +42,7 @@ pub(super) fn run(
     opening: Opening,
 ) -> Result<Outcome> {
     let mut progress = progress_or_opening(service, run, ctx, opening)?;
+    service.retain_validation_summary(run)?;
     service.save_progress(run, &progress)?;
     loop {
         // A storage limit that stopped its producer is recorded, then diagnosed at the top
@@ -284,9 +288,8 @@ fn phases(
             Outcome::Remediated(judgment) => remediated(service, run, ctx, progress, judgment)?,
             // Reviewers advise: their findings go to the final judge, never straight to a fix.
             Outcome::Changes { report, .. } if progress.phase == Phase::Review => {
-                progress.evidence.push_str(&format!(
-                    "\nReviewers' findings (advice; the final judge decides which block):\n{report}"
-                ));
+                progress.evidence.push_str(BLOCKING_REVIEW_HEADER);
+                progress.evidence.push_str(&report);
                 progress.phase = Phase::Validate;
             }
             // The worker says the failure it was given is not this task's: the remediator
@@ -322,10 +325,7 @@ fn phases(
                 }
             }
             // The final judge kept blockers: the worker fixes them, round after round.
-            Outcome::Changes {
-                report,
-                repair_summary,
-            } => {
+            Outcome::Changes { report } => {
                 if progress.round >= REPAIR_ROUNDS {
                     escalate(
                         service,
@@ -338,12 +338,9 @@ fn phases(
                     prepare_blocker_repair(progress, &report);
                     // A redirect is an ordinary repair round with a different plan: the
                     // remediator is not involved and the task is not remediated.
-                    let summary = match redirect(&report) {
-                        Some((_, plan)) => {
-                            repair_round::redirect_summary(repair_summary.as_deref(), &plan)
-                        }
-                        None => repair_summary,
-                    };
+                    let summary = serde_json::from_str(&report)
+                        .ok()
+                        .and_then(|verdict| repair_round::validation_summary(&verdict, None));
                     service.save_repair_round(
                         run,
                         progress,
@@ -781,11 +778,11 @@ fn prepare_blocker_repair(progress: &mut Progress, report: &str) {
     progress.round += 1;
     progress.context = match redirect(report) {
         Some((evidence, plan)) => format!(
-            "Normal review/fix cycle, repair round {}/{REPAIR_ROUNDS}. The final judge found the direction is not improving and redirects the work. Follow its plan: drop what it names, take the different approach, use the existing component it names and prove the result as it says. You may delete or replace your earlier code. Preserve useful work and the full goal.\nRedirect plan:\n{plan}\nDirection evidence:\n{evidence}\nBlockers (scope only; not proof of current success):\n{report}",
+            "Normal review/fix cycle, repair round {}/{REPAIR_ROUNDS}. The final judge found the direction is not improving and redirects the work. Follow its plan: drop what it names, take the different approach, use the existing component it names and prove the result as it says. You may delete or replace your earlier code. Preserve useful work and the full goal.\nRedirect plan:\n{plan}\nDirection evidence:\n{evidence}{BLOCKING_JUDGE_HEADER}{report}",
             progress.round,
         ),
         None => format!(
-            "Normal review/fix cycle, repair round {}/{REPAIR_ROUNDS}. Fix the blockers below and nothing else; preserve useful work and the full goal.\nBlockers (scope only; not proof of current success):\n{report}",
+            "Normal review/fix cycle, repair round {}/{REPAIR_ROUNDS}. Fix the blockers below and nothing else; preserve useful work and the full goal.{BLOCKING_JUDGE_HEADER}{report}",
             progress.round,
         ),
     };

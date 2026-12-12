@@ -17,6 +17,7 @@ use crate::{
         escalation::Escalation,
         execution::{AssessmentNote, Run, Step},
         knowledge::Audience,
+        repair_round,
     },
     instance::Paths,
     storage::Result,
@@ -611,16 +612,7 @@ fn record_assessment(
     };
     let accepted = role == "validation" && !needs_work;
     if let Some(direction) = &direction {
-        summary.push_str(&format!(
-            "\nDirection · {}: {}",
-            direction.call, direction.evidence
-        ));
-        if let Some(plan) = &direction.plan {
-            summary.push_str(&format!("\nRedirect plan: {plan}"));
-        }
-        if let Some(question) = &direction.question {
-            summary.push_str(&format!("\nQuestion for the owner: {question}"));
-        }
+        summary.push_str(&direction.report_section());
     }
     for finding in &assessment.findings {
         let severity = match finding.severity {
@@ -652,7 +644,18 @@ fn record_assessment(
         && role == "repair"
         && ask.supervisor_repair.is_none();
     let claim = assessment.summary.clone();
-    let repair_summary = assessment.filtered_repair_summary();
+    let repair_summary = if needs_work && role == "review" && lens.is_none() {
+        repair_round::select_summary(
+            assessment.repair_summary.as_deref(),
+            assessment
+                .findings
+                .iter()
+                .filter(|finding| finding.severity == agent::Severity::Critical)
+                .map(|finding| finding.description.as_str()),
+        )
+    } else {
+        assessment.filtered_repair_summary()
+    };
     if let Some(prompt) = ask.supervisor_repair {
         service.finish_supervisor_repair_assessment(step, prompt, &summary, preparation_tree)?;
     } else {
@@ -691,10 +694,7 @@ fn record_assessment(
     Ok(if not_caused {
         Outcome::NotCaused(claim)
     } else if needs_work {
-        Outcome::Changes {
-            report,
-            repair_summary,
-        }
+        Outcome::Changes { report }
     } else {
         Outcome::Passed(report)
     })

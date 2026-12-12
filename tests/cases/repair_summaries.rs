@@ -42,7 +42,9 @@ fn configure_provider(f: &Fixture) -> Result {
             "review-verdict",
             reply(
                 "Detailed review",
-                Some(REVIEW),
+                Some(&format!(
+                    "Repair summary unavailable. See the log. {REVIEW}"
+                )),
                 &["export.rs:10 drops the final row"],
                 false,
             ),
@@ -102,6 +104,16 @@ execution)
         await release-third
         printf 'verified export\n' > result.txt
         cat "$HOME/done";;
+    *'Normal review/fix cycle, repair round 1/10'*)
+        touch "$HOME/verdict-repair-started"
+        await release-verdict-repair
+        printf 'verified export\n' > result.txt
+        cat "$HOME/done";;
+    *'Normal review/fix cycle, repair round 2/10'*)
+        touch "$HOME/redirect-repair-started"
+        await release-redirect-repair
+        printf 'verified footer\n' > result.txt
+        cat "$HOME/done";;
     *)
         printf 'verified\n' > result.txt
         cat "$HOME/done";;
@@ -122,6 +134,9 @@ validation)
         await release-validation
         touch "$HOME/validation-decided"
         cat "$HOME/validation-verdict"
+    elif [ -f "$HOME/second-validation-verdict" ] && [ ! -f "$HOME/second-validation-decided" ]; then
+        touch "$HOME/second-validation-decided"
+        cat "$HOME/second-validation-verdict"
     else cat "$HOME/done"; fi;;
 *) exit 90;;
 esac
@@ -419,6 +434,368 @@ fn current_explains_each_repair_and_keeps_it_after_resume() -> Result {
 }
 
 #[test]
+fn critical_findings_fill_missing_repair_summaries() -> Result {
+    const REVIEW_FINDING: &str = "The footer is missing.";
+    const JUDGE_FINDINGS: &str =
+        "2 blockers. The header appears twice. The export omits the last row.";
+    const LEGACY_JUDGE_WORDING: &str = "Critical: The header appears twice. Importers treat the second header as data.\nCritical: The export omits the last row. Compare it with the source data.";
+    const SECOND_FINDING: &str = "Redirect: The footer is missing.";
+    const PLAN_ONLY: &str = "Redirect: Use the existing exporter.";
+    const LEGACY_FOOTER_WORDING: &str = "Redirect: Use the existing exporter.\nCritical: The footer is missing. The log says:\nCritical: See the log.";
+    const EXPORT_FINDING: &str = "Repair summary unavailable. See the log. The export omits the last row. Compare it with the source data.";
+    let f = Fixture::new()?;
+    configure_provider(&f)?;
+    provider_event(
+        &f,
+        "review-verdict",
+        &reply(
+            "Export review",
+            None,
+            &[
+                "Review failed.\nRepair summary unavailable. See the log. The footer is missing. Compare it with the source data.",
+            ],
+            true,
+        ),
+    )?;
+    provider_event(
+        &f,
+        "validation-verdict",
+        &reply(
+            "Export validation",
+            Some("Repair summary: See the log for the rest."),
+            &[
+                "The header appears twice. Importers treat the second header as data.",
+                EXPORT_FINDING,
+            ],
+            false,
+        ),
+    )?;
+    let mut second_verdict: Value = serde_json::from_str(&reply(
+        "Export follow-up validation\nCritical: The footer is missing.",
+        None,
+        &[
+            "Validate failed.\nRepair summary unavailable. See the log. The footer is missing. The log says:\nCritical: See the log.",
+        ],
+        true,
+    ))?;
+    second_verdict["direction"] = json!({
+        "call": "not_improving", "evidence": "The export duplicates the existing exporter.",
+        "plan": "Use the existing exporter. Verify it emits the footer.", "question": null
+    });
+    provider_event(&f, "second-validation-verdict", &second_verdict.to_string())?;
+    f.add("Summarize the export blockers")?;
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
+    turn_running(&f, "validation-started", "validation")?;
+    let shows_review = |s: &str, _| {
+        s.contains(&format!("Review · awaiting validation · {REVIEW_FINDING}"))
+            && !s.contains("Compare it with the source data")
+    };
+    stage_frame(&f, "REVIEW FINDING AWAITS VALIDATION", shows_review)?;
+    let attempt = f.ok(&["current"])?["attempts"][0]["id"].clone();
+    f.ok(&["pause"])?;
+    assert!(runner.0.wait()?.success());
+    // Recreate the saved state of an ordinary review recorded before summaries were derived.
+    assert_eq!(
+        f.db()?.connection().execute(
+            "UPDATE attempt_steps SET repair_summary=NULL
+             WHERE attempt_id=?1 AND role='review' AND state='changes_requested'",
+            [attempt.as_i64().unwrap()],
+        )?,
+        1
+    );
+    fs::remove_file(f.scratch.path().join("validation-started"))?;
+    runner = Running(f.process().args(["run"]).spawn()?);
+    turn_running(&f, "validation-started", "validation")?;
+    assert_eq!(f.ok(&["current"])?["attempts"][0]["id"], attempt);
+    assert_eq!(
+        fs::read_to_string(f.scratch.path().join("calls"))?,
+        "execution\nreview\nvalidation\nvalidation\n"
+    );
+    stage_frame(&f, "SAVED REVIEW FINDING AFTER RESUME", shows_review)?;
+    release(&f, "release-validation")?;
+    turn_running(&f, "verdict-repair-started", "execution")?;
+    assert_eq!(current(&f, JUDGE_FINDINGS)?["attempts"][0]["id"], attempt);
+    f.ok(&["pause"])?;
+    assert!(runner.0.wait()?.success());
+    // Older Validate rounds kept the opening verdict in context but could save no summary.
+    assert_eq!(
+        f.db()?.connection().execute(
+            "UPDATE repair_rounds SET summary=NULL WHERE stage='validate' AND event_id IN
+             (SELECT id FROM events WHERE attempt_id=?1)",
+            [attempt.as_i64().unwrap()],
+        )?,
+        1
+    );
+    let paused = f.ok(&["show", "1"])?;
+    assert_eq!(
+        paused["attempts"][0]["repair_rounds"][0]["summary"],
+        JUDGE_FINDINGS
+    );
+    fs::remove_file(f.scratch.path().join("verdict-repair-started"))?;
+    runner = Running(f.process().args(["run"]).spawn()?);
+    turn_running(&f, "verdict-repair-started", "execution")?;
+    let task = current(&f, JUDGE_FINDINGS)?;
+    assert_eq!(task["attempts"][0]["id"], attempt);
+    let stored: String = f.db()?.connection().query_row(
+        "SELECT summary FROM repair_rounds WHERE stage='validate' AND event_id IN
+         (SELECT id FROM events WHERE attempt_id=?1)",
+        [attempt.as_i64().unwrap()],
+        |row| row.get(0),
+    )?;
+    assert_eq!(stored, JUDGE_FINDINGS);
+    assert_eq!(
+        task["attempts"][0]["repair_rounds"]
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+    let names_both = |s: &str| {
+        s.replace('│', " ")
+            .split_whitespace()
+            .collect::<Vec<_>>()
+            .join(" ")
+            .contains(JUDGE_FINDINGS)
+    };
+    terminals(&f, |t, mouse, _| {
+        let screen = t.screen("Current names the judge's blockers", |s| {
+            workflow_text(s).is_some_and(|text| names_both(&text))
+        })?;
+        support::record("JUDGE FINDINGS IN CURRENT", mouse, &screen);
+        press(t, mouse, "g Path", "g")?;
+        let screen = t.screen("Path names the judge's blockers", |s| {
+            support::dialog_text(s, "Attempt workflow", None)
+                .contains(&format!("↶ Validate → Repair round 1 · {JUDGE_FINDINGS}"))
+        })?;
+        support::record("JUDGE FINDINGS IN PATH", mouse, &screen);
+        press(t, mouse, "Close", "\x1b")?;
+        Ok(())
+    })?;
+    release(&f, "release-verdict-repair")?;
+    turn_running(&f, "redirect-repair-started", "execution")?;
+    f.ok(&["pause"])?;
+    assert!(runner.0.wait()?.success());
+    // The earlier runner stored the first plan sentence when the judge omitted its summary.
+    assert_eq!(
+        f.db()?.connection().execute(
+            "UPDATE repair_rounds SET summary=?1 WHERE round=2 AND stage='validate' AND event_id IN
+         (SELECT id FROM events WHERE attempt_id=?2)",
+            rusqlite::params![PLAN_ONLY, attempt.as_i64().unwrap()],
+        )?,
+        1
+    );
+    let paused = f.ok(&["show", "1"])?;
+    assert_eq!(
+        paused["attempts"][0]["repair_rounds"][1]["summary"],
+        SECOND_FINDING
+    );
+    fs::remove_file(f.scratch.path().join("redirect-repair-started"))?;
+    runner = Running(f.process().args(["run"]).spawn()?);
+    turn_running(&f, "redirect-repair-started", "execution")?;
+    let stored: String = f.db()?.connection().query_row(
+        "SELECT summary FROM repair_rounds WHERE round=2 AND stage='validate' AND event_id IN
+         (SELECT id FROM events WHERE attempt_id=?1)",
+        [attempt.as_i64().unwrap()],
+        |row| row.get(0),
+    )?;
+    assert_eq!(stored, SECOND_FINDING);
+    stage_frame(&f, "REDIRECT FINDING AFTER RESUME", |s, _| {
+        s.contains(SECOND_FINDING) && !s.contains(PLAN_ONLY)
+    })?;
+    release(&f, "release-redirect-repair")?;
+    assert!(runner.0.wait()?.success());
+    history_frame(
+        &f,
+        "JUDGE FINDINGS IN HISTORY",
+        JUDGE_FINDINGS,
+        SECOND_FINDING,
+    )?;
+    verify_legacy_history(
+        &f,
+        attempt.as_i64().unwrap(),
+        [PLAN_ONLY, SECOND_FINDING],
+        [LEGACY_JUDGE_WORDING, LEGACY_FOOTER_WORDING],
+    )?;
+    f.no_scratch()
+}
+
+#[test]
+fn a_retained_redirect_verdict_recovers_the_finding_from_before_resume() -> Result {
+    const FINDING: &str = "Save falsely reports ‘Disk full.’";
+    const EXPECTED: &str = "Redirect: Save falsely reports ‘Disk full.’";
+    let f = Fixture::new()?;
+    configure_provider(&f)?;
+    let description = format!("{FINDING} Reproduce with the filename {}.", "a".repeat(230));
+    let review = reply("Save failed", None, &[&description], false);
+    provider_event(&f, "review-verdict", &review)?;
+    let mut verdict: Value = serde_json::from_str(&review)?;
+    verdict["direction"] = json!({
+        "call": "not_improving", "evidence": "Save still reports the wrong error.",
+        "plan": "Run ‘Stop. Go’ in Current.", "question": null
+    });
+    provider_event(&f, "validation-verdict", &verdict.to_string())?;
+    f.add("Report the error from Save")?;
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
+    turn_running(&f, "validation-started", "validation")?;
+    let review_summary: String = f.db()?.connection().query_row(
+        "SELECT repair_summary FROM attempt_steps WHERE role='review' AND state='changes_requested'",
+        [], |row| row.get(0),
+    )?;
+    assert_eq!(review_summary, FINDING);
+    release(&f, "release-validation")?;
+    turn_running(&f, "verdict-repair-started", "execution")?;
+    let task = current(&f, EXPECTED)?;
+    let attempt = task["attempts"][0]["id"].as_i64().unwrap();
+    f.ok(&["pause"])?;
+    assert!(runner.0.wait()?.success());
+    // The old formatter ended the plan excerpt at the period inside the quoted input.
+    assert_eq!(
+        f.db()?.connection().execute(
+            "UPDATE repair_rounds SET summary='Redirect: Run ‘Stop.' WHERE stage='validate'
+             AND event_id IN (SELECT id FROM events WHERE attempt_id=?1)",
+            [attempt],
+        )?,
+        1
+    );
+    let paused = f.ok(&["show", "1"])?;
+    assert_eq!(
+        paused["attempts"][0]["repair_rounds"][0]["summary"],
+        EXPECTED
+    );
+    release(&f, "release-verdict-repair")?;
+    f.ok(&["run"])?;
+    let stored: String = f.db()?.connection().query_row(
+        "SELECT summary FROM repair_rounds WHERE stage='validate'
+         AND event_id IN (SELECT id FROM events WHERE attempt_id=?1)",
+        [attempt],
+        |row| row.get(0),
+    )?;
+    assert_eq!(stored, EXPECTED);
+    f.no_scratch()
+}
+
+fn verify_legacy_history(
+    f: &Fixture,
+    attempt: i64,
+    redirect: [&str; 2],
+    legacy_summaries: [&str; 2],
+) -> Result {
+    {
+        let db = f.db()?;
+        // Recreate an older History entry after its repair context has been replaced.
+        assert_eq!(
+            db.connection().execute(
+                "UPDATE repair_rounds SET summary=CASE WHEN round=2 THEN ?2 END
+                 WHERE stage='validate' AND event_id IN
+             (SELECT id FROM events WHERE attempt_id=?1)",
+                rusqlite::params![attempt, redirect[0]],
+            )?,
+            2
+        );
+        assert_eq!(
+            db.connection().execute(
+                "UPDATE attempt_progress SET context='Archived repair context' WHERE attempt_id=?1",
+                [attempt],
+            )?,
+            1
+        );
+    }
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(
+        task["attempts"][0]["repair_rounds"][1]["summary"],
+        redirect[1]
+    );
+    assert_eq!(
+        f.db()?.connection().execute(
+            "UPDATE attempt_progress SET evidence='Archived repair evidence' WHERE attempt_id=?1",
+            [attempt],
+        )?,
+        1
+    );
+    // The archived report can start with an unavailable notice before the footer finding.
+    assert_eq!(
+        f.db()?.connection().execute(
+            "UPDATE attempt_steps SET report=replace(report, ?2, ?3)
+             WHERE attempt_id=?1 AND role='validation' AND instr(report, ?2)>0",
+            rusqlite::params![
+                attempt,
+                "\nCritical: Validate failed.",
+                "\nCritical: Repair summary unavailable. See the log.\nCritical: Validate failed."
+            ],
+        )?,
+        1
+    );
+    let task = f.ok(&["show", "1"])?;
+    let rounds = task["attempts"][0]["repair_rounds"].as_array().unwrap();
+    assert_eq!(rounds.len(), 2);
+    for (round, expected) in rounds.iter().zip(legacy_summaries) {
+        assert_eq!(round["stage"], "validate");
+        assert_eq!(round["active"], false);
+        assert_eq!(round["summary"], expected);
+    }
+    history_frame(
+        f,
+        "LEGACY VERDICT IN HISTORY",
+        legacy_summaries[0],
+        legacy_summaries[1],
+    )
+}
+
+fn history_frame(f: &Fixture, label: &str, first_round: &str, second_round: &str) -> Result {
+    let first_round = first_round.split_whitespace().collect::<Vec<_>>().join(" ");
+    let second_round = second_round
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ");
+    terminals(f, |t, mouse, _| {
+        press(t, mouse, "3 History", "3")?;
+        t.screen("repaired task in History", |s| {
+            s.contains("History · 1 shown / 1 total")
+        })?;
+        press(t, mouse, "Enter Details", "\r")?;
+        let screen = t.screen(label, |s| {
+            let details = support::dialog_text(s, "Task details / attempts", None);
+            details.contains(&format!("Repair round 1 · Validate · {first_round}"))
+                && details.contains(&format!("Repair round 2 · Validate · {second_round}"))
+        })?;
+        support::record(label, mouse, &screen);
+        press(t, mouse, "Close", "\x1b")?;
+        Ok(())
+    })
+}
+
+#[test]
+fn a_single_lens_finding_is_shown_without_a_repair_summary() -> Result {
+    let f = Fixture::new()?;
+    configure_provider(&f)?;
+    f.ok(&["lens", "defaults", "--set", "security"])?;
+    provider_event(
+        &f,
+        "security-verdict",
+        &reply(
+            "Current input review",
+            None,
+            &["Typing ‘Stop. Go’ crashes Current. The input handler exits."],
+            true,
+        ),
+    )?;
+    fs::copy(
+        f.scratch.path().join("done"),
+        f.scratch.path().join("validation-verdict"),
+    )?;
+    f.add("Summarize the Current input blocker")?;
+    let mut runner = Running(f.process().args(["run"]).spawn()?);
+    turn_running(&f, "validation-started", "validation")?;
+    stage_frame(&f, "SINGLE LENS FINDING AWAITS VALIDATION", |s, _| {
+        s.contains("Review · awaiting validation · Typing ‘Stop. Go’ crashes Current.")
+            && !s.contains("The input handler exits.")
+    })?;
+    release(&f, "release-validation")?;
+    assert!(runner.0.wait()?.success());
+    f.no_scratch()
+}
+
+#[test]
 fn current_counts_blocking_lenses_and_keeps_their_names_after_resume() -> Result {
     for missing_summary in [false, true] {
         let f = Fixture::new()?;
@@ -444,7 +821,11 @@ fn current_counts_blocking_lenses_and_keeps_their_names_after_resume() -> Result
             &reply(
                 "Expired invites still work",
                 (!missing_summary).then_some("Expired invites still work. Check expiration before accepting an invitation so an old token cannot reopen access to an account after it expires."),
-                &["Expired invites still work. The invitation handler never tests the expiration date before granting access."],
+                &[if missing_summary {
+                    "Repair summary unavailable. See the log. Expired invites still work. The invitation handler skips the expiration date."
+                } else {
+                    "Expired invites still work. The invitation handler never tests the expiration date before granting access."
+                }],
                 true,
             ),
         )?;

@@ -27,6 +27,35 @@ pub(crate) struct Direction {
 }
 
 impl Direction {
+    pub(crate) fn report_section(&self) -> String {
+        use std::fmt::Write;
+
+        let mut section = format!("\nDirection · {}: {}", self.call, self.evidence);
+        if let Some(plan) = &self.plan {
+            let _ = write!(section, "\nRedirect plan: {plan}");
+        }
+        if let Some(question) = &self.question {
+            let _ = write!(section, "\nQuestion for the owner: {question}");
+        }
+        section
+    }
+
+    pub(super) fn for_step(db: &Connection, step: i64) -> Result<Option<Self>> {
+        Ok(db
+            .prepare_cached(
+                "SELECT call,evidence,plan,question FROM direction_calls WHERE step_id=?1",
+            )?
+            .query_row([step], |row| {
+                Ok(Self {
+                    call: row.get(0)?,
+                    evidence: row.get(1)?,
+                    plan: row.get(2)?,
+                    question: row.get(3)?,
+                })
+            })
+            .optional()?)
+    }
+
     /// The Activity line of the call, without the evidence.
     pub fn headline(&self, round: i64) -> String {
         let evidence = one_line(&self.evidence);
