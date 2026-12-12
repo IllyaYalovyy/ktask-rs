@@ -1,7 +1,9 @@
 //! Owner-facing repair explanations, anchored to the phase event that started the round.
 use super::{
+    check_timeout::DIAGNOSIS_SCOPE,
     execution::{Run, Step},
-    workflow::Stage,
+    progress::REPAIR_ROUNDS,
+    workflow::{Stage, phase_event},
     *,
 };
 
@@ -9,6 +11,7 @@ pub(crate) struct Start<'a> {
     pub stage: Stage,
     pub check: Option<&'a str>,
     pub summary: Option<&'a str>,
+    pub timeout_reason: Option<&'a str>,
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -20,6 +23,8 @@ pub(crate) struct RepairRound {
     pub stage: Stage,
     pub check: Option<String>,
     pub summary: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timeout_reason: Option<String>,
     pub worker_claim: Option<String>,
     pub active: bool,
 }
@@ -32,27 +37,47 @@ fn serialize_stage<S: serde::Serializer>(
 }
 
 pub(crate) fn unavailable(stage: Stage, check: Option<&str>, pending: bool) -> String {
-    let missing = if pending {
-        "Repair summary pending."
-    } else {
-        "Repair summary unavailable."
-    };
     let source = check.map_or_else(
         || stage.label().to_owned(),
         |name| format!("{} check {name}", stage.label()),
     );
-    format!("{source} failed. {missing} See the log.")
+    format!("{source} failed. {}", missing_summary(pending))
+}
+
+fn missing_summary(pending: bool) -> &'static str {
+    if pending {
+        "Repair summary pending. See the log."
+    } else {
+        "Repair summary unavailable. See the log."
+    }
 }
 
 impl RepairRound {
     pub fn reason(&self) -> String {
+        if let Some((check, explanation)) = self.timeout_detail() {
+            return format!(
+                "{} check {check} timed out. {explanation}",
+                self.stage.label()
+            );
+        }
         self.summary.clone().unwrap_or_else(|| {
-            unavailable(
-                self.stage,
-                self.check.as_deref(),
-                self.active && self.worker_claim.is_none() && self.stage == Stage::Verify,
-            )
+            unavailable(self.stage, self.check.as_deref(), self.summary_pending())
         })
+    }
+
+    pub fn timeout_detail(&self) -> Option<(&str, String)> {
+        let check = self.check.as_deref()?;
+        let diagnosis = self.timeout_reason.as_deref()?;
+        let explanation = self
+            .summary
+            .clone()
+            .or_else(|| summary(diagnosis))
+            .unwrap_or_else(|| missing_summary(self.summary_pending()).into());
+        Some((check, explanation))
+    }
+
+    fn summary_pending(&self) -> bool {
+        self.active && self.worker_claim.is_none() && self.check.is_some()
     }
 
     pub fn heading(&self) -> String {
@@ -63,7 +88,7 @@ impl RepairRound {
 pub(super) fn read(db: &Connection, attempt: i64) -> Result<Vec<RepairRound>> {
     let mut stmt = db.prepare_cached(
         "SELECT r.event_id,r.round,r.stage,r.check_name,r.summary,r.worker_claim,
-                r.closed=0 AND a.state IN ('running','paused','waiting')
+                r.closed=0 AND a.state IN ('running','paused','waiting'),r.timeout_reason
          FROM events e JOIN repair_rounds r ON r.event_id=e.id JOIN attempts a ON a.id=e.attempt_id
          WHERE e.attempt_id=?1 ORDER BY e.id",
     )?;
@@ -77,9 +102,129 @@ pub(super) fn read(db: &Connection, attempt: i64) -> Result<Vec<RepairRound>> {
                 summary: row.get(4)?,
                 worker_claim: row.get(5)?,
                 active: row.get(6)?,
+                timeout_reason: row.get(7)?,
             })
         })?
         .collect::<rusqlite::Result<_>>()?)
+}
+
+pub(crate) fn recover_timeout_reasons(tx: &Transaction<'_>) -> Result<()> {
+    // The repair decision creates the next phase event after its diagnosis. An
+    // extension saves its own progress event, so its diagnosis cannot start a repair.
+    // A resumed diagnosis can have a later phase event than its check. Bound that
+    // check to the same Verify visit, since a later visit can fail before launching.
+    tx.execute(
+        "UPDATE repair_rounds AS r SET timeout_reason=(
+            SELECT d.report
+            FROM events e
+            JOIN attempt_steps d ON d.attempt_id=e.attempt_id
+            JOIN ai_sessions ai ON ai.id=d.session_id
+            JOIN attempt_steps c ON c.id=(
+                SELECT s.id FROM attempt_steps s
+                WHERE s.attempt_id=e.attempt_id AND s.role='check'
+                  AND s.ordinal<d.ordinal AND s.workflow_event_id<=d.workflow_event_id
+                  AND s.workflow_event_id>=coalesce((
+                      SELECT max(b.id) FROM events b
+                      WHERE b.attempt_id=e.attempt_id AND b.id<e.id
+                        AND (b.kind='workflow.recheck' OR
+                             (b.kind='workflow.progress' AND
+                              b.workflow_key NOT IN ('check','verify_fix')))
+                  ),0)
+                ORDER BY s.ordinal DESC LIMIT 1
+            )
+            JOIN check_timeouts t ON t.step_id=c.id
+            WHERE e.id=r.event_id AND c.check_name=r.check_name
+              AND c.workflow_phase IN ('check','verify_fix')
+              AND d.workflow_phase IN ('check','verify_fix')
+              AND d.role='remediation' AND d.state='succeeded'
+              AND ai.provider_scope LIKE '%#' || ?1
+              AND d.workflow_event_id=(
+                  SELECT max(p.id) FROM events p
+                  WHERE p.attempt_id=e.attempt_id AND p.id<e.id
+                    AND p.kind IN ('workflow.progress','workflow.recheck')
+              )
+            ORDER BY d.ordinal DESC LIMIT 1
+         ) WHERE r.stage='verify' AND r.timeout_reason IS NULL",
+        [DIAGNOSIS_SCOPE],
+    )?;
+    Ok(())
+}
+
+pub(crate) fn recover_baseline_timeout_rounds(tx: &Transaction<'_>) -> Result<()> {
+    // Old Baseline repairs recorded their first Fix event and decision together, with
+    // the successful diagnosis still anchored to the preceding Baseline progress event.
+    // Subsequent Fix events on resume have a Fix predecessor, so they create no row.
+    let candidates = tx
+        .prepare(
+            "SELECT e.id,e.attempt_id,e.occurred_at_ms,e.message,c.check_name,d.report
+             FROM events e
+             JOIN events preceding ON preceding.id=(
+                 SELECT max(p.id) FROM events p WHERE p.attempt_id=e.attempt_id AND p.id<e.id
+                   AND p.kind IN ('workflow.progress','workflow.recheck')
+             )
+             JOIN attempt_steps d ON d.id=(
+                 SELECT s.id FROM attempt_steps s JOIN ai_sessions ai ON ai.id=s.session_id
+                 WHERE s.attempt_id=e.attempt_id AND s.workflow_event_id=preceding.id
+                   AND s.workflow_phase='baseline' AND s.role='remediation'
+                   AND s.state='succeeded' AND s.report IS NOT NULL
+                   AND ai.provider_scope LIKE '%#' || ?1
+                 ORDER BY s.ordinal DESC LIMIT 1
+             )
+             JOIN attempt_steps c ON c.id=(
+                 SELECT s.id FROM attempt_steps s
+                 WHERE s.attempt_id=e.attempt_id AND s.role='check' AND s.ordinal<d.ordinal
+                   AND s.workflow_event_id<=preceding.id
+                   AND s.workflow_event_id>coalesce((
+                       SELECT max(b.id) FROM events b
+                       WHERE b.attempt_id=e.attempt_id AND b.id<preceding.id
+                         AND (b.kind='workflow.recheck' OR
+                              (b.kind='workflow.progress' AND b.workflow_key IS NOT 'baseline'))
+                   ),0)
+                 ORDER BY s.ordinal DESC LIMIT 1
+             )
+             JOIN check_timeouts t ON t.step_id=c.id
+             WHERE e.kind='workflow.progress' AND e.workflow_key='fix'
+               AND preceding.kind='workflow.progress' AND preceding.workflow_key='baseline'
+               AND c.workflow_phase='baseline' AND c.check_name IS NOT NULL
+               AND t.decision IS NOT NULL
+               AND NOT EXISTS (SELECT 1 FROM repair_rounds r WHERE r.event_id=e.id)
+             ORDER BY e.id DESC",
+        )?
+        .query_map([DIAGNOSIS_SCOPE], |row| {
+            Ok((
+                row.get::<_, i64>(0)?,
+                row.get::<_, i64>(1)?,
+                row.get::<_, i64>(2)?,
+                row.get::<_, String>(3)?,
+                row.get::<_, String>(4)?,
+                row.get::<_, String>(5)?,
+            ))
+        })?
+        .collect::<rusqlite::Result<Vec<_>>>()?;
+
+    for (event, attempt, at, message, check, reason) in candidates {
+        let Some(round) = phase_event(event, at, Some("fix"), &message)
+            .and_then(|event| event.round)
+            .filter(|round| (1..=REPAIR_ROUNDS).contains(round))
+        else {
+            continue;
+        };
+        tx.execute(
+            "INSERT INTO repair_rounds(event_id,round,stage,check_name,timeout_reason,closed)
+             VALUES (?1,?2,'baseline',?3,?4,NOT EXISTS(
+                 SELECT 1 FROM attempt_progress p JOIN attempts a ON a.id=p.attempt_id
+                 WHERE p.attempt_id=?5 AND p.repair_round=?2
+                   AND p.phase IN ('fix','integrate','check')
+                   AND a.state IN ('running','paused','waiting')
+                   AND NOT EXISTS(
+                       SELECT 1 FROM repair_rounds r JOIN events e ON e.id=r.event_id
+                       WHERE e.attempt_id=?5 AND e.id>?1
+                   )
+             ))",
+            params![event, round, check, reason, attempt],
+        )?;
+    }
+    Ok(())
 }
 
 /// An unusable model message leaves the explicit log fallback in place.
@@ -265,7 +410,7 @@ const CURRENT_WORKER: &str =
 impl Service {
     pub(crate) fn check_repair_in_progress(&self, step: &Step) -> Result<bool> {
         Ok(self.db.connection().query_row(
-            &format!("SELECT EXISTS(SELECT 1 FROM repair_rounds WHERE event_id=({CURRENT_WORKER}) AND stage='verify')"),
+            &format!("SELECT EXISTS(SELECT 1 FROM repair_rounds WHERE event_id=({CURRENT_WORKER}) AND check_name IS NOT NULL)"),
             [step.id], |row| row.get(0),
         )?)
     }
@@ -282,7 +427,7 @@ impl Service {
         self.db.connection().execute(
             &format!(
                 "UPDATE repair_rounds SET summary=?2 WHERE event_id=({CURRENT_WORKER})
-                AND stage='verify' AND summary IS NULL AND EXISTS(
+                AND check_name IS NOT NULL AND summary IS NULL AND EXISTS(
                 SELECT 1 FROM attempts WHERE id=?3 AND execution_token=?4 AND state='running')"
             ),
             params![step.id, text, run.attempt, run.token],
@@ -300,7 +445,7 @@ pub(super) fn finish_worker(
     tx.execute(
         &format!(
             "UPDATE repair_rounds SET worker_claim=?2,
-            summary=CASE WHEN stage='verify' THEN coalesce(summary,?3) ELSE summary END
+            summary=CASE WHEN check_name IS NOT NULL THEN coalesce(summary,?3) ELSE summary END
             WHERE event_id=({CURRENT_WORKER})"
         ),
         params![step.id, claim, explanation],

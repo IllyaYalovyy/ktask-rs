@@ -1,6 +1,6 @@
 //! Findings are normal work within one durable attempt, not failed attempts.
 use super::{
-    Context, Outcome, agent, brief, check_timeout, checks, dependency, evidence,
+    Context, Outcome, agent, brief, check_timeout, checks, dependency, diagnosis, evidence,
     judge::remediate,
     ops, record_pause, resource_breach,
     turn::{ai, ai_with_notes},
@@ -9,6 +9,7 @@ use super::{
 use crate::{
     application::{
         Service,
+        check_timeout::TimeoutDecision,
         delivery::Stage,
         execution::{Check, Run},
         progress::{Decision, PLAN_ROUNDS, Phase, Progress, REPAIR_ROUNDS},
@@ -316,7 +317,7 @@ fn phases(
                         &report,
                     )?;
                 } else {
-                    start_verify_repair(service, run, progress, &check, &report, None)?;
+                    start_check_repair(service, run, progress, &check, &report, None)?;
                     continue;
                 }
             }
@@ -352,6 +353,7 @@ fn phases(
                             stage: WorkflowStage::Validate,
                             check: None,
                             summary: summary.as_deref(),
+                            timeout_reason: None,
                         },
                         None,
                     )?;
@@ -825,24 +827,31 @@ fn finding_headline(report: &str) -> String {
         .to_owned()
 }
 
-pub(super) fn start_verify_repair(
+pub(super) fn start_check_repair(
     service: &mut Service,
     run: &Run,
     progress: &mut Progress,
     check: &str,
     report: &str,
-    decision: Option<&dyn Decision>,
+    timeout: Option<&TimeoutDecision<'_>>,
 ) -> Result<()> {
-    prepare_check_repair(progress, report);
+    let stage = if progress.phase == Phase::Baseline {
+        diagnosis::apply_repair(service, run, progress, report)?;
+        WorkflowStage::Baseline
+    } else {
+        prepare_check_repair(progress, report);
+        WorkflowStage::Verify
+    };
     service.save_repair_round(
         run,
         progress,
         &repair_round::Start {
-            stage: WorkflowStage::Verify,
+            stage,
             check: Some(check),
             summary: None,
+            timeout_reason: timeout.map(|decision| decision.reason),
         },
-        decision,
+        timeout.map(|decision| decision as &dyn Decision),
     )
 }
 

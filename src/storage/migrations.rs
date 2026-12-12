@@ -526,6 +526,15 @@ fn reconcile_v1(transaction: &Transaction<'_>, recorded: &str, desired: &str) ->
         restore_session_intent(transaction, &backup)?;
         transaction.execute_batch(&format!("DROP TABLE temp.{backup}"))?;
     }
+    let old_rounds = columns(&recorded_schema, "repair_rounds")?;
+    if !old_rounds.iter().any(|column| column == "timeout_reason")
+        && columns(&desired_schema, "repair_rounds")?
+            .iter()
+            .any(|column| column == "timeout_reason")
+    {
+        crate::application::repair_round::recover_timeout_reasons(transaction)?;
+        crate::application::repair_round::recover_baseline_timeout_rounds(transaction)?;
+    }
     for (name, sequence) in sequences {
         transaction.execute(
             "UPDATE sqlite_sequence SET seq = max(seq, ?2) WHERE name = ?1",

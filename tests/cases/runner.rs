@@ -9174,7 +9174,7 @@ case "$prompt" in *"Diagnose the storage limit breach"*)
  exit 0;;
 esac
 if [ '{mode}' = check-timeout ] && [ "$model" = remediation ]; then
- transcript=$(sed -n '/"name":"build"/s/.*"path":"\([^"]*\)".*/\1/p' "$packet/artifacts.jsonl" | head -n 1)
+ transcript=$(sed -n 's/.*"path":"\([^"]*\/evidence\/attempt-[0-9]*\/step-[0-9]*\.log\)".*/\1/p' "$packet/artifacts.jsonl" | head -n 1)
  if [ -n "$transcript" ]; then
   cat "$transcript" > "$HOME/timeout-judge-transcript" || exit 71
  else
@@ -9305,6 +9305,9 @@ if [ '{mode}' = noisy-review-storage ] && [ "$model" = review ] && [ ! -f "$HOME
  done
 fi
 if [ "$repair" = yes ] && {{ [ '{mode}' = hold-repair ] || [ -f "$HOME/hold-repair" ]; }}; then
+ if [ '{mode}' = check-timeout ] && [ -f "$HOME/timeout-repair-summary" ]; then
+  cat "$HOME/timeout-repair-summary"
+ fi
  touch "$HOME/repair-started"
  until [ -f "$HOME/repair-released" ]; do sleep 0.05; done
 fi
@@ -17720,112 +17723,583 @@ fn real_tui_check_timeout_extension_survives_pause_and_preserves_configuration()
     Ok(())
 }
 
+const TIMEOUT_WORKER_SUMMARY: &str = "I will add setup.";
+const VERIFY_TIMEOUT_HEADING: &str = "Verify check build timed out.";
+const TIMEOUT_DIAGNOSIS_START: &str = "The integration suite waits on";
+
+enum TimeoutView {
+    Current,
+    CurrentAndPath,
+    History,
+}
+
+fn inspect_timeout_repair(
+    f: &Fixture,
+    label: &str,
+    stage: &str,
+    reason: &str,
+    view: TimeoutView,
+) -> Result {
+    let heading = format!("{stage} check build timed out.");
+    for (cols, rows) in [(120, 34), (70, 22)] {
+        for mouse in [false, true] {
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, cols, rows)?;
+            let matches_reason = |s: &str| {
+                let words = s
+                    .replace('│', " ")
+                    .split_whitespace()
+                    .collect::<Vec<_>>()
+                    .join(" ");
+                words.contains(&format!("{heading} {reason}"))
+                    && !words.contains(&format!("{stage} check build failed."))
+                    && !words.contains("Exit code 124")
+            };
+            if matches!(view, TimeoutView::History) {
+                t.screen("navigation ready", |s| s.contains("3 History"))?;
+                press(&mut t, mouse, "3 History", "3")?;
+                let listing = t.still("History after navigation", |_| true)?;
+                assert!(listing.contains("History · 1 shown"), "{listing}");
+                press(&mut t, mouse, "Enter Details", "\r")?;
+                let screen = t.still(label, |_| true)?;
+                let detail = support::dialog_text(&screen, "Task details / attempts", None);
+                assert!(
+                    detail.contains(&format!("Repair round 1 · {stage} ·"))
+                        && matches_reason(&detail),
+                    "{screen}"
+                );
+                support::record(label, mouse, &screen);
+            } else {
+                t.screen("navigation ready", |s| s.contains("2 Queue"))?;
+                press(&mut t, mouse, "2 Queue", "2")?;
+                t.screen("Queue is open", |s| s.contains("Queue ·"))?;
+                press(&mut t, mouse, "1 Current", "1")?;
+                let screen = t.screen(label, |s| {
+                    s.contains("repair round 1 of 10") && matches_reason(s)
+                })?;
+                support::record(label, mouse, &screen);
+                if matches!(view, TimeoutView::CurrentAndPath) {
+                    if reason == TIMEOUT_DIAGNOSIS_START {
+                        assert_eq!(screen.contains("See the log for the rest."), cols == 70);
+                    }
+                    press(&mut t, mouse, "g Path", "g")?;
+                    let screen = t.screen("timeout diagnosis in Path", |s| {
+                        let path = support::dialog_text(s, "Attempt workflow", None);
+                        path.contains(&format!("↶ {stage} → Repair round 1 · {heading}"))
+                            && matches_reason(&path)
+                    })?;
+                    support::record("TIMEOUT DIAGNOSIS IN PATH", mouse, &screen);
+                }
+            }
+            t.send("\x1b")?;
+            t.send("q\r")?;
+            t.finish()?;
+        }
+    }
+    Ok(())
+}
+
 #[test]
 fn check_timeout_repair_requires_a_change_before_retrying_at_the_same_limit() -> Result {
-    const LIMIT_MS: i64 = 400;
-    for changed in [true, false] {
-        let f = Fixture::new()?;
-        f.provider("check-timeout")?;
-        f.timeout_judgment(serde_json::json!({
-            "action": "repair", "reason": "The suite is blocked waiting for setup.",
-            "plan": "Supply check-ready.txt to release the waiting check."
-        }))?;
-        fs::write(f.scratch.path().join("hold-repair"), "")?;
-        if changed {
-            fs::write(f.scratch.path().join("repair-timeout-source"), "")?;
-        }
-        f.add("Repair a stuck verification")?;
-        let command = format!(
-            "test -f check-ready.txt || {{ echo 'Waiting for setup'; {ADVANCE_CHECK_CLOCK}; }}"
+    run_timeout_repair_case(true)?;
+    run_timeout_repair_case(false)
+}
+
+fn use_previous_timeout_schema(f: &Fixture) -> Result {
+    const PREVIOUS_ROUNDS: &str = "CREATE TABLE repair_rounds (
+    event_id INTEGER PRIMARY KEY REFERENCES events(id) ON DELETE CASCADE,
+    round INTEGER NOT NULL CHECK (round BETWEEN 1 AND 10),
+    stage TEXT NOT NULL CHECK (stage IN ('verify','validate')),
+    check_name TEXT,
+    summary TEXT,
+    worker_claim TEXT,
+    closed INTEGER NOT NULL DEFAULT 0 CHECK (closed IN (0,1)),
+    CHECK ((stage='verify') = (check_name IS NOT NULL))
+) STRICT";
+    // The preceding V1 kept the check and diagnosis steps but only stored
+    // Verify and Validate repair rows, without a timeout reason column.
+    let mut db = f.db()?;
+    let tx = db.connection_mut().transaction()?;
+    let current: String = tx.query_row(
+        "SELECT sql FROM sqlite_schema WHERE name='repair_rounds'",
+        [],
+        |row| row.get(0),
+    )?;
+    tx.execute_batch(
+        "CREATE TEMP TABLE previous_rounds AS
+         SELECT event_id,round,stage,check_name,summary,worker_claim,closed
+         FROM repair_rounds WHERE stage<>'baseline';
+         DROP TABLE repair_rounds;",
+    )?;
+    tx.execute_batch(PREVIOUS_ROUNDS)?;
+    tx.execute_batch(
+        "INSERT INTO repair_rounds SELECT * FROM previous_rounds;
+         DROP TABLE previous_rounds;",
+    )?;
+    assert_eq!(
+        tx.execute(
+            "UPDATE schema_migrations SET sql=replace(sql, ?1, ?2)
+             WHERE version=1 AND instr(sql, ?1)>0",
+            [&current, PREVIOUS_ROUNDS],
+        )?,
+        1
+    );
+    tx.commit()?;
+    Ok(())
+}
+
+fn write_timeout_repair_summary(f: &Fixture) -> Result {
+    let event = serde_json::json!({
+        "type": "item.completed",
+        "item": {"type": "agent_message", "text": format!("Repair summary: {TIMEOUT_WORKER_SUMMARY}")}
+    });
+    fs::write(
+        f.scratch.path().join("timeout-repair-summary"),
+        format!("{event}\n"),
+    )?;
+    Ok(())
+}
+
+fn prepare_saved_timeout_repair(f: &Fixture, round: &Value, diagnosis: Option<&str>) -> Result {
+    use_previous_timeout_schema(f)?;
+    assert_eq!(
+        f.ok(&["current"])?["attempts"][0]["repair_rounds"][0],
+        *round
+    );
+    if let Some(diagnosis) = diagnosis {
+        let output = f.process().arg("current").output()?;
+        assert!(output.status.success());
+        assert!(
+            String::from_utf8(output.stdout)?
+                .contains(&format!("{VERIFY_TIMEOUT_HEADING} {diagnosis}"))
         );
-        f.ok(&[
+        write_timeout_repair_summary(f)?;
+    }
+    Ok(())
+}
+
+fn run_timeout_repair_case(changed: bool) -> Result {
+    const LIMIT_MS: i64 = 400;
+    // Fits four rows at 70 columns until the timeout label is added.
+    const DIAGNOSIS: &str = "The integration suite waits on a setup process that never writes its readiness marker after opening the shared fixture, leaving verification blocked before it can collect results or report which tests ran while the supervisor waits for the check to finish.";
+    let f = Fixture::new()?;
+    f.provider("check-timeout")?;
+    let diagnosis = if changed { DIAGNOSIS } else { "Exit code 124" };
+    f.timeout_judgment(serde_json::json!({
+        "action": "repair", "reason": diagnosis,
+        "plan": "Supply check-ready.txt to release the waiting check."
+    }))?;
+    fs::write(f.scratch.path().join("hold-repair"), "")?;
+    if changed {
+        fs::write(f.scratch.path().join("repair-timeout-source"), "")?;
+    }
+    f.add("Repair a stuck verification")?;
+    let command = format!(
+        "test -f check-ready.txt || {{ echo 'Waiting for setup'; {ADVANCE_CHECK_CLOCK}; }}"
+    );
+    f.ok(&[
+        "check-set",
+        "build",
+        "--command",
+        &command,
+        "--timeout-ms",
+        &LIMIT_MS.to_string(),
+    ])?;
+    let start = || {
+        f.process()
+            .env("KTASK_TEST_CHECK_CLOCK", "1")
+            .args(["run"])
+            .spawn()
+            .map(Running)
+    };
+    let started = f.scratch.path().join("repair-started");
+    let wait_for_repair = || {
+        support::eventually("timeout repair worker started", || {
+            Ok(started.exists().then_some(()))
+        })
+    };
+    let mut runner = start()?;
+    wait_for_repair()?;
+    let before = f.ok(&["current"])?;
+    let round = &before["attempts"][0]["repair_rounds"][0];
+    assert_eq!(round["check"], "build");
+    assert_eq!(round["timeout_reason"], diagnosis);
+    assert_eq!(round["summary"], Value::Null);
+    if changed {
+        inspect_timeout_repair(
+            &f,
+            "REPAIR TIMED-OUT CHECK",
+            "Verify",
+            TIMEOUT_DIAGNOSIS_START,
+            TimeoutView::CurrentAndPath,
+        )?;
+    } else {
+        inspect_timeout_repair(
+            &f,
+            "TIMEOUT SUMMARY PENDING",
+            "Verify",
+            "Repair summary pending.",
+            TimeoutView::Current,
+        )?;
+    }
+
+    f.ok(&["pause"])?;
+    assert!(runner.0.wait()?.success());
+    f.state("paused")?;
+    prepare_saved_timeout_repair(&f, round, changed.then_some(DIAGNOSIS))?;
+    fs::remove_file(&started)?;
+    let mut resumed = start()?;
+    wait_for_repair()?;
+    let mut expected = before["attempts"][0]["repair_rounds"].clone();
+    if changed {
+        expected[0]["summary"] = TIMEOUT_WORKER_SUMMARY.into();
+    }
+    let after = support::eventually("resumed repair summary stored", || {
+        let task = f.ok(&["current"])?;
+        Ok((task["attempts"][0]["repair_rounds"] == expected).then_some(task))
+    })?;
+    assert_eq!(after["attempts"][0]["id"], before["attempts"][0]["id"]);
+    if changed {
+        inspect_timeout_repair(
+            &f,
+            "TIMEOUT WITH WORKER SUMMARY",
+            "Verify",
+            TIMEOUT_WORKER_SUMMARY,
+            TimeoutView::Current,
+        )?;
+    }
+    fs::write(f.scratch.path().join("repair-released"), "")?;
+    let run = support::eventually("check timeout and repair finish", || {
+        Ok(resumed.0.try_wait()?)
+    })?;
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["attempts"].as_array().unwrap().len(), 1, "{task}");
+    assert_eq!(
+        task["attempts"][0]["repair_rounds"][0]["timeout_reason"],
+        diagnosis
+    );
+    let db = f.db()?;
+    let checks: Vec<(String, i64)> = db
+        .connection()
+        .prepare("SELECT state, timeout_ms FROM attempt_steps WHERE role='check' ORDER BY id")?
+        .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?
+        .collect::<rusqlite::Result<_>>()?;
+    if changed {
+        assert!(run.success(), "{run:?}: {task}");
+        assert_eq!(task["status"], "succeeded");
+        assert_eq!(
+            checks,
+            [("failed".into(), LIMIT_MS), ("succeeded".into(), LIMIT_MS)]
+        );
+        inspect_timeout_repair(
+            &f,
+            "TIMEOUT REPAIR IN HISTORY",
+            "Verify",
+            TIMEOUT_WORKER_SUMMARY,
+            TimeoutView::History,
+        )?;
+    } else {
+        assert_eq!(run.code(), Some(4), "{task}");
+        assert_eq!(task["attempts"][0]["failure_category"], "check_timeout");
+        assert_eq!(checks, [("failed".into(), LIMIT_MS)]);
+    }
+    let why = fs::read_to_string(f.scratch.path().join("prompt-repair-worker"))?;
+    assert!(why.contains("Supply check-ready.txt"));
+    f.no_scratch()?;
+    Ok(())
+}
+
+#[test]
+fn baseline_timeout_repair_keeps_its_diagnosis_and_worker_summary() -> Result {
+    const DIAGNOSIS: &str = "Setup stalled.";
+    let f = Fixture::new()?;
+    f.provider("check-timeout")?;
+    f.init_baseline_timeout(DIAGNOSIS)?;
+    let start = || {
+        f.process()
+            .env(CHECK_CLOCK.0, CHECK_CLOCK.1)
+            .arg("run")
+            .spawn()
+            .map(Running)
+    };
+    let mut runner = start()?;
+    support::eventually("baseline timeout repair worker started", || {
+        Ok(f.scratch
+            .path()
+            .join("repair-started")
+            .exists()
+            .then_some(()))
+    })?;
+    let current = f.ok(&["current"])?;
+    let attempt = &current["attempts"][0];
+    let round = &attempt["repair_rounds"][0];
+    assert_eq!(round["stage"], "baseline");
+    assert_eq!(round["timeout_reason"], DIAGNOSIS);
+    assert_eq!(round["summary"], Value::Null);
+    inspect_timeout_repair(
+        &f,
+        "BASELINE TIMEOUT DIAGNOSIS",
+        "Baseline",
+        DIAGNOSIS,
+        TimeoutView::CurrentAndPath,
+    )?;
+
+    f.ok(&["pause"])?;
+    assert!(runner.0.wait()?.success());
+    use_previous_timeout_schema(&f)?;
+    assert_eq!(
+        f.ok(&["current"])?["attempts"][0]["repair_rounds"][0],
+        *round
+    );
+    let output = f.process().arg("current").output()?;
+    assert!(output.status.success(), "{output:?}");
+    assert!(
+        String::from_utf8(output.stdout)?
+            .contains("Baseline check build timed out. Setup stalled.")
+    );
+    write_timeout_repair_summary(&f)?;
+    let mut resumed = start()?;
+    support::eventually("baseline repair summary stored", || {
+        let task = f.ok(&["current"])?;
+        Ok(
+            (task["attempts"][0]["repair_rounds"][0]["summary"] == TIMEOUT_WORKER_SUMMARY)
+                .then_some(()),
+        )
+    })?;
+    fs::write(f.scratch.path().join("repair-released"), "")?;
+    let status = support::eventually("baseline repair finished", || Ok(resumed.0.try_wait()?))?;
+    assert!(status.success(), "{status:?}");
+    let task = f.ok(&["show", "1"])?;
+    assert_eq!(task["attempts"].as_array().unwrap().len(), 1);
+    assert_eq!(task["attempts"][0]["id"], attempt["id"]);
+    let rounds = task["attempts"][0]["repair_rounds"].as_array().unwrap();
+    assert_eq!(rounds.len(), 1);
+    assert_eq!(rounds[0]["stage"], "baseline");
+    assert_eq!(rounds[0]["timeout_reason"], DIAGNOSIS);
+    assert_eq!(rounds[0]["summary"], TIMEOUT_WORKER_SUMMARY);
+    inspect_timeout_repair(
+        &f,
+        "BASELINE TIMEOUT REPAIR IN HISTORY",
+        "Baseline",
+        TIMEOUT_WORKER_SUMMARY,
+        TimeoutView::History,
+    )?;
+    f.no_scratch()
+}
+
+impl Fixture {
+    fn init_baseline_timeout(&self, diagnosis: &str) -> Result {
+        self.ok(&["init", "--check-before-task", "on"])?;
+        self.timeout_judgment(serde_json::json!({
+            "action": "repair", "reason": diagnosis, "plan": "Supply the missing setup file."
+        }))?;
+        fs::write(self.scratch.path().join("hold-repair"), "")?;
+        fs::write(self.scratch.path().join("repair-timeout-source"), "")?;
+        self.add("Repair a starting check timeout")?;
+        self.ok(&[
             "check-set",
             "build",
             "--command",
-            &command,
+            &format!("test -f check-ready.txt || {{ {ADVANCE_CHECK_CLOCK}; }}"),
             "--timeout-ms",
-            &LIMIT_MS.to_string(),
+            "400",
         ])?;
-        let start = || {
-            f.process()
-                .env("KTASK_TEST_CHECK_CLOCK", "1")
-                .args(["run"])
-                .spawn()
-                .map(Running)
-        };
-        let started = f.scratch.path().join("repair-started");
-        let wait_for_repair = || {
-            support::eventually("timeout repair worker started", || {
-                Ok(started.exists().then_some(()))
-            })
-        };
-        let mut runner = start()?;
-        wait_for_repair()?;
-        let before = f.ok(&["current"])?;
-        assert_eq!(before["attempts"][0]["repair_rounds"][0]["check"], "build");
-        assert_eq!(
-            before["attempts"][0]["repair_rounds"][0]["summary"],
-            Value::Null
-        );
-        let mut terminal = Terminal::open_project(BIN, f.scratch.path(), &f.root, 120, 34)?;
-        terminal.screen("Current is ready to inspect", |s| s.contains("1 Current"))?;
-        press(&mut terminal, changed, "2 Queue", "2")?;
-        terminal.screen("Queue is open", |s| s.contains("Queue · 1 shown"))?;
-        press(&mut terminal, changed, "1 Current", "1")?;
-        for (columns, rows) in [(120, 34), (70, 22)] {
-            if columns == 70 {
-                terminal.resize(columns, rows)?;
-            }
-            let screen = terminal.screen("timeout repair names the check", |s| {
-                s.lines().count() == usize::from(rows)
-                    && s.contains("repair round 1 of 10")
-                    && s.contains("Verify check build failed. Repair summary pending.")
-                    && s.contains("[l Events]")
-            })?;
-            crate::support::record("REPAIR TIMED-OUT CHECK", changed, &screen);
-        }
-        terminal.send("q\r")?;
-        terminal.finish()?;
+        Ok(())
+    }
+}
 
-        f.ok(&["pause"])?;
-        assert!(runner.0.wait()?.success());
-        f.state("paused")?;
-        fs::remove_file(&started)?;
-        let mut resumed = start()?;
-        wait_for_repair()?;
-        let after = f.ok(&["current"])?;
-        assert_eq!(after["attempts"][0]["id"], before["attempts"][0]["id"]);
-        assert_eq!(
-            after["attempts"][0]["repair_rounds"],
-            before["attempts"][0]["repair_rounds"]
-        );
-        fs::write(f.scratch.path().join("repair-released"), "")?;
-        let run = support::eventually("check timeout and repair finish", || {
-            Ok(resumed.0.try_wait()?)
-        })?;
-        let task = f.ok(&["show", "1"])?;
-        assert_eq!(task["attempts"].as_array().unwrap().len(), 1, "{task}");
+#[test]
+fn v1_recovers_only_the_verify_round_started_by_the_extended_timeout() -> Result {
+    const DIAGNOSIS: &str = "The check is waiting for setup.";
+    const EXTENSION: &str = "The setup is now making progress.";
+    let f = Fixture::new()?;
+    f.provider("check-timeout")?;
+    f.timeout_judgment(serde_json::json!({
+        "action": "repair", "reason": DIAGNOSIS, "plan": "Investigate the setup."
+    }))?;
+    fs::write(f.scratch.path().join("hold-repair"), "")?;
+    write_timeout_repair_summary(&f)?;
+    f.add("Keep the original timeout attached to its repair")?;
+    f.ok(&[
+        "check-set",
+        "build",
+        "--command",
+        &format!("test -f fixture-update || {{ {ADVANCE_CHECK_CLOCK}; }}"),
+        "--timeout-ms",
+        "400",
+    ])?;
+    // After the extension is recorded, change the worktree just after Verify
+    // captures its expected tree. The next build should fail before launch.
+    support::write_executable(
+        &f.scratch.path().join("bin/git"),
+        r#"#!/bin/sh
+if [ "${7:-}" = write-tree ] && [ -n "${GIT_INDEX_FILE:-}" ] && [ ! -f "$2/fixture-update" ]; then
+ if python3 - "$HOME/state/ktask-dev/ktask.sqlite3" <<'PYSQL'
+import sqlite3, sys
+with sqlite3.connect('file:' + sys.argv[1] + '?mode=ro', uri=True) as db:
+    extended = db.execute("SELECT EXISTS(SELECT 1 FROM check_timeouts WHERE decision='extend')").fetchone()[0]
+sys.exit(0 if extended else 1)
+PYSQL
+ then
+  /usr/bin/git "$@" || exit $?
+  printf 'change before launch\n' > "$2/fixture-update"
+  rm "$HOME/timeout-repair-summary"
+  exit 0
+ fi
+fi
+exec /usr/bin/git "$@"
+"#,
+    )?;
+    let mut runner = Running(
+        f.process()
+            .env(CHECK_CLOCK.0, CHECK_CLOCK.1)
+            .arg("run")
+            .spawn()?,
+    );
+    support::eventually("timeout repair worker started", || {
+        Ok(f.scratch
+            .path()
+            .join("repair-started")
+            .exists()
+            .then_some(()))
+    })?;
+    f.timeout_judgment(serde_json::json!({"action": "extend", "reason": EXTENSION}))?;
+    fs::write(f.scratch.path().join("repair-released"), "")?;
+    let status = support::eventually("verification after the extension finished", || {
+        Ok(runner.0.try_wait()?)
+    })?;
+    assert!(status.success(), "{status:?}");
+    let repair_prompt = fs::read_to_string(f.scratch.path().join("prompt-repair-worker"))?;
+    assert!(repair_prompt.contains("Worktree changed before the first check launched."));
+    {
         let db = f.db()?;
-        let checks: Vec<(String, i64)> = db
-            .connection()
-            .prepare("SELECT state, timeout_ms FROM attempt_steps WHERE role='check' ORDER BY id")?
-            .query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?
-            .collect::<rusqlite::Result<_>>()?;
-        if changed {
-            assert!(run.success(), "{run:?}: {task}");
-            assert_eq!(task["status"], "succeeded");
-            assert_eq!(
-                checks,
-                [("failed".into(), LIMIT_MS), ("succeeded".into(), LIMIT_MS)]
+        let incident: (String, String) =
+            db.connection()
+                .query_row("SELECT decision,reason FROM check_timeouts", [], |row| {
+                    Ok((row.get(0)?, row.get(1)?))
+                })?;
+        assert_eq!(incident, ("extend".into(), EXTENSION.into()));
+        let checks: i64 = db.connection().query_row(
+            "SELECT count(*) FROM attempt_steps WHERE role='check'",
+            [],
+            |row| row.get(0),
+        )?;
+        assert_eq!(checks, 2, "only the timeout and final build launched");
+    }
+    use_previous_timeout_schema(&f)?;
+    let output = f.process().args(["show", "1"]).output()?;
+    assert!(output.status.success(), "{output:?}");
+    let text = String::from_utf8(output.stdout)?;
+    assert!(
+        text.contains(&format!(
+            "Repair round 1 · Verify · {VERIFY_TIMEOUT_HEADING} {TIMEOUT_WORKER_SUMMARY}"
+        )),
+        "{text}"
+    );
+    assert!(
+        text.contains("Repair round 2 · Verify · Verify check build failed."),
+        "{text}"
+    );
+    // Reopening the upgraded database preserves the original diagnosis separately
+    // from the worker summary. The later same-name round still has no timeout.
+    let task = f.ok(&["show", "1"])?;
+    let rounds = task["attempts"][0]["repair_rounds"].as_array().unwrap();
+    assert_eq!(rounds.len(), 2);
+    assert_eq!(rounds[0]["timeout_reason"], DIAGNOSIS);
+    assert_eq!(rounds[1]["check"], "build");
+    assert!(rounds[1].get("timeout_reason").is_none());
+    f.no_scratch()
+}
+
+#[test]
+fn current_log_shows_the_timeout_and_summary_for_a_multiline_check_name() -> Result {
+    const DIAGNOSIS: &str = "Setup stalled.";
+    let f = Fixture::new()?;
+    f.provider("check-timeout")?;
+    f.timeout_judgment(serde_json::json!({
+        "action": "repair", "reason": DIAGNOSIS,
+        "plan": "Supply the missing setup file with the fixture input so the build can continue once the setup process signals readiness."
+    }))?;
+    fs::write(f.scratch.path().join("hold-repair"), "")?;
+    fs::write(f.scratch.path().join("repair-timeout-source"), "")?;
+    f.add("Repair a multiline check timeout")?;
+    {
+        let mut service = Service::open(f.db()?, &f.root, None)?;
+        let checks = service.project_checks()?;
+        let mut check = checks[0].clone();
+        check.name = "build\nintegration\nlinux".into();
+        check.command = format!("test -f check-ready.txt || {{ {ADVANCE_CHECK_CLOCK}; }}");
+        check.timeout_ms = 400;
+        service.save_check(&checks, &check)?;
+    }
+    let start = || {
+        f.process()
+            .env(CHECK_CLOCK.0, CHECK_CLOCK.1)
+            .arg("run")
+            .spawn()
+            .map(Running)
+    };
+    let mut runner = start()?;
+    support::eventually("timeout repair worker started", || {
+        Ok(f.scratch
+            .path()
+            .join("repair-started")
+            .exists()
+            .then_some(()))
+    })?;
+    record_multiline_timeout_log(&f, "TIMEOUT DIAGNOSIS WITH LOG OPEN", DIAGNOSIS)?;
+    f.ok(&["pause"])?;
+    assert!(runner.0.wait()?.success());
+
+    write_timeout_repair_summary(&f)?;
+    let mut resumed = start()?;
+    support::eventually("the timeout worker summary is stored", || {
+        let task = f.ok(&["current"])?;
+        Ok(
+            (task["attempts"][0]["repair_rounds"][0]["summary"] == TIMEOUT_WORKER_SUMMARY)
+                .then_some(()),
+        )
+    })?;
+    record_multiline_timeout_log(
+        &f,
+        "TIMEOUT WORKER SUMMARY WITH LOG OPEN",
+        TIMEOUT_WORKER_SUMMARY,
+    )?;
+    fs::write(f.scratch.path().join("repair-released"), "")?;
+    let status = support::eventually("repair and verification finished", || {
+        Ok(resumed.0.try_wait()?)
+    })?;
+    assert!(status.success(), "{status:?}");
+    f.no_scratch()
+}
+
+fn record_multiline_timeout_log(f: &Fixture, label: &str, explanation: &str) -> Result {
+    let worker_message = (explanation == TIMEOUT_WORKER_SUMMARY)
+        .then(|| format!("Repair summary: {TIMEOUT_WORKER_SUMMARY}"));
+    for (columns, rows) in [(70, 22), (120, 34)] {
+        for mouse in [false, true] {
+            let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, columns, rows)?;
+            t.screen("Log can be opened", |screen| screen.contains("[o Log]"))?;
+            press(&mut t, mouse, "o Log", "o")?;
+            let screen = t.screen(label, |screen| {
+                screen
+                    .split_once("╭ Log · following")
+                    .is_some_and(|(_, log)| {
+                        worker_message
+                            .as_ref()
+                            .is_none_or(|text| log.contains(text))
+                    })
+            })?;
+            let (workflow, _) = screen.split_once("╭ Log · following").unwrap();
+            assert!(
+                workflow.contains(&format!(
+                    "Verify check build integration linux timed out. {explanation}"
+                )),
+                "{screen}"
             );
-        } else {
-            assert_eq!(run.code(), Some(4), "{task}");
-            assert_eq!(task["attempts"][0]["failure_category"], "check_timeout");
-            assert_eq!(checks, [("failed".into(), LIMIT_MS)]);
+            support::record(label, mouse, &screen);
+            t.send("q\r")?;
+            t.finish()?;
         }
-        let why = fs::read_to_string(f.scratch.path().join("prompt-repair-worker"))?;
-        assert!(why.contains("Supply check-ready.txt"));
-        f.no_scratch()?;
     }
     Ok(())
 }

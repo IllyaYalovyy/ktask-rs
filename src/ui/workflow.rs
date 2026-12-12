@@ -336,7 +336,10 @@ pub(super) fn lines(
         .filter(|_| recorded_current.is_some())
         .and_then(|p| p.live_repair.as_ref());
     let review = path.and_then(|p| p.review_summary.as_deref());
-    let detail = active.map(|repair| repair.reason());
+    let detail = active.map(|repair| match repair.timeout_detail() {
+        Some((name, explanation)) => timeout_detail(repair.stage, name, &explanation, columns),
+        None => repair.reason(),
+    });
     let detail = detail.as_deref().or(review);
     const CLAIM_LABEL: &str = "Worker claim (unverified):";
     let claim = active
@@ -393,7 +396,15 @@ pub(super) fn lines(
     } else {
         "Review summary:"
     };
-    append_summary(&mut lines, detail, detail_label, columns, tone);
+    if let Some(detail) = detail.filter(|_| active.is_some_and(|r| r.timeout_reason.is_some())) {
+        lines.extend(
+            compact_rows(detail, columns, SUMMARY_ROWS, "See the log for the rest.")
+                .into_iter()
+                .map(|line| Line::styled(line, Style::new().fg(tone))),
+        );
+    } else {
+        append_summary(&mut lines, detail, detail_label, columns, tone);
+    }
     append_summary(&mut lines, claim.as_deref(), CLAIM_LABEL, columns, tone);
     if let Some(redirect) = redirect {
         lines.extend(
@@ -478,6 +489,21 @@ fn append_open_log_details(
         }
     }
     lines.resize_with(WORKFLOW_ROWS, Line::default);
+}
+
+fn timeout_detail(stage: Stage, name: &str, explanation: &str, columns: usize) -> String {
+    let prefix = format!("{} check", stage.label());
+    let suffix = " timed out. ";
+    // Keep the timeout and the start of its explanation together on the first row,
+    // including when the open Log leaves only one row for this detail.
+    let explanation_cells = width(explanation).min(columns / 2);
+    let name_cells = columns.saturating_sub(width(&prefix) + 1 + width(suffix) + explanation_cells);
+    let name = shortened(
+        &name.split_whitespace().collect::<Vec<_>>().join(" "),
+        name_cells,
+    );
+    let separator = if name.is_empty() { "" } else { " " };
+    format!("{prefix}{separator}{name}{suffix}{explanation}")
 }
 
 fn compact_rows(text: &str, columns: usize, limit: usize, pointer: &str) -> Vec<String> {
@@ -609,6 +635,19 @@ pub(crate) fn details(task: &Task) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn long_timeout_names_leave_space_for_a_short_explanation() {
+        let detail = timeout_detail(
+            Stage::Verify,
+            "build\nintegration for several different platforms with local test fixtures",
+            "Setup stalled.",
+            68,
+        );
+        assert!(detail.starts_with("Verify check build integration"));
+        assert!(detail.ends_with("… timed out. Setup stalled."));
+        assert!(width(&detail) <= 68);
+    }
 
     #[test]
     fn summary_rows_preserves_fitting_text_and_complete_sentences() {

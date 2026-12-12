@@ -9,6 +9,8 @@ const INCIDENT: &str =
     "SELECT s.id,s.check_name,s.project_check_id,s.timeout_ms,s.report,t.decision,t.reason,s.source_tree,t.output_start,t.output_end,s.command
     FROM check_timeouts t JOIN attempt_steps s ON s.id=t.step_id";
 
+pub(crate) const DIAGNOSIS_SCOPE: &str = "read-only-check-timeout";
+
 pub(crate) struct CheckTimeout {
     pub step: i64,
     pub name: String,

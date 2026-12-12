@@ -1086,12 +1086,13 @@ CREATE INDEX ix_owner_waits_task ON owner_waits(task_id, attempt_id);
 CREATE TABLE repair_rounds (
     event_id INTEGER PRIMARY KEY REFERENCES events(id) ON DELETE CASCADE,
     round INTEGER NOT NULL CHECK (round BETWEEN 1 AND 10),
-    stage TEXT NOT NULL CHECK (stage IN ('verify','validate')),
+    stage TEXT NOT NULL CHECK (stage IN ('baseline','verify','validate')),
     check_name TEXT,
     summary TEXT,
+    timeout_reason TEXT CHECK ((stage<>'baseline' OR timeout_reason IS NOT NULL) AND (stage<>'validate' OR timeout_reason IS NULL)),
     worker_claim TEXT,
     closed INTEGER NOT NULL DEFAULT 0 CHECK (closed IN (0,1)),
-    CHECK ((stage='verify') = (check_name IS NOT NULL))
+    CHECK ((stage IN ('baseline','verify')) = (check_name IS NOT NULL))
 ) STRICT;
 
 -- The final judge's call at the end of every round: is the work getting closer to done, and is

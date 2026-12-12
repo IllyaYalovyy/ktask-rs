@@ -322,8 +322,16 @@ impl Service {
         )?;
         if let Some(start) = start {
             tx.execute(
-                "INSERT INTO repair_rounds(event_id,round,stage,check_name,summary) VALUES (?1,?2,?3,?4,?5)",
-                params![tx.last_insert_rowid(), progress.round, start.stage, start.check, start.summary],
+                "INSERT INTO repair_rounds(event_id,round,stage,check_name,summary,timeout_reason)
+                 VALUES (?1,?2,?3,?4,?5,?6)",
+                params![
+                    tx.last_insert_rowid(),
+                    progress.round,
+                    start.stage,
+                    start.check,
+                    start.summary,
+                    start.timeout_reason
+                ],
             )?;
         }
         if let Some(decision) = decision {

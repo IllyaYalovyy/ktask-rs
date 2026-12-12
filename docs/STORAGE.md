@@ -2072,17 +2072,19 @@ and replans of the same task. A redirect never marks the task remediated.
 
 ### repair_rounds
 
-Owner-facing explanations for repairs after Verify or Validate. The workflow event and the
-round are recorded together. The event identifies the round across pause and resume, even if
-a later remediation plan reuses the displayed round number.
+Owner-facing explanations for repairs after a Baseline timeout, Verify, or Validate. The workflow event
+and the round are recorded together. The event identifies the round across pause and resume, even if
+a later remediation plan reuses the displayed round number. V1 reconciliation rebuilds missing
+Baseline timeout rounds and recovers older Verify diagnoses from their recorded workflow and steps.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
 | `event_id` | INTEGER | no | Workflow progress event that started this repair. |
 | `round` | INTEGER | no | Displayed repair round, from 1 through 10. |
-| `stage` | TEXT | no | Failed workflow stage, verify or validate. |
-| `check_name` | TEXT | yes | Name of the failed check for Verify. NULL for Validate. |
+| `stage` | TEXT | no | Originating workflow stage, baseline, verify, or validate. |
+| `check_name` | TEXT | yes | Name of the check for Baseline and Verify. NULL for Validate. |
 | `summary` | TEXT | yes | Model-written explanation of the failure and repair. NULL when pending or unavailable. |
+| `timeout_reason` | TEXT | yes | Original diagnosis for a Baseline or Verify timeout. NULL for other repairs. |
 | `worker_claim` | TEXT | yes | The worker's unverified change statement from its completed repair step. |
 | `closed` | INTEGER | no | 0 while Current can show the repair explanation. 1 when only history retains it. |
 

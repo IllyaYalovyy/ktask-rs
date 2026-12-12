@@ -4,7 +4,239 @@
 ╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t> → ▶ Repair×2 <t> → ○ Review → ○ Validate → ○ Commit → – Push│
-│Verify check build failed. Repair summary pending. See the log.                                                       │
+│Verify check build timed out. The integration suite waits on a setup process that never writes its readiness marker   │
+│after opening the shared fixture, leaving verification blocked before it can collect results or report which tests    │
+│ran while the supervisor waits for the check to finish.                                                               │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Entered Verify                                          ││Goal: Create result.txt containing verified               │
+│• Entered Implement                                       ││Proof: result.txt contains verified                       │
+│• Current task attempt recorded                           ││Execution: codex/execution / none                         │
+│• Task created                                            ││Review: codex/review / none                               │
+│                                                          ││Validation: codex/validation / none                       │
+│                                                          ││Remediation: codex/remediation / none                     │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TIMEOUT DIAGNOSIS IN PATH · 120x34 · keyboard+mouse
+ project : ▶ #1 Repair a stuck verification
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1 of 3 · repair round 1 of 10                                                                 │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t> → ▶ Repair×2 <t> → ○ Review → ○ Validate → ○ Commit → – Push│
+│Verify check build timed out. The integration suite waits on a setup process that never writes its readiness marker   │
+│after opening the sh╭ Attempt workflow ──────────────────────────────────────────────────────────╮port which tests    │
+│ran while the superv│#1 Repair a stuck verification                                              │                    │
+╰────────────────────│                                                                            │────────────────────╯
+╭ Activity ──────────│Attempt 1 · Running                                                         │─────[Enter Details]╮
+│• Entered Verify    │✓ Setup · passed · <t>                                                      │ified               │
+│• Entered Implement │✓ Implement · passed · <t>                                                  │                    │
+│• Current task attem│✗ Verify · failed · <t> · build · executed                                  │                    │
+│• Task created      │  Check build timed out after 400 ms.                                       │                    │
+│                    │✓ Repair · passed · <t>                                                     │                    │
+│                    │↶ Verify → Repair round 1 · Verify check build timed out. The integration   │                    │
+│                    │suite waits on a setup process that never writes its readiness marker after │                    │
+│                    │opening the shared fixture, leaving verification blocked before it can      │                    │
+│                    │collect results or report which tests ran while the supervisor waits for    │                    │
+│                    │the check to finish.                                                        │                    │
+│                    │▶ Repair · active · <t>                                                     │                    │
+│                    │                                                                            │                    │
+│                    │Wheel / PgUp / PgDn: scroll · Esc: close                                    │                    │
+│                    │                                                                            │                    │
+│                    │[Copy] [Close] [Up] [Down]                                                  │                    │
+│                    │                                                                            │                    │
+│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ REPAIR TIMED-OUT CHECK · 70x22 · keyboard+mouse
+ project : ▶ #1 Repair a stuck verification
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1 of 3 · repair round 1 of 10               │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t>           │
+│→ ▶ Repair×2 <t> → ○ Review → ○ Validate → ○ Commit → – Push        │
+│Verify check build timed out. The integration suite waits on a      │
+│setup process that never writes its readiness marker after opening  │
+│the shared fixture, leaving verification blocked before it can      │
+│collect results or report which tests ran… See the log for the rest.│
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Entered Verify            ││Goal: Create result.txt containing ve…│
+│• Entered Implement         ││Proof: result.txt contains verified   │
+│• Current task attempt      ││Execution: codex/execution / none     │
+│  recorded                  ││Review: codex/review / none           │
+│• Task created              ││Validation: codex/validation / none   │
+│                            ││Remediation: codex/remediation / none │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TIMEOUT DIAGNOSIS IN PATH · 70x22 · keyboard+mouse
+ project : ▶ #1 Repair a stuck verification
+╭ Attempt workflow ──────────────────────────────────────────────────╮
+│#1 Repair a stuck verification                                      │
+│                                                                    │
+│Attempt 1 · Running                                                 │
+│✓ Setup · passed · <t>                                              │
+│✓ Implement · passed · <t>                                          │
+│✗ Verify · failed · <t> · build · executed                          │
+│  Check build timed out after 400 ms.                               │
+│✓ Repair · passed · <t>                                             │
+│↶ Verify → Repair round 1 · Verify check build timed out. The       │
+│integration suite waits on a setup process that never writes its    │
+│readiness marker after opening the shared fixture, leaving          │
+│verification blocked before it can collect results or report which  │
+│tests ran while the supervisor waits for the check to finish.       │
+│▶ Repair · active · <t>                                             │
+│Wheel / PgUp / PgDn: scroll · Esc: close                            │
+│                                                                    │
+│[Copy] [Close] [Up] [Down]                                          │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TIMEOUT WITH WORKER SUMMARY · 120x34 · keyboard+mouse
+ project : ▶ #1 Repair a stuck verification
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1 of 3 · repair round 1 of 10                                                                 │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t> → ▶ Repair×2 <t> → ○ Review → ○ Validate → ○ Commit → – Push│
+│Verify check build timed out. I will add setup.                                                                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
+│• Existing attempt resumed                                ││Goal: Create result.txt containing verified               │
+│• Supervisor yielded this attempt for resume              ││Proof: result.txt contains verified                       │
+│• Paused; useful work and session retained                ││Execution: codex/execution / none                         │
+│• Pause requested; stopping worker                        ││Review: codex/review / none                               │
+│• Entered Verify                                          ││Validation: codex/validation / none                       │
+│• Entered Implement                                       ││Remediation: codex/remediation / none                     │
+│• Current task attempt recorded                           ││                                                          │
+│• Task created                                            ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+│                                                          ││                                                          │
+╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TIMEOUT WITH WORKER SUMMARY · 70x22 · keyboard+mouse
+ project : ▶ #1 Repair a stuck verification
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1 of 3 · repair round 1 of 10               │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t>           │
+│→ ▶ Repair×2 <t> → ○ Review → ○ Validate → ○ Commit → – Push        │
+│Verify check build timed out. I will add setup.                     │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Existing attempt resumed  ││Goal: Create result.txt containing ve…│
+│• Supervisor yielded this   ││Proof: result.txt contains verified   │
+│  attempt for resume        ││Execution: codex/execution / none     │
+│• Paused; useful work and   ││Review: codex/review / none           │
+│  session retained          ││Validation: codex/validation / none   │
+│• Pause requested; stopping ││Remediation: codex/remediation / none │
+│  worker                    ││                                      │
+│• Entered Verify            ││                                      │
+│• Entered Implement         ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+[p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TIMEOUT REPAIR IN HISTORY · 120x34 · keyboard+mouse
+ project : No current task
+ 1 Current  2 Queue  ╭ Task details / attempts ───────────────────────────────────────────────────╮9 Config  0 Projects
+ History · 1 shown / │#1 Repair a stuck verification                                              │
+[f Filter: All] [/ Se│Outcome: Verified AI success                                                │
+╭ History · 1 / 1 · F│Delivery: Local only                                                        │────────────────────╮
+│› #1   Done     Repa│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                            │ication             │
+│                    │Last attempt #1: succeeded · Checks, independent review and validation      │cess · AI · finished│
+│                    │passed after 1 repair rounds                                                │                    │
+│                    │Repairs in attempt #1                                                       │                    │
+│                    │  Repair round 1 · Verify · Verify check build timed out. I will add setup. │txt containing      │
+│                    │                                                                            │                    │
+│                    │#1 v5 · Done · ai                                                           │                    │
+│                    │Repair a stuck verification                                                 │ntains verified     │
+│                    │Actions: Copy to queue                                                      │                    │
+│                    │Current Revision 1 · Repair a stuck verification                            │w tokens + 2 call(s)│
+│                    │Approval: ready · human: owner · Category: code (built-in, checks apply)    │                    │
+│                    │Goal: Create result.txt containing verified                                 │                    │
+│                    │Acceptance: 1: result.txt contains verified                                 │cution / none       │
+│                    │execution: codex/execution / none                                           │ctive <t> · waited <t>│
+│                    │Attempt limit: 3 · Task limit: Off · Stage limit: Off                       │80 · cache read 120 │
+│                    │Task usage: 210 new tokens + 2 call(s) unreported                           │tput 30 (+2 call(s) │
+│                    │Attempt 1 · #1: succeeded · revision 1 · active <t> · waiting <t>           │w tokens + 2 call(s)│
+│                    │  Outcome: Checks, independent review and validation passed after 1 repair  │                    │
+│                    │rounds                                                                      │                    │
+│                    │  Usage: 6 calls · uncached 180 · cache read 120 · cache write 0 · output   │                    │
+│                    │30 (+2 call(s) unreported) · 210 new tokens + 2 call(s) unreported          │                    │
+│                    │  execution: codex/execution / none · 3 calls · uncached 60 · cache read 40 │                    │
+│                    │· cache write 0 · output 10 (+1 call(s) unreported) · 70 new tokens + 1     │                    │
+│                    │←/→ section · PgUp/PgDn · Esc close                                         │                    │
+│                    │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts] [Down]      │                    │
+╰────────────────────│[Close] [Copy]                                                              │────────────────────╯
+#1 [Enter Details] [C│                                                                            │[E Export] [F8 More]
+                     ╰────────────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TIMEOUT REPAIR IN HISTORY · 70x22 · keyboard+mouse
+ project : No current task
+╭ Task details / attempts ───────────────────────────────────────────╮
+│#1 Repair a stuck verification                                      │
+│Outcome: Verified AI success                                        │
+│Delivery: Local only                                                │
+│Commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx                    │
+│Last attempt #1: succeeded · Checks, independent review and         │
+│validation passed after 1 repair rounds                             │
+│Repairs in attempt #1                                               │
+│  Repair round 1 · Verify · Verify check build timed out. I will    │
+│add setup.                                                          │
+│                                                                    │
+│#1 v5 · Done · ai                                                   │
+│Repair a stuck verification                                         │
+│Actions: Copy to queue                                              │
+│Current Revision 1 · Repair a stuck verification                    │
+│←/→ section · PgUp/PgDn · Esc close                                 │
+│[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]     │
+│[Down] [Close] [Copy]                                               │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ TIMEOUT SUMMARY PENDING · 120x34 · keyboard+mouse
+ project : ▶ #1 Repair a stuck verification
+ 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
+╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Log]╮
+│Running · <t> · attempt 1 of 3 · repair round 1 of 10                                                                 │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t> → ▶ Repair×2 <t> → ○ Review → ○ Validate → ○ Commit → – Push│
+│Verify check build timed out. Repair summary pending. See the log.                                                    │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ──────────────────────────────────────[l Events]╮╭ Task brief ───────────────────────────────[Enter Details]╮
 │• Entered Verify                                          ││Goal: Create result.txt containing verified               │
@@ -33,14 +265,14 @@
 [p Pause] [s Stop] [o Log] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ REPAIR TIMED-OUT CHECK · 70x22 · keyboard+mouse
+@@ TIMEOUT SUMMARY PENDING · 70x22 · keyboard+mouse
  project : ▶ #1 Repair a stuck verification
  1 Current  2 Queue  3 History                   9 Config  0 Projects
 ╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t>           │
 │→ ▶ Repair×2 <t> → ○ Review → ○ Validate → ○ Commit → – Push        │
-│Verify check build failed. Repair summary pending. See the log.     │
+│Verify check build timed out. Repair summary pending. See the log.  │
 ╰────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
 │• Entered Verify            ││Goal: Create result.txt containing ve…│

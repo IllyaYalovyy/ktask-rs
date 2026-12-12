@@ -225,16 +225,21 @@ impl Service {
     }
 }
 
-struct PhaseEvent {
+pub(super) struct PhaseEvent {
     id: i64,
     pass: i64,
     at: i64,
     phase: Phase,
-    round: Option<i64>,
+    pub(super) round: Option<i64>,
     why: String,
 }
 
-fn phase_event(id: i64, at: i64, key: Option<&str>, message: &str) -> Option<PhaseEvent> {
+pub(super) fn phase_event(
+    id: i64,
+    at: i64,
+    key: Option<&str>,
+    message: &str,
+) -> Option<PhaseEvent> {
     let (label, rest) = message
         .strip_prefix("Workflow · ")?
         .split_once(" · repair round ")?;

@@ -11,9 +11,9 @@ use super::{
 use crate::{
     application::{
         Service,
-        check_timeout::{CheckTimeout, TimeoutDecision},
+        check_timeout::{CheckTimeout, DIAGNOSIS_SCOPE, TimeoutDecision},
         execution::Run,
-        progress::{Phase, Progress, REPAIR_ROUNDS},
+        progress::{Progress, REPAIR_ROUNDS},
         prompt::Turn,
         stop::CHECK_TIMEOUT_STOP,
     },
@@ -114,7 +114,7 @@ pub(super) fn resolve(
             &Inquiry {
                 turn: Turn::CheckTimeout,
                 context: &context,
-                names: ("read-only-check-timeout", "Diagnosing check timeout"),
+                names: (DIAGNOSIS_SCOPE, "Diagnosing check timeout"),
                 notice: Notice {
                     failed: "Check timeout diagnosis failed",
                     retained: "timed-out check and evidence retained",
@@ -154,19 +154,14 @@ pub(super) fn resolve(
                 reason,
                 extension_ms: None,
             };
-            if progress.phase == Phase::Baseline {
-                diagnosis::apply_repair(service, run, progress, &context)?;
-                service.save_decision(run, progress, &decision)?;
-            } else {
-                cycle::start_verify_repair(
-                    service,
-                    run,
-                    progress,
-                    &timeout.name,
-                    &context,
-                    Some(&decision),
-                )?;
-            }
+            cycle::start_check_repair(
+                service,
+                run,
+                progress,
+                &timeout.name,
+                &context,
+                Some(&decision),
+            )?;
             return Ok(None);
         }
         Judgment::Extend { .. } => {
