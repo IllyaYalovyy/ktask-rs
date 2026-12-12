@@ -818,9 +818,12 @@ From any directory, `ktask pause --all` pauses active runners in both `ktask` an
 Before an upgrade, `ktask shutdown` also closes open TUIs.
 
 A failing check returns to the worker directly, and so does every blocker the final judge
-keeps. Each fix round shows a one-line **Why:** in
-Status and Activity, and regenerates proof; the ten-round limit applies, then the remediator
-takes over. A terminal failed attempt opens a separately recorded repair attempt.
+keeps. For a failed Verify, Review, or Validate step, Current shows up to four wrapped lines
+summarizing what failed, what the worker is fixing, and why. Current labels the worker's
+statement about what changed as unverified until the next result. Path and History details
+keep the explanation for each repair round. Each fix round regenerates proof. The ten-round
+limit applies, then the remediator takes over. A terminal failed attempt opens a separately
+recorded repair attempt.
 Two optional time limits, both off by default (Models, or `--task-limit` / `--stage-limit` with
 `off`, `on` or a duration such as `45m`): the **task limit** (6 h when on) caps active time across
 all attempts; the **stage limit** (30 min when on) caps one agent turn and restarts with every
