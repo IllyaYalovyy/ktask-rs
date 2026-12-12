@@ -32,7 +32,27 @@ fn provider_event(f: &Fixture, name: &str, content: &str) -> Result {
 
 fn configure_provider(f: &Fixture) -> Result {
     let fixtures = [
-        ("tests-reason", format!("Repair summary: {TESTS}")),
+        ("tests-indented", "Repair summary:  Suite unit · passed".into()),
+        ("tests-suite", "Repair summary: Suite unit · parser · passed".into()),
+        ("tests-spaced-suite", "Repair summary: Suite unit ·  passed".into()),
+        ("tests-spaced-count", "Repair summary: running  240 tests".into()),
+        (
+            "tests-suite-statuses",
+            "Repair summary: Suite totals · failed. Suite smoke · passed.".into(),
+        ),
+        ("tests-exit-status", "Repair summary: Failed (exit 101).".into()),
+        (
+            "tests-headline-status",
+            "Repair summary: Check build failed (exit 2). test demo::parse ... ok".into(),
+        ),
+        (
+            "tests-framing",
+            "Repair summary: Check build exited 0 but its tests failed · 11 passed, 2 failed,\n0 ignored\nSuite totals · failed\nEvidence: artifact:unit results.txt\nExit code  0".into(),
+        ),
+        (
+            "tests-reason",
+            format!("Repair summary: test demo::adds ... FAILED. {TESTS} test demo::parse ... ok"),
+        ),
         ("screens-reason", format!("Repair summary: {SCREENS}")),
         (
             "retry-reason",
@@ -89,6 +109,14 @@ execution)
             cat "$HOME/retry-reason"
             touch "$HOME/retry-published"
         else
+            cat "$HOME/tests-indented"
+            cat "$HOME/tests-suite"
+            cat "$HOME/tests-spaced-suite"
+            cat "$HOME/tests-spaced-count"
+            cat "$HOME/tests-suite-statuses"
+            cat "$HOME/tests-exit-status"
+            cat "$HOME/tests-headline-status"
+            cat "$HOME/tests-framing"
             cat "$HOME/tests-reason"
         fi
         await release-first
@@ -151,10 +179,10 @@ fn configure(f: &Fixture) -> Result {
 suite() { printf 'KTASK_CHECK_RESULT {"version":1,"check":"build",%s}\n' "$1"; }
 case "$(cat result.txt)" in
 verified)
-    suite '"name":"smoke","status":"passed","passed":8,"failed":0,"skipped":0'
-    suite '"name":"totals","status":"failed","passed":3,"failed":2,"skipped":0,"diagnostics":["demo::adds on empty input","demo::totals on empty input"]'
-    suite '"suites":["smoke","totals"]'
-    exit 2;;
+    suite '"name":"unit · parser","status":"passed","passed":8,"failed":0,"skipped":0'
+    printf '%s\n' 'demo::adds and demo::totals on empty input' > "$KTASK_ARTIFACT_DIR/unit results.txt"
+    suite '"name":"totals","status":"failed","passed":3,"failed":2,"skipped":0,"diagnostics":["demo::adds on empty input","demo::totals on empty input"],"evidence":"artifact:unit results.txt"'
+    suite '"suites":["unit · parser","totals"]';;
 'verified totals')
     touch "$HOME/verifying-totals"
     until [ -f "$HOME/release-check" ]; do sleep 0.05; done
@@ -268,7 +296,8 @@ fn current_explains_each_repair_and_keeps_it_after_resume() -> Result {
             && s.contains("Repair summary pending.")
             && s.contains("See the log.")
             && !s.contains("exit 2")
-            && !s.contains("smoke")
+            && !s.contains("exited 0")
+            && !s.contains("unit · parser")
     })?;
     release(&f, "publish-tests")?;
     let attempt = current(&f, TESTS)?["attempts"][0]["id"].clone();
@@ -620,15 +649,55 @@ fn critical_findings_fill_missing_repair_summaries() -> Result {
 }
 
 #[test]
+fn verify_keeps_the_explanation_between_suite_statuses() -> Result {
+    for explanation in [
+        "Suite totals · failed. demo::adds failed (exit 101) on empty input. Return zero. Suite smoke · passed.",
+        "Suite totals failed (exit 101) on empty input. Return zero. Suite smoke · passed.",
+        "Suite totals failed (exit 101) on empty input; Suite smoke · passed.",
+        "Check the empty-input guard. demo::adds failed (exit 101) · 0 passed, 1 failed, 0 ignored",
+        "The test demo::adds failed (exit 101) on empty input, but test demo::parse ... ok.",
+    ] {
+        let f = Fixture::new()?;
+        configure(&f)?;
+        provider_event(
+            &f,
+            "tests-reason",
+            &format!("Repair summary: {explanation}"),
+        )?;
+        f.add("Guard empty input")?;
+        let mut runner = Running(f.process().args(["run"]).spawn()?);
+        wait_for(&f, "first-repair")?;
+        release(&f, "publish-tests")?;
+        current(&f, explanation)?;
+        f.ok(&["pause"])?;
+        assert!(runner.0.wait()?.success());
+        f.no_scratch()?;
+    }
+    Ok(())
+}
+
+#[test]
 fn a_retained_redirect_verdict_recovers_the_finding_from_before_resume() -> Result {
     const FINDING: &str = "Save falsely reports ‘Disk full.’";
     const EXPECTED: &str = "Redirect: Save falsely reports ‘Disk full.’";
+    const ARTIFACT_SUMMARY: &str =
+        "Check full-gate failed (exit 2)\nEvidence: artifact:changed-screens.txt";
     let f = Fixture::new()?;
     configure_provider(&f)?;
+    f.ok(&["check-set", "unit tests", "--command", "test -f result.txt"])?;
+    f.ok(&["check-set", "full-gate", "--report", "required", "--command", r#"set -eu
+printf '%s\n' 'fixture evidence' > "$KTASK_ARTIFACT_DIR/changed-screens.txt"
+printf '%s\n' 'KTASK_CHECK_RESULT {"version":1,"check":"full-gate","name":"golden","status":"passed","evidence":"artifact:changed-screens.txt"}' 'KTASK_CHECK_RESULT {"version":1,"check":"full-gate","suites":["golden"]}'"#])?;
     let description = format!("{FINDING} Reproduce with the filename {}.", "a".repeat(230));
-    let review = reply("Save failed", None, &[&description], false);
+    let review = reply(
+        "Save failed",
+        Some(ARTIFACT_SUMMARY),
+        &[&description],
+        false,
+    );
     provider_event(&f, "review-verdict", &review)?;
     let mut verdict: Value = serde_json::from_str(&review)?;
+    verdict["repair_summary"] = json!("Check build reported unsuccessful suites");
     verdict["direction"] = json!({
         "call": "not_improving", "evidence": "Save still reports the wrong error.",
         "plan": "Run ‘Stop. Go’ in Current.", "question": null
@@ -648,6 +717,20 @@ fn a_retained_redirect_verdict_recovers_the_finding_from_before_resume() -> Resu
     let attempt = task["attempts"][0]["id"].as_i64().unwrap();
     f.ok(&["pause"])?;
     assert!(runner.0.wait()?.success());
+    // Restore a retained verdict as written before check headlines were filtered on write.
+    let db = f.db()?;
+    let context: String = db.connection().query_row(
+        "SELECT context FROM attempt_progress WHERE attempt_id=?1",
+        [attempt],
+        |row| row.get(0),
+    )?;
+    let (prefix, payload) = context.rsplit_once('\n').unwrap();
+    let mut raw: Value = serde_json::from_str(payload)?;
+    raw["assessment"]["repair_summary"] = json!(ARTIFACT_SUMMARY);
+    db.connection().execute(
+        "UPDATE attempt_progress SET context=?2 WHERE attempt_id=?1",
+        rusqlite::params![attempt, format!("{prefix}\n{raw}")],
+    )?;
     // The old formatter ended the plan excerpt at the period inside the quoted input.
     assert_eq!(
         f.db()?.connection().execute(

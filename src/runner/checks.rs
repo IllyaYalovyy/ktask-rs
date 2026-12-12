@@ -8,7 +8,7 @@ use crate::{
     application::{
         Service,
         artifacts::Publication,
-        check_report::Report as CheckReport,
+        check_report::{Report as CheckReport, check_failure_headline},
         execution::{Check, CheckResult, Run},
         repeat_checks::{RecordedRepeatCheck, RepeatCheck},
         require,
@@ -628,24 +628,10 @@ fn judge_output(
     output_tail: impl FnOnce() -> Result<String>,
 ) -> Result<Outcome> {
     let counts = report.counts();
-    let tally = counts.map_or(String::new(), |c| {
-        format!(
-            " · {} passed, {} failed, {} ignored",
-            c.passed, c.failed, c.ignored
-        )
-    });
-    let headline = if code != 0 {
-        format!("Check {name} failed (exit {code}){tally}")
-    } else if let Some(error) = report.errors.first() {
-        format!("Check {name}: {error}")
-    } else if report.blocks() {
-        if counts.is_some_and(|counts| counts.failed > 0) {
-            format!("Check {name} exited 0 but its tests failed{tally}")
-        } else {
-            format!("Check {name} reported unsuccessful suites")
-        }
-    } else {
-        return Ok(Outcome::Passed("Check exited 0".into()));
+    let headline = match (code, report.errors.first()) {
+        (0, Some(error)) => format!("Check {name}: {error}"),
+        (0, None) if !report.blocks() => return Ok(Outcome::Passed("Check exited 0".into())),
+        _ => check_failure_headline(name, code, counts),
     };
 
     let mut details = report.details_after(name, &headline).collect::<Vec<_>>();

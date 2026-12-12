@@ -338,9 +338,9 @@ fn phases(
                     prepare_blocker_repair(progress, &report);
                     // A redirect is an ordinary repair round with a different plan: the
                     // remediator is not involved and the task is not remediated.
-                    let summary = serde_json::from_str(&report)
-                        .ok()
-                        .and_then(|verdict| repair_round::validation_summary(&verdict, None));
+                    let summary = serde_json::from_str(&report).ok().and_then(|verdict| {
+                        repair_round::CheckFraming::default().validation_summary(&verdict, None)
+                    });
                     service.save_repair_round(
                         run,
                         progress,

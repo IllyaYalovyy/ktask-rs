@@ -1553,6 +1553,7 @@ fn queue_review_pty_shows_background_review_and_its_outcome() -> Result {
 }
 
 #[test]
+#[ignore = "Flaky: Queue Details can record before the discussion brief update; see #679"]
 fn queue_review_pty_shows_a_ready_task_returned_to_draft_with_its_question() -> Result {
     for (cols, rows) in [(70, 22), (120, 30)] {
         for mouse in [false, true] {

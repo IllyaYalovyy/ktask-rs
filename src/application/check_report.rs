@@ -6,6 +6,8 @@ use std::collections::BTreeSet;
 const MARKER: &str = "KTASK_CHECK_RESULT";
 const VERSION: u64 = 1;
 const REVIEW_INSTRUCTIONS: &str = "Review instructions: ";
+const EVIDENCE_PREFIX: &str = "Evidence: ";
+const SUITE_SEPARATOR: &str = " · ";
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -73,6 +75,18 @@ pub enum Status {
 }
 
 impl Status {
+    fn is_label(label: &str) -> bool {
+        [
+            Self::Passed,
+            Self::Failed,
+            Self::Crashed,
+            Self::Incomplete,
+            Self::Unknown,
+        ]
+        .into_iter()
+        .any(|status| status.label() == label)
+    }
+
     fn label(self) -> &'static str {
         match self {
             Self::Passed => "passed",
@@ -345,7 +359,7 @@ impl Report {
             .cloned()
             .chain(self.suites.iter().flat_map(|suite| {
                 std::iter::once(format!(
-                    "Suite {} · {}",
+                    "Suite {}{SUITE_SEPARATOR}{}",
                     suite.name.escape_debug(),
                     suite.status.label()
                 ))
@@ -359,11 +373,182 @@ impl Report {
                     suite
                         .evidence
                         .iter()
-                        .map(|reference| format!("Evidence: {}", reference.escape_debug())),
+                        .map(|reference| format!("{EVIDENCE_PREFIX}{}", reference.escape_debug())),
                 )
             }))
             .skip_while(move |detail| shown_lines.next() == Some(detail.as_str()))
     }
+}
+
+const TALLY_LABELS: [&str; 3] = [" passed", " failed", " ignored"];
+const EXIT_FAILURE: &str = " failed (exit ";
+const ZERO_EXIT_FAILURE: &str = " exited 0 but its tests failed";
+
+const UNSUCCESSFUL_SUITES: &str = " reported unsuccessful suites";
+
+fn check_tally(counts: Option<CheckCounts>) -> String {
+    let [passed, failed, ignored] = TALLY_LABELS;
+    counts.map_or(String::new(), |c| {
+        format!(
+            "{SUITE_SEPARATOR}{}{passed}, {}{failed}, {}{ignored}",
+            c.passed, c.failed, c.ignored
+        )
+    })
+}
+
+pub(crate) fn check_failure_headline(name: &str, code: i32, counts: Option<CheckCounts>) -> String {
+    if code != 0 {
+        format!("Check {name}{EXIT_FAILURE}{code}){}", check_tally(counts))
+    } else if counts.is_some_and(|counts| counts.failed > 0) {
+        format!("Check {name}{ZERO_EXIT_FAILURE}{}", check_tally(counts))
+    } else {
+        format!("Check {name}{UNSUCCESSFUL_SUITES}")
+    }
+}
+
+/// Consume one complete headline. A configured name can itself contain newlines.
+pub(super) fn after_check_headline<'a>(
+    text: &'a str,
+    name: &str,
+    reports: &[Report],
+) -> Option<&'a str> {
+    let (prefix, text) = text.split_at_checked("Check ".len())?;
+    let (candidate, tail) = text.split_at_checked(name.len())?;
+    if !prefix.eq_ignore_ascii_case("Check ") || !candidate.eq_ignore_ascii_case(name) {
+        return None;
+    }
+    if !tail.starts_with(char::is_whitespace) {
+        return None;
+    }
+    if let Some(rest) = after_recorded_tally(tail, reports) {
+        return Some(rest);
+    }
+    let (line, rest) = tail.split_once('\n').unwrap_or((tail, ""));
+    let lower = line.trim_end().trim_end_matches('.').to_ascii_lowercase();
+    let (status, detail) = lower.split_once(SUITE_SEPARATOR).unwrap_or((&lower, ""));
+    (is_check_failure_status(status)
+        && (detail.is_empty() || is_tally(detail) || is_suite_line(detail, reports)))
+    .then_some(rest)
+}
+
+fn is_check_failure_status(status: &str) -> bool {
+    let status = status.trim_start();
+    is_exit_failure_status(status)
+        || status == ZERO_EXIT_FAILURE.trim_start()
+        || status == UNSUCCESSFUL_SUITES.trim_start()
+}
+
+fn after_recorded_tally<'a>(text: &'a str, reports: &[Report]) -> Option<&'a str> {
+    if !text.contains('\n') {
+        return None;
+    }
+    // Compare only complete line prefixes. Text after the tally on the same line is prose.
+    reports
+        .iter()
+        .filter_map(Report::counts)
+        .find_map(|counts| {
+            let tally = check_tally(Some(counts));
+            text.match_indices('\n')
+                .map(|(end, _)| end)
+                .chain(std::iter::once(text.len()))
+                .find(|&end| {
+                    let candidate = text[..end]
+                        .trim_end()
+                        .trim_end_matches('.')
+                        .to_ascii_lowercase();
+                    let candidate = candidate.split_whitespace().collect::<Vec<_>>().join(" ");
+                    candidate
+                        .strip_suffix(&tally)
+                        .is_some_and(is_check_failure_status)
+                })
+                .map(|end| &text[end..])
+        })
+}
+
+pub(super) fn is_exit_failure_status(text: &str) -> bool {
+    text.strip_prefix(EXIT_FAILURE.trim_start())
+        .and_then(|code| code.strip_suffix(')'))
+        .is_some_and(|code| code.parse::<i32>().is_ok())
+}
+
+fn is_tally(text: &str) -> bool {
+    let mut counts = text.split(", ");
+    TALLY_LABELS.into_iter().all(|label| {
+        counts
+            .next()
+            .and_then(|field| field.strip_suffix(label))
+            .is_some_and(|count| count.parse::<u64>().is_ok())
+    }) && counts.next().is_none()
+}
+
+pub(super) fn is_suite_line(mut line: &str, reports: &[Report]) -> bool {
+    while let Some(rest) = after_suite_status(line, reports) {
+        if rest.is_empty() {
+            return true;
+        }
+        line = rest;
+    }
+    false
+}
+
+fn after_suite_status<'a>(line: &'a str, reports: &[Report]) -> Option<&'a str> {
+    let suite = line.strip_prefix("suite ")?;
+    if let Some(rest) = reports
+        .iter()
+        .flat_map(|report| &report.suites)
+        .find_map(|entry| {
+            let rendered_name = entry.name.escape_debug().to_string();
+            let (name, after_name) = suite.split_at_checked(rendered_name.len())?;
+            if !name.eq_ignore_ascii_case(&rendered_name) {
+                return None;
+            }
+            let (status, rest) = suite_status(after_name.strip_prefix(SUITE_SEPARATOR)?)?;
+            (status == entry.status.label()).then_some(rest)
+        })
+    {
+        return Some(rest);
+    }
+    // A suite name copied without its report can contain spaces and punctuation.
+    // Do not absorb another heading or an exit diagnosis into that name.
+    for (offset, _) in suite.match_indices(SUITE_SEPARATOR) {
+        let name = &suite[..offset];
+        if name.contains(EXIT_FAILURE)
+            || name
+                .split_whitespace()
+                .any(|word| word == "suite" || word.ends_with(['.', '!', '?', ';']))
+        {
+            break;
+        }
+        if !name.trim().is_empty()
+            && let Some((_, rest)) = suite_status(&suite[offset + SUITE_SEPARATOR.len()..])
+        {
+            return Some(rest);
+        }
+    }
+    None
+}
+
+fn suite_status(text: &str) -> Option<(&str, &str)> {
+    let text = text.trim_start();
+    let end = text
+        .find(|ch: char| ch == '.' || ch.is_whitespace())
+        .unwrap_or(text.len());
+    let (status, rest) = text.split_at(end);
+    let rest = rest.strip_prefix('.').unwrap_or(rest);
+    (Status::is_label(status) && (rest.is_empty() || rest.starts_with(char::is_whitespace)))
+        .then(|| (status, rest.trim_start()))
+}
+
+pub(super) fn is_evidence_line(line: &str, reports: &[Report]) -> bool {
+    let Some(reference) = line.strip_prefix(EVIDENCE_PREFIX) else {
+        return false;
+    };
+    matches!(reference.trim_end_matches('.'), "transcript" | "none")
+        || reports
+            .iter()
+            .flat_map(|report| &report.suites)
+            .filter_map(|suite| suite.evidence.as_deref())
+            .any(|saved| saved.escape_debug().eq(reference.chars()))
 }
 
 #[cfg(test)]
@@ -372,6 +557,26 @@ mod tests {
 
     const SUITE: &str = r#"KTASK_CHECK_RESULT {"version":1,"check":"verify","name":"unit","status":"passed","passed":5,"failed":0,"skipped":1,"evidence":"transcript"}"#;
     const END: &str = r#"KTASK_CHECK_RESULT {"version":1,"check":"verify","suites":["unit"]}"#;
+
+    #[test]
+    fn matches_complete_failure_headlines_for_the_named_check() {
+        for (headline, name) in [
+            ("Check build failed (exit 2)", "build"),
+            ("Check unit tests failed (exit 2)", "unit tests"),
+            ("Check build reported unsuccessful suites", "build"),
+        ] {
+            assert!(after_check_headline(headline, name, &[]).is_some());
+            assert!(after_check_headline(headline, "other", &[]).is_none());
+        }
+        assert!(
+            after_check_headline(
+                "Check unit tests failed (exit 2) because the export dropped its final row.",
+                "unit tests",
+                &[]
+            )
+            .is_none()
+        );
+    }
 
     #[test]
     fn details_skip_the_error_in_the_check_headline_and_any_shown_details() {

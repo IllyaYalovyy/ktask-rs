@@ -897,7 +897,7 @@ fn saved_review_summary(db: &Connection, attempt: i64, step: i64) -> Result<Opti
         .prepare_cached("SELECT evidence FROM attempt_progress WHERE attempt_id=?1")?
         .query_row([attempt], |row| row.get(0))
         .optional()?;
-    Ok(evidence.and_then(|evidence| {
+    let verdict = evidence.and_then(|evidence| {
         let (_, report) = evidence.rsplit_once(BLOCKING_REVIEW_HEADER)?;
         let verdict: serde_json::Value = serde_json::from_str(report.lines().next()?).ok()?;
         if verdict["role"] != "review"
@@ -906,8 +906,13 @@ fn saved_review_summary(db: &Connection, attempt: i64, step: i64) -> Result<Opti
         {
             return None;
         }
-        repair_round::recorded_verdict_summary(&verdict)
-    }))
+        Some(verdict)
+    });
+    let Some(verdict) = verdict else {
+        return Ok(None);
+    };
+    Ok(repair_round::CheckFraming::for_verdict(db, attempt, step)?
+        .recorded_verdict_summary(&verdict))
 }
 
 fn steps(

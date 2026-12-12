@@ -644,8 +644,13 @@ fn record_assessment(
         && role == "repair"
         && ask.supervisor_repair.is_none();
     let claim = assessment.summary.clone();
+    if matches!(role, "review" | "validation")
+        && let Some(text) = assessment.repair_summary.as_deref()
+    {
+        assessment.repair_summary = service.verdict_framing(run, step)?.summary(text);
+    }
     let repair_summary = if needs_work && role == "review" && lens.is_none() {
-        repair_round::select_summary(
+        repair_round::CheckFraming::default().select_summary(
             assessment.repair_summary.as_deref(),
             assessment
                 .findings
@@ -663,7 +668,7 @@ fn record_assessment(
         let note = match (role, &direction) {
             ("repair", _) if !not_caused => Some(AssessmentNote::Repair {
                 claim: &claim,
-                summary: repair_summary.as_deref(),
+                summary: assessment.repair_summary.as_deref(),
             }),
             ("review", _) if needs_work => repair_summary.as_deref().map(AssessmentNote::Review),
             (_, Some(direction)) => Some(AssessmentNote::Direction { round, direction }),

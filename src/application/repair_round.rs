@@ -1,5 +1,9 @@
 //! Owner-facing repair explanations, anchored to the phase event that started the round.
 use super::{
+    check_report::{
+        Report as CheckReport, after_check_headline, is_evidence_line, is_exit_failure_status,
+        is_suite_line,
+    },
     check_timeout::DIAGNOSIS_SCOPE,
     execution::{Run, Step},
     progress::{BLOCKING_JUDGE_HEADER, REPAIR_ROUNDS},
@@ -262,7 +266,9 @@ fn recover_validation_summary(
         .flatten()
         .find_map(|text| retained_validation_verdict(text, attempt, step))
     {
-        return Ok(validation_summary(&verdict, stored));
+        return Ok(
+            CheckFraming::for_verdict(db, attempt, step)?.validation_summary(&verdict, stored)
+        );
     }
     let Some(direction) = super::direction::Direction::for_step(db, step)? else {
         return Ok(stored);
@@ -481,38 +487,199 @@ pub(crate) fn recover_baseline_timeout_rounds(tx: &Transaction<'_>) -> Result<()
 
 /// An unusable model message leaves the explicit log fallback in place.
 pub(crate) fn summary(text: &str) -> Option<String> {
-    let text = without_summary_notices(text);
-    if text.contains("...") || text.contains('…') {
-        return None;
-    }
-    plain_summary(text)
+    CheckFraming::default().summary(text)
 }
 
-fn plain_summary(text: &str) -> Option<String> {
-    if text.len() > 256
+fn plain_summary(text: &str, check: &CheckFraming, allow_ellipsis: bool) -> Option<String> {
+    let mut text = without_summary_notices(text).trim_start();
+    if text.chars().count() > 256
         || text
             .chars()
             .any(|ch| ch.is_control() && !ch.is_whitespace())
     {
         return None;
     }
-    let normalized = text.split_whitespace().collect::<Vec<_>>().join(" ");
-    let text = without_summary_notices(&normalized);
-    let lower = text.to_ascii_lowercase();
-    if lower.starts_with("exit code ")
-        || lower.starts_with("exit status ")
-        || lower.starts_with("test result:")
-        || lower.starts_with("test ")
-            && lower
-                .rsplit_once(" ... ")
-                .is_some_and(|(_, status)| matches!(status, "ok" | "failed" | "ignored"))
-        || lower.starts_with("running ") && lower.ends_with(" tests")
-        || lower.starts_with("suite ") && lower.contains(" · passed")
-        || lower.contains("failed (exit ")
-    {
-        return None;
+    let mut words = Vec::new();
+    while !text.is_empty() {
+        if let Some(rest) = check.after_framing(text) {
+            text = rest.trim_start();
+            continue;
+        }
+        let (before, status, after) = split_at_libtest_status(text).unwrap_or((text, "", ""));
+        // A trailing test status can be the only thing after a complete (possibly wrapped) headline.
+        if !status.is_empty()
+            && check
+                .after_framing(before)
+                .is_some_and(|rest| rest.trim().is_empty())
+        {
+            text = after.trim_start();
+            continue;
+        }
+        let (line, inline_status, rest) = match before.split_once('\n') {
+            Some((line, _)) => (line, "", &text[line.len() + 1..]),
+            None => (before, status, after),
+        };
+        if !allow_ellipsis && (line.contains("...") || line.contains('…')) {
+            return None;
+        }
+        words.extend(line.split_whitespace());
+        // Keep a status quoted mid-sentence with the prose that introduces it.
+        if !line.is_empty() && !ends_with_sentence_punctuation(line.trim_end()) {
+            words.extend(inline_status.split_whitespace());
+        }
+        text = rest.trim_start();
     }
-    (!text.is_empty()).then(|| text.to_owned())
+    let normalized = words.join(" ");
+    let normalized = without_summary_notices(&normalized);
+    (!normalized.is_empty()).then(|| normalized.to_owned())
+}
+
+#[derive(Default)]
+pub(crate) struct CheckFraming {
+    names: Vec<String>,
+    reports: Vec<CheckReport>,
+}
+
+impl CheckFraming {
+    pub(super) fn for_verdict(db: &Connection, attempt: i64, step: i64) -> Result<Self> {
+        let mut query = db.prepare_cached(
+            "SELECT check_name FROM attempt_steps WHERE attempt_id=?1 AND id<?2
+             AND role='check' AND check_name IS NOT NULL
+             UNION SELECT name FROM project_checks WHERE project_id=(SELECT project_id FROM attempts WHERE id=?1)",
+        )?;
+        let names = query
+            .query_map(params![attempt, step], |row| row.get(0))?
+            .collect::<rusqlite::Result<_>>()?;
+        let mut query = db.prepare_cached(
+            "SELECT DISTINCT check_report FROM attempt_steps WHERE attempt_id=?1 AND id<?2
+             AND role='check' AND check_report IS NOT NULL",
+        )?;
+        let reports = query
+            .query_map(params![attempt, step], |row| {
+                CheckReport::decode(row.get(0)?)
+            })?
+            .collect::<rusqlite::Result<_>>()?;
+        Ok(Self { names, reports })
+    }
+
+    pub(crate) fn summary(&self, text: &str) -> Option<String> {
+        plain_summary(text, self, false)
+    }
+
+    fn after_framing<'a>(&self, text: &'a str) -> Option<&'a str> {
+        self.after_headline(text).or_else(|| {
+            let (line, rest) = text.split_once('\n').unwrap_or((text, ""));
+            is_runner_framing(line.trim(), &self.reports).then_some(rest)
+        })
+    }
+
+    fn after_headline<'a>(&self, text: &'a str) -> Option<&'a str> {
+        let (prefix, rest) = text.split_at_checked("Check ".len())?;
+        if !prefix.eq_ignore_ascii_case("Check ") {
+            return None;
+        }
+        // Without a recorded name, only an unambiguous single-token name is framing.
+        self.names
+            .iter()
+            .map(String::as_str)
+            .chain(rest.split_whitespace().next())
+            .find_map(|name| after_check_headline(text, name, &self.reports))
+    }
+}
+
+fn is_runner_framing(text: &str, reports: &[CheckReport]) -> bool {
+    let lower = text.to_ascii_lowercase();
+    let framing = lower.trim_end_matches('.');
+    is_exit_code(framing)
+        || is_libtest_result(framing)
+        || is_running_test_count(framing)
+        || is_suite_line(framing, reports)
+        || is_exit_failure_status(framing)
+        || is_evidence_line(text, reports)
+}
+
+fn is_running_test_count(text: &str) -> bool {
+    let mut words = text.split_whitespace();
+    words.next() == Some("running")
+        && words
+            .next()
+            .is_some_and(|count| count.parse::<u64>().is_ok())
+        && matches!(words.next(), Some("test" | "tests"))
+        && words.next().is_none()
+}
+
+/// Locate the test belonging to a status without taking an earlier mention of "test" as its name.
+fn split_at_libtest_status(text: &str) -> Option<(&str, &str, &str)> {
+    const SEPARATOR: &str = " ... ";
+    text.match_indices(SEPARATOR).find_map(|(at, _)| {
+        let outcome = &text[at + SEPARATOR.len()..];
+        let end = outcome
+            .find(|ch: char| ch == '.' || ch.is_whitespace())
+            .unwrap_or(outcome.len());
+        if !["ok", "failed", "ignored"]
+            .iter()
+            .any(|status| outcome[..end].eq_ignore_ascii_case(status))
+        {
+            return None;
+        }
+        let after = outcome[end..].strip_prefix('.').unwrap_or(&outcome[end..]);
+        if !after.is_empty() && !after.starts_with(char::is_whitespace) {
+            return None;
+        }
+        let line = text[..at].rsplit('\n').next()?;
+        let lower = line.to_ascii_lowercase();
+        let (start, _) = lower
+            .rmatch_indices("test ")
+            .find(|(start, _)| *start == 0 || lower[..*start].ends_with(char::is_whitespace))?;
+        let name = lower[start + "test ".len()..].trim();
+        if name.is_empty()
+            || name.contains("failed (exit ")
+            || name
+                .split_whitespace()
+                .any(|word| word.ends_with(['.', '!', '?', ';']))
+        {
+            return None;
+        }
+        let start = at - line.len() + start;
+        Some((
+            &text[..start],
+            &text[start..text.len() - after.len()],
+            after,
+        ))
+    })
+}
+
+fn is_exit_code(text: &str) -> bool {
+    let mut words = text.split_whitespace();
+    words.next() == Some("exit")
+        && matches!(words.next(), Some("code" | "status"))
+        && words.next().is_some_and(|code| code.parse::<i32>().is_ok())
+        && words.next().is_none()
+}
+
+fn is_libtest_result(text: &str) -> bool {
+    let Some(result) = text.strip_prefix("test result: ") else {
+        return false;
+    };
+    let Some((status, tally)) = result.split_once(". ") else {
+        return matches!(result, "ok" | "failed");
+    };
+    matches!(status, "ok" | "failed")
+        && tally.split("; ").all(|field| {
+            if let Some(seconds) = field
+                .strip_prefix("finished in ")
+                .and_then(|duration| duration.strip_suffix('s'))
+            {
+                return seconds.parse::<f64>().is_ok();
+            }
+            field.split_once(' ').is_some_and(|(count, label)| {
+                count.parse::<u64>().is_ok()
+                    && matches!(
+                        label,
+                        "passed" | "failed" | "ignored" | "measured" | "filtered out"
+                    )
+            })
+        })
 }
 
 /// The first usable sentence of a critical finding.
@@ -529,7 +696,7 @@ pub(crate) fn finding_summary(text: &str) -> Option<String> {
         let sentence = text[..end].trim_end();
         if !sentence.ends_with("...")
             && !sentence.ends_with('…')
-            && let Some(sentence) = plain_summary(sentence)
+            && let Some(sentence) = plain_summary(sentence, &CheckFraming::default(), true)
         {
             return Some(sentence);
         }
@@ -538,33 +705,40 @@ pub(crate) fn finding_summary(text: &str) -> Option<String> {
     None
 }
 
-pub(crate) fn select_summary<'a>(
-    authored: Option<&str>,
-    findings: impl Iterator<Item = &'a str>,
-) -> Option<String> {
-    authored
-        .and_then(summary)
-        .or_else(|| findings_summary(findings))
-}
+impl CheckFraming {
+    pub(crate) fn select_summary<'a>(
+        &self,
+        authored: Option<&str>,
+        findings: impl Iterator<Item = &'a str>,
+    ) -> Option<String> {
+        authored
+            .and_then(|text| self.summary(text))
+            .or_else(|| findings_summary(findings))
+    }
 
-pub(super) fn recorded_verdict_summary(verdict: &Value) -> Option<String> {
-    let assessment = &verdict["assessment"];
-    select_summary(
-        assessment["repair_summary"].as_str(),
-        assessment["findings"]
-            .as_array()
-            .into_iter()
-            .flatten()
-            .filter(|finding| finding["severity"] == "critical")
-            .filter_map(|finding| finding["description"].as_str()),
-    )
-}
+    pub(super) fn recorded_verdict_summary(&self, verdict: &Value) -> Option<String> {
+        let assessment = &verdict["assessment"];
+        self.select_summary(
+            assessment["repair_summary"].as_str(),
+            assessment["findings"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter(|finding| finding["severity"] == "critical")
+                .filter_map(|finding| finding["description"].as_str()),
+        )
+    }
 
-pub(crate) fn validation_summary(verdict: &Value, stored: Option<String>) -> Option<String> {
-    let plan = validation_redirect_plan(verdict);
-    match recorded_verdict_summary(verdict) {
-        Some(explanation) => with_redirect(Some(explanation), plan),
-        None => stored.or_else(|| with_redirect(None, plan)),
+    pub(crate) fn validation_summary(
+        &self,
+        verdict: &Value,
+        stored: Option<String>,
+    ) -> Option<String> {
+        let plan = validation_redirect_plan(verdict);
+        match self.recorded_verdict_summary(verdict) {
+            Some(explanation) => with_redirect(Some(explanation), plan),
+            None => stored.or_else(|| with_redirect(None, plan)),
+        }
     }
 }
 
@@ -818,7 +992,40 @@ const CURRENT_WORKER: &str =
         AND s.id=(SELECT max(id) FROM attempt_steps WHERE attempt_id=s.attempt_id AND role='execution')
         AND p.phase='fix' AND r.closed=0";
 
+fn filter_worker_summary(db: &Connection, step: &Step, text: &str) -> Result<Option<String>> {
+    // Bind the evidence to the check that opened this repair, even after a worker retry.
+    let recorded = db
+        .prepare_cached(&format!(
+            "SELECT r.check_name,c.check_report
+             FROM repair_rounds r JOIN events e ON e.id=r.event_id
+             LEFT JOIN attempt_steps c ON c.id=(
+                 SELECT id FROM attempt_steps
+                 WHERE attempt_id=e.attempt_id AND role='check' AND state='failed'
+                   AND check_name=r.check_name AND workflow_event_id<r.event_id
+                 ORDER BY ordinal DESC LIMIT 1
+             )
+             WHERE r.event_id=({CURRENT_WORKER}) AND r.check_name IS NOT NULL AND r.summary IS NULL"
+        ))?
+        .query_row([step.id], |row| {
+            Ok((row.get::<_, String>(0)?, row.get::<_, Option<String>>(1)?))
+        })
+        .optional()?;
+    let Some((name, report)) = recorded else {
+        return Ok(None);
+    };
+    let report = report.map(CheckReport::decode).transpose()?;
+    let check = CheckFraming {
+        names: vec![name],
+        reports: report.into_iter().collect(),
+    };
+    Ok(check.summary(text))
+}
+
 impl Service {
+    pub(crate) fn verdict_framing(&self, run: &Run, step: &Step) -> Result<CheckFraming> {
+        CheckFraming::for_verdict(self.db.connection(), run.attempt, step.id)
+    }
+
     pub(crate) fn check_repair_in_progress(&self, step: &Step) -> Result<bool> {
         Ok(self.db.connection().query_row(
             &format!("SELECT EXISTS(SELECT 1 FROM repair_rounds WHERE event_id=({CURRENT_WORKER}) AND check_name IS NOT NULL)"),
@@ -832,7 +1039,10 @@ impl Service {
         step: &Step,
         message: &str,
     ) -> Result<()> {
-        let Some(text) = message.strip_prefix("Repair summary: ").and_then(summary) else {
+        let Some(message) = message.strip_prefix("Repair summary: ") else {
+            return Ok(());
+        };
+        let Some(text) = filter_worker_summary(self.db.connection(), step, message)? else {
             return Ok(());
         };
         self.db.connection().execute(
@@ -853,6 +1063,10 @@ pub(super) fn finish_worker(
     claim: &str,
     explanation: Option<&str>,
 ) -> Result<()> {
+    let explanation = match explanation {
+        Some(text) => filter_worker_summary(tx, step, text)?,
+        None => None,
+    };
     tx.execute(
         &format!(
             "UPDATE repair_rounds SET worker_claim=?2,
@@ -867,8 +1081,8 @@ pub(super) fn finish_worker(
 #[cfg(test)]
 mod tests {
     use super::{
-        SUMMARY_LOG_POINTER, finding_summary, findings_summary, is_plan_excerpt,
-        legacy_validation_summary, select_summary, summary, validation_summary,
+        CheckFraming, CheckReport, SUMMARY_LOG_POINTER, finding_summary, findings_summary,
+        is_plan_excerpt, legacy_validation_summary, summary,
     };
     use crate::application::direction::{Call, Direction};
 
@@ -888,7 +1102,9 @@ mod tests {
         ] {
             for text in [placeholder, placeholder.trim_end_matches('.')] {
                 assert_eq!(
-                    select_summary(Some(text), ["The footer is missing."].into_iter()).as_deref(),
+                    CheckFraming::default()
+                        .select_summary(Some(text), ["The footer is missing."].into_iter())
+                        .as_deref(),
                     Some("The footer is missing."),
                     "{text}"
                 );
@@ -989,14 +1205,94 @@ mod tests {
             "findings": [{"severity": "critical", "description": "The footer is missing."}]
         }});
         assert_eq!(
-            validation_summary(&verdict, Some(stored.into())).as_deref(),
+            CheckFraming::default()
+                .validation_summary(&verdict, Some(stored.into()))
+                .as_deref(),
             Some("Redirect: The footer is missing.")
         );
         verdict["assessment"]["repair_summary"] = "Use the existing exporter.".into();
         assert_eq!(
-            validation_summary(&verdict, Some(stored.into())).as_deref(),
+            CheckFraming::default()
+                .validation_summary(&verdict, Some(stored.into()))
+                .as_deref(),
             Some(stored)
         );
+    }
+
+    #[test]
+    fn keeps_concrete_failures_that_mention_exit_codes() {
+        let verify = CheckFraming {
+            names: vec!["verify".into()],
+            reports: Vec::new(),
+        };
+        for text in [
+            "demo::adds failed (exit 101) on empty input. Return zero for an empty list.",
+            "Check build failed (exit 2) because the export drops its final row. Restore it.",
+            "Check for empty input before indexing. The empty-list test failed (exit 101).",
+            "Check the empty-list guard because demo::adds failed (exit 101).",
+            "Check verify failed (exit 101) on empty input. Guard the access.",
+            "Check the empty-input guard. demo::adds failed (exit 101) · 0 passed, 1 failed, 0 ignored",
+            "Exit code 101 came from demo::adds on empty input. Return zero for an empty list.",
+            "Failed (exit 101) on empty input. Return zero.",
+            "The test demo::adds failed (exit 101) on empty input, but test demo::parse ... ok.",
+            "Suite unit · passed. The golden-screen gate rejected the empty Queue. Fix the layout.",
+            "Evidence: transcript records demo::adds failing (exit 101). Return zero for an empty list.",
+        ] {
+            assert_eq!(summary(text).as_deref(), Some(text));
+            assert_eq!(verify.summary(text).as_deref(), Some(text));
+        }
+        let explanation =
+            "demo::adds failed (exit 101) on empty input. Return zero for an empty list.";
+        for framing in [
+            "test result: FAILED. 0 passed",
+            "test demo::adds ... FAILED",
+        ] {
+            assert_eq!(
+                summary(&format!("{framing}\n{explanation}")).as_deref(),
+                Some(explanation)
+            );
+        }
+        assert_eq!(
+            summary(&format!("test demo::adds ... FAILED. {explanation}")).as_deref(),
+            Some(explanation)
+        );
+        let diagnosis = "demo::adds failed (exit 101) on empty input.";
+        let repair = "Return zero.";
+        for text in [
+            format!("{diagnosis} {repair} test demo::parse ... ok"),
+            format!("{diagnosis} test demo::parse ... ok. {repair}"),
+        ] {
+            assert_eq!(summary(&text), Some(format!("{diagnosis} {repair}")));
+        }
+        assert_eq!(
+            summary("test demo::adds ... FAILED. Check the guard…"),
+            None
+        );
+        assert_eq!(summary(&format!("{explanation}\nAlso check…")), None);
+        let headline = "Check verify failed (exit 101)";
+        for instruction in [
+            "Check for empty input before indexing.",
+            "Check for empty input before indexing",
+        ] {
+            let separate_lines = format!("{instruction}\n{headline}");
+            assert_eq!(
+                verify.summary(&separate_lines).as_deref(),
+                Some(instruction)
+            );
+        }
+    }
+
+    #[test]
+    fn counts_summary_length_in_characters() {
+        let prefix = "The export drops rows containing «";
+        let suffix = "». Restore those rows.";
+        let fixed = prefix.chars().count() + suffix.chars().count();
+        for length in [200, 256] {
+            let text = format!("{prefix}{}{suffix}", "界".repeat(length - fixed));
+            assert_eq!(summary(&text).as_deref(), Some(text.as_str()));
+        }
+        let too_long = format!("{prefix}{}{suffix}", "界".repeat(257 - fixed));
+        assert_eq!(summary(&too_long), None);
     }
 
     #[test]
@@ -1021,14 +1317,145 @@ mod tests {
             "Validate failed. Repair summary unavailable. See the log.",
             "Repair summary unavailable",
             "Check full-gate failed (exit 2) · Suite unittests · passed",
+            "Check build failed (exit 2). test demo::parse ... ok",
+            "test demo::parse ... ok. Check build failed (exit 2).",
+            "Check build failed (exit 2) · 13 passed, 0 failed, 0 ignored",
+            "Check build exited 0 but its tests failed · 11 passed, 2 failed, 0 ignored",
             "Suite unittests src/lib.rs · passed",
+            " Suite unit · passed",
+            "Suite unit ·  passed",
+            "Suite unit · parser · passed",
+            "Suite totals · failed. Suite smoke · passed.",
+            "test result: FAILED.",
             "test result: FAILED. 0 passed",
+            "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
             "running 240 tests",
+            "running  240 tests",
             "Exit code 101",
+            "Exit code  101",
+            "Exit status 101.",
+            "Failed (exit 101).",
             "demo::adds failed while…",
             "test demo::adds ... FAILED",
         ] {
             assert_eq!(summary(unusable), None, "{unusable}");
         }
+    }
+
+    #[test]
+    fn keeps_prose_between_suite_statuses() {
+        let report = CheckReport::parse(
+            "verify",
+            false,
+            r#"KTASK_CHECK_RESULT {"name":"totals","status":"failed"}
+KTASK_CHECK_RESULT {"name":"smoke","status":"passed"}
+KTASK_CHECK_RESULT {"name":"parser · passed. fixtures","status":"failed"}"#,
+            "",
+        );
+        let check = CheckFraming {
+            names: vec!["verify".into()],
+            reports: vec![report],
+        };
+        let text = "Suite totals · failed. demo::adds failed (exit 101) on empty input. Return zero. Suite smoke · passed.";
+        assert_eq!(summary(text).as_deref(), Some(text));
+        assert_eq!(check.summary(text).as_deref(), Some(text));
+        for diagnosis in [
+            "Suite totals failed (exit 101) on empty input. Return zero. Suite smoke · passed.",
+            "Suite totals failed (exit 101) on empty input; Suite smoke · passed.",
+        ] {
+            assert_eq!(summary(diagnosis).as_deref(), Some(diagnosis));
+            assert_eq!(check.summary(diagnosis).as_deref(), Some(diagnosis));
+        }
+        assert_eq!(
+            check.summary("Suite parser · passed. fixtures · failed"),
+            None
+        );
+    }
+
+    #[test]
+    fn rejects_headlines_and_references_from_the_recorded_check() {
+        let report = CheckReport::parse(
+            "verify",
+            false,
+            r#"KTASK_CHECK_RESULT {"name":"unit","status":"passed","passed":5,"failed":0,"skipped":0,"evidence":"artifact:unit.txt"}
+KTASK_CHECK_RESULT {"name":"results","status":"passed","passed":0,"failed":0,"skipped":0,"evidence":"artifact:unit results.txt"}"#,
+            "",
+        );
+        let full_gate = CheckFraming {
+            names: vec!["full-gate".into()],
+            reports: vec![report.clone()],
+        };
+        for text in [
+            "Check full-gate failed (exit 2)",
+            "Check full-gate failed (exit 2) · 5 passed, 0 failed, 0 ignored",
+            "Check full-gate failed (exit 2) · Suite unittests · passed",
+            "Check full-gate failed (exit 2) · 5 passed, 0 failed, 0 ignored\nSuite unittests · passed",
+        ] {
+            assert_eq!(full_gate.summary(text), None, "{text}");
+        }
+        let build = CheckFraming {
+            names: vec!["build".into()],
+            ..full_gate
+        };
+        assert_eq!(build.summary("Check build failed (exit 2)"), None);
+        let verify = CheckFraming {
+            names: vec!["verify".into()],
+            reports: vec![report],
+        };
+        for text in [
+            "Check verify failed (exit 1)\nSuite unit · passed\nEvidence: transcript",
+            "Check verify failed (exit 1)\nSuite unit · failed\nEvidence: transcript",
+            "Check verify failed (exit 1)\nSuite unit · passed\nEvidence: artifact:unit.txt",
+            "Check verify failed (exit 1)\nEvidence: artifact:unit results.txt",
+        ] {
+            assert_eq!(verify.summary(text), None, "{text}");
+        }
+        let with_prose = "Evidence: artifact:unit results.txt shows demo::adds failed (exit 101). Guard empty input.";
+        assert_eq!(verify.summary(with_prose).as_deref(), Some(with_prose));
+
+        let multiline = CheckFraming {
+            names: vec!["verify\nproject".into()],
+            ..verify
+        };
+        assert_eq!(
+            multiline.summary("Check verify\nproject failed (exit 1)"),
+            None
+        );
+
+        let report = CheckReport::parse(
+            "verify",
+            false,
+            r#"KTASK_CHECK_RESULT {"name":"unit","status":"failed","passed":0,"failed":1,"skipped":0}"#,
+            "",
+        );
+        let zero_exit = CheckFraming {
+            reports: vec![report],
+            ..verify
+        };
+        assert_eq!(
+            zero_exit.summary(
+                "Check verify exited 0 but its tests failed · 0 passed, 1 failed, 0 ignored",
+            ),
+            None
+        );
+        let wrapped = "Check verify exited 0 but its tests failed · 0 passed, 1 failed,\n0 ignored";
+        assert_eq!(zero_exit.summary(wrapped), None);
+        assert_eq!(
+            zero_exit.summary(&format!("{wrapped}. test demo::parse ... ok")),
+            None
+        );
+        let diagnosis = "demo::adds failed (exit 101) on empty input. Return zero.";
+        assert_eq!(
+            zero_exit
+                .summary(&format!("{wrapped}\n{diagnosis}"))
+                .as_deref(),
+            Some(diagnosis)
+        );
+        assert_eq!(
+            zero_exit.summary(
+                "Check verify exited 0 but its tests failed ·\n0 passed, 1 failed, 0 ignored"
+            ),
+            None
+        );
     }
 }

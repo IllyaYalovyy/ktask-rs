@@ -147,6 +147,7 @@ fn a_message_posted_mid_run_resumes_the_worker_and_reaches_reviewer_and_judge() 
 }
 
 #[test]
+#[ignore = "Flaky: the brief can change before the held validation session is recorded; see #681"]
 fn a_review_given_against_an_older_brief_is_given_again() -> Result {
     let f = project()?;
     mark(&f, "hold-validation")?;

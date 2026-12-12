@@ -408,14 +408,14 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │✓ Setup · passed · <t>                                              │
 │✓ Implement · passed · <t>                                          │
 │✗ Verify · failed · <t> · build · executed                          │
-│  Check build failed (exit 2) · 11 passed, 2 failed, 0 ignored      │
+│  Check build exited 0 but its tests failed · 11 passed, 2 failed,  │
+│0 ignored                                                           │
 │↶ Verify → Repair round 1 · demo::adds and demo::totals fail on     │
 │empty input. I will return zero so totals are correct.              │
 │× Repair · interrupted · <t>                                        │
 │✓ Repair · passed · <t>                                             │
 │✗ Verify · failed · <t> · build · executed                          │
 │  Check build failed (exit 2) · 13 passed, 0 failed, 0 ignored      │
-│↶ Verify → Repair round 2 · The Queue empty-state and footer        │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │
@@ -425,6 +425,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LAST REPAIR IN PATH · 70x22 · keyboard+mouse
  project : ▶ #1 Repair tests, screens and the export
 ╭ Attempt workflow ──────────────────────────────────────────────────╮
+│↶ Verify → Repair round 1 · demo::adds and demo::totals fail on     │
 │empty input. I will return zero so totals are correct.              │
 │× Repair · interrupted · <t>                                        │
 │✓ Repair · passed · <t>                                             │
@@ -438,7 +439,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │✗ Validate · failed · <t>                                           │
 │↶ Validate → Repair round 3 · Two blockers remain: missing last row │
 │and duplicate header. Keep the row and emit one header so exports   │
-│can be imported.                                                    │
 │Wheel / PgUp / PgDn: scroll · Esc: close                            │
 │                                                                    │
 │[Copy] [Close] [Up] [Down]                                          │
@@ -499,7 +499,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Entered Validate            │✓ Setup · passed · <t>                                                      │                              │
 │• Entered Review              │✓ Implement · passed · <t>                                                  │                              │
 │• Entered Verify              │✗ Verify · failed · <t> · build · executed                                  │                              │
-│• Entered Verify              │  Check build failed (exit 2) · 11 passed, 2 failed, 0 ignored              │                              │
+│• Entered Verify              │  Check build exited 0 but its tests failed · 11 passed, 2 failed, 0 ignored│                              │
 │• Existing attempt resumed    │↶ Verify → Repair round 1 · demo::adds and demo::totals fail on empty       │                              │
 │• Supervisor yielded this atte│input. I will return zero so totals are correct.                            │                              │
 │• Paused; useful work and sess│× Repair · interrupted · <t>                                                │                              │
@@ -540,7 +540,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Entered Validate            │✓ Setup · passed · <t>                                                      │                              │
 │• Entered Review              │✓ Implement · passed · <t>                                                  │                              │
 │• Entered Verify              │✗ Verify · failed · <t> · build · executed                                  │                              │
-│• Entered Verify              │  Check build failed (exit 2) · 11 passed, 2 failed, 0 ignored              │                              │
+│• Entered Verify              │  Check build exited 0 but its tests failed · 11 passed, 2 failed, 0 ignored│                              │
 │• Existing attempt resumed    │↶ Verify → Repair round 1 · demo::adds and demo::totals fail on empty       │                              │
 │• Supervisor yielded this atte│input. I will return zero so totals are correct.                            │                              │
 │• Paused; useful work and sess│× Repair · interrupted · <t>                                                │                              │
