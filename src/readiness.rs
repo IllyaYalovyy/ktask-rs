@@ -83,7 +83,11 @@ impl Readiness {
 
     /// A prerequisite is the remediator's to settle during the run; it blocks nothing here.
     fn list_dependency(&mut self, dependency: &Dependency) {
-        let name = format!("{} · {}", dependency.label(), dependency.requirement.stage);
+        let requirement = &dependency.requirement;
+        let name = format!(
+            "{} {} · {}",
+            requirement.kind, requirement.item, requirement.stage
+        );
         self.lines.push(if dependency.state == "satisfied" {
             format!("OK · {name}")
         } else {
@@ -92,9 +96,12 @@ impl Readiness {
                 dependency
                     .observed
                     .as_deref()
-                    .unwrap_or(&dependency.requirement.reproduction)
+                    .unwrap_or(&requirement.reproduction)
             )
         });
+        if let Some(version) = dependency.version_text() {
+            self.lines.push(format!("Version {version}"));
+        }
     }
 
     fn check_execution_state(&mut self, task: &Task) {

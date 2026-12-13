@@ -293,6 +293,20 @@ impl EvidenceAttemptState {
     }
 }
 
+pub(crate) enum ActivityEntry {
+    Message(String),
+    VersionedDependencyRequest {
+        message: String,
+        details_start: usize,
+    },
+}
+
+impl From<String> for ActivityEntry {
+    fn from(message: String) -> Self {
+        Self::Message(message)
+    }
+}
+
 /// What the screens show and where: selection, scroll, dialogs and the task projection the
 /// workspace last produced. The workspace's own data lives in its backend.
 pub struct Screen {
@@ -316,7 +330,7 @@ pub struct Screen {
     pub(crate) wrap_notice: bool,
     pub events: Vec<String>,
     /// Events the Activity panel shows for the current task.
-    pub task_events: Vec<String>,
+    pub(crate) task_events: Vec<ActivityEntry>,
     pub mouse_enabled: bool,
     pub(crate) execution_session: Option<crate::application::session::ExecutionSession>,
     pub(crate) launch_storage_pause: Option<crate::application::retention::LaunchStoragePause>,
@@ -646,7 +660,7 @@ impl Screen {
         self.message(text.clone());
         self.events.insert(0, text.clone());
         self.events.truncate(30);
-        self.task_events.insert(0, text);
+        self.task_events.insert(0, text.into());
         self.task_events.truncate(30);
     }
     pub fn reveal(&mut self, id: usize) {

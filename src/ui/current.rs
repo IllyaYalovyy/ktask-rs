@@ -3,10 +3,10 @@ use super::{
     ACCENT, BAD, MUTED, TEXT, WARN,
     actions::{RunControls, run_controls, shows_readiness},
     content, panel, panel_button,
-    text::{shortened, width, wrapped},
+    text::{clip, shortened, width, wrap_rows, wrapped},
 };
 use crate::{
-    app::{Action, App, Output},
+    app::{Action, ActivityEntry, App, Output},
     application::{explanation::Message, situation::Situation},
     presentation::{Kind, Model, ROLES, Status, Task},
 };
@@ -286,19 +286,34 @@ fn question_rows(app: &App, columns: usize) -> Vec<String> {
     rows
 }
 
-fn activity_lines(messages: &[String], width: usize, height: usize) -> Vec<Line<'static>> {
+fn activity_lines(entries: &[ActivityEntry], width: usize, height: usize) -> Vec<Line<'static>> {
+    // Compact Activity can need three rows for the label and two for the stage and failure.
+    const VERSIONED_REQUEST_ROWS: usize = 5;
+
     let mut lines = Vec::new();
     if width < 3 {
         return lines;
     }
-    for message in messages {
-        if lines.len() >= height {
+    for entry in entries {
+        let remaining = height - lines.len();
+        if remaining == 0 {
             break;
         }
-        let rows = wrapped(message, width - 2);
-        let visible = rows.len().min(2).min(height - lines.len());
+        let (rows, row_limit, has_continuation) = match entry {
+            ActivityEntry::Message(message) => (wrapped(message, width - 2), 2, false),
+            ActivityEntry::VersionedDependencyRequest {
+                message,
+                details_start,
+            } => {
+                let limit = remaining.min(VERSIONED_REQUEST_ROWS);
+                let (rows, continued) = request_rows(message, *details_start, width - 2, limit);
+                (rows, limit, continued)
+            }
+        };
+        let visible = rows.len().min(row_limit).min(remaining);
+        let elided = has_continuation || (visible == row_limit && rows.len() > visible);
         for (index, row) in rows.iter().take(visible).enumerate() {
-            let text = if index == 1 && rows.len() > 2 {
+            let text = if index + 1 == visible && elided {
                 shortened(&format!("{row}…"), width - 2)
             } else {
                 row.clone()
@@ -310,6 +325,32 @@ fn activity_lines(messages: &[String], width: usize, height: usize) -> Vec<Line<
         }
     }
     lines
+}
+
+fn request_rows(
+    message: &str,
+    details_start: usize,
+    columns: usize,
+    height: usize,
+) -> (Vec<String>, bool) {
+    let (label, details) = message.split_at(details_start);
+    let Some((stage, failure)) = details.split_once(": ") else {
+        return (wrapped(message, columns), false);
+    };
+    let mut diagnostic = failure.trim().lines();
+    let first = diagnostic.next().unwrap_or_default();
+    let continued = diagnostic.next().is_some();
+    let summary = format!("{label}{stage}: {first}");
+    let rows = wrap_rows(&summary, columns);
+    if rows.len() > height {
+        let last = &rows[height - 1];
+        let visible_end = last.start + clip(&last.text, columns - 1).chars().count();
+        let stage_end = label.chars().count() + stage.chars().count() + 1;
+        if visible_end <= stage_end {
+            return (wrapped(&summary[details_start..], columns), continued);
+        }
+    }
+    (rows.into_iter().map(|row| row.text).collect(), continued)
 }
 
 fn launch_error(app: &App) -> Option<&str> {

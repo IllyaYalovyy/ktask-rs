@@ -59,7 +59,7 @@ impl DemoWorkspace {
                 "Execution stopped".into(),
                 "Stopped for a decision".into(),
             ];
-            screen.task_events = screen.events.clone();
+            screen.task_events = screen.events.iter().cloned().map(Into::into).collect();
         }
         Self {
             files: mock::files(),
@@ -736,7 +736,7 @@ impl DemoWorkspace {
             screen.history_catalog = Catalog::default();
             screen.reset_current_output();
             screen.events = vec!["Mock workspace reset".into()];
-            screen.task_events = screen.events.clone();
+            screen.task_events = screen.events.iter().cloned().map(Into::into).collect();
             self.last_workspace = screen.current().map(|t| t.id);
         }
         screen.record("Configuration applied · session only");

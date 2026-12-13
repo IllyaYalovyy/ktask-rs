@@ -941,7 +941,7 @@ Append-only command/runner audit and activity feed. Task and attempt are optiona
 | `kind` | TEXT | no | Namespaced event type, e.g. task.override. |
 | `level` | TEXT | no | info, warning, error. |
 | `message` | TEXT | no | Nonblank readable event detail. |
-| `workflow_key` | TEXT | yes | Stable phase for a workflow progress event, source stage for a recheck, or the maintenance command recorded before execution by `cache_maintenance.started`. Orphan settlement records `orphaned` on `attempt.paused` and `attempt.waiting` events. Worktree verification stays pending for the task until `cache_maintenance.checked` records that the worktree is clean. |
+| `workflow_key` | TEXT | yes | Stable phase for a workflow progress event, source stage for a recheck, or the maintenance command recorded before execution by `cache_maintenance.started`. On a versioned `dependency.requested` event, this is the byte offset of the stage and failure in the message. Orphan settlement records `orphaned` on `attempt.paused` and `attempt.waiting` events. Worktree verification stays pending for the task until `cache_maintenance.checked` records that the worktree is clean. |
 
 - PK `(id)`.
 - FK `(attempt_id, task_id)` → `attempts(id, task_id)`.

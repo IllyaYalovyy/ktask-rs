@@ -16,7 +16,7 @@
 │  as git stash "ktask: task…││Remediation: codex/remediation / none │
 │• executable                ││                                      │
 │  missing-runtime-tool:…    ││                                      │
-│• executable                ││                                      │
+│• execution: fixture tool:… ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
 [w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [F8 More]
 
@@ -84,11 +84,11 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │  "ktask: task #1 attempt #1"                   ││Validation: codex/validation / none             │
 │• executable missing-runtime-tool:              ││Remediation: codex/remediation / none           │
 │  missing-runtime-tool. Missing from PATH. The… ││                                                │
-│• executable missing-runtime-tool ≥1.2.3 · The  ││                                                │
-│  fixture requires the tool API in version…     ││                                                │
+│• executable missing-runtime-tool ≥1.2.3        ││                                                │
+│  required for execution: fixture tool: command ││                                                │
+│  not found                                     ││                                                │
 │• Current task attempt recorded                 ││                                                │
 │• Task created                                  ││                                                │
-│                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
 │                                                ││                                                │
@@ -114,10 +114,10 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• executab│The unfinished work is kept as git stash "ktask: task #1 attempt #1".       │          │
 │  missing-│Message                                                                     │          │
 │• executab│▏                                                                           │          │
-│  fixture │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │          │
-│• Current │                                                                            │          │
-│• Task cre│[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
-│          │                                                                            │          │
+│  required│Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │          │
+│  not foun│                                                                            │          │
+│• Current │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
+│• Task cre│                                                                            │          │
 │          ╰────────────────────────────────────────────────────────────────────────────╯          │
 │                                                ││                                                │
 │                                                ││                                                │

@@ -1,6 +1,6 @@
 //! Reads stored projects and prepares their screens, forms and task details.
 use crate::{
-    app::{Action, EvidenceSection, Screen},
+    app::{Action, ActivityEntry, EvidenceSection, Screen},
     application::{self as domain, Service, session::ExecutionSession, usage_report::UsageTotals},
     dialog::{Dialog, DialogKind, Field},
     forms,
@@ -144,7 +144,7 @@ pub(crate) fn show(
     {
         screen
             .task_events
-            .insert(0, format!("Stopped after task #{task} completed"));
+            .insert(0, format!("Stopped after task #{task} completed").into());
     }
     screen.events = data.events.into_iter().map(|event| event.message).collect();
     if screen.current().map(|t| t.id) != previous {
@@ -154,7 +154,7 @@ pub(crate) fn show(
     Ok(stored)
 }
 
-fn activity(task: &model::Task, events: &[domain::Event]) -> Vec<String> {
+fn activity(task: &model::Task, events: &[domain::Event]) -> Vec<ActivityEntry> {
     let attempt = task.attempts.last();
     let id = attempt.and_then(|a| a.id);
     let path = attempt.and_then(|a| a.workflow.as_ref());
@@ -177,7 +177,7 @@ fn activity(task: &model::Task, events: &[domain::Event]) -> Vec<String> {
         })
         .filter_map(|event| {
             let live = event.attempt_id.is_some() && event.attempt_id == id;
-            match event.kind.as_str() {
+            let message = match event.kind.as_str() {
                 "workflow.progress" => {
                     let (label, _) = event
                         .message
@@ -212,7 +212,17 @@ fn activity(task: &model::Task, events: &[domain::Event]) -> Vec<String> {
                 } else {
                     event.message.clone()
                 }),
-            }
+            }?;
+            Some(if event.kind == domain::dependency::REQUESTED_EVENT
+                && let Some(details_start) = domain::dependency::versioned_request_details_start(
+                    &message,
+                    event.workflow_key.as_deref(),
+                )
+            {
+                ActivityEntry::VersionedDependencyRequest { message, details_start }
+            } else {
+                message.into()
+            })
         })
         .collect()
 }

@@ -25,6 +25,18 @@ pub(crate) const INTERRUPTED_RECHECK: &str = "Dependency remediator was interrup
 pub(crate) const PROJECT_SETUP: &str = "Project execution setup";
 pub(crate) const UNVERIFIED_RESUME: &str =
     "Unverified worker dependency request. Resume to verify it against the task";
+pub(crate) const REQUESTED_EVENT: &str = "dependency.requested";
+const REQUEST_DETAILS_SEPARATOR: &str = " required for ";
+
+pub(crate) fn versioned_request_details_start(
+    message: &str,
+    workflow_key: Option<&str>,
+) -> Option<usize> {
+    workflow_key?
+        .parse::<usize>()
+        .ok()
+        .filter(|&start| message.is_char_boundary(start))
+}
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -200,10 +212,17 @@ impl Requirement {
 
     pub(crate) fn version_text(&self) -> Option<String> {
         Some(format!(
-            "{}{} · {}",
-            self.version_bound.symbol(),
-            self.version.as_ref()?,
+            "{} · {}",
+            self.version_constraint()?,
             self.version_reason.as_deref().unwrap_or("no reason given")
+        ))
+    }
+
+    fn version_constraint(&self) -> Option<String> {
+        Some(format!(
+            "{}{}",
+            self.version_bound.symbol(),
+            self.version.as_ref()?
         ))
     }
 
@@ -485,7 +504,20 @@ impl Service {
                  AND EXISTS (SELECT 1 FROM attempts WHERE id=task_requirements.attempt_id AND state='interrupted'))",params![self.project_id,task,attempt,req.kind,req.item,req.version,req.scope,req.stage,req.reproduction,self.actor.kind.as_str(),self.actor.name,now_ms(),observed,req.version_bound.as_str(),req.version_reason])?;
         let id: i64 = tx.query_row("SELECT id FROM task_requirements WHERE task_id=?1 AND kind=?2 AND item=?3 AND coalesce(required_version,'')=coalesce(?4,'') AND scope=?5 AND stage=?6 AND version_bound=?7",params![task,req.kind,req.item,req.version,req.scope,req.stage,req.version_bound.as_str()],|r|r.get(0))?;
         if changed > 0 {
-            tx.execute("INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message) VALUES (?1,?2,?3,?4,'dependency.requested','warning',?5)",params![self.project_id,task,attempt,now_ms(),format!("{} required for {}: {}",req.label(),req.stage,req.reproduction)])?;
+            let label = req.label_with(req.version_constraint());
+            let details_start = req
+                .version
+                .as_ref()
+                .map(|_| (label.len() + REQUEST_DETAILS_SEPARATOR.len()).to_string());
+            let message = format!(
+                "{label}{REQUEST_DETAILS_SEPARATOR}{}: {}",
+                req.stage, req.reproduction
+            );
+            tx.execute(
+                "INSERT INTO events(project_id,task_id,attempt_id,occurred_at_ms,kind,level,message,workflow_key)
+                 VALUES (?1,?2,?3,?4,?5,'warning',?6,?7)",
+                params![self.project_id, task, attempt, now_ms(), REQUESTED_EVENT, message, details_start],
+            )?;
             if attempt.is_some() && recorded_missing_check(&tx, attempt, req)? {
                 let confirmed_at = now_ms();
                 let reason = format!(

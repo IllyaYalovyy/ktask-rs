@@ -428,6 +428,10 @@ fn open_view(t: &mut Terminal, mouse: bool, tab: &str) -> Result {
 fn current_and_queue_show_the_sentence_and_ask_ops_stops_the_task() -> Result {
     terminals(paused, |t, mouse, wide| {
         let screen = t.screen("summary on Current", |s| s.contains("(ops summary)"))?;
+        let (_, activity) = screen.split_once("╭ Activity ").unwrap();
+        for text in ["execution:", "fixture tool:", "command not found"] {
+            assert!(activity.contains(text), "{screen}");
+        }
         support::record("OPS SUMMARY ON CURRENT", mouse, &screen);
         press(t, mouse, "! Full text", "!")?;
         let screen = t.screen("full text", |s| {

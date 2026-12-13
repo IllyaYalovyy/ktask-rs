@@ -12,11 +12,11 @@
 │• Supervisor yielded this   ││Goal: Create result.txt containing ve…│
 │  attempt for resume        ││Proof: result.txt contains verified   │
 │• executable                ││Execution: codex/execution / none     │
-│  missing-runtime-tool…     ││Review: codex/review / none           │
-│• Current task attempt      ││Validation: codex/validation / none   │
-│  recorded                  ││Remediation: codex/remediation / none │
-│• Task created              ││                                      │
-│                            ││                                      │
+│  missing-runtime-tool      ││Review: codex/review / none           │
+│  ≥1.2.3 required for       ││Validation: codex/validation / none   │
+│  execution: fixture tool:  ││Remediation: codex/remediation / none │
+│  command not found         ││                                      │
+│• Current task attempt      ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Resume] [! Full text] [p Pause] [s Stop] [o Log] [e Edit] [F8 More]
 
@@ -39,7 +39,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Close] [Up] [Down]                                          │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│                            ││                                      │
+│• Current task attempt      ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Resume] [! Full text] [p Pause] [s Stop] [o Log] [e Edit] [F8 More]
 
@@ -85,7 +85,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │[Copy] [Ask] [Cancel] [Up] [Down]                                   │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-│                            ││                                      │
+│• Current task attempt      ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
 [r Resume] [! Full text] [p Pause] [s Stop] [o Log] [e Edit] [F8 More]
 
@@ -123,8 +123,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume                        ││Goal: Create result.txt containing verified                         │
-│• executable missing-runtime-tool ≥1.2.3 · The fixture requires the ││Proof: result.txt contains verified                                 │
-│  tool API in version 1.2.3 required for execution: fixture tool:…  ││Execution: codex/execution / none                                   │
+│• executable missing-runtime-tool ≥1.2.3 required for execution:    ││Proof: result.txt contains verified                                 │
+│  fixture tool: command not found                                   ││Execution: codex/execution / none                                   │
 │• Current task attempt recorded                                     ││Review: codex/review / none                                         │
 │• Task created                                                      ││Validation: codex/validation / none                                 │
 │                                                                    ││Remediation: codex/remediation / none                               │
@@ -164,8 +164,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume                        ││Goal: Create result.txt containing verified                         │
-│• executable missing-runtime-tool ≥1.2.3 · The fixture requires the ││Proof: result.txt contains verified                                 │
-│  tool API in version 1.2.3 required for execution: fixture tool:…  ││Execution: codex/execution / none                                   │
+│• executable missing-runtime-tool ≥1.2.3 required for execution:    ││Proof: result.txt contains verified                                 │
+│  fixture tool: command not found                                   ││Execution: codex/execution / none                                   │
 │• Current task attempt recorded                                     ││Review: codex/review / none                                         │
 │• Task created                                                      ││Validation: codex/validation / none                                 │
 │                                                                    ││Remediation: codex/remediation / none                               │
@@ -246,8 +246,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
 ╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
 │• Supervisor yielded this attempt for resume                        ││Goal: Create result.txt containing verified                         │
-│• executable missing-runtime-tool ≥1.2.3 · The fixture requires the ││Proof: result.txt contains verified                                 │
-│  tool API in version 1.2.3 required for execution: fixture tool:…  ││Execution: codex/execution / none                                   │
+│• executable missing-runtime-tool ≥1.2.3 required for execution:    ││Proof: result.txt contains verified                                 │
+│  fixture tool: command not found                                   ││Execution: codex/execution / none                                   │
 │• Current task attempt recorded                                     ││Review: codex/review / none                                         │
 │• Task created                                                      ││Validation: codex/validation / none                                 │
 │                                                                    ││Remediation: codex/remediation / none                               │
@@ -293,8 +293,8 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Supervisor yielded this attempt for resume                        ││Remediation: codex/remediation / none                               │
 │• Dependency diagnosis unavailable (transport):                     ││                                                                    │
 │  missing-runtime-tool: Codex exited 1: remediator transport lost.… ││                                                                    │
-│• executable missing-runtime-tool ≥1.2.3 · The fixture requires the ││                                                                    │
-│  tool API in version 1.2.3 required for execution: fixture tool:…  ││                                                                    │
+│• executable missing-runtime-tool ≥1.2.3 required for execution:    ││                                                                    │
+│  fixture tool: command not found                                   ││                                                                    │
 │• Current task attempt recorded                                     ││                                                                    │
 │• Task created                                                      ││                                                                    │
 │                                                                    ││                                                                    │

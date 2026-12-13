@@ -1009,6 +1009,174 @@ fn current_activity_shows_multiple_readable_events_at_small_and_large_sizes() ->
 }
 
 #[test]
+fn current_activity_shows_the_stage_and_failure_of_a_versioned_request() -> Result {
+    use ktask_rs_mk3::application::dependency::{Requirement, VersionBound};
+
+    let scratch = support::sandbox()?;
+    let root = scratch.path();
+    let mut writer = service(root)?;
+    let task = writer.create(&[definition("Dependency event visibility")], None, true)?[0];
+    let db = Database::open_in(&root.join("state/ktask-dev"))?;
+    let legacy = "executable old-tool ≥2 · Old version reason required for check: missing";
+    db.connection().execute(
+        "INSERT INTO events(project_id,task_id,occurred_at_ms,kind,level,message)
+         SELECT project_id,id,0,'dependency.requested','warning',?2 FROM tasks WHERE id=?1",
+        rusqlite::params![task, legacy],
+    )?;
+    drop(db);
+
+    let reason = concat!(
+        "checks/search.sh pins the fixture search tool because version 14.1.1 is the release ",
+        "that added a JSON output contract. The baseline parser uses the match offsets and ",
+        "checks the schema fields emitted by that release, including the path_field"
+    );
+    assert_eq!(reason.chars().count(), 240);
+    let mut requirement = Requirement {
+        kind: "executable".into(),
+        item: "fixture-rg".into(),
+        version: Some("14.1.1".into()),
+        version_bound: VersionBound::Minimum,
+        version_reason: Some(reason.into()),
+        scope: "task".into(),
+        stage: "baseline".into(),
+        reproduction: "rg: command not found".into(),
+    };
+    let current = target(&mut writer, task)?;
+    writer.declare_requirement(current, &requirement)?;
+
+    let shell_failure = format!("shell missing{}", "\nDiagnostic detail".repeat(9));
+    requirement.item = "/bin/sh".into();
+    requirement.version = None;
+    requirement.version_reason = None;
+    requirement.reproduction.clone_from(&shell_failure);
+    let current = target(&mut writer, task)?;
+    writer.declare_requirement(current, &requirement)?;
+    drop(writer);
+
+    let mut reopened = service(root)?;
+    let stored = reopened.task(task)?.unwrap();
+    let messages: Vec<_> = stored
+        .dependency_history
+        .iter()
+        .map(|event| event.message.as_str())
+        .collect();
+    assert_eq!(
+        messages,
+        [
+            legacy,
+            "executable fixture-rg ≥14.1.1 required for baseline: rg: command not found",
+            &format!("executable /bin/sh required for baseline: {shell_failure}"),
+        ]
+    );
+    let open_activity = |t: &mut Terminal, mouse: bool| -> Result<(String, String)> {
+        t.screen("Current opens", |s| s.contains("╭ Activity "))?;
+        tab(t, mouse, "2 Queue")?;
+        t.screen("Queue opens", on_queue)?;
+        tab(t, mouse, "1 Current")?;
+        let activity = t.screen("Current opens again", |s| s.contains("╭ Activity "))?;
+        let (_, body) = activity.split_once("╭ Activity ").unwrap();
+        let left_column = body
+            .lines()
+            .filter_map(|line| Some(line.strip_prefix('│')?.split_once('│')?.0.trim()))
+            .collect::<Vec<_>>()
+            .join(" ");
+        Ok((activity, left_column))
+    };
+
+    for (cols, rows) in [(70, 22), (100, 30)] {
+        for mouse in [false, true] {
+            let mut t = terminal_at(root, cols, rows)?;
+            let (activity, left_column) = open_activity(&mut t, mouse)?;
+            let shell = left_column
+                .split_once("• executable fixture-rg")
+                .map_or("", |(before, _)| before);
+            assert!(shell.contains("• executable /bin/sh"), "{activity}");
+            assert!(!shell.contains("Diagnostic detail"), "{activity}");
+            assert!(
+                left_column.contains(
+                    "• executable fixture-rg ≥14.1.1 required for baseline: rg: command not found"
+                ),
+                "{activity}"
+            );
+            support::record("Dependency request in Activity", mouse, &activity);
+
+            control(&mut t, mouse, "u Readiness")?;
+            let readiness = t.screen("Readiness opens", |s| s.contains("Execution readiness"))?;
+            assert!(
+                readiness.contains("Version ≥14.1.1 · checks/search.sh"),
+                "{readiness}"
+            );
+            assert!(readiness.contains("path_field"), "{readiness}");
+            support::record("Version reason in Readiness", mouse, &readiness);
+            if mouse {
+                t.click("Close")?;
+            } else {
+                t.send("\x1b")?;
+            }
+            t.screen("Readiness closed", |s| !s.contains("Execution readiness"))?;
+
+            if mouse {
+                t.click_action("Enter Details")?;
+            } else {
+                t.send("\r")?;
+            }
+            let details = t.screen("Task details open", |s| {
+                s.contains("Task details / attempts")
+            })?;
+            assert!(details.contains("Prerequisites"), "{details}");
+            assert!(
+                details.contains("fixture-rg ≥14.1.1 · checks/search.sh"),
+                "{details}"
+            );
+            assert!(details.contains("path_field"), "{details}");
+            support::record("Version reason in task details", mouse, &details);
+            quit(&mut t)?;
+        }
+    }
+
+    requirement.version = Some("1".into());
+    requirement.version_reason = Some("Required by setup".into());
+    requirement.stage = "execution".into();
+    requirement.reproduction = format!("\r\n  \n{shell_failure}");
+    let current = target(&mut reopened, task)?;
+    reopened.declare_requirement(current, &requirement)?;
+    let stored = reopened.task(task)?.unwrap();
+    assert_eq!(
+        stored.dependency_history.last().unwrap().message,
+        format!(
+            "executable /bin/sh ≥1 required for execution: {}",
+            requirement.reproduction
+        )
+    );
+    drop(reopened);
+    for (cols, rows) in [(70, 22), (100, 30)] {
+        for mouse in [false, true] {
+            let mut t = terminal_at(root, cols, rows)?;
+            let (activity, left_column) = open_activity(&mut t, mouse)?;
+            assert!(
+                left_column
+                    .contains("• executable /bin/sh ≥1 required for execution: shell missing…"),
+                "{activity}"
+            );
+            assert!(!left_column.contains("Diagnostic detail"), "{activity}");
+            assert!(
+                left_column.contains(
+                    "• executable fixture-rg ≥14.1.1 required for baseline: rg: command not found"
+                ),
+                "{activity}"
+            );
+            support::record(
+                "Two versioned dependency requests in Activity",
+                mouse,
+                &activity,
+            );
+            quit(&mut t)?;
+        }
+    }
+    Ok(())
+}
+
+#[test]
 fn history_rows_show_attempts_total_time_and_usage_by_keyboard_and_mouse() -> Result {
     let scratch = support::sandbox()?;
     let root = scratch.path();

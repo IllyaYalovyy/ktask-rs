@@ -15,6 +15,8 @@ pub struct Event {
     pub kind: String,
     pub level: String,
     pub message: String,
+    #[serde(skip)]
+    pub(crate) workflow_key: Option<String>,
 }
 
 impl Event {
@@ -33,6 +35,7 @@ impl Event {
             },
             kind,
             level: row.get(5)?,
+            workflow_key: row.get(7)?,
         })
     }
 }
@@ -119,7 +122,7 @@ fn complete_task(db: &Connection, mut task: Task) -> Result<Task> {
 
 fn dependency_history(db: &Connection, task: i64) -> Result<Vec<Event>> {
     let mut stmt = db.prepare_cached(
-        "SELECT id,task_id,attempt_id,occurred_at_ms,kind,level,message FROM events
+        "SELECT id,task_id,attempt_id,occurred_at_ms,kind,level,message,workflow_key FROM events
          WHERE task_id=?1 AND kind IN ('dependency.requested','dependency.confirmed','dependency.owner_action','dependency.remediator_failed',
              'dependency.declined','dependency.dismissed','dependency.repeated') ORDER BY id",
     )?;
@@ -949,7 +952,7 @@ impl Service {
             after >= 0 && (1..=1000).contains(&limit),
             "Invalid event cursor or limit",
         )?;
-        let mut stmt = self.db.connection().prepare("SELECT id, task_id, attempt_id, occurred_at_ms, kind, level, message FROM events WHERE project_id = ?1 AND id > ?2 ORDER BY id LIMIT ?3")?;
+        let mut stmt = self.db.connection().prepare("SELECT id, task_id, attempt_id, occurred_at_ms, kind, level, message, workflow_key FROM events WHERE project_id = ?1 AND id > ?2 ORDER BY id LIMIT ?3")?;
         Ok(stmt
             .query_map(params![self.project_id, after, limit], Event::from_row)?
             .collect::<rusqlite::Result<Vec<_>>>()?)
@@ -1005,7 +1008,7 @@ impl Service {
         }
         let events = {
             let mut stmt = tx.prepare(
-                "SELECT id,task_id,attempt_id,occurred_at_ms,kind,level,message FROM events WHERE project_id = ?1
+                "SELECT id,task_id,attempt_id,occurred_at_ms,kind,level,message,workflow_key FROM events WHERE project_id = ?1
                  AND kind<>'startup.step'
                    AND kind NOT IN ('recovery.preparation_tree','workflow.delivery','workflow.recheck','workflow.publish') ORDER BY id DESC LIMIT 500",
             )?;

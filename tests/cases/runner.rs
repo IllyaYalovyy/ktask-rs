@@ -746,6 +746,16 @@ fn duplicate_live_callback_and_supervisor_crash_ask_once() -> Result {
             "{query}"
         );
     }
+    let (message, offset): (String, Option<String>) = db.connection().query_row(
+        "SELECT message,workflow_key FROM events WHERE kind='dependency.requested'",
+        [],
+        |row| Ok((row.get(0)?, row.get(1)?)),
+    )?;
+    assert_eq!(
+        message,
+        "executable fixture-rg required for baseline: fixture tool: command not found"
+    );
+    assert_eq!(offset, None);
     assert_eq!(db.connection().query_row(
         "SELECT session_id FROM attempt_steps WHERE attempt_id=1 AND role='execution' ORDER BY ordinal DESC LIMIT 1",
         [],
@@ -816,6 +826,14 @@ fn a_dependency_question_is_answered_in_current_and_the_task_runs_again() -> Res
                     && s.contains("[w Reply]")
                     && !s.contains("[v Approve]")
             })?;
+            if cols == 70 {
+                assert!(
+                    question.contains("• execution: fixture tool:"),
+                    "{question}"
+                );
+            } else {
+                assert!(question.contains("required for execution:"), "{question}");
+            }
             support::record("dependency question", mouse, &question);
             press(&mut t, mouse, "w Reply", "w")?;
             let form = t.screen("the reply form shows the question", |s| {
