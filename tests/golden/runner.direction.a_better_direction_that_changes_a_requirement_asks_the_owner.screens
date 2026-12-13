@@ -1,7 +1,7 @@
 @@ DIRECTION QUESTION · 100x30 · keyboard+mouse
  project : ! #1 Export every edge case
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Question for you                                                                                  │
 │‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✓ Review <t> → ✗ Validate <t>         │
 │→ ○ Commit → – Push                                                                               │
@@ -26,6 +26,6 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [D Mark done] [B Stop after] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Report] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

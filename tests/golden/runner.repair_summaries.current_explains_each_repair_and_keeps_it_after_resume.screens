@@ -321,7 +321,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ VALIDATE REPAIR START IN LOG · 70x22 · keyboard+mouse
  project : ▶ #1 Repair tests, screens and the export
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Running · <t> · attempt 1 of 3 · repair round 3 of 10               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify!×3 <t>        │
 │→ ✗ Review <t> → ✗ Validate <t> → ▶ Repair×3 <t> → ○ Commit → – Push│
@@ -338,13 +338,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Repair round 3/10 · Validate final judge requested changes          │
 │repair: codex/execution · new session                               │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ VALIDATE REPAIR START IN LOG · 120x34 · keyboard+mouse
  project : ▶ #1 Repair tests, screens and the export
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Running · <t> · attempt 1 of 3 · repair round 3 of 10                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify!×3 <t> → ✗ Review <t> → ✗ Validate <t> → ▶ Repair×3 <t>         │
 │→ ○ Commit → – Push                                                                                                   │
@@ -373,7 +373,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Repair round 3/10 · Validate final judge requested changes                                                            │
 │repair: codex/execution · new session                                                                                 │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ VALIDATION BLOCKERS · 70x22 · keyboard+mouse

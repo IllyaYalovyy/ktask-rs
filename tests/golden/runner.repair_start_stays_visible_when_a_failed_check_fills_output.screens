@@ -1,7 +1,7 @@
 @@ VERIFY MARKER AT OUTPUT LIMIT · 70x22 · keyboard+mouse
  project : ‖ #1 Keep the repair start at the output limit
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Capacity limit · <t> · attempt 1 of 3 · repair round 1 of 10        │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t>           │
 │→ ‖ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
@@ -18,13 +18,13 @@
 │                                                                    │
 │Repair round 1/10 · Verify check integration-linux-界界界界… failed │
 ╰────────────────────────────────────────────────────────────────────╯
-[+ Raise and resume] [s Stop] [o Results] [D Mark done] [F8 More]
+[+ Raise and resume] [s Stop] [o Report] [D Mark done] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ VERIFY MARKER AT OUTPUT LIMIT · 120x34 · keyboard+mouse
  project : ‖ #1 Keep the repair start at the output limit
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Capacity limit · <t> · attempt 1 of 3 · repair round 1 of 10                                                          │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t> → ‖ Repair <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
 │Verify check                                                                                                          │
@@ -53,6 +53,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │Repair round 1/10 · Verify check integration-linux-界界界界… failed                                                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[+ Raise and resume] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
+[+ Raise and resume] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

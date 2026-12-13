@@ -8494,6 +8494,7 @@ fn main_screen_action_lines_follow_the_selection_and_execution_state() -> Result
             let failed = t.screen("failed Current", |s| {
                 bar(s).starts_with("[r Retry]") && s.contains("│Failed · 7m 20s · attempt 1")
             })?;
+            assert_eq!(bar(&failed).contains("[e Edit]"), cols == 100, "{failed}");
             support::record("CURRENT FAILED", mouse, &failed);
             open_and_close_current_details(&mut t, mouse)?;
 
@@ -8656,7 +8657,7 @@ fn more_actions_popup_keeps_context_and_dispatches_each_input_path() -> Result {
             let expected = if cols == 70 {
                 "Current #2 T Restart c Models e Edit d Discussion u Readiness O Ask ops Project a Add ktask S Stats ? Help q Quit"
             } else {
-                "Current #2 e Edit d Discussion u Readiness O Ask ops ktask S Stats ? Help q Quit"
+                "Current #2 d Discussion u Readiness O Ask ops Project a Add ktask S Stats ? Help q Quit"
             };
             assert_eq!(groups, expected, "{current}");
             support::record("CURRENT MORE ACTIONS", mouse, &current);

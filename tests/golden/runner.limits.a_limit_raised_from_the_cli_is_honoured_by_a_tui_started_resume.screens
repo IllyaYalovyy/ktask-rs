@@ -38,7 +38,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME WITH LOG OPEN · 120x36 · keyboard+mouse
  project : ‖ #1 Resume from the terminal
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Capacity limit · <t> · attempt 1 of 3                                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
 │Why: Limit scratch_bytes · now 4194304 · needed 3002368                                                               │
@@ -69,13 +69,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME WITH LOG SCROLLED · 120x36 · keyboard+mouse
  project : ‖ #1 Resume from the terminal
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Capacity limit · <t> · attempt 1 of 3                                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
 │Why: Limit scratch_bytes · now 4194304 · needed 3002368                                                               │
@@ -106,13 +106,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME WITH LOG FOLLOWING · 120x36 · keyboard+mouse
  project : ‖ #1 Resume from the terminal
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Capacity limit · <t> · attempt 1 of 3                                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push  │
 │Why: Limit scratch_bytes · now 4194304 · needed 3002368                                                               │
@@ -143,7 +143,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                      │
 │                                                                                                                      │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [F8 More]
+[r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME AND RAISE EXPLANATION · 120x36 · keyboard+mouse
@@ -234,7 +234,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME WITH LOG OPEN · 70x22 · keyboard+mouse
  project : ‖ #1 Resume from the terminal
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Capacity limit · <t> · attempt 1 of 3                               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t>           │
 │→ ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
@@ -251,13 +251,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │{"judgment":{"action":"escalate","reason":"The use is not something │
 │a worker repair would change"}}                                     │
 ╰────────────────────────────────────────────────────────────────────╯
-[r Resume] [+ Raise] [p Pause] [s Stop] [o Results] [e Edit] [F8 More]
+[r Resume] [+ Raise] [p Pause] [s Stop] [o Report] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME WITH LOG SCROLLED · 70x22 · keyboard
  project : ‖ #1 Resume from the terminal
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Capacity limit · <t> · attempt 1 of 3                               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t>           │
 │→ ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
@@ -274,13 +274,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Diagnosing resource limit breach: codex/remediation · read-only     │
 │{"judgment":{"action":"escalate","reason":"The use is not something │
 ╰────────────────────────────────────────────────────────────────────╯
-[r Resume] [+ Raise] [p Pause] [s Stop] [o Results] [e Edit] [F8 More]
+[r Resume] [+ Raise] [p Pause] [s Stop] [o Report] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME WITH LOG FOLLOWING · 70x22 · keyboard+mouse
  project : ‖ #1 Resume from the terminal
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Capacity limit · <t> · attempt 1 of 3                               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t>           │
 │→ ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
@@ -297,13 +297,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │{"judgment":{"action":"escalate","reason":"The use is not something │
 │a worker repair would change"}}                                     │
 ╰────────────────────────────────────────────────────────────────────╯
-[r Resume] [+ Raise] [p Pause] [s Stop] [o Results] [e Edit] [F8 More]
+[r Resume] [+ Raise] [p Pause] [s Stop] [o Report] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ STOP FROM CAPACITY LOG · 70x22 · keyboard+mouse
  project : ‖ #1 Resume from the terminal
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Capacity limit · <t> · attempt 1 of 3                               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t>           │
 ╭ Stop #1 Resume from the terminal ──────────────────────────────────╮
@@ -320,7 +320,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 │a worker repair would change"}}                                     │
 ╰────────────────────────────────────────────────────────────────────╯
-[r Resume] [+ Raise] [p Pause] [s Stop] [o Results] [e Edit] [F8 More]
+[r Resume] [+ Raise] [p Pause] [s Stop] [o Report] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME WITH REPORT OPEN · 70x22 · keyboard+mouse
@@ -374,7 +374,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME WITH LOG SCROLLED · 70x22 · mouse
  project : ‖ #1 Resume from the terminal
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Capacity limit · <t> · attempt 1 of 3                               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t>           │
 │→ ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
@@ -391,6 +391,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │touch "$HOME/flooded"; exec sleep infinity; fi; test -f result.txt  │
 │(timeout 3600000 ms)                                                │
 ╰────────────────────────────────────────────────────────────────────╯
-[r Resume] [+ Raise] [p Pause] [s Stop] [o Results] [e Edit] [F8 More]
+[r Resume] [+ Raise] [p Pause] [s Stop] [o Report] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

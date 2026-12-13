@@ -1,7 +1,7 @@
 @@ REMEDIATOR QUESTION · 100x30 · keyboard+mouse
  project : ! #1 Checks keep failing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Question for you                                                                                  │
 │‖ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×11 <t> → ✓ Repair×11 <t> → ○ Review         │
 │→ ○ Validate → ○ Commit → – Push                                                                  │
@@ -26,13 +26,13 @@
 │• Entered Verify                                ││                                                │
 │• Entered Verify                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [D Mark done] [B Stop after] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Report] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REMEDIATOR QUESTION · 70x22 · keyboard+mouse
  project : ! #1 Checks keep failing
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
 │Question for you                                                    │
 │‖ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×11 <t>        │
 │→ ✓ Repair×11 <t> → ○ Review → ○ Validate → ○ Commit → – Push       │
@@ -49,13 +49,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Entered Verify            ││                                      │
 │• Entered Verify            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Report] [Enter Details] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWER REMEDIATOR QUESTION · 100x30 · keyboard+mouse
  project : ! #1 Checks keep failing
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Question for you                                                                                  │
 │‖ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×11 <t> → ✓ Repair×11 <t> → ○ Review         │
 │→ ○ Validate → ○ Commit → – Push                                                                  │
@@ -80,7 +80,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Entered Verify                                ││                                                │
 │• Entered Verify                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [D Mark done] [B Stop after] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Report] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWERED REMEDIATION COMPLETE · 100x30 · keyboard+mouse

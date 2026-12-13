@@ -1,7 +1,7 @@
 @@ verify before summary · 70x22 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3                               │
 │✓ Setup <t> → – Baseline → ○ Implement → ‖ Verify → ○ Review        │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
@@ -18,13 +18,13 @@
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ verify with summary · 70x22 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10        │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ‖ Repair        │
 │→ ○ Review → ○ Validate → ○ Commit → ○ Push                         │
@@ -41,13 +41,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ verify with claim · 70x22 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10        │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ‖ Repair        │
 │→ ○ Review → ○ Validate → ○ Commit → ○ Push                         │
@@ -64,7 +64,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │New output during the repair                                        │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ verify with log closed · 70x22 · keyboard
@@ -93,7 +93,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review before summary · 70x22 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3                               │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ‖ Review <t>    │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
@@ -110,13 +110,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review advice during validation · 70x22 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3                               │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
 │→ ‖ Validate → ○ Commit → ○ Push                                    │
@@ -133,13 +133,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review with summary · 70x22 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10        │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
 │→ ○ Validate → ‖ Repair → ○ Commit → ○ Push                         │
@@ -156,13 +156,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review with claim · 70x22 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10        │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
 │→ ○ Validate → ‖ Repair → ○ Commit → ○ Push                         │
@@ -179,13 +179,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │New output during the repair                                        │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validate before summary · 70x22 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3                               │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ○ Review        │
 │→ ‖ Validate → ○ Commit → ○ Push                                    │
@@ -202,13 +202,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validate with summary · 70x22 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10        │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ○ Review        │
 │→ ○ Validate → ‖ Repair → ○ Commit → ○ Push                         │
@@ -225,13 +225,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validate with claim · 70x22 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10        │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ○ Review        │
 │→ ○ Validate → ‖ Repair → ○ Commit → ○ Push                         │
@@ -248,13 +248,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │New output during the repair                                        │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ verify before summary · 70x22 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3                               │
 │✓ Setup <t> → – Baseline → ○ Implement → ‖ Verify → ○ Review        │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
@@ -271,13 +271,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ verify with summary · 70x22 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10        │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ‖ Repair        │
 │→ ○ Review → ○ Validate → ○ Commit → ○ Push                         │
@@ -294,13 +294,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ verify with claim · 70x22 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10        │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ‖ Repair        │
 │→ ○ Review → ○ Validate → ○ Commit → ○ Push                         │
@@ -317,7 +317,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │New output during the repair                                        │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ verify with log closed · 70x22 · mouse
@@ -346,7 +346,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review before summary · 70x22 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3                               │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ‖ Review <t>    │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
@@ -363,13 +363,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review advice during validation · 70x22 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3                               │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
 │→ ‖ Validate → ○ Commit → ○ Push                                    │
@@ -386,13 +386,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review with summary · 70x22 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10        │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
 │→ ○ Validate → ‖ Repair → ○ Commit → ○ Push                         │
@@ -409,13 +409,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review with claim · 70x22 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10        │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
 │→ ○ Validate → ‖ Repair → ○ Commit → ○ Push                         │
@@ -432,13 +432,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │New output during the repair                                        │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validate before summary · 70x22 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3                               │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ○ Review        │
 │→ ‖ Validate → ○ Commit → ○ Push                                    │
@@ -455,13 +455,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validate with summary · 70x22 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10        │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ○ Review        │
 │→ ○ Validate → ‖ Repair → ○ Commit → ○ Push                         │
@@ -478,13 +478,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validate with claim · 70x22 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10        │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ○ Review        │
 │→ ○ Validate → ‖ Repair → ○ Commit → ○ Push                         │
@@ -501,13 +501,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │New output during the repair                                        │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ verify before summary · 140x40 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3                                                                                                     │
 │✓ Setup <t> → – Baseline → ○ Implement → ‖ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                                             │
 │Why: The runner exited before the attempt finished                                                                                        │
@@ -542,13 +542,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ verify with summary · 140x40 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10                                                                              │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ‖ Repair → ○ Review → ○ Validate → ○ Commit → ○ Push                                  │
 │The export drops its final row. Keep the final row and emit one header. The export must still contain the footer and the correct totals   │
@@ -583,13 +583,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ verify with claim · 140x40 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10                                                                              │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ‖ Repair → ○ Review → ○ Validate → ○ Commit → ○ Push                                  │
 │The export drops its final row. Keep the final row and emit one header. The export must still contain the footer and the correct totals   │
@@ -624,7 +624,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ verify with log closed · 140x40 · keyboard
@@ -671,7 +671,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review before summary · 140x40 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3                                                                                                     │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ‖ Review <t> → ○ Validate → ○ Commit → ○ Push                                         │
 │Why: The runner exited before the attempt finished                                                                                        │
@@ -706,13 +706,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review advice during validation · 140x40 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3                                                                                                     │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ‖ Validate → ○ Commit → ○ Push                                         │
 │Review · awaiting validation · The export drops its footer. Restore the footer before writing the file.                                   │
@@ -747,13 +747,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review with summary · 140x40 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10                                                                              │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ○ Validate → ‖ Repair → ○ Commit → ○ Push                              │
 │The export drops its final row. Keep the final row and emit one header. The export must still contain the footer and the correct totals   │
@@ -788,13 +788,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review with claim · 140x40 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10                                                                              │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ○ Validate → ‖ Repair → ○ Commit → ○ Push                              │
 │The export drops its final row. Keep the final row and emit one header. The export must still contain the footer and the correct totals   │
@@ -829,13 +829,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validate before summary · 140x40 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3                                                                                                     │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ○ Review → ‖ Validate → ○ Commit → ○ Push                                             │
 │Why: The runner exited before the attempt finished                                                                                        │
@@ -870,13 +870,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validate with summary · 140x40 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10                                                                              │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ‖ Repair → ○ Commit → ○ Push                                  │
 │The export drops its final row. Keep the final row and emit one header. The export must still contain the footer and the correct totals   │
@@ -911,13 +911,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validate with claim · 140x40 · keyboard
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10                                                                              │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ‖ Repair → ○ Commit → ○ Push                                  │
 │The export drops its final row. Keep the final row and emit one header. The export must still contain the footer and the correct totals   │
@@ -952,13 +952,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ verify before summary · 140x40 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3                                                                                                     │
 │✓ Setup <t> → – Baseline → ○ Implement → ‖ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push                                             │
 │Why: The runner exited before the attempt finished                                                                                        │
@@ -993,13 +993,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ verify with summary · 140x40 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10                                                                              │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ‖ Repair → ○ Review → ○ Validate → ○ Commit → ○ Push                                  │
 │The export drops its final row. Keep the final row and emit one header. The export must still contain the footer and the correct totals   │
@@ -1034,13 +1034,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ verify with claim · 140x40 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10                                                                              │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ‖ Repair → ○ Review → ○ Validate → ○ Commit → ○ Push                                  │
 │The export drops its final row. Keep the final row and emit one header. The export must still contain the footer and the correct totals   │
@@ -1075,7 +1075,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ verify with log closed · 140x40 · mouse
@@ -1122,7 +1122,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review before summary · 140x40 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3                                                                                                     │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ‖ Review <t> → ○ Validate → ○ Commit → ○ Push                                         │
 │Why: The runner exited before the attempt finished                                                                                        │
@@ -1157,13 +1157,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review advice during validation · 140x40 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3                                                                                                     │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ‖ Validate → ○ Commit → ○ Push                                         │
 │Review · awaiting validation · The export drops its footer. Restore the footer before writing the file.                                   │
@@ -1198,13 +1198,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review with summary · 140x40 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10                                                                              │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ○ Validate → ‖ Repair → ○ Commit → ○ Push                              │
 │The export drops its final row. Keep the final row and emit one header. The export must still contain the footer and the correct totals   │
@@ -1239,13 +1239,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ review with claim · 140x40 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10                                                                              │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ○ Validate → ‖ Repair → ○ Commit → ○ Push                              │
 │The export drops its final row. Keep the final row and emit one header. The export must still contain the footer and the correct totals   │
@@ -1280,13 +1280,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validate before summary · 140x40 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3                                                                                                     │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ○ Review → ‖ Validate → ○ Commit → ○ Push                                             │
 │Why: The runner exited before the attempt finished                                                                                        │
@@ -1321,13 +1321,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validate with summary · 140x40 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10                                                                              │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ‖ Repair → ○ Commit → ○ Push                                  │
 │The export drops its final row. Keep the final row and emit one header. The export must still contain the footer and the correct totals   │
@@ -1362,13 +1362,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ validate with claim · 140x40 · mouse
  project : ‖ #1 Read the repair log
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Runner stopped · <t> · attempt 1 of 3 · repair round 1 of 10                                                                              │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ‖ Repair → ○ Commit → ○ Push                                  │
 │The export drops its final row. Keep the final row and emit one header. The export must still contain the footer and the correct totals   │
@@ -1403,6 +1403,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

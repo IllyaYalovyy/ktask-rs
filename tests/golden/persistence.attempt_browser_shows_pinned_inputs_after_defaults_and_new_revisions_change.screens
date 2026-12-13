@@ -1,7 +1,7 @@
 @@ HISTORICAL INPUTS PAGE 0 · 110x38 · keyboard
  project : ! #1 New ready intent
  1 Current  2 Qu╭ Task details / attempts ───────────────────────────────────────────────────╮fig  0 Projects
-╭ Workflow ─────│Attempt 1 / 1 · #1 · revision 1 · failed                                    │th]─[o Results]╮
+╭ Workflow ─────│Attempt 1 / 1 · #1 · revision 1 · failed                                    │ath]─[o Report]╮
 │Draft          │Outcome: Historical failed outcome                                          │               │
 │‖ Setup <t> → ○│Output page 1 / 1 · chunk 1 / 1 · 0 records · newest first · snapshot #0    │Push           │
 │Why: Pending re│No output records on this page.                                             │               │
@@ -34,13 +34,13 @@
 │               │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │               │
 │               │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │               │
 ╰───────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │───────────────╯
-[v Approve] [n R│[Refresh] [Up] [Down] [Close] [Copy]                                        │ion] [F8 More]
+[v Approve] [n R│[Refresh] [Up] [Down] [Close] [Copy]                                        │on] [F8 More]
                 ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORICAL INPUTS PAGE 1 · 110x38 · keyboard
  project : ! #1 New ready intent
  1 Current  2 Qu╭ Task details / attempts ───────────────────────────────────────────────────╮fig  0 Projects
-╭ Workflow ─────│Approval: ready · ai: Evidence AI · Category: code (built-in, checks apply) │th]─[o Results]╮
+╭ Workflow ─────│Approval: ready · ai: Evidence AI · Category: code (built-in, checks apply) │ath]─[o Report]╮
 │Draft          │· Review lenses: architecture                                               │               │
 │‖ Setup <t> → ○│Goal: Original pinned goal                                                  │Push           │
 │Why: Pending re│Acceptance: 1: Original pinned criterion                                    │               │
@@ -73,13 +73,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │               │
 │               │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │               │
 ╰───────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │───────────────╯
-[v Approve] [n R│[Refresh] [Up] [Down] [Close] [Copy]                                        │ion] [F8 More]
+[v Approve] [n R│[Refresh] [Up] [Down] [Close] [Copy]                                        │on] [F8 More]
                 ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORICAL INPUTS PAGE 2 · 110x38 · keyboard
  project : ! #1 New ready intent
  1 Current  2 Qu╭ Task details / attempts ───────────────────────────────────────────────────╮fig  0 Projects
-╭ Workflow ─────│unknown · output unknown · ? new tokens                                     │th]─[o Results]╮
+╭ Workflow ─────│unknown · output unknown · ? new tokens                                     │ath]─[o Report]╮
 │Draft          │execution: codex/old-role-0 / high · 1 calls · uncached unknown · cache     │               │
 │‖ Setup <t> → ○│read unknown · cache write unknown · output unknown · ? new tokens ·        │Push           │
 │Why: Pending re│provider time <t>                                                           │               │
@@ -112,6 +112,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │               │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │               │
 │               │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │               │
 ╰───────────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │───────────────╯
-[v Approve] [n R│[Refresh] [Up] [Down] [Close] [Copy]                                        │ion] [F8 More]
+[v Approve] [n R│[Refresh] [Up] [Down] [Close] [Copy]                                        │on] [F8 More]
                 ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

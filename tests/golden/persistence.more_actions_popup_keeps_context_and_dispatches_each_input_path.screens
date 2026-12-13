@@ -1,7 +1,7 @@
 @@ CURRENT MORE ACTIONS · 70x22 · keyboard+mouse
  project : ✗ #2 Failed current
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
 │Failed · <t> · attempt 1 of 3                                       │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify →╭ More actions ──╮
 │→ ✗ Validate <t> → ○ Commit → ○ Push               │ Current #2     │
@@ -18,7 +18,7 @@
 │                            ││                     │  ?  Help       │
 │                            ││                     │  q  Quit       │
 ╰────────────────────────────╯╰─────────────────────╰────────────────╯
-[r Retry] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE MORE ACTIONS · 70x22 · keyboard+mouse
@@ -185,7 +185,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT MORE ACTIONS · 100x30 · keyboard+mouse
  project : ✗ #2 Failed current
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Failed · <t> · attempt 1 of 3                                                                     │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit      │
 │→ ○ Push                                                                                          │
@@ -198,19 +198,19 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││Review: claude/opus / high                      │
 │                                                ││Validation: claude/sonnet / high                │
 │                                                ││Remediation: claude/fable / high                │
-│                                                ││                                                │
 │                                                ││                               ╭ More actions ──╮
 │                                                ││                               │ Current #2     │
-│                                                ││                               │› e  Edit       │
-│                                                ││                               │  d  Discussion │
+│                                                ││                               │› d  Discussion │
 │                                                ││                               │  u  Readiness  │
 │                                                ││                               │  O  Ask ops    │
+│                                                ││                               │ Project        │
+│                                                ││                               │  a  Add        │
 │                                                ││                               │ ktask          │
 │                                                ││                               │  S  Stats      │
 │                                                ││                               │  ?  Help       │
 │                                                ││                               │  q  Quit       │
 ╰────────────────────────────────────────────────╯╰───────────────────────────────╰────────────────╯
-[r Retry] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [c Models] [a Add] [F8 More]
+[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE MORE ACTIONS · 100x30 · keyboard+mouse

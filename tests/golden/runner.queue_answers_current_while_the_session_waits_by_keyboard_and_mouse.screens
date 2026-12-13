@@ -1,7 +1,7 @@
 @@ CURRENT WAITING FOR ANSWER · 100x30 · keyboard+mouse
  project : ! #1 Question while queue waits
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Question for you                                                                                  │
 │‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
 │→ ○ Commit → – Push                                                                               │
@@ -26,13 +26,13 @@
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [D Mark done] [B Stop after] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Report] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT QUESTION DETAILS · 100x30 · keyboard+mouse
  project : ! #1 Question while queue waits
  1 Current ╭ Task details / attempts ───────────────────────────────────────────────────╮0 Projects
-╭ Workflow │Attempt 1 / 1 · #1 · revision 1 · interrupted                               │o Results]╮
+╭ Workflow │Attempt 1 / 1 · #1 · revision 1 · interrupted                               │[o Report]╮
 │Question f│Outcome: Asked the owner: Which content?                                    │          │
 │‖ Setup  0│Output page 1 / 1 · chunk 1 / 1 · 9 records · newest first · snapshot #9    │date      │
 │→ ○ Commit│                                                                            │          │
@@ -57,7 +57,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │          │[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t  │          │
 │          │[Summary] [Reviews] [Failures] [Results] [Output] [Transcripts]             │          │
 ╰──────────│[Prev attempt] [Next attempt] [Older] [Newer] [Chunk -] [Chunk +] [Find]    │──────────╯
-[w Reply] [│[Refresh] [Up] [Down] [Close] [Copy]                                        │F8 More]
+[w Reply] [│[Refresh] [Up] [Down] [Close] [Copy]                                        │8 More]
            ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE WAITING FOR ANSWER · 100x30 · keyboard+mouse
@@ -125,7 +125,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT WAITING FOR ANSWER · 70x22 · keyboard+mouse
  project : ! #1 Question while queue waits
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
 │Question for you                                                    │
 │‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ○ Verify│
 │→ ○ Review → ○ Validate → ○ Commit → – Push                         │
@@ -142,7 +142,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                            ││                                      │
 │                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Report] [Enter Details] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT QUESTION DETAILS · 70x22 · keyboard+mouse

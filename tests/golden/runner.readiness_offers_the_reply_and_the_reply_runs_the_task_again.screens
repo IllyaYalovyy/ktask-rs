@@ -1,7 +1,7 @@
 @@ READINESS QUESTION OPEN · 120x36 · keyboard+mouse
  project : ! #1 Reply from Readiness
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Question for you    ╭ Execution readiness ───────────────────────────────────────────────────────╮                    │
 │‖ Setup <t> → – Base│Question for you · reply to continue                                        │ommit → – Push      │
 │#1 asks you: Which c│                                                                            │                    │
@@ -32,6 +32,6 @@
 │                    │                                                                            │                    │
 │                    │                                                                            │                    │
 ╰────────────────────╰────────────────────────────────────────────────────────────────────────────╯────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Report] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

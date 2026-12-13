@@ -1,7 +1,7 @@
 @@ REOPENED AFTER CONTROL action=stop issuer=cli · 110x30 · keyboard
  project : ○ #1 Durable control
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Ready                                                                                                       │
 │✓ Setup <t> → – Baseline → × Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -26,7 +26,7 @@
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-[r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
+[r Run] [o Report] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONTROL REQUEST BEFORE TUI EXIT action=stop issuer=keyboard · 140x40 · keyboard
@@ -73,7 +73,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED AFTER CONTROL action=stop issuer=keyboard · 110x30 · keyboard
  project : ○ #1 Durable control
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Ready                                                                                                       │
 │✓ Setup <t> → – Baseline → × Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -98,7 +98,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-[r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
+[r Run] [o Report] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CONTROL REQUEST BEFORE TUI EXIT action=stop issuer=mouse · 140x40 · mouse
@@ -145,7 +145,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED AFTER CONTROL action=stop issuer=mouse · 110x30 · mouse
  project : ○ #1 Durable control
  1 Current  2 Queue  3 History                                                           9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Ready                                                                                                       │
 │✓ Setup <t> → – Baseline → × Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push           │
 ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -170,7 +170,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                     ││                                                     │
 │                                                     ││                                                     │
 ╰─────────────────────────────────────────────────────╯╰─────────────────────────────────────────────────────╯
-[r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [F8 More]
+[r Run] [o Report] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ REOPENED AFTER CONTROL action=done issuer=cli · 110x30 · keyboard

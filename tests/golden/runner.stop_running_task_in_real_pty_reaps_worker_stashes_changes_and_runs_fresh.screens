@@ -83,7 +83,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING STOP PENDING · 140x40 · keyboard
  project : ○ #1 Running stop
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Ready                                                                                                                                     │
 │✓ Setup <t> → – Baseline → × Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -118,13 +118,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [F8 More]
+[r Run] [o Report] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [a Add] [F8 More]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RUNNING STOP PENDING · 140x40 · mouse
  project : ○ #1 Running stop
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Ready                                                                                                                                     │
 │✓ Setup <t> → – Baseline → × Implement <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                         │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
@@ -159,6 +159,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                    ││                                                                    │
 │                                                                    ││                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [F8 More]
+[r Run] [o Report] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [a Add] [F8 More]
 #1 stopped · back to Pending · changes stashed as "ktask: task #1 attempt #1" (git stash list)
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

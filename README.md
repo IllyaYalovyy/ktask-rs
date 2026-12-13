@@ -89,7 +89,8 @@ Choose a command with its displayed shortcut, the arrows and Enter, or a click. 
 calls for, and the action bar lists that action first. An open question shows as one sentence,
 with Reply first. The workflow shows the current stage, who acts next, and what sent work back for
 repair. Press `g` or click **Path** in Current Task or History for stage timings, earlier attempts,
-and the source of any reused checks. Press `o` to open the log or report and switch between them.
+and the source of any reused checks. Press `o` or click **o Log** or **o Report** to open the
+corresponding pane and switch between Log and Report.
 Press Enter for task details, including models and token usage. Activity shows events for the
 current task and `l` opens all events.
 

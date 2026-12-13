@@ -208,7 +208,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT FAILED · 70x22 · keyboard+mouse
  project : ✗ #1 Active first
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
 │Failed · <t> · attempt 1 of 3                                       │
 │✗ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review        │
 │→ ○ Validate → ○ Commit → ○ Push                                    │
@@ -225,7 +225,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                            ││                                      │
 │                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[r Retry] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY ACTIONS · 70x22 · keyboard+mouse
@@ -571,7 +571,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ CURRENT FAILED · 100x30 · keyboard+mouse
  project : ✗ #1 Active first
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Failed · <t> · attempt 1 of 3                                                                     │
 │✗ Setup   ? → ○ Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → ○ Push     │
 │Why: Check failed for fixture                                                                     │
@@ -596,7 +596,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Retry] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [c Models] [a Add] [F8 More]
+[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ HISTORY ACTIONS · 100x30 · keyboard+mouse

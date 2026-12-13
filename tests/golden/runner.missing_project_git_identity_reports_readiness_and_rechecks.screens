@@ -40,7 +40,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESOLVED IDENTITY SCREEN · 160x38 · keyboard
  project : ! #1 Needs a commit identity
  1 Current  2 Queue  3 History                                                                                                             9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Question for you                        ╭ Execution readiness ───────────────────────────────────────────────────────╮                                        │
 │‖ Setup <t> → – Baseline → ○ Implement →│Question for you · reply to continue                                        │                                        │
 │#1 asks you: Run git config user.name NA│                                                                            │                                        │
@@ -73,6 +73,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                        │                                                                            │                                        │
 │                                        ╰────────────────────────────────────────────────────────────────────────────╯                                        │
 ╰──────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Report] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [d Discussion] [u Readiness] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

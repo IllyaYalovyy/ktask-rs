@@ -335,7 +335,7 @@ fn a_limit_raised_from_the_cli_is_honoured_by_a_tui_started_resume() -> Result {
             let bar = scrolled.lines().rev().nth(2).unwrap();
             assert!(
                 bar.starts_with(&format!("[r Resume] [{raise_button}] [p Pause]"))
-                    && bar.contains("[o Results]"),
+                    && bar.contains("[o Report]"),
                 "{scrolled}"
             );
             support::record("RESUME WITH LOG SCROLLED", mouse, &scrolled);
@@ -356,7 +356,7 @@ fn a_limit_raised_from_the_cli_is_honoured_by_a_tui_started_resume() -> Result {
                     .nth(2)
                     .unwrap()
                     .starts_with(&format!(
-                        "[r Resume] [{raise_button}] [p Pause] [s Stop] [o Results]"
+                        "[r Resume] [{raise_button}] [p Pause] [s Stop] [o Report]"
                     )),
                 "{following}"
             );
@@ -384,9 +384,10 @@ fn a_limit_raised_from_the_cli_is_honoured_by_a_tui_started_resume() -> Result {
                 t.screen("Compact raise closes", |s| {
                     !s.contains("╭ Raise and resume")
                 })?;
-                press(&mut t, mouse, "o Results", "o")?;
-                let report =
-                    t.screen("minimum size with report open", |s| s.contains("╭ Report"))?;
+            }
+            press(&mut t, mouse, "o Report", "o")?;
+            let report = t.screen("capacity report opens", |s| s.contains("╭ Report "))?;
+            if cols == 80 {
                 assert!(
                     report
                         .lines()
@@ -398,6 +399,8 @@ fn a_limit_raised_from_the_cli_is_honoured_by_a_tui_started_resume() -> Result {
                 );
                 support::record("RESUME WITH REPORT OPEN", mouse, &report);
             }
+            press(&mut t, mouse, "o Log", "o")?;
+            t.screen("capacity log reopens", |s| s.contains("╭ Log · following"))?;
             press(&mut t, mouse, "Esc Close", "\x1b")?;
             let closed = t.screen("capacity log closes", |s| {
                 !s.contains("╭ Log ·") && !s.contains("╭ Report") && s.contains("[o Log]")

@@ -24,7 +24,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TWO BLOCKING LENSES WITH LOG OPEN · 70x22 · keyboard+mouse
  project : ▶ #1 Present both lens blockers
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Running · <t> · attempt 1 of 3                                      │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t>           │
 │→ ✗ Review <t> → ▶ Validate <t> → ○ Commit → – Push                 │
@@ -41,7 +41,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Review criterion verdict #1 · claimed pass: Export fixture          │
 │validation: codex/validation · new session                          │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TWO BLOCKING LENSES · 140x40 · keyboard+mouse
@@ -88,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TWO BLOCKING LENSES WITH LOG OPEN · 140x40 · keyboard+mouse
  project : ▶ #1 Present both lens blockers
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Running · <t> · attempt 1 of 3                                                                                                            │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✗ Review <t> → ▶ Validate <t> → ○ Commit → – Push                             │
 │Review found 2 blockers · awaiting validation                                                                                             │
@@ -123,7 +123,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BLOCKING LENSES WITH ONE SUMMARY MISSING · 70x22 · keyboard+mouse
@@ -152,7 +152,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BLOCKING LENSES WITH ONE SUMMARY MISSING WITH LOG OPEN · 70x22 · keyboard+mouse
  project : ▶ #1 Present both lens blockers
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Running · <t> · attempt 1 of 3                                      │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t>           │
 │→ ✗ Review <t> → ▶ Validate <t> → ○ Commit → – Push                 │
@@ -169,7 +169,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Execution started; results require checks, review and validation    │
 │validation: codex/validation · new session                          │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BLOCKING LENSES WITH ONE SUMMARY MISSING · 140x40 · keyboard+mouse
@@ -216,7 +216,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ BLOCKING LENSES WITH ONE SUMMARY MISSING WITH LOG OPEN · 140x40 · keyboard+mouse
  project : ▶ #1 Present both lens blockers
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Running · <t> · attempt 1 of 3                                                                                                            │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Verify <t> → ✗ Review <t> → ▶ Validate <t> → ○ Commit → – Push                             │
 │Review found 2 blockers · awaiting validation                                                                                             │
@@ -251,6 +251,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                                                                                                          │
 │                                                                                                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [S Stats] [l Events] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

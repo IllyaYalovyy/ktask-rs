@@ -549,7 +549,7 @@ fn output_label(app: &App) -> &'static str {
     match next_output(app) {
         Output::Hidden => "o Close output",
         Output::Log => "o Log",
-        Output::Report => "o Results",
+        Output::Report => "o Report",
     }
 }
 

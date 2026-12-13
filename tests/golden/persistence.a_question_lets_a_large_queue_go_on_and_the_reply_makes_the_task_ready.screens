@@ -88,7 +88,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUESTION ANSWERED · 100x28 · keyboard+mouse
  project : ○ #111 Dependency fixture 111
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Ready                                                                                             │
 │✓ Setup <t> → – Baseline → ○ Implement → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate          │
 │→ ○ Commit → – Push                                                                               │
@@ -111,6 +111,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │• Task created                                  ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Run] [o Results] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
+[r Run] [o Report] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)

@@ -1,7 +1,7 @@
 @@ LARGE USAGE CURRENT · 70x22 · keyboard+mouse
  project : ✗ #1 Failed current
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────────────────[g Path]─[o Report]╮
 │Failed · <t> · attempt 1 of 3                                       │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t>    │
 │→ ✗ Validate <t> → ○ Commit → ○ Push                                │
@@ -18,7 +18,7 @@
 │                            ││                                      │
 │                            ││                                      │
 ╰────────────────────────────╯╰──────────────────────────────────────╯
-[r Retry] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS FIRST · 70x22 · keyboard+mouse
@@ -254,7 +254,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE CURRENT · 100x45 · keyboard+mouse
  project : ✗ #1 Failed current
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Failed · <t> · attempt 1 of 3                                                                     │
 │✓ Setup <t> → – Baseline → ○ Implement → ○ Verify → ✗ Review <t> → ✗ Validate <t> → ○ Commit      │
 │→ ○ Push                                                                                          │
@@ -294,13 +294,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                ││                                                │
 │                                                ││                                                │
 ╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Retry] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [c Models] [a Add] [F8 More]
+[r Retry] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [c Models] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS FIRST · 100x45 · keyboard+mouse
  project : ✗ #1 Failed current
  1 Current ╭ Task details / attempts ───────────────────────────────────────────────────╮0 Projects
-╭ Workflow │Attempt 1 / 1 · #1 · revision 1 · failed                                    │o Results]╮
+╭ Workflow │Attempt 1 / 1 · #1 · revision 1 · failed                                    │[o Report]╮
 │Failed · <t>│Outcome: Failed check with review finding                                   │          │
 │✓ Setup  0│Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │mmit      │
 │→ ○ Push  │                                                                            │          │
@@ -346,7 +346,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 246,913,578,024 · 100x45 · keyboard+mouse
  project : ✗ #1 Failed current
  1 Current ╭ Task details / attempts ───────────────────────────────────────────────────╮0 Projects
-╭ Workflow │Attempt 1 / 1 · #1 · revision 1 · failed                                    │o Results]╮
+╭ Workflow │Attempt 1 / 1 · #1 · revision 1 · failed                                    │[o Report]╮
 │Failed · <t>│Outcome: Failed check with review finding                                   │          │
 │✓ Setup  0│Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │mmit      │
 │→ ○ Push  │                                                                            │          │
@@ -392,7 +392,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 197,530,864,218 · 100x45 · keyboard+mouse
  project : ✗ #1 Failed current
  1 Current ╭ Task details / attempts ───────────────────────────────────────────────────╮0 Projects
-╭ Workflow │Attempt 1 / 1 · #1 · revision 1 · failed                                    │o Results]╮
+╭ Workflow │Attempt 1 / 1 · #1 · revision 1 · failed                                    │[o Report]╮
 │Failed · <t>│Outcome: Failed check with review finding                                   │          │
 │✓ Setup  0│Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │mmit      │
 │→ ○ Push  │                                                                            │          │
@@ -438,7 +438,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 175,308,642,196 · 100x45 · keyboard+mouse
  project : ✗ #1 Failed current
  1 Current ╭ Task details / attempts ───────────────────────────────────────────────────╮0 Projects
-╭ Workflow │Attempt 1 / 1 · #1 · revision 1 · failed                                    │o Results]╮
+╭ Workflow │Attempt 1 / 1 · #1 · revision 1 · failed                                    │[o Report]╮
 │Failed · <t>│Outcome: Failed check with review finding                                   │          │
 │✓ Setup  0│Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │mmit      │
 │→ ○ Push  │                                                                            │          │
@@ -484,7 +484,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ LARGE USAGE DETAILS EXACT 153,086,421,974 · 100x45 · keyboard+mouse
  project : ✗ #1 Failed current
  1 Current ╭ Task details / attempts ───────────────────────────────────────────────────╮0 Projects
-╭ Workflow │Attempt 1 / 1 · #1 · revision 1 · failed                                    │o Results]╮
+╭ Workflow │Attempt 1 / 1 · #1 · revision 1 · failed                                    │[o Report]╮
 │Failed · <t>│Outcome: Failed check with review finding                                   │          │
 │✓ Setup  0│Output page 1 / 1 · chunk 1 / 1 · 1 records · newest first · snapshot #1    │mmit      │
 │→ ○ Push  │                                                                            │          │

@@ -75,7 +75,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS LAUNCH FAILED · 120x36 · keyboard+mouse
  project : ! #1 Readiness recovery
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
 │Question for you                                                                                                      │
 │‖ Setup <t> → – Baseline → ○ Implement → × Repair <t> → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push          │
 │#1 asks you: Can you fix this project setup problem: command conflict: codex executable not found on PATH?            │
@@ -106,13 +106,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                                                          ││                                                          │
 │                                                          ││                                                          │
 ╰──────────────────────────────────────────────────────────╯╰──────────────────────────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Results] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [F8 More]
+[w Reply] [r Answer] [p Pause] [o Report] [Enter Details] [D Mark done] [B Stop after] [c Models] [e Edit] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS REOPENED · 120x36 · keyboard+mouse
  project : ! #1 Readiness recovery
  1 Current  2 Queue  ╭ Execution readiness ───────────────────────────────────────────────────────╮9 Config  0 Projects
-╭ Workflow ──────────│Question for you · reply to continue                                        │[g Path]─[o Results]╮
+╭ Workflow ──────────│Question for you · reply to continue                                        │─[g Path]─[o Report]╮
 │Question for you    │                                                                            │                    │
 │‖ Setup <t> → – Base│BLOCK · Execution state: This task asks you: Can you fix this project setup │t → – Push          │
 │#1 asks you: Can you│problem: command conflict: codex executable not found on PATH? → w Reply    │on PATH?            │
@@ -143,13 +143,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[c Checks] [m Models] [w Reply] [p Pause] [u Refresh] [Close]               │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[w Reply] [r Answer] ╰────────────────────────────────────────────────────────────────────────────╯[e Edit] [F8 More]
+[w Reply] [r Answer] ╰────────────────────────────────────────────────────────────────────────────╯e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS REPAIRED · 120x36 · keyboard+mouse
  project : ! #1 Readiness recovery
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ──────────╭ Execution readiness ───────────────────────────────────────────────────────╮[g Path]─[o Results]╮
+╭ Workflow ──────────╭ Execution readiness ───────────────────────────────────────────────────────╮─[g Path]─[o Report]╮
 │Question for you    │Question for you · reply to continue                                        │                    │
 │‖ Setup <t> → – Base│                                                                            │t → – Push          │
 │#1 asks you: Can you│BLOCK · Execution state: This task asks you: Can you fix this project setup │on PATH?            │
@@ -180,7 +180,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │                    │[c Checks] [m Models] [w Reply] [p Pause] [u Refresh] [Close]               │                    │
 │                    │                                                                            │                    │
 ╰────────────────────│                                                                            │────────────────────╯
-[w Reply] [r Answer] ╰────────────────────────────────────────────────────────────────────────────╯[e Edit] [F8 More]
+[w Reply] [r Answer] ╰────────────────────────────────────────────────────────────────────────────╯e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ READINESS RETRIED · 120x36 · keyboard+mouse

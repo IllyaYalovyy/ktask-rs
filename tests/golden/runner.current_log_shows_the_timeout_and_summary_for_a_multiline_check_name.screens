@@ -1,7 +1,7 @@
 @@ TIMEOUT DIAGNOSIS WITH LOG OPEN · 70x22 · keyboard+mouse
  project : ▶ #1 Repair a multiline check timeout
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t>           │
 │→ ▶ Repair×2 <t> → ○ Review → ○ Validate → ○ Commit → – Push        │
@@ -18,13 +18,13 @@
 │Repair round 1/10 · Verify check build integration linux timed out  │
 │repair: codex/execution · resume session                            │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TIMEOUT DIAGNOSIS WITH LOG OPEN · 120x34 · keyboard+mouse
  project : ▶ #1 Repair a multiline check timeout
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t> → ▶ Repair×2 <t> → ○ Review → ○ Validate → ○ Commit → – Push│
 │Verify check build integration linux timed out. Setup stalled.                                                        │
@@ -53,13 +53,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Repair round 1/10 · Verify check build integration linux timed out                                                    │
 │repair: codex/execution · resume session                                                                              │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TIMEOUT WORKER SUMMARY WITH LOG OPEN · 70x22 · keyboard+mouse
  project : ▶ #1 Repair a multiline check timeout
  1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ───────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10               │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t>           │
 │→ ▶ Repair×2 <t> → ○ Review → ○ Validate → ○ Commit → – Push        │
@@ -76,13 +76,13 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │repair: codex/execution · resume session                            │
 │Worker claim (unverified): Repair summary: I will add setup.        │
 ╰────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ TIMEOUT WORKER SUMMARY WITH LOG OPEN · 120x34 · keyboard+mouse
  project : ▶ #1 Repair a multiline check timeout
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Results]╮
+╭ Workflow ─────────────────────────────────────────────────────────────────────────────[Esc Close]─[g Path]─[o Report]╮
 │Running · <t> · attempt 1 of 3 · repair round 1 of 10                                                                 │
 │✓ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify <t> → ▶ Repair×2 <t> → ○ Review → ○ Validate → ○ Commit → – Push│
 │Verify check build integration linux timed out. I will add setup.                                                     │
@@ -111,6 +111,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │repair: codex/execution · resume session                                                                              │
 │Worker claim (unverified): Repair summary: I will add setup.                                                          │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-[p Pause] [s Stop] [o Results] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
+[p Pause] [s Stop] [o Report] [D Mark done] [B Stop after] [T Restart] [d Discussion] [u Readiness] [a Add] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
