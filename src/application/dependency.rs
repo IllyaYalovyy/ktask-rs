@@ -96,6 +96,10 @@ pub struct Dependency {
 }
 
 impl Dependency {
+    pub(crate) fn can_drop_version(&self) -> bool {
+        self.requirement.version.is_some() && !self.version_dropped
+    }
+
     pub(crate) fn version_text(&self) -> Option<String> {
         let version = self.requirement.version_text()?;
         Some(if self.version_dropped {

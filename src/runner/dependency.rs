@@ -200,8 +200,7 @@ fn resolve_pending(
                         Ok(decision) => {
                             model = role_model(run, "remediation");
                             if matches!(decision, Decision::DropVersion { .. })
-                                && dependency.requirement.version.is_some()
-                                && !dependency.version_dropped
+                                && dependency.can_drop_version()
                             {
                                 observation = service.probe_dependency_with_version(
                                     &dependency,
@@ -429,8 +428,7 @@ fn apply(
             format!("{item} requirement relaxed. {reason}"),
         ),
         Decision::DropVersion { reason }
-            if dependency.requirement.version.is_some()
-                && !dependency.version_dropped
+            if dependency.can_drop_version()
                 && (observation.starts_with("OK:") || observation.starts_with("FOUND:")) =>
         {
             Decided::new(
