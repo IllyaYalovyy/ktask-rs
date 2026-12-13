@@ -15,6 +15,22 @@ fn count(connection: &Connection, table: &str) -> i64 {
         .unwrap()
 }
 
+fn assert_legacy_columns_absent(
+    connection: &Connection,
+    table: &str,
+    columns: &[&str],
+) -> rusqlite::Result<()> {
+    let mut column_exists = connection
+        .prepare("SELECT 1 FROM pragma_table_xinfo(?1) WHERE name = ?2 COLLATE NOCASE")?;
+    for column in columns {
+        assert!(
+            !column_exists.exists([table, *column])?,
+            "legacy schema unexpectedly contains {table}.{column}"
+        );
+    }
+    Ok(())
+}
+
 #[test]
 fn upgrade_preserves_existing_data_and_downgrade_is_rejected() -> Result {
     let scratch = sandbox()?;
@@ -228,6 +244,11 @@ fn v1_reconciliation_preserves_a_requirement_without_a_version_reason() -> Resul
             sql: Box::leak(sql.into_boxed_str()),
         }],
     )?;
+    assert_legacy_columns_absent(
+        &db,
+        "task_requirements",
+        &["version_bound", "version_reason", "version_dropped"],
+    )?;
     db.execute_batch(
         "INSERT INTO projects(name,root_path,created_at_ms) VALUES ('project',x'2f70726f6a656374',1);
          INSERT INTO tasks(project_id,order_key,lifecycle,origin,created_at_ms,updated_at_ms)
@@ -425,6 +446,7 @@ fn v1_reconciliation_leaves_earlier_steps_without_a_release_or_prompt_hash() -> 
         sql: Box::leak(old.into_boxed_str()),
     };
     apply(&mut db, &[previous])?;
+    assert_legacy_columns_absent(&db, "attempt_steps", &["ktask_version", "prompt_hash"])?;
     db.execute_batch(
         "INSERT INTO projects(id, name, root_path, created_at_ms) VALUES (1, 'kept', x'2f776f726b', 1);
          INSERT INTO tasks(id, project_id, order_key, lifecycle, origin, created_at_ms, updated_at_ms)
@@ -471,6 +493,15 @@ fn v1_registers_no_maintenance_authorization_for_existing_projects() -> Result {
             name: ALL[0].name,
             sql: Box::leak(prior.into_boxed_str()),
         }],
+    )?;
+    assert_legacy_columns_absent(
+        &db,
+        "projects",
+        &[
+            "cache_maintenance_command",
+            "cache_maintenance_timeout_ms",
+            "cache_maintenance_version",
+        ],
     )?;
     db.execute(
         "INSERT INTO projects(name, root_path, created_at_ms, transcript_recovery_cursor)
@@ -521,6 +552,7 @@ fn v1_adds_cache_timeout_to_existing_opt_in_across_reopens() -> Result {
             sql: Box::leak(prior.into_boxed_str()),
         }],
     )?;
+    assert_legacy_columns_absent(&db, "projects", &["cache_maintenance_timeout_ms"])?;
     db.execute(
         "INSERT INTO projects(name, root_path, created_at_ms, cache_maintenance_command, cache_maintenance_version)
          VALUES ('kept', x'2f776f726b', 1, 'make sweep', 7)",
@@ -552,6 +584,7 @@ fn v1_keeps_executors_and_revisions_when_oversight_rows_are_retired() -> Result 
             "role TEXT NOT NULL CHECK (role IN ('execution', 'review', 'validation', 'remediation'))",
         ).into_boxed_str(),
     );
+    assert_ne!(old, ALL[0].sql, "legacy schema must allow oversight roles");
     let mut db = Connection::open(scratch.path().join("ktask.sqlite3"))?;
     apply(
         &mut db,
@@ -1037,10 +1070,15 @@ fn v1_accepts_sqlite_quoted_table_declaration_but_rejects_changed_constraints() 
             "CREATE INDEX ix_revisions_ready ON task_revisions(task_id, lifecycle, revision DESC);\n",
             "",
         );
+        assert_ne!(
+            recorded, ALL[0].sql,
+            "legacy schema must omit ix_revisions_ready"
+        );
         let mut live = recorded.replace(
             "CREATE TABLE task_revisions (",
             "CREATE TABLE \"task_revisions\" (",
         );
+        assert_ne!(live, recorded, "live schema must quote task_revisions");
         if changed_constraint {
             live = live.replace("CHECK (revision > 0)", "CHECK (revision > 1)");
         }
