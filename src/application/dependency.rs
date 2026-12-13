@@ -26,6 +26,7 @@ pub(crate) const PROJECT_SETUP: &str = "Project execution setup";
 pub(crate) const UNVERIFIED_RESUME: &str =
     "Unverified worker dependency request. Resume to verify it against the task";
 pub(crate) const REQUESTED_EVENT: &str = "dependency.requested";
+pub(crate) const NO_VERSION_REASON: &str = "no reason given";
 const REQUEST_DETAILS_SEPARATOR: &str = " required for ";
 
 pub(crate) fn versioned_request_details_start(
@@ -144,11 +145,11 @@ pub(super) fn task_dependencies(
                  AND (a.state IS NOT 'interrupted' OR q.state='satisfied') OR q.install_tree IS NOT NULL),
                 q.attempt_id,q.necessity,q.necessity_reason,q.requested_by_kind,q.requested_by,q.install_tree,
                 q.version_bound,CASE WHEN q.required_version IS NOT NULL
-                    THEN coalesce(q.version_reason,'no reason given') END,q.version_dropped
+                    THEN coalesce(q.version_reason,?3) END,q.version_dropped
          FROM task_requirements q LEFT JOIN attempts a ON a.id=q.attempt_id
          WHERE q.project_id=?1 AND q.task_id=?2 ORDER BY q.id",
     )?;
-    let rows = statement.query_map(params![project, task], |r| {
+    let rows = statement.query_map(params![project, task, NO_VERSION_REASON], |r| {
         let dependency = Dependency {
             id: r.get(0)?,
             requirement: Requirement {
@@ -214,7 +215,7 @@ impl Requirement {
         Some(format!(
             "{} · {}",
             self.version_constraint()?,
-            self.version_reason.as_deref().unwrap_or("no reason given")
+            self.version_reason.as_deref().unwrap_or(NO_VERSION_REASON)
         ))
     }
 

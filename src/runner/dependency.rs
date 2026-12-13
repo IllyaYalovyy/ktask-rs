@@ -1,13 +1,13 @@
 //! The remediation model settles prerequisites before the owner is asked about one.
 use super::{Context, Outcome, judge::dependency_turn, ops, process, sandbox, turn::role_model};
-use crate::application::prompt::TemplateHash;
 use crate::{
     application::{
         Service,
-        dependency::{Action, Dependency, Resolution, SETUP_AVAILABLE},
+        dependency::{Action, Dependency, NO_VERSION_REASON, Resolution, SETUP_AVAILABLE},
         escalation::Escalation,
         execution::{Check, Run, Step},
         ops::digest,
+        prompt::{TemplateHash, VERSION_REQUIREMENT},
     },
     storage::{Error, Result},
 };
@@ -172,19 +172,16 @@ fn resolve_pending(
         for topic in service.discussion(run.task)? {
             topic.write_transcript(&mut discussion, str::to_owned, "");
         }
+        let instructions = instructions();
         let prompt = format!(
-            "{INSTRUCTIONS}\n{}\n\nTask #{}: {}\nGoal: {}\nCriteria: {}\n\n{context}\n\nTask discussion (including owner updates):\n{discussion}\n{evidence}\nRead recorded evidence with '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT].",
-            crate::application::prompt::VERSION_REQUIREMENT,
+            "{instructions}\n\nTask #{}: {}\nGoal: {}\nCriteria: {}\n\n{context}\n\nTask discussion (including owner updates):\n{discussion}\n{evidence}\nRead recorded evidence with '{}' evidence FILE --offset 0 --limit 4096 [--search TEXT].",
             run.task,
             run.definition.title,
             run.definition.goal,
             serde_json::to_string(&run.definition.criteria).expect("criteria serialization"),
             ctx.paths.executable.display(),
         );
-        let template = TemplateHash::of(&format!(
-            "{INSTRUCTIONS}\n{}",
-            crate::application::prompt::VERSION_REQUIREMENT
-        ));
+        let template = TemplateHash::of(&instructions);
         let turn = dependency_turn(service, run, ctx, (prompt, schema(), template));
         let mut model = None;
         let mut result_step = None;
@@ -325,14 +322,19 @@ fn ask(run: &Run, dependency: &Dependency, decided: Decided) -> Outcome {
     Outcome::Question(Box::new(escalation))
 }
 
-const INSTRUCTIONS: &str = "Resolve this execution blocker as the task's remediator. Use the fresh machine probe, task, reproduction, declarer, project files, and owner discussion. Read the discussion on every turn, even on a resumed session. A minimum is met by that version or any newer one. Exact and maximum are explicit bounds. The probe reports a known mismatch separately from an unknown version. A mechanical probe is evidence, and a missing probe does not establish that the requirement is unmet. Decide exactly one action:
+fn instructions() -> String {
+    format!(
+        "Resolve this execution blocker as the task's remediator. Use the fresh machine probe, task, reproduction, declarer, project files, and owner discussion. Read the discussion on every turn, even on a resumed session. A minimum is met by that version or any newer one. Exact and maximum are explicit bounds. The probe reports a known mismatch separately from an unknown version. A mechanical probe is evidence, and a missing probe does not establish that the requirement is unmet. Decide exactly one action:
 - met: explain what you observed and why it meets the requirement.
 - relax: explain why the whole prerequisite can be dropped and how to continue. This applies to requirements from any declarer.
-- drop_version: the project still needs the tool and the installed tool is usable. Explain why the version can be dropped, including legacy requirements marked 'no reason given'. The supervisor checks tool availability without the bound and retains your decision.
+- drop_version: the project still needs the tool and the installed tool is usable. Explain why the version can be dropped, including legacy requirements marked '{NO_VERSION_REASON}'. The supervisor checks tool availability without the bound and retains your decision.
 - install: provide one noninteractive, repeatable shell command to install the dependency and one verification command. Use only Git-ignored locations inside the project for installation and verification output. The supervisor runs both commands on your behalf, without privileges, and checks that they leave the Git tree unchanged. The verification must exercise the installed tool or capability in the way the task can use it. Supply project-relative invocation details in the reason. Review any setup script before selecting it. Do not choose this action when it needs writes outside the project or privileges.
 - ask: only when no other action can settle it, and the code, History, knowledge, docs and the discussion do not answer it. The task returns to draft with your question while later tasks go on. Give the owner exactly one command or manual step as one sentence, why the task needs it, what you observed, and which versions are acceptable. Respect the recorded bound. Use Any version or Not versioned when the requirement has no bound. Keep the reason, step and version text short enough to read in four terminal lines.
 For supervisor-reported project setup, the current observation says whether the underlying admission check now passes. An unresolved mandatory gate, such as a missing configured check or provider, needs an owner action.
-Evidence and discussion are context for this decision. Do not change the task, its source, or the host from this turn.";
+Evidence and discussion are context for this decision. Do not change the task, its source, or the host from this turn.
+{VERSION_REQUIREMENT}"
+    )
+}
 
 fn schema() -> Value {
     let variant = |action: &str, fields: &[&str]| {
