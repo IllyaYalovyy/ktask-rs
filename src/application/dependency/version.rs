@@ -47,7 +47,7 @@ impl VersionBound {
             token.trim_matches(|c| matches!(c, '(' | ')' | '[' | ']' | ',' | ':' | '"'))
         });
         let required_version = Version::parse(required);
-        let found = tokens.clone().find_map(Version::parse);
+        let found = tokens.clone().find_map(Version::parse_observed);
         let met = match (required_version, found) {
             (Some(required), Some(found)) => Some(match self {
                 Self::Minimum => found.compare(&required) != Ordering::Less,
@@ -78,6 +78,18 @@ struct Version<'a> {
 }
 
 impl<'a> Version<'a> {
+    fn parse_observed(text: &'a str) -> Option<Self> {
+        Self::parse(text).or_else(|| {
+            let (name, version) = text.split_once('-')?;
+            if !name.starts_with(|c: char| c.is_ascii_alphabetic())
+                || !name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_')
+            {
+                return None;
+            }
+            Self::parse(version)
+        })
+    }
+
     fn parse(text: &'a str) -> Option<Self> {
         let token = text
             .strip_prefix('v')

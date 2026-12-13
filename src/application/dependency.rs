@@ -1082,23 +1082,32 @@ mod tests {
     #[test]
     fn probes_apply_minimum_exact_and_maximum_bounds() {
         use VersionBound::{Exact, Maximum, Minimum};
-        for (bound, observed, expected) in [
-            (Minimum, "tool 1.2.3", "OK:"),
-            (Minimum, "tool 1.10.0", "OK:"),
-            (Minimum, "tool v2.0", "OK:"),
-            (Minimum, "tool 1.2.2", "VERSION MISMATCH:"),
-            (Minimum, "tool 1.2.3-rc.1", "VERSION MISMATCH:"),
-            (Minimum, "tool development build", "VERSION UNKNOWN:"),
-            (Exact, "tool 1.2.3", "OK:"),
-            (Exact, "tool 1.2.30", "VERSION MISMATCH:"),
-            (Maximum, "tool 1.2.3", "OK:"),
-            (Maximum, "tool 1.2", "OK:"),
-            (Maximum, "tool 1.10.0", "VERSION MISMATCH:"),
+        for (bound, required, observed, expected) in [
+            (Minimum, "1.2.3", "tool 1.2.3", "OK:"),
+            (Minimum, "1.2.3", "tool 1.10.0", "OK:"),
+            (Minimum, "1.2.3", "tool v2.0", "OK:"),
+            (Minimum, "1.2.3", "tool 1.2.2", "VERSION MISMATCH:"),
+            (Minimum, "1.2.3", "tool 1.2.3-rc.1", "VERSION MISMATCH:"),
+            (
+                Minimum,
+                "1.2.3",
+                "tool development build",
+                "VERSION UNKNOWN:",
+            ),
+            (Minimum, "1.2.3", "x86_64-linux-gnu", "VERSION UNKNOWN:"),
+            (Exact, "1.2.3", "tool 1.2.3", "OK:"),
+            (Exact, "1.2.3", "tool 1.2.30", "VERSION MISMATCH:"),
+            (Maximum, "1.2.3", "tool 1.2.3", "OK:"),
+            (Maximum, "1.2.3", "tool 1.2", "OK:"),
+            (Maximum, "1.2.3", "tool 1.10.0", "VERSION MISMATCH:"),
+            (Minimum, "1.7", "jq-1.7.1", "OK:"),
+            (Minimum, "1.8", "jq-1.7.1", "VERSION MISMATCH:"),
+            (Maximum, "1.6", "jq-1.7.1", "VERSION MISMATCH:"),
         ] {
-            let actual = classify_version(0, observed, true, Some((bound, "1.2.3")));
+            let actual = classify_version(0, observed, true, Some((bound, required)));
             assert!(
                 actual.starts_with(expected),
-                "{bound:?} for {observed}: {actual}"
+                "{bound:?} {required} for {observed}: {actual}"
             );
         }
         assert!(
