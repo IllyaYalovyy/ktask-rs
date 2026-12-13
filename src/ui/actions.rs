@@ -295,7 +295,7 @@ struct Bar {
     overflow: Vec<Control>,
 }
 
-fn fit(commands: &[Control], view: ScreenView, mut remaining: usize) -> Bar {
+fn fit(commands: &[Control], view: ScreenView, mut remaining: usize, compact_raise: bool) -> Bar {
     // Reserve the Current output button before fitting the run controls in front of it.
     let mut output_width = commands
         .iter()
@@ -309,9 +309,17 @@ fn fit(commands: &[Control], view: ScreenView, mut remaining: usize) -> Bar {
             output_width = 0;
         }
         let task = control.bar_task(view, &tasks);
-        let cells = width(&control.drawn_label(task)) + 1;
+        let button = if compact_raise && control.action == Action::RaiseResume {
+            Control {
+                label: "+ Raise",
+                ..control
+            }
+        } else {
+            control
+        };
+        let cells = width(&button.drawn_label(task)) + 1;
         if cells <= remaining.saturating_sub(output_width) {
-            visible.push(control);
+            visible.push(button);
             tasks.extend(task);
             remaining -= cells;
         } else {
@@ -322,7 +330,7 @@ fn fit(commands: &[Control], view: ScreenView, mut remaining: usize) -> Bar {
 }
 
 fn bar(app: &App, columns: u16) -> Bar {
-    let commands = available(app);
+    let mut commands = available(app);
     let mut pinned = project_navigation(app);
     if app.view != ScreenView::Current && app.dialog.is_none() && app.selection.text().is_some() {
         pinned.push(COPY);
@@ -330,13 +338,28 @@ fn bar(app: &App, columns: u16) -> Bar {
     let pinned_width: usize = pinned.iter().map(|c| width(&c.drawn_label(None)) + 1).sum();
     // Each control budgets its trailing space, so allow one extra cell for the last one.
     let remaining = (usize::from(columns) + 1).saturating_sub(pinned_width);
-    let mut partition = fit(&commands, app.view, remaining);
+    let mut partition = fit(&commands, app.view, remaining, false);
     if !partition.overflow.is_empty() {
-        partition = fit(
-            &commands,
-            app.view,
-            remaining.saturating_sub(width(&MORE.drawn_label(None)) + 1),
-        );
+        let remaining = remaining.saturating_sub(width(&MORE.drawn_label(None)) + 1);
+        partition = fit(&commands, app.view, remaining, false);
+        // Keep the capacity controls together when other Current actions compete for space.
+        let capacity_controls = [
+            Action::Run,
+            Action::RaiseResume,
+            Action::Pause,
+            Action::Stop,
+            Action::Output,
+        ];
+        let is_capacity_control = |control: &Control| capacity_controls.contains(&control.action);
+        if app.view == ScreenView::Current
+            && partition.overflow.iter().any(is_capacity_control)
+            && capacity_controls
+                .iter()
+                .all(|action| commands.iter().any(|control| control.action == *action))
+        {
+            commands.sort_by_key(|control| !is_capacity_control(control));
+            partition = fit(&commands, app.view, remaining, true);
+        }
     }
     let Bar {
         mut visible,

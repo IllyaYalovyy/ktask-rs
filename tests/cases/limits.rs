@@ -296,11 +296,26 @@ fn a_limit_raised_from_the_cli_is_honoured_by_a_tui_started_resume() -> Result {
                         .is_some_and(|line| line.starts_with(resumed_bar))
             })?;
             crate::support::record("RESUME AND OPTIONAL RAISE", mouse, &raised);
+            let raise_button = if cols == 80 {
+                "+ Raise"
+            } else {
+                "+ Raise and resume"
+            };
             if cols == 80 {
                 t.resize(70, 22)?;
-                t.screen("minimum size with output closed", |s| {
+                let closed = t.screen("minimum size with output closed", |s| {
                     s.lines().count() == 22 && s.contains("[o Log]")
                 })?;
+                assert!(
+                    closed
+                        .lines()
+                        .rev()
+                        .nth(2)
+                        .unwrap()
+                        .starts_with("[r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Log]"),
+                    "{closed}"
+                );
+                support::record("RESUME WITH OUTPUT CLOSED", mouse, &closed);
             }
             press(&mut t, mouse, "o Log", "o")?;
             let opened = t.screen("open capacity log", |s| s.contains("╭ Log · following"))?;
@@ -319,7 +334,7 @@ fn a_limit_raised_from_the_cli_is_honoured_by_a_tui_started_resume() -> Result {
             assert_eq!(scrolled.matches("[Enter Details]").count(), 1, "{scrolled}");
             let bar = scrolled.lines().rev().nth(2).unwrap();
             assert!(
-                bar.starts_with("[r Resume] [+ Raise and resume] [p Pause]")
+                bar.starts_with(&format!("[r Resume] [{raise_button}] [p Pause]"))
                     && bar.contains("[o Results]"),
                 "{scrolled}"
             );
@@ -334,9 +349,58 @@ fn a_limit_raised_from_the_cli_is_honoured_by_a_tui_started_resume() -> Result {
             })?;
             assert!(!following.contains("[End Follow]"), "{following}");
             support::record("RESUME WITH LOG FOLLOWING", mouse, &following);
+            assert!(
+                following
+                    .lines()
+                    .rev()
+                    .nth(2)
+                    .unwrap()
+                    .starts_with(&format!(
+                        "[r Resume] [{raise_button}] [p Pause] [s Stop] [o Results]"
+                    )),
+                "{following}"
+            );
+            if mouse {
+                t.click("[s Stop]")?;
+            } else {
+                t.send("s")?;
+            }
+            let stop = t.screen("Stop opens from the capacity log", |s| {
+                s.contains("Stop #1 Resume from the terminal") && s.contains("Reason (optional)")
+            })?;
+            if cols == 80 {
+                support::record("STOP FROM CAPACITY LOG", mouse, &stop);
+            }
+            press(&mut t, mouse, "Cancel", "\x1b")?;
+            t.screen("Stop closes without changing the capacity wait", |s| {
+                !s.contains("Reason (optional)") && s.contains("╭ Log · following")
+            })?;
+            if cols == 80 {
+                press(&mut t, mouse, raise_button, "+")?;
+                t.screen("Compact raise opens the full dialog", |s| {
+                    s.contains("╭ Raise and resume") && s.contains("8388608")
+                })?;
+                press(&mut t, mouse, "Cancel", "\x1b")?;
+                t.screen("Compact raise closes", |s| {
+                    !s.contains("╭ Raise and resume")
+                })?;
+                press(&mut t, mouse, "o Results", "o")?;
+                let report =
+                    t.screen("minimum size with report open", |s| s.contains("╭ Report"))?;
+                assert!(
+                    report
+                        .lines()
+                        .rev()
+                        .nth(2)
+                        .unwrap()
+                        .starts_with("[r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Log]"),
+                    "{report}"
+                );
+                support::record("RESUME WITH REPORT OPEN", mouse, &report);
+            }
             press(&mut t, mouse, "Esc Close", "\x1b")?;
             let closed = t.screen("capacity log closes", |s| {
-                !s.contains("╭ Log ·") && s.contains("[o Log]")
+                !s.contains("╭ Log ·") && !s.contains("╭ Report") && s.contains("[o Log]")
             })?;
             assert!(!closed.contains("[End Follow]"), "{closed}");
             if cols == 80 {

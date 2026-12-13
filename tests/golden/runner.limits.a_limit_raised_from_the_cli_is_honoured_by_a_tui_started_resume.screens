@@ -208,6 +208,29 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 [r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Log] [T Restart] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RESUME WITH OUTPUT CLOSED · 70x22 · keyboard+mouse
+ project : ‖ #1 Resume from the terminal
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────────────────[g Path]─[o Log]╮
+│Capacity limit · <t> · attempt 1 of 3                               │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t>           │
+│→ ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
+│Why: Limit scratch_bytes · now 4194304 · needed 3002368             │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Activity ────────[l Events]╮╭ Task brief ───────────[Enter Details]╮
+│• Resource limit            ││Goal: Create result.txt containing ve…│
+│  scratch_bytes (project)…  ││Proof: result.txt contains verified   │
+│• Supervisor yielded this   ││Execution: codex/execution / none     │
+│  attempt for resume        ││Review: codex/review / none           │
+│• Resource limit            ││Validation: codex/validation / none   │
+│  scratch_bytes: measured…  ││Remediation: codex/remediation / none │
+│• Entered Implement         ││                                      │
+│• Current task attempt      ││                                      │
+│  recorded                  ││                                      │
+╰────────────────────────────╯╰──────────────────────────────────────╯
+[r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Log] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME WITH LOG OPEN · 70x22 · keyboard+mouse
  project : ‖ #1 Resume from the terminal
  1 Current  2 Queue  3 History                   9 Config  0 Projects
@@ -228,7 +251,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │{"judgment":{"action":"escalate","reason":"The use is not something │
 │a worker repair would change"}}                                     │
 ╰────────────────────────────────────────────────────────────────────╯
-[r Resume] [+ Raise and resume] [p Pause] [o Results] [F8 More]
+[r Resume] [+ Raise] [p Pause] [s Stop] [o Results] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME WITH LOG SCROLLED · 70x22 · keyboard
@@ -251,7 +274,7 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │Diagnosing resource limit breach: codex/remediation · read-only     │
 │{"judgment":{"action":"escalate","reason":"The use is not something │
 ╰────────────────────────────────────────────────────────────────────╯
-[r Resume] [+ Raise and resume] [p Pause] [o Results] [F8 More]
+[r Resume] [+ Raise] [p Pause] [s Stop] [o Results] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME WITH LOG FOLLOWING · 70x22 · keyboard+mouse
@@ -274,7 +297,53 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │{"judgment":{"action":"escalate","reason":"The use is not something │
 │a worker repair would change"}}                                     │
 ╰────────────────────────────────────────────────────────────────────╯
-[r Resume] [+ Raise and resume] [p Pause] [o Results] [F8 More]
+[r Resume] [+ Raise] [p Pause] [s Stop] [o Results] [e Edit] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ STOP FROM CAPACITY LOG · 70x22 · keyboard+mouse
+ project : ‖ #1 Resume from the terminal
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────[Esc Close]─[g Path]─[o Results]╮
+│Capacity limit · <t> · attempt 1 of 3                               │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t>           │
+╭ Stop #1 Resume from the terminal ──────────────────────────────────╮
+│The worker stops and this attempt ends. Its uncommitted changes are │
+│saved as a git stash (git stash pop restores them).                 │
+│The task returns to Pending; Run starts it fresh with full limits.  │
+│                                                                    │
+│Reason (optional)                                                   │
+│▏                                                                   │
+│Tab: field · Space: choice · Ctrl-A: clear · Ctrl-S: apply          │
+│                                                                    │
+│[Copy] [Apply] [Cancel] [Up] [Down]                                 │
+│                                                                    │
+╰────────────────────────────────────────────────────────────────────╯
+│a worker repair would change"}}                                     │
+╰────────────────────────────────────────────────────────────────────╯
+[r Resume] [+ Raise] [p Pause] [s Stop] [o Results] [e Edit] [F8 More]
+
+F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ RESUME WITH REPORT OPEN · 70x22 · keyboard+mouse
+ project : ‖ #1 Resume from the terminal
+ 1 Current  2 Queue  3 History                   9 Config  0 Projects
+╭ Workflow ──────────────────────────────[Esc Close]─[g Path]─[o Log]╮
+│Capacity limit · <t> · attempt 1 of 3                               │
+│✓ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t>           │
+│→ ‖ Verify <t> → ○ Review → ○ Validate → ○ Commit → – Push          │
+│Why: Limit scratch_bytes · now 4194304 · needed 3002368             │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Report ─────────────────────────────────────────────[Enter Details]╮
+│Outcome: paused                                                     │
+│                                                                    │
+│Worker claim (unverified):                                          │
+│Verified result                                                     │
+│                                                                    │
+│Supervisor check build · interrupted                                │
+│Check build: test counts unavailable                                │
+│Resource limit: managed scratch exceeded 1048576 bytes or 200000    │
+│entries; the guardian stopped the worker and deleted its scratch,   │
+╰────────────────────────────────────────────────────────────────────╯
+[r Resume] [+ Raise and resume] [p Pause] [s Stop] [o Log] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ RESUME AND RAISE EXPLANATION · 80x24 · keyboard+mouse
@@ -322,6 +391,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 │touch "$HOME/flooded"; exec sleep infinity; fi; test -f result.txt  │
 │(timeout 3600000 ms)                                                │
 ╰────────────────────────────────────────────────────────────────────╯
-[r Resume] [+ Raise and resume] [p Pause] [o Results] [F8 More]
+[r Resume] [+ Raise] [p Pause] [s Stop] [o Results] [e Edit] [F8 More]
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
