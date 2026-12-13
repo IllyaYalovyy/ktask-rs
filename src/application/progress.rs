@@ -1,6 +1,6 @@
 //! Persisted progress within an attempt; a review finding is ordinary work.
 use super::{
-    execution::{Run, append_output_record},
+    execution::{REMEDIATOR_SCOPE, REMEDIATOR_STEP, Run, append_output_record},
     repair_round::Start,
     *,
 };
@@ -208,13 +208,14 @@ impl Service {
     /// or retried. A question for the owner is not counted.
     pub fn remediator_turns(&self, run: &Run) -> Result<i64> {
         Ok(self.db.connection().query_row(
-            "SELECT count(*) FROM attempt_steps s
+            &format!(
+                "SELECT count(*) FROM attempt_steps s
              JOIN attempts a ON a.id=s.attempt_id JOIN tasks t ON t.id=a.task_id
-             JOIN ai_sessions x ON x.id=s.session_id
-             WHERE a.task_id=?1 AND a.number>t.counted_from AND s.role='remediation'
-               AND s.state='succeeded' AND s.final_question IS NULL
-               AND x.provider_scope LIKE '%#remediator'",
-            [run.task],
+             JOIN ai_sessions ai ON ai.id=s.session_id
+             WHERE a.task_id=?1 AND a.number>t.counted_from AND {REMEDIATOR_STEP}
+               AND s.state='succeeded' AND s.final_question IS NULL"
+            ),
+            params![run.task, REMEDIATOR_SCOPE],
             |r| r.get(0),
         )?)
     }
@@ -224,11 +225,12 @@ impl Service {
         self.db
             .connection()
             .query_row(
-                "SELECT s.report FROM attempt_steps s JOIN ai_sessions x ON x.id=s.session_id
-             WHERE s.attempt_id=?1 AND s.role='remediation' AND s.state='succeeded'
-               AND x.provider_scope LIKE '%#remediator'
-             ORDER BY s.ordinal DESC LIMIT 1",
-                [run.attempt],
+                &format!(
+                    "SELECT s.report FROM attempt_steps s JOIN ai_sessions ai ON ai.id=s.session_id
+                     WHERE s.attempt_id=?1 AND {REMEDIATOR_STEP} AND s.state='succeeded'
+                     ORDER BY s.ordinal DESC LIMIT 1"
+                ),
+                params![run.attempt, REMEDIATOR_SCOPE],
                 |row| row.get(0),
             )
             .optional()

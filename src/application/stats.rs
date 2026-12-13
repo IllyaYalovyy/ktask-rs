@@ -559,7 +559,7 @@ fn project_name(db: &Connection, id: i64) -> Result<String> {
 /// The tasks with an attempt, and how many projects the scope spans.
 fn load_tasks(db: &Connection, scope: Option<i64>) -> Result<(BTreeMap<i64, Facts>, i64)> {
     let columns = interventions::effort_columns("task_id=t.id");
-    let remediated = queries::REMEDIATED;
+    let remediated = queries::remediated_column();
     let mut statement = db.prepare(&format!(
         "SELECT t.id, p.name,
             (SELECT max(a.finished_at_ms) FROM attempts a WHERE a.task_id=t.id AND a.state='succeeded'),
@@ -577,7 +577,7 @@ fn load_tasks(db: &Connection, scope: Option<i64>) -> Result<(BTreeMap<i64, Fact
            AND EXISTS(SELECT 1 FROM attempts a WHERE a.task_id=t.id)"
     ))?;
     let mut facts = BTreeMap::new();
-    let rows = statement.query_map(params![scope], |row| {
+    let rows = statement.query_map(params![scope, super::execution::REMEDIATOR_SCOPE], |row| {
         let delivered_at: Option<i64> = row.get(2)?;
         let live: bool = row.get(3)?;
         Ok((

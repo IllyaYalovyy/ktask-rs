@@ -17,7 +17,7 @@ use crate::{
         Actor, ActorKind, Definition, Service, VersionedTask,
         delivery::Stage,
         escalation::Escalation,
-        execution::{Run, Step},
+        execution::{REMEDIATOR_SCOPE, Run, Step},
         preferences::PlannerApproval,
         progress::REMEDIATOR_TURNS,
         prompt::{self, TemplateHash},
@@ -110,7 +110,7 @@ fn remediate_once(
         service,
         run,
         ctx,
-        ("remediator", "Remediation"),
+        (REMEDIATOR_SCOPE, "Remediation"),
         (
             agent::judge_prompt(run, &evidence, &ctx.paths.executable, &ctx.workspace.root)?,
             agent::judge_schema(),

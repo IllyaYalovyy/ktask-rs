@@ -1,5 +1,8 @@
-use super::output_text::{CHUNK_BYTES, read_output_range, visible_controls};
 use super::*;
+use super::{
+    execution::{REMEDIATOR_SCOPE, REMEDIATOR_STEP},
+    output_text::{CHUNK_BYTES, read_output_range, visible_controls},
+};
 use rusqlite::Connection;
 use std::io::{Read, Seek};
 
@@ -36,7 +39,8 @@ impl Event {
 
 fn task_columns() -> String {
     format!(
-        "{TASK_COLUMNS}, {REMEDIATED}, escalation, {}",
+        "{TASK_COLUMNS}, {}, escalation, {}",
+        remediated_column(),
         super::interventions::effort_columns("task_id=t.id")
     )
 }
@@ -46,10 +50,12 @@ const TASK_COLUMNS: &str = "id, row_version, lifecycle, status, order_key, resol
 /// Whether task `t` was remediated: a turn of the writable remediator (not a read-only
 /// diagnosis, which also uses the remediation role) completed with a decision, in any
 /// attempt. A turn that failed or was interrupted decided nothing.
-pub(super) const REMEDIATED: &str = "EXISTS(SELECT 1 FROM attempt_steps s
-    JOIN ai_sessions ai ON ai.id=s.session_id
-    WHERE s.task_id=t.id AND s.role='remediation' AND s.state='succeeded'
-        AND ai.provider_scope LIKE '%#remediator')";
+pub(super) fn remediated_column() -> String {
+    format!(
+        "EXISTS(SELECT 1 FROM attempt_steps s JOIN ai_sessions ai ON ai.id=s.session_id
+         WHERE s.task_id=t.id AND {REMEDIATOR_STEP} AND s.state='succeeded')"
+    )
+}
 pub(super) const TASK_ORDER: &str = "CASE WHEN closed_at_ms IS NULL THEN 0 ELSE 1 END, CASE WHEN attempt_state = 'running' THEN 0 ELSE 1 END, closed_at_ms DESC, CASE WHEN closed_at_ms IS NOT NULL THEN id END DESC, order_key";
 pub struct WaitingResume {
     pub resume_at_ms: Option<i64>,
@@ -903,10 +909,10 @@ impl Service {
         let task = tx
             .query_row(
                 &format!(
-                    "SELECT {} FROM task_details t WHERE project_id = ?1 AND id = ?2",
+                    "SELECT {} FROM task_details t WHERE project_id = ?1 AND id = ?3",
                     task_columns()
                 ),
-                params![self.project_id, id],
+                params![self.project_id, REMEDIATOR_SCOPE, id],
                 task_row,
             )
             .optional()?;
@@ -920,10 +926,10 @@ impl Service {
         let task = tx
             .query_row(
                 &format!(
-                    "SELECT {} FROM current_tasks t WHERE project_id = ?1 AND id = ?2 AND status = 'ready'",
+                    "SELECT {} FROM current_tasks t WHERE project_id = ?1 AND id = ?3 AND status = 'ready'",
                     task_columns()
                 ),
-                params![self.project_id, id],
+                params![self.project_id, REMEDIATOR_SCOPE, id],
                 task_row,
             )
             .optional()?
@@ -973,7 +979,7 @@ impl Service {
                 "SELECT {} FROM task_details t WHERE project_id = ?1 ORDER BY {TASK_ORDER}",
                 task_columns()
             ))?;
-            let rows = stmt.query_map([self.project_id], task_row)?;
+            let rows = stmt.query_map(params![self.project_id, REMEDIATOR_SCOPE], task_row)?;
             for row in rows {
                 let mut task = row?;
                 let closed = task.closed_at_ms;

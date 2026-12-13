@@ -17,6 +17,11 @@ use std::{
 pub(super) const SUPERVISOR_CUSTODY_EVENTS: &str = "('attempt.started','attempt.resumed','attempt.paused','attempt.waiting','supervisor.released')";
 pub(super) const ORPHANED_PAUSE: &str = "orphaned";
 pub(crate) const SUPERVISOR_DIAGNOSIS_SCOPE: &str = "supervisor-diagnosis";
+pub(crate) const REMEDIATOR_SCOPE: &str = "remediator";
+
+/// Identifies a writable remediator step with aliases `s` and `ai` and the scope bound at `?2`.
+pub(super) const REMEDIATOR_STEP: &str =
+    "s.role='remediation' AND ai.provider_scope LIKE ('%#' || ?2)";
 
 pub(super) fn legacy_orphan_report(report: &str) -> bool {
     matches!(

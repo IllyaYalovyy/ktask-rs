@@ -4,6 +4,7 @@
 use super::{
     Actor, ActorKind, Service,
     discussion::{Message, Topic, topics},
+    execution::{REMEDIATOR_SCOPE, REMEDIATOR_STEP},
     knowledge::{self, Advice},
     now_ms,
     progress::{Phase, Progress},
@@ -352,23 +353,28 @@ impl Service {
             return Ok(None);
         }
         let db = self.db.connection();
-        let latest = |condition: &str| -> Result<Option<(i64, bool)>> {
+        let latest = |condition: &str,
+                      args: &[&dyn rusqlite::ToSql]|
+         -> Result<Option<(i64, bool)>> {
             Ok(db
                 .query_row(
                     &format!(
-                        "SELECT s.id,{STALE} FROM attempt_steps s LEFT JOIN ai_sessions a ON a.id=s.session_id
+                        "SELECT s.id,{STALE} FROM attempt_steps s LEFT JOIN ai_sessions ai ON ai.id=s.session_id
                          WHERE s.attempt_id=?1 AND {condition} ORDER BY s.id DESC LIMIT 1"
                     ),
-                    [attempt],
+                    args,
                     |row| Ok((row.get(0)?, row.get(1)?)),
                 )
                 .optional()?)
         };
-        let judged =
-            latest("s.role='validation' AND s.state IN ('succeeded','changes_requested')")?;
+        let judged = latest(
+            "s.role='validation' AND s.state IN ('succeeded','changes_requested')",
+            params![attempt],
+        )?;
         if progress.phase == Phase::Complete
             && let Some((ruled, stale)) = latest(
-                "s.role='remediation' AND s.state='succeeded' AND a.provider_scope LIKE '%#remediator'",
+                &format!("{REMEDIATOR_STEP} AND s.state='succeeded'"),
+                params![attempt, REMEDIATOR_SCOPE],
             )?
             && judged.is_none_or(|(judge, _)| ruled > judge)
         {
@@ -384,8 +390,11 @@ impl Service {
                 |row| row.get(0),
             )?
         } else {
-            latest("s.role='review' AND s.state IN ('succeeded','changes_requested')")?
-                .is_some_and(|(_, stale)| stale)
+            latest(
+                "s.role='review' AND s.state IN ('succeeded','changes_requested')",
+                params![attempt],
+            )?
+            .is_some_and(|(_, stale)| stale)
         };
         Ok(if reviewed {
             Some(Phase::Review)
