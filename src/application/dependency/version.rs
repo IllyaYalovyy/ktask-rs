@@ -51,7 +51,7 @@ impl VersionBound {
         let met = match (required_version, found) {
             (Some(required), Some(found)) => Some(match self {
                 Self::Minimum => found.compare(&required) != Ordering::Less,
-                Self::Exact => found.token == required.token,
+                Self::Exact => found.compare(&required) == Ordering::Equal,
                 Self::Maximum => found.compare(&required) != Ordering::Greater,
             }),
             (None, _) if tokens.into_iter().any(|token| token == required) => Some(true),
@@ -72,7 +72,6 @@ impl VersionBound {
 }
 
 struct Version<'a> {
-    token: &'a str,
     core: &'a str,
     pre: Option<&'a str>,
 }
@@ -109,7 +108,7 @@ impl<'a> Version<'a> {
         (core.split('.').all(is_numeric)
             && pre.is_none_or(valid_suffix)
             && build.is_none_or(valid_suffix))
-        .then_some(Self { token, core, pre })
+        .then_some(Self { core, pre })
     }
 
     fn compare(&self, other: &Self) -> Ordering {
