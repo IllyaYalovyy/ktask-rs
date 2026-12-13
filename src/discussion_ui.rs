@@ -1,228 +1,216 @@
-//! The Discussion dialogs: every topic of a task reads as a chat thread, a reply is one
-//! text box, and a new topic is a title and a message. The task's brief stays on top. The
-//! owner never types an ID; each message shows the number the brief cites it by.
+//! A task's discussion workspace. Read receipts follow the thread on screen.
 use crate::{
+    app::Action,
     application::{
         Service,
-        brief::Brief,
         discussion::{Message, Topic},
-        now_ms,
     },
     clock::format_local,
     dialog::{Dialog, DialogKind, Field},
     presentation::task_text::brief_text,
 };
-use std::{collections::HashMap, fmt::Write};
+use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
+use std::collections::HashMap;
 
-const TOPIC: &str = "Topic";
-const TITLE: &str = "Topic title";
-const ACTION: &str = "Action";
 pub(crate) const MESSAGE: &str = "Message";
+const TITLE: &str = "Topic title";
 const BODY: &str = "Body";
-const REPLY: &str = "Reply";
-const NEW_TOPIC: &str = "New topic";
 
-/// What a refresh found: whether the dialog changed and whether the owner's read position
-/// moved, which changes the new-message counts behind it.
-#[derive(Default)]
-pub(crate) struct Refresh {
-    pub dialog: bool,
-    pub counts: bool,
+pub(crate) struct Workspace {
+    pub topics: Vec<Topic>,
+    pub selected: Option<i64>,
+    pub expanded_brief: bool,
+    pub agent_brief: String,
+    pub topic_offset: usize,
+    pub brief_scroll: usize,
+    pub max_brief_scroll: usize,
+    pub page_rows: i32,
+    pub rendered: crate::ui::DiscussionThread,
+    pub(crate) data_version: i64,
+    version: i64,
+    drafts: HashMap<Option<i64>, (i64, Vec<Field>)>,
 }
 
-/// A topic under the name the owner chooses it by.
-type Named<'a> = (String, &'a Topic);
+impl Workspace {
+    pub fn current(&self) -> Option<&Topic> {
+        self.topics
+            .iter()
+            .find(|topic| Some(topic.id) == self.selected)
+    }
+
+    pub fn neighbor(&self, delta: isize) -> Option<i64> {
+        let index = self.topics.iter().position(|t| Some(t.id) == self.selected);
+        let next = index.map_or(0, |i| i.saturating_add_signed(delta));
+        self.topics.get(next).map(|t| t.id)
+    }
+
+    pub fn key(&self, key: KeyEvent) -> Option<Action> {
+        match (key.modifiers, key.code) {
+            (KeyModifiers::CONTROL, KeyCode::Char('b')) => Some(Action::DiscussionBrief),
+            (_, KeyCode::Esc) if self.expanded_brief => Some(Action::DiscussionBrief),
+            (_, KeyCode::PageUp) => Some(Action::Scroll(-self.page_rows)),
+            (_, KeyCode::PageDown) => Some(Action::Scroll(self.page_rows)),
+            _ if self.expanded_brief => None,
+            (KeyModifiers::CONTROL, KeyCode::Char('n')) => Some(Action::DiscussionTopic(None)),
+            (KeyModifiers::ALT, KeyCode::Up | KeyCode::Down) => self
+                .neighbor(if key.code == KeyCode::Up { -1 } else { 1 })
+                .map(|id| Action::DiscussionTopic(Some(id))),
+            _ => None,
+        }
+    }
+}
 
 fn plain(error: crate::storage::Error) -> String {
     error.into_message()
 }
 
-/// The discussion of a task, with `selected` chosen for a reply. What the owner is shown
-/// counts as seen.
+fn fields(selected: Option<i64>) -> Vec<Field> {
+    if selected.is_some() {
+        vec![Field::multiline(MESSAGE, "")]
+    } else {
+        vec![Field::text(TITLE, ""), Field::multiline(BODY, "")]
+    }
+}
+
+fn topics(service: &Service, task: i64) -> Result<Vec<Topic>, String> {
+    let mut topics = service.discussion(task).map_err(plain)?;
+    // Topic ids are assigned on creation. A reply never changes a topic's place.
+    topics.reverse();
+    Ok(topics)
+}
+
+fn brief(service: &Service, task: i64) -> Result<(String, String), String> {
+    let Some(brief) = service.brief(task).map_err(plain)? else {
+        return Ok(("No brief yet.".into(), "No brief yet.".into()));
+    };
+    Ok((
+        brief_text(&brief, visible),
+        visible(&service.brief_prompt(task, brief.version).map_err(plain)?),
+    ))
+}
+
 pub(crate) fn show(
     service: &Service,
     task: i64,
     selected: Option<i64>,
 ) -> Result<(Dialog, bool), String> {
-    let topics = service.discussion(task).map_err(plain)?;
-    let brief = service.brief(task).map_err(plain)?;
-    let dialog = browser(task, selected, &topics, brief.as_ref());
-    let marked = service.mark_discussion_seen(task, &topics).map_err(plain)?;
-    Ok((dialog, marked))
-}
-
-/// The reply form for the question a task asks: the newest topic that asks one.
-pub(crate) fn reply(service: &Service, task: i64) -> Result<Dialog, String> {
-    let topics = service.discussion(task).map_err(plain)?;
-    let topic = service
-        .question_topic(task)
-        .map_err(plain)?
-        .ok_or("This task no longer asks a question")?;
-    let named = named(&topics);
-    let (name, topic) = named
-        .into_iter()
-        .find(|(_, candidate)| candidate.id == topic)
-        .ok_or("This task no longer asks a question")?;
-    service.mark_discussion_seen(task, &topics).map_err(plain)?;
-    let version = service.discussion_version(task).map_err(plain)?;
-    Ok(reply_form(task, version, &name, topic))
-}
-
-/// One text box under the whole thread, opened at its newest message.
-fn reply_form(task: i64, version: i64, name: &str, topic: &Topic) -> Dialog {
-    let mut dialog = Dialog::new(
-        DialogKind::DiscussionEdit {
-            task,
-            version,
-            topic: Some(topic.id),
-        },
-        name,
-        &thread(topic),
-        vec![Field::text(MESSAGE, "")],
-    );
-    dialog.scroll = usize::MAX;
-    dialog
-}
-
-/// The button that runs the chosen action.
-pub(crate) fn submit_label(dialog: &Dialog) -> &'static str {
-    if dialog.get(ACTION) == REPLY {
-        REPLY
-    } else {
-        NEW_TOPIC
-    }
-}
-
-fn browser(task: i64, selected: Option<i64>, topics: &[Topic], brief: Option<&Brief>) -> Dialog {
-    let named = named(topics);
-    let chosen = named
-        .iter()
-        .find(|(_, topic)| Some(topic.id) == selected)
-        .or(named.last());
-    let fields = match chosen {
-        Some((chosen, _)) => {
-            let names: Vec<_> = named.iter().map(|(name, _)| name.as_str()).collect();
-            vec![
-                Field::choice(ACTION, &[REPLY, NEW_TOPIC], REPLY),
-                Field::choice(TOPIC, &names, chosen),
-            ]
-        }
-        None => vec![Field::choice(ACTION, &[NEW_TOPIC], NEW_TOPIC)],
-    };
-    let body = if named.is_empty() {
-        "No topics yet.".to_owned()
-    } else {
-        named
-            .iter()
-            .map(|(name, topic)| format!("── {name} ──\n{}", thread(topic)))
-            .collect::<Vec<_>>()
-            .join("\n\n")
-    };
+    let data_version = service.data_version().map_err(plain)?;
+    let topics = topics(service, task)?;
+    let selected = selected.or_else(|| topics.first().map(|t| t.id));
     let mut dialog = Dialog::new(
         DialogKind::Discussion { task },
         &format!("Task #{task} · Discussion"),
-        &body,
-        fields,
+        "",
+        fields(selected),
     );
-    if let Some(brief) = brief {
-        dialog.pinned = brief_text(brief, visible);
-    }
-    // The discussion opens at its newest message, as a chat does.
+    let (preview, agent_brief) = brief(service, task)?;
+    dialog.pinned = preview;
     dialog.scroll = usize::MAX;
-    dialog
+    let mut state = Workspace {
+        topics,
+        selected,
+        expanded_brief: false,
+        agent_brief,
+        topic_offset: 0,
+        brief_scroll: 0,
+        max_brief_scroll: 0,
+        page_rows: 1,
+        rendered: Default::default(),
+        data_version,
+        version: service.discussion_version(task).map_err(plain)?,
+        drafts: HashMap::new(),
+    };
+    let marked = mark(service, task, &mut state)?;
+    dialog.discussion = Some(Box::new(state));
+    Ok((dialog, marked))
 }
 
-pub(crate) fn refresh(service: &Service, dialog: &mut Dialog) -> Result<Refresh, String> {
-    let DialogKind::Discussion { task } = dialog.kind else {
-        return Ok(Refresh::default());
+fn mark(service: &Service, task: i64, state: &mut Workspace) -> Result<bool, String> {
+    if state.expanded_brief {
+        return Ok(false);
+    }
+    let Some(topic) = state
+        .topics
+        .iter_mut()
+        .find(|t| Some(t.id) == state.selected && t.unread)
+    else {
+        return Ok(false);
     };
-    let topics = service.discussion(task).map_err(plain)?;
-    // Whatever arrives while the discussion is open is read as it arrives.
-    let counts = service.mark_discussion_seen(task, &topics).map_err(plain)?;
-    let brief = service.brief(task).map_err(plain)?;
-    let mut next = browser(task, None, &topics, brief.as_ref());
-    if next.body == dialog.body && next.pinned == dialog.pinned {
-        return Ok(Refresh {
-            dialog: false,
-            counts,
-        });
+    let marked = service.mark_topic_seen(task, topic).map_err(plain)?;
+    topic.unread = false;
+    Ok(marked)
+}
+
+pub(crate) fn select(
+    service: &Service,
+    dialog: &mut Dialog,
+    selected: Option<i64>,
+) -> Result<bool, String> {
+    let DialogKind::Discussion { task } = dialog.kind else {
+        return Ok(false);
+    };
+    let state = dialog.discussion.as_mut().expect("discussion workspace");
+    if state.selected == selected {
+        return Ok(false);
     }
-    // The owner's choices stay, and a reader at the newest message keeps following.
-    for field in &mut next.fields {
-        if let Some(old) = dialog.fields.iter().find(|old| old.label == field.label)
-            && field.choices.contains(&old.value)
-        {
-            field.value.clone_from(&old.value);
-        }
+    let current_version = service.discussion_version(task).map_err(plain)?;
+    let (version, next) = state
+        .drafts
+        .remove(&selected)
+        .unwrap_or_else(|| (current_version, fields(selected)));
+    let previous = std::mem::replace(&mut dialog.fields, next);
+    if previous.iter().any(|f| !f.value.is_empty()) {
+        state
+            .drafts
+            .insert(state.selected, (state.version, previous));
     }
+    state.version = version;
+    state.selected = selected;
+    dialog.focus = 0;
+    dialog.scroll = usize::MAX;
+    dialog.error.clear();
+    mark(service, task, state)
+}
+
+pub(crate) fn refresh(service: &Service, dialog: &mut Dialog) -> Result<bool, String> {
+    let DialogKind::Discussion { task } = dialog.kind else {
+        return Ok(false);
+    };
+    let state = dialog.discussion.as_mut().expect("discussion workspace");
+    let data_version = service.data_version().map_err(plain)?;
+    if state.data_version == data_version {
+        return Ok(false);
+    }
+    let updated = topics(service, task)?;
+    let (preview, agent_brief) = brief(service, task)?;
+    if state.topics == updated
+        && dialog.pinned == preview
+        && state.agent_brief == agent_brief
+        && !state
+            .current()
+            .is_some_and(|t| t.unread && !state.expanded_brief)
+    {
+        state.data_version = data_version;
+        return Ok(false);
+    }
+    state.topics = updated;
+    dialog.pinned = preview;
+    state.agent_brief = agent_brief;
+    mark(service, task, state)?;
+    state.data_version = data_version;
     if dialog.scroll >= dialog.max_scroll {
         dialog.scroll = usize::MAX;
     }
-    dialog.focus = dialog.focus.min(next.fields.len() - 1);
-    dialog.fields = next.fields;
-    dialog.body = next.body;
-    dialog.pinned = next.pinned;
-    Ok(Refresh {
-        dialog: true,
-        counts,
-    })
+    Ok(true)
 }
 
-/// Runs the form. Returns whether the owner's read position moved.
-pub(crate) fn apply(service: &mut Service, dialog: &mut Dialog) -> Result<bool, String> {
-    match dialog.kind {
-        DialogKind::Discussion { task } => {
-            *dialog = editor(service, task, dialog)?;
-            Ok(false)
-        }
-        DialogKind::DiscussionEdit {
-            task,
-            version,
-            topic,
-        } => {
-            let posted = save(service, task, version, topic, dialog)?;
-            let (next, marked) = show(service, task, Some(posted))?;
-            *dialog = next;
-            Ok(marked)
-        }
-        _ => unreachable!("discussion form"),
-    }
-}
-
-/// The form for the chosen action: a reply to the chosen topic, or a new topic.
-fn editor(service: &Service, task: i64, browser: &Dialog) -> Result<Dialog, String> {
-    let version = service.discussion_version(task).map_err(plain)?;
-    if browser.get(ACTION) != REPLY {
-        return Ok(Dialog::new(
-            DialogKind::DiscussionEdit {
-                task,
-                version,
-                topic: None,
-            },
-            NEW_TOPIC,
-            "Start a discussion with a title and a message.",
-            vec![Field::text(TITLE, ""), Field::multiline(BODY, "")],
-        ));
-    }
-    let topics = service.discussion(task).map_err(plain)?;
-    let (name, topic) = named(&topics)
-        .into_iter()
-        .find(|(name, _)| name == browser.get(TOPIC))
-        .ok_or("Choose a topic")?;
-    Ok(reply_form(task, version, &name, topic))
-}
-
-/// Posts the form and returns its topic.
-fn save(
-    service: &mut Service,
-    task: i64,
-    version: i64,
-    topic: Option<i64>,
-    dialog: &mut Dialog,
-) -> Result<i64, String> {
-    let (title, body) = match topic {
-        Some(_) => ("", dialog.get(MESSAGE)),
-        None => (dialog.get(TITLE), dialog.get(BODY)),
+pub(crate) fn apply(service: &mut Service, task: i64, dialog: &mut Dialog) -> Result<(), String> {
+    let state = dialog.discussion.as_ref().expect("discussion workspace");
+    let (version, topic) = (state.version, state.selected);
+    let (title, body) = if topic.is_some() {
+        ("", dialog.get(MESSAGE))
+    } else {
+        (dialog.get(TITLE), dialog.get(BODY))
     };
     if topic.is_none() && title.is_empty() {
         return Err("Give the topic a title first".into());
@@ -230,65 +218,27 @@ fn save(
     if body.is_empty() {
         return Err("Write a message first".into());
     }
-    let error = match service.post_discussion(task, Some(version), topic, title, body) {
-        Ok(posted) => return Ok(posted.topic),
-        Err(error) => error,
+    let posted = match service.post_discussion(task, Some(version), topic, title, body) {
+        Ok(posted) => posted,
+        Err(error) => {
+            if let Ok(current) = service.discussion_version(task)
+                && current != version
+            {
+                dialog.discussion.as_mut().unwrap().version = current;
+                return Err("Task changed while you were editing. Save again to use the current task version.".into());
+            }
+            return Err(plain(error));
+        }
     };
-    // The task's version, not the wording of an error, says that it changed.
-    if let Ok(current) = service.discussion_version(task)
-        && current != version
-    {
-        dialog.kind = DialogKind::DiscussionEdit {
-            task,
-            version: current,
-            topic,
-        };
-        return Err(
-            "Task changed while you were editing. Save again to use the current task version."
-                .into(),
-        );
+    let (mut next, _) = show(service, task, Some(posted.topic))?;
+    if let Some(old) = dialog.discussion.take() {
+        next.discussion.as_mut().unwrap().drafts = old.drafts;
     }
-    Err(plain(error))
+    *dialog = next;
+    Ok(())
 }
 
-/// Topics with the newest activity last. Equal titles are told apart by their creation order.
-fn named(topics: &[Topic]) -> Vec<Named<'_>> {
-    let mut seen: HashMap<String, usize> = HashMap::new();
-    let mut named: Vec<_> = topics
-        .iter()
-        .map(|topic| {
-            let title = visible(&topic.title).replace('\n', " ");
-            let count = seen.entry(title.clone()).or_default();
-            *count += 1;
-            let name = if *count == 1 {
-                title
-            } else {
-                format!("{title} ({count})")
-            };
-            (name, topic)
-        })
-        .collect();
-    named.sort_by_key(|(_, topic)| topic.messages.last().map(|message| message.id));
-    named
-}
-
-/// Every message of a topic in order, each with who wrote it, when, and its full text.
-fn thread(topic: &Topic) -> String {
-    let now = now_ms();
-    let mut output = String::new();
-    for message in &topic.messages {
-        writeln!(
-            output,
-            "{}\n{}\n",
-            heading(message, now),
-            visible(&message.body)
-        )
-        .unwrap();
-    }
-    output.trim_end().to_owned()
-}
-
-fn heading(message: &Message, now: i64) -> String {
+pub(crate) fn heading(message: &Message, now: i64) -> String {
     format!(
         "#{} · {} · {}",
         message.id,
@@ -297,7 +247,7 @@ fn heading(message: &Message, now: i64) -> String {
     )
 }
 
-fn visible(text: &str) -> String {
+pub(crate) fn visible(text: &str) -> String {
     text.chars()
         .filter(|c| !c.is_control() || *c == '\n')
         .collect()

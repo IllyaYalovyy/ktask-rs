@@ -22,28 +22,28 @@
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency reply form · 70x22 · keyboard+mouse
- project : ! #1 Resume dependency in Current
- 1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Question: Run ./setup-runtime. ────────────────────────────────────╮
-│#2 · remediator (codex/remediation) · <date>                        │
-│missing-runtime-tool. Missing from PATH. The fixture check needs    │
-│it. Acceptable versions: 1.2.3 or newer                             │
-│                                                                    │
-│Question: Run ./setup-runtime.                                      │
-│                                                                    │
-│Reply here: the planner revises the task from your answer and makes │
-│it ready.                                                           │
-│The unfinished work is kept as git stash "ktask: task #1 attempt    │
-│#1".                                                                │
-│Message                                                             │
-│▏                                                                   │
-│Enter / Ctrl-S: save · Tab: field · Esc: cancel                     │
-│                                                                    │
-│[Copy] [Save] [Cancel] [Up] [Down]                                  │
-│                                                                    │
+Task #1 · Discussion       Alt-↑↓ topics · ^N new · ^B brief · ^S send
+╭ Executive summary ─────────────────────────────────────────────────╮
+│Brief v1 not updated through #2: the ops model is unavailable       │
 ╰────────────────────────────────────────────────────────────────────╯
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+╭ Topics (2) ─────────────╮╭ #2 · remediator (codex/remediation) ────╮
+│› Question: Run ./setup-…││missing-runtime-tool. Missing from PATH. │
+│Created <date>           ││The fixture check needs it. Acceptable   │
+│Latest <date>            ││versions: 1.2.3 or newer                 │
+│  Dependency remediation ││                                         │
+│Created <date>           ││Question: Run ./setup-runtime.           │
+│Latest <date>            ││                                         │
+│                         ││Reply here: the planner revises the task │
+│                         ││from your answer and makes it ready.     │
+│                         ││The unfinished work is kept as git stash │
+│                         ││"ktask: task #1 attempt #1".             │
+│                         │╰ Question: Run ./setup-runtime. ─────────╯
+│                         │╭ Your reply ─────────────────────────────╮
+│                         ││Message                                  │
+│                         ││▏                                        │
+│                         ││                                         │
+╰─────────────────────────╯╰─────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ dependency question answered · 70x22 · keyboard+mouse
  project : No current task
  1 Current  2 Queue  3 History                   9 Config  0 Projects
@@ -97,34 +97,34 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ dependency reply form · 100x28 · keyboard+mouse
- project : ! #1 Resume dependency in Current
- 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Question for you                                                                                  │
-│‖ Setup <t> → – Baseline → × Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
-│→ ○ Commit╭ Question: Run ./setup-runtime. ────────────────────────────────────────────╮          │
-│#1 asks yo│#2 · remediator (codex/remediation) · <date>                                │          │
-╰──────────│missing-runtime-tool. Missing from PATH. The fixture check needs it.        │──────────╯
-╭ Activity │Acceptable versions: 1.2.3 or newer                                         │──────────╮
-│• remediat│                                                                            │ified     │
-│  ./setup-│Question: Run ./setup-runtime.                                              │          │
-│• Asked th│                                                                            │          │
-│• Uncommit│Reply here: the planner revises the task from your answer and makes it      │          │
-│  "ktask: │ready.                                                                      │          │
-│• executab│The unfinished work is kept as git stash "ktask: task #1 attempt #1".       │          │
-│  missing-│Message                                                                     │          │
-│• executab│▏                                                                           │          │
-│  required│Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │          │
-│  not foun│                                                                            │          │
-│• Current │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
-│• Task cre│                                                                            │          │
-│          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                ││                                                │
-│                                                ││                                                │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Report] [Enter Details] [D Mark done] [B Stop after] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+Task #1 · Discussion        Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────╮
+│Brief v1 not updated through #2: the ops model is unavailable                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Topics (2) ───────────────────╮╭ Question: Run ./setup-runtime. ─────────────────────────────────╮
+│› Question: Run ./setup-runtim…││◆ #2 · remediator (codex/remediation) · <date>                   │
+│Created <date>                 ││missing-runtime-tool. Missing from PATH. The fixture check needs │
+│Latest <date>                  ││it. Acceptable versions: 1.2.3 or newer                          │
+│  Dependency remediation       ││                                                                 │
+│Created <date>                 ││Question: Run ./setup-runtime.                                   │
+│Latest <date>                  ││                                                                 │
+│                               ││Reply here: the planner revises the task from your answer and    │
+│                               ││makes it ready.                                                  │
+│                               ││The unfinished work is kept as git stash "ktask: task #1 attempt │
+│                               ││#1".                                                             │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               │╰─────────────────────────────────────────────────────────────────╯
+│                               │╭ Your reply ─────────────────────────────────────────────────────╮
+│                               ││Message                                                          │
+│                               ││▏                                                                │
+│                               ││                                                                 │
+│                               ││                                                                 │
+╰───────────────────────────────╯╰─────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ dependency question answered · 100x28 · keyboard+mouse
  project : No current task
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects

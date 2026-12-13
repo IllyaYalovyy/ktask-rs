@@ -53,36 +53,36 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWER REMEDIATOR QUESTION · 100x30 · keyboard+mouse
- project : ! #1 Checks keep failing
- 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Question for you                                                                                  │
-│‖ Setup <t> → – Baseline → ✓ Implement <t> → ✗ Verify×11 <t> → ✓ Repair×11 <t> → ○ Review         │
-│→ ○ Validate → ○ Commit → – Push                                                                  │
-│#1 asks you: Keep or drop the legacy export?                                                      │
-╰──────────╭ Question: Keep or drop the legacy export? ─────────────────────────────────╮──────────╯
-╭ Activity │#1 · remediator (codex/remediation) · <date>                                │──────────╮
-│• remediat│Both readings satisfy the criteria                                          │ified     │
-│  drop the│                                                                            │          │
-│• Asked th│Question: Keep or drop the legacy export?                                   │          │
-│  export? │                                                                            │          │
-│• Uncommit│Reply here: the planner revises the task from your answer and makes it      │          │
-│  "ktask: │ready.                                                                      │          │
-│• Entered │The unfinished work is kept as git stash "ktask: task #1 attempt #1".       │          │
-│• Entered │Message                                                                     │          │
-│• Entered │▏                                                                           │          │
-│• Entered │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │          │
-│• Entered │                                                                            │          │
-│• Entered │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
-│• Entered │                                                                            │          │
-│• Entered ╰────────────────────────────────────────────────────────────────────────────╯          │
-│• Entered Verify                                ││                                                │
-│• Entered Verify                                ││                                                │
-│• Entered Verify                                ││                                                │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Report] [Enter Details] [D Mark done] [B Stop after] [F8 More]
-Run started
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+Task #1 · Discussion        Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────╮
+│Brief v1 not updated through #1: the ops model is unavailable                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Topics (1) ───────────────────╮╭ Question: Keep or drop the legacy export? ──────────────────────╮
+│› Question: Keep or drop the l…││◆ #1 · remediator (codex/remediation) · <date>                   │
+│Created <date>                 ││Both readings satisfy the criteria                               │
+│Latest <date>                  ││                                                                 │
+│                               ││Question: Keep or drop the legacy export?                        │
+│                               ││                                                                 │
+│                               ││Reply here: the planner revises the task from your answer and    │
+│                               ││makes it ready.                                                  │
+│                               ││The unfinished work is kept as git stash "ktask: task #1 attempt │
+│                               ││#1".                                                             │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               │╰─────────────────────────────────────────────────────────────────╯
+│                               │╭ Your reply ─────────────────────────────────────────────────────╮
+│                               ││Message                                                          │
+│                               ││▏                                                                │
+│                               ││                                                                 │
+│                               ││                                                                 │
+╰───────────────────────────────╯╰─────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ ANSWERED REMEDIATION COMPLETE · 100x30 · keyboard+mouse
  project : No current task
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects

@@ -29,37 +29,37 @@
 [w Reply] [r Answer] [p Pause] [o Report] [Enter Details] [D Mark done] [B Stop after] [F8 More]
 Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ ANSWER FORM · 100x30 · keyboard
- project : ! #1 Ask owner
- 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Question for you                                                                                  │
-│‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
-│→ ○ Commit → – Push                                                                               │
-│#1 asks you: Which content?                                                                       │
-╰──────────╭ Question: Which content? ──────────────────────────────────────────────────╮──────────╯
-╭ Activity │#1 · remediator (codex/remediation) · <date>                                │──────────╮
-│• remediat│Owner action is required before delivery can continue                       │ified     │
-│  content?│                                                                            │          │
-│• Asked th│Question: Which content?                                                    │          │
-│• Current │                                                                            │          │
-│• Task cre│Reply here: the planner revises the task from your answer and makes it      │          │
-│          │ready.                                                                      │          │
-│          │Message                                                                     │          │
-│          │▏                                                                           │          │
-│          │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │          │
-│          │                                                                            │          │
-│          │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
-│          │                                                                            │          │
-│          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Report] [Enter Details] [D Mark done] [B Stop after] [F8 More]
-This task asks you a question · w replies
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+@@ ANSWER FORM · 100x30 · keyboard+mouse
+Task #1 · Discussion        Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────╮
+│Brief v1 not updated through #1: the ops model is unavailable                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Topics (1) ───────────────────╮╭ Question: Which content? ───────────────────────────────────────╮
+│› Question: Which content?     ││◆ #1 · remediator (codex/remediation) · <date>                   │
+│Created <date>                 ││Owner action is required before delivery can continue            │
+│Latest <date>                  ││                                                                 │
+│                               ││Question: Which content?                                         │
+│                               ││                                                                 │
+│                               ││Reply here: the planner revises the task from your answer and    │
+│                               ││makes it ready.                                                  │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               │╰─────────────────────────────────────────────────────────────────╯
+│                               │╭ Your reply ─────────────────────────────────────────────────────╮
+│                               ││Message                                                          │
+│                               ││▏                                                                │
+│                               ││                                                                 │
+│                               ││                                                                 │
+╰───────────────────────────────╯╰─────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ ANSWERED TASK COMPLETE · 100x30 · keyboard
  project : No current task
  1 Current  2 Queue  3 History                                                 9 Config  0 Projects
@@ -90,37 +90,6 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
 [a Add] [u Readiness] [S Stats] [l Events] [? Help] [q Quit]
 This task asks you a question · w replies
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ ANSWER FORM · 100x30 · mouse
- project : ! #1 Ask owner
- 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ─────────────────────────────────────────────────────────────────────[g Path]─[o Report]╮
-│Question for you                                                                                  │
-│‖ Setup <t> → – Baseline → ✓ Implement <t> → ✓ Repair <t> → ○ Verify → ○ Review → ○ Validate      │
-│→ ○ Commit → – Push                                                                               │
-│#1 asks you: Which content?                                                                       │
-╰──────────╭ Question: Which content? ──────────────────────────────────────────────────╮──────────╯
-╭ Activity │#1 · remediator (codex/remediation) · <date>                                │──────────╮
-│• remediat│Owner action is required before delivery can continue                       │ified     │
-│  content?│                                                                            │          │
-│• Asked th│Question: Which content?                                                    │          │
-│• Current │                                                                            │          │
-│• Task cre│Reply here: the planner revises the task from your answer and makes it      │          │
-│          │ready.                                                                      │          │
-│          │Message                                                                     │          │
-│          │▏                                                                           │          │
-│          │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │          │
-│          │                                                                            │          │
-│          │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
-│          │                                                                            │          │
-│          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[w Reply] [r Answer] [p Pause] [o Report] [Enter Details] [D Mark done] [B Stop after] [F8 More]
-Run started
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ ANSWERED TASK COMPLETE · 100x30 · mouse
  project : No current task

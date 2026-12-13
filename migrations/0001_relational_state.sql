@@ -423,9 +423,14 @@ CREATE TABLE escalations (
 ) STRICT;
 CREATE INDEX ix_escalations_task ON escalations(task_id, revision);
 
--- The owner's latest seen AI message for each task. An absent row means nothing was seen.
+-- The owner's read positions for a whole discussion and for individual displayed topics.
 CREATE TABLE discussion_reads (
     task_id INTEGER PRIMARY KEY REFERENCES tasks(id) ON DELETE CASCADE,
+    seen_message_id INTEGER NOT NULL CHECK (seen_message_id > 0)
+) STRICT;
+
+CREATE TABLE discussion_topic_reads (
+    topic_id INTEGER PRIMARY KEY REFERENCES discussion_topics(id) ON DELETE CASCADE,
     seen_message_id INTEGER NOT NULL CHECK (seen_message_id > 0)
 ) STRICT;
 
@@ -1485,6 +1490,8 @@ CREATE INDEX ix_attempts_project ON attempts(project_id, id);
 CREATE INDEX ix_attempts_revision ON attempts(task_id, revision);
 CREATE INDEX ix_sessions_task ON ai_sessions(task_id, project_id);
 CREATE INDEX ix_steps_session ON attempt_steps(session_id);
+CREATE INDEX ix_steps_remediated_task ON attempt_steps(task_id, session_id)
+    WHERE role='remediation' AND state='succeeded';
 CREATE INDEX ix_steps_check ON attempt_steps(project_check_id);
 CREATE INDEX ix_steps_repeat_check ON attempt_steps(attempt_id, repeat_check_after_step, id)
     WHERE repeat_check_run IS NOT NULL;
@@ -1563,6 +1570,7 @@ SELECT t.*, r.revision, r.lifecycle AS revision_lifecycle,
     (SELECT count(*) FROM discussion_messages m WHERE m.task_id = t.id) AS discussion_messages,
     (SELECT count(*) FROM discussion_messages m WHERE m.task_id = t.id AND m.author_kind = 'ai'
         AND m.id > coalesce((SELECT seen_message_id FROM discussion_reads WHERE task_id = t.id), 0)
+        AND m.id > coalesce((SELECT seen_message_id FROM discussion_topic_reads WHERE topic_id = m.topic_id), 0)
     ) AS new_discussion_messages
 FROM tasks t
 LEFT JOIN task_revisions r ON r.task_id = t.id AND r.revision =

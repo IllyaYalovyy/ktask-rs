@@ -280,8 +280,7 @@ pub(super) fn draw(
     area: Rect,
     menu: Option<Rect>,
 ) {
-    app.reconcile();
-    let visible = app.visible();
+    let visible = app.reconcile();
     let catalog = app.catalog();
     frame.render_widget(
         Paragraph::new(Line::styled(
@@ -364,14 +363,14 @@ pub(super) fn draw(
     }
     let position = visible
         .iter()
-        .position(|id| Some(*id) == app.catalog().selected);
+        .position(|&i| Some(app.source()[i].id) == app.catalog().selected);
     app.page_size = list.height.saturating_sub(2) as usize;
     app.list_rect = list;
     // Bound the model column. The discussion cell takes its space from the title.
     let row_width = usize::from(list.width.saturating_sub(4));
     let id_width = visible
         .iter()
-        .copied()
+        .map(|&i| app.source()[i].id)
         .max()
         .map_or(3, |id| id.to_string().len().max(3));
     let status_width = app
@@ -421,7 +420,7 @@ pub(super) fn draw(
     } else {
         let entries: Vec<_> = visible
             .iter()
-            .filter_map(|id| app.task(*id))
+            .map(|&i| &app.source()[i])
             .map(|task| {
                 let (status, status_color) = row_status(app, task);
                 let revision = app.catalog_revision(task);
@@ -472,10 +471,11 @@ pub(super) fn draw(
             &mut app.catalog_mut().state,
         );
         let offset = app.catalog().state.offset();
-        for (row, id) in visible.iter().skip(offset).take(app.page_size).enumerate() {
+        for (row, &i) in visible.iter().skip(offset).take(app.page_size).enumerate() {
+            let id = app.source()[i].id;
             app.hits.push((
                 Rect::new(list.x + 1, list.y + 1 + row as u16, list.width - 2, 1),
-                Action::Select(*id),
+                Action::Select(id),
             ));
             app.selection.zone(Rect::new(
                 list.x + 3,

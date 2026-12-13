@@ -523,25 +523,24 @@ impl StoredWorkspace {
             if !matches!(dialog.kind, DialogKind::Discussion { .. }) {
                 return false;
             }
-            screen.last_tick = Instant::now();
             let refreshed = crate::discussion_ui::refresh(&self.service, dialog);
-            return match refreshed {
-                Ok(refresh) => {
-                    // What arrived while the discussion is open is current behind it too:
-                    // read messages stop counting as new, and Task Details has the brief.
-                    if (refresh.counts || refresh.dialog)
-                        && let Err(error) = self.reload(screen)
+            let changed = match refreshed {
+                Ok(true) => {
+                    if let Err(error) = self.reload(screen)
                         && let Some(dialog) = &mut screen.dialog
                     {
                         dialog.error = error;
                     }
-                    refresh.dialog || refresh.counts
+                    true
                 }
+                Ok(false) => false,
                 Err(error) => {
                     dialog.error = error;
                     true
                 }
             };
+            screen.last_tick = Instant::now();
+            return changed;
         }
         let changed = self.poll_queue_launch(screen) || self.refresh(screen);
         // A slow snapshot must not make every queued input trigger another
@@ -1339,7 +1338,7 @@ impl StoredWorkspace {
             | DialogKind::Overwrite { .. }
             | DialogKind::BreakdownReview { .. }
             | DialogKind::Discussion { .. }
-            | DialogKind::DiscussionEdit { .. }
+            | DialogKind::DemoReply(_)
             | DialogKind::ProjectModels(_)
             | DialogKind::UserDefaults(_)
             | DialogKind::ApplyDefaults(_)
@@ -1507,6 +1506,30 @@ impl StoredWorkspace {
 impl Backend for StoredWorkspace {
     fn act(&mut self, screen: &mut Screen, action: Action) {
         match action {
+            Action::DiscussionTopic(topic) => {
+                if let Some(dialog) = &mut screen.dialog {
+                    match crate::discussion_ui::select(&self.service, dialog, topic) {
+                        Ok(true) => {
+                            if let Err(error) = self.reload(screen) {
+                                screen.message(error);
+                            }
+                        }
+                        Ok(false) => {}
+                        Err(error) => dialog.error = error,
+                    }
+                }
+            }
+            Action::DiscussionBrief => {
+                if let Some(dialog) = &mut screen.dialog
+                    && let Some(state) = &mut dialog.discussion
+                {
+                    state.expanded_brief = !state.expanded_brief;
+                    state.brief_scroll = 0;
+                    if !state.expanded_brief {
+                        state.data_version = -1;
+                    }
+                }
+            }
             Action::CheckHistoryPr => self.check_history_pr(screen),
             Action::Readiness => {
                 self.open_readiness(screen);
@@ -1594,10 +1617,23 @@ impl Backend for StoredWorkspace {
             Action::ExportSettings | Action::ImportSettings => Some(self.open_settings(action)?),
             Action::Breakdown => Some(self.propose_breakdown(screen)?),
             Action::QueueReview => Some(self.start_queue_review(screen)?),
-            Action::Discussion => {
-                let Some(task) = target else { return Ok(None) };
-                let (dialog, marked) =
-                    crate::discussion_ui::show(&self.service, task.id as i64, None)?;
+            Action::Discussion | Action::Reply => {
+                let (task, selected) = if action == Action::Reply {
+                    let Some(task) = screen.asking() else {
+                        return Ok(None);
+                    };
+                    let id = task.id as i64;
+                    let topic = self
+                        .service
+                        .question_topic(id)
+                        .map_err(|e| e.to_string())?
+                        .ok_or("This task no longer asks a question")?;
+                    (id, Some(topic))
+                } else {
+                    let Some(task) = target else { return Ok(None) };
+                    (task.id as i64, None)
+                };
+                let (dialog, marked) = crate::discussion_ui::show(&self.service, task, selected)?;
                 if marked {
                     self.reload(screen)?;
                 }
@@ -1630,10 +1666,6 @@ impl Backend for StoredWorkspace {
                 forms::control(action, task)
                     .map(|dialog| project_view::with_version(dialog, &self.stored, task.id))
             }),
-            Action::Reply => screen
-                .asking()
-                .map(|task| crate::discussion_ui::reply(&self.service, task.id as i64))
-                .transpose()?,
             Action::AskOps => screen
                 .current()
                 .map(|task| forms::ask_ops(task.id, &task.definition().title)),
@@ -1661,21 +1693,10 @@ impl Backend for StoredWorkspace {
     }
 
     fn apply(&mut self, screen: &mut Screen, dialog: &mut Dialog) -> Result<bool, String> {
-        if matches!(
-            dialog.kind,
-            DialogKind::Discussion { .. } | DialogKind::DiscussionEdit { .. }
-        ) {
-            let posting = match dialog.kind {
-                DialogKind::DiscussionEdit { task, .. } => Some(task),
-                _ => None,
-            };
-            let marked = crate::discussion_ui::apply(&mut self.service, dialog)?;
-            if let Some(task) = posting {
-                self.brief_in_background(screen, task)?;
-            }
-            if posting.is_some() || marked {
-                self.reload(screen)?;
-            }
+        if let DialogKind::Discussion { task } = dialog.kind {
+            crate::discussion_ui::apply(&mut self.service, task, dialog)?;
+            self.brief_in_background(screen, task)?;
+            self.reload(screen)?;
             return Ok(false);
         }
         if matches!(&dialog.kind, DialogKind::Move(proposal) if proposal.position == proposal.original)

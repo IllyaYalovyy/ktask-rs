@@ -70,12 +70,7 @@ pub enum DialogKind {
     Discussion {
         task: i64,
     },
-    DiscussionEdit {
-        task: i64,
-        version: i64,
-        /// The topic replied to; a new topic has none.
-        topic: Option<i64>,
-    },
+    DemoReply(usize),
     Task {
         id: Option<usize>,
         insert: bool,
@@ -456,6 +451,7 @@ impl From<String> for InspectBody {
 }
 
 pub struct Dialog {
+    pub(crate) discussion: Option<Box<crate::discussion_ui::Workspace>>,
     pub expected: Option<crate::application::VersionedTask>,
     pub kind: DialogKind,
     pub title: String,
@@ -479,6 +475,7 @@ pub struct Dialog {
 impl Dialog {
     pub fn new(kind: DialogKind, title: &str, body: &str, fields: Vec<Field>) -> Self {
         Self {
+            discussion: None,
             expected: None,
             kind,
             title: title.into(),
@@ -567,7 +564,14 @@ impl Dialog {
     }
 
     pub fn scroll_by(&mut self, delta: i32) {
-        if let DialogKind::Move(proposal) = &mut self.kind {
+        if let Some(state) = &mut self.discussion
+            && state.expanded_brief
+        {
+            state.brief_scroll = state
+                .brief_scroll
+                .saturating_add_signed(delta as isize)
+                .min(state.max_brief_scroll);
+        } else if let DialogKind::Move(proposal) = &mut self.kind {
             if proposal.select(proposal.position.saturating_add_signed(delta as isize)) {
                 self.error.clear();
             }
@@ -748,7 +752,9 @@ impl Dialog {
                             self.choice_changed();
                         }
                         self.error.clear();
-                        self.scroll = 0;
+                        if self.discussion.is_none() {
+                            self.scroll = 0;
+                        }
                         if let DialogKind::Inspect {
                             match_sequence,
                             search,
@@ -791,7 +797,9 @@ impl Dialog {
     pub fn paste(&mut self, text: &str) {
         if !text.is_empty() {
             self.error.clear();
-            self.scroll = 0;
+            if self.discussion.is_none() {
+                self.scroll = 0;
+            }
             if let DialogKind::Inspect {
                 match_sequence,
                 search,

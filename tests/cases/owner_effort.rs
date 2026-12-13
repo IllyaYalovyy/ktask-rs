@@ -253,15 +253,17 @@ fn tui_actions_are_counted_by_keyboard_and_mouse() -> Result {
         let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, 100, 30)?;
         t.screen("question", |s| s.contains("[w Reply]"))?;
         press(&mut t, mouse, "w Reply", "w")?;
-        t.screen("reply form", |s| s.contains("[Save]"))?;
+        t.screen("reply form", |s| s.contains("[Send]"))?;
         // The planner answers the reply in the background; held until Close is clicked, it
         // cannot move the dialog's buttons between the frame that finds Close and the click.
         let hold = f.scratch.path().join("hold-planner");
         std::fs::write(&hold, "")?;
         t.send("Human answer: verified")?;
         t.screen("reply typed", |s| s.contains("Human answer: verified"))?;
-        press(&mut t, mouse, "Save", "\x13")?;
-        t.screen("replied", |s| s.contains("Task #1 · Discussion"))?;
+        press(&mut t, mouse, "Send", "\x13")?;
+        t.screen("replied", |s| {
+            s.contains("· owner ·") && s.contains("Human answer: verified")
+        })?;
         press(&mut t, mouse, "Close", "\x1b")?;
         std::fs::remove_file(hold)?;
         t.screen("replied and finished", |s| {

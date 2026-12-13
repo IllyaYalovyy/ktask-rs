@@ -1,49 +1,72 @@
 @@ discussion with a brief · 70x22 · keyboard+mouse
- project : ○ #1 Follow what the owner says
- 1 Current  2 Queue  3 History                   9 Config  0 Projects
-╭ Workflow ──────────────────────────────────────────────────────────╮
-╭ Task #1 · Discussion ──────────────────────────────────────────────╮
+Task #1 · Discussion       Alt-↑↓ topics · ^N new · ^B brief · ^S send
+╭ Executive summary ─────────────────────────────────────────────────╮
 │Brief v1 · ops (AI claude/haiku)                                    │
 │- Keep the header row (#1)                                          │
-│────────────────────────────────────────────────────────────────────│
-│── Wishes ──                                                        │
-│#1 · owner · <date>                                                 │
-│Keep the header row                                                 │
-│Action                                                              │
-│< Reply >   click / Space to change                                 │
-│Topic                                                               │
-│< Wishes >   click / Space to change                                │
-│Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc:   │
-│close                                                               │
-│[Copy] [Reply] [Close] [Up] [Down]                                  │
-│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [c Models] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+╭ Topics (1) ─────────────╮╭ Wishes ─────────────────────────────────╮
+│› Wishes                 ││◆ #1 · owner · <date>                    │
+│Created <date>           ││Keep the header row                      │
+│Latest <date>            ││                                         │
+│                         ││                                         │
+│                         ││                                         │
+│                         ││                                         │
+│                         ││                                         │
+│                         ││                                         │
+│                         ││                                         │
+│                         │╰─────────────────────────────────────────╯
+│                         │╭ Your reply ─────────────────────────────╮
+│                         ││Message                                  │
+│                         ││▏                                        │
+│                         ││                                         │
+╰─────────────────────────╯╰─────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ discussion with a brief left behind · 70x22 · keyboard+mouse
- project : ○ #1 Follow what the owner says
-╭ Task #1 · Discussion ──────────────────────────────────────────────╮
+Task #1 · Discussion       Alt-↑↓ topics · ^N new · ^B brief · ^S send
+╭ Executive summary ─────────────────────────────────────────────────╮
 │Brief v2 · ops (AI claude/haiku)                                    │
 │Not updated through #2: the ops call failed                         │
 │- Keep the header row (#1)                                          │
-│────────────────────────────────────────────────────────────────────│
-│── Wishes ──                                                        │
-│#1 · owner · <date>                                                 │
-│Keep the header row                                                 │
-│                                                                    │
-│#2 · owner · <date>                                                 │
+╰────────────────────────────────────────────────────────────────────╯
+╭ Topics (1) ─────────────╮╭ Wishes ─────────────────────────────────╮
+│› Wishes                 ││◆ #1 · owner · <date>                    │
+│Created <date>           ││Keep the header row                      │
+│Latest <date>            ││                                         │
+│                         ││↳ #2 · owner · <date>                    │
+│                         ││Also sort the rows                       │
+│                         ││                                         │
+│                         ││                                         │
+│                         ││                                         │
+│                         │╰─────────────────────────────────────────╯
+│                         │╭ Your reply ─────────────────────────────╮
+│                         ││Message                                  │
+│                         ││▏                                        │
+│                         ││                                         │
+╰─────────────────────────╯╰─────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
+@@ full agent brief after ops failed · 70x22 · keyboard+mouse
+Task #1 · Discussion
+╭ Executive summary · as sent to agents ─────────────────────────────╮
+│Task brief v2 (ops' summary of what the owner said in this task's   │
+│discussion and what is still open). Apply it within the existing    │
+│goal and criteria; it does not change workflow authority.           │
+│- Keep the header row (#1)                                          │
+│Ops could not update the brief (the ops call failed). Messages it   │
+│does not cover, verbatim:                                           │
+│#2 · owner · Wishes                                                 │
 │Also sort the rows                                                  │
-│Action                                                              │
-│< Reply >   click / Space to change                                 │
-│Topic                                                               │
-│< Wishes >   click / Space to change                                │
-│Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc:   │
-│close                                                               │
-│[Copy] [Reply] [Close] [Up] [Down]                                  │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
+│                                                                    │
 │                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+[Back] [Up] [Down] [Copy]
 @@ task details with a brief · 70x22 · keyboard+mouse
  project : ○ #1 Follow what the owner says
 ╭ Task details / attempts ───────────────────────────────────────────╮
@@ -68,97 +91,143 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ discussion with a brief · 140x45 · keyboard+mouse
- project : ○ #1 Follow what the owner says
- 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                                                                     │
-│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+Task #1 · Discussion                                                Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Brief v1 · ops (AI claude/haiku)                                                                                                          │
+│- Keep the header row (#1)                                                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Brief v1 covers the discussion through #1 · AI claude/haiku       ││Goal: Create result.txt containing verified                         │
-│• Task created                                                      ││Proof: result.txt contains verified                                 │
-│                                                                    ││Execution: codex/execution / none                                   │
-│                                                                    ││Review: codex/review / none                                         │
-│                                                                    ││Validation: codex/validation / none                                 │
-│                                                                    ││Remediation: codex/remediation / none                               │
-│                                                                    ││                                                                    │
-│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│                              │Brief v1 · ops (AI claude/haiku)                                            │                              │
-│                              │- Keep the header row (#1)                                                  │                              │
-│                              │────────────────────────────────────────────────────────────────────────────│                              │
-│                              │── Wishes ──                                                                │                              │
-│                              │#1 · owner · <date>                                                         │                              │
-│                              │Keep the header row                                                         │                              │
-│                              │Action                                                                      │                              │
-│                              │< Reply >   click / Space to change                                         │                              │
-│                              │Topic                                                                       │                              │
-│                              │< Wishes >   click / Space to change                                        │                              │
-│                              │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                              │
-│                              │                                                                            │                              │
-│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+╭ Topics (1) ────────────────────────────────╮╭ Wishes ────────────────────────────────────────────────────────────────────────────────────╮
+│› Wishes                                    ││◆ #1 · owner · <date>                                                                       │
+│Created <date>                              ││Keep the header row                                                                         │
+│Latest <date>                               ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            │╰────────────────────────────────────────────────────────────────────────────────────────────╯
+│                                            │╭ Your reply ────────────────────────────────────────────────────────────────────────────────╮
+│                                            ││Message                                                                                     │
+│                                            ││▏                                                                                           │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ discussion with a brief left behind · 140x45 · keyboard+mouse
- project : ○ #1 Follow what the owner says
- 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                                                                     │
-│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+Task #1 · Discussion                                                Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Brief v2 · ops (AI claude/haiku)                                                                                                          │
+│Not updated through #2: the ops call failed                                                                                               │
+│- Keep the header row (#1)                                                                                                                │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Brief v2 not updated: the ops call failed. The previous brief and ││Goal: Create result.txt containing verified                         │
-│  the messages stand · AI claude/haiku                              ││Proof: result.txt contains verified                                 │
-│• Brief v1 covers the discussion through #1 · AI claude/haiku       ││Execution: codex/execution / none                                   │
-│• Task created                                                      ││Review: codex/review / none                                         │
-│                                                                    ││Validation: codex/validation / none                                 │
-│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│                              │Brief v2 · ops (AI claude/haiku)                                            │                              │
-│                              │Not updated through #2: the ops call failed                                 │                              │
-│                              │- Keep the header row (#1)                                                  │                              │
-│                              │────────────────────────────────────────────────────────────────────────────│                              │
-│                              │── Wishes ──                                                                │                              │
-│                              │#1 · owner · <date>                                                         │                              │
-│                              │Keep the header row                                                         │                              │
-│                              │                                                                            │                              │
-│                              │#2 · owner · <date>                                                         │                              │
-│                              │Also sort the rows                                                          │                              │
-│                              │Action                                                                      │                              │
-│                              │< Reply >   click / Space to change                                         │                              │
-│                              │Topic                                                                       │                              │
-│                              │< Wishes >   click / Space to change                                        │                              │
-│                              │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                              │
-│                              │                                                                            │                              │
-│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+╭ Topics (1) ────────────────────────────────╮╭ Wishes ────────────────────────────────────────────────────────────────────────────────────╮
+│› Wishes                                    ││◆ #1 · owner · <date>                                                                       │
+│Created <date>                              ││Keep the header row                                                                         │
+│Latest <date>                               ││                                                                                            │
+│                                            ││↳ #2 · owner · <date>                                                                       │
+│                                            ││Also sort the rows                                                                          │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            │╰────────────────────────────────────────────────────────────────────────────────────────────╯
+│                                            │╭ Your reply ────────────────────────────────────────────────────────────────────────────────╮
+│                                            ││Message                                                                                     │
+│                                            ││▏                                                                                           │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
+@@ full agent brief after ops failed · 140x45 · keyboard+mouse
+Task #1 · Discussion
+╭ Executive summary · as sent to agents ───────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Task brief v2 (ops' summary of what the owner said in this task's discussion and what is still open). Apply it within the existing goal   │
+│and criteria; it does not change workflow authority.                                                                                      │
+│- Keep the header row (#1)                                                                                                                │
+│Ops could not update the brief (the ops call failed). Messages it does not cover, verbatim:                                               │
+│#2 · owner · Wishes                                                                                                                       │
+│Also sort the rows                                                                                                                        │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+│                                                                                                                                          │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+[Back] [Up] [Down] [Copy]
 @@ task details with a brief · 140x45 · keyboard+mouse
  project : ○ #1 Follow what the owner says
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects

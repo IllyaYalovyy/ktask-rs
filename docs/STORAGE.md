@@ -322,6 +322,7 @@ erDiagram
 erDiagram
     tasks ||--o{ discussion_topics : "task_id"
     tasks ||--o| discussion_reads : "task_id"
+    discussion_topics ||--o| discussion_topic_reads : "topic_id"
     discussion_topics ||--o{ discussion_messages : "task_id, topic_id"
     discussion_messages ||--o| escalations : "task_id, message_id"
     task_revisions ||--o{ escalations : "task_id, revision"
@@ -671,6 +672,7 @@ Check counts come from complete project-owned reports in [the reporting contract
 - FK `(attempt_id, project_id, task_id, revision)` → `attempts(id, project_id, task_id, revision)`.
 - Index `ix_steps_check`: `INDEX ix_steps_check ON attempt_steps(project_check_id)`.
 - Index `ix_steps_check_source`: `INDEX ix_steps_check_source ON attempt_steps(project_id, source_tree, command, working_directory, id DESC) WHERE role='check' AND reused_from_step_id IS NULL AND state IN ('succeeded','failed')`.
+- Index `ix_steps_remediated_task`: `INDEX ix_steps_remediated_task ON attempt_steps(task_id, session_id) WHERE role='remediation' AND state='succeeded'`.
 - Index `ix_steps_repeat_check`: `INDEX ix_steps_repeat_check ON attempt_steps(attempt_id, repeat_check_after_step, id) WHERE repeat_check_run IS NOT NULL`.
 - Index `ix_steps_session`: `INDEX ix_steps_session ON attempt_steps(session_id)`.
 - UQ `(id, task_id, revision)`.
@@ -810,9 +812,9 @@ worker, reviewer, judge, remediator, ops or ktask) is derived from `author_kind`
 
 ### discussion_reads
 
-The owner's read position advances through the last AI message in the discussion snapshot
-they opened or printed. A missing row leaves all AI messages new. A later post stays new,
-and acknowledging an older snapshot leaves the read position where it is.
+Printing the whole discussion advances the owner's task-wide read position through the last AI
+message in that snapshot. A message is new when it is above both the task and topic positions.
+A missing position starts at zero. Neither position can move backwards.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
@@ -821,6 +823,18 @@ and acknowledging an older snapshot leaves the read position where it is.
 
 - PK `(task_id)`.
 - FK `(task_id)` → `tasks(id)` ON DELETE CASCADE.
+
+### discussion_topic_reads
+
+Opening a topic in the TUI advances its read position through the latest displayed AI message.
+
+| Column | Type | Nullable | Definition |
+| --- | --- | --- | --- |
+| `topic_id` | INTEGER | no | Topic the owner opened. |
+| `seen_message_id` | INTEGER | no | Highest acknowledged AI message ID in this topic. |
+
+- PK `(topic_id)`.
+- FK `(topic_id)` → `discussion_topics(id)` ON DELETE CASCADE.
 
 ### discussion_topics
 

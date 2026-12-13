@@ -906,10 +906,18 @@ fn queue_review_pty_cancels_retries_shows_stale_reports_and_posts_questions() ->
             terminal.screen("task #3 selected", |s| s.contains("› #3 "))?;
             press(&mut terminal, mouse, "d Discussion", "d")?;
             let question = terminal.screen("question in task discussion", |s| {
-                s.contains("< Reply >")
-                    && s.contains("planner (queue codex/queue-planner)")
-                    && s.contains("Which report behavior should change?")
+                s.contains("Task #3 · Discussion") && s.contains("[Send]")
             })?;
+            let thread = super::question_thread(&question);
+            assert!(
+                question.contains("planner (queue codex/queue-planner)")
+                    || thread.contains("planner (queue codex/queue-planner)"),
+                "{question}"
+            );
+            assert!(
+                thread.contains("Which report behavior should change?"),
+                "{question}"
+            );
             support::record("QUEUE REVIEW QUESTION IN TASK DISCUSSION", mouse, &question);
             press(&mut terminal, mouse, "Close", "\x1b")?;
             terminal.screen("discussion closed", |s| !s.contains("[Close]"))?;

@@ -137,28 +137,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 ╰────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW QUESTION IN TASK DISCUSSION · 70x22 · keyboard+mouse
- project : ! #1 Export CSV
-╭ Task #3 · Discussion ──────────────────────────────────────────────╮
+Task #3 · Discussion       Alt-↑↓ topics · ^N new · ^B brief · ^S send
+╭ Executive summary ─────────────────────────────────────────────────╮
 │Brief v1 not updated through #1: the ops model is unavailable       │
-│────────────────────────────────────────────────────────────────────│
-│── Question: Which report behavior should change? ──                │
-│#1 · planner (queue codex/queue-planner) · <date>                   │
-│Only the owner knows who reads the reports.                         │
-│                                                                    │
-│Question: Which report behavior should change?                      │
-│                                                                    │
-│Reply here: the planner revises the task from your answer and makes │
-│it ready.                                                           │
-│Action                                                              │
-│< Reply >   click / Space to change                                 │
-│Topic                                                               │
-│< Question: Which report behavior should change? >   click / Space t│
-│Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc:   │
-│close                                                               │
-│[Copy] [Reply] [Close] [Up] [Down]                                  │
-│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+╭ Topics (1) ─────────────╮╭ Question: Which report behavior should… ╮
+│› Question: Which report…││◆ #1 · planner (queue                    │
+│Created <date>           ││codex/queue-planner) · <date>            │
+│Latest <date>            ││Only the owner knows who reads the       │
+│                         ││reports.                                 │
+│                         ││                                         │
+│                         ││Question: Which report behavior should   │
+│                         ││change?                                  │
+│                         ││                                         │
+│                         ││Reply here: the planner revises the task │
+│                         ││from your answer and makes it ready.     │
+│                         │╰─────────────────────────────────────────╯
+│                         │╭ Your reply ─────────────────────────────╮
+│                         ││Message                                  │
+│                         ││▏                                        │
+│                         ││                                         │
+╰─────────────────────────╯╰─────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ QUEUE REVIEW PENDING · 120x30 · keyboard+mouse
  project : ○ #1 Export CSV
  1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
@@ -346,33 +346,33 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
                      ╰────────────────────────────────────────────────────────────────────────────╯
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ QUEUE REVIEW QUESTION IN TASK DISCUSSION · 120x30 · keyboard+mouse
- project : ! #1 Export CSV
- 1 Current  2 Queue  3 History                                                                     9 Config  0 Projects
- Queue · 4 shown / 4 total · execution order
-[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
-╭ Queue · 3 / 4 · Model ───────────────────────────────────────────────────────────╮╭ Details ─────────────────────────╮
-│  #1   Pending  Expo╭ Task #3 · Discussion ──────────────────────────────────────────────────────╮s                   │
-│  #2   Pending  Defi│Brief v1 not updated through #1: the ops model is unavailable               │I                   │
-│› #3   Draft    Rev │────────────────────────────────────────────────────────────────────────────│                    │
-│  #4   Pending  Expo│── Question: Which report behavior should change? ──                        │h report behavior   │
-│                    │#1 · planner (queue codex/queue-planner) · <date>                           │                    │
-│                    │Only the owner knows who reads the reports.                                 │                    │
-│                    │                                                                            │total · 0 new       │
-│                    │Question: Which report behavior should change?                              │                    │
-│                    │                                                                            │reports             │
-│                    │Reply here: the planner revises the task from your answer and makes it      │                    │
-│                    │ready.                                                                      │ are better         │
-│                    │Action                                                                      │                    │
-│                    │< Reply >   click / Space to change                                         │none yet            │
-│                    │Topic                                                                       │                    │
-│                    │< Question: Which report behavior should change? >   click / Space to change│ex/execution / none │
-│                    │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                    │
-│                    │                                                                            │                    │
-│                    │[Copy] [Reply] [Close] [Up] [Down]                                          │                    │
-│                    │                                                                            │                    │
-│                    ╰────────────────────────────────────────────────────────────────────────────╯                    │
-│                                                                                  ││                                  │
-╰──────────────────────────────────────────────────────────────────────────────────╯╰──────────────────────────────────╯
-#3 [v Approve] [n Reject] [e Edit] [Enter Details] [m Move] [D Mark done] [B Stop after] [a Add] #1 [r Run] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+Task #3 · Discussion                            Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Brief v1 not updated through #1: the ops model is unavailable                                                         │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Topics (1) ──────────────────────────╮╭ Question: Which report behavior should change? ──────────────────────────────╮
+│› Question: Which report behavior sho…││◆ #1 · planner (queue codex/queue-planner) · <date>                           │
+│Created <date>                        ││Only the owner knows who reads the reports.                                   │
+│Latest <date>                         ││                                                                              │
+│                                      ││Question: Which report behavior should change?                                │
+│                                      ││                                                                              │
+│                                      ││Reply here: the planner revises the task from your answer and makes it ready. │
+│                                      ││                                                                              │
+│                                      ││                                                                              │
+│                                      ││                                                                              │
+│                                      ││                                                                              │
+│                                      ││                                                                              │
+│                                      ││                                                                              │
+│                                      ││                                                                              │
+│                                      ││                                                                              │
+│                                      ││                                                                              │
+│                                      ││                                                                              │
+│                                      ││                                                                              │
+│                                      │╰──────────────────────────────────────────────────────────────────────────────╯
+│                                      │╭ Your reply ──────────────────────────────────────────────────────────────────╮
+│                                      ││Message                                                                       │
+│                                      ││▏                                                                             │
+│                                      ││                                                                              │
+│                                      ││                                                                              │
+╰──────────────────────────────────────╯╰──────────────────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]

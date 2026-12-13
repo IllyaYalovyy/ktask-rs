@@ -1,75 +1,75 @@
 @@ stale editor retains text · 100x28 · keyboard+mouse
- project : ○ #1 Discuss the result
- 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                             │
-│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+Task #1 · Discussion        Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────╮
+│No brief yet.                                                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Task cre╭ New topic ─────────────────────────────────────────────────────────────────╮ified     │
-│          │Start a discussion with a title and a message.                              │          │
-│          │Topic title                                                                 │          │
-│          │Output paths                                                                │          │
-│          │Body                                                                        │          │
-│          │Keep the existing paths▏                                                    │          │
-│          │                                                                            │          │
-│          │                                                                            │          │
-│          │Task changed while you were editing. Save again to use the current task     │          │
-│          │version.                                                                    │          │
-│          │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
-│          │                                                                            │          │
-│          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+╭ Topics (0) ───────────────────╮╭ New topic ──────────────────────────────────────────────────────╮
+│No topics yet.                 ││Start a discussion with a title and a message.                   │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               │╰─────────────────────────────────────────────────────────────────╯
+│                               │╭ New topic message ──────────────────────────────────────────────╮
+│                               ││Topic title                                                      │
+│                               ││Output paths                                                     │
+│                               ││Body                                                             │
+│                               ││Keep the existing paths▏                                         │
+│                               ││                                                                 │
+│                               ││                                                                 │
+╰───────────────────────────────╯╰─────────────────────────────────────────────────────────────────╯
+Task changed while you were editing. Save again to use the current task version.
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ stale editor retains text · 140x45 · keyboard+mouse
- project : ○ #1 Discuss the result
- 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                                                                     │
-│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+Task #1 · Discussion                                                Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│No brief yet.                                                                                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Task created                                                      ││Goal: Create result.txt containing verified                         │
-│                                                                    ││Proof: result.txt contains verified                                 │
-│                                                                    ││Execution: codex/execution / none                                   │
-│                                                                    ││Review: codex/review / none                                         │
-│                                                                    ││Validation: codex/validation / none                                 │
-│                                                                    ││Remediation: codex/remediation / none                               │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                              ╭ New topic ─────────────────────────────────────────────────────────────────╮                              │
-│                              │Start a discussion with a title and a message.                              │                              │
-│                              │Topic title                                                                 │                              │
-│                              │Output paths                                                                │                              │
-│                              │Body                                                                        │                              │
-│                              │Keep the existing paths▏                                                    │                              │
-│                              │                                                                            │                              │
-│                              │                                                                            │                              │
-│                              │Task changed while you were editing. Save again to use the current task     │                              │
-│                              │version.                                                                    │                              │
-│                              │[Copy] [Save] [Cancel] [Up] [Down]                                          │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+╭ Topics (0) ────────────────────────────────╮╭ New topic ─────────────────────────────────────────────────────────────────────────────────╮
+│No topics yet.                              ││Start a discussion with a title and a message.                                              │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            │╰────────────────────────────────────────────────────────────────────────────────────────────╯
+│                                            │╭ New topic message ─────────────────────────────────────────────────────────────────────────╮
+│                                            ││Topic title                                                                                 │
+│                                            ││Output paths                                                                                │
+│                                            ││Body                                                                                        │
+│                                            ││Keep the existing paths▏                                                                    │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+Task changed while you were editing. Save again to use the current task version.
+[Send] [New topic] [Full brief] [Close] [Copy]

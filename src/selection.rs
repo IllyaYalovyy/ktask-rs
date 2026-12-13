@@ -22,7 +22,7 @@ fn ordered(a: Point, b: Point) -> (Point, Point) {
 #[derive(Default)]
 pub struct Selection {
     zones: Vec<Rect>,
-    screen: Vec<Vec<Option<String>>>,
+    snapshot: Buffer,
     down: Option<Point>,
     anchor: Option<Point>,
     end: Option<Point>,
@@ -54,6 +54,7 @@ impl Selection {
         }
     }
     pub fn clear(&mut self) {
+        self.snapshot = Buffer::default();
         self.down = None;
         self.anchor = None;
         self.end = None;
@@ -176,18 +177,6 @@ impl Selection {
         std::mem::take(&mut self.requested)
     }
     pub fn finish_frame(&mut self, buffer: &mut Buffer) {
-        let area = buffer.area;
-        self.screen = vec![vec![None; area.width as usize]; area.height as usize];
-        for zone in &self.zones {
-            for y in zone.y..zone.bottom().min(area.bottom()) {
-                for x in zone.x..zone.right().min(area.right()) {
-                    if let Some(cell) = buffer.cell((x, y)) {
-                        self.screen[(y - area.y) as usize][(x - area.x) as usize] =
-                            Some(cell.symbol().to_owned());
-                    }
-                }
-            }
-        }
         let Some(end) = self.end else { return };
         let Some(zone) = self.zone.filter(|i| *i < self.zones.len()) else {
             self.clear();
@@ -196,6 +185,17 @@ impl Selection {
         if !self.zones[zone].contains((end.x, end.y).into()) {
             self.clear();
             return;
+        }
+        // A mouse release can extend a drag to a different cell in the same pane.
+        // Retain that pane while selecting so the release copies the displayed text.
+        if self.anchor.is_some() && self.frozen.is_none() {
+            let area = self.zones[zone].intersection(buffer.area);
+            self.snapshot.resize(area);
+            for y in area.y..area.bottom() {
+                for x in area.x..area.right() {
+                    self.snapshot[(x, y)].clone_from(&buffer[(x, y)]);
+                }
+            }
         }
         let (first, last) = self.anchor.map_or((end, end), |a| ordered(a, end));
         for y in first.y..=last.y {
@@ -236,13 +236,8 @@ impl Selection {
             };
             let mut line = String::new();
             for x in left..=right {
-                if let Some(s) = self
-                    .screen
-                    .get(y as usize)
-                    .and_then(|row| row.get(x as usize))
-                    .and_then(Option::as_ref)
-                {
-                    line.push_str(s);
+                if let Some(cell) = self.snapshot.cell((x, y)) {
+                    line.push_str(cell.symbol());
                 }
             }
             lines.push(line.trim_end().to_owned());

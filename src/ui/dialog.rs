@@ -56,13 +56,7 @@ fn hint(dialog: &Dialog, has_position: bool) -> Cow<'_, str> {
             "[ ] attempt · s summary · v reviews · f failures · n/p step · o output · t artifacts"
         }
         DialogKind::Quit => "Enter: quit · Esc: cancel",
-        DialogKind::Discussion { .. } => {
-            "Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close"
-        }
-        DialogKind::DiscussionEdit { .. } if dialog.editing_lines() => {
-            "Ctrl-S: save · Enter: new line · Tab: field · Esc: cancel"
-        }
-        DialogKind::DiscussionEdit { .. } => "Enter / Ctrl-S: save · Tab: field · Esc: cancel",
+        DialogKind::DemoReply(_) => "Enter / Ctrl-S: save · Tab: field · Esc: cancel",
         DialogKind::RejectRevision { .. } => {
             "Wheel / PgUp / PgDn: scroll · Enter / Ctrl-S: confirm · Esc: cancel"
         }
@@ -373,15 +367,9 @@ fn form_controls(dialog: &Dialog) -> Vec<(&'static str, Action)> {
         return vec![("Apply", Submit)];
     }
     let submit = match dialog.kind {
-        Discussion { .. } => {
-            return vec![
-                (crate::discussion_ui::submit_label(dialog), Submit),
-                ("Close", Cancel),
-            ];
-        }
         BreakdownPending | QueueReviewPending | OpsPending => return vec![("Cancel", Cancel)],
         _ if dialog.read_only() => return vec![("Close", Cancel)],
-        DiscussionEdit { .. } => "Save",
+        DemoReply(_) => "Save",
         OpsRequest => "Ask",
         StorageConfirm(_) => "Delete evidence",
         BuildCacheConfirm(_) => "Confirm",
@@ -610,7 +598,7 @@ fn readiness_controls(app: &App) -> Vec<(&'static str, Action)> {
     controls
 }
 
-fn draw_fields(
+pub(super) fn draw_fields(
     frame: &mut Frame,
     app: &mut App,
     dialog: &mut Dialog,

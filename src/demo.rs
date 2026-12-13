@@ -959,11 +959,7 @@ impl Backend for DemoWorkspace {
             }),
             Action::Reply => screen.asking().map(|task| {
                 Dialog::new(
-                    DialogKind::DiscussionEdit {
-                        task: task.id as i64,
-                        version: 0,
-                        topic: Some(0),
-                    },
+                    DialogKind::DemoReply(task.id),
                     &format!("Question: {}", task.definition().title),
                     &format!(
                         "AI · remediator\n{QUESTION}\n\nReply here: the planner revises the task from your answer and makes it ready."
@@ -1044,7 +1040,7 @@ impl Backend for DemoWorkspace {
                 Self::reject_revision(screen, dialog, task, revision)?;
             }
             DialogKind::Breakdown(id) => self.accept_breakdown(screen, dialog, id)?,
-            DialogKind::DiscussionEdit { task, .. } => self.reply(screen, dialog, task as usize)?,
+            DialogKind::DemoReply(task) => self.reply(screen, dialog, task)?,
             DialogKind::Import => {
                 let data = self
                     .files

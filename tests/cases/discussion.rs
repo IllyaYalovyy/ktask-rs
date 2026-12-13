@@ -114,20 +114,9 @@ fn pty_queue_updates_discussion_counts_for_owner_and_ai() -> Result {
             support::record("queue without messages", mouse, &empty);
 
             open(&mut t, mouse)?;
-            submit(&mut t, mouse, "New topic")?;
-            t.screen("new owner topic editor", |s| {
-                s.contains("Start a discussion with a title") && s.contains("Topic title")
-            })?;
-            t.send("Owner's topic")?;
-            if mouse {
-                t.click("Body")?;
-            } else {
-                t.send("\t")?;
-            }
-            t.send("An owner message")?;
-            submit(&mut t, mouse, "Save")?;
+            fill_topic(&mut t, mouse, "Owner's topic", "An owner message")?;
             t.screen("owner topic posted", |s| {
-                s.contains("An owner message") && s.contains("< Reply >")
+                s.contains("An owner message") && s.contains("› Owner's topic")
             })?;
             close(&mut t, mouse)?;
             let owner = t.still("owner message has no new count", |s| {
@@ -187,10 +176,16 @@ fn pty_queue_updates_discussion_counts_for_owner_and_ai() -> Result {
             support::record("AI read leaves the count new", mouse, &still_new);
 
             open(&mut t, mouse)?;
-            let opened = t.still("owner opened both topics", |s| {
-                s.contains("An AI topic opener") && s.contains("An AI reply")
+            let opened = t.still("only the latest topic is open", |s| {
+                s.contains("An AI topic opener") && s.contains("● Owner's topic")
             })?;
+            assert!(!opened.contains("An AI reply"), "{opened}");
+            assert_eq!(counts(&f.ok(&["show", "1"])?), (3, 1));
             support::record("owner opened Discussion", mouse, &opened);
+            select_older(&mut t, mouse, "Owner's topic")?;
+            t.screen("read the older topic", |s| {
+                s.contains("An AI reply") && s.contains("› Owner's topic")
+            })?;
             close(&mut t, mouse)?;
             let seen = t.still("owner read clears the new count", |s| {
                 queue_count(s, "3") && (width == 70 || s.contains("3 total · 0 new"))
@@ -293,6 +288,7 @@ fn cli_discussion_is_topics_and_plain_messages_with_the_authors_role() -> Result
         "discussion_topics",
         "discussion_messages",
         "discussion_reads",
+        "discussion_topic_reads",
     ] {
         let count =
             db.connection()
@@ -382,32 +378,16 @@ pub(super) fn close(terminal: &mut Terminal, mouse: bool) -> Result {
     Ok(())
 }
 
-pub(super) fn submit(terminal: &mut Terminal, mouse: bool, label: &str) -> Result {
-    if mouse {
-        terminal.click(label)
-    } else {
-        terminal.send("\x13")
-    }
-}
-
-/// Posts the message in the single text box: Enter, or the Save button.
 pub(super) fn post(terminal: &mut Terminal, mouse: bool) -> Result {
-    if mouse {
-        terminal.click("Save")
-    } else {
-        terminal.send("\r")
-    }
+    press(terminal, mouse, "Send", "\x13")
 }
 
-/// Switches the Action choice, which has the keyboard focus when the dialog opens.
-fn choose_new_topic(terminal: &mut Terminal, mouse: bool) -> Result {
+fn select_older(terminal: &mut Terminal, mouse: bool, title: &str) -> Result {
     if mouse {
-        terminal.click_after("Action", "Reply")?;
+        terminal.click(title)
     } else {
-        terminal.send("\x1b[C")?;
+        terminal.send("\x1b[1;3B")
     }
-    terminal.screen("new topic selected", |s| s.contains("< New topic >"))?;
-    Ok(())
 }
 
 /// Types the title and message of a new topic and saves it.
@@ -419,7 +399,7 @@ pub(super) fn fill_topic(terminal: &mut Terminal, mouse: bool, title: &str, body
         terminal.send("\t")?;
     }
     terminal.send(body)?;
-    submit(terminal, mouse, "Save")
+    post(terminal, mouse)
 }
 
 #[test]
@@ -432,43 +412,37 @@ fn pty_discussion_offers_only_reply_and_new_topic() -> Result {
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
             open(&mut t, mouse)?;
             let empty = t.still("empty discussion", |s| {
-                s.contains("No topics yet.") && s.contains("< New topic >")
+                s.contains("No topics yet.") && s.contains("Topic title")
             })?;
             support::record("empty discussion", mouse, &empty);
-            submit(&mut t, mouse, "New topic")?;
-            let editor = t.screen("create topic", |s| {
-                s.contains("Topic title") && s.contains("Start a discussion with a title")
-            })?;
-            assert!(!shows_internals(&editor), "{editor}");
-            support::record("new topic editor", mouse, &editor);
             fill_topic(&mut t, mouse, "Storage", "Use an atomic rename")?;
             let added = t.screen("first topic", |s| {
-                s.contains("── Storage ──") && s.contains("< Reply >")
+                s.contains("› Storage") && s.contains("Use an atomic rename")
             })?;
             assert!(added.contains("owner · "), "{added}");
             assert!(!shows_internals(&added), "{added}");
             support::record("first topic", mouse, &added);
 
-            choose_new_topic(&mut t, mouse)?;
-            submit(&mut t, mouse, "New topic")?;
-            t.screen("second topic editor", |s| s.contains("Topic title"))?;
+            press(&mut t, mouse, "New topic", "\x0e")?;
+            let editor = t.screen("new topic editor", |s| s.contains("Topic title"))?;
+            assert!(!shows_internals(&editor), "{editor}");
+            support::record("new topic editor", mouse, &editor);
             fill_topic(&mut t, mouse, "Encoding", "Use UTF-8")?;
             let both = t.screen("both topics", |s| {
-                s.contains("── Encoding ──") && s.contains("< Encoding >")
+                s.contains("› Encoding") && s.contains("Use UTF-8")
             })?;
-            assert!(both.contains("Use an atomic rename"), "{both}");
+            assert!(!both.contains("Use an atomic rename"), "{both}");
+            assert!(
+                both.find("› Encoding").unwrap() < both.find("Storage").unwrap(),
+                "{both}"
+            );
             support::record("two topics", mouse, &both);
 
-            // The other topic is chosen for the reply.
-            if mouse {
-                t.click_after("Action", "Encoding")?;
-            } else {
-                t.send("\t\x1b[C")?;
-            }
-            t.screen("older topic selected", |s| s.contains("< Storage >"))?;
-            submit(&mut t, mouse, "Reply")?;
-            let editor = t.screen("reply editor", |s| {
-                s.contains("╭ Storage ") && s.contains("Use an atomic rename")
+            select_older(&mut t, mouse, "Storage")?;
+            let editor = t.screen("older topic open with inline reply editor", |s| {
+                s.contains("› Storage")
+                    && s.contains("Use an atomic rename")
+                    && s.contains("Message")
             })?;
             assert!(!editor.contains("Use UTF-8"), "{editor}");
             assert!(!shows_internals(&editor), "{editor}");
@@ -476,7 +450,7 @@ fn pty_discussion_offers_only_reply_and_new_topic() -> Result {
             t.send("Sync the file first")?;
             post(&mut t, mouse)?;
             let replied = t.screen("reply posted", |s| {
-                s.contains("Sync the file first") && s.contains("< Storage >")
+                s.contains("#3") && s.contains("Sync the file first") && s.contains("› Storage")
             })?;
             assert!(!shows_internals(&replied), "{replied}");
             support::record("reply posted", mouse, &replied);
@@ -487,7 +461,7 @@ fn pty_discussion_offers_only_reply_and_new_topic() -> Result {
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
             open(&mut t, mouse)?;
             let reopened = t.screen("discussion after reopening", |s| {
-                s.contains("Sync the file first") && s.contains("< Storage >")
+                s.contains("Use UTF-8") && s.contains("› Encoding")
             })?;
             support::record("discussion after restart", mouse, &reopened);
             close(&mut t, mouse)?;
@@ -510,7 +484,6 @@ fn pty_discussion_retries_a_stale_editor() -> Result {
             ready.restore()?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
             open(&mut t, mouse)?;
-            submit(&mut t, mouse, "New topic")?;
             t.screen("new topic editor", |s| s.contains("Topic title"))?;
             f.ok(&["edit", "1", "--title", "Revise the result"])?;
             fill_topic(&mut t, mouse, "Output paths", "Keep the existing paths")?;
@@ -521,9 +494,9 @@ fn pty_discussion_retries_a_stale_editor() -> Result {
             })?;
             support::record("stale editor retains text", mouse, &conflict);
             assert!(discussion(&f)?.as_array().unwrap().is_empty());
-            submit(&mut t, mouse, "Save")?;
+            post(&mut t, mouse)?;
             t.screen("retry saves the draft", |s| {
-                s.contains("── Output paths ──") && s.contains("Keep the existing paths")
+                s.contains("› Output paths") && s.contains("Keep the existing paths")
             })?;
             let saved = discussion(&f)?;
             assert_eq!(saved[0]["messages"][0]["revision"], 2);
@@ -562,7 +535,7 @@ fn pty_discussion_shows_roles_and_replies_that_arrive_while_open() -> Result {
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
             open(&mut t, mouse)?;
             let thread = t.screen("topic with several messages", |s| {
-                s.contains("< Reply >") && s.contains("The cache is writable.")
+                s.contains("Message") && s.contains("The cache is writable.")
             })?;
             for role in ["owner · ", "worker · ", "remediator (codex/x) · "] {
                 assert!(thread.contains(role), "{thread}");
@@ -570,24 +543,24 @@ fn pty_discussion_shows_roles_and_replies_that_arrive_while_open() -> Result {
             assert!(!shows_internals(&thread), "{thread}");
             support::record("topic with owner and AI messages", mouse, &thread);
 
-            submit(&mut t, mouse, "Reply")?;
-            t.screen("reply editor", |s| s.contains("[Save]"))?;
             t.send("Use the cache directory.")?;
-            post(&mut t, mouse)?;
-            t.screen("reply posted", |s| {
-                s.contains("< Reply >") && s.contains("Use the cache directory.")
-            })?;
-
-            // A reply that arrives while the discussion is open is read at once.
+            // An incoming reply must preserve the reply being typed.
             ai("claude", "Thanks, continuing.")?;
-            let arrived = t.screen("AI reply arrives in the open discussion", |s| {
-                s.contains("Thanks, continuing.")
+            let arrived = t.screen("AI reply arrives while composing", |s| {
+                s.contains("Thanks, continuing.") && s.contains("Use the cache directory.")
             })?;
-            assert!(arrived.contains("ops (claude) · "), "{arrived}");
+            assert!(arrived.contains("ops (claude)"), "{arrived}");
             support::record("AI reply while the discussion is open", mouse, &arrived);
-            support::eventually("read position follows the open discussion", || {
-                Ok((counts(&f.ok(&["show", "1"])?) == (5, 0)).then_some(()))
+            post(&mut t, mouse)?;
+            t.screen("composed reply posted after the incoming message", |s| {
+                s.contains("#5") && s.contains("Use the cache directory.")
             })?;
+            let stored = f.ok(&["--actor-kind", "ai", "--actor", "worker", "discussion", "1"])?;
+            assert_eq!(
+                stored["topics"][0]["messages"][4]["body"],
+                "Use the cache directory."
+            );
+            assert_eq!(counts(&f.ok(&["show", "1"])?), (5, 0));
             close(&mut t, mouse)?;
             t.send("q")?;
             t.finish()?;

@@ -1,7 +1,7 @@
 //! The task brief through the real binary: a fake `claude` writes it as ops, and the fake
 //! `codex` of every other role keeps each prompt and session it is given.
 use super::{
-    discussion::{close, fill_topic, open, post, submit},
+    discussion::{close, fill_topic, open, post},
     *,
 };
 
@@ -386,19 +386,16 @@ fn pty_the_brief_tops_the_discussion_and_shows_in_task_details() -> Result {
             ready.restore()?;
             let mut t = Terminal::open_project(BIN, f.scratch.path(), &f.root, width, height)?;
             open(&mut t, mouse)?;
-            submit(&mut t, mouse, "New topic")?;
             t.screen("new topic editor", |s| s.contains("Topic title"))?;
             fill_topic(&mut t, mouse, "Wishes", "Keep the header row")?;
             let briefed = t.still("ops briefs the new message", |s| {
                 s.contains("Brief v1 · ops (AI claude/haiku)")
                     && s.contains("- Keep the header row (#1)")
-                    && s.contains("#1 · owner · ")
+                    && s.contains("owner")
             })?;
             support::record("discussion with a brief", mouse, &briefed);
 
             mark(&f, "ops-fails")?;
-            submit(&mut t, mouse, "Reply")?;
-            t.screen("reply editor", |s| s.contains("[Save]"))?;
             t.send("Also sort the rows")?;
             post(&mut t, mouse)?;
             let behind = t.still("the failed brief says so", |s| {
@@ -409,6 +406,19 @@ fn pty_the_brief_tops_the_discussion_and_shows_in_task_details() -> Result {
             // The failed call is the brief's note, never text written over the screen.
             assert!(!behind.contains("provider failed"), "{behind}");
             support::record("discussion with a brief left behind", mouse, &behind);
+            press(&mut t, mouse, "Full brief", "\x02")?;
+            let prompt = t.screen(
+                "actors receive the previous brief and the uncovered reply",
+                |s| {
+                    s.contains("Task brief v2")
+                        && s.contains("- Keep the header row (#1)")
+                        && s.contains("#2 · owner · Wishes")
+                        && s.contains("Also sort the rows")
+                },
+            )?;
+            support::record("full agent brief after ops failed", mouse, &prompt);
+            press(&mut t, mouse, "Back", "\x02")?;
+            t.screen("returned to the discussion", |s| s.contains("[Send]"))?;
             close(&mut t, mouse)?;
 
             press(&mut t, mouse, "2 Queue", "2")?;

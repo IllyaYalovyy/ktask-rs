@@ -60,6 +60,9 @@ ktask and files a draft to reconcile each contradiction
 
 Scratch files belong to one run and are removed on exit. After a crash or forced kill,
 the next launch reclaims abandoned scratch directories; ownership locks protect live runs.
+If an abandoned tree still contains a mounted filesystem, ktask defers it until the mount
+is released. The latest reclamation error is saved in `last-reclamation-error.log` beside
+the scratch directories.
 Tests use private homes and app roots under `$TMPDIR/ktask-test-scratch/` (system temporary
 directory when unset), cleaned on success or panic. The next test reclaims crash debris.
 
@@ -785,11 +788,14 @@ ktask works as without it.
 
 ## Task discussion
 
-Each task has a discussion: topics with plain messages. Press **d** or click **Discussion** to
-read it, **Reply** in a topic or start a **New topic**; `ktask discussion ID` does the same from
-the command line (`topic TITLE BODY`, `reply TOPIC BODY`). Every message shows its author's
-role: owner, planner, worker, reviewer, judge, remediator, ops or ktask. A person is the owner;
-an AI actor takes the role its name says, otherwise ops. The worker reads the discussion at the
+Press **d** or click **Discussion** to open the task's full-screen conversation. The newest
+topic opens first. Click another topic or press **Alt-Up/Down** to switch. A dot marks topics
+with unread messages. Each topic shows when it opened and when someone last posted. Each
+message names its author and role. Type below the conversation and press **Ctrl-S** or click
+**Send**. Use **Ctrl-N** for a new topic and **Ctrl-B** for the full brief sent to agents.
+
+From the CLI, use `ktask discussion ID` to read all topics, `topic TITLE BODY` to start one,
+or `reply TOPIC BODY` to reply. The worker reads the discussion at the
 start of each of its turns. Messages do not change the task or the workflow.
 
 ## Run real work

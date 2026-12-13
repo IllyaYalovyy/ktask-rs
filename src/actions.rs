@@ -412,6 +412,9 @@ impl App {
                 self.dialog = None;
             }
             Action::Submit => self.submit_dialog(),
+            Action::DiscussionTopic(_) | Action::DiscussionBrief => {
+                self.backend.act(&mut self.screen, action)
+            }
             Action::EditorRow(_, _) => {} // Mouse coordinates are handled in App::mouse.
             Action::EditorPage(down) => {
                 if let Some(dialog) = &mut self.dialog {

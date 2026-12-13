@@ -92,10 +92,12 @@ fn a_question_lets_a_large_queue_go_on_and_the_reply_makes_the_task_ready() -> R
         } else {
             t.send("w")?;
         }
-        t.screen("reply form", |s| s.contains("[Save]"))?;
+        t.screen("reply form", |s| s.contains("[Send]"))?;
         t.send("Installed")?;
-        go(&mut t, "[Save]", "\x13")?;
-        t.screen("replied", |s| s.contains("Task #111 · Discussion"))?;
+        go(&mut t, "[Send]", "\x13")?;
+        t.screen("replied", |s| {
+            s.contains("· owner ·") && s.contains("Installed")
+        })?;
         t.send("\x1b")?;
         // The stopped queue stays stopped; the revised task is simply ready to run.
         let ready = t.screen("the task is ready again", |s| {

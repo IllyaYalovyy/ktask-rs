@@ -108,6 +108,8 @@ pub enum Action {
     Breakdown,
     QueueReview,
     Discussion,
+    DiscussionTopic(Option<i64>),
+    DiscussionBrief,
     /// Reply to the question a task asks the owner.
     Reply,
     Output,
@@ -587,11 +589,16 @@ impl Screen {
             &self.queue
         }
     }
-    pub fn visible(&self) -> Vec<usize> {
+    /// Positions in the current catalog source, already in display order.
+    fn visible_rows(&self) -> Vec<usize> {
         let catalog = self.catalog();
+        if catalog.filter == 0 && catalog.query.is_empty() {
+            return (0..self.source().len()).collect();
+        }
         self.source()
             .iter()
-            .filter(|task| {
+            .enumerate()
+            .filter(|(_, task)| {
                 let revision = self.catalog_revision(task);
                 (catalog.filter == 0
                     || (catalog.filter == 1 && revision.kind == Kind::Ai)
@@ -604,7 +611,7 @@ impl Screen {
                         &catalog.query,
                     )
             })
-            .map(|task| task.id)
+            .map(|(index, _)| index)
             .collect()
     }
     pub(crate) fn catalog_revision<'a>(&self, task: &'a Task) -> &'a Revision {
@@ -625,11 +632,16 @@ impl Screen {
             self.catalog().selected.and_then(|id| self.task(id))
         }
     }
-    pub fn reconcile(&mut self) {
-        let ids = self.visible();
-        if !self.catalog().selected.is_some_and(|id| ids.contains(&id)) {
-            self.catalog_mut().selected = ids.first().copied();
+    pub fn reconcile(&mut self) -> Vec<usize> {
+        let rows = self.visible_rows();
+        let source = self.source();
+        if !rows
+            .iter()
+            .any(|&i| Some(source[i].id) == self.catalog().selected)
+        {
+            self.catalog_mut().selected = rows.first().map(|&i| source[i].id);
         }
+        rows
     }
     pub fn switch(&mut self, view: View) {
         if self.view != view {
@@ -975,6 +987,22 @@ impl App {
         }
     }
     fn dialog_key(&mut self, key: KeyEvent) {
+        if let Some(state) = self.dialog.as_ref().and_then(|d| d.discussion.as_ref()) {
+            if let Some(action) = state.key(key) {
+                self.act(action);
+                return;
+            }
+            if state.expanded_brief {
+                return;
+            }
+            if state.selected.is_none()
+                && key.code == KeyCode::Enter
+                && self.dialog.as_ref().is_some_and(|d| d.focus == 0)
+            {
+                self.act(Action::Field(1));
+                return;
+            }
+        }
         if let Some(crate::dialog::DialogKind::Move(proposal)) =
             self.dialog.as_ref().map(|dialog| &dialog.kind)
         {
@@ -1178,7 +1206,11 @@ impl App {
             return;
         }
         if self.dialog.is_some() {
-            self.edit_dialog(|dialog| dialog.paste(text));
+            self.edit_dialog(|dialog| {
+                if !dialog.discussion.as_ref().is_some_and(|s| s.expanded_brief) {
+                    dialog.paste(text);
+                }
+            });
         } else if self.search_before.is_some() {
             self.catalog_mut().query.extend(
                 text.chars()
@@ -1197,12 +1229,12 @@ impl App {
             }
             _ => {}
         }
-        let ids = self.visible();
+        let rows = self.visible_rows();
         let pos = if logs {
             self.log_offset
         } else {
-            ids.iter()
-                .position(|id| Some(*id) == self.catalog().selected)
+            rows.iter()
+                .position(|&i| Some(self.source()[i].id) == self.catalog().selected)
                 .unwrap_or(0)
         };
         let page = if logs {
@@ -1213,7 +1245,7 @@ impl App {
         let last = if logs {
             self.log_rows.saturating_sub(self.log_height)
         } else {
-            ids.len().saturating_sub(1)
+            rows.len().saturating_sub(1)
         };
         let next = match code {
             KeyCode::Up | KeyCode::Char('k') => pos.saturating_sub(1),
@@ -1228,7 +1260,7 @@ impl App {
             self.log_offset = next;
             self.follow = false;
         } else {
-            self.catalog_mut().selected = ids.get(next).copied();
+            self.catalog_mut().selected = rows.get(next).map(|&i| self.source()[i].id);
         }
     }
     fn approval_target(&self) -> Option<ApprovalTarget> {
@@ -1395,33 +1427,43 @@ impl App {
                 } else {
                     3
                 };
-                if self.dialog.is_some() {
-                    let editor = self.hits.iter().find_map(|(rect, action)| match action {
-                        Action::EditorRow(field, _) if rect.contains(point) => Some(*field),
-                        _ => None,
-                    });
-                    if let Some(field) = editor {
-                        self.dialog
-                            .as_mut()
-                            .expect("open dialog")
-                            .page_editor(field, delta > 0);
-                    } else {
-                        self.act(Action::Scroll(delta));
-                    }
-                } else if self.log_rect.contains(point) || self.list_rect.contains(point) {
-                    for _ in 0..3 {
-                        self.navigate(
-                            if delta < 0 {
-                                KeyCode::Up
-                            } else {
-                                KeyCode::Down
-                            },
-                            self.view == View::Current,
-                        );
-                    }
-                }
+                self.scroll_at(point, delta);
             }
             _ => {}
+        }
+    }
+
+    fn scroll_at(&mut self, point: Position, delta: i32) {
+        if let Some(dialog) = &self.dialog {
+            if self.list_rect.contains(point)
+                && let Some(state) = &dialog.discussion
+            {
+                if let Some(id) = state.neighbor(delta.signum() as isize) {
+                    self.act(Action::DiscussionTopic(Some(id)));
+                }
+                return;
+            }
+            let editor = self.hits.iter().find_map(|(rect, action)| match action {
+                Action::EditorRow(field, _) if rect.contains(point) => Some(*field),
+                _ => None,
+            });
+            if let Some(field) = editor {
+                self.dialog
+                    .as_mut()
+                    .expect("open dialog")
+                    .page_editor(field, delta > 0);
+            } else {
+                self.act(Action::Scroll(delta));
+            }
+        } else if self.log_rect.contains(point) || self.list_rect.contains(point) {
+            let key = if delta < 0 {
+                KeyCode::Up
+            } else {
+                KeyCode::Down
+            };
+            for _ in 0..delta.unsigned_abs() {
+                self.navigate(key, self.view == View::Current);
+            }
         }
     }
     /// Test synchronisation (`crate::sync`): reads now what the screens read on a timer and

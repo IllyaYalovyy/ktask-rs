@@ -1,6 +1,7 @@
 use std::{
     fs::{self, File, OpenOptions, TryLockError},
-    io,
+    io::{self, Write},
+    os::unix::ffi::OsStrExt,
     path::{Path, PathBuf},
 };
 
@@ -56,8 +57,7 @@ impl Scratch {
         });
         sweep.unlock()?;
         let abandoned = abandoned?;
-        delete_all(&abandoned);
-        Ok(abandoned.len())
+        Ok(delete_all(&abandoned))
     }
 
     fn claim(root: &Path, name: Option<&str>) -> io::Result<(Self, Vec<PathBuf>)> {
@@ -219,12 +219,82 @@ fn set_aside_abandoned(root: &Path) -> io::Result<Vec<PathBuf>> {
     Ok(abandoned)
 }
 
-/// Best effort: report failures and leave the original name for the next startup.
-fn delete_all(paths: &[PathBuf]) {
+/// Abandoned trees can contain a mount left by a dead worker (such as GVFS).
+/// Leave those trees for a later sweep, after the mount disappears. No cleanup
+/// diagnostic goes to stderr, which can be the TUI's active terminal.
+fn delete_all(paths: &[PathBuf]) -> usize {
+    if paths.is_empty() {
+        return 0;
+    }
+    let mounts = fs::read("/proc/self/mountinfo");
+    let mut reclaimed = 0;
     for path in paths {
-        if let Err(error) = remove_tree(path) {
-            note!("scratch reclamation failed for {}: {error}", path.display());
+        let result = match &mounts {
+            Ok(mounts) => remove_abandoned(path, mounts),
+            Err(error) => Err(io::Error::other(format!(
+                "cannot read mount table: {error}"
+            ))),
+        };
+        match result {
+            Ok(()) => reclaimed += 1,
+            Err(error) => record_reclamation_error(path, &error),
         }
+    }
+    reclaimed
+}
+
+fn remove_abandoned(path: &Path, mounts: &[u8]) -> io::Result<()> {
+    let tree = match path.canonicalize() {
+        Ok(tree) => tree,
+        Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(()),
+        Err(error) => return Err(error),
+    };
+    // mountinfo escapes these four bytes in path fields. Compare components so a
+    // mount under run-abc123 cannot also protect a sibling named run-abc.
+    let mut escaped = Vec::new();
+    for byte in tree.as_os_str().as_bytes() {
+        match byte {
+            b' ' => escaped.extend_from_slice(br"\040"),
+            b'\t' => escaped.extend_from_slice(br"\011"),
+            b'\n' => escaped.extend_from_slice(br"\012"),
+            b'\\' => escaped.extend_from_slice(br"\134"),
+            byte => escaped.push(*byte),
+        }
+    }
+    let root = Path::new(std::ffi::OsStr::from_bytes(&escaped));
+    if let Some(mount) = mounts
+        .split(|byte| *byte == b'\n')
+        .filter_map(|line| line.split(|byte| *byte == b' ').nth(4))
+        .map(|field| Path::new(std::ffi::OsStr::from_bytes(field)))
+        .find(|mount| mount.starts_with(root))
+    {
+        return Err(io::Error::other(format!(
+            "waiting for the mount at {} to be released",
+            mount.display()
+        )));
+    }
+    remove_tree(path)
+}
+
+/// Keep the latest failure in a single file beside the scratch trees. Replace it
+/// atomically; repeated sweeps of the same stranded directory need no new write.
+fn record_reclamation_error(path: &Path, error: &io::Error) {
+    let Some(root) = path.parent() else { return };
+    let log = root.join("last-reclamation-error.log");
+    let line = format!(
+        "Scratch reclamation deferred for {}: {error}\n",
+        path.display()
+    );
+    if fs::symlink_metadata(&log)
+        .is_ok_and(|meta| meta.is_file() && meta.len() == line.len() as u64)
+        && fs::read(&log).is_ok_and(|saved| saved == line.as_bytes())
+    {
+        return;
+    }
+    if let Ok(mut tmp) = tempfile::NamedTempFile::new_in(root)
+        && tmp.write_all(line.as_bytes()).is_ok()
+    {
+        let _ = tmp.persist(&log);
     }
 }
 
@@ -290,6 +360,33 @@ mod tests {
         locked_tree(&run)?;
         scratch.close()?;
         assert!(!run.exists());
+        Ok(())
+    }
+
+    #[test]
+    fn reclamation_waits_for_nested_mounts_and_resumes_after_unmount() -> io::Result<()> {
+        let root = tempfile::tempdir()?;
+        let tree = root.path().join("worker scratch");
+        let keep = tree.join("sub/run/gvfs/keep");
+        fs::create_dir_all(keep.parent().unwrap())?;
+        fs::write(&keep, "mounted content")?;
+        let mounts = format!(
+            "55 1 0:3 / {}/worker\\040scratch/sub/run/gvfs rw - fuse.gvfsd-fuse gvfs rw\n",
+            root.path().canonicalize()?.display()
+        );
+
+        let deferred = remove_abandoned(&tree, mounts.as_bytes()).unwrap_err();
+        record_reclamation_error(&tree, &deferred);
+        let note = fs::read_to_string(root.path().join("last-reclamation-error.log"))?;
+        assert!(note.contains("sub/run/gvfs") && note.contains("waiting for the mount"));
+        assert_eq!(fs::read_to_string(&keep)?, "mounted content");
+
+        let sibling = root.path().join("worker");
+        fs::create_dir(&sibling)?;
+        remove_abandoned(&sibling, mounts.as_bytes())?;
+        assert!(!sibling.exists());
+        remove_abandoned(&tree, b"")?;
+        assert!(!tree.exists());
         Ok(())
     }
 

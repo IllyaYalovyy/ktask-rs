@@ -1,525 +1,525 @@
 @@ empty discussion · 100x28 · keyboard+mouse
- project : ○ #1 Discuss the result
- 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                             │
-│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+Task #1 · Discussion        Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────╮
+│No brief yet.                                                                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Task created                                  ││Goal: Create result.txt containing verified     │
-│          ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
-│          │No topics yet.                                                              │          │
-│          │                                                                            │          │
-│          │                                                                            │          │
-│          │                                                                            │          │
-│          │Action                                                                      │          │
-│          │< New topic >   click / Space to change                                     │          │
-│          │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │          │
-│          │                                                                            │          │
-│          │[Copy] [New topic] [Close] [Up] [Down]                                      │          │
-│          │                                                                            │          │
-│          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ new topic editor · 100x28 · keyboard+mouse
- project : ○ #1 Discuss the result
- 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                             │
-│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Task cre╭ New topic ─────────────────────────────────────────────────────────────────╮ified     │
-│          │Start a discussion with a title and a message.                              │          │
-│          │Topic title                                                                 │          │
-│          │▏                                                                           │          │
-│          │Body                                                                        │          │
-│          │                                                                            │          │
-│          │                                                                            │          │
-│          │                                                                            │          │
-│          │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │          │
-│          │                                                                            │          │
-│          │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
-│          │                                                                            │          │
-│          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+╭ Topics (0) ───────────────────╮╭ New topic ──────────────────────────────────────────────────────╮
+│No topics yet.                 ││Start a discussion with a title and a message.                   │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               │╰─────────────────────────────────────────────────────────────────╯
+│                               │╭ New topic message ──────────────────────────────────────────────╮
+│                               ││Topic title                                                      │
+│                               ││▏                                                                │
+│                               ││Body                                                             │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+╰───────────────────────────────╯╰─────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ first topic · 100x28 · keyboard+mouse
- project : ○ #1 Discuss the result
- 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                             │
-│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+Task #1 · Discussion        Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────╮
+│Brief v1 not updated through #1: the ops model is unavailable                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮r Details]╮
-│• Brief v1│Brief v1 not updated through #1: the ops model is unavailable               │ified     │
-│  unavaila│────────────────────────────────────────────────────────────────────────────│          │
-│• Task cre│── Storage ──                                                               │          │
-│          │#1 · owner · <date>                                                         │          │
-│          │Use an atomic rename                                                        │          │
-│          │Action                                                                      │          │
-│          │< Reply >   click / Space to change                                         │          │
-│          │Topic                                                                       │          │
-│          │< Storage >   click / Space to change                                       │          │
-│          │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │          │
-│          │                                                                            │          │
-│          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
-│          │                                                                            │          │
-│          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+╭ Topics (1) ───────────────────╮╭ Storage ────────────────────────────────────────────────────────╮
+│› Storage                      ││◆ #1 · owner · <date>                                            │
+│Created <date>                 ││Use an atomic rename                                             │
+│Latest <date>                  ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               │╰─────────────────────────────────────────────────────────────────╯
+│                               │╭ Your reply ─────────────────────────────────────────────────────╮
+│                               ││Message                                                          │
+│                               ││▏                                                                │
+│                               ││                                                                 │
+│                               ││                                                                 │
+╰───────────────────────────────╯╰─────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
+@@ new topic editor · 100x28 · keyboard+mouse
+Task #1 · Discussion        Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────╮
+│Brief v1 not updated through #1: the ops model is unavailable                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Topics (1) ───────────────────╮╭ New topic ──────────────────────────────────────────────────────╮
+│  Storage                      ││Start a discussion with a title and a message.                   │
+│Created <date>                 ││                                                                 │
+│Latest <date>                  ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               │╰─────────────────────────────────────────────────────────────────╯
+│                               │╭ New topic message ──────────────────────────────────────────────╮
+│                               ││Topic title                                                      │
+│                               ││▏                                                                │
+│                               ││Body                                                             │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+╰───────────────────────────────╯╰─────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ two topics · 100x28 · keyboard+mouse
- project : ○ #1 Discuss the result
- 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                             │
-│○ Setup → ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮h         │
-╰──────────│Brief v2 not updated through #2: the ops model is unavailable               │──────────╯
-╭ Activity │────────────────────────────────────────────────────────────────────────────│r Details]╮
-│• Brief v2│── Storage ──                                                               │ified     │
-│  unavaila│#1 · owner · <date>                                                         │          │
-│• Brief v1│Use an atomic rename                                                        │          │
-│  unavaila│                                                                            │          │
-│• Task cre│── Encoding ──                                                              │          │
-│          │#2 · owner · <date>                                                         │          │
-│          │Use UTF-8                                                                   │          │
-│          │Action                                                                      │          │
-│          │< Reply >   click / Space to change                                         │          │
-│          │Topic                                                                       │          │
-│          │< Encoding >   click / Space to change                                      │          │
-│          │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │          │
-│          │                                                                            │          │
-│          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
-│          │                                                                            │          │
-│          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                ││                                                │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ reply editor · 100x28 · keyboard+mouse
- project : ○ #1 Discuss the result
- 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                             │
-│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push         │
+Task #1 · Discussion        Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────╮
+│Brief v2 not updated through #2: the ops model is unavailable                                     │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────[l Events]╮╭ Task brief ─────────────────────[Enter Details]╮
-│• Brief v2 not updated: the ops model is        ││Goal: Create result.txt containing verified     │
-│  unavaila╭ Storage ───────────────────────────────────────────────────────────────────╮          │
-│• Brief v1│#1 · owner · <date>                                                         │          │
-│  unavaila│Use an atomic rename                                                        │          │
-│• Task cre│                                                                            │          │
-│          │                                                                            │          │
-│          │Message                                                                     │          │
-│          │▏                                                                           │          │
-│          │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │          │
-│          │                                                                            │          │
-│          │[Copy] [Save] [Cancel] [Up] [Down]                                          │          │
-│          │                                                                            │          │
-│          ╰────────────────────────────────────────────────────────────────────────────╯          │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-│                                                ││                                                │
-╰────────────────────────────────────────────────╯╰────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+╭ Topics (2) ───────────────────╮╭ Encoding ───────────────────────────────────────────────────────╮
+│› Encoding                     ││◆ #2 · owner · <date>                                            │
+│Created <date>                 ││Use UTF-8                                                        │
+│Latest <date>                  ││                                                                 │
+│  Storage                      ││                                                                 │
+│Created <date>                 ││                                                                 │
+│Latest <date>                  ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               │╰─────────────────────────────────────────────────────────────────╯
+│                               │╭ Your reply ─────────────────────────────────────────────────────╮
+│                               ││Message                                                          │
+│                               ││▏                                                                │
+│                               ││                                                                 │
+│                               ││                                                                 │
+╰───────────────────────────────╯╰─────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
+@@ reply editor · 100x28 · keyboard+mouse
+Task #1 · Discussion        Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────╮
+│Brief v2 not updated through #2: the ops model is unavailable                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Topics (2) ───────────────────╮╭ Storage ────────────────────────────────────────────────────────╮
+│  Encoding                     ││◆ #1 · owner · <date>                                            │
+│Created <date>                 ││Use an atomic rename                                             │
+│Latest <date>                  ││                                                                 │
+│› Storage                      ││                                                                 │
+│Created <date>                 ││                                                                 │
+│Latest <date>                  ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               │╰─────────────────────────────────────────────────────────────────╯
+│                               │╭ Your reply ─────────────────────────────────────────────────────╮
+│                               ││Message                                                          │
+│                               ││▏                                                                │
+│                               ││                                                                 │
+│                               ││                                                                 │
+╰───────────────────────────────╯╰─────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ reply posted · 100x28 · keyboard+mouse
- project : ○ #1 Discuss the result
- 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready     ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
-│○ Setup → │Brief v3 not updated through #3: the ops model is unavailable               │h         │
-╰──────────│────────────────────────────────────────────────────────────────────────────│──────────╯
-╭ Activity │── Encoding ──                                                              │r Details]╮
-│• Brief v3│#2 · owner · <date>                                                         │ified     │
-│  unavaila│Use UTF-8                                                                   │          │
-│• Brief v2│                                                                            │          │
-│  unavaila│── Storage ──                                                               │          │
-│• Brief v1│#1 · owner · <date>                                                         │          │
-│  unavaila│Use an atomic rename                                                        │          │
-│• Task cre│                                                                            │          │
-│          │#3 · owner · <date>                                                         │          │
-│          │Sync the file first                                                         │          │
-│          │Action                                                                      │          │
-│          │< Reply >   click / Space to change                                         │          │
-│          │Topic                                                                       │          │
-│          │< Storage >   click / Space to change                                       │          │
-│          │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │          │
-│          │                                                                            │          │
-│          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
-│          │                                                                            │          │
-╰──────────╰────────────────────────────────────────────────────────────────────────────╯──────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+Task #1 · Discussion        Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────╮
+│Brief v3 not updated through #3: the ops model is unavailable                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Topics (2) ───────────────────╮╭ Storage ────────────────────────────────────────────────────────╮
+│  Encoding                     ││◆ #1 · owner · <date>                                            │
+│Created <date>                 ││Use an atomic rename                                             │
+│Latest <date>                  ││                                                                 │
+│› Storage                      ││↳ #3 · owner · <date>                                            │
+│Created <date>                 ││Sync the file first                                              │
+│Latest <date>                  ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               │╰─────────────────────────────────────────────────────────────────╯
+│                               │╭ Your reply ─────────────────────────────────────────────────────╮
+│                               ││Message                                                          │
+│                               ││▏                                                                │
+│                               ││                                                                 │
+│                               ││                                                                 │
+╰───────────────────────────────╯╰─────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ discussion after restart · 100x28 · keyboard+mouse
- project : ○ #1 Discuss the result
- 1 Current  2 Queue  3 History                                                 9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready     ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮          │
-│○ Setup → │Brief v3 not updated through #3: the ops model is unavailable               │h         │
-╰──────────│────────────────────────────────────────────────────────────────────────────│──────────╯
-╭ Activity │── Encoding ──                                                              │r Details]╮
-│• Brief v3│#2 · owner · <date>                                                         │ified     │
-│  unavaila│Use UTF-8                                                                   │          │
-│• Brief v2│                                                                            │          │
-│  unavaila│── Storage ──                                                               │          │
-│• Brief v1│#1 · owner · <date>                                                         │          │
-│  unavaila│Use an atomic rename                                                        │          │
-│• Task cre│                                                                            │          │
-│          │#3 · owner · <date>                                                         │          │
-│          │Sync the file first                                                         │          │
-│          │Action                                                                      │          │
-│          │< Reply >   click / Space to change                                         │          │
-│          │Topic                                                                       │          │
-│          │< Storage >   click / Space to change                                       │          │
-│          │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │          │
-│          │                                                                            │          │
-│          │[Copy] [Reply] [Close] [Up] [Down]                                          │          │
-│          │                                                                            │          │
-╰──────────╰────────────────────────────────────────────────────────────────────────────╯──────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [a Add] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+Task #1 · Discussion        Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────╮
+│Brief v3 not updated through #3: the ops model is unavailable                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Topics (2) ───────────────────╮╭ Encoding ───────────────────────────────────────────────────────╮
+│› Encoding                     ││◆ #2 · owner · <date>                                            │
+│Created <date>                 ││Use UTF-8                                                        │
+│Latest <date>                  ││                                                                 │
+│  Storage                      ││                                                                 │
+│Created <date>                 ││                                                                 │
+│Latest <date>                  ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               ││                                                                 │
+│                               │╰─────────────────────────────────────────────────────────────────╯
+│                               │╭ Your reply ─────────────────────────────────────────────────────╮
+│                               ││Message                                                          │
+│                               ││▏                                                                │
+│                               ││                                                                 │
+│                               ││                                                                 │
+╰───────────────────────────────╯╰─────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ empty discussion · 140x45 · keyboard+mouse
- project : ○ #1 Discuss the result
- 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                                                                     │
-│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+Task #1 · Discussion                                                Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│No brief yet.                                                                                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Task created                                                      ││Goal: Create result.txt containing verified                         │
-│                                                                    ││Proof: result.txt contains verified                                 │
-│                                                                    ││Execution: codex/execution / none                                   │
-│                                                                    ││Review: codex/review / none                                         │
-│                                                                    ││Validation: codex/validation / none                                 │
-│                                                                    ││Remediation: codex/remediation / none                               │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│                              │No topics yet.                                                              │                              │
-│                              │                                                                            │                              │
-│                              │                                                                            │                              │
-│                              │                                                                            │                              │
-│                              │Action                                                                      │                              │
-│                              │< New topic >   click / Space to change                                     │                              │
-│                              │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                              │
-│                              │                                                                            │                              │
-│                              │[Copy] [New topic] [Close] [Up] [Down]                                      │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
-@@ new topic editor · 140x45 · keyboard+mouse
- project : ○ #1 Discuss the result
- 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                                                                     │
-│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
-╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Task created                                                      ││Goal: Create result.txt containing verified                         │
-│                                                                    ││Proof: result.txt contains verified                                 │
-│                                                                    ││Execution: codex/execution / none                                   │
-│                                                                    ││Review: codex/review / none                                         │
-│                                                                    ││Validation: codex/validation / none                                 │
-│                                                                    ││Remediation: codex/remediation / none                               │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                              ╭ New topic ─────────────────────────────────────────────────────────────────╮                              │
-│                              │Start a discussion with a title and a message.                              │                              │
-│                              │Topic title                                                                 │                              │
-│                              │▏                                                                           │                              │
-│                              │Body                                                                        │                              │
-│                              │                                                                            │                              │
-│                              │                                                                            │                              │
-│                              │                                                                            │                              │
-│                              │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │                              │
-│                              │                                                                            │                              │
-│                              │[Copy] [Save] [Cancel] [Up] [Down]                                          │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+╭ Topics (0) ────────────────────────────────╮╭ New topic ─────────────────────────────────────────────────────────────────────────────────╮
+│No topics yet.                              ││Start a discussion with a title and a message.                                              │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            │╰────────────────────────────────────────────────────────────────────────────────────────────╯
+│                                            │╭ New topic message ─────────────────────────────────────────────────────────────────────────╮
+│                                            ││Topic title                                                                                 │
+│                                            ││▏                                                                                           │
+│                                            ││Body                                                                                        │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ first topic · 140x45 · keyboard+mouse
- project : ○ #1 Discuss the result
- 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                                                                     │
-│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+Task #1 · Discussion                                                Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Brief v1 not updated through #1: the ops model is unavailable                                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Brief v1 not updated: the ops model is unavailable. The previous  ││Goal: Create result.txt containing verified                         │
-│  brief and the messages stand · AI claude/haiku                    ││Proof: result.txt contains verified                                 │
-│• Task created                                                      ││Execution: codex/execution / none                                   │
-│                                                                    ││Review: codex/review / none                                         │
-│                                                                    ││Validation: codex/validation / none                                 │
-│                                                                    ││Remediation: codex/remediation / none                               │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│                              │Brief v1 not updated through #1: the ops model is unavailable               │                              │
-│                              │────────────────────────────────────────────────────────────────────────────│                              │
-│                              │── Storage ──                                                               │                              │
-│                              │#1 · owner · <date>                                                         │                              │
-│                              │Use an atomic rename                                                        │                              │
-│                              │Action                                                                      │                              │
-│                              │< Reply >   click / Space to change                                         │                              │
-│                              │Topic                                                                       │                              │
-│                              │< Storage >   click / Space to change                                       │                              │
-│                              │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                              │
-│                              │                                                                            │                              │
-│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+╭ Topics (1) ────────────────────────────────╮╭ Storage ───────────────────────────────────────────────────────────────────────────────────╮
+│› Storage                                   ││◆ #1 · owner · <date>                                                                       │
+│Created <date>                              ││Use an atomic rename                                                                        │
+│Latest <date>                               ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            │╰────────────────────────────────────────────────────────────────────────────────────────────╯
+│                                            │╭ Your reply ────────────────────────────────────────────────────────────────────────────────╮
+│                                            ││Message                                                                                     │
+│                                            ││▏                                                                                           │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
+@@ new topic editor · 140x45 · keyboard+mouse
+Task #1 · Discussion                                                Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Brief v1 not updated through #1: the ops model is unavailable                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Topics (1) ────────────────────────────────╮╭ New topic ─────────────────────────────────────────────────────────────────────────────────╮
+│  Storage                                   ││Start a discussion with a title and a message.                                              │
+│Created <date>                              ││                                                                                            │
+│Latest <date>                               ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            │╰────────────────────────────────────────────────────────────────────────────────────────────╯
+│                                            │╭ New topic message ─────────────────────────────────────────────────────────────────────────╮
+│                                            ││Topic title                                                                                 │
+│                                            ││▏                                                                                           │
+│                                            ││Body                                                                                        │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ two topics · 140x45 · keyboard+mouse
- project : ○ #1 Discuss the result
- 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                                                                     │
-│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+Task #1 · Discussion                                                Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Brief v2 not updated through #2: the ops model is unavailable                                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Brief v2 not updated: the ops model is unavailable. The previous  ││Goal: Create result.txt containing verified                         │
-│  brief and the messages stand · AI claude/haiku                    ││Proof: result.txt contains verified                                 │
-│• Brief v1 not updated: the ops model is unavailable. The previous  ││Execution: codex/execution / none                                   │
-│  brief and the messages stand · AI claude/haiku                    ││Review: codex/review / none                                         │
-│• Task created                                                      ││Validation: codex/validation / none                                 │
-│                                                                    ││Remediation: codex/remediation / none                               │
-│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│                              │Brief v2 not updated through #2: the ops model is unavailable               │                              │
-│                              │────────────────────────────────────────────────────────────────────────────│                              │
-│                              │── Storage ──                                                               │                              │
-│                              │#1 · owner · <date>                                                         │                              │
-│                              │Use an atomic rename                                                        │                              │
-│                              │                                                                            │                              │
-│                              │── Encoding ──                                                              │                              │
-│                              │#2 · owner · <date>                                                         │                              │
-│                              │Use UTF-8                                                                   │                              │
-│                              │Action                                                                      │                              │
-│                              │< Reply >   click / Space to change                                         │                              │
-│                              │Topic                                                                       │                              │
-│                              │< Encoding >   click / Space to change                                      │                              │
-│                              │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                              │
-│                              │                                                                            │                              │
-│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+╭ Topics (2) ────────────────────────────────╮╭ Encoding ──────────────────────────────────────────────────────────────────────────────────╮
+│› Encoding                                  ││◆ #2 · owner · <date>                                                                       │
+│Created <date>                              ││Use UTF-8                                                                                   │
+│Latest <date>                               ││                                                                                            │
+│  Storage                                   ││                                                                                            │
+│Created <date>                              ││                                                                                            │
+│Latest <date>                               ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            │╰────────────────────────────────────────────────────────────────────────────────────────────╯
+│                                            │╭ Your reply ────────────────────────────────────────────────────────────────────────────────╮
+│                                            ││Message                                                                                     │
+│                                            ││▏                                                                                           │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ reply editor · 140x45 · keyboard+mouse
- project : ○ #1 Discuss the result
- 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                                                                     │
-│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+Task #1 · Discussion                                                Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Brief v2 not updated through #2: the ops model is unavailable                                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Brief v2 not updated: the ops model is unavailable. The previous  ││Goal: Create result.txt containing verified                         │
-│  brief and the messages stand · AI claude/haiku                    ││Proof: result.txt contains verified                                 │
-│• Brief v1 not updated: the ops model is unavailable. The previous  ││Execution: codex/execution / none                                   │
-│  brief and the messages stand · AI claude/haiku                    ││Review: codex/review / none                                         │
-│• Task created                                                      ││Validation: codex/validation / none                                 │
-│                                                                    ││Remediation: codex/remediation / none                               │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                              ╭ Storage ───────────────────────────────────────────────────────────────────╮                              │
-│                              │#1 · owner · <date>                                                         │                              │
-│                              │Use an atomic rename                                                        │                              │
-│                              │                                                                            │                              │
-│                              │                                                                            │                              │
-│                              │Message                                                                     │                              │
-│                              │▏                                                                           │                              │
-│                              │Enter / Ctrl-S: save · Tab: field · Esc: cancel                             │                              │
-│                              │                                                                            │                              │
-│                              │[Copy] [Save] [Cancel] [Up] [Down]                                          │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+╭ Topics (2) ────────────────────────────────╮╭ Storage ───────────────────────────────────────────────────────────────────────────────────╮
+│  Encoding                                  ││◆ #1 · owner · <date>                                                                       │
+│Created <date>                              ││Use an atomic rename                                                                        │
+│Latest <date>                               ││                                                                                            │
+│› Storage                                   ││                                                                                            │
+│Created <date>                              ││                                                                                            │
+│Latest <date>                               ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            │╰────────────────────────────────────────────────────────────────────────────────────────────╯
+│                                            │╭ Your reply ────────────────────────────────────────────────────────────────────────────────╮
+│                                            ││Message                                                                                     │
+│                                            ││▏                                                                                           │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ reply posted · 140x45 · keyboard+mouse
- project : ○ #1 Discuss the result
- 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                                                                     │
-│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+Task #1 · Discussion                                                Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Brief v3 not updated through #3: the ops model is unavailable                                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Brief v3 not updated: the ops model is unavailable. The previous  ││Goal: Create result.txt containing verified                         │
-│  brief and the messages stand · AI claude/haiku                    ││Proof: result.txt contains verified                                 │
-│• Brief v2 not updated: the ops model is unavailable. The previous  ││Execution: codex/execution / none                                   │
-│  brief and the messages stand · AI claude/haiku                    ││Review: codex/review / none                                         │
-│• Brief v1 not updated: the op╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│  brief and the messages stand│Brief v3 not updated through #3: the ops model is unavailable               │                              │
-│• Task created                │────────────────────────────────────────────────────────────────────────────│                              │
-│                              │── Encoding ──                                                              │                              │
-│                              │#2 · owner · <date>                                                         │                              │
-│                              │Use UTF-8                                                                   │                              │
-│                              │                                                                            │                              │
-│                              │── Storage ──                                                               │                              │
-│                              │#1 · owner · <date>                                                         │                              │
-│                              │Use an atomic rename                                                        │                              │
-│                              │                                                                            │                              │
-│                              │#3 · owner · <date>                                                         │                              │
-│                              │Sync the file first                                                         │                              │
-│                              │Action                                                                      │                              │
-│                              │< Reply >   click / Space to change                                         │                              │
-│                              │Topic                                                                       │                              │
-│                              │< Storage >   click / Space to change                                       │                              │
-│                              │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                              │
-│                              │                                                                            │                              │
-│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+╭ Topics (2) ────────────────────────────────╮╭ Storage ───────────────────────────────────────────────────────────────────────────────────╮
+│  Encoding                                  ││◆ #1 · owner · <date>                                                                       │
+│Created <date>                              ││Use an atomic rename                                                                        │
+│Latest <date>                               ││                                                                                            │
+│› Storage                                   ││↳ #3 · owner · <date>                                                                       │
+│Created <date>                              ││Sync the file first                                                                         │
+│Latest <date>                               ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            │╰────────────────────────────────────────────────────────────────────────────────────────────╯
+│                                            │╭ Your reply ────────────────────────────────────────────────────────────────────────────────╮
+│                                            ││Message                                                                                     │
+│                                            ││▏                                                                                           │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ discussion after restart · 140x45 · keyboard+mouse
- project : ○ #1 Discuss the result
- 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
-╭ Workflow ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
-│Ready                                                                                                                                     │
-│○ Setup → – Baseline → ○ Implement → ○ Verify → ○ Review → ○ Validate → ○ Commit → – Push                                                 │
+Task #1 · Discussion                                                Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Brief v3 not updated through #3: the ops model is unavailable                                                                             │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
-╭ Activity ────────────────────────────────────────────────[l Events]╮╭ Task brief ─────────────────────────────────────────[Enter Details]╮
-│• Brief v3 not updated: the ops model is unavailable. The previous  ││Goal: Create result.txt containing verified                         │
-│  brief and the messages stand · AI claude/haiku                    ││Proof: result.txt contains verified                                 │
-│• Brief v2 not updated: the ops model is unavailable. The previous  ││Execution: codex/execution / none                                   │
-│  brief and the messages stand · AI claude/haiku                    ││Review: codex/review / none                                         │
-│• Brief v1 not updated: the op╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│  brief and the messages stand│Brief v3 not updated through #3: the ops model is unavailable               │                              │
-│• Task created                │────────────────────────────────────────────────────────────────────────────│                              │
-│                              │── Encoding ──                                                              │                              │
-│                              │#2 · owner · <date>                                                         │                              │
-│                              │Use UTF-8                                                                   │                              │
-│                              │                                                                            │                              │
-│                              │── Storage ──                                                               │                              │
-│                              │#1 · owner · <date>                                                         │                              │
-│                              │Use an atomic rename                                                        │                              │
-│                              │                                                                            │                              │
-│                              │#3 · owner · <date>                                                         │                              │
-│                              │Sync the file first                                                         │                              │
-│                              │Action                                                                      │                              │
-│                              │< Reply >   click / Space to change                                         │                              │
-│                              │Topic                                                                       │                              │
-│                              │< Storage >   click / Space to change                                       │                              │
-│                              │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                              │
-│                              │                                                                            │                              │
-│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-│                                                                    ││                                                                    │
-╰────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────╯
-[r Run] [D Mark done] [B Stop after] [x Cancel] [R Supersede] [c Models] [e Edit] [b Break down] [d Discussion] [u Readiness] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+╭ Topics (2) ────────────────────────────────╮╭ Encoding ──────────────────────────────────────────────────────────────────────────────────╮
+│› Encoding                                  ││◆ #2 · owner · <date>                                                                       │
+│Created <date>                              ││Use UTF-8                                                                                   │
+│Latest <date>                               ││                                                                                            │
+│  Storage                                   ││                                                                                            │
+│Created <date>                              ││                                                                                            │
+│Latest <date>                               ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            │╰────────────────────────────────────────────────────────────────────────────────────────────╯
+│                                            │╭ Your reply ────────────────────────────────────────────────────────────────────────────────╮
+│                                            ││Message                                                                                     │
+│                                            ││▏                                                                                           │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]

@@ -114,28 +114,28 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ owner opened Discussion · 70x22 · keyboard+mouse
- project : ○ #1 Check the complete discussion count on a task with a …
-╭ Task #1 · Discussion ──────────────────────────────────────────────╮
+Task #1 · Discussion       Alt-↑↓ topics · ^N new · ^B brief · ^S send
+╭ Executive summary ─────────────────────────────────────────────────╮
 │Brief v3 not updated through #3: the ops model is unavailable       │
-│────────────────────────────────────────────────────────────────────│
-│An AI topic opener                                                  │
-│                                                                    │
-│── Owner's topic ──                                                 │
-│#1 · owner · <date>                                                 │
-│An owner message                                                    │
-│                                                                    │
-│#3 · planner · <date>                                               │
-│An AI reply                                                         │
-│Action                                                              │
-│< Reply >   click / Space to change                                 │
-│Topic                                                               │
-│< Owner's topic >   click / Space to change                         │
-│Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc:   │
-│close                                                               │
-│[Copy] [Reply] [Close] [Up] [Down]                                  │
-│                                                                    │
 ╰────────────────────────────────────────────────────────────────────╯
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+╭ Topics (2) ─────────────╮╭ Worker's topic ─────────────────────────╮
+│› Worker's topic         ││◆ #2 · worker · <date>                   │
+│Created <date>           ││An AI topic opener                       │
+│Latest <date>            ││                                         │
+│● Owner's topic          ││                                         │
+│Created <date>           ││                                         │
+│Latest <date>            ││                                         │
+│                         ││                                         │
+│                         ││                                         │
+│                         ││                                         │
+│                         ││                                         │
+│                         │╰─────────────────────────────────────────╯
+│                         │╭ Your reply ─────────────────────────────╮
+│                         ││Message                                  │
+│                         ││▏                                        │
+│                         ││                                         │
+╰─────────────────────────╯╰─────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ owner read clears the new count · 70x22 · keyboard+mouse
  project : ○ #1 Check the complete discussion count on a task with a …
  1 Current  2 Queue  3 History                   9 Config  0 Projects
@@ -390,51 +390,51 @@ F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 
 F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
 @@ owner opened Discussion · 140x45 · keyboard+mouse
- project : ○ #1 Check the complete discussion count on a task with a deliberately long Queue title
- 1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects
- Queue · 2 shown / 2 total · execution order
-[f Filter: All] [/ Search: type to find] [Enter Details] [m Move]
-╭ Queue · 1 / 2 · Model ─────────────────────────────────────────────────────────────────────────╮╭ Details ───────────────────────────────╮
-│› #1   Pending  Check the complete discussion count on a task with a delibera… codex/execution 3││Check the complete discussion count on a│
-│  #2   Pending  A task without messages                                        codex/execution  ││task with a deliberately long Queue     │
-│                                                                                                ││title                                   │
-│                                                                                                ││#1 · Ready · AI                         │
-│                                                                                                ││                                        │
-│                                                                                                ││Discussion: 3 total · 0 new             │
-│                              ╭ Task #1 · Discussion ──────────────────────────────────────────────────────╮                              │
-│                              │Brief v3 not updated through #3: the ops model is unavailable               │te result.txt containing      │
-│                              │────────────────────────────────────────────────────────────────────────────│                              │
-│                              │── Worker's topic ──                                                        │                              │
-│                              │#2 · worker · <date>                                                        │ult.txt contains verified     │
-│                              │An AI topic opener                                                          │                              │
-│                              │                                                                            │0 · none yet                  │
-│                              │── Owner's topic ──                                                         │                              │
-│                              │#1 · owner · <date>                                                         │ codex/execution / none       │
-│                              │An owner message                                                            │                              │
-│                              │                                                                            │                              │
-│                              │#3 · planner · <date>                                                       │                              │
-│                              │An AI reply                                                                 │                              │
-│                              │Action                                                                      │                              │
-│                              │< Reply >   click / Space to change                                         │                              │
-│                              │Topic                                                                       │                              │
-│                              │< Owner's topic >   click / Space to change                                 │                              │
-│                              │Enter: go · Tab: field · Space: change · PgUp/PgDn: scroll · Esc: close     │                              │
-│                              │                                                                            │                              │
-│                              │[Copy] [Reply] [Close] [Up] [Down]                                          │                              │
-│                              │                                                                            │                              │
-│                              ╰────────────────────────────────────────────────────────────────────────────╯                              │
-│                                                                                                ││                                        │
-│                                                                                                ││                                        │
-│                                                                                                ││                                        │
-│                                                                                                ││                                        │
-│                                                                                                ││                                        │
-│                                                                                                ││                                        │
-│                                                                                                ││                                        │
-│                                                                                                ││                                        │
-╰────────────────────────────────────────────────────────────────────────────────────────────────╯╰────────────────────────────────────────╯
-#1 [Enter Details] [e Edit] [m Move] [x Cancel] [D Mark done] [B Stop after] [c Models] [b Break down] [a Add] [r Run] [i Insert] [F8 More]
-
-F2 select · F6 copy · F7 mouse <ver> (ktask-dev)
+Task #1 · Discussion                                                Alt-↑↓ topics · Ctrl-N new · Ctrl-B brief · PgUp/Dn scroll · Ctrl-S send
+╭ Executive summary ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│Brief v3 not updated through #3: the ops model is unavailable                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭ Topics (2) ────────────────────────────────╮╭ Worker's topic ────────────────────────────────────────────────────────────────────────────╮
+│› Worker's topic                            ││◆ #2 · worker · <date>                                                                      │
+│Created <date>                              ││An AI topic opener                                                                          │
+│Latest <date>                               ││                                                                                            │
+│● Owner's topic                             ││                                                                                            │
+│Created <date>                              ││                                                                                            │
+│Latest <date>                               ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+│                                            │╰────────────────────────────────────────────────────────────────────────────────────────────╯
+│                                            │╭ Your reply ────────────────────────────────────────────────────────────────────────────────╮
+│                                            ││Message                                                                                     │
+│                                            ││▏                                                                                           │
+│                                            ││                                                                                            │
+│                                            ││                                                                                            │
+╰────────────────────────────────────────────╯╰────────────────────────────────────────────────────────────────────────────────────────────╯
+[Send] [New topic] [Full brief] [Close] [Copy]
 @@ owner read clears the new count · 140x45 · keyboard+mouse
  project : ○ #1 Check the complete discussion count on a task with a deliberately long Queue title
  1 Current  2 Queue  3 History                                                                                         9 Config  0 Projects

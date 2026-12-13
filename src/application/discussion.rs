@@ -27,14 +27,16 @@ pub struct Counts {
     pub new: i64,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, PartialEq, Eq, Serialize)]
 pub struct Topic {
     pub id: i64,
     pub title: String,
     pub messages: Vec<Message>,
+    #[serde(skip)]
+    pub(crate) unread: bool,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, PartialEq, Eq, Serialize)]
 pub struct Message {
     pub id: i64,
     pub revision: i64,
@@ -84,6 +86,25 @@ impl Service {
              ON CONFLICT(task_id) DO UPDATE SET seen_message_id=excluded.seen_message_id
              WHERE excluded.seen_message_id > discussion_reads.seen_message_id",
             params![task, self.project_id, latest],
+        )?;
+        Ok(changed > 0)
+    }
+
+    /// A topic view acknowledges only the AI messages in this topic's displayed snapshot.
+    pub(crate) fn mark_topic_seen(&self, task: i64, topic: &Topic) -> Result<bool> {
+        if !topic.unread || !matches!(self.actor.kind, ActorKind::Human) {
+            return Ok(false);
+        }
+        let Some(latest) = topic.messages.iter().rev().find(|m| m.author_kind == "ai") else {
+            return Ok(false);
+        };
+        let changed = self.db.connection().execute(
+            "INSERT INTO discussion_topic_reads(topic_id,seen_message_id)
+             SELECT d.id,?3 FROM discussion_topics d JOIN tasks t ON t.id=d.task_id
+             WHERE d.id=?2 AND t.id=?1 AND t.project_id=?4 AND t.lifecycle<>'deleted'
+             ON CONFLICT(topic_id) DO UPDATE SET seen_message_id=excluded.seen_message_id
+             WHERE excluded.seen_message_id > discussion_topic_reads.seen_message_id",
+            params![task, topic.id, latest.id, self.project_id],
         )?;
         Ok(changed > 0)
     }
@@ -296,9 +317,19 @@ fn excerpt(text: &str, limit: usize) -> String {
 
 pub(super) fn topics(db: &Connection, task: i64) -> Result<Vec<Topic>> {
     let list = db
-        .prepare("SELECT id,title FROM discussion_topics WHERE task_id=?1 ORDER BY id")?
+        .prepare(
+            "SELECT t.id,t.title,max(coalesce(d.seen_message_id,0),coalesce(r.seen_message_id,0))
+             FROM discussion_topics t
+             LEFT JOIN discussion_reads d ON d.task_id=t.task_id
+             LEFT JOIN discussion_topic_reads r ON r.topic_id=t.id
+             WHERE t.task_id=?1 ORDER BY t.id",
+        )?
         .query_map([task], |r| {
-            Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?))
+            Ok((
+                r.get::<_, i64>(0)?,
+                r.get::<_, String>(1)?,
+                r.get::<_, i64>(2)?,
+            ))
         })?
         .collect::<rusqlite::Result<Vec<_>>>()?;
     let mut messages = db.prepare(
@@ -306,7 +337,7 @@ pub(super) fn topics(db: &Connection, task: i64) -> Result<Vec<Topic>> {
          FROM discussion_messages WHERE task_id=?1 AND topic_id=?2 ORDER BY id",
     )?;
     list.into_iter()
-        .map(|(id, title)| {
+        .map(|(id, title, seen)| {
             let messages: Vec<Message> = messages
                 .query_map(params![task, id], |r| {
                     let author_kind: String = r.get(2)?;
@@ -325,6 +356,11 @@ pub(super) fn topics(db: &Connection, task: i64) -> Result<Vec<Topic>> {
             Ok(Topic {
                 id,
                 title: readable_title(&title, messages.first()),
+                unread: messages
+                    .iter()
+                    .rev()
+                    .take_while(|m| m.id > seen)
+                    .any(|m| m.author_kind == "ai"),
                 messages,
             })
         })
@@ -613,6 +649,39 @@ mod tests {
                 "Issue 12345678"
             ]
         );
+        Ok(())
+    }
+
+    #[test]
+    fn reading_a_topic_leaves_other_topics_and_concurrent_replies_unread() -> Result<()> {
+        let scratch =
+            crate::scratch::Scratch::new(&std::env::temp_dir().join("ktask-test-scratch"))?;
+        let (mut owner, mut ai, task) = fixture(&scratch)?;
+        ai.set_actor(Actor {
+            kind: ActorKind::Ai,
+            name: "worker".into(),
+        })?;
+        ai.post_discussion(task, None, None, "First", "Earlier topic")?;
+        let second = ai.post_discussion(task, None, None, "Second", "New topic")?;
+        let snapshot = owner.discussion(task)?;
+        assert!(snapshot.iter().all(|topic| topic.unread));
+        ai.post_discussion(task, None, Some(second.topic), "", "New reply")?;
+        assert!(!ai.mark_topic_seen(task, &snapshot[1])?);
+        assert!(owner.mark_topic_seen(task, &snapshot[1])?);
+        assert_eq!(owner.task(task)?.unwrap().discussion.new, 2);
+
+        let latest = owner.discussion(task)?;
+        assert!(latest.iter().all(|topic| topic.unread));
+        assert!(owner.mark_topic_seen(task, &latest[1])?);
+        assert!(!owner.mark_topic_seen(task, &snapshot[1])?);
+        let viewed = owner.discussion(task)?;
+        assert!(viewed[0].unread);
+        assert!(!viewed[1].unread);
+        assert_eq!(owner.task(task)?.unwrap().discussion.new, 1);
+
+        assert!(owner.mark_discussion_seen(task, &viewed)?);
+        assert!(owner.discussion(task)?.iter().all(|topic| !topic.unread));
+        assert_eq!(owner.task(task)?.unwrap().discussion.new, 0);
         Ok(())
     }
 

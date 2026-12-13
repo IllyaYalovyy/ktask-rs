@@ -4,12 +4,14 @@ mod catalog;
 mod configuration;
 pub(crate) mod current;
 mod dialog;
+mod discussion;
 mod projects;
 mod queue_move;
 mod stats;
 mod text;
 pub(crate) mod workflow;
 
+pub(crate) use discussion::DiscussionThread;
 pub(crate) use text::OutputCache;
 
 use crate::{
@@ -113,6 +115,11 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
             Paragraph::new("Please resize to at least 70 x 22.\nq or Ctrl-C: quit"),
             area,
         );
+        return;
+    }
+    if app.dialog.as_ref().is_some_and(|d| d.discussion.is_some()) {
+        discussion::draw(frame, app, area);
+        app.selection.finish_frame(frame.buffer_mut());
         return;
     }
     let notice_width = usize::from(area.width);
