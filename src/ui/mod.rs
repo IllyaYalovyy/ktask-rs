@@ -115,13 +115,29 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
         );
         return;
     }
-    let [header, tabs, toolbar, body, actions, notice, footer] = Layout::vertical([
+    let notice_width = usize::from(area.width);
+    let (notice, notice_height) = if app.wrap_notice {
+        let mut lines = text::wrapped(&app.notice, notice_width);
+        let limit = usize::from(area.height / 3);
+        if lines.len() > limit {
+            lines.truncate(limit);
+            lines[limit - 1] = shortened(&format!("{} …", lines[limit - 1]), notice_width);
+        }
+        let height = lines.len() as u16;
+        (
+            Paragraph::new(lines.into_iter().map(Line::raw).collect::<Vec<_>>()),
+            height,
+        )
+    } else {
+        (Paragraph::new(shortened(&app.notice, notice_width)), 1)
+    };
+    let [header, tabs, toolbar, body, actions, notice_area, footer] = Layout::vertical([
         Constraint::Length(1),
         Constraint::Length(1),
         Constraint::Length(if app.view == View::Current { 0 } else { 2 }),
         Constraint::Min(0),
         Constraint::Length(1),
-        Constraint::Length(1),
+        Constraint::Length(notice_height),
         Constraint::Length(1),
     ])
     .areas(area);
@@ -158,10 +174,7 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
     if app.view != View::Current {
         actions::draw_bar(frame, app, actions);
     }
-    frame.render_widget(
-        Paragraph::new(shortened(&app.notice, notice.width as usize)),
-        notice,
-    );
+    frame.render_widget(notice, notice_area);
     let version = app.instance.version();
     frame.render_widget(
         Paragraph::new(Line::styled(

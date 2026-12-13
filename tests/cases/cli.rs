@@ -33,9 +33,9 @@ fn dependency_declaration_refuses_versions_without_a_reason() -> Result {
     for bound in [&[][..], &["--version-bound", "exact"]] {
         let refused = f.process().args(args).args(bound).output()?;
         assert!(!refused.status.success());
-        assert!(
-            String::from_utf8_lossy(&refused.stderr)
-                .contains("Drop the version or give the reason")
+        assert_eq!(
+            String::from_utf8(refused.stderr)?.trim_end(),
+            "conflict: Drop the version or give the reason for it (--version-reason or version_reason, up to 240 characters on one line)"
         );
     }
     assert_eq!(f.ok(&["current"])?["dependencies"], serde_json::json!([]));

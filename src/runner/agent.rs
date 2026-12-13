@@ -3,6 +3,7 @@ use crate::{
     application::{
         FollowUp, ModelConfig, Service,
         categories::Category,
+        dependency::quoted_requirement_value,
         execution::Run,
         lenses::Lens,
         prompt::{self, Callback, TemplateHash, Turn, compose},
@@ -456,7 +457,13 @@ fn parse_breakdown(response: &str) -> Result<BreakdownProposal> {
     }
     for task in &proposal.tasks {
         for requirement in &task.requirements {
-            requirement.validate()?;
+            requirement.validate_fields().map_err(|error| {
+                Error::Conflict(format!(
+                    "Planner proposal refused for {}. {}. Break down again.",
+                    quoted_requirement_value(&requirement.item),
+                    error.into_message()
+                ))
+            })?;
         }
     }
     Ok(proposal)

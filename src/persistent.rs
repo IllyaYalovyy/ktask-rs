@@ -456,7 +456,7 @@ impl StoredWorkspace {
                 &paths,
                 &cwd,
             )
-            .map_err(|e| e.to_string())
+            .map_err(crate::storage::Error::into_message)
         }));
         Ok(Dialog::new(
             DialogKind::BreakdownPending,
@@ -487,7 +487,10 @@ impl StoredWorkspace {
         screen.dialog = None;
         match result {
             Ok(proposal) => screen.dialog = Some(breakdown_review(job.target, proposal)),
-            Err(error) => screen.message(error),
+            Err(error) => {
+                screen.message(error);
+                screen.wrap_notice = true;
+            }
         }
         true
     }

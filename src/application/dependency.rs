@@ -40,6 +40,27 @@ pub struct Requirement {
     pub reproduction: String,
 }
 
+#[derive(Debug)]
+pub(crate) enum InvalidRequirement {
+    VersionReason(String),
+    Field(Error),
+}
+
+impl InvalidRequirement {
+    pub(crate) fn into_message(self) -> String {
+        match self {
+            Self::VersionReason(message) => message,
+            Self::Field(error) => error.into_message(),
+        }
+    }
+}
+
+impl From<Error> for InvalidRequirement {
+    fn from(error: Error) -> Self {
+        Self::Field(error)
+    }
+}
+
 #[derive(Clone, Debug, Serialize)]
 pub struct Dependency {
     pub id: i64,
@@ -205,6 +226,15 @@ impl Requirement {
     }
 
     pub(crate) fn validate(&self) -> Result<()> {
+        self.validate_fields().map_err(|error| match error {
+            InvalidRequirement::VersionReason(_) => Error::Conflict(
+                "Drop the version or give the reason for it (--version-reason or version_reason, up to 240 characters on one line)".into(),
+            ),
+            InvalidRequirement::Field(error) => error,
+        })
+    }
+
+    pub(crate) fn validate_fields(&self) -> std::result::Result<(), InvalidRequirement> {
         require(
             matches!(
                 self.kind.as_str(),
@@ -221,40 +251,70 @@ impl Requirement {
                 self.stage.as_str(),
                 "baseline" | "execution" | "check" | "review" | "validation"
             ),
-            "Invalid affected stage",
+            "Requirement stage must be baseline, execution, check, review or validation",
         )?;
-        for (value, limit) in [(&self.item, 160), (&self.reproduction, 1024)] {
+        for (field, value, limit) in [
+            ("item", &self.item, 160),
+            ("reproduction", &self.reproduction, 1024),
+        ] {
             require(
-                !value.trim().is_empty() && value.len() <= limit && !value.contains('\0'),
-                "Requirement field is empty or too long",
-            )?;
-        }
-        if let Some(version) = &self.version {
-            require(
-                self.version_reason.as_deref().is_some_and(|reason| {
-                    !reason.trim().is_empty()
-                        && reason.chars().count() <= 240
-                        && !reason.chars().any(char::is_control)
-                }),
-                "Drop the version or give the reason for it (--version-reason or version_reason, up to 240 characters on one line)",
+                !value.contains('\0'),
+                &format!("Requirement {field} contains a NUL character"),
             )?;
             require(
-                !version.is_empty()
-                    && version.len() <= 80
-                    && !version.chars().any(|c| c.is_control() || c.is_whitespace())
-                    && !version.starts_with(['<', '>', '=']),
-                "Invalid requirement version. Supply a version token and choose the bound separately",
+                !value.trim().is_empty(),
+                &format!("Requirement {field} is empty"),
             )?;
-        } else {
             require(
-                self.version_reason.is_none() && self.version_bound == VersionBound::Minimum,
-                "A version reason or bound requires a version",
+                value.len() <= limit,
+                &format!("Requirement {field} exceeds {limit} bytes"),
             )?;
         }
         require(
-            !self.item.contains('\n') && !self.reproduction.contains('\0'),
-            "Invalid requirement text",
+            !self.item.contains('\n'),
+            "Requirement item contains a newline",
         )?;
+        if let Some(version) = &self.version {
+            let reason = self.version_reason.as_deref().unwrap_or_default();
+            let problem = if reason.chars().any(char::is_control) {
+                Some("has a reason containing a control character")
+            } else if reason.trim().is_empty() {
+                Some("needs a reason")
+            } else if reason.chars().count() > 240 {
+                Some("has a reason longer than 240 characters")
+            } else {
+                None
+            };
+            if let Some(problem) = problem {
+                return Err(InvalidRequirement::VersionReason(format!(
+                    "Version {} {problem}",
+                    quoted_requirement_value(version)
+                )));
+            }
+            require(!version.is_empty(), "Requirement version is empty")?;
+            require(version.len() <= 80, "Requirement version exceeds 80 bytes")?;
+            require(
+                !version.chars().any(char::is_control),
+                "Requirement version contains a control character",
+            )?;
+            require(
+                !version.chars().any(char::is_whitespace),
+                "Requirement version contains whitespace",
+            )?;
+            require(
+                !version.starts_with(['<', '>', '=']),
+                "Requirement version starts with a comparison operator. Set the version bound separately",
+            )?;
+        } else {
+            require(
+                self.version_reason.is_none(),
+                "Requirement version reason needs a version",
+            )?;
+            require(
+                self.version_bound == VersionBound::Minimum,
+                "Requirement version bound needs a version",
+            )?;
+        }
         if self.kind == "executable" {
             require(
                 !self.item.contains('/') || Path::new(&self.item).is_absolute(),
@@ -273,6 +333,28 @@ impl Requirement {
         }
         Ok(())
     }
+}
+
+/// Leave room for the diagnosis and retry instruction even on the smallest terminal.
+pub(crate) fn quoted_requirement_value(value: &str) -> String {
+    const MAX_ESCAPED_BYTES: usize = 80;
+    let mut quoted = String::from("\"");
+    for ch in value.chars() {
+        let start = quoted.len();
+        // The CLI renders \n in conflict messages as a line break.
+        if matches!(ch, '\n' | '\\') {
+            quoted.extend(ch.escape_unicode());
+        } else {
+            quoted.extend(ch.escape_debug());
+        }
+        if quoted.len() - 1 > MAX_ESCAPED_BYTES {
+            quoted.truncate(start);
+            quoted.push('…');
+            break;
+        }
+    }
+    quoted.push('"');
+    quoted
 }
 
 impl Service {

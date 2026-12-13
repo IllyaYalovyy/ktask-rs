@@ -4560,15 +4560,87 @@ fn breakdown_requires_a_version_reason_before_replacing_the_parent() -> Result {
     let mut proposal = breakdown_proposal();
     proposal["tasks"][1]["requirements"] = serde_json::json!([{
         "kind":"executable", "item":"fixture-tool", "version":"3.1", "version_bound":"exact",
+        "version_reason":"schema-check.sh: fixture-tool 3.1 emits schema v1",
         "scope":"project", "stage":"check", "reproduction":"schema check fails on other versions"
     }]);
     let args = ["breakdown", "1", "--apply"];
-    provider_fixture(f.scratch.path(), proposal.clone(), false)?;
-    let refused = f.process().args(args).output()?;
-    assert!(!refused.status.success());
-    assert!(
-        String::from_utf8_lossy(&refused.stderr).contains("Drop the version or give the reason")
+    let long_item = format!("fixture-tool{}", "\x1b".repeat(100));
+    let long_refusal = format!(
+        "Planner proposal refused for \"fixture-tool{}…\". Version \"3.1\" needs a reason. Break down again.",
+        r"\u{1b}".repeat(11)
     );
+    for (changes, step, refusal) in [
+        (
+            serde_json::json!({"version_reason": null}),
+            "planner proposal refused",
+            "Planner proposal refused for \"fixture-tool\". Version \"3.1\" needs a reason. Break down again.",
+        ),
+        (
+            serde_json::json!({"version_reason": "uses\tABI"}),
+            "planner refusal for a tab in the version reason",
+            "Planner proposal refused for \"fixture-tool\". Version \"3.1\" has a reason containing a control character. Break down again.",
+        ),
+        (
+            serde_json::json!({"reproduction": "schema\0check"}),
+            "planner refusal for a NUL in the reproduction",
+            "Planner proposal refused for \"fixture-tool\". Requirement reproduction contains a NUL character. Break down again.",
+        ),
+        (
+            serde_json::json!({"item": long_item, "version_reason": null}),
+            "planner refusal with a shortened escaped item",
+            long_refusal.as_str(),
+        ),
+        (
+            serde_json::json!({"version": "1".repeat(81)}),
+            "planner refusal for a version over 80 bytes",
+            "Planner proposal refused for \"fixture-tool\". Requirement version exceeds 80 bytes. Break down again.",
+        ),
+        (
+            serde_json::json!({"reproduction": ""}),
+            "planner refusal for an empty reproduction",
+            "Planner proposal refused for \"fixture-tool\". Requirement reproduction is empty. Break down again.",
+        ),
+        (
+            serde_json::json!({"item": "fixture\ntool"}),
+            "planner refusal for a newline in the item",
+            "Planner proposal refused for \"fixture\\u{a}tool\". Requirement item contains a newline. Break down again.",
+        ),
+    ] {
+        let mut invalid = proposal.clone();
+        invalid["tasks"][1]["requirements"][0]
+            .as_object_mut()
+            .unwrap()
+            .extend(changes.as_object().unwrap().clone());
+        provider_fixture(f.scratch.path(), invalid, false)?;
+        for command in [&args[..2], &args] {
+            let refused = f.process().args(command).output()?;
+            assert_eq!(refused.status.code(), Some(4), "{refused:?}");
+            assert_eq!(
+                String::from_utf8(refused.stderr)?.trim_end(),
+                format!("conflict: {refusal}")
+            );
+        }
+        let refusal_unwrapped: String = refusal.split_whitespace().collect();
+        for (cols, rows) in [(70, 22), (100, 28)] {
+            for mouse in [false, true] {
+                let mut t = terminal_at(f.scratch.path(), cols, rows)?;
+                t.screen("original ready for breakdown", |s| {
+                    s.contains("Plan the versioned check")
+                })?;
+                if mouse {
+                    t.click_action("b Break down")?;
+                } else {
+                    t.send("b")?;
+                }
+                let screen = t.screen(step, |s| {
+                    let notice: String = s.split_whitespace().collect();
+                    notice.contains(&refusal_unwrapped)
+                })?;
+                support::record(step, mouse, &screen);
+                quit(&mut t)?;
+            }
+        }
+    }
     assert_eq!(f.ok(&["current"])?["id"], 1);
     assert_eq!(
         f.db()?
@@ -4576,8 +4648,6 @@ fn breakdown_requires_a_version_reason_before_replacing_the_parent() -> Result {
             .query_row("SELECT count(*) FROM tasks", [], |r| r.get::<_, i64>(0))?,
         1
     );
-    proposal["tasks"][1]["requirements"][0]["version_reason"] =
-        "schema-check.sh: fixture-tool 3.1 emits schema v1".into();
     let mut duplicate = proposal.clone();
     duplicate["tasks"][1]["requirements"] = serde_json::json!([
         proposal["tasks"][1]["requirements"][0],

@@ -313,6 +313,7 @@ pub struct Screen {
     pub(crate) action_bar: Rect,
     menu_press: bool,
     pub notice: String,
+    pub(crate) wrap_notice: bool,
     pub events: Vec<String>,
     /// Events the Activity panel shows for the current task.
     pub task_events: Vec<String>,
@@ -466,6 +467,7 @@ impl Screen {
             action_bar: Rect::default(),
             menu_press: false,
             notice: String::new(),
+            wrap_notice: false,
             events: Vec::new(),
             task_events: Vec::new(),
             mouse_enabled: true,
@@ -626,6 +628,7 @@ impl Screen {
     }
     pub fn message(&mut self, text: impl Into<String>) {
         self.notice = text.into();
+        self.wrap_notice = false;
     }
     pub(crate) fn copy_selection(&mut self) {
         if let Some(text) = self.selection.text() {
@@ -640,7 +643,7 @@ impl Screen {
     }
     pub fn record(&mut self, text: impl Into<String>) {
         let text = text.into();
-        self.notice.clone_from(&text);
+        self.message(text.clone());
         self.events.insert(0, text.clone());
         self.events.truncate(30);
         self.task_events.insert(0, text);
