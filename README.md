@@ -32,6 +32,12 @@ inside the project, or asks the owner for one exact command or step and explains
 work. Host setup stays with the owner. A failed remediator call pauses the attempt with the
 reason, and Resume asks it again.
 
+## Screenshots
+
+![Current task with workflow stages, activity, and task brief](docs/screenshots/current-task.png)
+
+![Task history with attempt times, usage, and details for the selected task](docs/screenshots/task-history.png)
+
 ## Questions for you
 
 Nothing waits on you. An agent asks only what the code, History, knowledge, docs and the
