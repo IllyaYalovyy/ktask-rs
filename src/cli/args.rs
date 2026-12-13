@@ -107,7 +107,7 @@ pub enum ProfileAction {
         #[arg(long)]
         make_default: bool,
     },
-    /// Change a profile's name or role models; only tasks defined later use the change.
+    /// Change a profile's name or role models.
     ///
     /// A profile that a project or the new-project default selects may change a role's
     /// model but not drop the role.
@@ -161,10 +161,9 @@ pub enum ProfileAction {
     /// Show each role's effective model and which layer supplies it.
     ///
     /// Precedence: user defaults, the selected profile, this project's overrides, then a
-    /// task's own models. With --task, shows that task's pinned models beside what a new
-    /// revision would get now; pinned models never change on their own.
+    /// task's pinned executor. With --task, compares its executor with the current default.
     Effective {
-        /// A task whose pinned models to compare.
+        /// A task whose pinned executor to compare.
         #[arg(long, value_parser = positive)]
         task: Option<i64>,
         /// Show what a project registered now would get instead.
@@ -559,7 +558,7 @@ pub enum Command {
     },
     /// List enabled project checks.
     Checks,
-    /// Set the project's default model for a role; only tasks added later use it.
+    /// Set the project's default model for a role.
     ///
     /// Roles: planning (used by breakdown), execution, review, validation, remediation, and
     /// ops (summaries, routine calls and plain requests; claude/haiku until set).
@@ -587,10 +586,8 @@ pub enum Command {
     /// A profile maps roles to models for the existing providers (codex, claude,
     /// opencode); it adds no provider and promises no model's availability. Models resolve
     /// through the user defaults (model-default --new-projects), the project's selected
-    /// profile, the project's own overrides (model-default), then a task's own models.
-    /// Profile changes affect only tasks defined afterwards; existing revisions and attempts
-    /// keep their pinned models, and pending tasks change only through
-    /// edit --apply-project-defaults.
+    /// profile and the project's own overrides (model-default). Review, validation and
+    /// remediation use the current defaults. A revision keeps its executor until you edit it.
     Profile {
         #[command(subcommand)]
         action: ProfileAction,
@@ -1127,7 +1124,7 @@ pub struct Add {
 
 #[derive(Args, Default)]
 pub struct Changes {
-    /// Copy the project's current effective models (user defaults, selected profile, project overrides) into a new task revision.
+    /// Copy the project's current default executor into a new task revision.
     #[arg(long)]
     pub apply_project_defaults: bool,
     /// Show each effective project model without changing the task.
@@ -1191,8 +1188,8 @@ pub struct Settings {
     #[arg(long, value_parser = effort_setting)]
     pub effort: Vec<EffortSetting>,
     /// Remove the execution model and effort; the task needs one to run.
-    #[arg(long, value_parser = role)]
-    pub clear_model: Vec<usize>,
+    #[arg(long, value_parser = execution_role)]
+    pub clear_model: Vec<String>,
     /// Positive count or unlimited. New tasks default to 3.
     #[arg(long, value_parser = limit)]
     pub attempt_limit: Option<Limit>,
@@ -1222,13 +1219,11 @@ pub struct ProfileEffort {
 }
 #[derive(Clone)]
 pub struct ModelSetting {
-    pub role: usize,
     pub provider: String,
     pub model: String,
 }
 #[derive(Clone)]
 pub struct EffortSetting {
-    pub role: usize,
     pub effort: Option<String>,
 }
 #[derive(Clone, Copy)]
@@ -1273,9 +1268,9 @@ fn limit(s: &str) -> Result<Limit, String> {
 }
 /// The one role a task sets itself; review, validation and remediation use the project's
 /// defaults.
-fn role(s: &str) -> Result<usize, String> {
+fn execution_role(s: &str) -> Result<String, String> {
     match crate::application::ROLES.iter().position(|r| *r == s) {
-        Some(0) => Ok(0),
+        Some(0) => Ok(s.into()),
         Some(_) => Err(format!(
             "{s} uses the project default; set it with model-default, not per task"
         )),
@@ -1315,18 +1310,15 @@ fn profile_effort(s: &str) -> Result<ProfileEffort, String> {
 fn model_setting(s: &str) -> Result<ModelSetting, String> {
     let (r, value) = s.split_once('=').ok_or("expected ROLE=PROVIDER/MODEL")?;
     let (provider, model) = crate::application::ModelConfig::split_identifier(value)?;
-    Ok(ModelSetting {
-        role: role(r)?,
-        provider,
-        model,
-    })
+    execution_role(r)?;
+    Ok(ModelSetting { provider, model })
 }
 fn effort_setting(s: &str) -> Result<EffortSetting, String> {
     let (r, value) = s
         .split_once('=')
         .ok_or("expected ROLE=EFFORT or ROLE=none")?;
+    execution_role(r)?;
     Ok(EffortSetting {
-        role: role(r)?,
         effort: if value == "none" {
             None
         } else {

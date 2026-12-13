@@ -46,12 +46,10 @@ fn definition() -> Definition {
         kind: Kind::Ai,
         category: None,
         lenses: None,
-        models: std::array::from_fn(|role| {
-            Some(ModelConfig {
-                provider: "codex".into(),
-                model: format!("fixture-{role}"),
-                effort: None,
-            })
+        executor: Some(ModelConfig {
+            provider: "codex".into(),
+            model: "fixture-0".into(),
+            effort: None,
         }),
         attempt_limit: Some(5),
         timeout_ms: Some(600_000),

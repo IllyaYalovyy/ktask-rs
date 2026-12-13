@@ -60,6 +60,7 @@ mod commands;
 mod evidence;
 pub mod evidence_pin;
 mod model_validation;
+pub(crate) use model_validation::missing_run_model;
 mod output_text;
 pub(crate) mod repeat_checks;
 pub(crate) mod resource_breach;
@@ -250,7 +251,7 @@ pub struct Definition {
     /// lenses it pinned.
     pub lenses: Option<Vec<String>>,
     pub criteria: Vec<String>,
-    pub models: [Option<ModelConfig>; 4],
+    pub executor: Option<ModelConfig>,
     pub attempt_limit: Option<i64>,
     /// Task limit: active time across all attempts.
     pub timeout_ms: Option<i64>,
@@ -280,10 +281,8 @@ impl Definition {
                 && self.stage_timeout_ms.is_none_or(|n| n > 0),
             "Limits must be positive or unlimited",
         )?;
-        for (role, model) in ROLES.iter().zip(&self.models) {
-            if let Some(model) = model {
-                model.validate_for_role(role)?;
-            }
+        if let Some(model) = &self.executor {
+            model.validate_for_role("execution")?;
         }
         Ok(())
     }
@@ -726,26 +725,20 @@ impl Service {
         tx.commit()?;
         Self::registered(db, project_id, project_name)
     }
-    /// The four execution-role models a task defined now starts with: this project's
-    /// override, else its selected profile, else the user defaults.
+    /// The project's four run-role defaults, resolved through its overrides, profile and
+    /// user defaults.
     pub fn defaults(&self) -> Result<[Option<ModelConfig>; 4]> {
-        let effective = self.effective_models()?;
-        Ok(std::array::from_fn(|index| {
-            effective
-                .iter()
-                .find(|row| row.role == ROLES[index])
-                .and_then(|row| row.model.clone())
-        }))
+        Ok(profiles::run_defaults(&self.effective_models()?))
     }
-    /// The definition as a run sees it: review, validation and remediation use the project's
-    /// current defaults, because a task owns only its executor model.
-    pub fn inheriting_oversight(&self, definition: &Definition) -> Result<Definition> {
-        let mut inherited = definition.clone();
-        let defaults = self.defaults()?;
-        for (model, default) in inherited.models.iter_mut().zip(defaults).skip(1) {
-            *model = default;
-        }
-        Ok(inherited)
+    pub fn default_executor(&self) -> Result<Option<ModelConfig>> {
+        let [executor, ..] = self.defaults()?;
+        Ok(executor)
+    }
+
+    /// A run combines its revision's executor with the project's current oversight defaults.
+    pub(crate) fn run_models(&self, definition: &Definition) -> Result<[Option<ModelConfig>; 4]> {
+        let [_, review, validation, remediation] = self.defaults()?;
+        Ok([definition.executor.clone(), review, validation, remediation])
     }
     pub fn externally_changed(&self) -> Result<bool> {
         Ok(self.data_version()? != self.observed_data_version)

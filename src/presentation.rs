@@ -82,7 +82,7 @@ impl Model {
 }
 #[derive(Clone)]
 pub struct Settings {
-    pub models: [Model; 4],
+    pub executor: Model,
     pub attempt_limit: usize,
     /// Task limit: active time across all attempts. 0 = off.
     pub timeout_ms: u64,
@@ -92,10 +92,10 @@ pub struct Settings {
 impl Default for Settings {
     fn default() -> Self {
         Self {
-            models: std::array::from_fn(|i| Model {
-                name: if i == 0 { "economy" } else { "capable" }.into(),
-                effort: Some(if i == 0 { "medium" } else { "high" }.into()),
-            }),
+            executor: Model {
+                name: "economy".into(),
+                effort: Some("medium".into()),
+            },
             attempt_limit: 3,
             timeout_ms: 0,
             stage_timeout_ms: 0,
@@ -172,7 +172,7 @@ pub struct Attempt {
 }
 impl Attempt {
     pub fn start(revision: Revision, session: usize) -> Self {
-        let model = &revision.settings.models[0];
+        let model = &revision.settings.executor;
         Self {
             id: None,
             logs: vec![format!(
@@ -361,13 +361,13 @@ pub(crate) fn model_setting(model: Option<&crate::application::ModelConfig>) -> 
 /// The executor's model line: the only model a task's details show. Review, validation and
 /// remediation run with the defaults.
 pub fn executor_model(settings: &Settings) -> String {
-    let m = &settings.models[0];
+    let m = &settings.executor;
     role_model(ROLES[0], Some((&m.name, m.effort.as_deref())))
 }
 
 /// The execution model and effort a Queue row shows: "codex/gpt high"; details show the executor line.
 pub fn model_summary(settings: &Settings) -> String {
-    let m = &settings.models[0];
+    let m = &settings.executor;
     match &m.effort {
         Some(effort) => format!("{} {effort}", m.name),
         None => m.name.clone(),
@@ -430,7 +430,7 @@ mod tests {
         );
         let mut settings = Settings::default();
         assert_eq!(model_summary(&settings), "economy medium");
-        settings.models[0].effort = None;
+        settings.executor.effort = None;
         assert_eq!(model_summary(&settings), "economy");
     }
 

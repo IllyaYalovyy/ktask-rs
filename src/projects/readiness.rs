@@ -226,7 +226,7 @@ mod tests {
                 kind: Kind::Ai,
                 category: None,
                 lenses: None,
-                models: [None, None, None, None],
+                executor: None,
                 attempt_limit: Some(1),
                 timeout_ms: Some(600_000),
                 stage_timeout_ms: None,

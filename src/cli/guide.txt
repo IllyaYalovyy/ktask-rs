@@ -71,10 +71,11 @@ BEFORE THE FIRST RUN
   - The provider CLI (codex, claude or opencode) is on PATH and logged in, and bubblewrap
     (bwrap) is installed: review, validation and judges run in a sandbox where the project
     and ktask's own records are read-only, whatever the provider allows.
-  Defaults apply only to tasks added later; change an existing task with edit --model.
+  New tasks pin the default executor. Review, validation and remediation use current
+  defaults when a run starts or resumes. Change a task's executor with edit --model.
   Named profiles reuse role models: ktask profile create NAME --from-project, then profile
   select NAME (this project) or profile default NAME (new projects). Models resolve in the
-  order user defaults, selected profile, project override (model-default), task models;
+  order user defaults, selected profile, project override (model-default), pinned executor;
   profile effective shows each value and its source, profile inherit clears an override.
 
 TYPICAL SESSION
@@ -99,6 +100,10 @@ TYPICAL SESSION
   Foreground run (no --background) blocks until the queue is done or something needs
   the owner, then prints why it stopped. A detached runner logs to
   <state>/runner-<project id>.log (see --paths).
+  JSON show and current report the revision's pinned execution model in definition.models.
+  The review, validation and remediation entries use the project's current defaults,
+  including on older revisions. Unset models are null. JSON import --preview uses the
+  destination project's oversight defaults, or null for an unregistered project.
 
 TASK DISCUSSION
   ktask discussion ID                                  # list topics and messages
@@ -202,7 +207,7 @@ WHEN EXECUTION STOPS ON A FAILED TASK
     ktask restart ID                           recover checkpoint intent and run afresh
     ktask done ID --reason '...'               accept it as done; it goes to History
   Use edit ID --preview-project-defaults to inspect all four effective role settings;
-  edit ID --apply-project-defaults copies them.
+  edit ID --apply-project-defaults copies the current default executor.
 
 RESOURCE LIMITS
   ktask limits lists every limit with its value, ceiling, source and the most a successful

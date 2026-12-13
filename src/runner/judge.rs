@@ -408,11 +408,10 @@ pub(super) fn apply_judgment(
             definition.goal = goal;
             definition.criteria = criteria;
             remediation::apply_role_models(&mut definition, &models)?;
-            service.validate_definition_models(&definition)?;
             service.revise_as(target, &definition, ready, &judge, Some(&reason))?;
         }
         agent::Judgment::Insert { tasks, reason } => {
-            let defaults = service.defaults()?;
+            let executor = service.default_executor()?;
             let repairs: Vec<_> = tasks
                 .iter()
                 .map(|t| Definition {
@@ -422,7 +421,7 @@ pub(super) fn apply_judgment(
                     category: run.definition.category.clone(),
                     lenses: run.definition.lenses.clone(),
                     criteria: t.criteria.clone(),
-                    models: defaults.clone(),
+                    executor: executor.clone(),
                     attempt_limit: Some(3),
                     timeout_ms: run.definition.timeout_ms,
                     stage_timeout_ms: run.definition.stage_timeout_ms,

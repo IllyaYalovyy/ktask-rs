@@ -323,7 +323,7 @@ success or creates fake attempts. Use `cargo run --locked -- --demo` to explore
 the isolated simulator: 120 queued/current and 120 historical tasks, no SQLite access.
 
 Implemented in the simulator: execution/pause/retry, stop, mark done, cancel, supersede, copy to
-queue, revision approval, per-role models/effort and limits, timed waits, workspace handoffs, AI
+queue, revision approval, executor settings and limits, timed waits, workspace handoffs, AI
 questions, queue management, search/filter, history/attempts, statistics,
 settings, and import/export previews. Continue queue is the default: the supervisor keeps taking
 the next task, past one that asks a question, and stops only for an approval, Human work, or an
@@ -331,7 +331,7 @@ exhausted budget.
 Insertion before current is allowed unless it is running.
 
 Try **r Retry**, **s Stop** and **D Mark done** on the initial failure. Configuration controls
-whether planner changes need approval. **Models** edits all four role settings and limits.
+whether planner changes need approval. **Models** edits a task's executor and limits.
 Attempts retain their original inputs and sessions. **Events** opens the full activity feed.
 Guided, Empty, Waits, and Approvals datasets exercise interventions, timed waits, and approval.
 Configuration can fail the next simulated cleanup; a blocked start preserves work and creates
@@ -342,8 +342,9 @@ files**, not disk: `/demo/import.tsv` is valid and `/demo/invalid.tsv` exercises
 An exported `/demo/*.tsv` file includes model/effort settings and limits and can be imported
 again during the same session. These are definition exports, not history backups.
 Normal import/export reads and writes **real files**. Escaped TSV preserves acceptance criteria,
-work category, review lenses, provider/model/effort, and limits. Exports that include repeat checks
-use `ktask-tasks-v5`. Single-run definitions still export as v4. Versions v1 through v5 import.
+work category, review lenses, the executor's provider/model/effort, and limits. Oversight columns
+are blank on export and ignored on import. Exports that include repeat checks use
+`ktask-tasks-v5`. Single-run definitions still export as v4. Versions v1 through v5 import.
 Imports preview and commit
 as one batch; exports replace files atomically after confirmation. These are definition exports,
 not history backups. Relative file paths use the invocation working directory. Files are limited to 4 MiB
@@ -409,8 +410,8 @@ keep separate settings.
 **Built-in role models.** Every fresh instance starts with Claude Opus for planning and review,
 Sonnet for execution and validation, and Fable for remediation, all at high effort.
 The `ops` role uses Claude Haiku with no effort setting.
-A new task pins its four execution roles when its revision is created. Use `model-default` to
-override a role:
+A new task pins its executor when its revision is created. Review, validation and remediation
+use the project's current defaults. Use `model-default` to override a role:
 
 ```sh
 ktask model-default review --provider codex --model gpt-6.2-astra --effort high --new-projects
@@ -478,29 +479,36 @@ ktask profile effective                 # each role's model and which level supp
 ktask profile inherit --all             # drop this project's model overrides
 ```
 
-Project model settings change only tasks added afterwards. Checks cannot change while an
-attempt is running. TUI: Configuration → **m Defaults** (models), **c Checks**, **e Preferences** (run
+Projects resolve the current oversight defaults when a run starts or resumes. Checks cannot
+change while an attempt is running. TUI: Configuration → **m Defaults** (models), **c Checks**, **e Preferences** (run
 mode, mouse, agent network, baseline checks) and **g Git delivery**. Put project rules for agents
 in `AGENTS.md` or `CLAUDE.md` at the repository root.
 
 ### 3. Task configuration
 
-A new task copies the project's effective models. Override them, and set limits, on the task itself:
+A new task copies the project's default executor. You can set an explicit executor and limits
+when adding or editing tasks.
 
 ```sh
 ktask add --title "Fix pagination" --goal "Show every task" --criterion "Final row is visible" \
-    --model review=codex/gpt-6-sol --effort review=high \
+    --model execution=codex/gpt-6-sol --effort execution=high \
     --attempt-limit 5 --task-limit 6h --stage-limit 45m
 ktask edit 7 --model execution=claude/opus --effort execution=high --if-version 2
-ktask edit 7 --clear-model review                 # remove a role's model and effort
-ktask edit 7 --apply-project-defaults             # re-copy the project's current models
+ktask edit 7 --clear-model execution              # remove the executor and its effort
+ktask edit 7 --apply-project-defaults             # copy the project's current executor
 ```
 
-`--model` is `ROLE=PROVIDER/MODEL` (repeat per role); `--effort ROLE=VALUE` sets effort (`none`
-clears it). Limits are `--attempt-limit N|unlimited` (default 3), `--task-limit off|on|DURATION` and
+`--model execution=PROVIDER/MODEL` sets the executor and `--effort execution=VALUE` sets its effort
+(`none` clears effort). Limits are `--attempt-limit N|unlimited` (default 3), `--task-limit off|on|DURATION` and
 `--stage-limit off|on|DURATION`. Other per-task options are `--kind ai|human|docs`,
 `--category NAME` and `--lens NAME`. An edit adds a new revision; a running or finished task cannot
-be edited, and `ktask show 7` prints the effective settings. TUI: **e** Edit the task, then **Models**.
+be edited. TUI: **e** Edit the task, then **Models**.
+
+In JSON from `ktask show` and `ktask current`, each `definition.models.execution` is the
+executor pinned by that revision (or `null`). The `review`, `validation` and `remediation`
+entries show the project's current defaults (or `null` when unset), including on older revisions.
+`ktask import --preview` uses the same model fields for the destination project, with
+`null` oversight entries if the project is unregistered.
 
 Set `--check-runs N` on `ktask add` or `ktask edit`, or set **Full-suite check runs** in
 the task's **Models** dialog. For a category with project checks enabled, a value above 1
@@ -512,9 +520,9 @@ follow the project policy.
 
 ### Which value wins
 
-A role's model comes from the first of these that is set: the task, the project's own overrides
-(`model-default`), the project's selected profile, the global defaults. Profile and default
-changes affect only tasks defined afterwards.
+Project settings resolve from the project's own overrides (`model-default`), its selected
+profile, then the global defaults. The revision supplies the executor. Use
+`edit --apply-project-defaults` to pin the current executor default on an existing task.
 
 ## Use ktask on your project
 

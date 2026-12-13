@@ -90,6 +90,15 @@ pub fn effective_models(effective: &[Effective]) -> Defaults {
     std::array::from_fn(|index| effective[index].model.clone())
 }
 
+pub(super) fn run_defaults(effective: &[Effective]) -> [Option<ModelConfig>; 4] {
+    std::array::from_fn(|index| {
+        effective
+            .iter()
+            .find(|row| row.role == ROLES[index])
+            .and_then(|row| row.model.clone())
+    })
+}
+
 /// Pairs a revision's four pinned role models with the project's current effective ones.
 pub fn pinned_rows(pinned: &[Option<ModelConfig>], effective: &[Effective]) -> Vec<Pinned> {
     ROLES
@@ -148,6 +157,22 @@ fn profile_by_id(db: &Connection, id: i64) -> Result<Option<Profile>> {
     profile_where(db, "id", id)
 }
 
+fn project_profile(db: &Connection, project: i64) -> Result<Option<Profile>> {
+    let id = db.query_row(
+        "SELECT profile_id FROM projects WHERE id=?1",
+        [project],
+        |row| row.get(0),
+    )?;
+    load_profile(db, id)
+}
+
+fn load_profile(db: &Connection, id: Option<i64>) -> Result<Option<Profile>> {
+    match id {
+        Some(id) => profile_by_id(db, id),
+        None => Ok(None),
+    }
+}
+
 pub(super) fn profile_by_name(db: &Connection, name: &str) -> Result<Option<Profile>> {
     profile_where(db, "name", name.trim())
 }
@@ -180,40 +205,57 @@ fn usage(db: &Connection, id: i64) -> Result<Usage> {
 /// Resolves every role for `project`, or for a project registered now when `None`.
 pub(super) fn resolve(db: &Connection, project: Option<i64>) -> Result<Vec<Effective>> {
     let user = configuration::default_models(db)?;
-    let selected: Option<i64> = match project {
-        Some(project) => db.query_row(
-            "SELECT profile_id FROM projects WHERE id=?1",
-            [project],
-            |r| r.get(0),
-        )?,
-        None => db
-            .query_row(
-                "SELECT default_profile_id FROM user_defaults WHERE id=1",
-                [],
-                |r| r.get(0),
-            )
-            .optional()?
-            .flatten(),
+    let profile = match project {
+        Some(project) => project_profile(db, project)?,
+        None => {
+            let id = db
+                .query_row(
+                    "SELECT default_profile_id FROM user_defaults WHERE id=1",
+                    [],
+                    |r| r.get(0),
+                )
+                .optional()?
+                .flatten();
+            load_profile(db, id)?
+        }
     };
-    let profile = selected
-        .map(|id| profile_by_id(db, id))
-        .transpose()?
-        .flatten();
     let own = match project {
         Some(project) => configuration::defaults(db, project)?,
         None => std::array::from_fn(|_| None),
     };
-    Ok(MODEL_ROLES
+    Ok(resolve_layers(&own, profile.as_ref(), &user))
+}
+
+/// Read the defaults before import. User defaults and profiles may have been added separately.
+pub(super) fn resolve_for_preview(db: &Connection, project: i64) -> Result<Vec<Effective>> {
+    let user = configuration::default_models_for_preview(db)?;
+    let has_profile: bool = db.query_row(
+        "SELECT EXISTS(SELECT 1 FROM pragma_table_info('projects') WHERE name='profile_id')
+            AND (SELECT count(*) = 2 FROM sqlite_schema
+                 WHERE type='table' AND name IN ('model_profiles', 'model_profile_roles'))",
+        [],
+        |row| row.get(0),
+    )?;
+    let profile = if has_profile {
+        project_profile(db, project)?
+    } else {
+        None
+    };
+    let own = configuration::defaults(db, project)?;
+    Ok(resolve_layers(&own, profile.as_ref(), &user))
+}
+
+fn resolve_layers(own: &Defaults, profile: Option<&Profile>, user: &Defaults) -> Vec<Effective> {
+    MODEL_ROLES
         .iter()
         .enumerate()
         .map(|(index, role)| {
             let (model, source) = if let Some(model) = &own[index] {
                 (Some(model.clone()), Source::Project)
-            } else if let Some(model) = profile.as_ref().and_then(|p| p.models[index].as_ref()) {
-                let name = profile
-                    .as_ref()
-                    .map_or_else(String::new, |p| p.name.clone());
-                (Some(model.clone()), Source::Profile(name))
+            } else if let Some(profile) = profile
+                && let Some(model) = &profile.models[index]
+            {
+                (Some(model.clone()), Source::Profile(profile.name.clone()))
             } else if let Some(model) = &user[index] {
                 (Some(model.clone()), Source::UserDefaults)
             } else {
@@ -225,7 +267,7 @@ pub(super) fn resolve(db: &Connection, project: Option<i64>) -> Result<Vec<Effec
                 source,
             }
         })
-        .collect())
+        .collect()
 }
 
 pub(super) fn valid_name(name: &str) -> Result<&str> {
@@ -269,14 +311,7 @@ impl Service {
 
     /// The profile this project selected.
     pub fn selected_profile(&self) -> Result<Option<Profile>> {
-        let id: Option<i64> = self.db.connection().query_row(
-            "SELECT profile_id FROM projects WHERE id=?1",
-            [self.project_id],
-            |r| r.get(0),
-        )?;
-        id.map(|id| profile_by_id(self.db.connection(), id))
-            .transpose()
-            .map(Option::flatten)
+        project_profile(self.db.connection(), self.project_id)
     }
 
     /// What selects `profile` now.

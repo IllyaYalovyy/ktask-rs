@@ -10,7 +10,7 @@ use crate::{
     dialog::{Dialog, DialogKind, Field, InspectBody},
     discussion_ui, forms, mock,
     presentation::{
-        Attempt, Kind, ROLES, RevisionState, Status, Task, TaskAction, badge, duration, money,
+        Attempt, Kind, Model, RevisionState, Status, Task, TaskAction, badge, duration, money,
         settings_report, task_text::revision_text,
     },
 };
@@ -47,8 +47,10 @@ impl DemoWorkspace {
     /// The workspace with fixture `dataset` on `screen`.
     pub fn load(screen: &mut Screen, dataset: &str) -> Self {
         (screen.queue, screen.history) = mock::dataset(dataset);
-        let [_, review, validation, remediation] = crate::presentation::Settings::default().models;
-        screen.oversight_models = [review, validation, remediation];
+        screen.oversight_models = std::array::from_fn(|_| Model {
+            name: "capable".into(),
+            effort: Some("high".into()),
+        });
         screen.queue_catalog.selected = screen.queue.first().map(|t| t.id);
         screen.history_catalog.selected = screen.history.first().map(|t| t.id);
         if !screen.queue.is_empty() {
@@ -295,16 +297,15 @@ impl DemoWorkspace {
 
     fn models_form(task: &Task) -> Dialog {
         let revision = task.draft().unwrap_or_else(|| task.definition());
-        let mut fields = Vec::new();
-        // A task owns only its executor; the other roles use the defaults.
-        for (role, model) in ROLES.iter().zip(&revision.settings.models).take(1) {
-            fields.push(Field::text(&format!("{role} model"), &model.name));
-            fields.push(Field::choice(
-                &format!("{role} effort"),
+        let model = &revision.settings.executor;
+        let mut fields = vec![
+            Field::text("Execution model", &model.name),
+            Field::choice(
+                "Execution effort",
                 &["none", "low", "medium", "high", "xhigh", "max"],
                 model.effort.as_deref().unwrap_or("none"),
-            ));
-        }
+            ),
+        ];
         fields.extend(forms::limit_fields(&revision.settings));
         Dialog::new(
             DialogKind::Models(task.id),
@@ -315,7 +316,7 @@ impl DemoWorkspace {
     }
 
     fn save_models(screen: &mut Screen, dialog: &Dialog, id: usize) -> Result<(), String> {
-        if dialog.get(&format!("{} model", ROLES[0])).is_empty() {
+        if dialog.get("Execution model").is_empty() {
             return Err("The execution role needs a model".into());
         }
         let attempt_limit = limit(dialog.get(forms::ATTEMPT_LIMIT))?;
@@ -329,15 +330,11 @@ impl DemoWorkspace {
             .find(|t| t.id == id && t.status().allows(TaskAction::Edit))
             .ok_or("Task is read-only")?;
         let mut revision = task.draft().unwrap_or_else(|| task.definition()).clone();
-        for (role, model) in ROLES
-            .iter()
-            .zip(revision.settings.models.iter_mut())
-            .take(1)
-        {
-            let effort = dialog.get(&format!("{role} effort"));
-            model.name = dialog.get(&format!("{role} model")).into();
-            model.effort = (effort != "none").then(|| effort.to_owned());
-        }
+        let effort = dialog.get("Execution effort");
+        revision.settings.executor = Model {
+            name: dialog.get("Execution model").into(),
+            effort: (effort != "none").then(|| effort.to_owned()),
+        };
         revision.settings.attempt_limit =
             usize::try_from(attempt_limit).map_err(|_| "Attempt limit is too large")?;
         revision.settings.timeout_ms = timeout_ms;
@@ -495,7 +492,7 @@ impl DemoWorkspace {
         }
         let kind = Kind::from_label(dialog.get(forms::KIND)).unwrap_or(Kind::Ai);
         let (model, effort) = (dialog.get(forms::MODEL), dialog.get(forms::EFFORT));
-        let [default, ..] = crate::presentation::Settings::default().models;
+        let default = crate::presentation::Settings::default().executor;
         // Demo identifiers are fixture names, so give them a local provider for resolution.
         let default = crate::application::ModelConfig {
             provider: "demo".into(),
@@ -527,7 +524,7 @@ impl DemoWorkspace {
             revision.goal = goal.into();
             revision.check = check;
             revision.kind = kind;
-            revision.settings.models[0] = execution;
+            revision.settings.executor = execution;
             revision.actor = "Human: owner".into();
             revision.state = if task.ready().is_some() {
                 RevisionState::Ready
@@ -549,7 +546,7 @@ impl DemoWorkspace {
             revision.goal = goal.into();
             revision.check = check;
             revision.kind = kind;
-            revision.settings.models[0] = execution;
+            revision.settings.executor = execution;
             screen.queue.insert(position, task);
             id
         };
@@ -617,7 +614,7 @@ impl DemoWorkspace {
         };
         let data = tasks
             .iter()
-            .map(|t| export_task(t))
+            .map(|t| export_task(t, &screen.oversight_models))
             .collect::<Vec<_>>()
             .join("\n");
         self.write_virtual_file(screen, dialog, path, data)
@@ -926,8 +923,8 @@ impl Backend for DemoWorkspace {
                 );
                 let mut dialog = forms::task(action, task, "Title, goal, and acceptance criteria are required.", criteria);
                 let defaults = crate::presentation::Settings::default();
-                let default = &defaults.models[0];
-                let pinned = task.map(|task| &task.definition().settings.models[0]);
+                let default = &defaults.executor;
+                let pinned = task.map(|task| &task.definition().settings.executor);
                 dialog.task_settings(
                     forms::execution_preview(Some((&default.name, default.effort.as_deref()))),
                     forms::execution_fields(
@@ -1528,7 +1525,7 @@ fn parse_tasks(data: &str) -> Result<Vec<Task>, String> {
     Ok(tasks)
 }
 
-fn export_task(task: &Task) -> String {
+fn export_task(task: &Task, oversight: &[Model; 3]) -> String {
     let revision = task.definition();
     let mut fields = vec![
         revision.kind.label().to_owned(),
@@ -1536,7 +1533,7 @@ fn export_task(task: &Task) -> String {
         revision.goal.clone(),
         revision.check.clone(),
     ];
-    for model in &revision.settings.models {
+    for model in std::iter::once(&revision.settings.executor).chain(oversight) {
         fields.push(model.name.clone());
         fields.push(model.effort.clone().unwrap_or_else(|| "none".into()));
     }
@@ -1547,15 +1544,15 @@ fn export_task(task: &Task) -> String {
 }
 
 fn import_settings(parts: &[&str], task: &mut Task) -> Result<(), String> {
-    for (n, model) in task.revisions[0].settings.models.iter_mut().enumerate() {
-        let name = parts[4 + 2 * n];
-        let effort = parts[5 + 2 * n];
-        if name.is_empty() || !matches!(effort, "none" | "low" | "medium" | "high" | "max") {
-            return Err("Invalid imported model or effort".into());
-        }
-        model.name = name.into();
-        model.effort = (effort != "none").then(|| effort.to_owned());
+    let name = parts[4];
+    let effort = parts[5];
+    if name.is_empty() || !matches!(effort, "none" | "low" | "medium" | "high" | "max") {
+        return Err("Invalid imported model or effort".into());
     }
+    task.revisions[0].settings.executor = Model {
+        name: name.into(),
+        effort: (effort != "none").then(|| effort.to_owned()),
+    };
     task.revisions[0].settings.attempt_limit = parts[12]
         .parse()
         .map_err(|_| "Invalid imported attempt limit")?;

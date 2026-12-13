@@ -18,12 +18,10 @@ fn a_question_lets_a_large_queue_go_on_and_the_reply_makes_the_task_ready() -> R
     let tasks: Vec<_> = (1..=220)
         .map(|n| {
             let mut task = definition(&format!("Dependency fixture {n}"));
-            task.models = ktask_rs_mk3::application::ROLES.map(|role| {
-                Some(ModelConfig {
-                    provider: "codex".into(),
-                    model: role.into(),
-                    effort: None,
-                })
+            task.executor = Some(ModelConfig {
+                provider: "codex".into(),
+                model: "execution".into(),
+                effort: None,
             });
             task
         })
@@ -124,7 +122,7 @@ fn definition(title: &str) -> Definition {
         kind: Kind::Ai,
         category: None,
         lenses: None,
-        models: std::array::from_fn(|_| None),
+        executor: None,
         attempt_limit: Some(3),
         timeout_ms: Some(600_000),
         stage_timeout_ms: None,
@@ -189,20 +187,14 @@ fn terminal_at(root: &Path, cols: u16, rows: u16) -> Result<Terminal> {
         rows,
     )
 }
-/// A task every role can run: begin_run needs all four models.
+/// A task with a configured executor.
 fn runnable(title: &str) -> Definition {
     let mut task = definition(title);
-    for (role, model) in task.models.iter_mut().enumerate() {
-        *model = Some(ModelConfig {
-            provider: "codex".into(),
-            model: if role == 0 {
-                "fixture-model".into()
-            } else {
-                format!("fixture-judge-{role}")
-            },
-            effort: None,
-        });
-    }
+    task.executor = Some(ModelConfig {
+        provider: "codex".into(),
+        model: "fixture-model".into(),
+        effort: None,
+    });
     task
 }
 
@@ -319,21 +311,17 @@ fn copy_keeps_spent_attempt_in_history_and_waits_after_running_current() -> Resu
     let mut service = service(root)?;
     let mut spent = definition("Spent budget");
     spent.attempt_limit = Some(1);
-    spent.models = std::array::from_fn(|_| {
-        Some(ModelConfig {
-            provider: "codex".into(),
-            model: "worker".into(),
-            effort: Some("medium".into()),
-        })
+    spent.executor = Some(ModelConfig {
+        provider: "codex".into(),
+        model: "worker".into(),
+        effort: Some("medium".into()),
     });
     let spent_id = service.create(&[spent], None, true)?[0];
     let mut running_definition = definition("Running current");
-    running_definition.models = std::array::from_fn(|_| {
-        Some(ModelConfig {
-            provider: "codex".into(),
-            model: "worker".into(),
-            effort: Some("medium".into()),
-        })
+    running_definition.executor = Some(ModelConfig {
+        provider: "codex".into(),
+        model: "worker".into(),
+        effort: Some("medium".into()),
     });
     let running_id = service.create(&[running_definition], None, true)?[0];
     let mut db = Database::open_in(&root.join("state/ktask-dev"))?;
@@ -399,18 +387,12 @@ fn a_run_takes_review_validation_and_remediation_from_the_current_defaults() -> 
     let start = target(&mut writer, id)?;
     let run = writer.begin_run(start, "inherit-token", "base", true)?;
     // The executor is the task's own; the other roles follow the defaults changed after it.
-    assert_eq!(run.definition.models[0], runnable("x").models[0]);
+    assert_eq!(run.definition.executor, runnable("x").executor);
+    assert_eq!(Some(&run.models[0]), run.definition.executor.as_ref());
     for (index, role) in ["review", "validation", "remediation"].iter().enumerate() {
-        assert_eq!(run.definition.models[index + 1], Some(current(role)));
+        assert_eq!(run.models[index + 1], current(role));
     }
-    let stored = writer.task(id)?.unwrap();
-    assert_eq!(
-        stored.definition().definition.models[1]
-            .as_ref()
-            .unwrap()
-            .model,
-        "fixture-judge-1"
-    );
+
     Ok(())
 }
 
@@ -509,7 +491,7 @@ fn revision_decisions_preview_the_selected_draft_from_current_queue_and_readines
                 let mut ready = definition("Ready title");
                 ready.goal = "Use the ready goal".into();
                 ready.criteria = vec!["Confirm the ready behavior".into()];
-                ready.models[0] = Some(ModelConfig {
+                ready.executor = Some(ModelConfig {
                     provider: "codex".into(),
                     model: "ready-model".into(),
                     effort: Some("low".into()),
@@ -522,7 +504,7 @@ fn revision_decisions_preview_the_selected_draft_from_current_queue_and_readines
                     "Confirm the proposed behavior".into(),
                     "Keep the result".into(),
                 ];
-                let execution = draft.models[0].as_mut().unwrap();
+                let execution = draft.executor.as_mut().unwrap();
                 execution.model = "draft-model".into();
                 execution.effort = Some("high".into());
                 draft.attempt_limit = Some(5);
@@ -926,13 +908,11 @@ fn current_activity_shows_multiple_readable_events_at_small_and_large_sizes() ->
     let mut writer = service(root)?;
     let mut task = definition("Activity visibility");
     task.attempt_limit = Some(1);
-    for (role, model) in task.models.iter_mut().enumerate() {
-        *model = Some(ModelConfig {
-            provider: "codex".into(),
-            model: format!("activity-fixture-{role}"),
-            effort: None,
-        });
-    }
+    task.executor = Some(ModelConfig {
+        provider: "codex".into(),
+        model: "activity-fixture-0".into(),
+        effort: None,
+    });
     let task_id = writer.create(&[task], None, true)?[0];
     drop(writer);
     let db = Database::open_in(&root.join("state/ktask-dev"))?;
@@ -1294,7 +1274,6 @@ fn recorded_usage_is_visible_in_current_details_history_and_statistics() -> Resu
     let mut service = service(root)?;
     let mut newer = service.task(id)?.unwrap().definition().definition.clone();
     newer.attempt_limit = Some(7);
-    newer.models[1].as_mut().unwrap().model = "new-review-model".into();
     let revision_target = target(&mut service, id)?;
     service.revise(revision_target, &newer, true)?;
     drop(service);
@@ -1315,9 +1294,7 @@ fn recorded_usage_is_visible_in_current_details_history_and_statistics() -> Resu
     assert!(details.contains("Attempt inputs: revision 1"));
     assert!(details.contains("Usage: 2 calls"));
     assert!(details.contains("$0.000100 + 1 call(s) without cost"));
-    // The newer ready revision's review model is not a task setting; the attempt's recorded
-    // provider and model stay.
-    assert!(!details.contains("new-review-model"), "{details}");
+    // Attempt details keep the provider and model recorded for each step.
     assert!(details.contains("review: codex/fixture-model"), "{details}");
     assert!(
         details.contains("validation: codex/fixture-model"),
@@ -2567,13 +2544,11 @@ fn attempt_browser_shows_pinned_inputs_after_defaults_and_new_revisions_change()
     original.criteria = vec!["Original pinned criterion".into()];
     original.attempt_limit = Some(7);
     original.timeout_ms = Some(123_000);
-    for (index, model) in original.models.iter_mut().enumerate() {
-        *model = Some(ModelConfig {
-            provider: "codex".into(),
-            model: format!("old-role-{index}"),
-            effort: [Some("high"), Some("low"), None, Some("medium")][index].map(str::to_owned),
-        });
-    }
+    original.executor = Some(ModelConfig {
+        provider: "codex".into(),
+        model: "old-role-0".into(),
+        effort: Some("high".into()),
+    });
     let id = writer.create(std::slice::from_ref(&original), None, false)?[0];
     writer.set_actor(Actor {
         kind: ActorKind::Ai,
@@ -2586,7 +2561,7 @@ fn attempt_browser_shows_pinned_inputs_after_defaults_and_new_revisions_change()
     let step = writer.start_ai_step(
         &run,
         "execution",
-        original.models[0].as_ref().unwrap(),
+        original.executor.as_ref().unwrap(),
         "pinned-inputs",
         false,
         &TemplateHash::of("fixture"),
@@ -2612,7 +2587,7 @@ fn attempt_browser_shows_pinned_inputs_after_defaults_and_new_revisions_change()
     writer.save_project_overrides(&previous_defaults, &changed_defaults)?;
     let mut revised = definition("New ready intent");
     revised.goal = "New ready goal".into();
-    revised.models = std::array::from_fn(|index| changed_defaults[index + 1].clone());
+    revised.executor.clone_from(&changed_defaults[1]);
     revised.attempt_limit = Some(9);
     revised.timeout_ms = Some(999_000);
     let expected = target(&mut writer, id)?;
@@ -3334,17 +3309,11 @@ fn storage_contents(root: &Path) -> Result<Vec<Vec<String>>> {
 fn failed_task(root: &Path) -> Result<(i64, i64)> {
     let mut service = service(root)?;
     let mut d = definition("Failed current");
-    for (role, model) in d.models.iter_mut().enumerate() {
-        *model = Some(ModelConfig {
-            provider: "codex".into(),
-            model: if role == 0 {
-                "fixture-model".into()
-            } else {
-                format!("fixture-judge-{role}")
-            },
-            effort: Some("high".into()),
-        });
-    }
+    d.executor = Some(ModelConfig {
+        provider: "codex".into(),
+        model: "fixture-model".into(),
+        effort: Some("high".into()),
+    });
     let id = service.create(&[d], None, true)?[0];
     let target = target(&mut service, id)?;
     let run = service.begin_run(
@@ -3502,13 +3471,11 @@ fn retention_preview_apply_and_history_are_real_in_cli_and_pty() -> Result {
     let mut service = self::service(root)?;
     let configured = |title| {
         let mut d = definition(title);
-        for model in &mut d.models {
-            *model = Some(ModelConfig {
-                provider: "codex".into(),
-                model: "fixture-model".into(),
-                effort: None,
-            });
-        }
+        d.executor = Some(ModelConfig {
+            provider: "codex".into(),
+            model: "fixture-model".into(),
+            effort: None,
+        });
         d
     };
     let expected = service.retention_policy()?;
@@ -5110,7 +5077,7 @@ fn commands_are_atomic_versioned_relational_and_preserve_usable_revisions() -> R
     let id = a.create(&[definition("Approved")], None, true)?[0];
     let old = target(&mut a, id)?;
     let mut draft = definition("Draft revision");
-    draft.models[0] = Some(ModelConfig {
+    draft.executor = Some(ModelConfig {
         provider: "codex".into(),
         model: "test-model".into(),
         effort: None,
@@ -5134,8 +5101,8 @@ fn commands_are_atomic_versioned_relational_and_preserve_usable_revisions() -> R
     a.decide(current, true, "Reviewed")?;
     let snapshot = a.snapshot()?;
     assert_eq!(
-        snapshot.queue[0].definition().definition.models[0],
-        draft.models[0]
+        snapshot.queue[0].definition().definition.executor,
+        draft.executor
     );
     assert_eq!(snapshot.queue[0].revisions.len(), 3);
     let mut invalid = definition("Invalid");
@@ -5245,7 +5212,7 @@ fn project_identity_and_definition_transfer_are_lossless_and_safe() -> Result {
     assert!(other.snapshot()?.queue.is_empty());
     let mut d = definition("Unicode 雪\tand\nnewlines\\");
     d.criteria.push("Second\rcriterion".into());
-    d.models[3] = Some(ModelConfig {
+    d.executor = Some(ModelConfig {
         provider: "codex".into(),
         model: "family/model".into(),
         effort: Some("custom".into()),
@@ -5556,7 +5523,7 @@ fn task_authoring_wraps_and_round_trips_separate_criteria() -> Result {
             let task = writer.task(1)?.unwrap();
             assert_eq!(task.revisions.len(), 2);
             assert_eq!(task.revisions[0].lifecycle, "ready");
-            assert_eq!(task.revisions[0].definition.models[0], defaults[1]);
+            assert_eq!(task.revisions[0].definition.executor, defaults[1]);
             assert_eq!(
                 task.revisions[0].definition.criteria,
                 ["Export matches the fixture", "All headings are present"]
@@ -5577,11 +5544,7 @@ fn task_authoring_wraps_and_round_trips_separate_criteria() -> Result {
             );
             let mut expected = changed_defaults[1].clone().unwrap();
             expected.effort = Some("high".into());
-            assert_eq!(task.revisions[1].definition.models[0], Some(expected));
-            assert_eq!(
-                task.revisions[1].definition.models[1..],
-                task.revisions[0].definition.models[1..]
-            );
+            assert_eq!(task.revisions[1].definition.executor, Some(expected));
         }
     }
     Ok(())
@@ -6022,7 +5985,6 @@ fn queue_add_sets_execution_model_by_keyboard_and_mouse() -> Result {
 
     let snapshot = service(root)?.snapshot()?;
     assert_eq!(snapshot.queue.len(), 4);
-    let inherited = service(root)?.defaults()?;
     for (task, model, effort) in [
         (&snapshot.queue[0], "insert", "max"),
         (&snapshot.queue[1], "worker", "high"),
@@ -6031,28 +5993,33 @@ fn queue_add_sets_execution_model_by_keyboard_and_mouse() -> Result {
     ] {
         assert_eq!(task.revisions.len(), 1);
         assert_eq!(
-            task.definition().definition.models[0]
+            task.definition()
+                .definition
+                .executor
                 .as_ref()
                 .unwrap()
                 .provider,
             "codex"
         );
         assert_eq!(
-            task.definition().definition.models[0]
+            task.definition()
+                .definition
+                .executor
                 .as_ref()
                 .unwrap()
                 .model,
             model
         );
         assert_eq!(
-            task.definition().definition.models[0]
+            task.definition()
+                .definition
+                .executor
                 .as_ref()
                 .unwrap()
                 .effort
                 .as_deref(),
             Some(effort)
         );
-        assert_eq!(task.definition().definition.models[1..], inherited[1..]);
     }
     Ok(())
 }
@@ -6111,11 +6078,14 @@ fn queue_add_whitespace_fields_keep_project_model_default() -> Result {
     let snapshot = service(root)?.snapshot()?;
     assert_eq!(snapshot.queue.len(), 2);
     assert_eq!(
-        snapshot.queue[0].definition().definition.models[0],
+        snapshot.queue[0].definition().definition.executor,
         defaults[1]
     );
     assert_eq!(
-        snapshot.queue[1].definition().definition.models[0]
+        snapshot.queue[1]
+            .definition()
+            .definition
+            .executor
             .as_ref()
             .unwrap()
             .effort
@@ -6328,12 +6298,10 @@ fn running_guards_and_real_failure_resolution_preserve_attempt_evidence() -> Res
     support::empty_repository(&project(scratch.path()))?;
     let mut s = service(scratch.path())?;
     let mut d = definition("Stored failure");
-    d.models = std::array::from_fn(|_| {
-        Some(ModelConfig {
-            provider: "codex".into(),
-            model: "worker".into(),
-            effort: Some("medium".into()),
-        })
+    d.executor = Some(ModelConfig {
+        provider: "codex".into(),
+        model: "worker".into(),
+        effort: Some("medium".into()),
     });
     let id = s.create(&[d.clone()], None, true)?[0];
     let mut db = Database::open_in(&scratch.path().join("state/ktask-dev"))?;
@@ -6456,8 +6424,8 @@ fn real_forms_save_drafts_all_model_roles_limits_and_reject_without_blocking() -
         d.stage_timeout_ms,
         Some(ktask_rs_mk3::application::limits::STAGE_LIMIT_MS)
     );
-    assert_eq!(d.models[0].as_ref().unwrap().model, "executor");
-    assert_eq!(d.models[0].as_ref().unwrap().effort.as_deref(), Some("low"));
+    assert_eq!(d.executor.as_ref().unwrap().model, "executor");
+    assert_eq!(d.executor.as_ref().unwrap().effort.as_deref(), Some("low"));
     Ok(())
 }
 
@@ -6540,7 +6508,7 @@ fn move_mode_previews_and_commits_full_order_on_a_filtered_240_task_queue() -> R
                     task.kind = Kind::Human;
                 }
                 if matches!(id, 3 | 4) {
-                    task.models[0].as_mut().unwrap().model =
+                    task.executor.as_mut().unwrap().model =
                         "fixture-model-with-a-long-name-that-must-yield-to-titles".into();
                 }
                 task
@@ -8354,7 +8322,7 @@ fn more_actions_click_finds_a_label_past_a_wide_task_title() -> Result {
     let root = scratch.path();
     failed_task(root)?;
     let mut queued = runnable("雪 queued task");
-    queued.models[0].as_mut().unwrap().model = "queued-model".into();
+    queued.executor.as_mut().unwrap().model = "queued-model".into();
     service(root)?.create(&[queued], None, true)?;
 
     let mut t = terminal_at(root, 70, 22)?;
@@ -8432,7 +8400,7 @@ fn more_actions_popup_keeps_context_and_dispatches_each_input_path() -> Result {
             writer.mark_done(closed, "Reviewed for History")?;
             failed_task(root)?;
             let mut queued = runnable("Queued next task");
-            queued.models[0].as_mut().unwrap().model = "queued-model".into();
+            queued.executor.as_mut().unwrap().model = "queued-model".into();
             writer.create(&[queued], None, true)?;
 
             let mut t = terminal_at(root, cols, rows)?;

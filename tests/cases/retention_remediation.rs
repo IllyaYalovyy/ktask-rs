@@ -46,13 +46,11 @@ fn transcript(root: &Path, instance: &str, attempt: i64) -> Result<PathBuf> {
 
 fn closed_attempt(writer: &mut Service, token: &str) -> Result<(i64, i64)> {
     let mut definition = definition("Previously closed task");
-    for model in &mut definition.models {
-        *model = Some(ModelConfig {
-            provider: "codex".into(),
-            model: "fixture-model".into(),
-            effort: None,
-        });
-    }
+    definition.executor = Some(ModelConfig {
+        provider: "codex".into(),
+        model: "fixture-model".into(),
+        effort: None,
+    });
     let id = writer.create(&[definition], None, true)?[0];
     let target = target(writer, id)?;
     let run = writer.begin_run(target, token, "fixture-base", false)?;

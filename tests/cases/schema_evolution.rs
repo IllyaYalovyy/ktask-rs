@@ -347,8 +347,154 @@ fn incompatible_v1_is_refused_without_changes_by_real_binary() -> Result {
 const MAIN_0_102_V1: &str = include_str!("../fixtures/main_0_102_v1.sql");
 const BRANCH_0_101_V1: &str = include_str!("../fixtures/branch_0_101_v1.sql");
 
-/// A database as the build with `schema` wrote it, holding what only that line stored.
-fn written_by(root: &Path, schema: &str, rows: &str) -> Result<Connection> {
+#[test]
+fn import_preview_reads_previous_v1_without_modifying_it() -> Result {
+    use ktask_rs_mk3::application::{Definition, Kind, ModelConfig, transfer};
+
+    let file = transfer::encode(&[Definition {
+        title: "Imported task".into(),
+        goal: "Keep its executor".into(),
+        kind: Kind::Ai,
+        category: None,
+        lenses: None,
+        criteria: vec!["Preview the models".into()],
+        executor: Some(ModelConfig {
+            provider: "codex".into(),
+            model: "imported-executor".into(),
+            effort: None,
+        }),
+        attempt_limit: None,
+        timeout_ms: None,
+        stage_timeout_ms: None,
+        check_runs: 1,
+    }])?;
+    let cases = [
+        (
+            "project overrides only",
+            None,
+            "INSERT INTO project_models VALUES (1,'review','codex','project-review','high');",
+            [Some("project-review"), Some("sonnet"), Some("fable")],
+        ),
+        (
+            "272226c",
+            Some(include_str!("../fixtures/preview_v1_272226c.sql")),
+            "INSERT INTO default_models VALUES ('review','codex','user-review',NULL);
+             INSERT INTO project_models VALUES (1,'validation','codex','project-validation','high');",
+            [Some("user-review"), Some("project-validation"), Some("fable")],
+        ),
+        (
+            "d03a66b",
+            Some(include_str!("../fixtures/preview_v1_d03a66b.sql")),
+            "INSERT INTO model_profiles(id,name,created_at_ms,updated_at_ms) VALUES (1,'Profile',1,1);
+             UPDATE projects SET profile_id=1 WHERE id=1;
+             INSERT INTO model_profile_roles VALUES (1,'validation','codex','profile-validation','medium');
+             INSERT INTO default_models VALUES
+                    ('review','codex','user-review',NULL), ('validation','codex','user-validation',NULL);",
+            [Some("user-review"), Some("profile-validation"), Some("fable")],
+        ),
+        (
+            "explicitly configured defaults",
+            Some(MAIN_0_102_V1),
+            "INSERT INTO user_defaults(id,row_version,agent_network,check_before_task,check_timeout_ms,
+                                       planner_approval,delivery_mode,models_configured)
+                  VALUES (1,1,1,1,60000,'automatic','local',1);
+             INSERT INTO model_profiles(id,name,created_at_ms,updated_at_ms) VALUES (1,'Profile',1,1);
+             UPDATE projects SET profile_id=1 WHERE id=1;
+             INSERT INTO model_profile_roles VALUES (1,'validation','codex','profile-validation','medium');
+             INSERT INTO default_models VALUES ('review','codex','user-review',NULL);
+             INSERT INTO project_models VALUES (1,'review','codex','project-review','high');",
+            [Some("project-review"), Some("profile-validation"), None],
+        ),
+    ];
+    for (case, schema, settings, effective) in cases {
+        let scratch = support::sandbox()?;
+        let root = scratch.path();
+        let db = if let Some(schema) = schema {
+            let db = write_schema(root, schema)?;
+            db.execute(
+                "INSERT INTO projects(id,name,root_path,created_at_ms) VALUES (1,'First',?1,1)",
+                [root.as_os_str().as_bytes()],
+            )?;
+            // Keep the WAL open so preview reads the uncheckpointed model settings.
+            db.execute_batch("PRAGMA journal_mode = WAL; PRAGMA wal_autocheckpoint = 0;")?;
+            db
+        } else {
+            database(root)?
+        };
+        db.execute_batch(settings)?;
+        db.execute(
+            "INSERT INTO projects(id,name,root_path,created_at_ms) VALUES (2,'Second',?1,1)",
+            [root.join("second").as_os_str().as_bytes()],
+        )?;
+        db.execute_batch(
+            "INSERT INTO tasks(id,project_id,order_key,lifecycle,origin,created_at_ms,updated_at_ms)
+                  VALUES (10,1,'f','new','human',1,1), (20,2,'8','new','human',1,1);
+             INSERT INTO task_revisions(task_id,revision,lifecycle,kind,title,goal,
+                         created_by_kind,created_by,created_at_ms)
+                  VALUES (10,1,'draft','ai','First task','Keep it','human','owner',1),
+                         (20,1,'draft','ai','Second task','Keep it','human','owner',1);
+             INSERT INTO revision_models VALUES
+                  (10,1,'execution','codex','stored-executor',NULL),
+                  (10,1,'review','codex','old-review',NULL),
+                  (20,1,'remediation','codex','other-project-remediation',NULL);",
+        )?;
+        let source = root.join("tasks.tsv");
+        fs::write(&source, &file)?;
+        let unknown = root.join("unregistered");
+        fs::create_dir(&unknown)?;
+        let state = root.join("state/ktask-dev");
+        let db_path = state.join("ktask.sqlite3");
+        let wal_path = state.join("ktask.sqlite3-wal");
+        let original = fs::read(&db_path)?;
+        let wal = schema.map(|_| fs::read(&wal_path)).transpose()?;
+        for _ in 0..2 {
+            for (destination, registered) in [(unknown.as_path(), false), (root, true)] {
+                let output = run(
+                    Path::new(BINARY),
+                    root,
+                    &[
+                        "--project",
+                        destination.to_str().unwrap(),
+                        "import",
+                        "tasks.tsv",
+                        "--preview",
+                    ],
+                )?;
+                assert!(
+                    output.status.success(),
+                    "{case}: {}",
+                    String::from_utf8_lossy(&output.stderr)
+                );
+                let reply: Value = serde_json::from_slice(&output.stdout)?;
+                let models = &reply["data"]["definitions"][0]["models"];
+                assert_eq!(models["execution"]["model"], "imported-executor");
+                for (role, expected) in ["review", "validation", "remediation"]
+                    .into_iter()
+                    .zip(effective)
+                {
+                    if let (true, Some(model)) = (registered, expected) {
+                        assert_eq!(models[role]["model"], model, "{case}: {role}");
+                    } else {
+                        assert_eq!(models.get(role), Some(&Value::Null), "{case}: {models}");
+                    }
+                }
+                assert!(
+                    fs::read(&db_path)? == original,
+                    "{case}: preview changed the database"
+                );
+                if let Some(wal) = &wal {
+                    assert!(
+                        fs::read(&wal_path)? == *wal,
+                        "{case}: preview changed the WAL"
+                    );
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
+fn write_schema(root: &Path, schema: &str) -> Result<Connection> {
     let state = root.join("state/ktask-dev");
     fs::create_dir_all(&state)?;
     let db = Connection::open(state.join("ktask.sqlite3"))?;
@@ -361,12 +507,21 @@ fn written_by(root: &Path, schema: &str, rows: &str) -> Result<Connection> {
              name TEXT NOT NULL UNIQUE,
              sql TEXT NOT NULL,
              applied_at_ms INTEGER NOT NULL CHECK (applied_at_ms >= 0)
-         ) STRICT;
-         INSERT INTO model_profiles(id,name,created_at_ms,updated_at_ms) VALUES (1,'Profile',1,1);",
+         ) STRICT;",
     )?;
     db.execute(
         "INSERT INTO schema_migrations VALUES (1,'0001_relational_state',?1,1)",
         [schema],
+    )?;
+    Ok(db)
+}
+
+/// A database as the build with `schema` wrote it, holding what only that line stored.
+fn written_by(root: &Path, schema: &str, rows: &str) -> Result<Connection> {
+    let db = write_schema(root, schema)?;
+    db.execute(
+        "INSERT INTO model_profiles(id,name,created_at_ms,updated_at_ms) VALUES (1,'Profile',1,1)",
+        [],
     )?;
     db.execute(
         "INSERT INTO projects(id,name,root_path,created_at_ms,profile_id) VALUES (1,'merged',?1,1,1)",

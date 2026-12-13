@@ -3,7 +3,7 @@
 use super::{
     Options, Workspace,
     attempt::{self, Then},
-    control, cycle, escalation, evidence, process, provider,
+    control, cycle, escalation, evidence, process,
     provider::Provider,
     queue_review,
     registration::Registration,
@@ -11,10 +11,10 @@ use super::{
 };
 use crate::{
     application::{
-        Definition, Kind, ROLES, Service, Task, VersionedTask,
+        Definition, Kind, Service, Task, VersionedTask,
         interventions::Intervention,
         lifecycle::State,
-        require,
+        missing_run_model, require,
         retention::{HousekeepingProgress, Preview, ScanProgress, contention_backoff},
         session::ExecutionSession,
     },
@@ -977,31 +977,20 @@ fn red_start(task: &Task) -> bool {
     })
 }
 
-fn missing_model(role: &str) -> Error {
-    let supported = provider::SUPPORTED;
-    Error::Conflict(if role == ROLES[0] {
-        format!("Configure the {role} model in Models ({supported})")
-    } else {
-        format!("Configure the default {role} model in Configuration ({supported})")
-    })
-}
-
 fn configured_models(definition: &Definition) -> Result<()> {
-    definition.models[0]
+    definition
+        .executor
         .as_ref()
         .map(drop)
-        .ok_or_else(|| missing_model(ROLES[0]))
+        .ok_or_else(|| missing_run_model("execution"))
 }
 
 /// Everything a task's definition needs before a supervisor can run it: every role names
 /// a supported provider whose CLI is installed. Review, validation and remediation are the
 /// project's current defaults, never the task's own.
 pub(super) fn preflight(service: &Service, definition: &Definition) -> Result<()> {
-    let definition = service.inheriting_oversight(definition)?;
-    service.validate_definition_models(&definition)?;
-    for (index, (role, model)) in ROLES.iter().zip(&definition.models).enumerate() {
-        let model = model.as_ref().ok_or_else(|| missing_model(role))?;
-        model.validate_for_role(role)?;
+    let models = service.configured_run_models(definition)?;
+    for (index, model) in models.iter().enumerate() {
         let provider = Provider::of(model)?;
         provider.executable()?;
         if index == 0 {

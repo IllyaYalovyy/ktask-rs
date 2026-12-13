@@ -31,7 +31,7 @@ pub fn revision(revision: &Revision, escape: fn(&str) -> String) -> String {
     let definition = &revision.definition;
     // Review, validation and remediation always run with the defaults: only the executor is
     // a task's own choice.
-    let models = escape(&role_setting(ROLES[0], definition.models[0].as_ref()));
+    let models = escape(&role_setting(ROLES[0], definition.executor.as_ref()));
     // On the approval line: a row of its own would push the models out of a short pane.
     let category = revision.category.as_ref().map_or(String::new(), |c| {
         format!(" · Category: {}", category_text(c, escape))
@@ -166,10 +166,7 @@ fn execution_settings(revision: &Revision, show_check_runs: bool) -> Vec<(&'stat
         ("Work category", category),
         ("Review lenses", lenses),
     ];
-    settings.push((
-        super::ROLES[0],
-        model_setting(definition.models[0].as_ref()),
-    ));
+    settings.push((super::ROLES[0], model_setting(definition.executor.as_ref())));
     settings.extend(execution_limits(definition));
     if show_check_runs {
         settings.push(("Full-suite check runs", definition.check_runs.to_string()));
@@ -569,12 +566,10 @@ mod tests {
                 category: None,
                 lenses: None,
                 criteria: vec!["First".into(), "Second".into()],
-                models: std::array::from_fn(|i| {
-                    (i != 3).then(|| ModelConfig {
-                        provider: "codex".into(),
-                        model: format!("m{i}"),
-                        effort: (i == 0).then(|| "high".into()),
-                    })
+                executor: Some(ModelConfig {
+                    provider: "codex".into(),
+                    model: "m0".into(),
+                    effort: Some("high".into()),
                 }),
                 attempt_limit: Some(3),
                 timeout_ms: Some(123_000),
@@ -712,8 +707,7 @@ mod tests {
         // Per-task oversight settings stay out of the draft-against-ready comparison too.
         let ready = revision_with(1, "ready", "Take");
         let mut draft = revision_with(2, "draft", "Take");
-        draft.definition.models[1].as_mut().unwrap().model = "other".into();
-        draft.definition.models[0].as_mut().unwrap().model = "executor".into();
+        draft.definition.executor.as_mut().unwrap().model = "executor".into();
         let decision = revision_decision(&draft, Some(&ready));
         assert!(
             decision.contains("Execution: codex/m0 / high → codex/executor / high"),

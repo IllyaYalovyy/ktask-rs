@@ -79,7 +79,7 @@ fn definition(title: &str, kind: Kind, category: Option<&str>) -> Definition {
         category: category.map(Into::into),
         lenses: None,
         criteria: vec!["First".into(), "Second".into()],
-        models: std::array::from_fn(|_| None),
+        executor: None,
         attempt_limit: Some(3),
         timeout_ms: None,
         stage_timeout_ms: None,

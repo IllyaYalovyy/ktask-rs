@@ -64,7 +64,7 @@ pub(super) fn role_model<'r>(run: &'r Run, role: &str) -> Option<&'r ModelConfig
     ROLES
         .iter()
         .position(|candidate| *candidate == role)
-        .and_then(|index| run.definition.models[index].as_ref())
+        .map(|index| &run.models[index])
 }
 
 /// A turn of `role`, retried automatically after an operational provider failure.

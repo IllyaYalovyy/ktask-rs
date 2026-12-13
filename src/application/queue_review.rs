@@ -1143,13 +1143,13 @@ impl Decisions {
 pub(super) fn file_reconciliation(
     tx: &Transaction<'_>,
     project: i64,
-    defaults: &[Option<ModelConfig>; 4],
+    executor: &Option<ModelConfig>,
     commit: &DecisionCommit,
     finding: &FollowUp,
     actor: &Actor,
 ) -> Result<ReportedReversal> {
     let short: String = commit.commit.chars().take(7).collect();
-    let filing = commands::file_reconciliation(tx, project, defaults, &short, finding, actor)?;
+    let filing = commands::file_reconciliation(tx, project, executor, &short, finding, actor)?;
     let (filed, queued) = match filing {
         Filing::Filed(id) => (Some(id), None),
         Filing::Queued(id) => (None, Some(id)),

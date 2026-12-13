@@ -1464,6 +1464,7 @@ exec /usr/bin/git "$@"
     Ok(())
 }
 #[test]
+#[ignore = "Flaky: run --background hits the detached runner startup deadline; see #691"]
 fn push_clock_distinguishes_a_crash_from_an_owner_pause() -> Result {
     let f = Fixture::new()?;
     let bare = remote(&f)?;

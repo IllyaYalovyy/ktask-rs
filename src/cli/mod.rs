@@ -428,7 +428,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         };
         return emit(execute::settings_report(&report), cli.json);
     }
-    // Preview is file validation only: no project registration or database initialization.
+    // JSON preview reads the destination's defaults without changing instance storage.
     if let Command::Import {
         file,
         preview: true,
@@ -436,9 +436,14 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
     } = command
     {
         let definitions = application::transfer::import(file)?;
+        let defaults = if cli.json {
+            application::transfer::preview_models(&instance.paths()?, &root)?
+        } else {
+            Default::default()
+        };
         return emit(
             output::Reply {
-                data: json!({"preview":true,"before":before,"count":definitions.len(),"definitions":definitions.iter().map(output::definition).collect::<Vec<_>>()}),
+                data: json!({"preview":true,"before":before,"count":definitions.len(),"definitions":definitions.iter().map(|d| output::definition(d, &defaults)).collect::<Vec<_>>()}),
                 text: format!(
                     "Preview: {} tasks (no changes).\n{}",
                     definitions.len(),
@@ -714,7 +719,7 @@ fn run(instance: Instance, cli: &Cli) -> Result<()> {
         if *apply {
             let definitions = crate::runner::agent::breakdown_definitions(
                 &proposal,
-                service.defaults()?,
+                service.default_executor()?,
                 &task.definition().definition,
             );
             let ready = service.preferences(&paths.config)?.planner_approval

@@ -83,10 +83,8 @@ pub(super) fn write_revision(
     for (index, criterion) in definition.criteria.iter().enumerate() {
         tx.execute("INSERT INTO acceptance_criteria(task_id, revision, ordinal, description) VALUES (?1, ?2, ?3, ?4)", params![task, number, index as i64 + 1, criterion])?;
     }
-    for (role, model) in ROLES.iter().zip(&definition.models) {
-        if let Some(model) = model {
-            tx.execute("INSERT INTO revision_models(task_id, revision, role, provider, model, effort) VALUES (?1, ?2, ?3, ?4, ?5, ?6)", params![task, number, role, model.provider, model.model, model.effort])?;
-        }
+    if let Some(model) = &definition.executor {
+        tx.execute("INSERT INTO revision_models(task_id, revision, role, provider, model, effort) VALUES (?1, ?2, 'execution', ?3, ?4, ?5)", params![task, number, model.provider, model.model, model.effort])?;
     }
     reversal::open(tx, task, number)
 }
@@ -183,7 +181,7 @@ pub(super) struct Target<'a> {
 pub(super) fn file_improvement(
     tx: &Transaction<'_>,
     project: i64,
-    defaults: &[Option<ModelConfig>; 4],
+    executor: &Option<ModelConfig>,
     finding: &FollowUp,
     target: &Target<'_>,
     actor: &Actor,
@@ -216,7 +214,7 @@ pub(super) fn file_improvement(
                 target.metric, target.baseline, target.target
             ),
         ],
-        models: defaults.clone(),
+        executor: executor.clone(),
         attempt_limit: Some(3),
         timeout_ms: None,
         stage_timeout_ms: None,
@@ -246,7 +244,7 @@ pub(super) fn file_improvement(
 pub(super) fn file_reconciliation(
     tx: &Transaction<'_>,
     project: i64,
-    defaults: &[Option<ModelConfig>; 4],
+    executor: &Option<ModelConfig>,
     commit: &str,
     finding: &FollowUp,
     actor: &Actor,
@@ -266,7 +264,7 @@ pub(super) fn file_reconciliation(
         criteria: vec![format!(
             "The decision documents, knowledge and code state one decision about what commit {commit} changed, or it is shown with evidence to contradict nothing."
         )],
-        models: defaults.clone(),
+        executor: executor.clone(),
         attempt_limit: Some(3),
         timeout_ms: None,
         stage_timeout_ms: None,
@@ -362,7 +360,7 @@ impl Service {
     ) -> Result<Filing> {
         require(!token.trim().is_empty(), "Worker token is required")?;
         definition.validate()?;
-        self.validate_definition_models(definition)?;
+        self.validate_executor(definition)?;
         let tx = self
             .db
             .connection_mut()
@@ -476,13 +474,13 @@ impl Service {
             category: run.definition.category.clone(),
             lenses: run.definition.lenses.clone(),
             criteria: vec!["The problem is fixed, or shown with evidence not to apply.".into()],
-            models: self.defaults()?,
+            executor: self.default_executor()?,
             attempt_limit: Some(3),
             timeout_ms: run.definition.timeout_ms,
             stage_timeout_ms: run.definition.stage_timeout_ms,
             check_runs: 1,
         };
-        self.validate_definition_models(&definition)?;
+        self.validate_executor(&definition)?;
         let tx = self
             .db
             .connection_mut()
@@ -536,7 +534,7 @@ impl Service {
         require(!reason.trim().is_empty(), "Breakdown needs a reason")?;
         for subtask in subtasks {
             subtask.definition.validate()?;
-            self.validate_definition_models(&subtask.definition)?;
+            self.validate_executor(&subtask.definition)?;
             require(
                 subtask.requirements.len() <= 16,
                 "Task can have at most 16 requirements",
@@ -620,9 +618,9 @@ impl Service {
             .definition()
             .definition
             .clone();
-        self.validate_definition_models(&existing)?;
+        self.validate_executor(&existing)?;
         for definition in repairs {
-            self.validate_definition_models(definition)?;
+            self.validate_executor(definition)?;
         }
         let tx = self
             .db
@@ -742,7 +740,7 @@ impl Service {
     ) -> Result<Vec<i64>> {
         require(!definitions.is_empty(), "No tasks to create")?;
         for definition in definitions {
-            self.validate_definition_models(definition)?;
+            self.validate_executor(definition)?;
         }
         let tx = self
             .db
@@ -787,7 +785,7 @@ impl Service {
         actor: &Actor,
         reason: Option<&str>,
     ) -> Result<()> {
-        self.validate_definition_models(definition)?;
+        self.validate_executor(definition)?;
         let tx = self
             .db
             .connection_mut()

@@ -1,5 +1,5 @@
 use crate::{
-    application::{Definition, ROLES, Task, retention::LaunchStoragePause},
+    application::{Definition, ModelConfig, ROLES, Task, retention::LaunchStoragePause},
     presentation::task_text::Detail,
 };
 use serde_json::{Value, json};
@@ -31,7 +31,7 @@ impl Reply {
         self
     }
     /// `raw` prints the stored failure texts in place of ops' sentences.
-    pub fn task(task: &Task, raw: bool) -> Self {
+    pub fn task(task: &Task, defaults: &[Option<ModelConfig>; 4], raw: bool) -> Self {
         let detail = if raw { Detail::Raw } else { Detail::Full };
         let mut text = crate::presentation::task_text::task(task, detail, safe);
         if !raw && task.attempts.iter().any(|a| a.summary.is_some()) {
@@ -46,7 +46,7 @@ impl Reply {
             ));
         }
         Self {
-            data: task_value(task),
+            data: task_value(task, defaults),
             text,
         }
     }
@@ -94,10 +94,10 @@ pub fn safe(s: &str) -> String {
         })
         .collect()
 }
-pub fn definition(d: &Definition) -> Value {
+pub(super) fn definition(d: &Definition, defaults: &[Option<ModelConfig>; 4]) -> Value {
     let models: serde_json::Map<String, Value> = ROLES
         .iter()
-        .zip(&d.models)
+        .zip(std::iter::once(&d.executor).chain(&defaults[1..]))
         .map(|(role, model)| ((*role).into(), json!(model)))
         .collect();
     json!({"title":d.title, "goal":d.goal, "kind":d.kind, "category":d.category, "lenses":d.lenses, "criteria":d.criteria, "models":models, "attempt_limit":d.attempt_limit, "timeout_ms":d.timeout_ms, "stage_timeout_ms":d.stage_timeout_ms, "check_runs":d.check_runs})
@@ -111,12 +111,12 @@ pub fn summary(task: &Task) -> Value {
         "title":selected.definition.title,"kind":selected.definition.kind,"category":selected.definition.category,"lenses":selected.definition.lenses,"selected_revision":selected.number,"pending_revision":pending.map(|r| r.number), "attempts_used":task.attempts_used,
         "origin_task_id":task.origin_task_id,"origin_attempt_id":task.origin_attempt_id,"follow_ups":task.follow_ups.iter().map(|(id,title)| json!({"id":id,"title":title})).collect::<Vec<_>>()})
 }
-pub fn task_value(task: &Task) -> Value {
+fn task_value(task: &Task, defaults: &[Option<ModelConfig>; 4]) -> Value {
     let mut value = summary(task);
     let object = value.as_object_mut().expect("summary object");
     object.insert(
         "definition".into(),
-        definition(&task.definition().definition),
+        definition(&task.definition().definition, defaults),
     );
     object.insert(
         "revisions".into(),
@@ -128,7 +128,7 @@ pub fn task_value(task: &Task) -> Value {
                         "number": revision.number,
                         "lifecycle": revision.lifecycle,
                         "actor": revision.actor,
-                        "definition": definition(&revision.definition),
+                        "definition": definition(&revision.definition, defaults),
                     });
                     if let Some(preparation) = &revision.preparation {
                         value["preparation"] = json!(preparation);

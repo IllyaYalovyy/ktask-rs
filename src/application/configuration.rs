@@ -123,16 +123,48 @@ pub(super) fn replace_default_models(tx: &Connection, values: &Defaults) -> Resu
 }
 
 pub(super) fn default_models(db: &Connection) -> Result<Defaults> {
-    let mut values = models(
+    Ok(with_builtin_models(
+        saved_models(db)?,
+        models_configured(db)?,
+    ))
+}
+
+/// Read the available user defaults from a snapshot taken before schema reconciliation.
+pub(super) fn default_models_for_preview(db: &Connection) -> Result<Defaults> {
+    let (has_models, has_flag): (bool, bool) = db.query_row(
+        "SELECT EXISTS(SELECT 1 FROM sqlite_schema WHERE type='table' AND name='default_models'),
+                EXISTS(SELECT 1 FROM pragma_table_info('user_defaults') WHERE name='models_configured')",
+        [],
+        |row| Ok((row.get(0)?, row.get(1)?)),
+    )?;
+    let values = if has_models {
+        saved_models(db)?
+    } else {
+        Defaults::default()
+    };
+    Ok(with_builtin_models(
+        values,
+        has_flag && models_configured(db)?,
+    ))
+}
+
+fn saved_models(db: &Connection) -> Result<Defaults> {
+    models(
         db,
         "SELECT role,provider,model,effort FROM default_models",
         [],
-    )?;
-    let configured: bool = db.query_row(
+    )
+}
+
+fn models_configured(db: &Connection) -> Result<bool> {
+    Ok(db.query_row(
         "SELECT EXISTS(SELECT 1 FROM user_defaults WHERE models_configured=1)",
         [],
         |row| row.get(0),
-    )?;
+    )?)
+}
+
+fn with_builtin_models(mut values: Defaults, configured: bool) -> Defaults {
     for (role, value) in MODEL_ROLES.into_iter().zip(&mut values) {
         let (model, effort) = match role {
             // A model set saved before ops existed, or without one, still gets the default.
@@ -149,7 +181,7 @@ pub(super) fn default_models(db: &Connection) -> Result<Defaults> {
             effort: effort.map(str::to_owned),
         });
     }
-    Ok(values)
+    values
 }
 
 pub(super) fn models(

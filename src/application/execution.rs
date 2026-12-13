@@ -304,6 +304,8 @@ pub struct Run {
     pub revision: i64,
     pub token: String,
     pub definition: Definition,
+    /// Effective role models resolved when the attempt starts or resumes.
+    pub models: [ModelConfig; 4],
     /// The category and templates pinned by the revision this attempt runs.
     pub category: Option<super::categories::Category>,
     /// The review lenses pinned by that revision; none means the ordinary single review.
@@ -912,14 +914,8 @@ impl Service {
             } else {
                 &task.definition().definition
             };
-        // Review, validation and remediation always run with the project's current defaults.
-        let definition = self.inheriting_oversight(effective)?;
-        for (role, model) in ROLES.iter().zip(&definition.models) {
-            let model = model.as_ref().ok_or_else(|| {
-                Error::Conflict(format!("Configure {role} provider/model before running"))
-            })?;
-            self.validate_model(role, model)?;
-        }
+        let models = self.configured_run_models(effective)?;
+        let definition = effective.clone();
         let (attempt, revision, token, active_ms) = if resume {
             let (id, rev, saved, active) = self.db.connection().query_row("SELECT id,revision,execution_token,active_ms FROM attempts WHERE task_id=?1 AND state IN ('paused','waiting')", [task.id], |r| Ok((r.get(0)?,r.get(1)?,r.get::<_,String>(2)?,r.get(3)?)))?;
             self.db.resume_attempt(StartAttempt {
@@ -961,6 +957,7 @@ impl Service {
             revision,
             token,
             definition,
+            models,
             category: pinned.category.clone(),
             lenses: pinned.lenses.clone(),
             active_ms,

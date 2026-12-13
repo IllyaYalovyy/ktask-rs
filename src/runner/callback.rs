@@ -308,7 +308,7 @@ fn apply(path: &Path, capability: &Capability) -> Result<Response> {
                 category: None,
                 lenses: None,
                 criteria,
-                models: service.defaults()?,
+                executor: service.default_executor()?,
                 attempt_limit: Some(3),
                 timeout_ms: None,
                 stage_timeout_ms: None,

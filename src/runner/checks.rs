@@ -996,12 +996,10 @@ mod tests {
                 category: None,
                 lenses: None,
                 criteria: vec!["Retain the verdict and proof".into()],
-                models: std::array::from_fn(|_| {
-                    Some(ModelConfig {
-                        provider: "claude".into(),
-                        model: "sonnet".into(),
-                        effort: None,
-                    })
+                executor: Some(ModelConfig {
+                    provider: "claude".into(),
+                    model: "sonnet".into(),
+                    effort: None,
                 }),
                 attempt_limit: Some(1),
                 timeout_ms: None,

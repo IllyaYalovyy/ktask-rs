@@ -454,13 +454,13 @@ pub(super) fn setup_already_asked(
         // Before recording it, only a matching open setup question can stop it.
         return Ok(None);
     }
-    let definition = service.inheriting_oversight(&revision.definition)?;
-    if let Err(error) = check_setup(service, workspace, &definition, revision.runs_checks())
+    let definition = &revision.definition;
+    if let Err(error) = check_setup(service, workspace, definition, revision.runs_checks())
         && let Some(asking) = service.asked_about_setup(Some(&setup_problem(&error)))?
     {
         return Ok(Some(asking));
     }
-    for model in definition.models.iter().flatten() {
+    for model in service.run_models(definition)?.iter().flatten() {
         if let Ok(provider) = super::provider::Provider::of(model)
             && let Some(asking) = service.asked_about_setup(Some(&provider.login_problem()))?
         {

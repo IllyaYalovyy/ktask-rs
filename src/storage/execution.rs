@@ -81,15 +81,14 @@ impl Database {
             kind != "human",
             "Human tasks require acknowledgment, not AI execution",
         )?;
-        let configured: i64 = tx.query_row(
-            "SELECT count(*) FROM revision_models WHERE task_id = ?1 AND revision = ?2",
+        let executor_configured: bool = tx.query_row(
+            "SELECT EXISTS(SELECT 1 FROM revision_models WHERE task_id = ?1 AND revision = ?2 AND role = 'execution')",
             params![command.task_id, revision],
             |r| r.get(0),
         )?;
-        require(
-            configured == 4,
-            "configure every task model role before execution",
-        )?;
+        if !executor_configured {
+            return Err(crate::application::missing_run_model("execution"));
+        }
         require(tx.query_row("SELECT EXISTS(SELECT 1 FROM acceptance_criteria WHERE task_id = ?1 AND revision = ?2)",
             params![command.task_id, revision], |r| r.get(0))?, "task has no acceptance criteria")?;
         if restart_limits {

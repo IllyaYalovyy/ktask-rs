@@ -279,6 +279,9 @@ fn documented_approval_execution_override_and_read_patterns_work_together() -> R
         (":actor_kind", "ai"),
         (":actor", "planner"),
         (":reason", "Accepted known limitation"),
+        (":executor_provider", "test"),
+        (":executor_model", "task-executor"),
+        (":executor_effort", "medium"),
         (":provider", "test"),
         (":model", "planner"),
         (":effort", "high"),
@@ -327,7 +330,18 @@ fn documented_approval_execution_override_and_read_patterns_work_together() -> R
         Value::Text("new".into())
     );
     run(db, "approve-revision", &mut values)?;
-    assert_eq!(run(db, "revision-models", &mut values)?.len(), 4);
+    assert_eq!(
+        scalar(db, "SELECT count(*) FROM revision_models WHERE task_id=1")?,
+        1
+    );
+    assert_eq!(
+        run(db, "revision-models", &mut values)?,
+        [BTreeMap::from([
+            ("provider".into(), Value::Text("test".into())),
+            ("model".into(), Value::Text("task-executor".into())),
+            ("effort".into(), Value::Text("medium".into())),
+        ])]
+    );
     assert_eq!(run(db, "queue-page", &mut values)?.len(), 1);
     let attempt = store.start_attempt(StartAttempt {
         task_id: 1,

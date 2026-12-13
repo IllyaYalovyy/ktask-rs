@@ -123,7 +123,7 @@ fn brief(task: &Task, oversight: &[Model; 3], width: u16) -> Vec<Line<'static>> 
             columns,
         )),
     ];
-    let models = std::iter::once(&revision.settings.models[0]).chain(oversight);
+    let models = std::iter::once(&revision.settings.executor).chain(oversight);
     lines.extend(ROLES.iter().zip(models).map(|(role, model)| {
         let line = shortened(&model.role_line(role), columns);
         if model.configured() {

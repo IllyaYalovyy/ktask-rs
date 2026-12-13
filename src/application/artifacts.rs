@@ -831,12 +831,10 @@ mod tests {
                 category: None,
                 lenses: None,
                 criteria: vec!["Proof".into()],
-                models: std::array::from_fn(|_| {
-                    Some(ModelConfig {
-                        provider: "claude".into(),
-                        model: "sonnet".into(),
-                        effort: None,
-                    })
+                executor: Some(ModelConfig {
+                    provider: "claude".into(),
+                    model: "sonnet".into(),
+                    effort: None,
                 }),
                 attempt_limit: Some(1),
                 timeout_ms: None,
@@ -981,12 +979,10 @@ mod tests {
         let state = scratch.path().join("state");
         let mut service =
             Service::open(crate::storage::Database::open_in(&state)?, &project, None)?;
-        let models = ["sonnet", "opus", "haiku", "opus"].map(|model| {
-            Some(ModelConfig {
-                provider: "claude".into(),
-                model: model.into(),
-                effort: None,
-            })
+        let executor = Some(ModelConfig {
+            provider: "claude".into(),
+            model: "sonnet".into(),
+            effort: None,
         });
         let task = service.create(
             &[Definition {
@@ -996,7 +992,7 @@ mod tests {
                 category: None,
                 lenses: None,
                 criteria: vec!["Retain accepted files".into()],
-                models,
+                executor,
                 attempt_limit: Some(1),
                 timeout_ms: None,
                 stage_timeout_ms: None,

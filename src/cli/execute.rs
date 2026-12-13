@@ -56,7 +56,7 @@ fn task_with_dependencies(
     raw: bool,
 ) -> Result<Reply> {
     let task = task(service, id)?;
-    let mut reply = Reply::task(&task, raw);
+    let mut reply = Reply::task(&task, &service.defaults()?, raw);
     let pause = service
         .launch_storage_pause()?
         .filter(|pause| pause.task == id);
@@ -216,41 +216,31 @@ impl Settings {
             && self.stage_limit.is_none()
     }
     pub(super) fn validate(&self) -> Result<()> {
-        for role in 0..4 {
-            if self.model.iter().filter(|m| m.role == role).count()
-                + self.clear_model.iter().filter(|r| **r == role).count()
-                > 1
-                || self.effort.iter().filter(|m| m.role == role).count() > 1
-                || (self.clear_model.contains(&role) && self.effort.iter().any(|m| m.role == role))
-            {
-                return Err(Failure::usage(format!(
-                    "Duplicate/conflicting settings for {}",
-                    app::ROLES[role]
-                )));
-            }
+        if self.model.len() + self.clear_model.len() > 1
+            || self.effort.len() > 1
+            || (!self.clear_model.is_empty() && !self.effort.is_empty())
+        {
+            return Err(Failure::usage(
+                "Duplicate/conflicting settings for execution",
+            ));
         }
         Ok(())
     }
     fn apply(&self, d: &mut Definition) -> Result<()> {
-        for &role in &self.clear_model {
-            d.models[role] = None;
+        if !self.clear_model.is_empty() {
+            d.executor = None;
         }
-        for setting in &self.model {
-            let effort = d.models[setting.role]
-                .as_ref()
-                .and_then(|m| m.effort.clone());
-            d.models[setting.role] = Some(ModelConfig {
+        if let Some(setting) = self.model.first() {
+            let effort = d.executor.as_mut().and_then(|m| m.effort.take());
+            d.executor = Some(ModelConfig {
                 provider: setting.provider.clone(),
                 model: setting.model.clone(),
                 effort,
             });
         }
-        for setting in &self.effort {
-            let model = d.models[setting.role].as_mut().ok_or_else(|| {
-                Failure::usage(format!(
-                    "Configure a {} model before setting its effort",
-                    app::ROLES[setting.role]
-                ))
+        if let Some(setting) = self.effort.first() {
+            let model = d.executor.as_mut().ok_or_else(|| {
+                Failure::usage("Configure an execution model before setting its effort")
             })?;
             model.effort.clone_from(&setting.effort);
         }
@@ -345,7 +335,7 @@ pub(super) fn add(service: &mut Service, add: &Add) -> Result<Reply> {
         category: add.category.clone(),
         lenses: add.lenses.selection(),
         criteria: add.criterion.clone(),
-        models: service.defaults()?,
+        executor: service.default_executor()?,
         attempt_limit: Some(3),
         timeout_ms: None,
         stage_timeout_ms: None,
@@ -1107,7 +1097,7 @@ fn edit(service: &mut Service, input: &Target, pending: bool, changes: &Changes)
         });
     }
     if changes.apply_project_defaults {
-        d.models = service.defaults()?;
+        d.executor = service.default_executor()?;
     }
     if let Some(title) = &changes.title {
         d.title.clone_from(title);

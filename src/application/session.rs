@@ -852,12 +852,10 @@ mod tests {
             category: None,
             lenses: None,
             criteria: vec!["The next attempt cannot start without an explicit Run".into()],
-            models: std::array::from_fn(|_| {
-                Some(ModelConfig {
-                    provider: "codex".into(),
-                    model: "fixture".into(),
-                    effort: None,
-                })
+            executor: Some(ModelConfig {
+                provider: "codex".into(),
+                model: "fixture".into(),
+                effort: None,
             }),
             attempt_limit: Some(1),
             timeout_ms: None,
@@ -1239,7 +1237,7 @@ mod tests {
                 category: None,
                 lenses: None,
                 criteria: vec!["Keep the authorized queue intent".into()],
-                models: Default::default(),
+                executor: None,
                 attempt_limit: Some(1),
                 timeout_ms: None,
                 stage_timeout_ms: None,

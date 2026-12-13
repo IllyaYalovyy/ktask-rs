@@ -468,7 +468,11 @@ fn reconcile_v1(transaction: &Transaction<'_>, recorded: &str, desired: &str) ->
         }
     }
     for (index, table) in changed.iter().enumerate() {
-        let retained = if MODEL_TABLES.contains(&table.as_str())
+        // Oversight now comes from project defaults. Compare all retained executor
+        // rows exactly as for every other rebuilt table.
+        let retained = if table.as_str() == "revision_models" {
+            " WHERE role = 'execution'"
+        } else if MODEL_TABLES.contains(&table.as_str())
             && table_definition(&recorded_objects, table)
                 .is_some_and(|(_, _, sql)| sql.contains("'operator'"))
             && table_definition(&desired_objects, table)

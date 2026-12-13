@@ -40,7 +40,7 @@ fn project_revision(revision: &domain::Revision) -> Result<model::Revision, Stri
             domain::Kind::Docs => Kind::Docs,
         },
         settings: model::Settings {
-            models: std::array::from_fn(|i| project_model(d.models[i].as_ref())),
+            executor: project_model(d.executor.as_ref()),
             attempt_limit: d.attempt_limit.unwrap_or(0) as usize,
             timeout_ms: d.timeout_ms.unwrap_or(0) as u64,
             stage_timeout_ms: d.stage_timeout_ms.unwrap_or(0) as u64,

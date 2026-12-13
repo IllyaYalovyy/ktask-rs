@@ -383,7 +383,7 @@ impl Service {
 
         snapshot.validate(&proposal)?;
         let reversals = decisions.named(&proposal.reversals)?;
-        let defaults = self.defaults()?;
+        let executor = self.default_executor()?;
         for question in &proposal.questions {
             checked_text(&question.question, 4000, "Queue review question")?;
         }
@@ -424,7 +424,7 @@ impl Service {
                     .push(super::queue_review::file_reconciliation(
                         &tx,
                         self.project_id,
-                        &defaults,
+                        &executor,
                         commit,
                         &reversal.task,
                         &actor,
@@ -521,7 +521,7 @@ mod tests {
                 category: None,
                 lenses: None,
                 criteria: vec!["Messages are plain".into()],
-                models: Default::default(),
+                executor: None,
                 attempt_limit: None,
                 timeout_ms: None,
                 stage_timeout_ms: None,

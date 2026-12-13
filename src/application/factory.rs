@@ -6,7 +6,7 @@
 //! records, and the planner only chooses and words. Writing a report never touches a task that
 //! runs: a failed one is recorded and the next falls due one threshold later.
 use super::{
-    Actor, ActorKind, Filing, FollowUp, ModelConfig, ROLES,
+    Actor, ActorKind, Filing, FollowUp, ModelConfig,
     commands::{self, Target},
     limits, now_ms, profiles, require,
     stats::{self, Entry, PerTask, Scope, Window},
@@ -919,7 +919,10 @@ fn improve(
             project.name
         )));
     }
-    let models = models_of(tx, Some(project.id))?;
+    let executor = profiles::resolve(tx, Some(project.id))?
+        .into_iter()
+        .find(|row| row.role == "execution")
+        .and_then(|row| row.model);
     let shown = metric.show(baseline);
     let goal = metric.show(improvement.target);
     let target = Target {
@@ -930,7 +933,8 @@ fn improve(
         expected: &expected,
         target: &goal,
     };
-    match commands::file_improvement(tx, project.id, &models, &improvement.task, &target, actor)? {
+    match commands::file_improvement(tx, project.id, &executor, &improvement.task, &target, actor)?
+    {
         Filing::Queued(task) => Ok(Err(format!("open task #{task} already states the problem"))),
         Filing::Unstated => Ok(Err(
             "it does not state one problem with where it is, the impact and an option".into(),
@@ -953,17 +957,6 @@ fn improve(
             Ok(Ok(()))
         }
     }
-}
-
-/// The four execution-role models a task of `project` starts with.
-fn models_of(db: &Connection, project: Option<i64>) -> Result<[Option<ModelConfig>; 4]> {
-    let effective = profiles::resolve(db, project)?;
-    Ok(std::array::from_fn(|index| {
-        effective
-            .iter()
-            .find(|row| row.role == ROLES[index])
-            .and_then(|row| row.model.clone())
-    }))
 }
 
 /// The project whose planner writes the report and whose usage records its call: the one with

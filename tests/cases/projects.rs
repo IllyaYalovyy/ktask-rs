@@ -21,7 +21,7 @@ fn definition(title: &str) -> Definition {
         kind: Kind::Ai,
         category: None,
         lenses: None,
-        models: std::array::from_fn(|_| None),
+        executor: None,
         attempt_limit: Some(3),
         timeout_ms: Some(600_000),
         stage_timeout_ms: None,
@@ -161,12 +161,10 @@ fn projects_keeps_the_last_readiness_while_agent_network_is_rechecked() -> Resul
             beta.set_check("build", "true", 1000)?;
             beta.set_agent_network(false)?;
             let mut task = definition("Pending work");
-            task.models = std::array::from_fn(|_| {
-                Some(ModelConfig {
-                    provider: "claude".into(),
-                    model: "sonnet".into(),
-                    effort: None,
-                })
+            task.executor = Some(ModelConfig {
+                provider: "claude".into(),
+                model: "sonnet".into(),
+                effort: None,
             });
             beta.create(&[task], None, true)?;
             fs::create_dir(root.join("bin"))?;

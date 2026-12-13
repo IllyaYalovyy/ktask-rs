@@ -350,12 +350,11 @@ pub(crate) fn inspect(
         "D Mark done",
     );
     // Review, validation and remediation come from the project's current defaults.
-    let inherited = service
-        .inheriting_oversight(&definition.definition)
-        .unwrap_or_else(|_| definition.definition.clone());
-    for (index, role) in ROLES.iter().enumerate() {
-        let model = inherited.models[index].as_ref();
-        let valid = match model {
+    let models = service
+        .run_models(&definition.definition)
+        .unwrap_or_else(|_| [definition.definition.executor.clone(), None, None, None]);
+    for (index, (role, model)) in ROLES.iter().zip(&models).enumerate() {
+        let valid = match model.as_ref() {
             None => Err("No model selected".into()),
             Some(model) if Provider::of(model).is_err() => Err(format!(
                 "Provider {} is not supported; use {}",
@@ -372,12 +371,11 @@ pub(crate) fn inspect(
             if index == 0 { "m Models" } else { "9 Config" },
         );
     }
-    let writable = inherited.models[0]
+    let writable = models[0]
         .as_ref()
         .and_then(|model| Provider::of(model).ok());
     writable_network(&mut report, service, writable);
-    let mut providers: Vec<_> = inherited
-        .models
+    let mut providers: Vec<_> = models
         .iter()
         .flatten()
         .filter_map(|model| Provider::of(model).ok())

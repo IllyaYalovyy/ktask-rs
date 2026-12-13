@@ -2,7 +2,7 @@
 use crate::support::{self, Result, Terminal};
 use ktask_rs_mk3::{
     application::{
-        Definition, Kind, ModelConfig, ROLES, Service, VersionedTask,
+        Definition, Kind, ModelConfig, Service, VersionedTask,
         configuration::{Defaults, MODEL_ROLES},
         profiles::Source,
     },
@@ -51,7 +51,7 @@ fn task(service: &mut Service, title: &str) -> Result<i64> {
         kind: Kind::Ai,
         category: None,
         lenses: None,
-        models: service.defaults()?,
+        executor: service.default_executor()?,
         attempt_limit: Some(3),
         timeout_ms: None,
         stage_timeout_ms: None,
@@ -60,13 +60,13 @@ fn task(service: &mut Service, title: &str) -> Result<i64> {
     Ok(service.create(&[definition], None, true)?[0])
 }
 
-fn pinned(service: &mut Service, id: i64) -> Result<[Option<ModelConfig>; 4]> {
+fn pinned(service: &mut Service, id: i64) -> Result<Option<ModelConfig>> {
     Ok(service
         .task(id)?
         .unwrap()
         .definition()
         .definition
-        .models
+        .executor
         .clone())
 }
 
@@ -190,7 +190,7 @@ fn a_new_project_selects_the_default_profile_and_inherits_without_copying() -> R
 }
 
 #[test]
-fn profile_changes_reach_only_future_tasks_and_pending_tasks_change_explicitly() -> Result {
+fn profile_changes_keep_existing_executors_pinned_until_explicitly_applied() -> Result {
     let scratch = support::sandbox()?;
     let mut service = open(scratch.path(), "pinned")?;
     service.create_profile("Old", &all("codex", "old-model", Some("high")))?;
@@ -198,8 +198,8 @@ fn profile_changes_reach_only_future_tasks_and_pending_tasks_change_explicitly()
     service.select_profile(Some("Old"))?;
     let id = task(&mut service, "Defined under Old")?;
     let old = all("codex", "old-model", Some("high"));
-    let old_roles: [Option<ModelConfig>; 4] = std::array::from_fn(|i| old[i + 1].clone());
-    assert_eq!(pinned(&mut service, id)?, old_roles);
+    let old_executor = &old[1];
+    assert_eq!(&pinned(&mut service, id)?, old_executor);
 
     // Selecting another profile, editing it, and changing the user defaults never touch the task.
     service.select_profile(Some("New"))?;
@@ -207,16 +207,13 @@ fn profile_changes_reach_only_future_tasks_and_pending_tasks_change_explicitly()
     service.save_profile(&new, "New", &all("claude", "newer-model", Some("max")))?;
     let user = service.user_defaults()?;
     service.save_new_project_setup(&user, &user, &all("codex", "user-model", None))?;
-    assert_eq!(pinned(&mut service, id)?, old_roles);
+    assert_eq!(&pinned(&mut service, id)?, old_executor);
     let fresh = task(&mut service, "Defined under New")?;
     let newer = all("claude", "newer-model", Some("max"));
-    assert_eq!(
-        pinned(&mut service, fresh)?,
-        std::array::from_fn(|i| newer[i + 1].clone())
-    );
+    assert_eq!(pinned(&mut service, fresh)?, newer[1]);
     // The effective-versus-pinned view names what differs without changing anything.
     let rows = ktask_rs_mk3::application::profiles::pinned_rows(
-        &pinned(&mut service, id)?,
+        &[pinned(&mut service, id)?],
         &service.effective_models()?,
     );
     assert!(rows.iter().all(|row| row.differs));
@@ -225,7 +222,7 @@ fn profile_changes_reach_only_future_tasks_and_pending_tasks_change_explicitly()
     // Applying to the pending task is its own explicit revision; the old one stays recorded.
     let task_now = service.task(id)?.unwrap();
     let mut definition = task_now.definition().definition.clone();
-    definition.models = service.defaults()?;
+    definition.executor = service.default_executor()?;
     service.revise(
         VersionedTask {
             id,
@@ -236,12 +233,8 @@ fn profile_changes_reach_only_future_tasks_and_pending_tasks_change_explicitly()
     )?;
     let revised = service.task(id)?.unwrap();
     assert_eq!(revised.revisions.len(), 2);
-    assert_eq!(revised.revisions[0].definition.models, old_roles);
-    assert_eq!(
-        revised.definition().definition.models,
-        std::array::from_fn(|i| newer[i + 1].clone())
-    );
-    assert_eq!(ROLES.len(), 4);
+    assert_eq!(&revised.revisions[0].definition.executor, old_executor);
+    assert_eq!(revised.definition().definition.executor, newer[1]);
     Ok(())
 }
 

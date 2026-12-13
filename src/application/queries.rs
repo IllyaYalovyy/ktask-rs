@@ -1127,7 +1127,7 @@ fn read_revisions(
                     stage_timeout_ms: r.get(8)?,
                     check_runs: r.get(9)?,
                     criteria: Vec::new(),
-                    models: std::array::from_fn(|_| None),
+                    executor: None,
                 },
             })
         })?
@@ -1144,22 +1144,16 @@ fn read_revisions(
         revision.definition.criteria = criteria
             .query_map(params![task, revision.number], |r| r.get(0))?
             .collect::<rusqlite::Result<Vec<_>>>()?;
-        let mut models = db.prepare_cached("SELECT role, provider, model, effort FROM revision_models WHERE task_id = ?1 AND revision = ?2")?;
-        for row in models.query_map(params![task, revision.number], |r| {
-            Ok((
-                r.get::<_, String>(0)?,
-                ModelConfig {
-                    provider: r.get(1)?,
-                    model: r.get(2)?,
-                    effort: r.get(3)?,
-                },
-            ))
-        })? {
-            let (role, model) = row?;
-            if let Some(index) = ROLES.iter().position(|r| *r == role) {
-                revision.definition.models[index] = Some(model);
-            }
-        }
+        revision.definition.executor = db
+            .prepare_cached("SELECT provider, model, effort FROM revision_models WHERE task_id = ?1 AND revision = ?2 AND role = 'execution'")?
+            .query_row(params![task, revision.number], |r| {
+                Ok(ModelConfig {
+                    provider: r.get(0)?,
+                    model: r.get(1)?,
+                    effort: r.get(2)?,
+                })
+            })
+            .optional()?;
     }
     Ok(revisions)
 }

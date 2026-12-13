@@ -35,17 +35,19 @@ pub fn encode(definitions: &[Definition]) -> Result<String> {
         if with_check_runs {
             fields.push(d.check_runs.to_string());
         }
-        for model in &d.models {
-            if let Some(m) = model {
-                fields.extend([
+        let executor = d.executor.as_ref().map_or_else(
+            || std::array::from_fn(|_| String::new()),
+            |m| {
+                [
                     m.provider.clone(),
                     m.model.clone(),
                     m.effort.clone().unwrap_or_default(),
-                ]);
-            } else {
-                fields.extend([String::new(), String::new(), String::new()]);
-            }
-        }
+                ]
+            },
+        );
+        fields.extend(executor);
+        // Keep the existing TSV layout for older readers.
+        fields.extend((0..9).map(|_| String::new()));
         fields.extend(d.criteria.iter().cloned());
         lines.push(
             fields
@@ -107,17 +109,15 @@ pub fn decode(text: &str) -> Result<Vec<Definition>> {
             "Incomplete task definition",
         )?;
         let kind = Kind::parse(&f[0]).ok_or_else(|| Error::Conflict("Unknown task kind".into()))?;
-        let mut models = std::array::from_fn(|_| None);
-        for (i, model) in models.iter_mut().enumerate() {
-            let offset = 5 + settings_columns + i * 3;
-            if f[offset..offset + 3].iter().any(|s| !s.is_empty()) {
-                *model = Some(ModelConfig {
-                    provider: f[offset].clone(),
-                    model: f[offset + 1].clone(),
-                    effort: (!f[offset + 2].is_empty()).then(|| f[offset + 2].clone()),
-                });
-            }
-        }
+        let offset = 5 + settings_columns;
+        let executor = f[offset..offset + 3]
+            .iter()
+            .any(|s| !s.is_empty())
+            .then(|| ModelConfig {
+                provider: f[offset].clone(),
+                model: f[offset + 1].clone(),
+                effort: (!f[offset + 2].is_empty()).then(|| f[offset + 2].clone()),
+            });
         let d = Definition {
             title: f[1].clone(),
             goal: f[2].clone(),
@@ -125,7 +125,7 @@ pub fn decode(text: &str) -> Result<Vec<Definition>> {
             category,
             lenses,
             criteria: f[17 + settings_columns..].to_vec(),
-            models,
+            executor,
             attempt_limit: number(&f[3])?,
             timeout_ms: number(&f[4])?,
             stage_timeout_ms: if stage == 1 { number(&f[5])? } else { None },
@@ -193,6 +193,23 @@ pub fn import(path: &Path) -> Result<Vec<Definition>> {
         std::str::from_utf8(&data).map_err(|_| Error::Conflict("Import must be UTF-8".into()))?;
     decode(text)
 }
+
+pub(crate) fn preview_models(
+    paths: &crate::instance::Paths,
+    root: &Path,
+) -> Result<[Option<ModelConfig>; 4]> {
+    let root = root.canonicalize().unwrap_or_else(|_| root.to_owned());
+    let models = Database::inspect_existing(paths, |db| {
+        let Some((project, _)) = Service::project_at(db, &root)? else {
+            return Ok(Default::default());
+        };
+        Ok(profiles::run_defaults(&profiles::resolve_for_preview(
+            db, project,
+        )?))
+    })?;
+    Ok(models.unwrap_or_default())
+}
+
 pub fn export(path: &Path, data: &str, expected: Option<&[u8]>) -> Result<()> {
     require(
         path.extension().is_some_and(|s| s == "tsv"),

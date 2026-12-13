@@ -451,13 +451,13 @@ fn candidate(
 ) -> Result<Option<Candidate>> {
     let revision = task.definition();
     let definition = &revision.definition;
-    let inherited = service.inheriting_oversight(definition)?;
-    if !definition.kind.runs_ai()
-        || revision.lifecycle != "ready"
-        || inherited.models.iter().any(Option::is_none)
-        || service.validate_definition_models(&inherited).is_err()
-    {
+    if !definition.kind.runs_ai() || revision.lifecycle != "ready" {
         return Ok(None);
+    }
+    match service.configured_run_models(definition) {
+        Ok(_) => {}
+        Err(Error::Conflict(_)) => return Ok(None),
+        Err(error) => return Err(error),
     }
     let attempt = task.attempts.last();
     let orphaned = orphaned(task, attempt);

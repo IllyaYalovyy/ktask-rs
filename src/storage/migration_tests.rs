@@ -544,6 +544,115 @@ fn v1_adds_cache_timeout_to_existing_opt_in_across_reopens() -> Result {
 }
 
 #[test]
+fn v1_keeps_executors_and_revisions_when_oversight_rows_are_retired() -> Result {
+    let scratch = sandbox()?;
+    let old: &str = Box::leak(
+        ALL[0].sql.replace(
+            "role TEXT NOT NULL CHECK (role = 'execution')",
+            "role TEXT NOT NULL CHECK (role IN ('execution', 'review', 'validation', 'remediation'))",
+        ).into_boxed_str(),
+    );
+    let mut db = Connection::open(scratch.path().join("ktask.sqlite3"))?;
+    apply(
+        &mut db,
+        &[Migration {
+            name: ALL[0].name,
+            sql: old,
+        }],
+    )?;
+    db.execute_batch(
+        "INSERT INTO projects(name,root_path,created_at_ms) VALUES ('project',x'2f776f726b',1);
+         INSERT INTO tasks(id,project_id,order_key,lifecycle,origin,created_at_ms,updated_at_ms)
+             VALUES (10,1,'1','new','human',1,1), (20,1,'2','new','human',1,1);
+         INSERT INTO task_revisions(task_id, revision, lifecycle, kind, title, goal,
+                                    created_by_kind, created_by, created_at_ms)
+             VALUES (10,1,'draft','ai','First','Goal','human','owner',1),
+                    (10,2,'draft','ai','Revised','Goal','human','owner',2),
+                    (20,1,'draft','ai','Unset executor','Goal','human','owner',3);
+         INSERT INTO revision_models VALUES
+             (10,1,'execution','codex','worker','high'),
+             (10,1,'review','codex','old-review',NULL),
+             (10,2,'execution','claude','sonnet',NULL),
+             (10,2,'validation','codex','old-validation',NULL),
+             (20,1,'remediation','codex','old-remediation',NULL);",
+    )?;
+    let interrupted: &str = Box::leak(
+        format!(
+            "{}\nCREATE TRIGGER lose_executor AFTER INSERT ON revision_models
+         BEGIN DELETE FROM revision_models WHERE task_id=NEW.task_id; END;",
+            ALL[0].sql
+        )
+        .into_boxed_str(),
+    );
+    let result = apply(
+        &mut db,
+        &[Migration {
+            name: ALL[0].name,
+            sql: interrupted,
+        }],
+    );
+    assert!(
+        result
+            .unwrap_err()
+            .to_string()
+            .contains("retained rows changed in revision_models")
+    );
+    assert_eq!(count(&db, "revision_models"), 5);
+    assert_eq!(
+        db.query_row("SELECT sql FROM schema_migrations", [], |row| row
+            .get::<_, String>(0))?,
+        old,
+    );
+    drop(db);
+
+    for _ in 0..2 {
+        let store = Database::open_in(scratch.path())?;
+        let db = store.connection();
+        assert_eq!(count(db, "tasks"), 2);
+        assert_eq!(count(db, "task_revisions"), 3);
+        assert_eq!(count(db, "schema_migrations"), 1);
+        let mut query = db.prepare(
+            "SELECT task_id, revision, role, provider, model, effort FROM revision_models
+             ORDER BY task_id, revision",
+        )?;
+        let rows = query
+            .query_map([], |row| {
+                Ok((
+                    row.get(0)?,
+                    row.get(1)?,
+                    row.get::<_, String>(2)?,
+                    row.get::<_, String>(3)?,
+                    row.get::<_, String>(4)?,
+                    row.get::<_, Option<String>>(5)?,
+                ))
+            })?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        assert_eq!(
+            rows,
+            [
+                (
+                    10_i64,
+                    1_i64,
+                    "execution".into(),
+                    "codex".into(),
+                    "worker".into(),
+                    Some("high".into())
+                ),
+                (
+                    10,
+                    2,
+                    "execution".into(),
+                    "claude".into(),
+                    "sonnet".into(),
+                    None
+                ),
+            ]
+        );
+    }
+    Ok(())
+}
+
+#[test]
 fn v1_reconciliation_rejects_silent_row_loss_and_rolls_back() -> Result {
     let scratch = sandbox()?;
     let mut store = Database::open_in(scratch.path())?;

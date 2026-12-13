@@ -15,7 +15,7 @@ pub fn apply_role_models(definition: &mut Definition, changes: &ModelOverrides) 
             )));
         }
         model.validate_for_role(role)?;
-        definition.models[0] = Some(model.clone());
+        definition.executor = Some(model.clone());
     }
     Ok(())
 }
@@ -72,12 +72,7 @@ mod tests {
             category: None,
             lenses: None,
             criteria: vec!["Check".into()],
-            models: [
-                Some(model("execution", "high")),
-                Some(model("review", "high")),
-                Some(model("validation", "high")),
-                Some(model("remediation", "high")),
-            ],
+            executor: Some(model("execution", "high")),
             attempt_limit: Some(3),
             timeout_ms: None,
             stage_timeout_ms: None,
@@ -98,11 +93,11 @@ mod tests {
             .unwrap()
             .insert("execution".into(), Some(model("execution", "low")));
         apply_role_models(&mut definition, &changes).unwrap();
-        assert_eq!(definition.models[0], Some(model("execution", "low")));
+        assert_eq!(definition.executor, Some(model("execution", "low")));
     }
 
     #[test]
-    fn null_execution_override_preserves_the_existing_models() {
+    fn null_execution_override_preserves_the_executor() {
         let model = |name: &str| ModelConfig {
             provider: "codex".into(),
             model: name.into(),
@@ -115,33 +110,20 @@ mod tests {
             category: None,
             lenses: None,
             criteria: vec!["Proof".into()],
-            models: [
-                Some(model("worker")),
-                Some(model("review")),
-                Some(model("validation")),
-                Some(model("remediation")),
-            ],
+            executor: Some(model("worker")),
             attempt_limit: Some(3),
             timeout_ms: None,
             stage_timeout_ms: None,
             check_runs: 1,
         };
-        let original = definition.models.clone();
         let changes = ModelOverrides(Some(std::collections::BTreeMap::from([(
             "execution".into(),
             Some(model("strong-worker")),
         )])));
         apply_role_models(&mut definition, &changes).unwrap();
-        assert_eq!(
-            definition.models[0].as_ref().unwrap().model,
-            "strong-worker"
-        );
-        assert_eq!(definition.models[1..], original[1..]);
+        assert_eq!(definition.executor.as_ref().unwrap().model, "strong-worker");
         apply_role_models(&mut definition, &ModelOverrides(None)).unwrap();
-        assert_eq!(
-            definition.models[0].as_ref().unwrap().model,
-            "strong-worker"
-        );
+        assert_eq!(definition.executor.as_ref().unwrap().model, "strong-worker");
     }
 
     #[test]
@@ -158,7 +140,7 @@ mod tests {
             category: None,
             lenses: None,
             criteria: vec!["Proof".into()],
-            models: std::array::from_fn(|_| None),
+            executor: None,
             attempt_limit: Some(3),
             timeout_ms: None,
             stage_timeout_ms: None,
@@ -172,6 +154,6 @@ mod tests {
             let error = apply_role_models(&mut definition, &changes).unwrap_err();
             assert!(error.to_string().contains("project default"), "{error}");
         }
-        assert!(definition.models.iter().all(Option::is_none));
+        assert!(definition.executor.is_none());
     }
 }

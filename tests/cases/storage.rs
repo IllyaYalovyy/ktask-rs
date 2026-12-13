@@ -27,12 +27,10 @@ pub(super) fn task(db: &Connection, project: i64, key: &str) -> rusqlite::Result
         "INSERT INTO acceptance_criteria VALUES (?1, 1, 1, 'Goal is met')",
         [id],
     )?;
-    for role in ["execution", "review", "validation", "remediation"] {
-        tx.execute(
-            "INSERT INTO revision_models VALUES (?1, 1, ?2, 'codex', 'test-model', 'medium')",
-            params![id, role],
-        )?;
-    }
+    tx.execute(
+        "INSERT INTO revision_models VALUES (?1, 1, 'execution', 'codex', 'test-model', 'medium')",
+        [id],
+    )?;
     tx.commit()?;
     Ok(id)
 }
@@ -147,7 +145,7 @@ fn stop_resets_a_failed_attempt_and_terminal_lifecycle_wins() -> Result {
                 category: None,
                 lenses: None,
                 criteria: vec!["Done".into()],
-                models: [None, None, None, None],
+                executor: None,
                 attempt_limit: None,
                 timeout_ms: None,
                 stage_timeout_ms: None,
@@ -209,6 +207,11 @@ fn stopped_successor_starts_fresh_and_rechecks_handed_off_delivery() -> Result {
         task: id,
         revision: 1,
         token: "new".into(),
+        models: std::array::from_fn(|role| ktask_rs_mk3::application::ModelConfig {
+            provider: "codex".into(),
+            model: ktask_rs_mk3::application::ROLES[role].into(),
+            effort: None,
+        }),
         definition: Definition {
             title: "Task title".into(),
             goal: "Changed goal".into(),
@@ -216,7 +219,7 @@ fn stopped_successor_starts_fresh_and_rechecks_handed_off_delivery() -> Result {
             category: None,
             lenses: None,
             criteria: vec!["Done".into()],
-            models: [None, None, None, None],
+            executor: None,
             attempt_limit: None,
             timeout_ms: None,
             stage_timeout_ms: None,
@@ -505,12 +508,12 @@ fn rejected_and_retired_revisions_do_not_replace_ready_and_drafts_are_separate()
     assert!(store.start_attempt(command(later, 1)).is_err());
     assert!(store.start_attempt(command(id, 99)).is_err());
     store.connection().execute(
-        "DELETE FROM revision_models WHERE task_id = ?1 AND revision = 1 AND role = 'review'",
+        "DELETE FROM revision_models WHERE task_id = ?1 AND revision = 1 AND role = 'execution'",
         [id],
     )?;
     assert!(store.start_attempt(command(id, 1)).is_err());
     store.connection().execute(
-        "INSERT INTO revision_models VALUES (?1, 1, 'review', 'test', 'reviewer', NULL)",
+        "INSERT INTO revision_models VALUES (?1, 1, 'execution', 'codex', 'test-model', NULL)",
         [id],
     )?;
     store.start_attempt(command(id, 1))?;

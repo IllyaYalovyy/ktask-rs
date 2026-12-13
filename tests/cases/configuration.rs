@@ -13,7 +13,7 @@ const BIN: &str = env!("CARGO_BIN_EXE_ktask-dev");
 
 #[test]
 fn any_model_name_saves_and_only_structure_is_rejected_atomically() -> Result {
-    use ktask_rs_mk3::application::{Definition, Kind, ROLES, VersionedTask};
+    use ktask_rs_mk3::application::{Definition, Kind, VersionedTask};
     let scratch = support::sandbox()?;
     let root = scratch.path();
     let mut service = service(root)?;
@@ -88,50 +88,47 @@ fn any_model_name_saves_and_only_structure_is_rejected_atomically() -> Result {
         category: Some("code".into()),
         lenses: None,
         criteria: vec!["No partial writes".into()],
-        models: std::array::from_fn(|_| None),
+        executor: None,
         attempt_limit: Some(2),
         timeout_ms: None,
         stage_timeout_ms: None,
         check_runs: 1,
     };
     let id = service.create(&[definition.clone()], None, true)?[0];
-    for (index, role) in ROLES.iter().enumerate() {
-        definition.models[index] = Some(model("codex", "typo-model", Some("hight")));
-        let before = service.task(id)?.unwrap();
-        let target = VersionedTask {
-            id,
-            version: before.version,
-        };
-        let error = service
-            .revise(target, &definition, true)
-            .unwrap_err()
-            .to_string();
-        assert!(
-            error.contains(role) && error.contains("accepted values"),
-            "{error}"
-        );
-        let error = service
-            .create(
-                &[before.definition().definition.clone(), definition.clone()],
-                None,
-                true,
-            )
-            .unwrap_err()
-            .to_string();
-        assert!(error.contains(role), "{error}");
-        let after = service.task(id)?.unwrap();
-        assert_eq!(after.version, before.version);
-        assert_eq!(after.revisions.len(), before.revisions.len());
-        assert_eq!(service.snapshot()?.queue.len(), 1);
-        // The same unknown name with a valid effort is accepted as written.
-        definition.models[index] = Some(model("codex", "typo-model", Some("high")));
-        service.revise(target, &definition, true)?;
-        assert_eq!(
-            service.task(id)?.unwrap().definition().definition.models[index],
-            definition.models[index]
-        );
-        definition.models[index] = None;
-    }
+    definition.executor = Some(model("codex", "typo-model", Some("hight")));
+    let before = service.task(id)?.unwrap();
+    let target = VersionedTask {
+        id,
+        version: before.version,
+    };
+    let error = service
+        .revise(target, &definition, true)
+        .unwrap_err()
+        .to_string();
+    assert!(
+        error.contains("execution") && error.contains("accepted values"),
+        "{error}"
+    );
+    let error = service
+        .create(
+            &[before.definition().definition.clone(), definition.clone()],
+            None,
+            true,
+        )
+        .unwrap_err()
+        .to_string();
+    assert!(error.contains("execution"), "{error}");
+    let after = service.task(id)?.unwrap();
+    assert_eq!(after.version, before.version);
+    assert_eq!(after.revisions.len(), before.revisions.len());
+    assert_eq!(service.snapshot()?.queue.len(), 1);
+    // The same unknown name with a valid effort is accepted as written.
+    definition.executor = Some(model("codex", "typo-model", Some("high")));
+    service.revise(target, &definition, true)?;
+    assert_eq!(
+        service.task(id)?.unwrap().definition().definition.executor,
+        definition.executor
+    );
     Ok(())
 }
 
@@ -454,7 +451,7 @@ fn configuration_stale_writes_pinned_revisions_and_scope() -> Result {
         kind: ktask_rs_mk3::application::Kind::Ai,
         category: Some("code".into()),
         lenses: Some(Vec::new()),
-        models: a.defaults()?,
+        executor: a.default_executor()?,
         attempt_limit: Some(3),
         timeout_ms: Some(1000),
         stage_timeout_ms: None,
@@ -847,7 +844,7 @@ fn apply_to_own_project(mut own: Service, config: &Path, models: &Defaults) -> R
         kind: ktask_rs_mk3::application::Kind::Ai,
         category: Some("code".into()),
         lenses: Some(Vec::new()),
-        models: own.defaults()?,
+        executor: own.default_executor()?,
         attempt_limit: Some(3),
         timeout_ms: Some(1000),
         stage_timeout_ms: None,
@@ -1144,7 +1141,7 @@ fn applying_user_defaults_is_atomic_current_and_refused_during_live_work() -> Re
         kind: ktask_rs_mk3::application::Kind::Ai,
         category: Some("code".into()),
         lenses: None,
-        models: own.defaults()?,
+        executor: own.default_executor()?,
         attempt_limit: None,
         timeout_ms: None,
         stage_timeout_ms: None,
@@ -1193,7 +1190,7 @@ fn stale_user_defaults_never_overwrite_newer_models_from_any_writer() -> Result 
         kind: ktask_rs_mk3::application::Kind::Ai,
         category: Some("code".into()),
         lenses: Some(Vec::new()),
-        models: form.defaults()?,
+        executor: form.default_executor()?,
         attempt_limit: Some(3),
         timeout_ms: Some(1000),
         stage_timeout_ms: None,
@@ -2011,7 +2008,7 @@ fn current_task_brief_shows_the_pinned_executor_and_current_defaults() -> Result
                     kind: ktask_rs_mk3::application::Kind::Ai,
                     category: None,
                     lenses: None,
-                    models: setup.defaults()?,
+                    executor: setup.default_executor()?,
                     attempt_limit: Some(3),
                     timeout_ms: None,
                     stage_timeout_ms: None,

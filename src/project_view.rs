@@ -323,7 +323,7 @@ pub(crate) fn task_form(
     if let Some(name) = current.as_ref().filter(|n| !names.contains(n)) {
         names.push(name.clone());
     }
-    let pinned = stored.and_then(|task| task.definition().definition.models[0].as_ref());
+    let pinned = stored.and_then(|task| task.definition().definition.executor.as_ref());
     let mut settings = forms::execution_fields(
         &pinned
             .map(domain::ModelConfig::identifier)

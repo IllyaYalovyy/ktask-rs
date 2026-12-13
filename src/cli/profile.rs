@@ -115,7 +115,7 @@ fn pinned_reply(service: &mut Service, id: i64) -> Result<Reply> {
         .ok_or_else(|| Failure::missing(format!("Task #{id} does not exist in this project")))?;
     let revision = task.definition();
     let rows = profiles::pinned_rows(
-        &revision.definition.models[..1],
+        std::slice::from_ref(&revision.definition.executor),
         &service.effective_models()?,
     );
     let mut text = format!(
@@ -243,10 +243,7 @@ pub(super) fn profile(service: &mut Service, action: &ProfileAction) -> Result<R
             let usage = service.profile_usage(&saved)?;
             Ok(Reply {
                 data: json!({"action": "saved", "profile": profile_json(&saved, &usage)}),
-                text: format!(
-                    "saved; only tasks defined later use it\n{}",
-                    profile_text(&saved, &usage)
-                ),
+                text: format!("saved\n{}", profile_text(&saved, &usage)),
             })
         }
         ProfileAction::Delete { name, if_version } => {
@@ -264,7 +261,7 @@ pub(super) fn profile(service: &mut Service, action: &ProfileAction) -> Result<R
                 data: json!({"action": "selected", "profile": chosen.as_ref().map(|p| &p.name)}),
                 text: match &chosen {
                     Some(profile) => format!(
-                        "this project uses profile {}; only tasks defined later change\n",
+                        "this project uses profile {}\n",
                         super::output::safe(&profile.name)
                     ),
                     None => "this project uses the user defaults without a profile\n".into(),

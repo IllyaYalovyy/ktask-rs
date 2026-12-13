@@ -33,7 +33,7 @@ fn definition(title: &str) -> Definition {
         kind: Kind::Ai,
         category: None,
         lenses: None,
-        models: std::array::from_fn(|_| None),
+        executor: None,
         attempt_limit: Some(3),
         timeout_ms: Some(600_000),
         stage_timeout_ms: None,

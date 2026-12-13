@@ -356,7 +356,7 @@ pub struct BreakdownTask {
 /// The subtasks of a breakdown: ordinary tasks of the broken-down task's kind and category.
 pub fn breakdown_definitions(
     proposal: &BreakdownProposal,
-    defaults: [Option<ModelConfig>; 4],
+    executor: Option<ModelConfig>,
     parent: &crate::application::Definition,
 ) -> Vec<crate::application::PlannedTask> {
     proposal
@@ -370,7 +370,7 @@ pub fn breakdown_definitions(
                 category: parent.category.clone(),
                 lenses: parent.lenses.clone(),
                 criteria: t.criteria.clone(),
-                models: defaults.clone(),
+                executor: executor.clone(),
                 attempt_limit: Some(3),
                 timeout_ms: None,
                 stage_timeout_ms: None,
@@ -898,7 +898,7 @@ mod tests {
                 category: None,
                 lenses: None,
                 criteria: vec!["C".into()],
-                models: std::array::from_fn(|_| None),
+                executor: None,
                 attempt_limit: None,
                 timeout_ms: None,
                 stage_timeout_ms: None,

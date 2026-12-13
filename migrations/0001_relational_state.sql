@@ -152,8 +152,8 @@ CREATE TABLE pending_controls (
 ) STRICT;
 
 -- This project's own model overrides, the layer above its profile. A missing role inherits the
--- selected profile, then the user defaults. Resolved values are copied into revision_models,
--- never followed through a mutable reference.
+-- selected profile, then the user defaults. Revisions pin the executor. Oversight takes
+-- the project's current defaults at run admission.
 CREATE TABLE project_models (
     project_id INTEGER NOT NULL REFERENCES projects(id),
     role TEXT NOT NULL CHECK (role IN ('planning', 'execution', 'review', 'validation', 'remediation', 'ops')),
@@ -557,7 +557,7 @@ CREATE TABLE knowledge_imports (
 CREATE TABLE revision_models (
     task_id INTEGER NOT NULL,
     revision INTEGER NOT NULL,
-    role TEXT NOT NULL CHECK (role IN ('execution', 'review', 'validation', 'remediation')),
+    role TEXT NOT NULL CHECK (role = 'execution'),
     provider TEXT NOT NULL CHECK (length(trim(provider)) > 0),
     model TEXT NOT NULL CHECK (length(trim(model)) > 0),
     effort TEXT CHECK (length(trim(effort)) > 0),

@@ -15,7 +15,7 @@ use crate::{
     backend::{Backend, EvidenceAt},
     dialog::{Dialog, DialogKind, Field, InspectBody},
     forms, lens_ui,
-    presentation::{self as model, ROLES, Status, Task},
+    presentation::{self as model, Status, Task},
     project_view::{
         self, APPROVAL, EvidencePageAt, FormChoices, before_id, control_notice, versioned,
     },
@@ -930,23 +930,17 @@ impl StoredWorkspace {
             .get(&task.id)
             .ok_or("Task no longer available")?;
         let revision = models_revision(stored);
-        let mut fields = Vec::new();
-        // Only the executor is a task's own choice; the other roles use the project defaults.
-        for (role, model) in ROLES.iter().zip(&revision.definition.models).take(1) {
-            fields.push(Field::text(
-                &format!("{role} provider/model"),
-                &model
-                    .as_ref()
-                    .map_or(String::new(), ModelConfig::identifier),
-            ));
-            fields.push(Field::text(
-                &format!("{role} effort (blank = none)"),
-                model
-                    .as_ref()
-                    .and_then(|m| m.effort.as_deref())
-                    .unwrap_or(""),
-            ));
-        }
+        let model = revision.definition.executor.as_ref();
+        let mut fields = vec![
+            Field::text(
+                "Execution provider/model",
+                &model.map_or(String::new(), ModelConfig::identifier),
+            ),
+            Field::text(
+                "Execution effort (blank = none)",
+                model.and_then(|m| m.effort.as_deref()).unwrap_or(""),
+            ),
+        ];
         fields.extend(forms::limit_fields(
             &task.draft().unwrap_or_else(|| task.definition()).settings,
         ));
@@ -961,16 +955,13 @@ impl StoredWorkspace {
                 &revision.definition.check_runs.to_string(),
             ));
         }
-        let defaults = self
-            .service
-            .defaults()
-            .unwrap_or(std::array::from_fn(|_| None));
+        let default = self.service.default_executor().unwrap_or(None);
         let mut dialog = Dialog::new(
             DialogKind::Models(task.id),
             "Task models and limits",
             &format!(
                 "Use provider/model: codex/…, claude/sonnet, opencode/vendor/model; blank means unconfigured.\nReview, validation and remediation always use the project defaults.\nApply current project defaults replaces the executor setting on Save. Effective default:\n{}\nSave approves a new revision.",
-                defaults_preview(&defaults)
+                model::role_setting("Execution", default.as_ref())
             ),
             fields,
         );
@@ -995,14 +986,14 @@ impl StoredWorkspace {
             .map_err(|e| e.to_string())?
             .planner_approval
             == domain::preferences::PlannerApproval::Automatic;
-        let defaults = self.service.defaults().map_err(|e| e.to_string())?;
+        let default = self.service.default_executor().map_err(|e| e.to_string())?;
         let parent = &self
             .stored
             .get(&(target.id as usize))
             .ok_or("Task no longer available")?
             .definition()
             .definition;
-        let definitions = crate::runner::agent::breakdown_definitions(proposal, defaults, parent);
+        let definitions = crate::runner::agent::breakdown_definitions(proposal, default, parent);
         let ids = self
             .service
             .apply_breakdown(target, &definitions, &proposal.reason, ready)
@@ -1094,7 +1085,7 @@ impl StoredWorkspace {
                 category: None,
                 lenses: None,
                 criteria: Vec::new(),
-                models: self.service.defaults().map_err(|e| e.to_string())?,
+                executor: self.service.default_executor().map_err(|e| e.to_string())?,
                 attempt_limit: Some(3),
                 timeout_ms: None,
                 stage_timeout_ms: None,
@@ -1118,18 +1109,18 @@ impl StoredWorkspace {
         let ready = dialog.get(APPROVAL) == "Ready";
         let model = dialog.get(forms::MODEL);
         let effort = dialog.get(forms::EFFORT);
-        let execution = definition.models[0].take();
+        let execution = definition.executor.take();
         let (default, pinned) = match id {
             None => (execution, None),
             Some(_) if model.is_empty() => {
-                let [default, ..] = self.service.defaults().map_err(|e| e.to_string())?;
+                let default = self.service.default_executor().map_err(|e| e.to_string())?;
                 (default, execution)
             }
             Some(_) => (None, execution),
         };
-        definition.models[0] = forms::set_task_execution_model(default, pinned, model, effort)
+        definition.executor = forms::set_task_execution_model(default, pinned, model, effort)
             .map_err(|error| format!("Task settings · {error}"))?;
-        if let Some(model) = &definition.models[0] {
+        if let Some(model) = &definition.executor {
             self.service
                 .validate_model("execution", model)
                 .map_err(|error| format!("Task settings · {error}"))?;
@@ -1168,12 +1159,10 @@ impl StoredWorkspace {
         let mut definition = models_revision(task).definition.clone();
         let apply_defaults = dialog.get(PROJECT_DEFAULTS) == APPLY_DEFAULTS;
         if !apply_defaults {
-            for (role, model) in ROLES.iter().zip(definition.models.iter_mut()).take(1) {
-                *model = ModelConfig::from_fields(
-                    dialog.get(&format!("{role} provider/model")),
-                    dialog.get(&format!("{role} effort (blank = none)")),
-                )?;
-            }
+            definition.executor = ModelConfig::from_fields(
+                dialog.get("Execution provider/model"),
+                dialog.get("Execution effort (blank = none)"),
+            )?;
         }
         definition.attempt_limit = limit(dialog.get(forms::ATTEMPT_LIMIT))?;
         definition.timeout_ms = domain::limits::parse(dialog.get(forms::TASK_TIME))?;
@@ -1186,11 +1175,14 @@ impl StoredWorkspace {
                 .map_err(|_| "Check runs must be positive")?;
         }
         if apply_defaults {
-            let defaults = self.service.defaults().map_err(|e| e.to_string())?;
-            if !dialog.body.contains(&defaults_preview(&defaults)) {
+            let default = self.service.default_executor().map_err(|e| e.to_string())?;
+            if !dialog
+                .body
+                .contains(&model::role_setting("Execution", default.as_ref()))
+            {
                 return Err("Project defaults changed; reopen Models to preview them again".into());
             }
-            definition.models[0].clone_from(&defaults[0]);
+            definition.executor = default;
         }
         self.service
             .revise(target, &definition, true)
@@ -2079,17 +2071,6 @@ fn breakdown_review(
     );
     dialog.expected = Some(target);
     dialog
-}
-
-/// The executor default a task can take; the other roles are never a task's setting.
-fn defaults_preview(defaults: &[Option<ModelConfig>; 4]) -> String {
-    ROLES
-        .iter()
-        .zip(defaults.iter())
-        .take(1)
-        .map(|(role, value)| model::role_setting(role, value.as_ref()))
-        .collect::<Vec<_>>()
-        .join("\n")
 }
 
 fn limit(text: &str) -> Result<Option<i64>, String> {

@@ -462,12 +462,10 @@ fn automatic_housekeeping_drains_large_closed_history_and_empty_directories() ->
         category: None,
         lenses: None,
         criteria: vec!["Done".into()],
-        models: std::array::from_fn(|_| {
-            Some(ModelConfig {
-                provider: "claude".into(),
-                model: "sonnet".into(),
-                effort: None,
-            })
+        executor: Some(ModelConfig {
+            provider: "claude".into(),
+            model: "sonnet".into(),
+            effort: None,
         }),
         attempt_limit: Some(1),
         timeout_ms: None,
@@ -599,12 +597,10 @@ fn paused_and_waiting_attempts_keep_output_while_closed_history_is_cleaned() -> 
             category: None,
             lenses: None,
             criteria: vec!["Done".into()],
-            models: std::array::from_fn(|_| {
-                Some(ModelConfig {
-                    provider: "claude".into(),
-                    model: "sonnet".into(),
-                    effort: None,
-                })
+            executor: Some(ModelConfig {
+                provider: "claude".into(),
+                model: "sonnet".into(),
+                effort: None,
             }),
             attempt_limit: Some(2),
             timeout_ms: None,
@@ -962,12 +958,10 @@ fn closed_service() -> Result<(crate::scratch::Scratch, Service, i64)> {
     std::fs::create_dir(&project)?;
     let state = sandbox.path().join("state");
     let mut service = Service::open(crate::storage::Database::open_in(&state)?, &project, None)?;
-    let models = std::array::from_fn(|_| {
-        Some(ModelConfig {
-            provider: "claude".into(),
-            model: "sonnet".into(),
-            effort: None,
-        })
+    let executor = Some(ModelConfig {
+        provider: "claude".into(),
+        model: "sonnet".into(),
+        effort: None,
     });
     let task = service.create(
         &[Definition {
@@ -977,7 +971,7 @@ fn closed_service() -> Result<(crate::scratch::Scratch, Service, i64)> {
             category: None,
             lenses: None,
             criteria: vec!["Done".into()],
-            models,
+            executor,
             attempt_limit: Some(1),
             timeout_ms: None,
             stage_timeout_ms: None,
@@ -1024,12 +1018,10 @@ fn sweep_fixture() -> Result<SweepFixture> {
         },
         "Resolved",
     )?;
-    let models = std::array::from_fn(|_| {
-        Some(ModelConfig {
-            provider: "claude".into(),
-            model: "sonnet".into(),
-            effort: None,
-        })
+    let executor = Some(ModelConfig {
+        provider: "claude".into(),
+        model: "sonnet".into(),
+        effort: None,
     });
     let later_task = service.create(
         &[Definition {
@@ -1039,7 +1031,7 @@ fn sweep_fixture() -> Result<SweepFixture> {
             category: None,
             lenses: None,
             criteria: vec!["Done".into()],
-            models,
+            executor,
             attempt_limit: Some(1),
             timeout_ms: None,
             stage_timeout_ms: None,
@@ -1385,12 +1377,10 @@ fn sweep_receipt_requests_wrap_for_earlier_newly_closed_attempt() -> Result<()> 
         },
         "Resolved",
     )?;
-    let models = std::array::from_fn(|_| {
-        Some(ModelConfig {
-            provider: "claude".into(),
-            model: "sonnet".into(),
-            effort: None,
-        })
+    let executor = Some(ModelConfig {
+        provider: "claude".into(),
+        model: "sonnet".into(),
+        effort: None,
     });
     let later_task = service.create(
         &[Definition {
@@ -1400,7 +1390,7 @@ fn sweep_receipt_requests_wrap_for_earlier_newly_closed_attempt() -> Result<()> 
             category: None,
             lenses: None,
             criteria: vec!["Done".into()],
-            models,
+            executor,
             attempt_limit: Some(1),
             timeout_ms: None,
             stage_timeout_ms: None,
@@ -1658,12 +1648,10 @@ fn directory_phase_rechecks_protection_acquired_after_file_phase() -> Result<()>
     std::fs::create_dir(&project)?;
     let state = sandbox.path().join("state");
     let mut service = Service::open(crate::storage::Database::open_in(&state)?, &project, None)?;
-    let models = std::array::from_fn(|_| {
-        Some(ModelConfig {
-            provider: "claude".into(),
-            model: "sonnet".into(),
-            effort: None,
-        })
+    let executor = Some(ModelConfig {
+        provider: "claude".into(),
+        model: "sonnet".into(),
+        effort: None,
     });
     let task = service.create(
         &[Definition {
@@ -1673,7 +1661,7 @@ fn directory_phase_rechecks_protection_acquired_after_file_phase() -> Result<()>
             category: None,
             lenses: None,
             criteria: vec!["Done".into()],
-            models,
+            executor,
             attempt_limit: Some(1),
             timeout_ms: None,
             stage_timeout_ms: None,

@@ -620,7 +620,7 @@ mod tests {
                 category: None,
                 lenses: None,
                 criteria: vec!["Cancel a worker and verify its scratch disappears".into()],
-                models: Default::default(),
+                executor: None,
                 attempt_limit: None,
                 timeout_ms: None,
                 stage_timeout_ms: None,

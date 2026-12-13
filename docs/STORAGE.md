@@ -70,11 +70,10 @@ initial planner approval applies until the project saves its own preferences fil
 Role models are resolved, not copied. For each of the six roles the first layer that sets it
 wins: the project's own `project_models` row (override), the profile the project selected
 (`projects.profile_id`, from `model_profiles`/`model_profile_roles`), then `default_models`.
-Clearing an override deletes its row, so the role inherits again. A new task or revision
-copies the resolved values into `revision_models` and keeps them; a task's own override is
-whatever its revision sets explicitly. Editing a profile, selecting another or changing the
-defaults therefore affects only tasks defined afterwards. A pending task changes only when the
-owner applies the current defaults, which writes a new revision. A profile selected by a
+Clearing an override deletes its row, so the role inherits again. A new task pins the resolved
+executor in `revision_models`; the owner can explicitly set it or apply the current default in
+a new revision. Review, validation and remediation use the current defaults when an attempt
+starts or resumes. A profile selected by a
 project or by `user_defaults.default_profile_id` cannot be deleted and cannot drop a role.
 
 Work categories follow the same pinning rule. A category name resolves through the project's
@@ -104,7 +103,7 @@ counter: the attempt's `attempt_progress.repair_round` is the one shared budget.
 
 Planner/remediator work uses ordinary tasks, not proposal tables. Approval is a human or AI
 decision on the revision. Mark done, Cancel and Supersede close the task without rewriting its
-attempts; Copy to queue creates a new task linked by `derived_from`. Changing role models creates a new revision with the new role settings.
+attempts; Copy to queue creates a new task linked by `derived_from`. Changing the task's executor creates a new revision.
 An active execution worker may use the supervisor's absolute executable and its attempt token
 to file a follow-up draft at the end of the queue, preserving the order of existing work.
 The CLI sends the request through a guardian-owned endpoint in the worker's TMPDIR; only the
@@ -2178,13 +2177,14 @@ The ordered review lenses one exact revision pinned, with the instructions each 
 
 ### revision_models
 
-Effective model/effort per role for one exact revision. AI approval/start requires all four roles. No implicit live inheritance from project defaults.
+The executor and effort for one exact revision. A revision may omit it. AI execution requires
+the executor and current review, validation and remediation defaults.
 
 | Column | Type | Nullable | Definition |
 | --- | --- | --- | --- |
 | `task_id` | INTEGER | no | Owning task. |
 | `revision` | INTEGER | no | Exact task revision number. |
-| `role` | TEXT | no | execution, review, validation, remediation. |
+| `role` | TEXT | no | execution. |
 | `provider` | TEXT | no | Provider/adapter identifier; never a credential. |
 | `model` | TEXT | no | Explicit model identifier. |
 | `effort` | TEXT | yes | Provider-supported effort; NULL means no effort setting, not an invented sentinel. |
@@ -2474,8 +2474,8 @@ ORDER BY closed_at_ms DESC, id DESC LIMIT :limit;
 ### Create ordinary planned work and approve it
 
 Capture the first returned ID as :task_id. Choose :order_key through keys_before in the same
-immediate transaction; do not invent strings or renumber the queue. Insert every required model
-role before approval (execution, review, validation, remediation for AI tasks). Trusted planners
+immediate transaction; do not invent strings or renumber the queue. Insert the executor if
+configured. Trusted planners
 can perform creation and approval in one command. Import repeats creation under one transaction.
 
 ```sql
@@ -2487,14 +2487,14 @@ INSERT INTO task_revisions(task_id, revision, lifecycle, kind, title, goal, crea
 VALUES (:task_id, 1, 'draft', :kind, :title, :goal, :actor_kind, :actor, :attempt_limit, :attempt_timeout_ms, :now_ms);
 INSERT INTO acceptance_criteria VALUES (:task_id, 1, 1, :criterion);
 INSERT INTO revision_models(task_id, revision, role, provider, model, effort)
-SELECT :task_id, 1, role, provider, model, effort FROM project_models
-WHERE project_id = :project_id AND role <> 'planning';
+SELECT :task_id, 1, 'execution', :executor_provider, :executor_model, :executor_effort
+WHERE :executor_provider IS NOT NULL;
 INSERT INTO events(project_id, task_id, occurred_at_ms, kind, level, message)
 VALUES (:project_id, :task_id, :now_ms, 'task.created', 'info', :message);
 COMMIT;
 ```
 
-Approval validates criteria, model support, required role coverage, latest revision, and expected
+Approval validates criteria, executor settings, latest revision, and expected
 task version under the write lock. Require one row from each UPDATE. An AI approver is recorded
 explicitly; approving a definition is not reporting a successful execution.
 
@@ -2515,15 +2515,15 @@ COMMIT;
 
 ### Model settings and attempt history
 
-Never edit a revision already used by an attempt. A model change copies the definition, criteria,
-and role settings into revision N+1, changes the role settings there, records its
+Never edit a revision already used by an attempt. An executor change copies the definition and
+criteria into revision N+1, records the new executor and its
 approval, and starts another attempt. The displayed failure remains until execution resumes
 or an explicit terminal resolution is chosen; tasks.lifecycle does not duplicate that failure. Do not overwrite attempt N or its configuration.
 
 ```sql
 -- name: revision-models
-SELECT role, provider, model, effort FROM revision_models
-WHERE task_id = :task_id AND revision = :revision ORDER BY role;
+SELECT provider, model, effort FROM revision_models
+WHERE task_id = :task_id AND revision = :revision AND role = 'execution';
 ```
 
 ```sql
@@ -2543,8 +2543,9 @@ WHERE attempt_id = :attempt_id ORDER BY ordinal;
 
 ### Starting execution and resolving failures
 
+The application resolves and validates the models before starting an attempt.
 Database::start_attempt records the start under an immediate transaction, checking current task,
-version, readiness, role coverage, criteria, and attempt budget. It creates the attempt and event
+version, readiness, executor presence, criteria, and attempt budget. It creates the attempt and event
 and increments the task row version; it does not copy execution state into tasks. wait_attempt
 and resume_attempt record timed waits/resumption on the same attempt. These are storage commands,
 not a worker runner or permission to bypass future workspace safety checks.

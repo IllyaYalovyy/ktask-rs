@@ -241,6 +241,11 @@ mod tests {
             task: 4,
             revision: 1,
             token: "t".into(),
+            models: std::array::from_fn(|role| crate::application::ModelConfig {
+                provider: "codex".into(),
+                model: crate::application::ROLES[role].into(),
+                effort: None,
+            }),
             definition: Definition {
                 title: "T".into(),
                 goal: "G".into(),
@@ -248,7 +253,7 @@ mod tests {
                 category: None,
                 lenses: None,
                 criteria: vec!["C".into()],
-                models: [None, None, None, None],
+                executor: None,
                 attempt_limit: None,
                 timeout_ms: None,
                 stage_timeout_ms: None,

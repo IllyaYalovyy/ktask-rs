@@ -135,6 +135,42 @@ impl Database {
 
     /// CLI inspection must not create an empty application database or state directory.
     pub fn open_existing(paths: &Paths) -> Result<Option<Self>> {
+        Self::existing_connection(paths, OpenFlags::SQLITE_OPEN_READ_WRITE)?
+            .map(|db| Self::configure(db.connection, db.state_dir, None))
+            .transpose()
+    }
+
+    /// Inspect one snapshot of existing storage without initializing or upgrading it.
+    pub(crate) fn inspect_existing<T>(
+        paths: &Paths,
+        inspect: impl FnOnce(&Connection) -> Result<T>,
+    ) -> Result<Option<T>> {
+        let Some(mut db) = Self::existing_connection(paths, OpenFlags::SQLITE_OPEN_READ_ONLY)?
+        else {
+            return Ok(None);
+        };
+        db.connection.busy_timeout(busy_timeout())?;
+        db.connection.pragma_update(None, "trusted_schema", false)?;
+        let tx = db.connection.transaction()?;
+        let identity: i64 = tx.pragma_query_value(None, "application_id", |row| row.get(0))?;
+        if identity == 0
+            && tx.query_row(
+                "SELECT count(*) = 0 FROM sqlite_schema WHERE name NOT GLOB 'sqlite_*'",
+                [],
+                |row| row.get::<_, bool>(0),
+            )?
+        {
+            return Ok(None);
+        }
+        if identity != migrations::APPLICATION_ID {
+            return Err(Error::Incompatible("file is not a ktask database".into()));
+        }
+        let result = inspect(&tx)?;
+        tx.commit()?;
+        Ok(Some(result))
+    }
+
+    fn existing_connection(paths: &Paths, flags: OpenFlags) -> Result<Option<Self>> {
         let state_dir = match Self::open_directory(&paths.state) {
             Ok(directory) => directory,
             Err(Error::Io(error)) if error.kind() == std::io::ErrorKind::NotFound => {
@@ -149,8 +185,11 @@ impl Database {
             }
             Err(error) => return Err(error),
         };
-        let connection = Self::open_connection(&state_dir, database_identity)?;
-        Self::configure(connection, state_dir, None).map(Some)
+        let connection = Self::open_connection(&state_dir, database_identity, flags)?;
+        Ok(Some(Self {
+            connection,
+            state_dir,
+        }))
     }
     /// One database per explicit instance state root; projects are rows, not directories.
     pub fn open(paths: &Paths) -> Result<Self> {
@@ -173,7 +212,11 @@ impl Database {
         fs::create_dir_all(state_root)?;
         let state_dir = Self::open_directory(state_root)?;
         let database_identity = Self::database_identity(&state_dir, true)?;
-        let connection = Self::open_connection(&state_dir, database_identity)?;
+        let connection = Self::open_connection(
+            &state_dir,
+            database_identity,
+            OpenFlags::SQLITE_OPEN_READ_WRITE,
+        )?;
         Self::configure(connection, state_dir, progress)
     }
 
@@ -215,13 +258,17 @@ impl Database {
         Ok((metadata.dev(), metadata.ino()))
     }
 
-    fn open_connection(directory: &fs::File, expected: (u64, u64)) -> Result<Connection> {
+    fn open_connection(
+        directory: &fs::File,
+        expected: (u64, u64),
+        flags: OpenFlags,
+    ) -> Result<Connection> {
         let path = format!(
             "/proc/{}/fd/{}/ktask.sqlite3",
             std::process::id(),
             directory.as_raw_fd()
         );
-        let connection = Connection::open_with_flags(&path, OpenFlags::SQLITE_OPEN_READ_WRITE)?;
+        let connection = Connection::open_with_flags(&path, flags)?;
         let actual = fs::metadata(
             connection
                 .path()
