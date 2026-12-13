@@ -269,6 +269,9 @@ reviewed and judged before it completes. With any judgment the remediator may li
 problems it verified; each is filed once as a draft at the end of the queue. The remediator gets
 three decided turns per task since the last Run or Retry (a question does not count); then the
 task stops with "Remediation did not finish the task" and you decide.
+History shows `!` beside a task's status when the remediator took over. The marker appears only
+in History and requires a decision from a completed writable remediator turn in any attempt of
+the task. A read-only diagnosis alone leaves the task unmarked.
 Forms support paste, cursor editing, `Ctrl-A` to clear, `Ctrl-S` to apply, and `Esc` to cancel.
 In task forms, `Ctrl-T` switches between task text and Task settings. In Goal and Acceptance
 criteria, the arrow keys move the cursor, `PgUp`/`PgDn` or the mouse wheel page through the text,
@@ -996,6 +999,8 @@ cargo run --locked -- approve 1 --if-version 1
 
 - Read: `list`, `show ID`, `current`, `events`, `stats [--all]`, `report list|show [ID]`. List scopes: queue/history/all;
   filtering never sorts execution order. `current` returns null on an empty registered queue.
+  `ktask list`, `ktask show ID` and `ktask current` include the Boolean `remediated` on each task
+  they return in JSON. Text output from `ktask show ID` prints `Remediated: yes` or `Remediated: no`.
 - Storage: `storage` previews logical output and artifact bytes; `storage --apply` removes
   eligible content. `retention DAYS [--if-version N]` sets the age policy (default 30 days;
   0 allows immediate cleanup of closed work). Both commands support `--json`.
