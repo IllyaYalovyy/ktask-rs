@@ -1,9 +1,10 @@
 use crate::support::{self, Result, Terminal};
 use rusqlite::Connection;
-use std::{fs, path::Path};
+use std::{fs, os::unix::fs::symlink, path::Path};
 
 const BINARY: &str = env!("CARGO_BIN_EXE_ktask-dev");
 const SCHEMA: &str = include_str!("../../migrations/0001_relational_state.sql");
+const RETIRED: &str = include_str!("../fixtures/retired_agent_tables.sql");
 const WAITING: &str = "Waiting for another ktask process";
 const UPDATING: &str = "Updating database";
 
@@ -137,5 +138,121 @@ fn a_current_database_opens_while_a_writer_holds_its_transaction() -> Result {
     concurrent.send("q")?;
     concurrent.finish()?;
     writer.rollback()?;
+    Ok(())
+}
+
+#[test]
+fn real_opens_remove_only_retired_investigation_files() -> Result {
+    let old = format!("{SCHEMA}\n{RETIRED}");
+    for (schema, cols, rows, mouse) in [(old.as_str(), 70, 22, false), (SCHEMA, 120, 34, true)] {
+        for tui in [false, true] {
+            let sandbox = support::sandbox()?;
+            let root = sandbox.path();
+            let db = project(root, schema)?;
+            let obsolete = root.join("state/ktask-dev/investigations");
+            fs::create_dir(&obsolete)?;
+            fs::write(obsolete.join("1.log"), "retired report")?;
+            fs::write(obsolete.join("2.lock"), "retired lock")?;
+
+            let kept = [
+                "state/ktask-dev/investigations-neighbor/1.log",
+                "config/ktask-dev/investigations/1.log",
+                "cache/ktask-dev/investigations/1.log",
+                "investigations/1.log",
+            ];
+            for name in kept {
+                let path = root.join(name);
+                fs::create_dir_all(path.parent().unwrap())?;
+                fs::write(path, name)?;
+            }
+            symlink(root.join("investigations"), obsolete.join("external"))?;
+
+            if tui {
+                let mut demo = Terminal::open_at(BINARY, root, cols, rows)?;
+                demo.screen("demo opens without retiring stored files", |s| {
+                    s.starts_with(" demo workspace : ")
+                })?;
+                demo.send("q")?;
+                demo.finish()?;
+                assert_eq!(
+                    fs::read_to_string(obsolete.join("1.log"))?,
+                    "retired report"
+                );
+                assert_eq!(fs::read_to_string(obsolete.join("2.lock"))?, "retired lock");
+                assert_eq!(recorded_schema(&db)?, schema);
+
+                let mut terminal = Terminal::open_real(BINARY, root, cols, rows)?;
+                terminal.screen("real workspace opens with its stored task", current)?;
+                if mouse {
+                    terminal.click_action("q Quit")?;
+                } else {
+                    terminal.send("q")?;
+                }
+                terminal.finish()?;
+            } else {
+                let output = super::cli::process(BINARY, root)
+                    .args(["--json", "current"])
+                    .output()?;
+                let reply = super::cli::json_result(output, 0)?;
+                assert_eq!(reply["data"]["title"], "Stored startup task");
+            }
+
+            assert!(!obsolete.try_exists()?);
+            assert_eq!(recorded_schema(&db)?, SCHEMA);
+            for name in kept {
+                assert_eq!(fs::read_to_string(root.join(name))?, name);
+            }
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn failed_investigation_cleanup_is_visible_and_retried_on_open() -> Result {
+    let sandbox = support::sandbox()?;
+    let root = sandbox.path();
+    let db = project(root, &format!("{SCHEMA}\n{RETIRED}"))?;
+    let obsolete = root.join("state/ktask-dev/investigations");
+    // A regular file at the reserved path makes recursive removal fail regardless of uid.
+    fs::write(&obsolete, "obstruction")?;
+    let warning = "Could not remove the retired investigations folder";
+    let command = || {
+        super::cli::process(BINARY, root)
+            .args(["--json", "current"])
+            .output()
+    };
+    let mut output = command()?;
+    let diagnostic = String::from_utf8(std::mem::take(&mut output.stderr))?;
+    assert!(diagnostic.contains(warning), "{diagnostic}");
+    assert!(diagnostic.contains("Not a directory"), "{diagnostic}");
+    let reply = super::cli::json_result(output, 0)?;
+    assert_eq!(reply["data"]["title"], "Stored startup task");
+    assert_eq!(recorded_schema(&db)?, SCHEMA);
+
+    let missing = super::cli::process(BINARY, root)
+        .args(["--json", "show", "999"])
+        .output()?;
+    let reply = super::cli::json_result(missing, 3)?;
+    assert_eq!(reply["error"]["code"], "not_found");
+    assert!(
+        reply["error"]["message"]
+            .as_str()
+            .unwrap()
+            .contains(warning)
+    );
+
+    let mut terminal = Terminal::open_real(BINARY, root, 70, 22)?;
+    terminal.screen("workspace visibly warns and still opens", |s| {
+        current(s) && s.contains(warning) && s.contains("Not a directory")
+    })?;
+    terminal.send("q")?;
+    terminal.finish()?;
+    assert_eq!(fs::read_to_string(&obsolete)?, "obstruction");
+
+    fs::remove_file(&obsolete)?;
+    fs::create_dir(&obsolete)?;
+    fs::write(obsolete.join("1.log"), "retired report")?;
+    super::cli::json_result(command()?, 0)?;
+    assert!(!obsolete.try_exists()?);
     Ok(())
 }

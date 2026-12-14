@@ -113,9 +113,23 @@ pub fn launch(instance: Instance) -> ExitCode {
         Ok(cli) => cli,
         Err(error) => return report(Failure::usage(error.to_string()), requested_json),
     };
-    match run(instance, &cli) {
-        Ok(()) => ExitCode::SUCCESS,
-        Err(error) => report(error, cli.json),
+    let result = run(instance, &cli);
+    // A JSON error stays one object, so the warning joins the error's message.
+    let warning = storage::take_open_warning();
+    match result {
+        Ok(()) => {
+            if let Some(warning) = warning {
+                note!("{warning}");
+            }
+            ExitCode::SUCCESS
+        }
+        Err(mut error) => {
+            if let Some(warning) = warning {
+                error.message.push('\n');
+                error.message.push_str(&warning);
+            }
+            report(error, cli.json)
+        }
     }
 }
 

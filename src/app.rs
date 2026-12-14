@@ -451,6 +451,15 @@ impl App {
             screen.view = View::Projects;
             screen.message("This folder is not a project · Enter opens one, n adds this folder");
         }
+        if let Some(warning) = crate::storage::take_open_warning() {
+            let notice = if screen.notice.is_empty() {
+                warning
+            } else {
+                format!("{warning}\n{}", screen.notice)
+            };
+            screen.message(notice);
+            screen.wrap_notice = true;
+        }
         hub.finish_startup().map_err(|error| error.to_string())?;
         backend
             .service

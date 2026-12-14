@@ -14,7 +14,10 @@ use std::{
         unix::fs::{MetadataExt, OpenOptionsExt},
     },
     path::Path,
-    sync::atomic::{AtomicU64, Ordering},
+    sync::{
+        Mutex,
+        atomic::{AtomicU64, Ordering},
+    },
     time::{Duration, Instant},
 };
 
@@ -24,6 +27,15 @@ use rusqlite::{
 };
 
 use crate::{instance::Paths, startup::Progress};
+
+/// Why this process could not remove the retired investigations folder, until it is shown.
+static OPEN_WARNING: Mutex<Option<String>> = Mutex::new(None);
+
+/// The warning of a failed removal at open, handed over once: the TUI shows it at startup and
+/// a command prints it when it ends. Background processes never show one.
+pub(crate) fn take_open_warning() -> Option<String> {
+    OPEN_WARNING.lock().unwrap().take()
+}
 
 #[derive(Debug)]
 pub enum Error {
@@ -313,10 +325,26 @@ impl Database {
             }
             Self::prepare_schema(&mut connection, &state_dir, progress)?;
         }
+        Self::discard_retired_investigations(&state_dir);
         Ok(Self {
             connection,
             state_dir,
         })
+    }
+
+    /// Task #459 retired agent reports and fixes; their folder is removed at every open,
+    /// because an earlier build may have dropped the tables and left the files.
+    fn discard_retired_investigations(state_dir: &fs::File) {
+        // Resolved under the opened state directory. A symlink is unlinked, never followed.
+        let path = format!("/proc/self/fd/{}/investigations", state_dir.as_raw_fd());
+        if let Err(error) = fs::remove_dir_all(path)
+            && error.kind() != std::io::ErrorKind::NotFound
+        {
+            // Housekeeping never stops the open: the next open tries again.
+            *OPEN_WARNING.lock().unwrap() = Some(format!(
+                "Could not remove the retired investigations folder ({error}). Will retry on the next open."
+            ));
+        }
     }
 
     /// A single read snapshot answers the usual open without reserving the writer.
