@@ -154,7 +154,14 @@ pub fn brief(task: &Task) -> String {
         ("In scope", &task.in_scope),
         ("Out of scope", &task.out_scope),
         ("Acceptance criteria", &task.criteria),
-        ("Details", &task.details),
+        (
+            if task.source == "lead" {
+                "For the developer"
+            } else {
+                "Details"
+            },
+            &task.details,
+        ),
     ];
     parts
         .iter()

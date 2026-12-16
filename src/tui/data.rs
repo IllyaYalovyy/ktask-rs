@@ -1,0 +1,326 @@
+//! What the screens show. It is read again only when a database, a log or the clock changed.
+use super::{App, Screen};
+use crate::{
+    cli,
+    db::{Db, Message, StepRow, Task, Topic, now},
+    engine,
+    files::{Editable, Project},
+    stats::{self, Group},
+    workflow::Workflow,
+};
+use anyhow::{Context, Result};
+use std::path::PathBuf;
+
+/// One project as the list of projects shows it. Its connection stays open.
+pub struct Card {
+    pub project: Project,
+    pub db: Db,
+    version: i64,
+    pub running: bool,
+    pub current: Option<Task>,
+    pub situation: String,
+    pub queued: usize,
+    pub incoming: usize,
+    pub incoming_is_empty: bool,
+    pub history: usize,
+    pub attention: usize,
+    pub unread: i64,
+    pub groups: Vec<Group>,
+    grouped_by: usize,
+}
+
+#[derive(Default)]
+pub struct Data {
+    pub tasks: Vec<Task>,
+    pub steps: Vec<StepRow>,
+    pub shown: Option<Task>,
+    pub workflow: Option<Workflow>,
+    pub topics: Vec<Topic>,
+    pub messages: Vec<Message>,
+    pub files: Vec<Editable>,
+    pub file_text: String,
+    /// Messages about the shown task: all and unread.
+    pub talk: (i64, i64),
+}
+
+/// A log or a prompt over the whole screen.
+pub struct Viewer {
+    pub title: String,
+    pub path: PathBuf,
+    pub text: String,
+    size: u64,
+    pub top: usize,
+    pub follow: bool,
+}
+
+impl Viewer {
+    fn read(&mut self) -> Result<bool> {
+        const SHOWN: usize = 2 * 1024 * 1024;
+        let size = std::fs::metadata(&self.path).map_or(0, |m| m.len());
+        if size == self.size {
+            return Ok(false);
+        }
+        self.size = size;
+        let text = String::from_utf8_lossy(&std::fs::read(&self.path)?).into_owned();
+        self.text = crate::text::tail(&text, usize::MAX, SHOWN);
+        Ok(true)
+    }
+}
+
+impl App {
+    pub(super) fn load_projects(&mut self) -> Result<()> {
+        let open = self
+            .open
+            .and_then(|i| self.cards.get(i))
+            .map(|c| c.project.name.clone());
+        self.cards = self
+            .home
+            .projects()?
+            .into_iter()
+            .map(|project| {
+                Ok(Card {
+                    db: Db::open(&project)?,
+                    project,
+                    version: -1,
+                    running: false,
+                    current: None,
+                    situation: String::new(),
+                    queued: 0,
+                    incoming: 0,
+                    incoming_is_empty: true,
+                    history: 0,
+                    attention: 0,
+                    unread: 0,
+                    groups: Vec::new(),
+                    grouped_by: usize::MAX,
+                })
+            })
+            .collect::<Result<_>>()?;
+        self.open = open.and_then(|name| self.cards.iter().position(|c| c.project.name == name));
+        Ok(())
+    }
+
+    /// The project that actions apply to.
+    pub fn card(&self) -> Option<&Card> {
+        let index = match self.screen {
+            Screen::Projects => Some(self.list().selected),
+            _ => self.open,
+        };
+        self.cards.get(index?)
+    }
+
+    pub fn topic(&self) -> Option<&Topic> {
+        self.data.topics.get(self.list().selected)
+    }
+
+    pub(super) fn message(&self) -> Result<&Message> {
+        self.data
+            .messages
+            .get(self.message)
+            .context("Select a message first.")
+    }
+
+    pub(super) fn file(&self) -> Result<String> {
+        let file = self.data.files.get(self.list().selected);
+        Ok(file.context("Select a file first.")?.name.clone())
+    }
+
+    /// The task that the screen is about: the selected one, or the one shown on Current.
+    pub fn task(&self) -> Option<Task> {
+        match self.screen {
+            Screen::Current => self.data.shown.clone(),
+            Screen::Queue | Screen::Incoming | Screen::History => {
+                self.data.tasks.get(self.list().selected).cloned()
+            }
+            _ => None,
+        }
+    }
+
+    pub(super) fn rows(&self) -> usize {
+        match self.screen {
+            Screen::Current => self.data.steps.len(),
+            Screen::Queue | Screen::Incoming | Screen::History => self.data.tasks.len(),
+            Screen::Discussion => self.data.topics.len(),
+            Screen::Prompts => self.data.files.len(),
+            Screen::Projects => self.cards.len(),
+        }
+    }
+
+    /// Reads what changed. Returns whether the screen has to be drawn again.
+    pub(super) fn refresh(&mut self, acted: bool) -> Result<bool> {
+        let mut changed = acted;
+        let compare = self.compare;
+        for (index, card) in self.cards.iter_mut().enumerate() {
+            let version = card.db.data_version()?;
+            let running = engine::running(&card.project);
+            let touched = acted && (self.open == Some(index) || self.screen == Screen::Projects);
+            let regroup = self.screen == Screen::Projects && card.grouped_by != compare;
+            // Elapsed times move on while something runs.
+            changed |= running;
+            if version == card.version && running == card.running && !touched && !regroup {
+                continue;
+            }
+            changed = true;
+            card.version = version;
+            card.running = running;
+            card.load()?;
+            if self.screen == Screen::Projects {
+                card.groups = stats::groups(&card.db, stats::GROUPS[compare])?;
+                card.grouped_by = compare;
+            } else {
+                card.grouped_by = usize::MAX;
+            }
+        }
+        if let Some(viewer) = &mut self.viewer {
+            changed |= viewer.read()?;
+        }
+        if changed {
+            self.load_screen()?;
+        }
+        Ok(changed)
+    }
+
+    fn load_screen(&mut self) -> Result<()> {
+        let filter = self.list().filter.to_lowercase();
+        let found = |text: &str| text.to_lowercase().contains(&filter);
+        let mut data = Data::default();
+        let Some(card) = self.card() else {
+            self.data = data;
+            return Ok(());
+        };
+        let db = &card.db;
+        match self.screen {
+            Screen::Current => {
+                let shown = match self.looked_at {
+                    Some((id, _)) => Some(db.task(id)?),
+                    // Nothing can run: show what stands in the way.
+                    None => card.current.clone().or(db.queue()?.into_iter().next()),
+                };
+                if let Some(task) = &shown {
+                    data.steps = db.steps(task.id)?;
+                    data.workflow = card.project.workflow(&task.workflow).ok();
+                    data.talk = db.conn.query_row(
+                        "SELECT count(m.id), coalesce(sum(m.author <> 'owner' AND NOT m.seen), 0)
+                         FROM messages m JOIN topics t ON t.id = m.topic WHERE t.task = ?1",
+                        [task.id],
+                        |r| Ok((r.get(0)?, r.get(1)?)),
+                    )?;
+                }
+                data.shown = shown;
+            }
+            Screen::Queue | Screen::Incoming | Screen::History => {
+                data.tasks = match self.screen {
+                    Screen::Queue => db.queue()?,
+                    Screen::Incoming => db.incoming()?,
+                    _ => db.history()?,
+                };
+                data.tasks
+                    .retain(|t| found(&format!("#{} {} {}", t.id, t.title, t.goal)));
+            }
+            Screen::Discussion => {
+                data.topics = db.topics()?;
+                if let Some(topic) = data.topics.get(self.list().selected) {
+                    data.messages = db.messages("m.topic = ?1", topic.id)?;
+                    db.conn.execute(
+                        "UPDATE messages SET seen=1 WHERE topic=?1 AND NOT seen",
+                        [topic.id],
+                    )?;
+                }
+            }
+            Screen::Prompts => {
+                data.files = card.project.editables();
+                data.files.retain(|f| found(&f.name));
+                let last = data.files.len().saturating_sub(1);
+                if let Some(file) = data.files.get(self.list().selected.min(last)) {
+                    data.file_text = card.project.read(&file.name)?;
+                }
+            }
+            Screen::Projects => {}
+        }
+        let read = data
+            .topics
+            .get_mut(self.list().selected)
+            .map_or(0, |t| std::mem::take(&mut t.unread));
+        if let Some(card) = self.open.and_then(|i| self.cards.get_mut(i)) {
+            card.unread -= read;
+        }
+        self.data = data;
+        let last = self.rows().saturating_sub(1);
+        let list = self.list_mut();
+        list.selected = list.selected.min(last);
+        self.message = self.message.min(self.data.messages.len().saturating_sub(1));
+        Ok(())
+    }
+
+    /// Opens the log of the selected step, or the exact prompt it was given.
+    pub(super) fn show_step(&mut self, prompt: bool) -> Result<()> {
+        let step = self
+            .data
+            .steps
+            .get(self.list().selected)
+            .context("Nothing has run yet.")?;
+        if step.dir.is_empty() {
+            anyhow::bail!("This step has no log.");
+        }
+        if prompt && step.prompt.is_none() {
+            anyhow::bail!("This step has no prompt: no model was asked.");
+        }
+        let dir = self
+            .card()
+            .context("no project")?
+            .project
+            .artifacts()
+            .join(&step.dir);
+        let (name, title) = if prompt {
+            ("prompt.md", "Prompt")
+        } else {
+            ("log.txt", "Log")
+        };
+        let mut viewer = Viewer {
+            title: format!("{title} · {} {}", step.step, step.model),
+            path: dir.join(name),
+            text: String::new(),
+            size: 0,
+            top: 0,
+            follow: !prompt && step.finished.is_none(),
+        };
+        viewer.read()?;
+        self.viewer = Some(viewer);
+        Ok(())
+    }
+}
+
+impl Card {
+    fn load(&mut self) -> Result<()> {
+        let queue = self.db.queue()?;
+        self.current = self.db.next()?;
+        self.situation = cli::situation(&self.project, &self.db)?;
+        self.queued = queue.len();
+        self.attention = queue
+            .iter()
+            .filter(|t| matches!(t.state.as_str(), "blocked" | "failed"))
+            .count()
+            + usize::from(!self.db.meta("halted")?.is_empty() && !self.running);
+        let count = |query: &str| self.db.conn.query_row(query, [], |r| r.get::<_, i64>(0));
+        self.incoming = count("SELECT count(*) FROM tasks WHERE state='incoming'")? as usize;
+        self.incoming_is_empty = self.incoming == 0;
+        self.history =
+            count("SELECT count(*) FROM tasks WHERE state IN ('done','canceled')")? as usize;
+        self.unread = count("SELECT count(*) FROM messages WHERE author<>'owner' AND NOT seen")?;
+        Ok(())
+    }
+
+    /// How long the active task has been worked on, without the time it stood still.
+    pub fn elapsed(&self) -> Option<i64> {
+        let task = self.current.as_ref().filter(|t| t.state == "active")?;
+        worked(&self.db.steps(task.id).ok()?)
+    }
+}
+
+pub fn worked(steps: &[StepRow]) -> Option<i64> {
+    let total = steps
+        .iter()
+        .map(|s| s.finished.unwrap_or_else(now) - s.started)
+        .sum();
+    (!steps.is_empty()).then_some(total)
+}

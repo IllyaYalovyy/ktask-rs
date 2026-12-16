@@ -133,8 +133,6 @@ pub fn check(file: &str, text: &str) -> Result<()> {
         name,
         0,
     )?;
-    let vars: Vars = all_names().into_iter().map(|n| (n, "x".into())).collect();
-    fill(&edited, &vars)?;
     if default(name).is_ok() && !name.starts_with("part-") {
         let known = tags(&expand(&default, name, 0)?);
         if let Some(tag) = tags(&edited).iter().find(|tag| !known.contains(tag)) {
@@ -144,6 +142,8 @@ pub fn check(file: &str, text: &str) -> Result<()> {
             );
         }
     }
+    let vars: Vars = all_names().into_iter().map(|n| (n, "x".into())).collect();
+    fill(&edited, &vars)?;
     Ok(())
 }
 

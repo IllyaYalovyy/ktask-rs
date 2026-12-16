@@ -1,0 +1,1039 @@
+//! The screens. Keys and mouse lead to the same `Action`, and every change goes through the
+//! functions the command line uses.
+mod data;
+mod view;
+
+use crate::{
+    cli,
+    db::{Db, Task},
+    engine,
+    files::{self, Home, Project},
+    text,
+};
+use anyhow::{Context, Result, bail};
+use crossterm::event::{
+    self, DisableBracketedPaste, DisableMouseCapture, EnableBracketedPaste, EnableMouseCapture,
+    Event, KeyCode, KeyEventKind, KeyModifiers, MouseButton, MouseEventKind,
+};
+use data::{Card, Data, Viewer};
+use ratatui::layout::{Position, Rect};
+use std::time::{Duration, Instant};
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Screen {
+    Current,
+    Queue,
+    Incoming,
+    History,
+    Discussion,
+    Prompts,
+    Projects,
+}
+
+pub const SCREENS: [(char, &str, Screen); 7] = [
+    ('1', "Current", Screen::Current),
+    ('2', "Queue", Screen::Queue),
+    ('3', "Incoming", Screen::Incoming),
+    ('4', "History", Screen::History),
+    ('5', "Discussion", Screen::Discussion),
+    ('6', "Prompts & settings", Screen::Prompts),
+    ('0', "Projects", Screen::Projects),
+];
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Action {
+    Go(Screen),
+    Select(usize),
+    SelectMessage(usize),
+    Open,
+    Back,
+    Run,
+    Pause,
+    Stop,
+    Add,
+    Edit,
+    Promote,
+    Demote,
+    Cancel,
+    Retry,
+    Earlier,
+    Later,
+    StopAfter,
+    Done,
+    Accept,
+    Reject,
+    Discuss,
+    Write,
+    NewTopic,
+    EditMessage,
+    DeleteMessage,
+    MessageToTopic,
+    RenameTopic,
+    DeleteTopic,
+    Log,
+    Sent,
+    Follow,
+    EditFile,
+    EditHere,
+    ResetFile,
+    Search,
+    Compare,
+    AddProject,
+    RemoveProject,
+    Confirm,
+    Dismiss,
+    Help,
+    Quit,
+}
+
+/// What the text in an input dialog is for.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Purpose {
+    Message(i64),
+    EditMessage(i64),
+    NewTopic(Option<i64>),
+    TopicFrom(i64),
+    RenameTopic(i64),
+    CancelTask(i64),
+    MarkDone(i64),
+    Search,
+    AddProject,
+    RemoveProject(String),
+    DeleteTopic(i64),
+    DeleteMessage(i64),
+}
+
+pub struct Dialog {
+    pub title: String,
+    pub text: String,
+    /// The cursor's place in `text`, in bytes.
+    pub at: usize,
+    pub purpose: Purpose,
+}
+
+impl Dialog {
+    /// Questions that need a yes, not a text.
+    pub fn confirms(&self) -> bool {
+        matches!(
+            self.purpose,
+            Purpose::DeleteTopic(_) | Purpose::DeleteMessage(_)
+        )
+    }
+
+    fn insert(&mut self, text: &str) {
+        let text = text.replace("\r\n", "\n").replace('\r', "\n");
+        self.text.insert_str(self.at, &text);
+        self.at += text.len();
+    }
+
+    fn step(&mut self, forward: bool) {
+        self.at = if forward {
+            self.text[self.at..]
+                .chars()
+                .next()
+                .map_or(self.at, |c| self.at + c.len_utf8())
+        } else {
+            self.text[..self.at]
+                .chars()
+                .next_back()
+                .map_or(0, |c| self.at - c.len_utf8())
+        };
+    }
+}
+
+/// One list with its selection, first visible row and filter; each screen keeps its own.
+#[derive(Clone, Debug, Default)]
+pub struct List {
+    pub selected: usize,
+    pub top: usize,
+    pub filter: String,
+    /// How far the details beside the list are scrolled.
+    pub detail: usize,
+}
+
+pub struct App {
+    pub home: Home,
+    pub cards: Vec<Card>,
+    pub open: Option<usize>,
+    pub screen: Screen,
+    lists: [List; SCREENS.len()],
+    pub data: Data,
+    /// A task opened from Queue or History, shown with the layout of Current.
+    pub looked_at: Option<(i64, Screen)>,
+    pub viewer: Option<Viewer>,
+    pub message: usize,
+    pub on_messages: bool,
+    pub compare: usize,
+    pub dialog: Option<Dialog>,
+    pub help: bool,
+    pub notice: String,
+    /// A task document that could not be read; the next edit continues with it.
+    draft: Option<(Option<i64>, String)>,
+    /// Where the last frame put things that can be clicked or scrolled.
+    pub hits: Vec<(Rect, Action)>,
+    pub detail_area: Rect,
+    pub quit: bool,
+}
+
+pub fn open(home: Home, project: Option<Project>) -> Result<()> {
+    let mut app = App::new(home, project)?;
+    let mut terminal = ratatui::init();
+    crossterm::execute!(std::io::stdout(), EnableMouseCapture, EnableBracketedPaste)?;
+    let result = app.run(&mut terminal);
+    crossterm::execute!(
+        std::io::stdout(),
+        DisableMouseCapture,
+        DisableBracketedPaste
+    )
+    .ok();
+    ratatui::restore();
+    result
+}
+
+impl App {
+    fn new(home: Home, project: Option<Project>) -> Result<Self> {
+        let mut app = Self {
+            home,
+            cards: Vec::new(),
+            open: None,
+            screen: Screen::Projects,
+            lists: Default::default(),
+            data: Data::default(),
+            looked_at: None,
+            viewer: None,
+            message: 0,
+            on_messages: false,
+            compare: 0,
+            dialog: None,
+            help: false,
+            notice: String::new(),
+            draft: None,
+            hits: Vec::new(),
+            detail_area: Rect::default(),
+            quit: false,
+        };
+        app.load_projects()?;
+        if let Some(project) = project {
+            app.open = app
+                .cards
+                .iter()
+                .position(|c| c.project.name == project.name);
+            app.lists[6].selected = app.open.unwrap_or(0);
+            app.screen = Screen::Current;
+        }
+        app.refresh(true)?;
+        Ok(app)
+    }
+
+    fn run(&mut self, terminal: &mut ratatui::DefaultTerminal) -> Result<()> {
+        let mut looked = Instant::now();
+        let mut draw = true;
+        while !self.quit {
+            if draw {
+                terminal.draw(|frame| view::draw(self, frame))?;
+            }
+            draw = false;
+            if event::poll(Duration::from_millis(250))? {
+                // Take everything that waits, so a burst of events costs one frame.
+                loop {
+                    self.handle(event::read()?, terminal);
+                    if self.quit || !event::poll(Duration::ZERO)? {
+                        break;
+                    }
+                }
+                self.refresh(true)?;
+                draw = true;
+            } else if looked.elapsed() >= Duration::from_millis(500) {
+                looked = Instant::now();
+                draw = self.refresh(false)?;
+            }
+        }
+        Ok(())
+    }
+
+    fn handle(&mut self, event: Event, terminal: &mut ratatui::DefaultTerminal) {
+        let action = match event {
+            Event::Key(key) if key.kind != KeyEventKind::Release => {
+                self.key(key.code, key.modifiers)
+            }
+            Event::Paste(text) => {
+                if let Some(dialog) = &mut self.dialog {
+                    dialog.insert(&text);
+                }
+                None
+            }
+            Event::Mouse(mouse) => {
+                let at = Position::new(mouse.column, mouse.row);
+                match mouse.kind {
+                    MouseEventKind::Down(MouseButton::Left) => {
+                        // The last one drawn lies on top.
+                        self.hits
+                            .iter()
+                            .rev()
+                            .find(|(area, _)| area.contains(at))
+                            .map(|h| h.1)
+                    }
+                    MouseEventKind::ScrollDown | MouseEventKind::ScrollUp => {
+                        let down = mouse.kind == MouseEventKind::ScrollDown;
+                        self.wheel(down, self.detail_area.contains(at));
+                        None
+                    }
+                    _ => None,
+                }
+            }
+            _ => None,
+        };
+        if let Some(action) = action {
+            self.notice.clear();
+            if let Err(error) = self.act(action, terminal) {
+                self.notice = format!("{error:#}");
+            }
+        }
+    }
+
+    pub fn list(&self) -> &List {
+        &self.lists[self.index()]
+    }
+
+    pub fn list_mut(&mut self) -> &mut List {
+        let index = self.index();
+        &mut self.lists[index]
+    }
+
+    fn index(&self) -> usize {
+        SCREENS.iter().position(|s| s.2 == self.screen).unwrap_or(0)
+    }
+
+    fn wheel(&mut self, down: bool, details: bool) {
+        let step = |value: &mut usize, by: usize| {
+            *value = if down {
+                *value + by
+            } else {
+                value.saturating_sub(by)
+            }
+        };
+        if let Some(viewer) = &mut self.viewer {
+            viewer.follow = false;
+            step(&mut viewer.top, 3);
+        } else if details {
+            step(&mut self.list_mut().detail, 3);
+        } else {
+            self.select_by(if down { 1 } else { -1 });
+        }
+    }
+
+    fn select_by(&mut self, by: isize) {
+        if self.screen == Screen::Discussion && self.on_messages {
+            let last = self.data.messages.len().saturating_sub(1);
+            self.message = self.message.saturating_add_signed(by).min(last);
+            return;
+        }
+        let last = self.rows().saturating_sub(1);
+        let list = self.list_mut();
+        let selected = list.selected.saturating_add_signed(by).min(last);
+        if selected != list.selected {
+            list.selected = selected;
+            list.detail = 0;
+            self.message = usize::MAX;
+        }
+    }
+
+    fn key(&mut self, code: KeyCode, modifiers: KeyModifiers) -> Option<Action> {
+        if let Some(dialog) = &mut self.dialog {
+            match code {
+                KeyCode::Esc => return Some(Action::Dismiss),
+                KeyCode::Enter if modifiers.contains(KeyModifiers::ALT) && !dialog.confirms() => {
+                    dialog.insert("\n")
+                }
+                KeyCode::Enter => return Some(Action::Confirm),
+                _ if dialog.confirms() => {}
+                KeyCode::Backspace => {
+                    let end = dialog.at;
+                    dialog.step(false);
+                    dialog.text.replace_range(dialog.at..end, "");
+                }
+                KeyCode::Delete if dialog.at < dialog.text.len() => {
+                    dialog.text.remove(dialog.at);
+                }
+                KeyCode::Left => dialog.step(false),
+                KeyCode::Right => dialog.step(true),
+                KeyCode::Home => dialog.at = 0,
+                KeyCode::End => dialog.at = dialog.text.len(),
+                KeyCode::Char('j') if modifiers.contains(KeyModifiers::CONTROL) => {
+                    dialog.insert("\n")
+                }
+                KeyCode::Char(c) if !modifiers.contains(KeyModifiers::CONTROL) => {
+                    dialog.insert(&c.to_string())
+                }
+                _ => {}
+            }
+            return None;
+        }
+        if self.help {
+            self.help = false;
+            return None;
+        }
+        if code == KeyCode::Char('c') && modifiers.contains(KeyModifiers::CONTROL) {
+            return Some(Action::Quit);
+        }
+        let page = self.detail_area.height.saturating_sub(2).max(1) as usize;
+        if let Some(viewer) = &mut self.viewer {
+            let before = viewer.top;
+            match code {
+                KeyCode::Esc | KeyCode::Char('q') => return Some(Action::Back),
+                KeyCode::Char('f') | KeyCode::End => return Some(Action::Follow),
+                KeyCode::Char('o') => return Some(Action::Log),
+                KeyCode::Char('x') => return Some(Action::Sent),
+                KeyCode::Up => viewer.top = viewer.top.saturating_sub(1),
+                KeyCode::Down => viewer.top += 1,
+                KeyCode::PageUp => viewer.top = viewer.top.saturating_sub(page),
+                KeyCode::PageDown => viewer.top += page,
+                KeyCode::Home => viewer.top = 0,
+                _ => return None,
+            }
+            viewer.follow &= viewer.top == before && code != KeyCode::Home;
+            return None;
+        }
+        match code {
+            KeyCode::Char('q') if self.looked_at.is_some() => return Some(Action::Back),
+            KeyCode::Char('q') => return Some(Action::Quit),
+            KeyCode::Char('?') => return Some(Action::Help),
+            KeyCode::Esc => return Some(Action::Back),
+            KeyCode::Enter => return Some(Action::Open),
+            KeyCode::Up => self.select_by(-1),
+            KeyCode::Down => self.select_by(1),
+            KeyCode::Home => self.select_by(isize::MIN),
+            KeyCode::End => self.select_by(isize::MAX),
+            KeyCode::PageUp => {
+                let list = self.list_mut();
+                list.detail = list.detail.saturating_sub(page);
+            }
+            KeyCode::PageDown => self.list_mut().detail += page,
+            KeyCode::Tab if self.screen == Screen::Discussion => {
+                self.on_messages = !self.on_messages
+            }
+            KeyCode::Char(c) => {
+                if let Some(screen) = SCREENS.iter().find(|s| s.0 == c) {
+                    return Some(Action::Go(screen.2));
+                }
+                return self.actions().into_iter().find(|a| a.0 == c).map(|a| a.2);
+            }
+            _ => {}
+        }
+        None
+    }
+
+    /// The actions that make sense now, with their keys: the only list of them.
+    pub fn actions(&self) -> Vec<(char, &'static str, Action)> {
+        if let Some(viewer) = &self.viewer {
+            let follow = if viewer.follow { "Following" } else { "Follow" };
+            return vec![
+                ('o', "Log", Action::Log),
+                ('x', "Prompt that was sent", Action::Sent),
+                ('f', follow, Action::Follow),
+                ('q', "Close", Action::Back),
+            ];
+        }
+        let mut list = Vec::new();
+        let Some(card) = self.card() else {
+            list.push(('a', "Add project", Action::AddProject));
+            return list;
+        };
+        // On Projects these act on the selected project, elsewhere on the open one.
+        if card.running {
+            list.push(('p', "Pause", Action::Pause));
+            list.push(('s', "Stop", Action::Stop));
+        } else {
+            let paused = card.current.as_ref().is_some_and(|t| t.state == "active");
+            if card.current.is_some() || !card.incoming_is_empty {
+                list.push(('r', if paused { "Resume" } else { "Run" }, Action::Run));
+            }
+            if paused {
+                list.push(('s', "Stop", Action::Stop));
+            }
+        }
+        match self.screen {
+            Screen::Projects => {
+                list.insert(0, ('↵', "Open", Action::Open));
+                list.push(('g', "Compare by", Action::Compare));
+                list.push(('a', "Add project", Action::AddProject));
+                if !card.running {
+                    list.push(('x', "Remove", Action::RemoveProject));
+                }
+                return list;
+            }
+            Screen::Discussion => {
+                let Some(topic) = self.topic() else {
+                    list.push(('n', "New topic", Action::NewTopic));
+                    return list;
+                };
+                list.push(('w', "Write", Action::Write));
+                list.push(('n', "New topic", Action::NewTopic));
+                if self.on_messages {
+                    if let Some(message) = self.data.messages.get(self.message) {
+                        if message.author == "owner" {
+                            list.push(('e', "Edit", Action::EditMessage));
+                        }
+                        list.push(('d', "Delete", Action::DeleteMessage));
+                        list.push(('t', "To a new topic", Action::MessageToTopic));
+                    }
+                } else {
+                    list.push(('e', "Rename", Action::RenameTopic));
+                    list.push(('d', "Delete topic", Action::DeleteTopic));
+                }
+                if topic.total > 0 {
+                    list.push((
+                        '↹',
+                        if self.on_messages {
+                            "To topics"
+                        } else {
+                            "To messages"
+                        },
+                        Action::Open,
+                    ));
+                }
+                return list;
+            }
+            Screen::Prompts => {
+                if let Some(file) = self
+                    .data
+                    .files
+                    .get(self.list().selected)
+                    .filter(|f| !f.fixed)
+                {
+                    let global = !matches!(file.name.as_str(), "memory.md" | "project.yaml");
+                    list.push(('e', "Edit", Action::EditFile));
+                    if global {
+                        list.push(('h', "Edit for this project only", Action::EditHere));
+                        if file.origin != files::Origin::Default {
+                            list.push(('z', "Back to default", Action::ResetFile));
+                        }
+                    }
+                }
+                list.push(('/', "Search", Action::Search));
+                return list;
+            }
+            _ => {}
+        }
+        let task = self.task();
+        if self.screen == Screen::Current {
+            if !self.data.steps.is_empty() {
+                list.push(('o', "Log", Action::Log));
+                list.push(('x', "Prompt that was sent", Action::Sent));
+            }
+            if self.looked_at.is_some() {
+                list.push(('q', "Back", Action::Back));
+            }
+        }
+        if let Some(task) = &task {
+            let idle = !(card.running && task.state == "active");
+            match task.state.as_str() {
+                "incoming" => {
+                    list.push(('v', "Approve", Action::Promote));
+                    list.push(('e', "Edit", Action::Edit));
+                    list.push(('c', "Reject", Action::Cancel));
+                }
+                "ready" | "active" | "blocked" | "failed" => {
+                    if matches!(task.state.as_str(), "blocked" | "failed") {
+                        list.push(('y', "Try again", Action::Retry));
+                    }
+                    list.push(('e', "Edit", Action::Edit));
+                    if self.screen == Screen::Queue {
+                        list.push(('-', "Earlier", Action::Earlier));
+                        list.push(('+', "Later", Action::Later));
+                        list.push((
+                            'b',
+                            if task.stop_after {
+                                "Don't stop after"
+                            } else {
+                                "Stop after"
+                            },
+                            Action::StopAfter,
+                        ));
+                    }
+                    if idle {
+                        list.push(('m', "Mark done", Action::Done));
+                        if task.state != "active" {
+                            list.push(('i', "To Incoming", Action::Demote));
+                            list.push(('c', "Cancel", Action::Cancel));
+                        }
+                    }
+                }
+                "done" if !task.manual => {
+                    list.push(('v', "Good result", Action::Accept));
+                    list.push(('n', "Not what I wanted", Action::Reject));
+                }
+                _ => {}
+            }
+            list.push(('d', "Discuss", Action::Discuss));
+        }
+        if self.screen != Screen::History && self.looked_at.is_none() {
+            list.push(('a', "Add task", Action::Add));
+        }
+        if self.screen != Screen::Current {
+            list.push(('/', "Search", Action::Search));
+        }
+        list
+    }
+
+    fn db(&self) -> Result<&Db> {
+        Ok(&self.card().context("Open a project first.")?.db)
+    }
+
+    /// What an action on `task` needs.
+    fn chosen(&self) -> Result<Task> {
+        self.task().context("Select a task first.")
+    }
+
+    fn ask(&mut self, title: &str, text: &str, purpose: Purpose) {
+        self.dialog = Some(Dialog {
+            title: title.into(),
+            at: text.len(),
+            text: text.into(),
+            purpose,
+        });
+    }
+
+    fn act(&mut self, action: Action, terminal: &mut ratatui::DefaultTerminal) -> Result<()> {
+        // A click beside a dialog must not act on what lies behind it.
+        if self.dialog.is_some() && !matches!(action, Action::Confirm | Action::Dismiss) {
+            return Ok(());
+        }
+        self.help = false;
+        match action {
+            Action::Go(screen) => {
+                if self.open.is_none() && screen != Screen::Projects {
+                    bail!("Open a project first.");
+                }
+                self.viewer = None;
+                self.looked_at = None;
+                self.on_messages = false;
+                self.screen = screen;
+            }
+            Action::Select(index) => {
+                let again = self.list().selected == index && !self.on_messages;
+                self.on_messages = false;
+                if again && self.screen != Screen::Discussion {
+                    return self.act(Action::Open, terminal);
+                }
+                let list = self.list_mut();
+                list.selected = index;
+                list.detail = 0;
+                self.message = usize::MAX;
+            }
+            Action::SelectMessage(index) => {
+                self.on_messages = true;
+                self.message = index;
+            }
+            Action::Open => match self.screen {
+                Screen::Projects => {
+                    let selected = self.list().selected;
+                    if selected < self.cards.len() {
+                        self.open = Some(selected);
+                        for list in &mut self.lists[..6] {
+                            *list = List::default();
+                        }
+                        self.draft = None;
+                        self.screen = Screen::Current;
+                    }
+                }
+                Screen::Current => return self.act(Action::Log, terminal),
+                Screen::Discussion => self.on_messages = !self.on_messages,
+                Screen::Queue | Screen::Incoming | Screen::History => {
+                    if let Some(task) = self.task() {
+                        self.looked_at = Some((task.id, self.screen));
+                        self.screen = Screen::Current;
+                        *self.list_mut() = List::default();
+                    }
+                }
+                Screen::Prompts => {}
+            },
+            Action::Back => {
+                if self.viewer.take().is_some() {
+                } else if let Some((_, from)) = self.looked_at.take() {
+                    *self.list_mut() = List::default();
+                    self.screen = from;
+                } else if !self.list().filter.is_empty() {
+                    self.list_mut().filter.clear();
+                } else {
+                    self.on_messages = false;
+                }
+            }
+            Action::Run => {
+                let card = self.card().context("Open a project first.")?;
+                engine::detach(&card.project, "__run")?;
+                self.notice = "Starting.".into();
+            }
+            Action::Pause | Action::Stop => {
+                let card = self.card().context("Open a project first.")?;
+                let what = if action == Action::Pause {
+                    "pause"
+                } else {
+                    "stop"
+                };
+                engine::control(&card.project, &card.db, what)?;
+                self.notice = if action == Action::Pause {
+                    "Pausing."
+                } else {
+                    "Stopping. The work is kept."
+                }
+                .into();
+            }
+            Action::Add => {
+                let task = cli::new_task(&self.card().context("Open a project first.")?.project)?;
+                self.edit_task(None, task, terminal)?;
+            }
+            Action::Edit => {
+                let task = self.chosen()?;
+                self.edit_task(Some(task.id), task, terminal)?;
+            }
+            Action::Promote => {
+                let task = self.chosen()?;
+                self.db()?
+                    .transition(task.id, "ready", "Approved by the owner.")?;
+                self.notice = format!("#{} is in the queue.", task.id);
+            }
+            Action::Demote => {
+                let task = self.chosen()?;
+                self.db()?
+                    .transition(task.id, "incoming", "Returned by the owner.")?;
+                self.notice = format!("#{} is in Incoming.", task.id);
+            }
+            Action::Cancel => {
+                let task = self.chosen()?;
+                let word = if task.state == "incoming" {
+                    "Reject"
+                } else {
+                    "Cancel"
+                };
+                self.ask(
+                    &format!("{word} #{}. Why? The Lead learns from it.", task.id),
+                    "",
+                    Purpose::CancelTask(task.id),
+                );
+            }
+            Action::Done => {
+                let id = self.chosen()?.id;
+                self.ask(
+                    &format!("Mark #{id} as done. Why?"),
+                    "",
+                    Purpose::MarkDone(id),
+                );
+            }
+            Action::Retry => {
+                let task = self.chosen()?;
+                cli::retry(
+                    &self.card().context("no project")?.project,
+                    self.db()?,
+                    task.id,
+                    false,
+                )?;
+                self.notice = format!("#{} is ready again. Run continues with its work.", task.id);
+            }
+            Action::Earlier | Action::Later => self.move_task(action == Action::Earlier)?,
+            Action::StopAfter => {
+                let task = self.chosen()?;
+                self.db()?.set(task.id, "stop_after", !task.stop_after)?;
+            }
+            Action::Accept | Action::Reject => {
+                let task = self.chosen()?;
+                let verdict = if action == Action::Accept {
+                    "accepted"
+                } else {
+                    "rejected"
+                };
+                cli::set_verdict(self.db()?, task.id, verdict)?;
+                if action == Action::Reject {
+                    let topic = self.db()?.topic_for(Some(task.id))?;
+                    self.ask(
+                        "What is not as you wanted? The Lead reads it.",
+                        "",
+                        Purpose::Message(topic),
+                    );
+                }
+            }
+            Action::Discuss => {
+                let id = self.chosen()?.id;
+                let topic = self.db()?.topic_for(Some(id))?;
+                self.looked_at = None;
+                self.screen = Screen::Discussion;
+                self.refresh(true)?;
+                let index = self.data.topics.iter().position(|t| t.id == topic);
+                *self.list_mut() = List {
+                    selected: index.unwrap_or(0),
+                    ..List::default()
+                };
+                self.message = usize::MAX;
+            }
+            Action::Write => {
+                let topic = self.topic().context("Select a topic first.")?;
+                let (id, title) = (topic.id, format!("To the Lead · {}", topic.title));
+                self.ask(&title, "", Purpose::Message(id));
+            }
+            Action::NewTopic => self.ask("Title of the new topic", "", Purpose::NewTopic(None)),
+            Action::EditMessage => {
+                let message = self.message()?;
+                let (id, body) = (message.id, message.body.clone());
+                self.ask("Edit your message", &body, Purpose::EditMessage(id));
+            }
+            Action::DeleteMessage => {
+                let id = self.message()?.id;
+                self.ask("Delete this message?", "", Purpose::DeleteMessage(id));
+            }
+            Action::MessageToTopic => {
+                let id = self.message()?.id;
+                self.ask("Title of the new topic", "", Purpose::TopicFrom(id));
+            }
+            Action::RenameTopic => {
+                let topic = self.topic().context("Select a topic first.")?;
+                let (id, title) = (topic.id, topic.title.clone());
+                self.ask("Rename the topic", &title, Purpose::RenameTopic(id));
+            }
+            Action::DeleteTopic => {
+                let topic = self.topic().context("Select a topic first.")?;
+                let (id, title) = (
+                    topic.id,
+                    format!("Delete “{}” and its {} messages?", topic.title, topic.total),
+                );
+                self.ask(&title, "", Purpose::DeleteTopic(id));
+            }
+            Action::Log | Action::Sent => self.show_step(action == Action::Sent)?,
+            Action::Follow => {
+                if let Some(viewer) = &mut self.viewer {
+                    viewer.follow = true;
+                }
+            }
+            Action::EditFile | Action::EditHere => {
+                let name = self.file()?;
+                let project = self.card().context("no project")?.project.clone();
+                suspended(terminal, || {
+                    cli::edit_file(&project, &name, action == Action::EditHere)
+                })?;
+                self.load_projects()?;
+                self.notice = "Saved. The next step uses it.".into();
+            }
+            Action::ResetFile => {
+                let name = self.file()?;
+                self.card().context("no project")?.project.reset(&name)?;
+                self.notice = format!("{name} is back to its default.");
+            }
+            Action::Search => {
+                let filter = self.list().filter.clone();
+                self.ask("Search", &filter, Purpose::Search);
+            }
+            Action::Compare => self.compare = (self.compare + 1) % crate::stats::GROUPS.len(),
+            Action::AddProject => self.ask("Folder of the Git repository", "", Purpose::AddProject),
+            Action::RemoveProject => {
+                let name = self.card().context("no project")?.project.name.clone();
+                let title = format!(
+                    "This deletes mk4's tasks, history and clone of {name}, not your repository. Type the name to confirm"
+                );
+                self.ask(&title, "", Purpose::RemoveProject(name));
+            }
+            Action::Confirm => self.confirm()?,
+            Action::Dismiss => self.dialog = None,
+            Action::Help => self.help = true,
+            Action::Quit => self.quit = true,
+        }
+        Ok(())
+    }
+
+    fn confirm(&mut self) -> Result<()> {
+        let Some(dialog) = self.dialog.take() else {
+            return Ok(());
+        };
+        let done = self.submit(&dialog);
+        if done.is_err() {
+            // What was typed stays there to be corrected.
+            self.dialog = Some(dialog);
+        }
+        done
+    }
+
+    fn submit(&mut self, dialog: &Dialog) -> Result<()> {
+        let typed = dialog.text.trim();
+        match &dialog.purpose {
+            Purpose::Search => {
+                let list = self.list_mut();
+                *list = List {
+                    filter: typed.into(),
+                    ..List::default()
+                };
+                return Ok(());
+            }
+            Purpose::AddProject => return self.add_project(typed),
+            Purpose::RemoveProject(name) => {
+                if typed != name {
+                    bail!("Type {name} to confirm.");
+                }
+                let dir = self.home.project(name)?.dir;
+                self.open = None;
+                self.cards.clear();
+                std::fs::remove_dir_all(dir)?;
+                self.load_projects()?;
+                return Ok(());
+            }
+            _ => {}
+        }
+        let card = self.card().context("Open a project first.")?;
+        let (project, db) = (&card.project, &card.db);
+        match &dialog.purpose {
+            Purpose::Message(topic) => {
+                cli::say(project, db, *topic, typed)?;
+                self.message = usize::MAX;
+                self.notice = "Sent. The Lead will answer here.".into();
+            }
+            Purpose::EditMessage(id) => {
+                if typed.is_empty() {
+                    bail!("The message is empty.");
+                }
+                // The Lead has to read the new words.
+                db.conn.execute(
+                    "UPDATE messages SET body=?2, edited=?3, answered=0 WHERE id=?1",
+                    (id, typed, crate::db::now()),
+                )?;
+                engine::detach(project, "__reply")?;
+            }
+            Purpose::DeleteMessage(id) => {
+                db.conn.execute("DELETE FROM messages WHERE id=?1", [id])?;
+            }
+            Purpose::NewTopic(task) => {
+                if typed.is_empty() {
+                    bail!("The topic needs a title.");
+                }
+                let topic = db.new_topic(*task, typed)?;
+                *self.list_mut() = List::default();
+                self.ask(
+                    &format!("To the Lead · {typed}"),
+                    "",
+                    Purpose::Message(topic),
+                );
+            }
+            Purpose::TopicFrom(id) => {
+                if typed.is_empty() {
+                    bail!("The topic needs a title.");
+                }
+                let topic = db.new_topic(None, typed)?;
+                db.conn.execute(
+                    "INSERT INTO messages (topic, author, body, created, seen, answered)
+                     SELECT ?2, author, body, created, 1, 1 FROM messages WHERE id=?1",
+                    [*id, topic],
+                )?;
+                self.on_messages = false;
+                *self.list_mut() = List::default();
+            }
+            Purpose::RenameTopic(id) => {
+                if typed.is_empty() {
+                    bail!("The topic needs a title.");
+                }
+                db.conn
+                    .execute("UPDATE topics SET title=?2 WHERE id=?1", (id, typed))?;
+            }
+            Purpose::DeleteTopic(id) => {
+                db.conn.execute("DELETE FROM topics WHERE id=?1", [id])?;
+            }
+            Purpose::CancelTask(id) => cli::cancel(db, *id, typed)?,
+            Purpose::MarkDone(id) => cli::mark_done(db, *id, typed)?,
+            Purpose::Search | Purpose::AddProject | Purpose::RemoveProject(_) => {}
+        }
+        Ok(())
+    }
+
+    fn add_project(&mut self, folder: &str) -> Result<()> {
+        let folder = match folder.strip_prefix("~/") {
+            Some(rest) => files::home_dir()?.join(rest),
+            None => folder.into(),
+        };
+        // The same command as on the command line, with its defaults.
+        let output = std::process::Command::new(std::env::current_exe()?)
+            .env("MK4_HOME", &self.home.0)
+            .arg("init")
+            .arg(&folder)
+            .output()?;
+        if !output.status.success() {
+            bail!("{}", String::from_utf8_lossy(&output.stderr).trim());
+        }
+        self.load_projects()?;
+        self.notice =
+            "Added. Set its checks and delivery in project.yaml, on Prompts & settings.".into();
+        Ok(())
+    }
+
+    fn move_task(&mut self, earlier: bool) -> Result<()> {
+        let id = self.chosen()?.id;
+        let queue = self.db()?.queue()?;
+        let at = queue
+            .iter()
+            .position(|t| t.id == id)
+            .context("The task is not in the queue.")?;
+        if (earlier && at == 0) || (!earlier && at + 1 == queue.len()) {
+            return Ok(());
+        }
+        let after = if earlier {
+            at.checked_sub(2).map(|i| queue[i].id)
+        } else {
+            Some(queue[at + 1].id)
+        };
+        self.db()?.move_after(id, after)?;
+        self.select_by(if earlier { -1 } else { 1 });
+        Ok(())
+    }
+
+    fn edit_task(
+        &mut self,
+        id: Option<i64>,
+        mut task: Task,
+        terminal: &mut ratatui::DefaultTerminal,
+    ) -> Result<()> {
+        let card = self.card().context("Open a project first.")?;
+        let project = card.project.clone();
+        let before = match self.draft.take() {
+            Some((of, text)) if of == id => text,
+            _ => text::to_document(&task),
+        };
+        let after = suspended(terminal, || files::edit_text(&before, ".md", &project.dir))?;
+        if after == before {
+            self.notice = "Nothing was changed.".into();
+            return Ok(());
+        }
+        let db = self.db()?;
+        let saved = text::from_document(&after, &mut task).and_then(|()| match id {
+            Some(_) => {
+                project.workflow(&task.workflow)?;
+                db.update(&task).map(|()| task.id)
+            }
+            None => cli::add_task(&project, db, &task),
+        });
+        match saved {
+            Ok(id) => self.notice = format!("#{id} is saved."),
+            Err(error) => {
+                self.draft = Some((id, after));
+                let key = if id.is_some() { 'e' } else { 'a' };
+                return Err(error.context(format!("Not saved. Press {key} to correct it")));
+            }
+        }
+        Ok(())
+    }
+}
+
+/// Gives the terminal to another program and takes it back.
+fn suspended<T>(
+    terminal: &mut ratatui::DefaultTerminal,
+    work: impl FnOnce() -> Result<T>,
+) -> Result<T> {
+    crossterm::execute!(
+        std::io::stdout(),
+        DisableMouseCapture,
+        DisableBracketedPaste
+    )?;
+    ratatui::restore();
+    let result = work();
+    *terminal = ratatui::init();
+    crossterm::execute!(std::io::stdout(), EnableMouseCapture, EnableBracketedPaste)?;
+    // `Terminal::clear` would ask the terminal for its cursor and wait for the answer.
+    crossterm::execute!(
+        std::io::stdout(),
+        crossterm::terminal::Clear(crossterm::terminal::ClearType::All)
+    )?;
+    result
+}
