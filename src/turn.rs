@@ -341,6 +341,17 @@ impl Crew {
                 + usage.output as f64 * price.output;
             usage.cost = Some(total / 1_000_000.0);
         }
+        if let (Some(total), Some(session)) = (report.usage.cost, &report.session) {
+            // Claude reports what the whole session has cost, also for a turn that resumes it.
+            let key = format!("cost:{session}");
+            let before: f64 = self.db.meta(&key)?.parse().unwrap_or(0.0);
+            usage.cost = Some(if total >= before {
+                total - before
+            } else {
+                total
+            });
+            self.db.set_meta(&key, &total.to_string())?;
+        }
         if let Some(session) = report.session.as_ref().filter(|_| report.context > 0) {
             self.db
                 .set_meta(&format!("context:{session}"), &report.context.to_string())?;

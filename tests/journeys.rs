@@ -30,6 +30,11 @@ fn a_task_is_built_reviewed_decided_and_published() {
     );
     let stats = world.ok(&["stats"]);
     assert!(stats.contains("Without repairs        100%"), "{stats}");
+    // Two Lead turns in one session and one developer turn; the reviewer's provider names no cost.
+    assert!(
+        stats.contains("Cost per task          $0.75 + 1 turns without a price"),
+        "{stats}"
+    );
 }
 
 #[test]
