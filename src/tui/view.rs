@@ -347,7 +347,7 @@ fn diagram(workflow: &Workflow, task: &Task, steps: &[StepRow], width: u16) -> V
         let failures = runs.clone().filter(|s| s.state == "failed").count();
         let last = runs.next();
         let aside = step.repair || workflow.exhausted == step.id;
-        if aside && last.is_none() {
+        if (aside || !step.applies(&task.complexity)) && last.is_none() {
             continue;
         }
         let waits = task.cursor.as_deref() == Some(&step.id);

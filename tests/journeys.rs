@@ -6,7 +6,14 @@ use support::World;
 fn a_task_is_built_reviewed_decided_and_published() {
     let world = World::new();
     world.fake("work.1.sh", "touch ok; echo hello > hello.txt");
-    world.ok(&["add", "Say hello", "--goal", "Greet the user"]);
+    world.ok(&[
+        "add",
+        "Say hello",
+        "--goal",
+        "Greet the user",
+        "--complexity",
+        "L",
+    ]);
     world.ok(&["run"]);
     let shown = world.ok(&["show", "1"]);
     assert!(
@@ -53,6 +60,11 @@ fn three_repairs_are_the_limit_and_the_lead_helps_from_the_second() {
     assert!(world.prompt("work.3").contains("Delete the extra code."));
     assert!(world.prompt("work.4").contains("repair 3 of 3"));
     assert_eq!(world.prompt("work.5"), "", "a fourth repair");
+    assert_eq!(
+        world.prompt("design.1"),
+        "",
+        "only big tasks are designed first"
+    );
     // The developer keeps its session during the task.
     assert!(
         world
@@ -96,12 +108,12 @@ fn the_lead_remembers_across_tasks_and_the_owner_can_edit_it() {
     );
     world.fake("work.2.sh", "echo 2 > two");
     world.ok(&["add", "One"]);
-    world.ok(&["add", "Two"]);
+    world.ok(&["add", "Two", "--complexity", "L"]);
     world.ok(&["run"]);
-    let second = world.prompt("design.2");
+    let second = world.prompt("design.1");
     assert!(second.contains("- [M1] Dates are ISO."), "{second}");
     assert!(
-        second.starts_with("session=design-session-1\n"),
+        second.starts_with("session=decision-session-1\n"),
         "the Lead goes on in one session"
     );
     assert!(second.contains("- #1 One: "), "{second}");
@@ -146,7 +158,7 @@ fn a_question_for_the_owner_blocks_one_task_and_the_queue_goes_on() {
         "reply.1.json",
         r#"{"reply":"Then I keep them.","unblock":true}"#,
     );
-    world.ok(&["add", "Clean up"]);
+    world.ok(&["add", "Clean up", "--complexity", "L"]);
     world.ok(&["add", "Independent"]);
     world.ok(&["run"]);
     let status = world.ok(&["status"]);
@@ -192,7 +204,7 @@ fn pause_and_stop_keep_the_work_and_run_goes_on() {
     let world = World::new();
     world.fake("work.1.sh", "echo half > half; sleep 600");
     world.fake("work.2.sh", "touch ok");
-    world.ok(&["add", "Long work"]);
+    world.ok(&["add", "Long work", "--complexity", "L"]);
     world.ok(&["run", "--detach"]);
     support_wait(&world, "work.1");
     world.ok(&["stop"]);

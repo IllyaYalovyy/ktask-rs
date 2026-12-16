@@ -27,6 +27,9 @@ pub struct Step {
     pub moved: Option<String>,
     #[serde(default)]
     pub repair: bool,
+    /// The complexities this step is for. Other tasks go on as if it had passed.
+    #[serde(default)]
+    pub only: Vec<String>,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
@@ -72,6 +75,10 @@ pub const DONE: &str = "done";
 pub const STOP: &str = "stop";
 
 impl Step {
+    pub fn applies(&self, complexity: &str) -> bool {
+        self.only.is_empty() || self.only.iter().any(|c| c == complexity)
+    }
+
     pub fn action(&self) -> Result<Action<'_>> {
         match (self.agent, &self.prompt, self.output, self.check, self.git) {
             (Some(agent), Some(prompt), Some(output), None, None) => {
@@ -103,6 +110,20 @@ impl Workflow {
         };
         for (index, step) in workflow.steps.iter().enumerate() {
             step.action()?;
+            if let Some(wrong) = step
+                .only
+                .iter()
+                .find(|c| !matches!(c.as_str(), "S" | "M" | "L" | "XL"))
+            {
+                bail!("Step {}: only: takes S, M, L and XL, not {wrong}.", step.id);
+            }
+            if !step.only.is_empty() && !workflow.steps.iter().any(|s| s.id == workflow.after(step))
+            {
+                bail!(
+                    "Step {} ends the task, so it cannot be skipped with only:.",
+                    step.id
+                );
+            }
             if workflow.steps[..index].iter().any(|s| s.id == step.id)
                 || step.id == DONE
                 || step.id == STOP
@@ -196,6 +217,10 @@ mod tests {
     fn unknown_targets_and_mixed_steps_are_refused() {
         let text = default_text("workflows/solo.yaml").unwrap();
         assert!(Workflow::parse(&text.replace("moved: integrate", "moved: nowhere")).is_err());
+        assert!(
+            Workflow::parse(&text.replace("repair: true", "repair: true\n    only: [big]"))
+                .is_err()
+        );
         assert!(
             Workflow::parse(&text.replace("    check: full", "    check: full\n    git: deliver"))
                 .is_err()

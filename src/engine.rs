@@ -200,6 +200,10 @@ impl Crew {
             };
             self.db.set(id, "cursor", &cursor)?;
             let step = workflow.step(&cursor)?;
+            if !step.applies(&task.complexity) {
+                self.db.set(id, "cursor", workflow.after(step))?;
+                continue;
+            }
             let outcome = match step.action()? {
                 Action::Agent(agent, prompt, output) => self.agent_step(
                     &task, step, agent, prompt, output, &repo, &workflow, &version,

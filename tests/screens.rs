@@ -26,7 +26,7 @@ fn add_run_watch_and_judge_a_task_by_keyboard() {
     screen.keys("a");
     screen.until("Press a to correct it");
     // The text that could not be saved is offered again.
-    editor(&world, r#"sed -i 's/^huge$/M/' "$1""#);
+    editor(&world, r#"sed -i 's/^huge$/L/' "$1""#);
     screen.keys("a");
     screen.until("#1 is saved.");
     screen.keys("r");

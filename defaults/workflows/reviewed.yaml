@@ -1,9 +1,10 @@
-# Lead design, implementation, review, Lead decision, full checks, delivery.
+# Implementation, review, Lead decision, full checks, delivery. The Lead designs big tasks first.
 #
 # Each step has one of:
 #   agent: lead | developer | reviewer   with  prompt: and output:
 #   check: focused | full                a command from the project's settings
 #   git: integrate | deliver
+# only: [L, XL] skips the step for tasks of another complexity.
 # pass: and fail: name the next step. Without pass: the next step in the list follows.
 # repair: true marks the step that uses up one repair. After repair_limit, exhausted: follows.
 name: reviewed
@@ -14,6 +15,7 @@ steps:
     agent: lead
     prompt: lead-design
     output: design
+    only: [L, XL]
   - id: implement
     agent: developer
     prompt: developer-implement
