@@ -118,6 +118,7 @@ pub fn run(project: Project) -> Result<()> {
            finished=started WHERE state='running' AND (task IS NOT NULL OR step='groom')",
         [],
     )?;
+    crew.remove_old_logs()?;
     let end = crew.run_queue();
     let control = crew.db.meta("control")?;
     if control == "stop"
@@ -140,6 +141,26 @@ pub fn run(project: Project) -> Result<()> {
 }
 
 impl Crew {
+    /// The database keeps what happened; only the files of long finished steps go.
+    fn remove_old_logs(&self) -> Result<()> {
+        let days = self.config.keep_logs_days;
+        if days == 0 {
+            return Ok(());
+        }
+        let old = self.db.query_steps(
+            "WHERE dir <> '' AND finished < ?1 AND (task IS NULL OR
+               task IN (SELECT id FROM tasks WHERE state IN ('done', 'canceled')))",
+            [crate::db::now() - days * 86_400],
+        )?;
+        for step in old {
+            std::fs::remove_dir_all(self.project.artifacts().join(&step.dir)).ok();
+            self.db
+                .conn
+                .execute("UPDATE steps SET dir='' WHERE id=?1", [step.id])?;
+        }
+        Ok(())
+    }
+
     fn run_queue(&self) -> Result<()> {
         loop {
             if self.interrupted()? {
@@ -181,6 +202,7 @@ impl Crew {
             if task.started.is_none() {
                 self.db.set(id, "started", crate::db::now())?;
             }
+            self.db.set_meta(&format!("asked:{id}"), "")?;
             self.db.transition(id, "active", "")?;
         }
         let repo = Repo::open(&self.project)?;
@@ -724,6 +746,23 @@ impl Crew {
         vars.insert("sentence", said.map(|s| s.sentence).unwrap_or_default());
         let message = render(&self.project, "commit-message", &vars)?;
         repo.save(task.id)?;
+        let change = repo.change_in(&self.project.settings.protected)?;
+        if !change.is_empty() && self.db.meta(&format!("approved:{}", task.id))? != hash(&change) {
+            self.record(id, Some(task.id), &step.id)?.log(&change)?;
+            self.db
+                .set_meta(&format!("asked:{}", task.id), &hash(&change))?;
+            self.db.end_step(
+                id,
+                "interrupted",
+                "Changes protected files, so it waits for your approval.",
+                None,
+            )?;
+            let files = change.split("\n\n").next().unwrap_or_default();
+            return Ok(Outcome::Blocked(format!(
+                "The work is finished, but it changes files that you protect:\n\n{files}\n\nThe log of the {} step shows the exact change. Approve it, or write here what should happen instead.",
+                step.id
+            )));
+        }
         match repo.deliver(message.text()) {
             Ok(Delivered::Commit(commit)) => {
                 self.db.set(task.id, "delivered_commit", &commit)?;

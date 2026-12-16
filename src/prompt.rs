@@ -176,6 +176,7 @@ fn all_names() -> Vec<&'static str> {
         "note",
         "owner_messages",
         "problem",
+        "protected",
         "question",
         "queue",
         "rejected",

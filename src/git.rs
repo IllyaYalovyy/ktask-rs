@@ -172,6 +172,18 @@ impl Repo {
         self.git(&["diff", "--stat=100", &self.base()?, "HEAD"])
     }
 
+    /// What the task changes in `paths`. Empty when it leaves them alone.
+    pub fn change_in(&self, paths: &[String]) -> Result<String> {
+        if paths.is_empty() {
+            return Ok(String::new());
+        }
+        let base = self.base()?;
+        let mut args = vec!["diff", "--no-ext-diff", "--no-renames", "--stat", "--patch"];
+        args.extend([base.as_str(), "HEAD", "--"]);
+        args.extend(paths.iter().map(String::as_str));
+        self.git(&args)
+    }
+
     /// Brings the base branch into the task's branch. Returns the conflict, if there is one.
     pub fn integrate(&self) -> Result<Option<String>> {
         self.fetch()?;

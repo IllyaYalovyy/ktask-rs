@@ -322,6 +322,74 @@ fn an_edited_prompt_is_what_the_agent_gets() {
     );
 }
 
+#[test]
+fn a_protected_test_changes_only_with_the_owners_approval() {
+    let world = World::new();
+    let settings = world.path("mk4/projects/toy/project.yaml");
+    let text = std::fs::read_to_string(&settings).unwrap();
+    std::fs::write(
+        &settings,
+        text.replace("protected: []", "protected: [golden]"),
+    )
+    .unwrap();
+    world.fake(
+        "work.1.sh",
+        "mkdir golden; echo old > golden/screen; touch ok",
+    );
+    world.ok(&["add", "First screen"]);
+    world.ok(&["run"]);
+    assert!(
+        world
+            .prompt("work.1")
+            .contains("protects these files: golden.")
+    );
+    let talk = world.ok(&["discussion", "1"]);
+    assert!(talk.contains("golden/screen"), "{talk}");
+    assert_eq!(world.published("golden/screen"), None);
+    world.ok(&["approve", "1"]);
+    world.ok(&["run"]);
+    assert_eq!(world.published("golden/screen").as_deref(), Some("old\n"));
+    // A refusal goes to the Lead like any other word of the owner.
+    world.fake("work.2.sh", "echo new > golden/screen; echo 2 > two");
+    world.fake("reply.1.json", r#"{"unblock":true}"#);
+    world.fake(
+        "decision.3.json",
+        r#"{"accept":false,"plan":"Restore the screen.","summary":null}"#,
+    );
+    world.fake("work.3.sh", "echo old > golden/screen");
+    world.ok(&["add", "Second"]);
+    world.ok(&["run"]);
+    world.ok(&["say", "--task", "2", "The screen must stay as it is."]);
+    world.ok(&["__reply"]);
+    assert!(world.refused(&["approve", "2"]).contains("does not wait"));
+    world.ok(&["run"]);
+    assert!(
+        world
+            .prompt("decision.3")
+            .contains("The screen must stay as it is.")
+    );
+    assert_eq!(world.published("golden/screen").as_deref(), Some("old\n"));
+    assert!(world.published("two").is_some());
+}
+
+#[test]
+fn old_logs_go_and_what_happened_stays() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    world.ok(&["add", "Long ago"]);
+    world.ok(&["run"]);
+    let logs = world.path("mk4/projects/toy/artifacts/task-1/00001-implement");
+    assert!(logs.join("log.txt").exists());
+    world.ok(&["run"]);
+    assert!(logs.exists(), "a recent log stays");
+    let db = rusqlite::Connection::open(world.path("mk4/projects/toy/project.db")).unwrap();
+    db.execute("UPDATE steps SET finished = finished - 31 * 86400", [])
+        .unwrap();
+    world.ok(&["run"]);
+    assert!(!logs.exists());
+    assert!(world.ok(&["show", "1"]).contains("Work 1 is done."));
+}
+
 /// Waits for an agent's turn to begin, which the fake agent marks with a file.
 fn support_wait(world: &World, turn: &str) {
     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);

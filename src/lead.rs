@@ -225,6 +225,7 @@ impl Crew {
                     .clone()
                     .unwrap_or_default(),
             ),
+            ("protected", self.project.settings.protected.join(", ")),
             ("history", self.delivered()?),
             ("queue", list(&self.db.queue()?)),
             ("incoming", list(&self.db.incoming()?)),

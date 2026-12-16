@@ -79,6 +79,9 @@ pub struct Settings {
     pub deliver: Delivery,
     #[serde(default)]
     pub checks: Checks,
+    /// Files and folders that a task may change only with the owner's approval.
+    #[serde(default)]
+    pub protected: Vec<String>,
     #[serde(default)]
     pub models: BTreeMap<String, Model>,
 }
@@ -95,6 +98,10 @@ pub enum Delivery {
 pub struct Checks {
     pub focused: Option<String>,
     pub full: Option<String>,
+}
+
+fn month() -> i64 {
+    30
 }
 
 fn main_branch() -> String {
@@ -127,6 +134,9 @@ pub struct Config {
     pub lead_session_tokens: i64,
     pub turn_timeout_minutes: u64,
     pub check_timeout_minutes: u64,
+    /// Logs of finished tasks are removed after this many days; 0 keeps them.
+    #[serde(default = "month")]
+    pub keep_logs_days: i64,
     pub writable: Vec<String>,
     /// Variables that agents and checks get in addition to the owner's environment.
     #[serde(default)]

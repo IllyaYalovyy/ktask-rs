@@ -20,6 +20,10 @@ lead_session_tokens: 150000
 turn_timeout_minutes: 180
 check_timeout_minutes: 120
 
+# The logs and prompts of finished tasks are removed after this many days. 0 keeps them.
+# What happened, the answers of the models and the demonstrations always stay.
+keep_logs_days: 30
+
 # Agents and checks can write only to the project's clone, /tmp and these folders.
 writable:
   - ~/.claude

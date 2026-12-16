@@ -56,6 +56,7 @@ pub enum Action {
     Demote,
     Cancel,
     Retry,
+    ApproveChange,
     Earlier,
     Later,
     StopAfter,
@@ -534,7 +535,13 @@ impl App {
                     list.push(('c', "Reject", Action::Cancel));
                 }
                 "ready" | "active" | "blocked" | "failed" => {
-                    if matches!(task.state.as_str(), "blocked" | "failed") {
+                    if self
+                        .db()
+                        .and_then(|db| cli::wants_approval(db, task))
+                        .unwrap_or(false)
+                    {
+                        list.push(('v', "Approve the change", Action::ApproveChange));
+                    } else if matches!(task.state.as_str(), "blocked" | "failed") {
                         list.push(('y', "Try again", Action::Retry));
                     }
                     list.push(('e', "Edit", Action::Edit));
@@ -729,6 +736,11 @@ impl App {
                     false,
                 )?;
                 self.notice = format!("#{} is ready again. Run continues with its work.", task.id);
+            }
+            Action::ApproveChange => {
+                let id = self.chosen()?.id;
+                cli::approve(self.db()?, id)?;
+                self.notice = format!("Approved. Run delivers #{id}.");
             }
             Action::Earlier | Action::Later => self.move_task(action == Action::Earlier)?,
             Action::StopAfter => {

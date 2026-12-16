@@ -260,7 +260,7 @@ impl App {
             .get(self.list().selected)
             .context("Nothing has run yet.")?;
         if step.dir.is_empty() {
-            anyhow::bail!("This step has no log.");
+            anyhow::bail!("This step has no log, or it was removed because it is old.");
         }
         if prompt && step.prompt.is_none() {
             anyhow::bail!("This step has no prompt: no model was asked.");

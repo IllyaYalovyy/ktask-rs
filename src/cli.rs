@@ -75,6 +75,8 @@ enum Cmd {
     Edit { id: i64 },
     /// Put an Incoming task into the queue.
     Promote { id: i64 },
+    /// Let a finished task change the protected files it asked about.
+    Approve { id: i64 },
     /// Take a task out of the queue, back to Incoming.
     Demote { id: i64 },
     /// Reject an Incoming task or cancel a queued one.
@@ -188,6 +190,7 @@ pub fn main() -> Result<()> {
                 let value = value.as_ref().map_or(Ok("null".into()), |v| quoted(v))?;
                 yaml.push_str(&format!("  {key}: {value}\n"));
             }
+            yaml.push_str("# Tests that a task may change only with your approval, such as  [tests/golden, tests/journeys.rs]\nprotected: []\n");
             yaml.push_str("# Models for this project only, such as  lead: {provider: …, model: …, effort: …}\nmodels: {}\n");
             let project = files::add_project(&home, &name, &yaml)?;
             println!(
@@ -273,6 +276,7 @@ pub fn main() -> Result<()> {
             db.update(&task)?;
         }
         Cmd::Promote { id } => db.transition(id, "ready", "Approved by the owner.")?,
+        Cmd::Approve { id } => approve(&db, id)?,
         Cmd::Demote { id } => db.transition(id, "incoming", "Returned by the owner.")?,
         Cmd::Cancel { id, reason } => cancel(&db, id, &reason)?,
         Cmd::Retry { id, fresh } => retry(&project, &db, id, fresh)?,
@@ -375,6 +379,26 @@ pub fn retry(project: &Project, db: &Db, id: i64, fresh: bool) -> Result<()> {
         db.transition(id, "ready", "Queued again by the owner.")?;
     }
     Ok(())
+}
+
+/// Whether the task waits for the owner to approve a change of protected files.
+pub fn wants_approval(db: &Db, task: &Task) -> Result<bool> {
+    Ok(task.state == "blocked" && !db.meta(&format!("asked:{}", task.id))?.is_empty())
+}
+
+/// Approves exactly the change the task asked about; a different one is asked about again.
+pub fn approve(db: &Db, id: i64) -> Result<()> {
+    if !wants_approval(db, &db.task(id)?)? {
+        bail!("#{id} does not wait for an approval.");
+    }
+    let change = db.meta(&format!("asked:{id}"))?;
+    db.set_meta(&format!("approved:{id}"), &change)?;
+    db.set_meta(&format!("asked:{id}"), "")?;
+    db.transition(
+        id,
+        "ready",
+        "The owner approved the change of protected files.",
+    )
 }
 
 pub fn mark_done(db: &Db, id: i64, reason: &str) -> Result<()> {
