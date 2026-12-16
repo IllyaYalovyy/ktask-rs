@@ -60,7 +60,7 @@ CREATE TABLE IF NOT EXISTS steps (
   command TEXT, tree TEXT,
   dir TEXT NOT NULL DEFAULT '',
   started INTEGER NOT NULL, finished INTEGER,
-  input INTEGER, cached INTEGER, output INTEGER, cost REAL
+  input INTEGER, cached INTEGER, output INTEGER
 );
 CREATE INDEX IF NOT EXISTS steps_task ON steps(task, id);
 CREATE TABLE IF NOT EXISTS findings (

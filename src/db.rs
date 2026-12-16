@@ -118,7 +118,9 @@ pub struct StepRow {
     pub dir: String,
     pub started: i64,
     pub finished: Option<i64>,
-    pub cost: Option<f64>,
+    pub input: Option<i64>,
+    pub cached: Option<i64>,
+    pub output: Option<i64>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -442,9 +444,8 @@ impl Db {
     pub fn step_usage(&self, id: i64, usage: &Usage) -> Result<()> {
         self.conn.execute(
             "UPDATE steps SET input=coalesce(input,0)+?2, cached=coalesce(cached,0)+?3,
-               output=coalesce(output,0)+?4,
-               cost=CASE WHEN ?5 IS NULL THEN cost ELSE coalesce(cost,0)+?5 END WHERE id=?1",
-            params![id, usage.input, usage.cached, usage.output, usage.cost],
+               output=coalesce(output,0)+?4 WHERE id=?1",
+            params![id, usage.input, usage.cached, usage.output],
         )?;
         Ok(())
     }
@@ -480,7 +481,9 @@ impl Db {
                 dir: row.get("dir")?,
                 started: row.get("started")?,
                 finished: row.get("finished")?,
-                cost: row.get("cost")?,
+                input: row.get("input")?,
+                cached: row.get("cached")?,
+                output: row.get("output")?,
             })
         })?;
         Ok(rows.collect::<rusqlite::Result<_>>()?)

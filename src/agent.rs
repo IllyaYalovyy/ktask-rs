@@ -86,13 +86,12 @@ impl Provider {
     }
 }
 
-/// Tokens of one turn: new input, input read from the cache, and output. Cost in USD.
+/// Tokens of one turn: new input, input read from the cache, and output.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Usage {
     pub input: i64,
     pub cached: i64,
     pub output: i64,
-    pub cost: Option<f64>,
 }
 
 /// What a turn has reported so far.
@@ -223,7 +222,6 @@ impl Report {
                     input: count("input_tokens") + count("cache_creation_input_tokens"),
                     cached: count("cache_read_input_tokens"),
                     output: count("output_tokens"),
-                    cost: value["total_cost_usd"].as_f64(),
                 };
                 let answer = match &value["structured_output"] {
                     Value::Null => string(&value["result"]),
@@ -260,7 +258,6 @@ impl Report {
                     input: count("input_tokens") - cached,
                     cached,
                     output: count("output_tokens"),
-                    cost: None,
                 };
                 self.completed = true;
                 self.limited_until = None;
@@ -336,7 +333,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn claude_reports_session_answer_cost_and_cache() {
+    fn claude_reports_session_answer_and_tokens() {
         let mut report = Report::new(Provider::Claude);
         report.line(r#"{"type":"system","subtype":"init","session_id":"s1"}"#);
         let shown = report.line(r#"{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Bash","input":{"command":"make"}}]}}"#);
@@ -356,7 +353,6 @@ mod tests {
                 input: 5,
                 cached: 7,
                 output: 4,
-                cost: Some(0.5)
             }
         );
     }

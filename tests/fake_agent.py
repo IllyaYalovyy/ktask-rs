@@ -28,10 +28,6 @@ while True:
 with open(f"{fake}/{kind}.{n}.prompt", "w") as f:
     f.write(f"session={session}\n{prompt}")
 session = session or f"{kind}-session-{n}"
-# Claude reports the cost of the whole session, not of one turn.
-with open(f"{fake}/{session}.turns", "a") as f:
-    f.write(".")
-cost = 0.25 * os.path.getsize(f"{fake}/{session}.turns")
 
 def say(value):
     print(json.dumps(value), flush=True)
@@ -67,4 +63,4 @@ else:
     say({"type": "assistant", "message": {"content": [{"type": "text", "text": f"Thinking about {kind}."}],
          "usage": {"input_tokens": 100}}})
     say({"type": "result", "subtype": "success", "is_error": False, "structured_output": answer,
-         "total_cost_usd": cost, "usage": {"input_tokens": 100, "cache_read_input_tokens": 50, "output_tokens": 10}})
+         "usage": {"input_tokens": 100, "cache_read_input_tokens": 50, "output_tokens": 10}})

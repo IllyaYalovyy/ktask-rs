@@ -31,6 +31,15 @@ pub fn when(at: i64) -> String {
     )
 }
 
+/// A count as a person reads it: 950, 84k, 1.7M.
+pub fn amount(count: i64) -> String {
+    match count {
+        ..1_000 => count.to_string(),
+        1_000..1_000_000 => format!("{}k", count / 1_000),
+        _ => format!("{:.1}M", count as f64 / 1e6),
+    }
+}
+
 pub fn duration(seconds: i64) -> String {
     match seconds.max(0) {
         s @ 0..60 => format!("{s}s"),

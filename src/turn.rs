@@ -205,7 +205,7 @@ impl Crew {
             if let Some(id) = &report.session {
                 session = Some(id.clone());
             }
-            self.count(step, ask.model, &report)?;
+            self.count(step, &report)?;
             match reason {
                 Reason::Interrupted => {
                     self.db
@@ -332,31 +332,12 @@ impl Crew {
         Ok(())
     }
 
-    fn count(&self, step: i64, model: &Model, report: &Report) -> Result<()> {
-        let mut usage = report.usage.clone();
-        let key = format!("{}/{}", model.provider, model.model);
-        if let (None, Some(price)) = (usage.cost, self.config.prices.get(&key)) {
-            let total = usage.input as f64 * price.input
-                + usage.cached as f64 * price.cached
-                + usage.output as f64 * price.output;
-            usage.cost = Some(total / 1_000_000.0);
-        }
-        if let (Some(total), Some(session)) = (report.usage.cost, &report.session) {
-            // Claude reports what the whole session has cost, also for a turn that resumes it.
-            let key = format!("cost:{session}");
-            let before: f64 = self.db.meta(&key)?.parse().unwrap_or(0.0);
-            usage.cost = Some(if total >= before {
-                total - before
-            } else {
-                total
-            });
-            self.db.set_meta(&key, &total.to_string())?;
-        }
+    fn count(&self, step: i64, report: &Report) -> Result<()> {
         if let Some(session) = report.session.as_ref().filter(|_| report.context > 0) {
             self.db
                 .set_meta(&format!("context:{session}"), &report.context.to_string())?;
         }
-        self.db.step_usage(step, &usage)
+        self.db.step_usage(step, &report.usage)
     }
 
     fn note_for(&self, task: i64) -> Result<Option<String>> {

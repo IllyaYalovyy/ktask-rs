@@ -215,6 +215,15 @@ impl Crew {
     pub fn vars(&self, task: Option<&Task>) -> Result<Vars> {
         let mut vars = Vars::from([
             ("memory", self.memory()?),
+            (
+                "full_check",
+                self.project
+                    .settings
+                    .checks
+                    .full
+                    .clone()
+                    .unwrap_or_default(),
+            ),
             ("history", self.delivered()?),
             ("queue", list(&self.db.queue()?)),
             ("incoming", list(&self.db.incoming()?)),

@@ -9,6 +9,6 @@ Fix the cause, not only the example. If the fix is growing, the approach is prob
 
     {{ask_command}} "your question"
 
-Do not run the full checks, commit or push.
+Do not commit or push.
 
 Return result, sentence (what was wrong and what you changed), demo (the updated demonstration; files go to {{demo_dir}}) and blocked_on (null unless something outside this project must change first).

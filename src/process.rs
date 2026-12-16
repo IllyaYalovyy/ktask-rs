@@ -87,7 +87,8 @@ pub fn start(project: &Project, config: &Config, spec: Spec, limit: Duration) ->
     }
     command.arg("--chdir").arg(&work);
     command.arg("--").arg(spec.program).args(&spec.args);
-    command.env("TMPDIR", &scratch).envs(spec.env);
+    command.env("TMPDIR", &scratch);
+    command.envs(&config.environment).envs(spec.env);
     let mut child = command
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())

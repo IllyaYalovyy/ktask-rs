@@ -35,6 +35,10 @@ writable:
   - ~/.dart-tool
   - ~/.config/flutter
 
-# Optional prices in USD per million tokens, for providers that report no cost:
-#   codex/gpt-6.2-astra: {input: 0, cached: 0, output: 0}
-prices: {}
+# Added to the environment of agents and checks. These three make Claude Code wait for a long
+# command. Otherwise it moves the command to the background after two minutes, and the model
+# keeps looking whether it has finished, reading its whole context again each time.
+environment:
+  BASH_DEFAULT_TIMEOUT_MS: "3600000"
+  BASH_MAX_TIMEOUT_MS: "7200000"
+  CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"

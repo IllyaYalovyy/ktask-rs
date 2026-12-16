@@ -4,7 +4,7 @@ use crate::{
     db::{StepRow, Task, now},
     files::Origin,
     stats,
-    text::{brief, duration, when},
+    text::{amount, brief, duration, when},
     workflow::Workflow,
 };
 use ratatui::{
@@ -502,7 +502,7 @@ fn outcome(task: &Task) -> String {
     format!("{state}. {}", task.sentence)
 }
 
-/// Models, time, cost and messages.
+/// Models, time, tokens and messages.
 fn facts(app: &App, task: &Task, steps: &[StepRow]) -> String {
     let mut models: Vec<String> = Vec::new();
     for step in steps.iter().filter(|s| !s.model.is_empty()) {
@@ -511,19 +511,17 @@ fn facts(app: &App, task: &Task, steps: &[StepRow]) -> String {
             models.push(line);
         }
     }
-    let spent: f64 = steps.iter().filter_map(|s| s.cost).sum();
-    let unpriced = steps
-        .iter()
-        .filter(|s| !s.model.is_empty() && s.cost.is_none())
-        .count();
-    let mut cost = format!("${spent:.2}");
-    if unpriced > 0 {
-        cost.push_str(&format!(" + {unpriced} turns without a price"));
-    }
+    let sum = |count: fn(&StepRow) -> Option<i64>| amount(steps.iter().filter_map(count).sum());
+    let tokens = format!(
+        "{} new, {} reread, {} written",
+        sum(|s| s.input),
+        sum(|s| s.cached),
+        sum(|s| s.output)
+    );
     let time = worked(steps).map_or("none".into(), duration);
     let (total, unread) = app.data.talk;
     format!(
-        "\n\n**Facts**\nComplexity {} · workflow {}\nWorking time {time} · cost {cost}\nMessages {total}, {unread} unread\n{}",
+        "\n\n**Facts**\nComplexity {} · workflow {}\nWorking time {time}\nTokens {tokens}\nMessages {total}, {unread} unread\n{}",
         task.complexity,
         task.workflow,
         models.join("\n")

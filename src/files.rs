@@ -118,14 +118,6 @@ impl Model {
     }
 }
 
-#[derive(Clone, Copy, Debug, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct Price {
-    pub input: f64,
-    pub cached: f64,
-    pub output: f64,
-}
-
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Config {
@@ -136,8 +128,9 @@ pub struct Config {
     pub turn_timeout_minutes: u64,
     pub check_timeout_minutes: u64,
     pub writable: Vec<String>,
+    /// Variables that agents and checks get in addition to the owner's environment.
     #[serde(default)]
-    pub prices: BTreeMap<String, Price>,
+    pub environment: BTreeMap<String, String>,
 }
 
 #[derive(Clone, Debug)]

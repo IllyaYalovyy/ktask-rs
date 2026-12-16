@@ -9,9 +9,10 @@ pub struct Group {
     pub first_pass: i64,
     pub rejected: i64,
     pub repairs: i64,
-    pub cost: f64,
-    /// Agent turns whose provider reported no cost; the cost above leaves them out.
-    pub unpriced: i64,
+    /// Tokens that models read anew, read again from a cache, and wrote.
+    pub input: i64,
+    pub cached: i64,
+    pub output: i64,
     pub check_seconds: i64,
     pub agent_seconds: i64,
     pub elapsed_seconds: i64,
@@ -30,10 +31,7 @@ impl Group {
         let number = |v: Option<f64>, f: fn(f64) -> String| v.map_or("N/A".into(), f);
         let time = |v: f64| crate::text::duration(v as i64);
         let percent = |v: f64| format!("{:.0}%", v * 100.0);
-        let mut cost = number(self.per(self.cost), |v| format!("${v:.2}"));
-        if self.unpriced > 0 {
-            cost.push_str(&format!(" + {} turns without a price", self.unpriced));
-        }
+        let tokens = |v: i64| number(self.per(v as f64), |v| crate::text::amount(v as i64));
         vec![
             ("Delivered", self.delivered.to_string()),
             (
@@ -48,7 +46,9 @@ impl Group {
                 "Repairs per task",
                 number(self.per(self.repairs as f64), |v| format!("{v:.1}")),
             ),
-            ("Cost per task", cost),
+            ("New tokens per task", tokens(self.input)),
+            ("Reread tokens per task", tokens(self.cached)),
+            ("Written tokens per task", tokens(self.output)),
             (
                 "Agent time per task",
                 number(self.per(self.agent_seconds as f64), time),
@@ -104,8 +104,9 @@ pub fn groups(db: &Db, by: &str) -> Result<Vec<Group>> {
            sum(t.verdict = 'rejected'),
            sum((SELECT coalesce(sum(m), 0) FROM
              (SELECT max(round) AS m FROM steps WHERE task = t.id GROUP BY run))),
-           sum((SELECT coalesce(sum(cost), 0) FROM steps WHERE task = t.id)),
-           sum((SELECT count(*) FROM steps WHERE task = t.id AND provider IS NOT NULL AND cost IS NULL)),
+           sum((SELECT coalesce(sum(input), 0) FROM steps WHERE task = t.id)),
+           sum((SELECT coalesce(sum(cached), 0) FROM steps WHERE task = t.id)),
+           sum((SELECT coalesce(sum(output), 0) FROM steps WHERE task = t.id)),
            {}, {},
            coalesce(sum(t.closed - t.started), 0),
            sum((SELECT count(*) FROM events WHERE task = t.id AND text LIKE '%is blocked.%'))
@@ -122,12 +123,13 @@ pub fn groups(db: &Db, by: &str) -> Result<Vec<Group>> {
             first_pass: r.get(2)?,
             rejected: r.get(3)?,
             repairs: r.get(4)?,
-            cost: r.get(5)?,
-            unpriced: r.get(6)?,
-            check_seconds: r.get(7)?,
-            agent_seconds: r.get(8)?,
-            elapsed_seconds: r.get(9)?,
-            questions: r.get(10)?,
+            input: r.get(5)?,
+            cached: r.get(6)?,
+            output: r.get(7)?,
+            check_seconds: r.get(8)?,
+            agent_seconds: r.get(9)?,
+            elapsed_seconds: r.get(10)?,
+            questions: r.get(11)?,
         })
     })?;
     Ok(rows.collect::<rusqlite::Result<_>>()?)

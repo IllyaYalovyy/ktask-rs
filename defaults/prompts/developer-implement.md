@@ -15,7 +15,6 @@ You are the developer. You own this task from start to finish: understand it, de
 - Stay inside the task. Do not handle cases nobody asked for, and do not fix unrelated things.
 - Test what a user would notice. A few tests of real behaviour beat many small ones.
 - Run the product and use the feature yourself before you finish.
-- Run the checks you need while working. The full checks run afterwards: do not run them yourself.
 - Do not commit, push or switch branches.
 
 ## When you are stuck or unsure

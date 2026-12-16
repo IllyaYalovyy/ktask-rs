@@ -167,6 +167,7 @@ fn all_names() -> Vec<&'static str> {
         "design",
         "diffstat",
         "discussion",
+        "full_check",
         "guidance",
         "history",
         "incoming",
