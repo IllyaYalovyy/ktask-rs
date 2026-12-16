@@ -178,6 +178,10 @@ impl Report {
                 self.session = value["session_id"].as_str().map(str::to_owned);
                 String::new()
             }
+            "system" if value["subtype"] == "api_retry" => format!(
+                "▸ No answer from the provider. Trying again, {} of {}.",
+                value["attempt"], value["max_retries"]
+            ),
             "assistant" | "user" => {
                 let usage = &value["message"]["usage"];
                 if usage.is_object() {
@@ -337,6 +341,11 @@ mod tests {
         report.line(r#"{"type":"system","subtype":"init","session_id":"s1"}"#);
         let shown = report.line(r#"{"type":"assistant","message":{"content":[{"type":"tool_use","name":"Bash","input":{"command":"make"}}]}}"#);
         assert_eq!(shown, "▸ Bash make");
+        let shown = report.line(r#"{"type":"system","subtype":"api_retry","attempt":2,"max_retries":10,"error":"unknown"}"#);
+        assert_eq!(
+            shown,
+            "▸ No answer from the provider. Trying again, 2 of 10."
+        );
         report.line(r#"{"type":"result","subtype":"success","is_error":false,"structured_output":{"a":1},"total_cost_usd":0.5,"usage":{"input_tokens":2,"cache_creation_input_tokens":3,"cache_read_input_tokens":7,"output_tokens":4}}"#);
         assert!(report.completed);
         assert_eq!(report.session.as_deref(), Some("s1"));
