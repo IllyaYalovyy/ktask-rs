@@ -168,3 +168,51 @@ fn every_prompt_can_be_read_and_changed() {
     screen.until("You are an independent reviewer.");
     screen.quit();
 }
+
+#[test]
+fn approve_a_protected_change_and_move_the_project() {
+    let world = World::new();
+    let settings = world.path("mk4/projects/toy/project.yaml");
+    let text = std::fs::read_to_string(&settings).unwrap();
+    std::fs::write(
+        &settings,
+        text.replace("protected: []", "protected: [golden]"),
+    )
+    .unwrap();
+    world.fake("work.1.sh", "echo new > golden; touch ok");
+    let mut screen = Terminal::open(&world, 120, 40);
+    screen.click("6 Prompts");
+    screen.click("tasks/simplify.md");
+    screen.until("without a user noticing");
+    screen.click("[a Add to the queue]");
+    screen.until("#1 is in the queue.");
+    screen.keys("r1");
+    screen.until("it changes files that you protect");
+    let blocked = screen.until("[v Approve the change]");
+    assert!(!blocked.contains("Try again"), "{blocked}");
+    // The step's log is the change itself.
+    screen.keys("\r");
+    screen.until("+new");
+    screen.keys("qv");
+    screen.until("Approved. Run delivers #1.");
+    screen.click("[r Run]");
+    screen.until("The queue is empty.");
+    assert_eq!(world.published("golden").as_deref(), Some("new\n"));
+
+    world.git(".", &["clone", "--quiet", "origin.git", "moved"]);
+    let file = world.path("home/toy.tar.gz");
+    screen.keys("0e");
+    screen.until("~/toy.tar.gz");
+    screen.keys("\r");
+    screen.until("Written to ");
+    assert!(file.exists());
+    screen.click("[i Import]");
+    screen.until("The exported file");
+    screen.keys("~/toy.tar.gz\r");
+    screen.until("Folder of its Git repository");
+    screen.keys(world.path("moved").to_str().unwrap());
+    screen.click("[Enter OK]");
+    screen.until("moved is imported.");
+    assert!(world.ok(&["-p", "moved", "show", "1"]).contains("done"));
+    screen.quit();
+}

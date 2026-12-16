@@ -439,6 +439,61 @@ fn scheduled_tasks_come_back_after_enough_deliveries() {
     );
 }
 
+#[test]
+fn an_exported_project_goes_on_in_another_place() {
+    let world = World::new();
+    world.fake("work.1.sh", "echo half > half; sleep 600");
+    world.fake("work.2.sh", "touch ok");
+    world.ok(&["add", "Long work"]);
+    world.ok(&["run", "--detach"]);
+    support_wait(&world, "work.1");
+    let file = world.path("toy.tar.gz");
+    let file = file.to_str().unwrap();
+    assert!(
+        world
+            .refused(&["export", file])
+            .contains("Pause toy first.")
+    );
+    while !world.path("mk4/projects/toy/work/half").exists() {
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    world.ok(&["pause"]);
+    finish(&world);
+    world.ok(&["export", file]);
+    assert!(
+        world
+            .refused(&["export", file])
+            .contains("cannot be created")
+    );
+    world.git(".", &["clone", "--quiet", "origin.git", "moved"]);
+    let moved = world.path("moved");
+    let moved = moved.to_str().unwrap();
+    assert!(
+        world
+            .refused(&["import", "toy/README.md", moved])
+            .contains("cannot be read")
+    );
+    assert!(
+        world
+            .refused(&[
+                "import",
+                world.path("toy/README.md").to_str().unwrap(),
+                moved
+            ])
+            .contains("is not an exported mk4 project")
+    );
+    world.ok(&["import", file, moved]);
+    assert!(
+        world
+            .ok(&["-p", "moved", "status"])
+            .contains("Paused at #1.")
+    );
+    world.ok(&["-p", "moved", "run"]);
+    assert_eq!(world.published("half").as_deref(), Some("half\n"));
+    assert!(world.prompt("work.2").starts_with("session=None\n"));
+    assert!(world.ok(&["-p", "moved", "show", "1"]).contains("done"));
+}
+
 /// Waits for an agent's turn to begin, which the fake agent marks with a file.
 fn support_wait(world: &World, turn: &str) {
     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);

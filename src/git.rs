@@ -49,6 +49,17 @@ impl Repo {
                 );
             }
             copy_identity(root, &work)?;
+            let bundle = project.dir.join(crate::transfer::BUNDLE);
+            if bundle.exists() {
+                let file = bundle.to_string_lossy();
+                repo.git(&[
+                    "fetch",
+                    "--quiet",
+                    &file,
+                    "refs/heads/mk4/*:refs/heads/mk4/*",
+                ])?;
+                std::fs::remove_file(&bundle)?;
+            }
         }
         repo.fetch()?;
         if new {
@@ -144,6 +155,15 @@ impl Repo {
                 &branch,
                 &format!("{branch}-attempt-{run}"),
             ])?;
+        }
+        Ok(())
+    }
+
+    /// Writes the tasks' branches and what was delivered locally into one file.
+    pub fn bundle(&self, file: &Path) -> Result<()> {
+        if !self.git(&["branch", "--list", "mk4/*"])?.is_empty() {
+            let file = file.to_string_lossy();
+            self.git(&["bundle", "create", "--quiet", &file, "--branches=mk4/*"])?;
         }
         Ok(())
     }

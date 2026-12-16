@@ -3,7 +3,7 @@ use crate::{
     db::{Db, Task},
     engine,
     files::{self, Home, Origin, Project},
-    stats, text, turn,
+    stats, text, transfer, turn,
 };
 use anyhow::{Result, bail};
 use clap::{Parser, Subcommand};
@@ -44,6 +44,23 @@ enum Cmd {
         /// The complete check before delivery.
         #[arg(long)]
         full: Option<String>,
+    },
+    /// Write the project to one file: tasks, history, discussions, memory, settings, logs and
+    /// unfinished work. `-` writes to stdout, such as: mk4 export - | gpg -c > project.gpg
+    Export {
+        file: String,
+        /// Leave out logs and demonstrations.
+        #[arg(long)]
+        no_logs: bool,
+    },
+    /// Add an exported project. `-` reads from stdin, such as: gpg -d project.gpg | mk4 import - …
+    Import {
+        file: String,
+        /// The repository on this computer.
+        path: PathBuf,
+        /// Default: the name of the repository's folder.
+        #[arg(long)]
+        name: Option<String>,
     },
     /// Work through the queue in this terminal. Use --detach to run in the background.
     Run {
@@ -176,13 +193,7 @@ pub fn main() -> Result<()> {
             full,
         }) => {
             let root = path.canonicalize()?;
-            let name = match name {
-                Some(name) => name.clone(),
-                None => root
-                    .file_name()
-                    .map(|n| n.to_string_lossy().into_owned())
-                    .unwrap_or_default(),
-            };
+            let name = name.clone().unwrap_or_else(|| folder_name(&root));
             let quoted = |text: &str| serde_json::to_string(text);
             let mut yaml = format!(
                 "root: {}\nbase: {}\n# push publishes each task to origin; local keeps the work in mk4's clone.\ndeliver: {deliver}\n# Shell commands, run in the project's folder. focused runs after each change.\nchecks:\n",
@@ -204,6 +215,12 @@ pub fn main() -> Result<()> {
             );
             return Ok(());
         }
+        Some(Cmd::Import { file, path, name }) => {
+            let name = name.clone().unwrap_or_else(|| folder_name(path));
+            let project = transfer::import(&home, file, path, &name)?;
+            println!("Added {}.", project.name);
+            return Ok(());
+        }
         _ => {}
     }
     let project = find(&home, args.project.as_deref())?;
@@ -215,6 +232,7 @@ pub fn main() -> Result<()> {
     };
     let db = Db::open(&project)?;
     match command {
+        Cmd::Export { file, no_logs } => transfer::export(&project, &file, !no_logs)?,
         Cmd::Run { detach: true } => {
             engine::detach(&project, "__run")?;
             println!("{} runs in the background.", project.name);
@@ -332,9 +350,16 @@ pub fn main() -> Result<()> {
                 }
             }
         }
-        Cmd::Projects | Cmd::Init { .. } | Cmd::Ask { .. } => {}
+        Cmd::Projects | Cmd::Init { .. } | Cmd::Import { .. } | Cmd::Ask { .. } => {}
     }
     Ok(())
+}
+
+pub fn folder_name(path: &std::path::Path) -> String {
+    let path = path.canonicalize().unwrap_or(path.into());
+    path.file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_default()
 }
 
 /// The named project, or the one whose folder contains the current one.

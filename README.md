@@ -25,9 +25,19 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   the project's AGENTS.md or CLAUDE.md.
 - **Metrics.** `mk4 stats workflow` compares results by workflow version; also by prompts, model,
   complexity and week.
+- **Protected tests.** List files or folders under `protected:` in project.yaml. A task that
+  changes them waits, finished, until you approve exactly that change.
+- **Prepared tasks.** `tasks/` holds tasks such as `simplify` or `dependencies`. Add one with
+  `mk4 add --prepared simplify`, or put `simplify: every 20 tasks` under `schedule:` in
+  project.yaml. Each delivers its one best improvement instead of a list of findings. mk4 looks
+  at the schedule when it runs. Put your own `.md` files into `tasks/` beside config.yaml.
+- **Moving.** `mk4 export FILE` writes a project with its unfinished work to one file, and
+  `mk4 import FILE REPOSITORY` adds it on another computer. The file is not encrypted: use
+  `mk4 export - | gpg -c > FILE`. Your edits for all projects are the files beside `projects/`.
 - **Your repository is not touched.** mk4 works in its own clone. `deliver: push` publishes each
   task as one commit to the base branch of origin; `local` keeps the commits on the clone's
   branch `mk4/<base>`.
 
 Everything is in `~/.local/state/ktask-mk4`: settings, edited prompts, and for each project its
-database, memory, clone and the full record of every step.
+database, memory, clone and the full record of every step. Logs of finished tasks go after
+`keep_logs_days`.

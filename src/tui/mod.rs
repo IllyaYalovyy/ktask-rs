@@ -8,7 +8,7 @@ use crate::{
     db::{Db, Task},
     engine,
     files::{self, Home, Project},
-    text,
+    text, transfer,
 };
 use anyhow::{Context, Result, bail};
 use crossterm::event::{
@@ -83,6 +83,8 @@ pub enum Action {
     Compare,
     AddProject,
     RemoveProject,
+    ExportProject,
+    ImportProject,
     Confirm,
     Dismiss,
     Help,
@@ -102,6 +104,10 @@ pub enum Purpose {
     Search,
     AddProject,
     RemoveProject(String),
+    ExportProject,
+    ImportProject,
+    /// The archive; the typed text is the repository's folder.
+    ImportInto(String),
     DeleteTopic(i64),
     DeleteMessage(i64),
 }
@@ -443,6 +449,7 @@ impl App {
         let mut list = Vec::new();
         let Some(card) = self.card() else {
             list.push(('a', "Add project", Action::AddProject));
+            list.push(('i', "Import", Action::ImportProject));
             return list;
         };
         // On Projects these act on the selected project, elsewhere on the open one.
@@ -466,7 +473,9 @@ impl App {
                 list.insert(0, ('↵', "Open", Action::Open));
                 list.push(('g', "Compare by", Action::Compare));
                 list.push(('a', "Add project", Action::AddProject));
+                list.push(('i', "Import", Action::ImportProject));
                 if !card.running {
+                    list.push(('e', "Export", Action::ExportProject));
                     list.push(('x', "Remove", Action::RemoveProject));
                 }
                 return list;
@@ -861,6 +870,14 @@ impl App {
                 );
                 self.ask(&title, "", Purpose::RemoveProject(name));
             }
+            Action::ExportProject => {
+                let name = self.card().context("no project")?.project.name.clone();
+                let title = format!("Write {name}, with its logs and unfinished work, to the file");
+                self.ask(&title, &format!("~/{name}.tar.gz"), Purpose::ExportProject);
+            }
+            Action::ImportProject => {
+                self.ask("The exported file", "", Purpose::ImportProject);
+            }
             Action::Confirm => self.confirm()?,
             Action::Dismiss => self.dialog = None,
             Action::Help => self.help = true,
@@ -893,6 +910,33 @@ impl App {
                 return Ok(());
             }
             Purpose::AddProject => return self.add_project(typed),
+            Purpose::ExportProject => {
+                let file = typed_path(typed)?;
+                let project = &self.card().context("no project")?.project;
+                transfer::export(project, &file.to_string_lossy(), true)?;
+                self.notice = format!("Written to {}.", file.display());
+                return Ok(());
+            }
+            Purpose::ImportProject => {
+                let file = typed_path(typed)?;
+                if !file.is_file() {
+                    bail!("{} does not exist.", file.display());
+                }
+                let file = file.to_string_lossy().into_owned();
+                self.ask(
+                    "Folder of its Git repository on this computer",
+                    "",
+                    Purpose::ImportInto(file),
+                );
+                return Ok(());
+            }
+            Purpose::ImportInto(file) => {
+                let root = typed_path(typed)?;
+                let project = transfer::import(&self.home, file, &root, &cli::folder_name(&root))?;
+                self.load_projects()?;
+                self.notice = format!("{} is imported.", project.name);
+                return Ok(());
+            }
             Purpose::RemoveProject(name) => {
                 if typed != name {
                     bail!("Type {name} to confirm.");
@@ -965,16 +1009,18 @@ impl App {
             }
             Purpose::CancelTask(id) => cli::cancel(db, *id, typed)?,
             Purpose::MarkDone(id) => cli::mark_done(db, *id, typed)?,
-            Purpose::Search | Purpose::AddProject | Purpose::RemoveProject(_) => {}
+            Purpose::Search
+            | Purpose::AddProject
+            | Purpose::RemoveProject(_)
+            | Purpose::ExportProject
+            | Purpose::ImportProject
+            | Purpose::ImportInto(_) => {}
         }
         Ok(())
     }
 
     fn add_project(&mut self, folder: &str) -> Result<()> {
-        let folder = match folder.strip_prefix("~/") {
-            Some(rest) => files::home_dir()?.join(rest),
-            None => folder.into(),
-        };
+        let folder = typed_path(folder)?;
         // The same command as on the command line, with its defaults.
         let output = std::process::Command::new(std::env::current_exe()?)
             .env("MK4_HOME", &self.home.0)
@@ -1045,6 +1091,13 @@ impl App {
         }
         Ok(())
     }
+}
+
+fn typed_path(text: &str) -> Result<std::path::PathBuf> {
+    Ok(match text.strip_prefix("~/") {
+        Some(rest) => files::home_dir()?.join(rest),
+        None => text.into(),
+    })
 }
 
 /// Gives the terminal to another program and takes it back.

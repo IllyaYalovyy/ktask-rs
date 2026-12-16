@@ -9,6 +9,7 @@ mod process;
 mod prompt;
 mod stats;
 mod text;
+mod transfer;
 mod tui;
 mod turn;
 mod workflow;

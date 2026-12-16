@@ -12,4 +12,4 @@ the owner can see into and change. It is a tool for learning which way of workin
 - **Test journeys, not functions.** `tests/` runs the real program with real Git, sandbox,
   database and terminal; only the models are fake. Wait for events, never for time.
 - **Check:** `cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test`.
-- The old ktask stays installed as `ktask`. mk4 shares no files with it and imports nothing.
+- The old ktask stays installed as `ktask`. mk4 shares no files with it and reads nothing of it.

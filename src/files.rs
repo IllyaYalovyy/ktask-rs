@@ -37,6 +37,18 @@ impl Home {
         Ok(found)
     }
 
+    /// The folder for a project that does not exist yet.
+    pub fn new_project(&self, name: &str) -> Result<PathBuf> {
+        if name.is_empty() || name.starts_with('.') || name.contains('/') {
+            bail!("{name:?} cannot be used as a project name.");
+        }
+        let dir = self.0.join("projects").join(name);
+        if dir.exists() {
+            bail!("A project named {name} already exists.");
+        }
+        Ok(dir)
+    }
+
     pub fn project(&self, name: &str) -> Result<Project> {
         let dir = self.0.join("projects").join(name);
         if !dir.join("project.yaml").exists() {
@@ -366,13 +378,7 @@ pub fn hash(text: &str) -> String {
 
 /// Registers a folder as a project.
 pub fn add_project(home: &Home, name: &str, settings: &str) -> Result<Project> {
-    if name.is_empty() || name.starts_with('.') || name.contains('/') {
-        bail!("{name:?} cannot be used as a project name.");
-    }
-    let dir = home.0.join("projects").join(name);
-    if dir.exists() {
-        bail!("A project named {name} already exists.");
-    }
+    let dir = home.new_project(name)?;
     serde_yaml_ng::from_str::<Settings>(settings)?;
     std::fs::create_dir_all(&dir)?;
     std::fs::write(dir.join("project.yaml"), settings)?;
