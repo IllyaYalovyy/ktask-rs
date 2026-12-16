@@ -174,12 +174,19 @@ impl Terminal {
         let mut reader = pair.master.try_clone_reader().unwrap();
         let shown = parser.clone();
         std::thread::spawn(move || {
+            const END: &[u8] = b"\x1b[?2026l";
             let mut bytes = [0; 8192];
+            let mut waiting = Vec::new();
             while let Ok(n) = std::io::Read::read(&mut reader, &mut bytes) {
                 if n == 0 {
                     break;
                 }
-                shown.lock().unwrap().process(&bytes[..n]);
+                waiting.extend_from_slice(&bytes[..n]);
+                // Only whole frames count: a test must not judge a half-drawn screen.
+                if let Some(at) = waiting.windows(END.len()).rposition(|w| w == END) {
+                    let frames: Vec<u8> = waiting.drain(..at + END.len()).collect();
+                    shown.lock().unwrap().process(&frames);
+                }
             }
         });
         Self {

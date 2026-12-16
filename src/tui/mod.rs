@@ -15,6 +15,7 @@ use crossterm::event::{
     self, DisableBracketedPaste, DisableMouseCapture, EnableBracketedPaste, EnableMouseCapture,
     Event, KeyCode, KeyEventKind, KeyModifiers, MouseButton, MouseEventKind,
 };
+use crossterm::terminal::{BeginSynchronizedUpdate, EndSynchronizedUpdate};
 use data::{Card, Data, Viewer};
 use ratatui::layout::{Position, Rect};
 use std::time::{Duration, Instant};
@@ -51,6 +52,7 @@ pub enum Action {
     Pause,
     Stop,
     Add,
+    AddPrepared,
     Edit,
     Promote,
     Demote,
@@ -231,7 +233,10 @@ impl App {
         let mut draw = true;
         while !self.quit {
             if draw {
+                // The terminal shows the frame at once, never half of it.
+                crossterm::execute!(std::io::stdout(), BeginSynchronizedUpdate)?;
                 terminal.draw(|frame| view::draw(self, frame))?;
+                crossterm::execute!(std::io::stdout(), EndSynchronizedUpdate)?;
             }
             draw = false;
             if event::poll(Duration::from_millis(250))? {
@@ -446,7 +451,10 @@ impl App {
             list.push(('s', "Stop", Action::Stop));
         } else {
             let paused = card.current.as_ref().is_some_and(|t| t.state == "active");
-            if card.current.is_some() || !card.incoming_is_empty {
+            if card.current.is_some()
+                || !card.incoming_is_empty
+                || !card.project.settings.schedule.is_empty()
+            {
                 list.push(('r', if paused { "Resume" } else { "Run" }, Action::Run));
             }
             if paused {
@@ -503,6 +511,9 @@ impl App {
                     .filter(|f| !f.fixed)
                 {
                     let global = !matches!(file.name.as_str(), "memory.md" | "project.yaml");
+                    if file.name.starts_with("tasks/") {
+                        list.push(('a', "Add to the queue", Action::AddPrepared));
+                    }
                     list.push(('e', "Edit", Action::EditFile));
                     if global {
                         list.push(('h', "Edit for this project only", Action::EditHere));
@@ -689,6 +700,14 @@ impl App {
             Action::Add => {
                 let task = cli::new_task(&self.card().context("Open a project first.")?.project)?;
                 self.edit_task(None, task, terminal)?;
+            }
+            Action::AddPrepared => {
+                let file = self.file()?;
+                let name = file.trim_start_matches("tasks/").trim_end_matches(".md");
+                let project = &self.card().context("no project")?.project;
+                let task = cli::prepared_task(project, name)?;
+                let id = cli::add_task(project, self.db()?, &task)?;
+                self.notice = format!("#{id} is in the queue.");
             }
             Action::Edit => {
                 let task = self.chosen()?;

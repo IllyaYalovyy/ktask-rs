@@ -1,7 +1,7 @@
 //! Runs a project's queue: takes the next task through its workflow, step by step.
 use crate::{
     db::{Db, NewStep, Task},
-    files::{Model, Project, hash},
+    files::{Every, Model, Project, hash},
     git::{Delivered, Repo},
     lead::{Decision, Design, Final, Help},
     process::{self, Line, Spec, Tick},
@@ -161,11 +161,51 @@ impl Crew {
         Ok(())
     }
 
+    /// Adds the prepared tasks that are due, each only once at a time. Counting starts when the
+    /// schedule is first seen.
+    fn queue_scheduled(&self) -> Result<()> {
+        for (name, every) in &self.project.settings.schedule {
+            let key = format!("scheduled:{name}");
+            let delivered: i64 = self.db.conn.query_row(
+                "SELECT count(*) FROM tasks WHERE state='done' AND NOT manual",
+                [],
+                |r| r.get(0),
+            )?;
+            let now = crate::db::now();
+            // "deliveries time task", as they were when it was last queued.
+            let last = self.db.meta(&key)?;
+            let last: Vec<i64> = last.split(' ').filter_map(|n| n.parse().ok()).collect();
+            let &[count, time, task] = &last[..] else {
+                self.db.set_meta(&key, &format!("{delivered} {now} 0"))?;
+                continue;
+            };
+            let due = match every {
+                Every::Tasks(n) => delivered - count >= *n,
+                Every::Days(n) => now - time >= n * 86_400,
+            };
+            if !due || self.db.task(task).is_ok_and(|t| t.open()) {
+                continue;
+            }
+            let id = self.db.add(&Task {
+                // Like a follow-up: what comes out of it waits for the owner.
+                source: "lead".into(),
+                generation: 1,
+                why: format!("project.yaml asks for it {every}."),
+                ..crate::cli::prepared_task(&self.project, name)?
+            })?;
+            self.db.set_meta(&key, &format!("{delivered} {now} {id}"))?;
+            self.db
+                .event(Some(id), &format!("#{id} is queued, as scheduled: {name}."))?;
+        }
+        Ok(())
+    }
+
     fn run_queue(&self) -> Result<()> {
         loop {
             if self.interrupted()? {
                 return Ok(());
             }
+            self.queue_scheduled()?;
             let Some(task) = self.db.next()? else {
                 if self.groom()? {
                     continue;
@@ -237,7 +277,7 @@ impl Crew {
                         .steps
                         .iter()
                         .find(|s| s.output == Some(Output::Decision))
-                        && self.owner_spoke_since_decision(&task, &decide.id)?
+                        && self.owner_spoke_since_decision(id)?
                     {
                         self.db.event(
                             Some(id),
@@ -370,6 +410,7 @@ impl Crew {
         workflow: &Workflow,
         version: &str,
     ) -> Result<Outcome> {
+        let heard = self.last_word(task.id)?;
         let mut vars = self.vars(Some(task))?;
         vars.insert("repair_limit", workflow.repair_limit.to_string());
         if agent == Agent::Developer {
@@ -462,6 +503,8 @@ impl Crew {
                 else {
                     return Ok(Outcome::Interrupted);
                 };
+                self.db
+                    .set_meta(&format!("heard:{}", task.id), &heard.to_string())?;
                 self.decided(task, step, answer)
             }
             Output::Final => {

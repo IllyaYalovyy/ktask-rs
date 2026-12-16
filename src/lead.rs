@@ -1,12 +1,12 @@
 //! The Lead works for the whole project. What it knows lives in the project memory, a file the
 //! owner can edit, and in one provider session that goes on from task to task.
 use crate::{
-    db::{Task, now},
+    db::Task,
     prompt::{Vars, render},
     text::{self, or_none},
     turn::{Ask, Crew, End},
 };
-use anyhow::{Context, Result};
+use anyhow::Result;
 use serde::{Deserialize, de::DeserializeOwned};
 use std::fs::File;
 
@@ -351,6 +351,10 @@ impl Crew {
 
     /// Replies to everything the owner wrote since the Lead last looked.
     pub fn reply_to_owner(&self) -> Result<()> {
+        // Two messages sent quickly start two replies; the second one must see what the first
+        // has answered.
+        let lock = File::create(self.project.dir.join("reply.lock"))?;
+        lock.lock()?;
         loop {
             let Some(first) = self
                 .db
@@ -360,6 +364,9 @@ impl Crew {
             else {
                 return Ok(());
             };
+            if !self.project.work().exists() {
+                crate::git::Repo::open(&self.project)?;
+            }
             let new = self
                 .db
                 .messages("NOT m.answered AND m.topic = ?1", first.topic)?;
@@ -593,21 +600,18 @@ impl Crew {
         Ok(or_none(lines.join("\n")))
     }
 
-    /// Whether the owner wrote about the task after the Lead last decided on it.
-    pub fn owner_spoke_since_decision(&self, task: &Task, step: &str) -> Result<bool> {
-        let decided: i64 = self
-            .db
-            .query_steps(
-                "WHERE task=?1 AND step=?2 ORDER BY id DESC LIMIT 1",
-                (task.id, step),
-            )?
-            .pop()
-            .context("no decision")
-            .map_or_else(|_| now(), |s| s.started);
+    /// The newest message of the owner about a task.
+    pub fn last_word(&self, task: i64) -> Result<i64> {
         let said = self
             .db
-            .messages("t.task = ?1 AND m.author = 'owner'", task.id)?;
-        Ok(said.iter().any(|m| m.created > decided))
+            .messages("t.task = ?1 AND m.author = 'owner'", task)?;
+        Ok(said.last().map_or(0, |m| m.id))
+    }
+
+    /// Whether the owner wrote something about the task that the Lead's decision did not know.
+    pub fn owner_spoke_since_decision(&self, task: i64) -> Result<bool> {
+        let heard: i64 = self.db.meta(&format!("heard:{task}"))?.parse().unwrap_or(0);
+        Ok(self.last_word(task)? > heard)
     }
 }
 

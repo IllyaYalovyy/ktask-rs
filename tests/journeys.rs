@@ -390,6 +390,55 @@ fn old_logs_go_and_what_happened_stays() {
     assert!(world.ok(&["show", "1"]).contains("Work 1 is done."));
 }
 
+#[test]
+fn messages_sent_quickly_are_answered_once() {
+    let world = World::new();
+    world.fake(
+        "reply.1.sh",
+        "while [ ! -e \"$FAKE/go\" ]; do sleep 0.05; done",
+    );
+    world.ok(&["say", "One."]);
+    support_wait(&world, "reply.1");
+    world.ok(&["say", "Two."]);
+    world.fake("go", "");
+    // Waits for the others, as they hold the lock until everything is answered.
+    world.ok(&["__reply"]);
+    assert!(world.prompt("reply.2").contains("Two."));
+    let talk = world.ok(&["discussion"]);
+    assert_eq!(talk.matches("Understood.").count(), 2, "{talk}");
+}
+
+#[test]
+fn scheduled_tasks_come_back_after_enough_deliveries() {
+    let world = World::new();
+    let settings = world.path("mk4/projects/toy/project.yaml");
+    let text = std::fs::read_to_string(&settings).unwrap();
+    let with = |line: &str| text.replace("schedule: {}", &format!("schedule: {{{line}}}"));
+    std::fs::write(&settings, with("simplify: now and then")).unwrap();
+    assert!(world.refused(&["status"]).contains("every 20 tasks"));
+    std::fs::write(&settings, with("simplify: every 2 tasks")).unwrap();
+    world.fake("work.1.sh", "touch ok");
+    world.fake("work.2.sh", "touch two");
+    world.ok(&["add", "One"]);
+    world.ok(&["run"]);
+    assert!(world.refused(&["show", "2"]).contains("no task #2"));
+    world.ok(&["add", "Two"]);
+    world.ok(&["run"]);
+    let shown = world.ok(&["show", "3"]);
+    assert!(
+        shown.contains("done") && shown.contains("project.yaml asks for it every 2 tasks."),
+        "{shown}"
+    );
+    assert!(world.prompt("work.3").contains("without a user noticing"));
+    assert!(world.refused(&["show", "4"]).contains("no task #4"));
+    world.ok(&["add", "--prepared", "performance"]);
+    assert!(
+        world
+            .ok(&["show", "4"])
+            .contains("Speed up what users wait for most")
+    );
+}
+
 /// Waits for an agent's turn to begin, which the fake agent marks with a file.
 fn support_wait(world: &World, turn: &str) {
     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);

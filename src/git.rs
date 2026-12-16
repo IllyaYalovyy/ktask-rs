@@ -28,7 +28,11 @@ impl Repo {
             base: project.settings.base.clone(),
             deliver: project.settings.deliver,
         };
-        if !work.join(".git").exists() {
+        // The runner and a reply of the Lead can both come first.
+        let lock = std::fs::File::create(project.dir.join("clone.lock"))?;
+        lock.lock()?;
+        let new = !work.join(".git").exists();
+        if new {
             let (from, to) = (root.to_string_lossy(), work.to_string_lossy());
             capture(
                 &project.dir,
@@ -47,6 +51,15 @@ impl Repo {
             copy_identity(root, &work)?;
         }
         repo.fetch()?;
+        if new {
+            repo.git(&[
+                "checkout",
+                "--quiet",
+                "--force",
+                "--detach",
+                &repo.base_ref(),
+            ])?;
+        }
         Ok(repo)
     }
 

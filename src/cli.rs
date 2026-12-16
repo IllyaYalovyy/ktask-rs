@@ -70,6 +70,9 @@ enum Cmd {
         /// Put it into Incoming instead of the queue.
         #[arg(long)]
         incoming: bool,
+        /// Add a prepared task, such as simplify. `mk4 files` lists them under tasks/.
+        #[arg(long, conflicts_with = "title")]
+        prepared: Option<String>,
     },
     /// Edit a task in your editor.
     Edit { id: i64 },
@@ -191,6 +194,7 @@ pub fn main() -> Result<()> {
                 yaml.push_str(&format!("  {key}: {value}\n"));
             }
             yaml.push_str("# Tests that a task may change only with your approval, such as  [tests/golden, tests/journeys.rs]\nprotected: []\n");
+            yaml.push_str("# Prepared tasks that mk4 queues by itself, such as  simplify: every 20 tasks  or  dependencies: every 30 days\nschedule: {}\n");
             yaml.push_str("# Models for this project only, such as  lead: {provider: …, model: …, effort: …}\nmodels: {}\n");
             let project = files::add_project(&home, &name, &yaml)?;
             println!(
@@ -243,8 +247,12 @@ pub fn main() -> Result<()> {
             complexity,
             workflow,
             incoming,
+            prepared,
         } => {
-            let mut task = new_task(&project)?;
+            let mut task = match &prepared {
+                Some(name) => prepared_task(&project, name)?,
+                None => new_task(&project)?,
+            };
             task.complexity = complexity.unwrap_or(task.complexity);
             task.workflow = workflow.unwrap_or(task.workflow);
             if incoming {
@@ -260,6 +268,7 @@ pub fn main() -> Result<()> {
                     task.title = title.into();
                     task.goal = goal;
                 }
+                None if prepared.is_some() => {}
                 None => {
                     let document =
                         files::edit_text(&text::to_document(&task), ".md", &project.dir)?;
@@ -351,6 +360,13 @@ pub fn new_task(project: &Project) -> Result<Task> {
         source: "owner".into(),
         ..Task::default()
     })
+}
+
+/// A task from a file in `tasks/`.
+pub fn prepared_task(project: &Project, name: &str) -> Result<Task> {
+    let mut task = new_task(project)?;
+    text::from_document(&project.read(&format!("tasks/{name}.md"))?, &mut task)?;
+    Ok(task)
 }
 
 pub fn add_task(project: &Project, db: &Db, task: &Task) -> Result<i64> {

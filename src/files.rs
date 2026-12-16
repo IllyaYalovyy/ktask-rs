@@ -82,8 +82,45 @@ pub struct Settings {
     /// Files and folders that a task may change only with the owner's approval.
     #[serde(default)]
     pub protected: Vec<String>,
+    /// Tasks from `tasks/` that mk4 queues again and again: `simplify: every 20 tasks`.
+    #[serde(default)]
+    pub schedule: BTreeMap<String, Every>,
     #[serde(default)]
     pub models: BTreeMap<String, Model>,
+}
+
+/// `every 20 tasks` counts deliveries; `every 30 days` counts days.
+#[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
+#[serde(try_from = "String")]
+pub enum Every {
+    Tasks(i64),
+    Days(i64),
+}
+
+impl TryFrom<String> for Every {
+    type Error = String;
+
+    fn try_from(text: String) -> Result<Self, String> {
+        let words: Vec<&str> = text.split_whitespace().collect();
+        let number = |word: &str| word.parse().ok().filter(|n| *n > 0);
+        match words[..] {
+            ["every", n, "tasks" | "task"] => number(n).map(Self::Tasks),
+            ["every", n, "days" | "day"] => number(n).map(Self::Days),
+            _ => None,
+        }
+        .ok_or(format!(
+            "write `every 20 tasks` or `every 30 days`, not `{text}`"
+        ))
+    }
+}
+
+impl std::fmt::Display for Every {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        match self {
+            Self::Tasks(n) => write!(f, "every {n} tasks"),
+            Self::Days(n) => write!(f, "every {n} days"),
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
@@ -229,7 +266,17 @@ impl Project {
         } else if name == "config.yaml" {
             parse_config(text)?;
         } else if name == "project.yaml" {
-            serde_yaml_ng::from_str::<Settings>(text)?;
+            for template in serde_yaml_ng::from_str::<Settings>(text)?.schedule.keys() {
+                self.read(&format!("tasks/{template}.md"))?;
+            }
+        } else if name.starts_with("tasks/") {
+            crate::text::from_document(
+                text,
+                &mut crate::db::Task {
+                    complexity: "M".into(),
+                    ..Default::default()
+                },
+            )?;
         }
         Ok(())
     }
@@ -262,7 +309,7 @@ impl Project {
     /// Every file the owner can look at, prompts first.
     pub fn editables(&self) -> Vec<Editable> {
         let mut names: Vec<String> = vec!["memory.md".into()];
-        for folder in ["prompts", "workflows", "schemas"] {
+        for folder in ["prompts", "workflows", "tasks", "schemas"] {
             let mut group: Vec<String> = DEFAULTS
                 .get_dir(folder)
                 .into_iter()
