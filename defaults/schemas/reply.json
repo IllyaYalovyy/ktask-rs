@@ -1,0 +1,61 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "reply",
+  "tell_developer",
+  "note",
+  "unblock",
+  "memory_add",
+  "memory_remove"
+ ],
+ "properties": {
+  "reply": {
+   "type": "string"
+  },
+  "tell_developer": {
+   "type": "boolean"
+  },
+  "note": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "unblock": {
+   "type": "boolean"
+  },
+  "memory_add": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "section",
+     "text"
+    ],
+    "properties": {
+     "section": {
+      "type": "string",
+      "enum": [
+       "Direction",
+       "Decisions",
+       "Supported use",
+       "Conventions",
+       "Lessons"
+      ]
+     },
+     "text": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "memory_remove": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

@@ -1,0 +1,104 @@
+CREATE TABLE IF NOT EXISTS tasks (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  goal TEXT NOT NULL DEFAULT '',
+  in_scope TEXT NOT NULL DEFAULT '',
+  out_scope TEXT NOT NULL DEFAULT '',
+  details TEXT NOT NULL DEFAULT '',
+  criteria TEXT NOT NULL DEFAULT '',
+  complexity TEXT NOT NULL CHECK (complexity IN ('S','M','L','XL')),
+  workflow TEXT NOT NULL,
+  state TEXT NOT NULL CHECK (state IN
+    ('incoming','ready','active','blocked','failed','done','canceled')),
+  position REAL NOT NULL,
+  source TEXT NOT NULL CHECK (source IN ('owner','lead')),
+  -- 0 for the owner's work, one more than its source task for a follow-up.
+  generation INTEGER NOT NULL DEFAULT 0,
+  source_task INTEGER REFERENCES tasks(id),
+  why TEXT NOT NULL DEFAULT '',
+  who TEXT NOT NULL DEFAULT '',
+  if_skipped TEXT NOT NULL DEFAULT '',
+  advice TEXT NOT NULL DEFAULT '',
+  -- The current attempt, its repairs, the next step and what that step must fix.
+  run INTEGER NOT NULL DEFAULT 0,
+  round INTEGER NOT NULL DEFAULT 0,
+  cursor TEXT,
+  guidance TEXT NOT NULL DEFAULT '',
+  design TEXT NOT NULL DEFAULT '',
+  -- One sentence: why it waits, failed or ended the way it did.
+  sentence TEXT NOT NULL DEFAULT '',
+  summary TEXT NOT NULL DEFAULT '',
+  demo TEXT NOT NULL DEFAULT '',
+  stop_after INTEGER NOT NULL DEFAULT 0,
+  -- Marked done by the owner: not a delivery.
+  manual INTEGER NOT NULL DEFAULT 0,
+  -- The owner's verdict on a delivered result: '', 'accepted' or 'rejected'.
+  verdict TEXT NOT NULL DEFAULT '',
+  delivered_commit TEXT,
+  created INTEGER NOT NULL,
+  started INTEGER,
+  closed INTEGER
+);
+CREATE TABLE IF NOT EXISTS needs (
+  task INTEGER NOT NULL REFERENCES tasks(id),
+  needs INTEGER NOT NULL REFERENCES tasks(id),
+  PRIMARY KEY (task, needs)
+);
+-- Every agent turn, check and Git action, including Lead turns outside a task.
+CREATE TABLE IF NOT EXISTS steps (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  task INTEGER REFERENCES tasks(id),
+  run INTEGER NOT NULL DEFAULT 0,
+  round INTEGER NOT NULL DEFAULT 0,
+  step TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK (kind IN ('lead','developer','reviewer','check','git')),
+  provider TEXT, model TEXT, effort TEXT, session TEXT,
+  workflow TEXT, workflow_hash TEXT, prompt TEXT, prompt_hash TEXT,
+  state TEXT NOT NULL CHECK (state IN ('running','passed','failed','interrupted','error')),
+  sentence TEXT NOT NULL DEFAULT '',
+  result TEXT,
+  command TEXT, tree TEXT,
+  dir TEXT NOT NULL DEFAULT '',
+  started INTEGER NOT NULL, finished INTEGER,
+  input INTEGER, cached INTEGER, output INTEGER, cost REAL
+);
+CREATE INDEX IF NOT EXISTS steps_task ON steps(task, id);
+CREATE TABLE IF NOT EXISTS findings (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  task INTEGER NOT NULL REFERENCES tasks(id),
+  run INTEGER NOT NULL, round INTEGER NOT NULL,
+  title TEXT NOT NULL, label TEXT NOT NULL, reason TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS topics (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  task INTEGER REFERENCES tasks(id),
+  title TEXT NOT NULL,
+  created INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS messages (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  topic INTEGER NOT NULL REFERENCES topics(id) ON DELETE CASCADE,
+  author TEXT NOT NULL CHECK (author IN ('owner','lead','developer')),
+  body TEXT NOT NULL,
+  created INTEGER NOT NULL,
+  edited INTEGER,
+  -- The owner has seen it; the Lead has answered it.
+  seen INTEGER NOT NULL DEFAULT 0,
+  answered INTEGER NOT NULL DEFAULT 0
+);
+-- What a working developer must hear before it goes on.
+CREATE TABLE IF NOT EXISTS notes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  task INTEGER NOT NULL REFERENCES tasks(id),
+  body TEXT NOT NULL,
+  delivered INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  at INTEGER NOT NULL, task INTEGER, text TEXT NOT NULL
+);
+-- The exact prompt, workflow and memory texts that were in use.
+CREATE TABLE IF NOT EXISTS versions (
+  hash TEXT PRIMARY KEY, name TEXT NOT NULL, content TEXT NOT NULL, first_used INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);

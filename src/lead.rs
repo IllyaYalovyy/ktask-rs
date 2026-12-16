@@ -1,0 +1,629 @@
+//! The Lead works for the whole project. What it knows lives in the project memory, a file the
+//! owner can edit, and in one provider session that goes on from task to task.
+use crate::{
+    db::{Task, now},
+    prompt::{Vars, render},
+    text::{self, or_none},
+    turn::{Ask, Crew, End},
+};
+use anyhow::{Context, Result};
+use serde::{Deserialize, de::DeserializeOwned};
+use std::fs::File;
+
+#[derive(Deserialize)]
+pub struct Memory {
+    pub memory_add: Vec<Entry>,
+    pub memory_remove: Vec<String>,
+}
+
+#[derive(Deserialize)]
+pub struct Entry {
+    pub section: String,
+    pub text: String,
+}
+
+#[derive(Deserialize)]
+pub struct FollowUp {
+    pub title: String,
+    pub why: String,
+    pub who: String,
+    pub if_skipped: String,
+    pub advice: String,
+    pub technical: String,
+    pub complexity: String,
+}
+
+#[derive(Deserialize)]
+pub struct Design {
+    pub design: String,
+    pub complexity: Option<String>,
+    pub owner_question: Option<String>,
+}
+
+#[derive(Deserialize)]
+pub struct Verdict {
+    pub title: String,
+    pub label: String,
+    pub reason: String,
+}
+
+#[derive(Deserialize)]
+pub struct Decision {
+    pub accept: bool,
+    pub sentence: String,
+    pub findings: Vec<Verdict>,
+    pub plan: Option<String>,
+    pub summary: Option<String>,
+    pub follow_ups: Vec<FollowUp>,
+}
+
+#[derive(Deserialize)]
+pub struct Help {
+    pub plan: String,
+}
+
+#[derive(Deserialize)]
+pub struct Final {
+    pub action: String,
+    pub sentence: String,
+    pub summary: Option<String>,
+    pub replacement: Option<FollowUp>,
+}
+
+#[derive(Deserialize)]
+pub struct Answer {
+    pub answer: String,
+    pub owner_question: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct Reply {
+    reply: String,
+    tell_developer: bool,
+    note: Option<String>,
+    unblock: bool,
+}
+
+#[derive(Deserialize)]
+struct Groom {
+    items: Vec<GroomItem>,
+}
+
+#[derive(Deserialize)]
+struct GroomItem {
+    id: i64,
+    action: String,
+    reason: String,
+}
+
+#[derive(Deserialize)]
+struct WithMemory<T> {
+    #[serde(flatten)]
+    answer: T,
+    #[serde(flatten)]
+    memory: Memory,
+}
+
+/// The oldest generation of follow-ups that the Lead may put into the queue by itself. A
+/// follow-up of a follow-up waits for the owner, so the factory cannot feed itself.
+const LEAD_MAY_PROMOTE: i64 = 1;
+const FOLLOW_UPS_PER_TASK: i64 = 2;
+
+pub const EMPTY_MEMORY: &str = "# Project memory
+
+The Lead keeps this and reads it on every turn. Edit it freely.
+
+## Direction
+
+## Decisions
+
+## Supported use
+
+## Conventions
+
+## Lessons
+";
+
+impl Crew {
+    /// One turn of the Lead. Turns take place one after another, whoever asks for them.
+    pub fn lead<T: DeserializeOwned>(
+        &self,
+        task: Option<&Task>,
+        step: &str,
+        prompt: &str,
+        schema: &'static str,
+        vars: Vars,
+        workflow_hash: Option<&str>,
+    ) -> Result<End<T>> {
+        let lock = File::create(self.project.dir.join("lead.lock"))?;
+        lock.lock()?;
+        let model = &self.config.models["lead"];
+        let label = model.label();
+        let kept = self.db.meta("lead_session")?;
+        // "session turns label", written below.
+        let mut parts = kept.splitn(3, ' ');
+        let (id, turns) = (
+            parts.next().unwrap_or_default(),
+            parts.next().unwrap_or("0"),
+        );
+        let turns: i64 = turns.parse().unwrap_or(0);
+        let context: i64 = self.db.meta(&format!("context:{id}"))?.parse().unwrap_or(0);
+        // A provider that does not say how full the session is gets a fixed number of turns.
+        let full = context > self.config.lead_session_tokens || (context == 0 && turns >= 12);
+        let goes_on = !id.is_empty() && parts.next() == Some(&label) && !full;
+        let end = self.turn::<WithMemory<T>>(Ask {
+            task,
+            step,
+            kind: "lead",
+            model,
+            session: goes_on.then(|| id.to_owned()),
+            prompt: render(&self.project, prompt, &vars)?,
+            schema,
+            workflow_hash,
+            vars,
+        })?;
+        let (step, answer) = match end {
+            End::Answer { step, answer } => (step, answer),
+            End::Interrupted => return Ok(End::Interrupted),
+            End::Blocked(question) => return Ok(End::Blocked(question)),
+        };
+        let session: Option<String> =
+            self.db
+                .conn
+                .query_row("SELECT session FROM steps WHERE id=?1", [step], |r| {
+                    r.get(0)
+                })?;
+        if let Some(session) = session {
+            let turns = if session == id { turns + 1 } else { 1 };
+            self.db
+                .set_meta("lead_session", &format!("{session} {turns} {label}"))?;
+        }
+        self.remember(&answer.memory)?;
+        Ok(End::Answer {
+            step,
+            answer: answer.answer,
+        })
+    }
+
+    pub fn memory(&self) -> Result<String> {
+        self.project.read("memory.md")
+    }
+
+    fn remember(&self, change: &Memory) -> Result<()> {
+        if change.memory_add.is_empty() && change.memory_remove.is_empty() {
+            return Ok(());
+        }
+        // Read again: the owner may have edited the file during the turn.
+        let before = self.memory()?;
+        let after = change.apply(&before);
+        if after == before {
+            return Ok(());
+        }
+        for text in [&before, &after] {
+            self.db
+                .remember_version(&crate::files::hash(text), "memory", text)?;
+        }
+        self.project.write("memory.md", &after, true)?;
+        for entry in &change.memory_add {
+            self.db
+                .event(None, &format!("The Lead will remember: {}", entry.text))?;
+        }
+        Ok(())
+    }
+
+    /// The values every prompt about a task can use.
+    pub fn vars(&self, task: Option<&Task>) -> Result<Vars> {
+        let mut vars = Vars::from([
+            ("memory", self.memory()?),
+            ("history", self.delivered()?),
+            ("queue", list(&self.db.queue()?)),
+            ("incoming", list(&self.db.incoming()?)),
+            ("rejected", self.rejected()?),
+            ("task", String::new()),
+            ("state", String::new()),
+            ("task_id", String::new()),
+            ("title", String::new()),
+            ("owner_messages", String::new()),
+        ]);
+        if let Some(task) = task {
+            let said = self
+                .db
+                .messages("t.task = ?1 AND m.author = 'owner'", task.id)?;
+            vars.insert("task", text::brief(task));
+            vars.insert("state", format!("{}. {}", task.state, task.sentence));
+            vars.insert("task_id", task.id.to_string());
+            vars.insert("title", task.title.clone());
+            vars.insert("owner_messages", text::conversation(&said));
+            vars.insert("guidance", task.guidance.clone());
+            vars.insert("design", task.design.clone());
+            vars.insert("round", task.round.to_string());
+            vars.insert(
+                "demo_dir",
+                self.demo_dir(task.id).to_string_lossy().into_owned(),
+            );
+            let program = std::env::current_exe()?;
+            vars.insert("ask_command", format!("{} ask", program.display()));
+        }
+        Ok(vars)
+    }
+
+    fn delivered(&self) -> Result<String> {
+        let lines: Vec<String> = self
+            .db
+            .history()?
+            .iter()
+            .filter(|t| t.state == "done")
+            .take(25)
+            .map(|t| {
+                let verdict = if t.verdict == "rejected" {
+                    " (the owner rejected the result)"
+                } else {
+                    ""
+                };
+                format!("- #{} {}: {}{verdict}", t.id, t.title, t.sentence)
+            })
+            .collect();
+        Ok(or_none(lines.join("\n")))
+    }
+
+    fn rejected(&self) -> Result<String> {
+        let lines: Vec<String> = self
+            .db
+            .history()?
+            .iter()
+            .filter(|t| t.state == "canceled" && t.source == "lead")
+            .take(40)
+            .map(|t| format!("- {}: {}", t.title, t.sentence))
+            .collect();
+        Ok(or_none(lines.join("\n")))
+    }
+
+    /// Puts a follow-up into Incoming, if it tells the owner why it matters.
+    pub fn file_follow_up(&self, task: &Task, item: &FollowUp) -> Result<()> {
+        if [&item.title, &item.why, &item.who, &item.if_skipped]
+            .iter()
+            .any(|text| text.trim().is_empty())
+        {
+            return Ok(());
+        }
+        let filed: i64 = self.db.conn.query_row(
+            "SELECT count(*) FROM tasks WHERE source_task=?1 AND source='lead'",
+            [task.id],
+            |r| r.get(0),
+        )?;
+        if filed >= FOLLOW_UPS_PER_TASK {
+            return Ok(());
+        }
+        let id = self.db.add(&Task {
+            title: item.title.clone(),
+            why: item.why.clone(),
+            who: item.who.clone(),
+            if_skipped: item.if_skipped.clone(),
+            advice: item.advice.clone(),
+            details: item.technical.clone(),
+            complexity: item.complexity.clone(),
+            workflow: task.workflow.clone(),
+            state: "incoming".into(),
+            source: "lead".into(),
+            generation: task.generation + 1,
+            source_task: Some(task.id),
+            ..Task::default()
+        })?;
+        self.db
+            .event(Some(id), &format!("#{id} is in Incoming: {}", item.title))
+    }
+
+    /// Answers a developer who is waiting. `None` means that the owner interrupted.
+    pub fn lead_answer(&self, task: &Task, question: &str) -> Result<Option<Answer>> {
+        let topic = self.db.topic_for(Some(task.id))?;
+        let mut vars = self.vars(Some(task))?;
+        let before = self.db.messages("t.task = ?1", task.id)?;
+        vars.insert("discussion", or_none(text::conversation(&before)));
+        vars.insert("question", question.to_owned());
+        let End::Answer { answer, .. } =
+            self.lead::<Answer>(Some(task), "answer", "lead-answer", "answer", vars, None)?
+        else {
+            return Ok(None);
+        };
+        self.db.post(topic, "developer", question)?;
+        self.db.post(topic, "lead", &answer.answer)?;
+        Ok(Some(answer))
+    }
+
+    /// Asks the owner in the task's discussion and parks the task.
+    pub fn ask_owner(&self, task: i64, question: &str) -> Result<()> {
+        let topic = self.db.topic_for(Some(task))?;
+        self.db.post(topic, "lead", question)?;
+        self.db
+            .transition(task, "blocked", &format!("The Lead asks: {question}"))
+    }
+
+    /// Replies to everything the owner wrote since the Lead last looked.
+    pub fn reply_to_owner(&self) -> Result<()> {
+        loop {
+            let Some(first) = self
+                .db
+                .messages("NOT m.answered AND m.id > ?1", 0)?
+                .into_iter()
+                .next()
+            else {
+                return Ok(());
+            };
+            let new = self
+                .db
+                .messages("NOT m.answered AND m.topic = ?1", first.topic)?;
+            let before = self
+                .db
+                .messages("m.answered AND m.topic = ?1", first.topic)?;
+            let task_id: Option<i64> = self.db.conn.query_row(
+                "SELECT task FROM topics WHERE id=?1",
+                [first.topic],
+                |r| r.get(0),
+            )?;
+            let task = task_id.map(|id| self.db.task(id)).transpose()?;
+            let mut vars = self.vars(task.as_ref())?;
+            vars.insert("discussion", or_none(text::conversation(&before)));
+            let words = text::conversation(&new);
+            vars.insert("message", words.clone());
+            let End::Answer { answer, .. } =
+                self.lead::<Reply>(task.as_ref(), "reply", "lead-reply", "reply", vars, None)?
+            else {
+                return Ok(());
+            };
+            for message in &new {
+                self.db
+                    .conn
+                    .execute("UPDATE messages SET answered=1 WHERE id=?1", [message.id])?;
+            }
+            self.db.post(first.topic, "lead", &answer.reply)?;
+            let Some(task) = task_id.map(|id| self.db.task(id)).transpose()? else {
+                continue;
+            };
+            if answer.tell_developer && task.open() {
+                let mut note = words;
+                if let Some(extra) = answer.note.filter(|n| !n.trim().is_empty()) {
+                    note.push_str(&format!("\n\n[lead]\n{extra}"));
+                }
+                self.db.conn.execute(
+                    "INSERT INTO notes (task, body) VALUES (?1, ?2)",
+                    (task.id, &note),
+                )?;
+            }
+            if answer.unblock && task.state == "blocked" {
+                self.db
+                    .transition(task.id, "ready", "The owner answered.")?;
+            }
+        }
+    }
+
+    /// With an empty queue, the Lead looks once at what is new in Incoming. Returns whether
+    /// there is work again.
+    pub fn groom(&self) -> Result<bool> {
+        let items: Vec<Task> = self
+            .db
+            .incoming()?
+            .into_iter()
+            .filter(|t| t.source == "owner" || t.generation <= LEAD_MAY_PROMOTE)
+            .collect();
+        let newest = items.iter().map(|t| t.id).max().unwrap_or(0).to_string();
+        if items.is_empty() || self.db.meta("groomed")? == newest {
+            return Ok(false);
+        }
+        let mut vars = self.vars(None)?;
+        let described: Vec<String> = items
+            .iter()
+            .map(|t| format!("### #{} {}\n{}", t.id, t.title, text::brief(t)))
+            .collect();
+        vars.insert("incoming", described.join("\n\n"));
+        let End::Answer { answer, .. } =
+            self.lead::<Groom>(None, "groom", "lead-groom", "groom", vars, None)?
+        else {
+            return Ok(false);
+        };
+        self.db.set_meta("groomed", &newest)?;
+        let mut promoted = false;
+        for choice in &answer.items {
+            if !items.iter().any(|t| t.id == choice.id) {
+                continue;
+            }
+            match choice.action.as_str() {
+                "promote" => {
+                    let reason = format!("The Lead chose it: {}", choice.reason);
+                    self.db.transition(choice.id, "ready", &reason)?;
+                    promoted = true;
+                }
+                "reject" => {
+                    let reason = format!("The Lead rejected it: {}", choice.reason);
+                    self.db.transition(choice.id, "canceled", &reason)?;
+                }
+                _ => {}
+            }
+        }
+        Ok(promoted)
+    }
+}
+
+fn list(tasks: &[Task]) -> String {
+    let lines: Vec<String> = tasks
+        .iter()
+        .map(|t| format!("- #{} {}", t.id, t.title))
+        .collect();
+    or_none(lines.join("\n"))
+}
+
+impl Memory {
+    /// Adds and removes marked entries; everything the owner wrote stays as it is.
+    fn apply(&self, text: &str) -> String {
+        let mark = |line: &str| -> Option<i64> {
+            let (number, _) = line.trim_start().strip_prefix("- [M")?.split_once(']')?;
+            number.parse().ok()
+        };
+        let mut next = text.lines().filter_map(mark).max().unwrap_or(0);
+        let removed: Vec<i64> = self
+            .memory_remove
+            .iter()
+            .filter_map(|m| {
+                m.trim_matches(['[', ']', ' '])
+                    .strip_prefix('M')?
+                    .parse()
+                    .ok()
+            })
+            .collect();
+        let mut lines: Vec<String> = text
+            .lines()
+            .filter(|line| !mark(line).is_some_and(|id| removed.contains(&id)))
+            .map(str::to_owned)
+            .collect();
+        for entry in &self.memory_add {
+            let body = entry.text.split_whitespace().collect::<Vec<_>>().join(" ");
+            if body.is_empty() {
+                continue;
+            }
+            next += 1;
+            let heading = format!("## {}", entry.section);
+            let start = lines
+                .iter()
+                .position(|l| l.trim() == heading)
+                .unwrap_or_else(|| {
+                    lines.extend([String::new(), heading]);
+                    lines.len() - 1
+                });
+            let mut at = start + 1;
+            while at < lines.len() && !lines[at].starts_with("## ") {
+                at += 1;
+            }
+            while at > start + 1 && lines[at - 1].trim().is_empty() {
+                at -= 1;
+            }
+            lines.insert(at, format!("- [M{next}] {body}"));
+        }
+        lines.join("\n") + "\n"
+    }
+}
+
+impl Crew {
+    /// The change as reviewers and the Lead see it.
+    pub fn describe_change(
+        &self,
+        task: &Task,
+        repo: &crate::git::Repo,
+        vars: &mut Vars,
+    ) -> Result<()> {
+        vars.insert("base", repo.base()?);
+        let stat = repo.diffstat()?;
+        vars.insert(
+            "diffstat",
+            if stat.is_empty() {
+                "No files changed.".into()
+            } else {
+                stat
+            },
+        );
+        let claim = self
+            .db
+            .last_result(task, "kind='developer' AND state='passed'")?;
+        let claim = claim
+            .and_then(|s| s.result)
+            .and_then(|r| serde_json::from_str(&r).ok());
+        let claim: serde_json::Value = claim.unwrap_or_default();
+        vars.insert(
+            "claim",
+            format!(
+                "{}\n\nDemonstration:\n{}",
+                claim["sentence"].as_str().unwrap_or("Nothing."),
+                claim["demo"].as_str().unwrap_or("None.")
+            ),
+        );
+        let checks = self.db.query_steps(
+            "WHERE task=?1 AND run=?2 AND kind='check' AND id IN
+               (SELECT max(id) FROM steps WHERE task=?1 AND run=?2 AND kind='check' GROUP BY step)",
+            [task.id, task.run],
+        )?;
+        let lines: Vec<String> = checks
+            .iter()
+            .map(|c| format!("- {}: {}. {}", c.step, c.state, c.sentence))
+            .collect();
+        vars.insert("checks", or_none(lines.join("\n")));
+        vars.insert("settled", self.settled(task)?);
+        Ok(())
+    }
+
+    fn settled(&self, task: &Task) -> Result<String> {
+        let mut statement = self.db.conn.prepare(
+            "SELECT title, label, reason FROM findings
+             WHERE task=?1 AND run=?2 AND label <> 'blocker' ORDER BY id",
+        )?;
+        let lines = statement
+            .query_map([task.id, task.run], |r| {
+                let (title, label, reason): (String, String, String) =
+                    (r.get(0)?, r.get(1)?, r.get(2)?);
+                Ok(format!("- {title} ({label}): {reason}"))
+            })?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        Ok(lines.join("\n"))
+    }
+
+    /// What was tried so far, one line per step that did something.
+    pub fn attempts(&self, task: &Task) -> Result<String> {
+        let mut steps = self.db.query_steps(
+            "WHERE task=?1 AND run=?2 AND sentence<>'' ORDER BY id",
+            [task.id, task.run],
+        )?;
+        steps.retain(|s| s.finished.is_some());
+        let lines: Vec<String> = steps
+            .iter()
+            .map(|s| {
+                format!(
+                    "- {} ({}, repair {}): {}",
+                    s.step, s.state, s.round, s.sentence
+                )
+            })
+            .collect();
+        Ok(or_none(lines.join("\n")))
+    }
+
+    /// Whether the owner wrote about the task after the Lead last decided on it.
+    pub fn owner_spoke_since_decision(&self, task: &Task, step: &str) -> Result<bool> {
+        let decided: i64 = self
+            .db
+            .query_steps(
+                "WHERE task=?1 AND step=?2 ORDER BY id DESC LIMIT 1",
+                (task.id, step),
+            )?
+            .pop()
+            .context("no decision")
+            .map_or_else(|_| now(), |s| s.started);
+        let said = self
+            .db
+            .messages("t.task = ?1 AND m.author = 'owner'", task.id)?;
+        Ok(said.iter().any(|m| m.created > decided))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn memory_keeps_the_owners_text_and_replaces_marked_entries() {
+        let text =
+            "# Project memory\n\nMy own note.\n\n## Decisions\n- [M1] Use SQLite.\n\n## Lessons\n";
+        let change = Memory {
+            memory_add: vec![
+                Entry {
+                    section: "Decisions".into(),
+                    text: "One database\nper project.".into(),
+                },
+                Entry {
+                    section: "New".into(),
+                    text: "Added.".into(),
+                },
+            ],
+            memory_remove: vec!["[M1]".into()],
+        };
+        assert_eq!(
+            change.apply(text),
+            "# Project memory\n\nMy own note.\n\n## Decisions\n- [M2] One database per project.\n\n## Lessons\n\n## New\n- [M3] Added.\n"
+        );
+    }
+}

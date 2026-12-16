@@ -1,0 +1,55 @@
+# Lead design, implementation, review, Lead decision, full checks, delivery.
+#
+# Each step has one of:
+#   agent: lead | developer | reviewer   with  prompt: and output:
+#   check: focused | full                a command from the project's settings
+#   git: integrate | deliver
+# pass: and fail: name the next step. Without pass: the next step in the list follows.
+# repair: true marks the step that uses up one repair. After repair_limit, exhausted: follows.
+name: reviewed
+repair_limit: 3
+exhausted: last-call
+steps:
+  - id: design
+    agent: lead
+    prompt: lead-design
+    output: design
+  - id: implement
+    agent: developer
+    prompt: developer-implement
+    output: work
+  - id: check
+    check: focused
+    fail: repair
+  - id: review
+    agent: reviewer
+    prompt: review
+    output: review
+  - id: decide
+    agent: lead
+    prompt: lead-decide
+    output: decision
+    fail: repair
+  - id: integrate
+    git: integrate
+    fail: repair
+  - id: full
+    check: full
+    fail: repair
+  - id: deliver
+    git: deliver
+    moved: integrate
+    fail: repair
+    pass: done
+  - id: repair
+    agent: developer
+    prompt: developer-repair
+    output: work
+    repair: true
+    pass: check
+  - id: last-call
+    agent: lead
+    prompt: lead-final
+    output: final
+    pass: integrate
+    fail: stop

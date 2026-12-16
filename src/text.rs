@@ -1,0 +1,224 @@
+//! How tasks, times and lists are written, for people and for prompts alike.
+use crate::db::{Message, Task, now};
+use anyhow::{Result, bail};
+use time::{OffsetDateTime, UtcOffset};
+
+fn local(at: i64) -> OffsetDateTime {
+    let offset = UtcOffset::current_local_offset().unwrap_or(UtcOffset::UTC);
+    OffsetDateTime::from_unix_timestamp(at)
+        .unwrap_or(OffsetDateTime::UNIX_EPOCH)
+        .to_offset(offset)
+}
+
+pub fn clock(at: i64) -> String {
+    let t = local(at);
+    format!("{:02}:{:02}", t.hour(), t.minute())
+}
+
+/// Today's time, or the day for anything older.
+pub fn when(at: i64) -> String {
+    let t = local(at);
+    if t.date() == local(now()).date() {
+        return clock(at);
+    }
+    let month = t.month().to_string();
+    format!(
+        "{} {:>2} {:02}:{:02}",
+        &month[..3],
+        t.day(),
+        t.hour(),
+        t.minute()
+    )
+}
+
+pub fn duration(seconds: i64) -> String {
+    match seconds.max(0) {
+        s @ 0..60 => format!("{s}s"),
+        s @ 60..3600 => format!("{}m {:02}s", s / 60, s % 60),
+        s => format!("{}h {:02}m", s / 3600, s % 3600 / 60),
+    }
+}
+
+const SECTIONS: [(&str, &str); 9] = [
+    ("Title", "One line: what the task delivers."),
+    ("Goal", "The outcome, and why it matters."),
+    ("In scope", "Optional."),
+    ("Out of scope", "Optional."),
+    (
+        "Details",
+        "Optional: steps to reproduce, background, examples.",
+    ),
+    (
+        "Acceptance criteria",
+        "Optional: behaviour or tests that are required.",
+    ),
+    (
+        "Needs",
+        "Optional: tasks that must be done first, such as #12, #15.",
+    ),
+    ("Complexity", "S, M, L or XL."),
+    ("Workflow", "The name of a workflow."),
+];
+
+/// The task as a document the owner edits. Empty sections carry a hint.
+pub fn to_document(task: &Task) -> String {
+    let needs: Vec<String> = task.needs.iter().map(|id| format!("#{id}")).collect();
+    let values = [
+        task.title.clone(),
+        task.goal.clone(),
+        task.in_scope.clone(),
+        task.out_scope.clone(),
+        task.details.clone(),
+        task.criteria.clone(),
+        needs.join(", "),
+        task.complexity.clone(),
+        task.workflow.clone(),
+    ];
+    let mut out = String::new();
+    for ((name, hint), value) in SECTIONS.iter().zip(values) {
+        out.push_str(&format!("# {name}\n"));
+        if value.is_empty() {
+            out.push_str(&format!("<!-- {hint} -->\n\n"));
+        } else {
+            out.push_str(&format!("{}\n\n", value.trim()));
+        }
+    }
+    out
+}
+
+/// Reads an edited document back into `task`. Sections that are missing stay as they were.
+pub fn from_document(text: &str, task: &mut Task) -> Result<()> {
+    let mut current: Option<usize> = None;
+    let mut values: Vec<Option<String>> = vec![None; SECTIONS.len()];
+    for line in text.lines() {
+        let heading = line.strip_prefix("# ").and_then(|name| {
+            SECTIONS
+                .iter()
+                .position(|(section, _)| section.eq_ignore_ascii_case(name.trim()))
+        });
+        if let Some(index) = heading {
+            values[index] = Some(String::new());
+            current = Some(index);
+        } else if let Some(value) = current.and_then(|index| values[index].as_mut())
+            && !(line.starts_with("<!--") && line.trim_end().ends_with("-->"))
+        {
+            value.push_str(line);
+            value.push('\n');
+        }
+    }
+    let mut take = |index: usize| values[index].take().map(|v| v.trim().to_owned());
+    let fields = [
+        &mut task.title,
+        &mut task.goal,
+        &mut task.in_scope,
+        &mut task.out_scope,
+        &mut task.details,
+        &mut task.criteria,
+    ];
+    for (index, field) in fields.into_iter().enumerate() {
+        if let Some(value) = take(index) {
+            *field = value;
+        }
+    }
+    if let Some(needs) = take(6) {
+        task.needs = needs
+            .split(|c: char| !c.is_ascii_digit())
+            .filter(|part| !part.is_empty())
+            .map(str::parse)
+            .collect::<Result<_, _>>()?;
+    }
+    if let Some(complexity) = take(7) {
+        task.complexity = complexity.to_uppercase();
+    }
+    if let Some(workflow) = take(8) {
+        task.workflow = workflow;
+    }
+    task.title = task.title.replace('\n', " ");
+    if task.title.is_empty() {
+        bail!("The task needs a title.");
+    }
+    if !matches!(task.complexity.as_str(), "S" | "M" | "L" | "XL") {
+        bail!("Complexity is S, M, L or XL, not {:?}.", task.complexity);
+    }
+    Ok(())
+}
+
+/// What a task asks for, as Markdown without empty sections.
+pub fn brief(task: &Task) -> String {
+    let parts = [
+        ("Goal", &task.goal),
+        ("Why", &task.why),
+        ("Who runs into it", &task.who),
+        ("If it is skipped", &task.if_skipped),
+        ("Lead's advice", &task.advice),
+        ("In scope", &task.in_scope),
+        ("Out of scope", &task.out_scope),
+        ("Acceptance criteria", &task.criteria),
+        ("Details", &task.details),
+    ];
+    parts
+        .iter()
+        .filter(|(_, text)| !text.trim().is_empty())
+        .map(|(name, text)| format!("**{name}**\n{}", text.trim()))
+        .collect::<Vec<_>>()
+        .join("\n\n")
+}
+
+pub fn conversation(messages: &[Message]) -> String {
+    messages
+        .iter()
+        .map(|m| format!("[{} · {}]\n{}", m.author, when(m.created), m.body))
+        .collect::<Vec<_>>()
+        .join("\n\n")
+}
+
+/// The last part of a log, cut at a line.
+pub fn tail(text: &str, lines: usize, bytes: usize) -> String {
+    let all: Vec<&str> = text.lines().collect();
+    let mut kept = all[all.len().saturating_sub(lines)..].join("\n");
+    if kept.len() > bytes {
+        let start = kept.ceil_char_boundary(kept.len() - bytes);
+        kept = kept[start..]
+            .split_once('\n')
+            .map_or("", |(_, rest)| rest)
+            .to_owned();
+    }
+    kept
+}
+
+pub fn or_none(text: String) -> String {
+    if text.trim().is_empty() {
+        "None.".into()
+    } else {
+        text
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_task_document_survives_a_round_trip() {
+        let task = Task {
+            title: "Show which archive failed".into(),
+            goal: "Two files can have the same name.\n\nTell them apart.".into(),
+            needs: vec![3, 14],
+            complexity: "M".into(),
+            workflow: "reviewed".into(),
+            ..Task::default()
+        };
+        let mut read = Task::default();
+        from_document(&to_document(&task), &mut read).unwrap();
+        assert_eq!(read, task);
+    }
+
+    #[test]
+    fn a_document_without_a_title_is_refused() {
+        let text = to_document(&Task {
+            complexity: "M".into(),
+            ..Task::default()
+        });
+        assert!(from_document(&text, &mut Task::default()).is_err());
+    }
+}

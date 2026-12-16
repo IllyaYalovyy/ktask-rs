@@ -1,0 +1,26 @@
+# One developer, no review. The baseline to compare other workflows with.
+name: solo
+repair_limit: 3
+exhausted: stop
+steps:
+  - id: implement
+    agent: developer
+    prompt: developer-implement
+    output: work
+  - id: integrate
+    git: integrate
+    fail: repair
+  - id: full
+    check: full
+    fail: repair
+  - id: deliver
+    git: deliver
+    moved: integrate
+    fail: repair
+    pass: done
+  - id: repair
+    agent: developer
+    prompt: developer-repair
+    output: work
+    repair: true
+    pass: integrate

@@ -1,0 +1,444 @@
+//! One agent turn: started, watched, repaired when its answer cannot be read, and recorded.
+use crate::{
+    agent::{Provider, Report},
+    db::{Db, NewStep, Task, now},
+    files::{Config, Model, Project},
+    process::{self, Line, Spec, Tick},
+    prompt::{Rendered, Vars, render},
+};
+use anyhow::{Context, Result};
+use serde::de::DeserializeOwned;
+use std::{
+    fmt,
+    fs::{File, OpenOptions},
+    io::Write,
+    path::{Path, PathBuf},
+    time::Duration,
+};
+
+/// Work cannot go on until the owner does what the sentence says.
+#[derive(Debug)]
+pub struct Halt(pub String);
+
+impl fmt::Display for Halt {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(&self.0)
+    }
+}
+impl std::error::Error for Halt {}
+
+pub enum End<T> {
+    Answer {
+        step: i64,
+        answer: T,
+    },
+    /// The owner pressed Pause or Stop.
+    Interrupted,
+    /// The Lead needs the owner's decision first; the question is in the discussion.
+    Blocked(String),
+}
+
+pub struct Ask<'a> {
+    pub task: Option<&'a Task>,
+    pub step: &'a str,
+    pub kind: &'static str,
+    pub model: &'a Model,
+    pub session: Option<String>,
+    pub prompt: Rendered,
+    pub schema: &'static str,
+    pub workflow_hash: Option<&'a str>,
+    /// Values for the follow-up prompts of a developer turn.
+    pub vars: Vars,
+}
+
+pub struct Crew {
+    pub project: Project,
+    pub config: Config,
+    pub db: Db,
+    /// The runner stops when the owner presses Pause or Stop; a reply in the discussion does not.
+    pub obeys: bool,
+}
+
+/// A step's folder with everything it sent, received and showed.
+pub struct Record {
+    pub dir: PathBuf,
+    log: File,
+}
+
+impl Record {
+    pub fn log(&mut self, text: &str) -> Result<()> {
+        if !text.trim().is_empty() {
+            writeln!(self.log, "{}", text.trim_end())?;
+        }
+        Ok(())
+    }
+}
+
+fn append(path: &Path, text: &str) -> Result<()> {
+    let mut file = OpenOptions::new().create(true).append(true).open(path)?;
+    Ok(writeln!(file, "{}", text.trim_end())?)
+}
+
+impl Crew {
+    pub fn open(project: Project, obeys: bool) -> Result<Self> {
+        Ok(Self {
+            obeys,
+            config: project.config()?,
+            db: Db::open(&project)?,
+            project,
+        })
+    }
+
+    pub fn record(&self, step: i64, task: Option<i64>, name: &str) -> Result<Record> {
+        let owner = task.map_or("project".into(), |id| format!("task-{id}"));
+        let relative = format!("{owner}/{step:05}-{name}");
+        let dir = self.project.artifacts().join(&relative);
+        std::fs::create_dir_all(&dir)?;
+        self.db
+            .conn
+            .execute("UPDATE steps SET dir=?2 WHERE id=?1", (step, &relative))?;
+        Ok(Record {
+            log: OpenOptions::new()
+                .create(true)
+                .append(true)
+                .open(dir.join("log.txt"))?,
+            dir,
+        })
+    }
+
+    pub fn interrupted(&self) -> Result<bool> {
+        Ok(self.obeys && !self.db.meta("control")?.is_empty())
+    }
+
+    fn mailbox(&self, task: i64) -> PathBuf {
+        self.project.dir.join(format!("mailbox/task-{task}"))
+    }
+
+    /// Where a developer leaves what the owner should look at.
+    pub fn demo_dir(&self, task: i64) -> PathBuf {
+        self.project.artifacts().join(format!("task-{task}/demo"))
+    }
+
+    pub fn turn<T: DeserializeOwned>(&self, ask: Ask) -> Result<End<T>> {
+        let provider = Provider::parse(&ask.model.provider)?;
+        let developer = ask.kind == "developer";
+        self.db
+            .remember_version(ask.prompt.hash(), ask.prompt.name(), ask.prompt.source())?;
+        let step = self.db.start_step(&NewStep {
+            task: ask.task,
+            step: ask.step,
+            kind: ask.kind,
+            model: Some(ask.model),
+            workflow_hash: ask.workflow_hash,
+            prompt: Some((ask.prompt.name(), ask.prompt.hash())),
+            ..NewStep::default()
+        })?;
+        let mut record = self.record(step, ask.task.map(|t| t.id), ask.step)?;
+        let schema = self.project.read(&format!("schemas/{}.json", ask.schema))?;
+        let schema: serde_json::Value = serde_json::from_str(&schema)?;
+        let schema_file = record.dir.join("schema.json");
+        std::fs::write(&schema_file, schema.to_string())?;
+        let mut prompt = ask.prompt.clone();
+        let mut session = ask.session.clone();
+        let (mut errors, mut unreadable) = (0, 0);
+        loop {
+            append(&record.dir.join("prompt.md"), prompt.text())?;
+            record.log(&format!("── {} · {}", prompt.name(), ask.model.label()))?;
+            let mut extra = Vec::new();
+            let mut env = Vec::new();
+            if let (true, Some(task)) = (developer, ask.task) {
+                let demo = self.demo_dir(task.id);
+                std::fs::create_dir_all(&demo)?;
+                let mailbox = self.mailbox(task.id);
+                std::fs::create_dir_all(&mailbox)?;
+                env.push(("MK4_MAILBOX", mailbox.to_string_lossy().into_owned()));
+                extra.extend([demo, mailbox]);
+                self.db
+                    .conn
+                    .execute("UPDATE notes SET delivered=1 WHERE task=?1", [task.id])?;
+            }
+            let spec = Spec {
+                program: provider.program(),
+                args: provider.args(
+                    ask.model,
+                    session.as_deref(),
+                    developer,
+                    &schema.to_string(),
+                    &schema_file,
+                ),
+                input: prompt.text().to_owned(),
+                env,
+                write: developer,
+                extra,
+            };
+            let mut report = Report::new(provider);
+            let limit = Duration::from_secs(self.config.turn_timeout_minutes * 60);
+            let mut running = process::start(&self.project, &self.config, spec, limit)?;
+            let mut looked = std::time::Instant::now();
+            let reason = loop {
+                let tick = running.tick()?;
+                if let Tick::Line(line) = &tick {
+                    self.read_line(step, &mut record, &mut report, line)?;
+                }
+                // A chatty agent never leaves a quiet moment, so look by the clock as well.
+                if matches!(tick, Tick::Quiet) || looked.elapsed() > Duration::from_secs(1) {
+                    looked = std::time::Instant::now();
+                    if self.interrupted()? {
+                        break Reason::Interrupted;
+                    }
+                    if let (true, Some(task)) = (developer, ask.task) {
+                        if let Some(question) = self.answer_developer(task, &mut record)? {
+                            break Reason::Blocked(question);
+                        }
+                        if let Some(note) = self.note_for(task.id)? {
+                            break Reason::Note(note);
+                        }
+                    }
+                }
+                match tick {
+                    Tick::Exited(code) => break Reason::Exited(code),
+                    Tick::TimedOut => break Reason::TimedOut,
+                    Tick::Line(_) | Tick::Quiet => {}
+                }
+            };
+            drop(running);
+            if let Some(id) = &report.session {
+                session = Some(id.clone());
+            }
+            self.count(step, ask.model, &report)?;
+            match reason {
+                Reason::Interrupted => {
+                    self.db
+                        .end_step(step, "interrupted", "Interrupted by the owner.", None)?;
+                    return Ok(End::Interrupted);
+                }
+                Reason::Blocked(question) => {
+                    self.db.end_step(
+                        step,
+                        "interrupted",
+                        "Waits for the owner's decision.",
+                        None,
+                    )?;
+                    return Ok(End::Blocked(question));
+                }
+                Reason::Note(note) if session.is_some() => {
+                    record.log("── New information for the developer")?;
+                    let mut vars = ask.vars.clone();
+                    vars.insert("note", note);
+                    prompt = render(&self.project, "developer-note", &vars)?;
+                    continue;
+                }
+                Reason::Note(_) => continue,
+                Reason::TimedOut => {
+                    let minutes = self.config.turn_timeout_minutes;
+                    report.fail(&format!("The turn took longer than {minutes} minutes."));
+                }
+                Reason::Exited(code) if !report.completed && report.error.is_empty() => {
+                    report.fail(&format!("It ended early with exit code {code}."));
+                }
+                Reason::Exited(_) => {}
+            }
+            if report.completed {
+                let answer = report.answer.as_deref().unwrap_or_default();
+                match serde_json::from_str::<T>(answer) {
+                    Ok(parsed) => {
+                        std::fs::write(record.dir.join("answer.json"), answer)?;
+                        let value: serde_json::Value = serde_json::from_str(answer)?;
+                        let sentence = value["sentence"].as_str().unwrap_or_default();
+                        self.db.end_step(step, "passed", sentence, Some(answer))?;
+                        return Ok(End::Answer {
+                            step,
+                            answer: parsed,
+                        });
+                    }
+                    Err(error) => {
+                        unreadable += 1;
+                        if unreadable <= 2 && session.is_some() {
+                            record.log(&format!("── The answer could not be read: {error}"))?;
+                            let vars = Vars::from([("problem", error.to_string())]);
+                            prompt = render(&self.project, "fix-format", &vars)?;
+                            continue;
+                        }
+                        report.fail(&format!("Its answer could not be read: {error}"));
+                        errors = 3;
+                    }
+                }
+            }
+            if let Some(until) = report.limited_until {
+                if !self.wait_for_limit(ask.model, until)? {
+                    self.db
+                        .end_step(step, "interrupted", "Interrupted by the owner.", None)?;
+                    return Ok(End::Interrupted);
+                }
+            } else {
+                errors += 1;
+                let sentence = format!("{} failed: {}", ask.model.provider, report.error);
+                record.log(&format!("── {sentence}"))?;
+                if report.signed_out() {
+                    self.db.end_step(step, "error", &sentence, None)?;
+                    let fix = provider.sign_in();
+                    return Err(Halt(format!(
+                        "{} is signed out: {fix}, then press Run.",
+                        ask.model.provider
+                    ))
+                    .into());
+                }
+                if errors > 2 {
+                    self.db.end_step(step, "error", &sentence, None)?;
+                    return Err(Halt(sentence).into());
+                }
+            }
+            // Go on in the same session if there is one. A session that is gone starts anew.
+            if report.session.is_none() {
+                session = None;
+            }
+            prompt = if developer && session.is_some() {
+                render(&self.project, "developer-resume", &ask.vars)?
+            } else {
+                ask.prompt.clone()
+            };
+        }
+    }
+
+    fn read_line(
+        &self,
+        step: i64,
+        record: &mut Record,
+        report: &mut Report,
+        line: &Line,
+    ) -> Result<()> {
+        match line {
+            Line::Out(text) if !text.is_empty() => {
+                append(&record.dir.join("output.jsonl"), text)?;
+                let known = report.session.is_some();
+                let shown = report.line(text);
+                record.log(&shown)?;
+                if let (false, Some(session)) = (known, &report.session) {
+                    self.db.step_session(step, session)?;
+                }
+            }
+            Line::Err(text) => {
+                // Warnings are normal here; the text matters only if the turn fails.
+                record.log(text)?;
+                if !report.completed
+                    && report.error.is_empty()
+                    && text.to_lowercase().contains("error")
+                {
+                    report.fail(text);
+                }
+            }
+            Line::Out(_) => {}
+        }
+        Ok(())
+    }
+
+    fn count(&self, step: i64, model: &Model, report: &Report) -> Result<()> {
+        let mut usage = report.usage.clone();
+        let key = format!("{}/{}", model.provider, model.model);
+        if let (None, Some(price)) = (usage.cost, self.config.prices.get(&key)) {
+            let total = usage.input as f64 * price.input
+                + usage.cached as f64 * price.cached
+                + usage.output as f64 * price.output;
+            usage.cost = Some(total / 1_000_000.0);
+        }
+        if let Some(session) = report.session.as_ref().filter(|_| report.context > 0) {
+            self.db
+                .set_meta(&format!("context:{session}"), &report.context.to_string())?;
+        }
+        self.db.step_usage(step, &usage)
+    }
+
+    fn note_for(&self, task: i64) -> Result<Option<String>> {
+        let mut statement = self
+            .db
+            .conn
+            .prepare("SELECT body FROM notes WHERE task=?1 AND NOT delivered ORDER BY id")?;
+        let notes = statement
+            .query_map([task], |r| r.get::<_, String>(0))?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        Ok((!notes.is_empty()).then(|| notes.join("\n\n")))
+    }
+
+    /// Answers the questions the developer asked with `mk4 ask`. Returns the question that only
+    /// the owner can decide, if the Lead passed one on.
+    fn answer_developer(&self, task: &Task, record: &mut Record) -> Result<Option<String>> {
+        let Ok(entries) = std::fs::read_dir(self.mailbox(task.id)) else {
+            return Ok(None);
+        };
+        for entry in entries.flatten() {
+            let question_file = entry.path();
+            if question_file.extension().is_none_or(|e| e != "question") {
+                continue;
+            }
+            let answer_file = question_file.with_extension("answer");
+            let question = std::fs::read_to_string(&question_file)?;
+            record.log(&format!("── Question to the Lead: {question}"))?;
+            let Some(answer) = self.lead_answer(task, &question)? else {
+                return Ok(None); // Interrupted: the question is still there after Run.
+            };
+            record.log(&format!("── The Lead: {}", answer.answer))?;
+            let temporary = question_file.with_extension("new");
+            std::fs::write(&temporary, &answer.answer)?;
+            std::fs::rename(temporary, answer_file)?;
+            std::fs::remove_file(question_file)?;
+            if answer.owner_question.is_some() {
+                return Ok(answer.owner_question);
+            }
+        }
+        Ok(None)
+    }
+
+    /// Waits until the provider accepts work again. Returns false if the owner interrupted.
+    fn wait_for_limit(&self, model: &Model, until: i64) -> Result<bool> {
+        const RETRY: i64 = 15 * 60;
+        let until = if until > now() {
+            until + 30
+        } else {
+            now() + RETRY
+        };
+        let sentence = format!(
+            "The {} limit is reached. Work continues at {}.",
+            model.provider,
+            crate::text::clock(until)
+        );
+        self.db.event(None, &sentence)?;
+        self.db.set_meta("waiting", &sentence)?;
+        while now() < until {
+            if self.interrupted()? {
+                self.db.set_meta("waiting", "")?;
+                return Ok(false);
+            }
+            std::thread::sleep(Duration::from_secs(1));
+        }
+        self.db.set_meta("waiting", "")?;
+        Ok(true)
+    }
+}
+
+enum Reason {
+    Exited(i32),
+    TimedOut,
+    Interrupted,
+    Note(String),
+    Blocked(String),
+}
+
+/// `mk4 ask`, called by a developer inside its turn: leaves the question for the runner and
+/// waits for the answer. Asking the same question again returns the answer it already has.
+pub fn ask_from_inside(question: &str) -> Result<String> {
+    let mailbox = PathBuf::from(
+        std::env::var_os("MK4_MAILBOX")
+            .context("`mk4 ask` works only inside a developer's turn.")?,
+    );
+    let file = mailbox.join(crate::files::hash(question));
+    let answer = file.with_extension("answer");
+    if !answer.exists() && !file.with_extension("question").exists() {
+        let temporary = file.with_extension("draft");
+        std::fs::write(&temporary, question)?;
+        std::fs::rename(temporary, file.with_extension("question"))?;
+    }
+    while !answer.exists() {
+        std::thread::sleep(Duration::from_millis(300));
+    }
+    Ok(std::fs::read_to_string(answer)?)
+}

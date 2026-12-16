@@ -1,0 +1,32 @@
+[package]
+name = "mk4"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "ktask mk4: an autonomous software factory you can see into and change"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4.6", features = ["derive"] }
+crossterm = { version = "0.29", features = ["use-dev-tty"] }
+include_dir = "0.7"
+nix = { version = "0.31", features = ["signal", "process", "fs"] }
+ratatui = "0.30.2"
+rusqlite = { version = "0.41", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml_ng = "0.10"
+sha2 = "0.10"
+time = { version = "0.3.55", default-features = false, features = ["std", "local-offset"] }
+unicode-width = "0.2"
+
+[dev-dependencies]
+portable-pty = "0.9"
+tempfile = "3"
+vt100 = "0.16"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

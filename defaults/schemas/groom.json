@@ -1,0 +1,75 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "items",
+  "sentence",
+  "memory_add",
+  "memory_remove"
+ ],
+ "properties": {
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "action",
+     "reason"
+    ],
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "action": {
+      "type": "string",
+      "enum": [
+       "promote",
+       "reject",
+       "keep"
+      ]
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "sentence": {
+   "type": "string"
+  },
+  "memory_add": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "section",
+     "text"
+    ],
+    "properties": {
+     "section": {
+      "type": "string",
+      "enum": [
+       "Direction",
+       "Decisions",
+       "Supported use",
+       "Conventions",
+       "Lessons"
+      ]
+     },
+     "text": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "memory_remove": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

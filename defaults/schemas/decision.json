@@ -1,0 +1,140 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "accept",
+  "sentence",
+  "findings",
+  "plan",
+  "summary",
+  "follow_ups",
+  "memory_add",
+  "memory_remove"
+ ],
+ "properties": {
+  "accept": {
+   "type": "boolean"
+  },
+  "sentence": {
+   "type": "string"
+  },
+  "findings": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "title",
+     "label",
+     "reason"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string",
+      "enum": [
+       "blocker",
+       "follow-up",
+       "dismissed",
+       "duplicate"
+      ]
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "plan": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "summary": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "follow_ups": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "title",
+     "why",
+     "who",
+     "if_skipped",
+     "advice",
+     "technical",
+     "complexity"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "why": {
+      "type": "string"
+     },
+     "who": {
+      "type": "string"
+     },
+     "if_skipped": {
+      "type": "string"
+     },
+     "advice": {
+      "type": "string"
+     },
+     "technical": {
+      "type": "string"
+     },
+     "complexity": {
+      "type": "string",
+      "enum": [
+       "S",
+       "M",
+       "L",
+       "XL"
+      ]
+     }
+    }
+   }
+  },
+  "memory_add": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "section",
+     "text"
+    ],
+    "properties": {
+     "section": {
+      "type": "string",
+      "enum": [
+       "Direction",
+       "Decisions",
+       "Supported use",
+       "Conventions",
+       "Lessons"
+      ]
+     },
+     "text": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "memory_remove": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

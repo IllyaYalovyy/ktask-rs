@@ -1,0 +1,327 @@
+//! What the owner relies on, from a task to its delivery, through the real program.
+mod support;
+use support::World;
+
+#[test]
+fn a_task_is_built_reviewed_decided_and_published() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok; echo hello > hello.txt");
+    world.ok(&["add", "Say hello", "--goal", "Greet the user"]);
+    world.ok(&["run"]);
+    let shown = world.ok(&["show", "1"]);
+    assert!(
+        shown.contains("done") && shown.contains("The user can do it now."),
+        "{shown}"
+    );
+    assert_eq!(world.published("hello.txt").as_deref(), Some("hello\n"));
+    assert!(
+        world
+            .git("origin.git", &["log", "-1", "--format=%B", "main"])
+            .contains("mk4 task #1")
+    );
+    // The owner's own folder is never touched.
+    assert_eq!(world.git("toy", &["status", "--porcelain"]), "");
+    assert!(world.prompt("work.1").contains("Greet the user"));
+    assert!(world.prompt("work.1").contains("Keep it small."));
+    // The full check had passed on the same files, so it did not run twice.
+    assert!(
+        shown.contains("Passed before on exactly these files."),
+        "{shown}"
+    );
+    let stats = world.ok(&["stats"]);
+    assert!(stats.contains("Without repairs        100%"), "{stats}");
+}
+
+#[test]
+fn three_repairs_are_the_limit_and_the_lead_helps_from_the_second() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch nearly");
+    world.ok(&["add", "Never works"]);
+    world.ok(&["run"]);
+    let shown = world.ok(&["show", "1"]);
+    assert!(
+        shown.contains("failed") && shown.contains("The approach does not work."),
+        "{shown}"
+    );
+    assert!(world.prompt("work.2").contains("repair 1 of 3"));
+    assert!(!world.prompt("work.2").contains("Delete the extra code."));
+    assert!(world.prompt("work.3").contains("Delete the extra code."));
+    assert!(world.prompt("work.4").contains("repair 3 of 3"));
+    assert_eq!(world.prompt("work.5"), "", "a fourth repair");
+    // The developer keeps its session during the task.
+    assert!(
+        world
+            .prompt("work.4")
+            .starts_with("session=work-session-1\n")
+    );
+    assert_eq!(world.published("nearly"), None);
+}
+
+#[test]
+fn the_lead_turns_a_finding_into_a_repair_and_settles_the_rest() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    world.fake("review.1.json", r#"{"blockers":[{"title":"Crashes on start","location":"a","in_scope":true,"trigger":"t","evidence":"e","required":"r"}]}"#);
+    world.fake("decision.1.json", r#"{"accept":false,"sentence":"It crashes on start.","plan":"Open the file lazily.","summary":null,
+        "findings":[{"title":"Crashes on start","label":"blocker","reason":"Every user sees it."},{"title":"Rename x","label":"dismissed","reason":"Taste."}]}"#);
+    world.fake("work.2.sh", "echo fixed > fixed");
+    world.ok(&["add", "Start"]);
+    world.ok(&["run"]);
+    let repair = world.prompt("work.2");
+    assert!(
+        repair.contains("Open the file lazily.") && repair.contains("Every user sees it."),
+        "{repair}"
+    );
+    assert!(!repair.contains("Taste."));
+    assert!(
+        world
+            .prompt("review.2")
+            .contains("- Rename x (dismissed): Taste.")
+    );
+    assert!(world.published("fixed").is_some());
+}
+
+#[test]
+fn the_lead_remembers_across_tasks_and_the_owner_can_edit_it() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    world.fake(
+        "decision.1.json",
+        r#"{"memory_add":[{"section":"Decisions","text":"Dates are ISO."}]}"#,
+    );
+    world.fake("work.2.sh", "echo 2 > two");
+    world.ok(&["add", "One"]);
+    world.ok(&["add", "Two"]);
+    world.ok(&["run"]);
+    let second = world.prompt("design.2");
+    assert!(second.contains("- [M1] Dates are ISO."), "{second}");
+    assert!(
+        second.starts_with("session=design-session-1\n"),
+        "the Lead goes on in one session"
+    );
+    assert!(second.contains("- #1 One: "), "{second}");
+    assert!(world.prompt("work.2").contains("Dates are ISO."));
+    assert!(
+        world
+            .ok(&["files", "show", "memory.md"])
+            .contains("- [M1] Dates are ISO.")
+    );
+}
+
+#[test]
+fn a_developer_asks_the_lead_in_the_middle_of_its_work() {
+    let world = World::new();
+    let ask = format!(
+        "{} ask 'Which format?' > answer.txt; touch ok",
+        env!("CARGO_BIN_EXE_mk4")
+    );
+    world.fake("work.1.sh", &ask);
+    world.ok(&["add", "Export"]);
+    world.ok(&["run"]);
+    assert_eq!(
+        world.published("answer.txt").as_deref(),
+        Some("Do it the simple way.\n")
+    );
+    let talk = world.ok(&["discussion", "1"]);
+    assert!(
+        talk.contains("Which format?") && talk.contains("Do it the simple way."),
+        "{talk}"
+    );
+}
+
+#[test]
+fn a_question_for_the_owner_blocks_one_task_and_the_queue_goes_on() {
+    let world = World::new();
+    world.fake(
+        "design.1.json",
+        r#"{"owner_question":"Delete old files too?"}"#,
+    );
+    world.fake("work.1.sh", "touch ok");
+    world.fake(
+        "reply.1.json",
+        r#"{"reply":"Then I keep them.","unblock":true}"#,
+    );
+    world.ok(&["add", "Clean up"]);
+    world.ok(&["add", "Independent"]);
+    world.ok(&["run"]);
+    let status = world.ok(&["status"]);
+    assert!(
+        status.contains("#1    blocked") && !status.contains("#2"),
+        "{status}"
+    );
+    world.ok(&["discussion", "1"]);
+    // The Lead replies in a process of its own; this one holds the same lock.
+    world.ok(&["say", "--task", "1", "No, keep them."]);
+    world.ok(&["__reply"]);
+    world.ok(&["run"]);
+    assert!(world.prompt("work.2").contains("No, keep them."));
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
+fn the_owners_words_reach_a_working_developer() {
+    let world = World::new();
+    world.fake(
+        "reply.1.json",
+        r#"{"tell_developer":true,"note":"Change the colour first."}"#,
+    );
+    world.fake("work.2.sh", "touch ok");
+    world.ok(&["add", "Paint"]);
+    world.fake("work.1.sh", "touch started; sleep 600");
+    world.ok(&["run", "--detach"]);
+    support_wait(&world, "work.1");
+    world.ok(&["say", "--task", "1", "Make it blue."]);
+    support_wait(&world, "work.2");
+    let told = world.prompt("work.2");
+    assert!(
+        told.contains("Make it blue.") && told.contains("Change the colour first."),
+        "{told}"
+    );
+    assert!(told.starts_with("session=work-session-1\n"));
+    finish(&world);
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
+fn pause_and_stop_keep_the_work_and_run_goes_on() {
+    let world = World::new();
+    world.fake("work.1.sh", "echo half > half; sleep 600");
+    world.fake("work.2.sh", "touch ok");
+    world.ok(&["add", "Long work"]);
+    world.ok(&["run", "--detach"]);
+    support_wait(&world, "work.1");
+    world.ok(&["stop"]);
+    finish(&world);
+    assert!(world.ok(&["status"]).contains("#1    ready"));
+    world.ok(&["run"]);
+    assert!(
+        world
+            .prompt("work.2")
+            .contains("Your turn was interrupted.")
+    );
+    assert_eq!(
+        world.prompt("design.2"),
+        "",
+        "finished steps are not repeated"
+    );
+    assert!(world.published("half").is_some() && world.published("ok").is_some());
+}
+
+#[test]
+fn incoming_never_runs_by_itself_and_follow_ups_of_follow_ups_wait_for_the_owner() {
+    let world = World::new();
+    let follow_up = |title: &str| {
+        format!(
+            r#"{{"follow_ups":[{{"title":"{title}","why":"People lose track.","who":"Everyone.","if_skipped":"They search.","advice":"Do it.","technical":"src","complexity":"S"}},
+            {{"title":"No reason","why":" ","who":"","if_skipped":"","advice":"","technical":"","complexity":"S"}}]}}"#
+        )
+    };
+    world.fake("decision.1.json", &follow_up("First"));
+    world.fake("decision.2.json", &follow_up("Second"));
+    world.fake("work.1.sh", "touch ok");
+    world.fake("work.2.sh", "echo 2 > two");
+    world.fake(
+        "groom.1.json",
+        r#"{"items":[{"id":2,"action":"promote","reason":"Worth it."}]}"#,
+    );
+    world.fake(
+        "groom.2.json",
+        r#"{"items":[{"id":3,"action":"promote","reason":"More work."}]}"#,
+    );
+    world.ok(&["add", "Start"]);
+    world.ok(&["run"]);
+    assert!(world.prompt("groom.1").contains("People lose track."));
+    assert!(world.ok(&["show", "2"]).contains("done"));
+    assert!(
+        world.ok(&["show", "3"]).contains("incoming"),
+        "the Lead must not feed itself"
+    );
+    assert!(
+        world.refused(&["show", "4"]).contains("no task #4"),
+        "a follow-up without a reason"
+    );
+    world.ok(&["cancel", "3", "Not needed"]);
+    world.fake("work.3.sh", "echo 3 > three");
+    world.ok(&["add", "Another"]);
+    world.ok(&["run"]);
+    assert!(world.prompt("decision.3").contains("- Second: Not needed"));
+}
+
+#[test]
+fn newer_work_on_the_base_branch_is_merged_and_checked_before_delivery() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok; echo mine > shared.txt");
+    world.fake(
+        "decision.1.sh",
+        "cd ../../../../toy && echo theirs > shared.txt && git add -A && git commit -qm Other && git push -q",
+    );
+    world.fake("work.2.sh", "printf 'theirs\\nmine\\n' > shared.txt");
+    world.ok(&["add", "Share"]);
+    world.ok(&["run"]);
+    assert!(
+        world.prompt("work.2").contains("shared.txt"),
+        "{}",
+        world.ok(&["show", "1"])
+    );
+    assert_eq!(
+        world.published("shared.txt").as_deref(),
+        Some("theirs\nmine\n")
+    );
+    assert_eq!(
+        world.git("origin.git", &["rev-list", "--count", "main"]),
+        "3"
+    );
+}
+
+#[test]
+fn an_edited_prompt_is_what_the_agent_gets() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    let editor = world.path("bin/editor");
+    std::fs::write(
+        &editor,
+        "#!/bin/sh\necho 'Speak like a pirate. {{title}}' > \"$1\"\n",
+    )
+    .unwrap();
+    std::fs::set_permissions(&editor, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+    world.ok(&["files", "edit", "prompts/developer-implement.md"]);
+    world.ok(&["add", "Sail"]);
+    world.ok(&["run"]);
+    assert_eq!(
+        world.prompt("work.1"),
+        "session=None\nSpeak like a pirate. Sail\n"
+    );
+    std::fs::write(&editor, "#!/bin/sh\necho '{{nonsense}}' > \"$1\"\n").unwrap();
+    assert!(
+        world
+            .refused(&["files", "edit", "prompts/review.md"])
+            .contains("nonsense")
+    );
+    world.ok(&["files", "reset", "prompts/developer-implement.md"]);
+    assert!(
+        world
+            .ok(&["files", "show", "prompts/developer-implement.md"])
+            .contains("You are the developer.")
+    );
+}
+
+/// Waits for an agent's turn to begin, which the fake agent marks with a file.
+fn support_wait(world: &World, turn: &str) {
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
+    while world.prompt(turn).is_empty() {
+        assert!(
+            std::time::Instant::now() < deadline,
+            "{turn} never began: {}",
+            world.ok(&["status"])
+        );
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+}
+
+/// Waits for the background runner to release its lock.
+fn finish(world: &World) {
+    std::fs::File::create(world.path("mk4/projects/toy/runner.lock"))
+        .unwrap()
+        .lock()
+        .unwrap();
+}

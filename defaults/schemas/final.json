@@ -1,0 +1,111 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "action",
+  "sentence",
+  "summary",
+  "replacement",
+  "memory_add",
+  "memory_remove"
+ ],
+ "properties": {
+  "action": {
+   "type": "string",
+   "enum": [
+    "accept",
+    "stop"
+   ]
+  },
+  "sentence": {
+   "type": "string"
+  },
+  "summary": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "replacement": {
+   "anyOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "title",
+      "why",
+      "who",
+      "if_skipped",
+      "advice",
+      "technical",
+      "complexity"
+     ],
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "why": {
+       "type": "string"
+      },
+      "who": {
+       "type": "string"
+      },
+      "if_skipped": {
+       "type": "string"
+      },
+      "advice": {
+       "type": "string"
+      },
+      "technical": {
+       "type": "string"
+      },
+      "complexity": {
+       "type": "string",
+       "enum": [
+        "S",
+        "M",
+        "L",
+        "XL"
+       ]
+      }
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "memory_add": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "section",
+     "text"
+    ],
+    "properties": {
+     "section": {
+      "type": "string",
+      "enum": [
+       "Direction",
+       "Decisions",
+       "Supported use",
+       "Conventions",
+       "Lessons"
+      ]
+     },
+     "text": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "memory_remove": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

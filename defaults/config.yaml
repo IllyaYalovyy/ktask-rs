@@ -1,0 +1,40 @@
+# Settings for every project. A project can override models: in its own project.yaml.
+
+models:
+  lead:     {provider: claude, model: claude-fable-5-2, effort: high}
+  reviewer: {provider: codex, model: gpt-6.2-astra, effort: high}
+  # The developer's model follows the task's complexity.
+  S:  {provider: claude, model: claude-sonnet-5-5, effort: medium}
+  M:  {provider: claude, model: claude-opus-5-5, effort: high}
+  L:  {provider: claude, model: claude-opus-5-5, effort: xhigh}
+  XL: {provider: claude, model: claude-fable-5-2, effort: high}
+
+default_workflow: reviewed
+default_complexity: M
+
+# The Lead keeps one session across tasks and starts a new one, from the project
+# memory, when its context passes this many tokens.
+lead_session_tokens: 150000
+
+# A turn or check that runs longer is stopped.
+turn_timeout_minutes: 180
+check_timeout_minutes: 120
+
+# Agents and checks can write only to the project's clone, /tmp and these folders.
+writable:
+  - ~/.claude
+  - ~/.claude.json
+  - ~/.codex
+  - ~/.cargo
+  - ~/.rustup
+  - ~/.cache
+  - ~/.gradle
+  - ~/.android
+  - ~/.npm
+  - ~/.pub-cache
+  - ~/.dart-tool
+  - ~/.config/flutter
+
+# Optional prices in USD per million tokens, for providers that report no cost:
+#   codex/gpt-6.2-astra: {input: 0, cached: 0, output: 0}
+prices: {}

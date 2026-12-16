@@ -1,0 +1,609 @@
+//! One project's database. Every statement is short, so a writer never holds the others up.
+use crate::{agent::Usage, files::Project};
+use anyhow::{Context, Result, bail};
+use rusqlite::{Connection, OptionalExtension, Row, params};
+use std::time::Duration;
+
+pub struct Db {
+    pub conn: Connection,
+}
+
+pub fn now() -> i64 {
+    time::OffsetDateTime::now_utc().unix_timestamp()
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Task {
+    pub id: i64,
+    pub title: String,
+    pub goal: String,
+    pub in_scope: String,
+    pub out_scope: String,
+    pub details: String,
+    pub criteria: String,
+    pub complexity: String,
+    pub workflow: String,
+    pub state: String,
+    pub source: String,
+    pub generation: i64,
+    pub source_task: Option<i64>,
+    pub why: String,
+    pub who: String,
+    pub if_skipped: String,
+    pub advice: String,
+    pub run: i64,
+    pub round: i64,
+    pub cursor: Option<String>,
+    pub guidance: String,
+    pub design: String,
+    pub sentence: String,
+    pub summary: String,
+    pub demo: String,
+    pub stop_after: bool,
+    pub manual: bool,
+    pub verdict: String,
+    pub delivered_commit: Option<String>,
+    pub created: i64,
+    pub started: Option<i64>,
+    pub closed: Option<i64>,
+    pub needs: Vec<i64>,
+}
+
+impl Task {
+    fn from(row: &Row) -> rusqlite::Result<Self> {
+        Ok(Self {
+            id: row.get("id")?,
+            title: row.get("title")?,
+            goal: row.get("goal")?,
+            in_scope: row.get("in_scope")?,
+            out_scope: row.get("out_scope")?,
+            details: row.get("details")?,
+            criteria: row.get("criteria")?,
+            complexity: row.get("complexity")?,
+            workflow: row.get("workflow")?,
+            state: row.get("state")?,
+            source: row.get("source")?,
+            generation: row.get("generation")?,
+            source_task: row.get("source_task")?,
+            why: row.get("why")?,
+            who: row.get("who")?,
+            if_skipped: row.get("if_skipped")?,
+            advice: row.get("advice")?,
+            run: row.get("run")?,
+            round: row.get("round")?,
+            cursor: row.get("cursor")?,
+            guidance: row.get("guidance")?,
+            design: row.get("design")?,
+            sentence: row.get("sentence")?,
+            summary: row.get("summary")?,
+            demo: row.get("demo")?,
+            stop_after: row.get("stop_after")?,
+            manual: row.get("manual")?,
+            verdict: row.get("verdict")?,
+            delivered_commit: row.get("delivered_commit")?,
+            created: row.get("created")?,
+            started: row.get("started")?,
+            closed: row.get("closed")?,
+            needs: row
+                .get::<_, Option<String>>("needs")?
+                .iter()
+                .flat_map(|ids| ids.split(','))
+                .filter_map(|id| id.parse().ok())
+                .collect(),
+        })
+    }
+
+    pub fn open(&self) -> bool {
+        matches!(
+            self.state.as_str(),
+            "ready" | "active" | "blocked" | "failed"
+        )
+    }
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct StepRow {
+    pub id: i64,
+    pub task: Option<i64>,
+    pub run: i64,
+    pub round: i64,
+    pub step: String,
+    pub kind: String,
+    pub model: String,
+    pub session: Option<String>,
+    pub prompt: Option<String>,
+    pub state: String,
+    pub sentence: String,
+    pub result: Option<String>,
+    pub dir: String,
+    pub started: i64,
+    pub finished: Option<i64>,
+    pub cost: Option<f64>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Topic {
+    pub id: i64,
+    pub task: Option<i64>,
+    pub title: String,
+    pub total: i64,
+    pub unread: i64,
+}
+
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Message {
+    pub id: i64,
+    pub topic: i64,
+    pub author: String,
+    pub body: String,
+    pub created: i64,
+    pub edited: bool,
+}
+
+/// What a step starts with; the rest is recorded when it ends.
+#[derive(Default)]
+pub struct NewStep<'a> {
+    pub task: Option<&'a Task>,
+    pub step: &'a str,
+    pub kind: &'a str,
+    pub model: Option<&'a crate::files::Model>,
+    pub workflow_hash: Option<&'a str>,
+    pub prompt: Option<(&'a str, &'a str)>,
+    pub command: Option<&'a str>,
+    pub tree: Option<&'a str>,
+}
+
+const TASKS: &str = "SELECT t.*, (SELECT group_concat(needs) FROM needs WHERE task = t.id) AS needs
+                     FROM tasks t";
+
+impl Db {
+    pub fn open(project: &Project) -> Result<Self> {
+        let conn = Connection::open(project.dir.join("project.db"))?;
+        conn.busy_timeout(Duration::from_secs(20))?;
+        conn.pragma_update(None, "journal_mode", "WAL")?;
+        conn.pragma_update(None, "synchronous", "NORMAL")?;
+        conn.pragma_update(None, "foreign_keys", true)?;
+        conn.execute_batch(include_str!("schema.sql"))?;
+        Ok(Self { conn })
+    }
+
+    /// Changes when another connection wrote something.
+    pub fn data_version(&self) -> Result<i64> {
+        Ok(self
+            .conn
+            .pragma_query_value(None, "data_version", |r| r.get(0))?)
+    }
+
+    // Tasks
+
+    pub fn task(&self, id: i64) -> Result<Task> {
+        self.conn
+            .query_row(&format!("{TASKS} WHERE t.id = ?1"), [id], Task::from)
+            .optional()?
+            .with_context(|| format!("There is no task #{id}."))
+    }
+
+    fn tasks(&self, filter: &str) -> Result<Vec<Task>> {
+        let mut statement = self.conn.prepare(&format!("{TASKS} {filter}"))?;
+        let rows = statement.query_map([], Task::from)?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    pub fn queue(&self) -> Result<Vec<Task>> {
+        self.tasks("WHERE state IN ('ready','active','blocked','failed') ORDER BY position, id")
+    }
+
+    pub fn incoming(&self) -> Result<Vec<Task>> {
+        self.tasks("WHERE state = 'incoming' ORDER BY position, id")
+    }
+
+    pub fn history(&self) -> Result<Vec<Task>> {
+        self.tasks("WHERE state IN ('done','canceled') ORDER BY closed DESC, id DESC")
+    }
+
+    pub fn add(&self, task: &Task) -> Result<i64> {
+        self.conn.execute(
+            "INSERT INTO tasks (title, goal, in_scope, out_scope, details, criteria, complexity,
+               workflow, state, position, source, generation, source_task, why, who, if_skipped,
+               advice, created)
+             VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,
+               (SELECT coalesce(max(position), 0) + 1 FROM tasks),
+               ?10,?11,?12,?13,?14,?15,?16,?17)",
+            params![
+                task.title,
+                task.goal,
+                task.in_scope,
+                task.out_scope,
+                task.details,
+                task.criteria,
+                task.complexity,
+                task.workflow,
+                task.state,
+                task.source,
+                task.generation,
+                task.source_task,
+                task.why,
+                task.who,
+                task.if_skipped,
+                task.advice,
+                now()
+            ],
+        )?;
+        let id = self.conn.last_insert_rowid();
+        self.set_needs(id, &task.needs)?;
+        Ok(id)
+    }
+
+    /// Stores the owner's changes to what the task asks for.
+    pub fn update(&self, task: &Task) -> Result<()> {
+        if matches!(task.state.as_str(), "done" | "canceled") {
+            bail!("Task #{} is closed and cannot be edited.", task.id);
+        }
+        let before = self.task(task.id)?.needs;
+        self.set_needs(task.id, &task.needs)?;
+        if let Err(error) = self.order_is_valid() {
+            self.set_needs(task.id, &before)?;
+            return Err(error);
+        }
+        self.conn.execute(
+            "UPDATE tasks SET title=?2, goal=?3, in_scope=?4, out_scope=?5, details=?6,
+               criteria=?7, complexity=?8, workflow=?9 WHERE id=?1",
+            params![
+                task.id,
+                task.title,
+                task.goal,
+                task.in_scope,
+                task.out_scope,
+                task.details,
+                task.criteria,
+                task.complexity,
+                task.workflow
+            ],
+        )?;
+        Ok(())
+    }
+
+    fn set_needs(&self, id: i64, needs: &[i64]) -> Result<()> {
+        self.conn
+            .execute("DELETE FROM needs WHERE task = ?1", [id])?;
+        for other in needs {
+            self.task(*other)?;
+            self.conn.execute(
+                "INSERT INTO needs (task, needs) VALUES (?1, ?2)",
+                [id, *other],
+            )?;
+        }
+        Ok(())
+    }
+
+    /// No open task stands before one it needs. That also rules out circles.
+    fn order_is_valid(&self) -> Result<()> {
+        let wrong: Option<(i64, i64)> = self
+            .conn
+            .query_row(
+                "SELECT a.id, b.id FROM needs n JOIN tasks a ON a.id = n.task
+                 JOIN tasks b ON b.id = n.needs
+                 WHERE a.state NOT IN ('done','canceled','incoming') 
+                   AND b.state NOT IN ('done','canceled')
+                   AND (b.position >= a.position OR a.id = b.id) LIMIT 1",
+                [],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .optional()?;
+        if let Some((task, needs)) = wrong {
+            bail!("Task #{task} needs #{needs}, so #{needs} has to come first in the queue.");
+        }
+        Ok(())
+    }
+
+    /// Moves a task directly after another one, or to the front.
+    pub fn move_after(&self, id: i64, after: Option<i64>) -> Result<()> {
+        let old: f64 = self.position(id)?;
+        let low = match after {
+            Some(after) => self.position(after)?,
+            None => self.conn.query_row(
+                "SELECT coalesce(min(position), 0) - 2 FROM tasks",
+                [],
+                |r| r.get(0),
+            )?,
+        };
+        let high: f64 = self.conn.query_row(
+            "SELECT coalesce(min(position), ?1 + 2) FROM tasks WHERE position > ?1 AND id <> ?2",
+            params![low, id],
+            |r| r.get(0),
+        )?;
+        self.set(id, "position", (low + high) / 2.0)?;
+        if let Err(error) = self.order_is_valid() {
+            self.set(id, "position", old)?;
+            return Err(error);
+        }
+        Ok(())
+    }
+
+    fn position(&self, id: i64) -> Result<f64> {
+        Ok(self
+            .conn
+            .query_row("SELECT position FROM tasks WHERE id=?1", [id], |r| r.get(0))?)
+    }
+
+    /// Sets one column of a task. `column` is always a literal of the program.
+    pub fn set(&self, id: i64, column: &'static str, value: impl rusqlite::ToSql) -> Result<()> {
+        self.conn.execute(
+            &format!("UPDATE tasks SET {column} = ?2 WHERE id = ?1"),
+            params![id, value],
+        )?;
+        Ok(())
+    }
+
+    /// Changes the state if the life cycle allows it, with one sentence that says why.
+    pub fn transition(&self, id: i64, to: &str, sentence: &str) -> Result<()> {
+        let from = self.task(id)?.state;
+        let allowed = matches!(
+            (from.as_str(), to),
+            ("incoming", "ready" | "canceled")
+                | (
+                    "ready",
+                    "incoming" | "active" | "blocked" | "canceled" | "done"
+                )
+                | ("active", "ready" | "blocked" | "failed" | "done")
+                | (
+                    "blocked" | "failed",
+                    "ready" | "incoming" | "canceled" | "done"
+                )
+        );
+        if !allowed {
+            bail!("Task #{id} is {from}; it cannot become {to}.");
+        }
+        let closed = matches!(to, "done" | "canceled").then(now);
+        self.conn.execute(
+            "UPDATE tasks SET state=?2, sentence=?3, closed=?4 WHERE id=?1",
+            params![id, to, sentence, closed],
+        )?;
+        if from == "incoming" && to == "ready" {
+            // Approved work joins the end of the queue, or goes before what already waits for it.
+            self.conn.execute(
+                "UPDATE tasks SET position=coalesce(
+                   (SELECT (w.position + coalesce((SELECT max(p.position) FROM tasks p
+                              WHERE p.position < w.position), w.position - 1)) / 2
+                    FROM needs n JOIN tasks w ON w.id = n.task
+                    WHERE n.needs = ?1 AND w.state NOT IN ('done','canceled','incoming')
+                    ORDER BY w.position LIMIT 1),
+                   (SELECT max(position)+1 FROM tasks)) WHERE id=?1",
+                [id],
+            )?;
+        }
+        self.event(Some(id), &format!("#{id} is {to}. {sentence}"))
+    }
+
+    /// The next task that can run: the active one, else the first ready one whose needs are met.
+    pub fn next(&self) -> Result<Option<Task>> {
+        Ok(self
+            .tasks(
+                "WHERE state = 'active' OR (state = 'ready' AND NOT EXISTS (
+                   SELECT 1 FROM needs n JOIN tasks o ON o.id = n.needs
+                   WHERE n.task = t.id AND o.state NOT IN ('done','canceled')))
+                 ORDER BY state = 'active' DESC, position, id LIMIT 1",
+            )?
+            .pop())
+    }
+
+    // Steps
+
+    pub fn start_step(&self, new: &NewStep) -> Result<i64> {
+        let task = new.task;
+        self.conn.execute(
+            "INSERT INTO steps (task, run, round, step, kind, provider, model, effort, workflow,
+               workflow_hash, prompt, prompt_hash, command, tree, state, started)
+             VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,'running',?15)",
+            params![
+                task.map(|t| t.id),
+                task.map_or(0, |t| t.run),
+                task.map_or(0, |t| t.round),
+                new.step,
+                new.kind,
+                new.model.map(|m| &m.provider),
+                new.model.map(|m| &m.model),
+                new.model.and_then(|m| m.effort.as_ref()),
+                task.map(|t| &t.workflow),
+                new.workflow_hash,
+                new.prompt.map(|p| p.0),
+                new.prompt.map(|p| p.1),
+                new.command,
+                new.tree,
+                now()
+            ],
+        )?;
+        Ok(self.conn.last_insert_rowid())
+    }
+
+    pub fn end_step(
+        &self,
+        id: i64,
+        state: &str,
+        sentence: &str,
+        result: Option<&str>,
+    ) -> Result<()> {
+        self.conn.execute(
+            "UPDATE steps SET state=?2, sentence=?3, result=?4, finished=?5 WHERE id=?1",
+            params![id, state, sentence, result, now()],
+        )?;
+        Ok(())
+    }
+
+    pub fn step_session(&self, id: i64, session: &str) -> Result<()> {
+        self.conn.execute(
+            "UPDATE steps SET session=?2 WHERE id=?1",
+            params![id, session],
+        )?;
+        Ok(())
+    }
+
+    /// Adds what one provider turn used; a step can take several turns.
+    pub fn step_usage(&self, id: i64, usage: &Usage) -> Result<()> {
+        self.conn.execute(
+            "UPDATE steps SET input=coalesce(input,0)+?2, cached=coalesce(cached,0)+?3,
+               output=coalesce(output,0)+?4,
+               cost=CASE WHEN ?5 IS NULL THEN cost ELSE coalesce(cost,0)+?5 END WHERE id=?1",
+            params![id, usage.input, usage.cached, usage.output, usage.cost],
+        )?;
+        Ok(())
+    }
+
+    pub fn steps(&self, task: i64) -> Result<Vec<StepRow>> {
+        self.query_steps("WHERE task = ?1 ORDER BY id DESC", [task])
+    }
+
+    pub fn query_steps(&self, filter: &str, values: impl rusqlite::Params) -> Result<Vec<StepRow>> {
+        let mut statement = self
+            .conn
+            .prepare(&format!("SELECT * FROM steps {filter}"))?;
+        let rows = statement.query_map(values, |row| {
+            let model: Option<String> = row.get("model")?;
+            let effort: Option<String> = row.get("effort")?;
+            Ok(StepRow {
+                id: row.get("id")?,
+                task: row.get("task")?,
+                run: row.get("run")?,
+                round: row.get("round")?,
+                step: row.get("step")?,
+                kind: row.get("kind")?,
+                model: [model, effort]
+                    .into_iter()
+                    .flatten()
+                    .collect::<Vec<_>>()
+                    .join(" "),
+                session: row.get("session")?,
+                prompt: row.get("prompt")?,
+                state: row.get("state")?,
+                sentence: row.get("sentence")?,
+                result: row.get("result")?,
+                dir: row.get("dir")?,
+                started: row.get("started")?,
+                finished: row.get("finished")?,
+                cost: row.get("cost")?,
+            })
+        })?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// The newest result of a kind of step in the task's current attempt.
+    pub fn last_result(&self, task: &Task, filter: &str) -> Result<Option<StepRow>> {
+        Ok(self
+            .query_steps(
+                &format!("WHERE task=?1 AND run=?2 AND {filter} ORDER BY id DESC LIMIT 1"),
+                [task.id, task.run],
+            )?
+            .pop())
+    }
+
+    // Discussion
+
+    /// The topic for a task, or the project's own topic, created when first needed.
+    pub fn topic_for(&self, task: Option<i64>) -> Result<i64> {
+        let found = self
+            .conn
+            .query_row(
+                "SELECT id FROM topics WHERE task IS ?1 ORDER BY id LIMIT 1",
+                [task],
+                |r| r.get(0),
+            )
+            .optional()?;
+        match (found, task) {
+            (Some(id), _) => Ok(id),
+            (None, Some(id)) => self.new_topic(task, &self.task(id)?.title),
+            (None, None) => self.new_topic(None, "Project"),
+        }
+    }
+
+    pub fn new_topic(&self, task: Option<i64>, title: &str) -> Result<i64> {
+        self.conn.execute(
+            "INSERT INTO topics (task, title, created) VALUES (?1, ?2, ?3)",
+            params![task, title, now()],
+        )?;
+        Ok(self.conn.last_insert_rowid())
+    }
+
+    pub fn topics(&self) -> Result<Vec<Topic>> {
+        let mut statement = self.conn.prepare(
+            "SELECT t.id, t.task, t.title, count(m.id),
+               coalesce(sum(m.author <> 'owner' AND NOT m.seen), 0)
+             FROM topics t LEFT JOIN messages m ON m.topic = t.id
+             GROUP BY t.id ORDER BY coalesce(max(m.created), t.created) DESC, t.id DESC",
+        )?;
+        let rows = statement.query_map([], |r| {
+            Ok(Topic {
+                id: r.get(0)?,
+                task: r.get(1)?,
+                title: r.get(2)?,
+                total: r.get(3)?,
+                unread: r.get(4)?,
+            })
+        })?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// Posts a message. The Lead's and the developer's own words need no answer from the Lead.
+    pub fn post(&self, topic: i64, author: &str, body: &str) -> Result<i64> {
+        if body.trim().is_empty() {
+            bail!("The message is empty.");
+        }
+        self.conn.execute(
+            "INSERT INTO messages (topic, author, body, created, seen, answered)
+             VALUES (?1, ?2, ?3, ?4, ?2 = 'owner', ?2 <> 'owner')",
+            params![topic, author, body.trim(), now()],
+        )?;
+        Ok(self.conn.last_insert_rowid())
+    }
+
+    pub fn messages(&self, filter: &str, value: i64) -> Result<Vec<Message>> {
+        let mut statement = self.conn.prepare(&format!(
+            "SELECT m.id, m.topic, m.author, m.body, m.created, m.edited IS NOT NULL
+             FROM messages m JOIN topics t ON t.id = m.topic WHERE {filter} ORDER BY m.id"
+        ))?;
+        let rows = statement.query_map([value], |r| {
+            Ok(Message {
+                id: r.get(0)?,
+                topic: r.get(1)?,
+                author: r.get(2)?,
+                body: r.get(3)?,
+                created: r.get(4)?,
+                edited: r.get(5)?,
+            })
+        })?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    // Small things
+
+    pub fn event(&self, task: Option<i64>, text: &str) -> Result<()> {
+        self.conn.execute(
+            "INSERT INTO events (at, task, text) VALUES (?1, ?2, ?3)",
+            params![now(), task, text.trim()],
+        )?;
+        Ok(())
+    }
+
+    pub fn meta(&self, key: &str) -> Result<String> {
+        Ok(self
+            .conn
+            .query_row("SELECT value FROM meta WHERE key=?1", [key], |r| r.get(0))
+            .optional()?
+            .unwrap_or_default())
+    }
+
+    pub fn set_meta(&self, key: &str, value: &str) -> Result<()> {
+        self.conn.execute(
+            "INSERT INTO meta VALUES (?1, ?2) ON CONFLICT (key) DO UPDATE SET value = ?2",
+            params![key, value],
+        )?;
+        Ok(())
+    }
+
+    pub fn remember_version(&self, hash: &str, name: &str, content: &str) -> Result<()> {
+        self.conn.execute(
+            "INSERT OR IGNORE INTO versions VALUES (?1, ?2, ?3, ?4)",
+            params![hash, name, content, now()],
+        )?;
+        Ok(())
+    }
+}
