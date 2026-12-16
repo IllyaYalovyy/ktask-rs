@@ -29,4 +29,4 @@ If the owner states something that holds for the whole project, add it to the pr
 
 {{include part-memory-rule}}
 
-Return reply, tell_developer, note, unblock, memory_add and memory_remove.
+Return `reply` with reply, tell_developer, note, unblock. Set the other kinds of answer to null. Next to them, return memory_add and memory_remove.

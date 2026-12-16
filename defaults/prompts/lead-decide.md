@@ -45,4 +45,4 @@ Repairs used: {{round}} of {{repair_limit}}.
 
 {{include part-memory-rule}}
 
-Return accept, sentence (the decision and its main reason), findings, plan (null when accepted), summary (null when not), follow_ups, memory_add and memory_remove.
+Return `decision` with accept, sentence (the decision and its main reason), findings, plan (null when accepted), summary (null when not), follow_ups. Set the other kinds of answer to null. Next to them, return memory_add and memory_remove.

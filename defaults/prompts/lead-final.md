@@ -23,4 +23,4 @@ Choose one:
 
 {{include part-memory-rule}}
 
-Return action, sentence (the reason, for the owner), summary (three or four plain sentences for the owner if accepted, otherwise null), replacement (or null), memory_add and memory_remove.
+Return `final` with action, sentence (the reason, for the owner), summary (three or four plain sentences for the owner if accepted, otherwise null), replacement (or null). Set the other kinds of answer to null. Next to them, return memory_add and memory_remove.

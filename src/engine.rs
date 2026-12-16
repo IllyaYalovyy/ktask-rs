@@ -369,6 +369,7 @@ impl Crew {
                     session: None,
                     prompt: render(&self.project, prompt, &vars)?,
                     schema: "review",
+                    part: None,
                     workflow_hash: Some(version),
                     vars,
                 })?;
@@ -542,6 +543,7 @@ impl Crew {
             session,
             prompt: render(&self.project, prompt, &vars)?,
             schema: "work",
+            part: None,
             workflow_hash: Some(version),
             vars,
         })?;

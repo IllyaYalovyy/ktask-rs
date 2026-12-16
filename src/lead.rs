@@ -131,7 +131,7 @@ impl Crew {
         task: Option<&Task>,
         step: &str,
         prompt: &str,
-        schema: &'static str,
+        part: &'static str,
         vars: Vars,
         workflow_hash: Option<&str>,
     ) -> Result<End<T>> {
@@ -158,7 +158,8 @@ impl Crew {
             model,
             session: goes_on.then(|| id.to_owned()),
             prompt: render(&self.project, prompt, &vars)?,
-            schema,
+            schema: "lead",
+            part: Some(part),
             workflow_hash,
             vars,
         })?;

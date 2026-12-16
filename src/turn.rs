@@ -6,7 +6,7 @@ use crate::{
     process::{self, Line, Spec, Tick},
     prompt::{Rendered, Vars, render},
 };
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, bail};
 use serde::de::DeserializeOwned;
 use std::{
     fmt,
@@ -46,6 +46,9 @@ pub struct Ask<'a> {
     pub session: Option<String>,
     pub prompt: Rendered,
     pub schema: &'static str,
+    /// The part of the answer this turn fills. All Lead turns share one schema, because the
+    /// provider rereads a whole session at full price when the schema changes.
+    pub part: Option<&'static str>,
     pub workflow_hash: Option<&'a str>,
     /// Values for the follow-up prompts of a developer turn.
     pub vars: Vars,
@@ -63,6 +66,27 @@ pub struct Crew {
 pub struct Record {
     pub dir: PathBuf,
     log: File,
+}
+
+/// Takes this turn's part out of an answer and keeps what stands next to it.
+fn read_answer<T: DeserializeOwned>(
+    text: &str,
+    part: Option<&str>,
+) -> Result<(serde_json::Value, T)> {
+    let mut value: serde_json::Value = serde_json::from_str(text)?;
+    if let (Some(part), Some(all)) = (part, value.as_object_mut()) {
+        let Some(serde_json::Value::Object(mut own)) = all.remove(part) else {
+            bail!("`{part}` is missing");
+        };
+        own.extend(
+            std::mem::take(all)
+                .into_iter()
+                .filter(|(name, _)| name.starts_with("memory_")),
+        );
+        value = own.into();
+    }
+    let parsed = T::deserialize(&value)?;
+    Ok((value, parsed))
 }
 
 impl Record {
@@ -240,12 +264,12 @@ impl Crew {
             }
             if report.completed {
                 let answer = report.answer.as_deref().unwrap_or_default();
-                match serde_json::from_str::<T>(answer) {
-                    Ok(parsed) => {
-                        std::fs::write(record.dir.join("answer.json"), answer)?;
-                        let value: serde_json::Value = serde_json::from_str(answer)?;
+                match read_answer::<T>(answer, ask.part) {
+                    Ok((value, parsed)) => {
+                        let answer = value.to_string();
+                        std::fs::write(record.dir.join("answer.json"), &answer)?;
                         let sentence = value["sentence"].as_str().unwrap_or_default();
-                        self.db.end_step(step, "passed", sentence, Some(answer))?;
+                        self.db.end_step(step, "passed", sentence, Some(&answer))?;
                         return Ok(End::Answer {
                             step,
                             answer: parsed,

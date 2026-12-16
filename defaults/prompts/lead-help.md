@@ -18,4 +18,4 @@ Decide whether the cause is a mistake, a wrong approach, a wrong or unstable tes
 
 {{include part-memory-rule}}
 
-Return plan, sentence, memory_add and memory_remove.
+Return `help` with plan, sentence. Set the other kinds of answer to null. Next to them, return memory_add and memory_remove.

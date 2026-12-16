@@ -14,4 +14,4 @@ Look at the code if you need to. Give a direct answer they can act on now. Decid
 
 {{include part-memory-rule}}
 
-Return answer, owner_question (or null), memory_add and memory_remove.
+Return `answer` with answer, owner_question (or null). Set the other kinds of answer to null. Next to them, return memory_add and memory_remove.

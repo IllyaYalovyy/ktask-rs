@@ -2,7 +2,7 @@
 """Stands in for claude and codex. Each answer comes from a queue of files the test wrote:
 $FAKE/<kind>.<n>.json is the n-th answer of that kind; without one a harmless default is given.
 $FAKE/work.<n>.sh runs in the project before the n-th developer answer."""
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 
 fake = os.environ["FAKE"]
 args = sys.argv[1:]
@@ -15,9 +15,11 @@ else:
     schema = json.loads(args[args.index("--json-schema") + 1])
     session = args[args.index("--resume") + 1] if "--resume" in args else None
 fields = set(schema["properties"])
-kinds = {"result": "work", "blockers": "review", "design": "design", "accept": "decision",
-         "action": "final", "answer": "answer", "reply": "reply", "items": "groom", "plan": "help"}
-kind = next(k for f, k in kinds.items() if f in fields)
+lead = "memory_add" in fields
+if lead:
+    kind = re.findall(r"^Return `(\w+)` with ", prompt, re.M)[-1]
+else:
+    kind = "work" if "result" in fields else "review"
 n = 1
 while True:
     try:
@@ -37,7 +39,6 @@ say({"type": "thread.started", "thread_id": session} if codex
 script = f"{fake}/{kind}.{n}.sh"
 if os.path.exists(script):
     subprocess.run(["sh", "-e", script], check=True)
-memory = {"memory_add": [], "memory_remove": []}
 answer = {
     "work": {"result": "done", "sentence": f"Work {n} is done.", "demo": f"Demo {n}.", "blocked_on": None},
     "review": {"blockers": [], "follow_ups": []},
@@ -50,11 +51,13 @@ answer = {
     "groom": {"items": [], "sentence": "Nothing to do."},
     "help": {"plan": "Delete the extra code.", "sentence": "The approach was too big."},
 }[kind]
-if "memory_add" in fields:
-    answer |= memory
 path = f"{fake}/{kind}.{n}.json"
 if os.path.exists(path):
     answer |= json.load(open(path))
+if lead:
+    answer = {**dict.fromkeys(fields), "memory_add": [], "memory_remove": [], kind: answer}
+    for name in ("memory_add", "memory_remove"):
+        answer[name] = answer[kind].pop(name, [])
 text = json.dumps(answer)
 if codex:
     say({"type": "item.completed", "item": {"type": "agent_message", "text": text}})

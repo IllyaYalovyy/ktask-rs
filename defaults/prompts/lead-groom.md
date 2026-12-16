@@ -20,4 +20,4 @@ When in doubt, keep. An empty queue is fine: do not promote work to stay busy.
 
 {{include part-memory-rule}}
 
-Return items (id, action, reason), sentence, memory_add and memory_remove.
+Return `groom` with items (id, action, reason), sentence. Set the other kinds of answer to null. Next to them, return memory_add and memory_remove.

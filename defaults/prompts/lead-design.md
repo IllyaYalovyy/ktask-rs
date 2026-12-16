@@ -22,4 +22,4 @@ Set complexity to S, M, L or XL if the current one is clearly wrong, otherwise n
 
 {{include part-memory-rule}}
 
-Return design, sentence, complexity, owner_question, memory_add and memory_remove.
+Return `design` with design, sentence, complexity, owner_question. Set the other kinds of answer to null. Next to them, return memory_add and memory_remove.
