@@ -19,7 +19,7 @@ See the change with: git diff {{base}}
 
 Choose one:
 - accept: the goal is met and what is left does not block under the rule above. The full checks still have to pass.
-- stop: it does not work. The changes are kept. If a smaller or different task would reach the goal, describe it in replacement; it goes to Incoming.
+- stop: it does not work. The changes are kept. If a different task would reach the goal, describe it in replacement; it goes to Incoming.
 
 {{include part-memory-rule}}
 

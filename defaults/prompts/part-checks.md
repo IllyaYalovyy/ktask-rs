@@ -4,5 +4,5 @@ mk4 runs `{{full_check}}` itself once the work is accepted, and sends any failur
 {{/if}}
 {{#if protected}}
 ### Protected tests
-The owner protects these files: {{protected}}. Do not change, skip, weaken or remove what they check, also not through a helper or a setting. If this task truly cannot be done otherwise, make the smallest change and say why. Only the owner can approve it, and is asked before delivery.
+The owner protects these files: {{protected}}. Do not change, skip, weaken or remove what they check, also not through a helper or a setting. If this task truly cannot be done otherwise, change only what the task requires and say why. Only the owner can approve it, and is asked before delivery.
 {{/if}}

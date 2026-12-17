@@ -5,7 +5,7 @@ Your work on task #{{task_id}} is not accepted yet. This is repair {{round}} of 
 
 {{include part-task}}
 
-Fix the cause, not only the example. If the fix is growing, the approach is probably wrong: simplify, or delete code. Do not add cases that nobody asked for. If you disagree with a point or have tried this already, ask the Lead before you spend the round:
+Fix the cause, not only the example. If you are adding special cases one after another, the approach is probably wrong: step back and find the design in which the problem cannot occur. If you disagree with a point or have tried this already, ask the Lead before you spend the round:
 
     {{ask_command}} "your question"
 

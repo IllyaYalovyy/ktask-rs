@@ -14,7 +14,7 @@ Repair {{round}} of {{repair_limit}} comes next.
 
 See the change with: git diff {{base}}
 
-Decide whether the cause is a mistake, a wrong approach, a wrong or unstable test, or something outside the task. Give one concrete plan. Prefer a smaller approach to another patch.
+Decide whether the cause is a mistake, a wrong approach, a wrong or unstable test, or something outside the task. Give one concrete plan that removes the cause for good. If the approach is wrong, say so and name a sound one, even if it means replacing work already done. Never plan another patch on top.
 
 {{include part-memory-rule}}
 
