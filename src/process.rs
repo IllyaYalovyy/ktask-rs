@@ -11,6 +11,7 @@ use nix::{
 };
 use std::{
     io::{BufRead, BufReader, Write},
+    os::unix::fs::DirBuilderExt,
     path::{Path, PathBuf},
     process::{Child, Stdio},
     sync::{
@@ -22,6 +23,7 @@ use std::{
 };
 
 static NEXT: AtomicU64 = AtomicU64::new(0);
+const SCRATCH: &str = "/tmp/mk4-";
 
 pub struct Spec<'a> {
     pub program: &'a str,
@@ -77,13 +79,38 @@ fn writable(config: &Config) -> Result<Vec<PathBuf>> {
         .collect())
 }
 
+/// A folder for temporary files that goes away with the process. Its name is short, because the
+/// full name of a socket has room for only about a hundred characters.
+fn scratch() -> Result<PathBuf> {
+    let number = NEXT.fetch_add(1, Ordering::Relaxed);
+    let path = PathBuf::from(format!("{SCRATCH}{}-{number}", std::process::id()));
+    std::fs::DirBuilder::new()
+        .mode(0o700)
+        .create(&path)
+        .with_context(|| format!("{} cannot be created", path.display()))?;
+    Ok(path)
+}
+
+/// Removes the temporary folders of runners that were killed.
+pub fn remove_old_scratch() {
+    for entry in std::fs::read_dir("/tmp").into_iter().flatten().flatten() {
+        let path = entry.path();
+        let owner = path.to_str().and_then(|p| {
+            p.strip_prefix(SCRATCH)?
+                .split_once('-')?
+                .0
+                .parse::<u32>()
+                .ok()
+        });
+        if owner.is_some_and(|pid| !Path::new(&format!("/proc/{pid}")).exists()) {
+            // Another user's folder stays, as it cannot be removed.
+            std::fs::remove_dir_all(&path).ok();
+        }
+    }
+}
+
 pub fn start(project: &Project, config: &Config, spec: Spec, limit: Duration) -> Result<Running> {
-    let scratch = project.dir.join("tmp").join(format!(
-        "{}-{}",
-        std::process::id(),
-        NEXT.fetch_add(1, Ordering::Relaxed)
-    ));
-    std::fs::create_dir_all(&scratch)?;
+    let scratch = scratch()?;
     let work = project.work();
     let mut command = std::process::Command::new("bwrap");
     command.args(["--ro-bind", "/", "/", "--dev-bind", "/dev", "/dev"]);

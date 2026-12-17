@@ -114,6 +114,7 @@ pub fn run(project: Project) -> Result<()> {
         [],
     )?;
     crew.remove_old_logs()?;
+    process::remove_old_scratch();
     let end = crew.run_queue();
     let control = crew.db.meta("control")?;
     if control == "stop"

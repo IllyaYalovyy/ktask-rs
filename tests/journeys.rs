@@ -510,6 +510,32 @@ fn the_owners_words_reach_a_working_developer() {
 }
 
 #[test]
+fn temporary_files_have_room_for_a_socket_and_go_away() {
+    let world = World::with_checks("test -f ok", "python3 -I socket.py");
+    let place = world.path("fake/place");
+    world.fake(
+        "work.1.sh",
+        &format!(
+            r#"touch ok; cat > socket.py <<'EOF'
+import os, socket
+path = os.environ["TMPDIR"] + "/" + "x" * 60
+socket.socket(socket.AF_UNIX).bind(path)
+open("{}", "w").write(path)
+EOF"#,
+            place.display()
+        ),
+    );
+    world.ok(&["add", "Listen"]);
+    world.ok(&["run"]);
+    let shown = world.ok(&["show", "1"]);
+    assert!(shown.contains("done"), "{shown}");
+    let path = std::fs::read_to_string(place).unwrap();
+    assert!(path.starts_with("/tmp/mk4-"), "{path}");
+    let folder = std::path::Path::new(&path).parent().unwrap();
+    assert!(!folder.exists(), "{path}");
+}
+
+#[test]
 fn pause_and_stop_keep_the_work_and_run_goes_on() {
     let world = World::new();
     world.fake("work.1.sh", "echo half > half; sleep 600");
