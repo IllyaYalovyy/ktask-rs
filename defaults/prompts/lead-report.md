@@ -15,9 +15,9 @@ See it with: git show {{commit}}
 {{discussed}}
 {{/if}}
 
-### The last review
-Its follow-ups, and problems outside the task, are suggestions: you decide which of them the owner should see.
-{{review}}
+### Set aside for later
+Real findings that did not hold up this task. You decide which of them the owner should see.
+{{suggested}}
 
 ## For the owner
 Write a summary in three or four plain sentences: what a user can do now, how it was shown to work, and anything they should know, such as a side effect. If something the goal asks for is missing, say so first.

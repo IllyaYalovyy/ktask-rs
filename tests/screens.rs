@@ -32,7 +32,7 @@ fn add_run_watch_and_judge_a_task_by_keyboard() {
     screen.keys("r");
     screen.until("The queue is empty.");
     screen.keys("4");
-    let history = screen.until("The user can do it now.");
+    let history = screen.until("The user has it now.");
     assert!(
         history.contains("Delivered. Work 1 is done.") && history.contains("Demo 1."),
         "{history}"

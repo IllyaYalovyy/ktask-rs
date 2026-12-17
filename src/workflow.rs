@@ -6,8 +6,7 @@ use serde::Deserialize;
 #[serde(deny_unknown_fields)]
 pub struct Workflow {
     pub name: String,
-    pub repair_limit: i64,
-    /// The step that follows when every repair is used, or `stop`.
+    /// The step that follows when a step with a limit: is used up, or `stop`.
     pub exhausted: String,
     pub steps: Vec<Step>,
 }
@@ -18,6 +17,8 @@ pub struct Step {
     pub id: String,
     pub agent: Option<Agent>,
     pub prompt: Option<String>,
+    /// The prompt to use instead when the step comes round again in the same attempt.
+    pub again: Option<String>,
     pub output: Option<Output>,
     pub check: Option<Check>,
     pub git: Option<Git>,
@@ -25,8 +26,8 @@ pub struct Step {
     pub fail: Option<String>,
     /// For `git: deliver`, when the base branch moved meanwhile.
     pub moved: Option<String>,
-    #[serde(default)]
-    pub repair: bool,
+    /// How often an attempt may come here. Every way back through a failure needs such a step.
+    pub limit: Option<i64>,
     /// The complexities this step is for. Other tasks go on as if it had passed.
     #[serde(default)]
     pub only: Vec<String>,
@@ -81,14 +82,6 @@ impl Step {
         self.only.is_empty() || self.only.iter().any(|c| c == complexity)
     }
 
-    pub fn judges(&self) -> bool {
-        match self.output {
-            Some(Output::Decision) => true,
-            Some(Output::Review) => self.fail.is_some(),
-            _ => false,
-        }
-    }
-
     pub fn action(&self) -> Result<Action<'_>> {
         match (self.agent, &self.prompt, self.output, self.check, self.git) {
             (Some(agent), Some(prompt), Some(output), None, None) => {
@@ -101,6 +94,12 @@ impl Step {
                 };
                 if role != agent {
                     bail!("Step {}: this output cannot come from this agent.", self.id);
+                }
+                if output == Output::Review && self.fail.is_some() {
+                    bail!(
+                        "Step {}: a review does not fail. The Lead decides what blocks, in a step with output: decision.",
+                        self.id
+                    );
                 }
                 Ok(Action::Agent(agent, prompt, output))
             }
@@ -158,8 +157,8 @@ impl Workflow {
         Ok(workflow)
     }
 
-    /// Every loop through a failure must pass a step that uses up a repair. Otherwise a task
-    /// could go round for ever.
+    /// Every loop through a failure must pass a step with a limit. Otherwise a task could go
+    /// round for ever.
     fn refuse_endless_repairs(&self) -> Result<()> {
         for start in &self.steps {
             let mut seen: Vec<&str> = Vec::new();
@@ -168,12 +167,12 @@ impl Workflow {
                 let Some(step) = self.steps.iter().find(|s| s.id == id) else {
                     continue;
                 };
-                if step.repair || seen.contains(&step.id.as_str()) {
+                if step.limit.is_some() || seen.contains(&step.id.as_str()) {
                     continue;
                 }
                 if step.id == start.id {
                     bail!(
-                        "Step {} can fail for ever: mark a step of its loop with repair: true.",
+                        "Step {} can fail for ever: give a step of its loop a limit:.",
                         start.id
                     );
                 }
@@ -192,10 +191,11 @@ impl Workflow {
             .with_context(|| format!("The workflow {} has no step {id}.", self.name))
     }
 
-    /// The step that says whether the work is good enough: the Lead's decision, or a review
-    /// whose problems go straight back to the developer.
+    /// The step in which the Lead decides whether the work is good enough.
     pub fn judge(&self) -> Option<&Step> {
-        self.steps.iter().find(|s| s.judges())
+        self.steps
+            .iter()
+            .find(|s| s.output == Some(Output::Decision))
     }
 
     /// Where success leads: the named step, or the next one in the list.
@@ -226,7 +226,7 @@ mod tests {
     fn a_loop_without_a_repair_limit_is_refused() {
         let text = default_text("workflows/solo.yaml")
             .unwrap()
-            .replace("    repair: true\n", "");
+            .replace("    limit: 5\n", "");
         let error = Workflow::parse(&text).unwrap_err().to_string();
         assert!(error.contains("for ever"), "{error}");
     }
@@ -235,10 +235,7 @@ mod tests {
     fn unknown_targets_and_mixed_steps_are_refused() {
         let text = default_text("workflows/solo.yaml").unwrap();
         assert!(Workflow::parse(&text.replace("moved: integrate", "moved: nowhere")).is_err());
-        assert!(
-            Workflow::parse(&text.replace("repair: true", "repair: true\n    only: [big]"))
-                .is_err()
-        );
+        assert!(Workflow::parse(&text.replace("limit: 5", "limit: 5\n    only: [big]")).is_err());
         assert!(
             Workflow::parse(&text.replace("    check: full", "    check: full\n    git: deliver"))
                 .is_err()

@@ -3,14 +3,16 @@ use crate::{
     db::{Db, NewStep, Task},
     files::{Every, Model, Project, hash},
     git::{Delivered, Repo},
-    lead::{Decision, Design, Final, Help, Report},
+    lead::{Design, Final, Help, Report},
     process::{self, Line, Spec, Tick},
     prompt::{Vars, render},
+    review::{self, Decision, Finding, Review},
     text,
     turn::{Ask, Crew, End, Halt},
     workflow::{Action, Agent, Check, DONE, Git, Output, STOP, Step, Workflow},
 };
 use anyhow::{Context, Result, bail};
+use rusqlite::OptionalExtension;
 use serde::Deserialize;
 use std::{fs::File, process::Command, time::Duration};
 
@@ -18,23 +20,6 @@ use std::{fs::File, process::Command, time::Duration};
 struct Work {
     result: String,
     blocked_on: Option<String>,
-}
-
-#[derive(Deserialize)]
-struct Review {
-    blockers: Vec<Problem>,
-    #[serde(rename = "follow_ups")]
-    _follow_ups: Vec<serde_json::Value>,
-}
-
-#[derive(Deserialize)]
-struct Problem {
-    title: String,
-    location: String,
-    in_scope: bool,
-    trigger: String,
-    evidence: String,
-    required: String,
 }
 
 /// Where a step leads.
@@ -316,7 +301,7 @@ impl Crew {
                 }
                 Outcome::Interrupted => return Ok(()),
             };
-            match self.enter(id, &next, step, &workflow, &repo)? {
+            match self.enter(id, &next, &workflow, &repo)? {
                 Entered::Step => {}
                 Entered::Interrupted => return Ok(()),
                 Entered::Done => {
@@ -334,35 +319,41 @@ impl Crew {
         }
     }
 
-    /// Moves on to `next`. A repair step uses up one repair; when none is left, the workflow's
-    /// `exhausted:` step follows, once.
-    fn enter(
-        &self,
-        id: i64,
-        next: &str,
-        from: &Step,
-        workflow: &Workflow,
-        repo: &Repo,
-    ) -> Result<Entered> {
+    /// In how many rounds before this one the attempt came to a step.
+    fn times(&self, task: &Task, step: &str, round: i64) -> Result<i64> {
+        Ok(self.db.conn.query_row(
+            "SELECT count(DISTINCT round) FROM steps
+             WHERE task=?1 AND run=?2 AND step=?3 AND round<?4",
+            (task.id, task.run, step, round),
+            |r| r.get(0),
+        )?)
+    }
+
+    /// Moves on to `next`. Coming to a step with a limit begins a new round; when its limit is
+    /// used up, the workflow's `exhausted:` step follows instead.
+    fn enter(&self, id: i64, next: &str, workflow: &Workflow, repo: &Repo) -> Result<Entered> {
         let mut next = next.to_owned();
         let task = self.db.task(id)?;
-        if workflow.step(&next).is_ok_and(|s| s.repair) {
-            if task.round >= workflow.repair_limit {
+        let limit = workflow.step(&next).ok().and_then(|s| s.limit);
+        if let Some(limit) = limit {
+            let round = task.round + 1;
+            let used = self.times(&task, &next, round)?;
+            if used >= limit {
                 next = workflow.exhausted.clone();
-                let visited = self
-                    .db
-                    .last_result(&task, &format!("step='{}'", next.replace('\'', "")))?;
-                if visited.is_some() {
-                    next = STOP.into();
+                // It may have its say again once the developer has changed something since.
+                let name = next.replace('\'', "");
+                if let Some(visit) = self.db.last_result(&task, &format!("step='{name}'"))? {
+                    let worked = format!("kind='developer' AND id > {}", visit.id);
+                    if self.db.last_result(&task, &worked)?.is_none() {
+                        next = STOP.into();
+                    }
                 }
             } else {
-                // Twice the same trouble: the Lead looks for the cause before the next try. After
-                // its own decision the Lead has just done that.
-                let round = task.round + 1;
-                if round >= 2 && from.output != Some(Output::Decision) {
+                // Twice the same trouble: the Lead looks for the cause before the next try.
+                if used > 0 {
                     let mut vars = self.vars(Some(&task))?;
-                    vars.insert("round", round.to_string());
-                    vars.insert("repair_limit", workflow.repair_limit.to_string());
+                    vars.insert("round", (used + 1).to_string());
+                    vars.insert("repair_limit", limit.to_string());
                     vars.insert("attempts", self.attempts(&task)?);
                     vars.insert("base", repo.base()?);
                     match self.lead::<Help>(Some(&task), "help", "lead-help", "help", vars, None)? {
@@ -419,23 +410,39 @@ impl Crew {
     ) -> Result<Outcome> {
         let heard = self.last_word(task.id)?;
         let mut vars = self.vars(Some(task))?;
-        vars.insert("repair_limit", workflow.repair_limit.to_string());
+        if let Some(limit) = step.limit {
+            let time = self.times(task, &step.id, task.round)? + 1;
+            vars.insert("round", time.to_string());
+            vars.insert("repair_limit", limit.to_string());
+        }
+        let before = self.db.last_result(
+            task,
+            &format!("step='{}' AND state='passed'", step.id.replace('\'', "")),
+        )?;
+        let prompt = match (&step.again, &before) {
+            (Some(again), Some(_)) => again,
+            _ => prompt,
+        };
         if agent == Agent::Developer {
             let outcome = self.developer_step(task, step, prompt, vars, version)?;
             repo.save(task.id)?;
             return Ok(outcome);
         }
         self.describe_change(task, repo, &mut vars)?;
-        vars.insert("attempts", self.attempts(task)?);
-        let reviews = self.db.query_steps(
-            "WHERE task=?1 AND run=?2 AND round=?3 AND kind='reviewer' AND state='passed' ORDER BY id",
-            [task.id, task.run, task.round],
-        )?;
-        let reviews: Vec<String> = reviews.into_iter().filter_map(|s| s.result).collect();
-        vars.insert("review", text::or_none(reviews.join("\n\n")));
         match output {
             Output::Review => {
-                let judges = step.judges();
+                let tree = repo.tree()?;
+                let last: Option<String> = self
+                    .db
+                    .conn
+                    .query_row(
+                        "SELECT tree FROM steps WHERE id=?1",
+                        [before.map(|s| s.id)],
+                        |r| r.get(0),
+                    )
+                    .optional()?
+                    .flatten();
+                vars.insert("reviewed", last.unwrap_or(repo.base()?));
                 let end = self.turn::<Review>(Ask {
                     task: Some(task),
                     step: &step.id,
@@ -451,37 +458,20 @@ impl Crew {
                 let End::Answer { step, answer } = end else {
                     return Ok(Outcome::Interrupted);
                 };
-                // A problem outside the task stays in the answer, where the Lead's report finds it.
-                let blockers: Vec<&Problem> = answer
-                    .blockers
-                    .iter()
-                    .filter(|p| p.in_scope || !judges)
-                    .collect();
-                let sentence = match &blockers[..] {
+                self.db
+                    .conn
+                    .execute("UPDATE steps SET tree=?2 WHERE id=?1", (step, tree))?;
+                let sentence = match &answer.blockers[..] {
                     [] => "The reviewer found nothing that blocks.".into(),
                     [only] => format!("The reviewer reports: {}", only.title),
                     [first, ..] => format!(
                         "The reviewer reports {} problems, first: {}",
-                        blockers.len(),
+                        answer.blockers.len(),
                         first.title
                     ),
                 };
-                if !judges {
-                    self.sentence(step, "passed", &sentence)?;
-                    return Ok(Outcome::Pass);
-                }
-                self.heard(task, heard)?;
-                if blockers.is_empty() {
-                    self.sentence(step, "passed", &sentence)?;
-                    return Ok(Outcome::Pass);
-                }
-                self.sentence(step, "failed", &sentence)?;
-                let mut problems = Vec::new();
-                for problem in &blockers {
-                    self.finding(task, &problem.title, "blocker", &problem.evidence)?;
-                    problems.push(problem.describe());
-                }
-                Ok(Outcome::Fail(problems.join("\n\n")))
+                self.sentence(step, "passed", &sentence)?;
+                Ok(Outcome::Pass)
             }
             Output::Design => {
                 let End::Answer { answer, .. } = self.lead::<Design>(
@@ -518,19 +508,53 @@ impl Crew {
                 )
             }
             Output::Decision => {
-                let End::Answer { step, answer } = self.lead::<Decision>(
-                    Some(task),
-                    &step.id,
-                    prompt,
-                    "decision",
-                    vars,
-                    Some(version),
-                )?
-                else {
-                    return Ok(Outcome::Interrupted);
+                let findings = self.findings(task, task.round)?;
+                let reported = findings.iter().any(|f| matches!(f, Finding::Problem(_)));
+                let (id, decision) = if reported || self.owner_spoke_since_judgement(task.id)? {
+                    vars.insert("review", review::numbered(&findings));
+                    let End::Answer { step, answer } = self.lead::<Decision>(
+                        Some(task),
+                        &step.id,
+                        prompt,
+                        "decision",
+                        vars,
+                        Some(version),
+                    )?
+                    else {
+                        return Ok(Outcome::Interrupted);
+                    };
+                    (step, answer)
+                } else {
+                    let id = self.db.start_step(&NewStep {
+                        task: Some(task),
+                        step: &step.id,
+                        kind: "lead",
+                        workflow_hash: Some(version),
+                        ..NewStep::default()
+                    })?;
+                    let decision = Decision {
+                        sentence: "Nothing to decide: the reviewer reported no problem.".into(),
+                        findings: Vec::new(),
+                        missing: Vec::new(),
+                    };
+                    let result = serde_json::to_string(&decision)?;
+                    self.db
+                        .end_step(id, "passed", &decision.sentence, Some(&result))?;
+                    (id, decision)
                 };
                 self.heard(task, heard)?;
-                self.decided(task, step, answer)
+                self.keep_findings(task, &decision, &findings)?;
+                let mut record = self.record(id, Some(task.id), &step.id)?;
+                for (finding, label, reason) in decision.labelled(&findings) {
+                    let (label, title) = (label.name(), finding.title());
+                    record.log(&format!("{label}: {title}. {reason}"))?;
+                }
+                let blocking = decision.blocking(&findings);
+                if blocking.is_empty() {
+                    return Ok(Outcome::Pass);
+                }
+                self.sentence(id, "failed", &decision.sentence)?;
+                Ok(Outcome::Fail(blocking))
             }
             Output::Final => {
                 let End::Answer { step, answer } =
@@ -579,41 +603,10 @@ impl Crew {
         Ok(())
     }
 
-    fn finding(&self, task: &Task, title: &str, label: &str, reason: &str) -> Result<()> {
-        self.db.conn.execute(
-            "INSERT INTO findings (task, run, round, title, label, reason) VALUES (?1,?2,?3,?4,?5,?6)",
-            (task.id, task.run, task.round, title, label, reason),
-        )?;
-        Ok(())
-    }
-
     /// Remembers the owner's last message that a judgement took into account.
     fn heard(&self, task: &Task, message: i64) -> Result<()> {
         self.db
             .set_meta(&format!("heard:{}", task.id), &message.to_string())
-    }
-
-    fn decided(&self, task: &Task, step: i64, decision: Decision) -> Result<Outcome> {
-        let mut blockers = Vec::new();
-        for finding in &decision.findings {
-            self.finding(task, &finding.title, &finding.label, &finding.reason)?;
-            if finding.label == "blocker" {
-                blockers.push(format!("- {}: {}", finding.title, finding.reason));
-            }
-        }
-        if decision.accept && blockers.is_empty() {
-            for item in &decision.follow_ups {
-                self.file_follow_up(task, item)?;
-            }
-            self.deliverable(
-                task,
-                decision.summary.as_deref().unwrap_or(&decision.sentence),
-            )?;
-            return Ok(Outcome::Pass);
-        }
-        self.sentence(step, "failed", &decision.sentence)?;
-        let plan = decision.plan.unwrap_or(decision.sentence);
-        Ok(Outcome::Fail(format!("{plan}\n\n{}", blockers.join("\n"))))
     }
 
     /// Keeps what History shows about the result.
@@ -902,15 +895,6 @@ impl Crew {
                 Ok(Outcome::Fail(sentence))
             }
         }
-    }
-}
-
-impl Problem {
-    fn describe(&self) -> String {
-        format!(
-            "### {}\n- Where: {}\n- When: {}\n- Evidence: {}\n- Must be true afterwards: {}",
-            self.title, self.location, self.trigger, self.evidence, self.required
-        )
     }
 }
 

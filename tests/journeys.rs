@@ -39,59 +39,114 @@ fn one_developer_takes_a_task_from_the_goal_to_the_delivery() {
     assert!(world.prompt("groom.1").contains("People feel unseen."));
 }
 
+/// A problem as a reviewer reports it.
+fn problem(title: &str) -> String {
+    format!(
+        r#"{{"title":"{title}","location":"main","in_scope":true,"trigger":"Starting it","impact":"Everyone, always.","evidence":"No file yet.","required":"It starts."}}"#
+    )
+}
+
 #[test]
-fn the_reviewer_says_what_is_wrong_and_the_developer_decides() {
+fn only_findings_with_a_real_impact_reach_the_developer() {
     let world = World::new();
     world.fake("work.1.sh", "touch ok");
-    world.fake("review.1.json", r#"{"blockers":[
-        {"title":"Crashes on start","location":"main","in_scope":true,"trigger":"Starting it","evidence":"No file yet.","required":"It starts."},
-        {"title":"Too many colours","location":"view","in_scope":true,"trigger":"Looking","evidence":"Seven.","required":"Calm."},
-        {"title":"Old manual","location":"docs","in_scope":false,"trigger":"Reading","evidence":"From 2020.","required":"New."}]}"#);
+    let found = [problem("Crashes on start"), problem("Needs perfect timing")].join(",");
+    world.fake(
+        "review.1.json",
+        &format!(
+            r#"{{"blockers":[{found}],"follow_ups":[{{"title":"Old manual","location":"docs","impact":"It is from 2020."}}]}}"#
+        ),
+    );
+    world.fake(
+        "decision.1.json",
+        r#"{"sentence":"It crashes on start.","findings":[
+        {"number":1,"label":"blocker","reason":"Every user sees it."},
+        {"number":2,"label":"dismissed","reason":"Nobody will hit it."},
+        {"number":3,"label":"follow-up","reason":"People do read it."}]}"#,
+    );
     world.fake("work.2.sh", "echo fixed > fixed");
-    world.fake("work.2.json", r#"{"answers":[
-        {"problem":"Crashes on start","answer":"It creates the file."},{"problem":"Too many colours","answer":"The goal asks for seven."}]}"#);
-    world.fake("review.2.json", r#"{"blockers":[
-        {"title":"Old manual","location":"docs","in_scope":false,"trigger":"Reading","evidence":"From 2020.","required":"New."}]}"#);
+    world.fake(
+        "work.2.json",
+        r#"{"answers":[{"problem":"Crashes on start","answer":"It creates the file."}]}"#,
+    );
     world.ok(&["add", "Start"]);
     world.ok(&["run"]);
-    let repair = world.prompt("work.2");
+    let asked = world.prompt("decision.1");
     assert!(
-        repair.contains("No file yet.") && repair.contains("Must be true afterwards: It starts."),
-        "{repair}"
+        asked.contains("#### 2. Needs perfect timing (reported as a blocker)")
+            && asked.contains("#### 3. Old manual (suggested for later)"),
+        "{asked}"
     );
-    assert!(!repair.contains("Old manual"), "outside the task: {repair}");
+    let repair = world.prompt("work.2");
+    for part in [
+        "### Crashes on start",
+        "Impact: Everyone, always.",
+        "Must be true afterwards: It starts.",
+        "Why it blocks: Every user sees it.",
+        "repair 1 of 3",
+    ] {
+        assert!(repair.contains(part), "{part} is missing: {repair}");
+    }
+    assert!(!repair.contains("perfect timing") && !repair.contains("Old manual"));
     assert!(repair.starts_with("session=work-session-1\n"), "{repair}");
+    // The second review looks at the repair only, with fresh eyes.
+    let first = world.prompt("review.1");
+    assert!(first.contains("the only complete review"), "{first}");
     let second = world.prompt("review.2");
     assert!(second.starts_with("session=None\n"), "a fresh look");
-    assert!(
-        second.contains("Too many colours. Seven.") && second.contains("The goal asks for seven."),
-        "{second}"
+    for part in [
+        "Judge that change and nothing else",
+        "### Crashes on start",
+        "It creates the file.",
+        "- Needs perfect timing (dismissed): Nobody will hit it.",
+    ] {
+        assert!(second.contains(part), "{part} is missing: {second}");
+    }
+    let range = second.split("git diff ").nth(1).unwrap();
+    let range: Vec<&str> = range.lines().next().unwrap().split(' ').collect();
+    let change = world.git(
+        "mk4/projects/toy/work",
+        &["diff", "--name-only", range[0], "HEAD"],
     );
-    assert_eq!(world.prompt("work.3"), "", "only the task's own problems");
-    assert!(world.prompt("report.1").contains("Old manual"));
+    assert_eq!(change, "fixed", "only what changed since the first review");
+    // Without a problem there is nothing to decide, and the Lead hears what was set aside.
+    assert_eq!(world.prompt("decision.2"), "");
+    let report = world.prompt("report.1");
+    assert!(
+        report.contains("- Old manual (follow-up): People do read it."),
+        "{report}"
+    );
+    assert!(!report.contains("(dismissed)"), "{report}");
     assert!(world.published("fixed").is_some());
 }
 
 #[test]
-fn the_work_is_reviewed_again_when_the_owner_writes_meanwhile() {
+fn the_lead_judges_again_when_the_owner_writes_meanwhile() {
     let world = World::new();
     world.fake("work.1.sh", "touch ok");
-    world.fake(
-        "review.1.sh",
-        &format!(
-            "cd ../../../../toy && {} say --task 1 'Make it blue.'",
+    let say = |text: &str| {
+        format!(
+            "cd ../../../../toy && {} say --task 1 '{text}'",
             env!("CARGO_BIN_EXE_mk4")
-        ),
+        )
+    };
+    world.fake("review.1.sh", &say("Make it blue."));
+    world.fake("decision.1.sh", &say("No, green."));
+    world.fake(
+        "decision.2.json",
+        &format!(r#"{{"missing":[{}]}}"#, problem("It is not green")),
     );
     world.ok(&["add", "Paint"]);
     world.ok(&["run"]);
-    assert!(world.prompt("review.2").contains("Make it blue."));
-    assert_eq!(world.prompt("review.3"), "");
+    assert!(world.prompt("decision.1").contains("Make it blue."));
+    assert!(world.prompt("decision.2").contains("No, green."));
+    assert!(world.prompt("work.2").contains("### It is not green"));
+    assert_eq!(world.prompt("decision.3"), "");
     assert!(world.ok(&["show", "1"]).contains("done"));
 }
 
 #[test]
-fn a_task_is_built_reviewed_decided_and_published() {
+fn the_lead_designs_a_big_task_first_and_the_result_is_published() {
     let world = World::reviewed();
     world.fake("work.1.sh", "touch ok; echo hello > hello.txt");
     world.ok(&[
@@ -105,7 +160,7 @@ fn a_task_is_built_reviewed_decided_and_published() {
     world.ok(&["run"]);
     let shown = world.ok(&["show", "1"]);
     assert!(
-        shown.contains("done") && shown.contains("The user can do it now."),
+        shown.contains("done") && shown.contains("The user has it now."),
         "{shown}"
     );
     assert_eq!(world.published("hello.txt").as_deref(), Some("hello\n"));
@@ -127,13 +182,13 @@ fn a_task_is_built_reviewed_decided_and_published() {
     assert!(stats.contains("Without repairs        100%"), "{stats}");
     assert!(stats.contains("Written tokens per task"), "{stats}");
     // Everyone knows which check mk4 runs, so nobody runs or asks for it too.
-    for turn in ["work.1", "review.1", "decision.1"] {
+    for turn in ["work.1", "review.1"] {
         assert!(world.prompt(turn).contains("mk4 runs `"), "{turn}");
     }
 }
 
 #[test]
-fn three_repairs_are_the_limit_and_the_lead_helps_from_the_second() {
+fn a_check_that_never_passes_ends_the_task_and_the_lead_helps_from_the_second_fix() {
     let world = World::new();
     world.fake("work.1.sh", "touch nearly");
     world.ok(&["add", "Never works"]);
@@ -143,11 +198,12 @@ fn three_repairs_are_the_limit_and_the_lead_helps_from_the_second() {
         shown.contains("failed") && shown.contains("The approach does not work."),
         "{shown}"
     );
-    assert!(world.prompt("work.2").contains("repair 1 of 3"));
+    assert!(world.prompt("work.2").contains("fix 1 of 5"));
     assert!(!world.prompt("work.2").contains("Delete the extra code."));
     assert!(world.prompt("work.3").contains("Delete the extra code."));
-    assert!(world.prompt("work.4").contains("repair 3 of 3"));
-    assert_eq!(world.prompt("work.5"), "", "a fourth repair");
+    assert!(world.prompt("work.6").contains("fix 5 of 5"));
+    assert_eq!(world.prompt("work.7"), "", "a sixth fix");
+    assert_eq!(world.prompt("review.1"), "", "nobody reviews what fails");
     assert_eq!(
         world.prompt("design.1"),
         "",
@@ -156,34 +212,91 @@ fn three_repairs_are_the_limit_and_the_lead_helps_from_the_second() {
     // The developer keeps its session during the task.
     assert!(
         world
-            .prompt("work.4")
+            .prompt("work.6")
             .starts_with("session=work-session-1\n")
     );
     assert_eq!(world.published("nearly"), None);
 }
 
 #[test]
-fn the_lead_turns_a_finding_into_a_repair_and_settles_the_rest() {
-    let world = World::reviewed();
+fn three_repairs_are_the_limit_and_failing_checks_do_not_count() {
+    let world = World::new();
     world.fake("work.1.sh", "touch ok");
-    world.fake("review.1.json", r#"{"blockers":[{"title":"Crashes on start","location":"a","in_scope":true,"trigger":"t","evidence":"e","required":"r"}]}"#);
-    world.fake("decision.1.json", r#"{"accept":false,"sentence":"It crashes on start.","plan":"Open the file lazily.","summary":null,
-        "findings":[{"title":"Crashes on start","label":"blocker","reason":"Every user sees it."},{"title":"Rename x","label":"dismissed","reason":"Taste."}]}"#);
-    world.fake("work.2.sh", "echo fixed > fixed");
+    for n in 1..=4 {
+        let found = problem(&format!("Problem {n}"));
+        world.fake(
+            &format!("review.{n}.json"),
+            &format!(r#"{{"blockers":[{found}]}}"#),
+        );
+    }
+    // The first repair breaks a check, which is fixed on the side.
+    world.fake("work.2.sh", "rm ok");
+    world.fake("work.3.sh", "touch ok; echo 1 > fixed");
+    world.fake(
+        "final.1.json",
+        r#"{"action":"accept","sentence":"What is left is small.","summary":"It works."}"#,
+    );
+    world.ok(&["add", "Good enough"]);
+    world.ok(&["run"]);
+    assert!(world.prompt("work.2").contains("repair 1 of 3"));
+    assert!(world.prompt("work.3").contains("fix 1 of 5"));
+    assert!(world.prompt("work.4").contains("repair 2 of 3"));
+    assert!(world.prompt("work.5").contains("repair 3 of 3"));
+    assert_eq!(world.prompt("work.6"), "", "a fourth repair");
+    assert!(world.ok(&["show", "1"]).contains("done"));
+    assert!(world.published("fixed").is_some());
+}
+
+#[test]
+fn a_check_that_fails_after_the_last_call_is_still_fixed() {
+    // Newer work on the base branch breaks the check after the Lead has accepted.
+    let world = World::with_checks("test -f ok", "test ! -f other || test -f both");
+    world.fake("work.1.sh", "touch ok");
+    for n in 1..=4 {
+        let found = problem(&format!("Problem {n}"));
+        world.fake(
+            &format!("review.{n}.json"),
+            &format!(r#"{{"blockers":[{found}]}}"#),
+        );
+    }
+    world.fake(
+        "final.1.sh",
+        "cd ../../../../toy && touch other && git add . && git commit -qm Other && git push -q",
+    );
+    world.fake(
+        "final.1.json",
+        r#"{"action":"accept","summary":"It works."}"#,
+    );
+    world.fake("work.5.sh", "touch both");
+    world.ok(&["add", "Late trouble"]);
+    world.ok(&["run"]);
+    assert!(world.prompt("work.5").contains("fix 1 of 5"));
+    assert!(world.ok(&["show", "1"]).contains("done"));
+    assert!(world.published("both").is_some());
+}
+
+#[test]
+fn a_settled_problem_does_not_come_back_when_newer_work_breaks_the_check() {
+    let world = World::with_checks("test -f ok", "test ! -f other || test -f both");
+    world.fake("work.1.sh", "touch ok");
+    let found = problem("Crashes on start");
+    world.fake("review.1.json", &format!(r#"{{"blockers":[{found}]}}"#));
+    world.fake("work.2.sh", "touch repaired");
+    world.fake(
+        "review.2.sh",
+        "cd ../../../../toy && touch other && git add . && git commit -qm Other && git push -q",
+    );
+    world.fake("work.3.sh", "touch both");
     world.ok(&["add", "Start"]);
     world.ok(&["run"]);
-    let repair = world.prompt("work.2");
+    assert!(world.prompt("review.2").contains("### Crashes on start"));
+    assert!(world.prompt("work.3").contains("fix 1 of 5"));
+    let third = world.prompt("review.3");
     assert!(
-        repair.contains("Open the file lazily.") && repair.contains("Every user sees it."),
-        "{repair}"
+        third.contains("Judge that change") && !third.contains("### Crashes on start"),
+        "{third}"
     );
-    assert!(!repair.contains("Taste."));
-    assert!(
-        world
-            .prompt("review.2")
-            .contains("- Rename x (dismissed): Taste.")
-    );
-    assert!(world.published("fixed").is_some());
+    assert!(world.published("both").is_some());
 }
 
 #[test]
@@ -191,7 +304,7 @@ fn the_lead_remembers_across_tasks_and_the_owner_can_edit_it() {
     let world = World::reviewed();
     world.fake("work.1.sh", "touch ok");
     world.fake(
-        "decision.1.json",
+        "report.1.json",
         r#"{"memory_add":[{"section":"Decisions","text":"Dates are ISO."}]}"#,
     );
     world.fake("work.2.sh", "echo 2 > two");
@@ -201,7 +314,7 @@ fn the_lead_remembers_across_tasks_and_the_owner_can_edit_it() {
     let second = world.prompt("design.1");
     assert!(second.contains("- [M1] Dates are ISO."), "{second}");
     assert!(
-        second.starts_with("session=decision-session-1\n"),
+        second.starts_with("session=report-session-1\n"),
         "the Lead goes on in one session"
     );
     assert!(second.contains("- #1 One: "), "{second}");
@@ -546,12 +659,12 @@ fn a_protected_test_changes_only_with_the_owners_approval() {
     world.ok(&["approve", "1"]);
     world.ok(&["run"]);
     assert_eq!(world.published("golden/screen").as_deref(), Some("old\n"));
-    // A refusal counts like any other word of the owner: the work is judged again.
+    // A refusal counts like any other word of the owner: the Lead judges again.
     world.fake("work.2.sh", "echo new > golden/screen; echo 2 > two");
     world.fake("reply.1.json", r#"{"unblock":true}"#);
     world.fake(
-        "review.3.json",
-        r#"{"blockers":[{"title":"The screen changed","location":"golden","in_scope":true,"trigger":"t","evidence":"The owner refused it.","required":"It is as before."}]}"#,
+        "decision.1.json",
+        &format!(r#"{{"missing":[{}]}}"#, problem("The screen changed")),
     );
     world.fake("work.3.sh", "echo old > golden/screen");
     world.ok(&["add", "Second"]);
@@ -562,7 +675,7 @@ fn a_protected_test_changes_only_with_the_owners_approval() {
     world.ok(&["run"]);
     assert!(
         world
-            .prompt("review.3")
+            .prompt("decision.1")
             .contains("The screen must stay as it is.")
     );
     assert_eq!(world.published("golden/screen").as_deref(), Some("old\n"));

@@ -16,11 +16,13 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   wait in Incoming until you or the Lead approve them. The Lead may approve a follow-up of your
   own work, but not a follow-up of a follow-up, so the factory cannot keep itself busy.
 - **Workflow.** Each task goes through the steps of a YAML file. `end-to-end`, the default: one
-  developer takes the goal and delivers the result; a fresh reviewer says what is wrong, and the
-  developer decides how to fix it; the full check must pass. The Lead helps when the same task
-  fails twice, and tells you about the result after delivery. `reviewed`: the Lead decides about
-  every finding and designs L and XL tasks first. `solo`: no review. Three repairs are the limit;
-  then the Lead accepts the work or stops.
+  developer takes the goal and builds the result, and the full check must pass. Then a fresh
+  reviewer looks at everything once. The Lead labels each finding as blocker, follow-up, dismissed
+  or duplicate, and only blockers go back to the developer, who decides how to fix them. Later
+  reviews look only at the repair. After three repairs the Lead accepts the work or stops. A
+  failing check is fixed without using up a repair. The Lead also helps when the same step fails
+  twice, and tells you about the result. `reviewed`: the Lead also designs L and XL tasks first.
+  `solo`: no review.
 - **A good result** is defined in one place, `prompts/part-task.md`. When you mark a result as not
   what you wanted and say why, the Lead keeps it as an example for later tasks.
 - **The Lead** works for the whole project. Its memory is a file you can edit, and its session

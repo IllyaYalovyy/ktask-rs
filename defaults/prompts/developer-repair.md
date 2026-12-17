@@ -1,6 +1,8 @@
 Your work on task #{{task_id}} is not accepted yet. This is repair {{round}} of {{repair_limit}}.
 
 ## What is wrong
+The Lead has checked these and left out what does not matter.
+
 {{guidance}}
 
 {{include part-task}}

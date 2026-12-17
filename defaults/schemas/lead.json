@@ -67,17 +67,11 @@
      "type": "object",
      "additionalProperties": false,
      "required": [
-      "accept",
       "sentence",
       "findings",
-      "plan",
-      "summary",
-      "follow_ups"
+      "missing"
      ],
      "properties": {
-      "accept": {
-       "type": "boolean"
-      },
       "sentence": {
        "type": "string"
       },
@@ -87,13 +81,13 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-         "title",
+         "number",
          "label",
          "reason"
         ],
         "properties": {
-         "title": {
-          "type": "string"
+         "number": {
+          "type": "integer"
          },
          "label": {
           "type": "string",
@@ -110,22 +104,10 @@
         }
        }
       },
-      "plan": {
-       "type": [
-        "string",
-        "null"
-       ]
-      },
-      "summary": {
-       "type": [
-        "string",
-        "null"
-       ]
-      },
-      "follow_ups": {
+      "missing": {
        "type": "array",
        "items": {
-        "$ref": "#/$defs/follow_up"
+        "$ref": "#/$defs/problem"
        }
       }
      }
@@ -414,6 +396,42 @@
       "L",
       "XL"
      ]
+    }
+   }
+  },
+  "problem": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "title",
+    "location",
+    "in_scope",
+    "trigger",
+    "impact",
+    "evidence",
+    "required"
+   ],
+   "properties": {
+    "title": {
+     "type": "string"
+    },
+    "location": {
+     "type": "string"
+    },
+    "in_scope": {
+     "type": "boolean"
+    },
+    "trigger": {
+     "type": "string"
+    },
+    "impact": {
+     "type": "string"
+    },
+    "evidence": {
+     "type": "string"
+    },
+    "required": {
+     "type": "string"
     }
    }
   }

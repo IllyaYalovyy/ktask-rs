@@ -3,6 +3,7 @@
 use crate::{
     db::Task,
     prompt::{Vars, render},
+    review::Label,
     text::{self, or_none},
     turn::{Ask, Crew, End},
 };
@@ -38,23 +39,6 @@ pub struct Design {
     pub design: String,
     pub complexity: Option<String>,
     pub owner_question: Option<String>,
-}
-
-#[derive(Deserialize)]
-pub struct Verdict {
-    pub title: String,
-    pub label: String,
-    pub reason: String,
-}
-
-#[derive(Deserialize)]
-pub struct Decision {
-    pub accept: bool,
-    pub sentence: String,
-    pub findings: Vec<Verdict>,
-    pub plan: Option<String>,
-    pub summary: Option<String>,
-    pub follow_ups: Vec<FollowUp>,
 }
 
 #[derive(Deserialize)]
@@ -569,27 +553,16 @@ impl Crew {
             .map(|c| format!("- {}: {}. {}", c.step, c.state, c.sentence))
             .collect();
         vars.insert("checks", or_none(lines.join("\n")));
-        vars.insert("settled", self.settled(task)?);
+        let settled = [Label::FollowUp, Label::Dismissed, Label::Duplicate];
+        vars.insert("settled", self.labelled(task, &settled)?);
+        vars.insert("suggested", self.labelled(task, &[Label::FollowUp])?);
+        vars.insert("problems", self.open_problems(task)?);
         vars.insert("discussed", self.discussed(task)?);
+        vars.insert("attempts", self.attempts(task)?);
         Ok(())
     }
 
-    fn settled(&self, task: &Task) -> Result<String> {
-        let mut statement = self.db.conn.prepare(
-            "SELECT title, label, reason FROM findings
-             WHERE task=?1 AND run=?2 AND label <> 'blocker' ORDER BY id",
-        )?;
-        let lines = statement
-            .query_map([task.id, task.run], |r| {
-                let (title, label, reason): (String, String, String) =
-                    (r.get(0)?, r.get(1)?, r.get(2)?);
-                Ok(format!("- {title} ({label}): {reason}"))
-            })?
-            .collect::<rusqlite::Result<Vec<_>>>()?;
-        Ok(lines.join("\n"))
-    }
-
-    /// The problems that were reported, what the developer answered and how the Lead helped.
+    /// What the Lead sent back, what the developer answered and how the Lead helped.
     fn discussed(&self, task: &Task) -> Result<String> {
         let steps = self.db.query_steps(
             "WHERE task=?1 AND run=?2 AND result IS NOT NULL AND finished IS NOT NULL ORDER BY id",
@@ -605,11 +578,8 @@ impl Crew {
             };
             let each = |name: &str| result[name].as_array().cloned().unwrap_or_default();
             match step.kind.as_str() {
-                "reviewer" if step.state == "failed" => {
-                    lines.extend(each("blockers").iter().map(|p| {
-                        let (title, evidence) = (word(p, "title"), word(p, "evidence"));
-                        format!("- Reviewer, round {}: {title}. {evidence}", step.round)
-                    }));
+                "lead" if step.state == "failed" => {
+                    lines.push(format!("- Sent back: {}", step.sentence));
                 }
                 "developer" => lines.extend(each("answers").iter().map(|a| {
                     let (problem, answer) = (word(a, "problem"), word(a, "answer"));

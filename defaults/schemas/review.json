@@ -16,6 +16,7 @@
      "location",
      "in_scope",
      "trigger",
+     "impact",
      "evidence",
      "required"
     ],
@@ -30,6 +31,9 @@
       "type": "boolean"
      },
      "trigger": {
+      "type": "string"
+     },
+     "impact": {
       "type": "string"
      },
      "evidence": {

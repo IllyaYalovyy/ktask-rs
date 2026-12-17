@@ -1,0 +1,277 @@
+//! What a reviewer reports and what the Lead makes of it. A developer only ever hears of the
+//! findings that the Lead labels as blockers.
+use crate::{db::Task, turn::Crew};
+use anyhow::Result;
+use serde::{Deserialize, Serialize};
+
+#[derive(Deserialize)]
+pub struct Review {
+    pub blockers: Vec<Problem>,
+    pub follow_ups: Vec<Suggestion>,
+}
+
+#[derive(Deserialize, Serialize)]
+pub struct Problem {
+    pub title: String,
+    pub location: String,
+    pub in_scope: bool,
+    pub trigger: String,
+    #[serde(default)]
+    pub impact: String,
+    pub evidence: String,
+    pub required: String,
+}
+
+#[derive(Deserialize)]
+pub struct Suggestion {
+    pub title: String,
+    pub location: String,
+    pub impact: String,
+}
+
+pub enum Finding {
+    Problem(Problem),
+    Suggestion(Suggestion),
+}
+
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "kebab-case")]
+pub enum Label {
+    Blocker,
+    FollowUp,
+    Dismissed,
+    Duplicate,
+}
+
+impl Label {
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Blocker => "blocker",
+            Self::FollowUp => "follow-up",
+            Self::Dismissed => "dismissed",
+            Self::Duplicate => "duplicate",
+        }
+    }
+}
+
+/// The Lead's word on each finding, by its number in the list it was shown.
+#[derive(Deserialize, Serialize)]
+pub struct Decision {
+    pub sentence: String,
+    pub findings: Vec<Verdict>,
+    /// What the reviewer missed, such as something the owner said meanwhile.
+    pub missing: Vec<Problem>,
+}
+
+#[derive(Deserialize, Serialize)]
+pub struct Verdict {
+    pub number: usize,
+    pub label: Label,
+    pub reason: String,
+}
+
+impl Finding {
+    pub fn title(&self) -> &str {
+        match self {
+            Self::Problem(problem) => &problem.title,
+            Self::Suggestion(suggestion) => &suggestion.title,
+        }
+    }
+
+    pub fn location(&self) -> &str {
+        match self {
+            Self::Problem(problem) => &problem.location,
+            Self::Suggestion(suggestion) => &suggestion.location,
+        }
+    }
+
+    fn describe(&self) -> String {
+        match self {
+            Self::Problem(problem) => problem.describe(),
+            Self::Suggestion(Suggestion {
+                location, impact, ..
+            }) => format!("- Where: {location}\n- Impact: {impact}"),
+        }
+    }
+}
+
+impl Problem {
+    fn describe(&self) -> String {
+        format!(
+            "- Where: {}\n- When: {}\n- Impact: {}\n- Evidence: {}\n- Must be true afterwards: {}",
+            self.location, self.trigger, self.impact, self.evidence, self.required
+        )
+    }
+}
+
+/// The findings as the Lead gets them.
+pub fn numbered(findings: &[Finding]) -> String {
+    let lines: Vec<String> = findings
+        .iter()
+        .enumerate()
+        .map(|(index, finding)| {
+            let kind = match finding {
+                Finding::Problem(problem) if problem.in_scope => "reported as a blocker",
+                Finding::Problem(_) => "reported as a blocker outside the task",
+                Finding::Suggestion(_) => "suggested for later",
+            };
+            let (number, title) = (index + 1, finding.title());
+            format!("#### {number}. {title} ({kind})\n{}", finding.describe())
+        })
+        .collect();
+    crate::text::or_none(lines.join("\n\n"))
+}
+
+impl Decision {
+    /// Every finding with its label and the reason. One the Lead passed over keeps the weight
+    /// that the reviewer gave it.
+    pub fn labelled<'a>(&'a self, findings: &'a [Finding]) -> Vec<(&'a Finding, Label, &'a str)> {
+        findings
+            .iter()
+            .enumerate()
+            .map(|(index, finding)| {
+                let verdict = self.findings.iter().find(|v| v.number == index + 1);
+                match (verdict, finding) {
+                    (Some(verdict), _) => (finding, verdict.label, verdict.reason.as_str()),
+                    (None, Finding::Problem(_)) => (finding, Label::Blocker, ""),
+                    (None, Finding::Suggestion(_)) => (finding, Label::FollowUp, ""),
+                }
+            })
+            .collect()
+    }
+
+    /// What the developer has to repair, in full. Empty if nothing blocks.
+    pub fn blocking(&self, findings: &[Finding]) -> String {
+        let named = self
+            .labelled(findings)
+            .into_iter()
+            .filter(|(_, label, _)| *label == Label::Blocker)
+            .map(|(finding, _, reason)| {
+                let why = if reason.is_empty() {
+                    String::new()
+                } else {
+                    format!("\n- Why it blocks: {reason}")
+                };
+                format!("### {}\n{}{why}", finding.title(), finding.describe())
+            });
+        let missing = self
+            .missing
+            .iter()
+            .map(|problem| format!("### {}\n{}", problem.title, problem.describe()));
+        named.chain(missing).collect::<Vec<_>>().join("\n\n")
+    }
+}
+
+impl Crew {
+    /// What the reviewers reported in one round of a task, problems first.
+    pub fn findings(&self, task: &Task, round: i64) -> Result<Vec<Finding>> {
+        let steps = self.db.query_steps(
+            "WHERE task=?1 AND run=?2 AND round=?3 AND kind='reviewer' AND state='passed' ORDER BY id",
+            [task.id, task.run, round],
+        )?;
+        let (mut problems, mut suggestions) = (Vec::new(), Vec::new());
+        for step in steps {
+            let review: Review = serde_json::from_str(&step.result.unwrap_or_default())?;
+            problems.extend(review.blockers.into_iter().map(Finding::Problem));
+            suggestions.extend(review.follow_ups.into_iter().map(Finding::Suggestion));
+        }
+        problems.extend(suggestions);
+        Ok(problems)
+    }
+
+    /// The problems the developer was last sent back with, unless they are settled.
+    pub fn open_problems(&self, task: &Task) -> Result<String> {
+        let decision = self
+            .db
+            .last_result(task, "kind='lead' AND result ->> '$.missing' IS NOT NULL")?;
+        let Some(step) = decision.filter(|step| step.state == "failed") else {
+            return Ok(String::new());
+        };
+        let decision: Decision = serde_json::from_str(&step.result.unwrap_or_default())?;
+        Ok(decision.blocking(&self.findings(task, step.round)?))
+    }
+
+    /// Keeps the Lead's word on every finding of this round, also when it decides once more.
+    pub fn keep_findings(&self, task: &Task, decision: &Decision, all: &[Finding]) -> Result<()> {
+        self.db.conn.execute(
+            "DELETE FROM findings WHERE task=?1 AND run=?2 AND round=?3",
+            [task.id, task.run, task.round],
+        )?;
+        let keep = |title: &str, label: Label, reason: &str, location: &str| {
+            self.db.conn.execute(
+                "INSERT INTO findings (task, run, round, title, label, reason)
+                 VALUES (?1,?2,?3,?4,?5,?6)",
+                (
+                    task.id,
+                    task.run,
+                    task.round,
+                    title,
+                    label.name(),
+                    format!("{reason} ({location})").trim(),
+                ),
+            )
+        };
+        for (finding, label, reason) in decision.labelled(all) {
+            keep(finding.title(), label, reason, finding.location())?;
+        }
+        for problem in &decision.missing {
+            let reason = &problem.impact;
+            keep(&problem.title, Label::Blocker, reason, &problem.location)?;
+        }
+        Ok(())
+    }
+
+    /// The findings of this attempt with one of these labels, one line each.
+    pub fn labelled(&self, task: &Task, labels: &[Label]) -> Result<String> {
+        let mut statement = self.db.conn.prepare(
+            "SELECT title, label, reason FROM findings WHERE task=?1 AND run=?2 ORDER BY id",
+        )?;
+        let rows = statement
+            .query_map([task.id, task.run], |r| {
+                Ok((
+                    r.get::<_, String>(0)?,
+                    r.get::<_, String>(1)?,
+                    r.get::<_, String>(2)?,
+                ))
+            })?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        let lines: Vec<String> = rows
+            .iter()
+            .filter(|(_, label, _)| labels.iter().any(|wanted| wanted.name() == label))
+            .map(|(title, label, reason)| format!("- {title} ({label}): {reason}"))
+            .collect();
+        Ok(lines.join("\n"))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_what_the_lead_calls_a_blocker_reaches_the_developer() {
+        let review: Review = serde_json::from_str(
+            r#"{"blockers":[
+                {"title":"Crash","location":"a","in_scope":true,"trigger":"Start it","impact":"Everyone","evidence":"e","required":"It starts"},
+                {"title":"Race","location":"b","in_scope":true,"trigger":"t","impact":"Nobody","evidence":"e","required":"r"},
+                {"title":"Passed over","location":"c","in_scope":true,"trigger":"t","impact":"i","evidence":"e","required":"r"}],
+               "follow_ups":[{"title":"Later","location":"d","impact":"Nicer"}]}"#,
+        )
+        .unwrap();
+        let problems = review.blockers.into_iter().map(Finding::Problem);
+        let later = review.follow_ups.into_iter().map(Finding::Suggestion);
+        let findings: Vec<Finding> = problems.chain(later).collect();
+        let decision: Decision = serde_json::from_str(
+            r#"{"sentence":"s","missing":[],"findings":[
+                {"number":1,"label":"blocker","reason":"Every user sees it."},
+                {"number":2,"label":"dismissed","reason":"Needs perfect timing."}]}"#,
+        )
+        .unwrap();
+        let text = decision.blocking(&findings);
+        assert!(text.contains("### Crash\n- Where: a\n- When: Start it\n- Impact: Everyone"));
+        assert!(text.contains("- Why it blocks: Every user sees it."));
+        assert!(!text.contains("Race") && !text.contains("Later"), "{text}");
+        assert!(text.contains("### Passed over"), "{text}");
+        assert!(numbered(&findings).contains("#### 4. Later (suggested for later)"));
+    }
+}

@@ -346,7 +346,7 @@ fn diagram(workflow: &Workflow, task: &Task, steps: &[StepRow], width: u16) -> V
             .filter(|s| s.run == task.run && s.step == step.id);
         let failures = runs.clone().filter(|s| s.state == "failed").count();
         let last = runs.next();
-        let aside = step.repair || workflow.exhausted == step.id;
+        let aside = step.limit.is_some() || workflow.exhausted == step.id;
         if (aside || !step.applies(&task.complexity)) && last.is_none() {
             continue;
         }
@@ -421,10 +421,7 @@ fn draw_current(app: &mut App, frame: &mut Frame, area: Rect) {
     if let Some(workflow) = &app.data.workflow {
         top.extend(diagram(workflow, &task, &steps, width));
         if task.round > 0 {
-            let text = format!(
-                "Attempt {} · repair {} of {}",
-                task.run, task.round, workflow.repair_limit
-            );
+            let text = format!("Attempt {} · repair {}", task.run, task.round);
             top.push(Line::styled(text, Color::Yellow));
         }
     }

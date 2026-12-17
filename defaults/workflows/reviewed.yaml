@@ -1,14 +1,14 @@
-# Implementation, review, Lead decision, full checks, delivery. The Lead designs big tasks first.
+# Like end-to-end, but the Lead designs big tasks before the developer starts.
 #
 # Each step has one of:
 #   agent: lead | developer | reviewer   with  prompt: and output:
 #   check: focused | full                a command from the project's settings
 #   git: integrate | deliver
+# again: the prompt for when the step comes round again in the same attempt.
 # only: [L, XL] skips the step for tasks of another complexity.
 # pass: and fail: name the next step. Without pass: the next step in the list follows.
-# repair: true marks the step that uses up one repair. After repair_limit, exhausted: follows.
+# limit: how often an attempt may come to a step. After that, exhausted: follows.
 name: reviewed
-repair_limit: 3
 exhausted: last-call
 steps:
   - id: design
@@ -20,13 +20,20 @@ steps:
     agent: developer
     prompt: developer-implement
     output: work
+  # The cheap checks come first, so nobody reviews work that does not pass them.
   - id: check
     check: focused
-    fail: repair
+    fail: fix
+  - id: full
+    check: full
+    fail: fix
+  # The first review looks at everything, later ones only at the repair.
   - id: review
     agent: reviewer
     prompt: review
+    again: review-repair
     output: review
+  # The Lead labels each finding. Only blockers go back to the developer.
   - id: decide
     agent: lead
     prompt: lead-decide
@@ -34,20 +41,32 @@ steps:
     fail: repair
   - id: integrate
     git: integrate
-    fail: repair
-  - id: full
+    fail: fix
+  # Costs nothing unless newer work on the base branch came in.
+  - id: merged
     check: full
-    fail: repair
+    fail: fix
   - id: deliver
     git: deliver
     moved: integrate
-    fail: repair
+    fail: fix
+  - id: report
+    agent: lead
+    prompt: lead-report
+    output: report
     pass: done
   - id: repair
     agent: developer
     prompt: developer-repair
     output: work
-    repair: true
+    limit: 3
+    pass: check
+  # A failing check or a merge conflict never uses up a repair.
+  - id: fix
+    agent: developer
+    prompt: developer-fix
+    output: work
+    limit: 5
     pass: check
   - id: last-call
     agent: lead
