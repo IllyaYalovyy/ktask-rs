@@ -40,12 +40,13 @@ script = f"{fake}/{kind}.{n}.sh"
 if os.path.exists(script):
     subprocess.run(["sh", "-e", script], check=True)
 answer = {
-    "work": {"result": "done", "sentence": f"Work {n} is done.", "demo": f"Demo {n}.", "blocked_on": None},
+    "work": {"result": "done", "sentence": f"Work {n} is done.", "demo": f"Demo {n}.", "blocked_on": None, "answers": []},
     "review": {"blockers": [], "follow_ups": []},
     "design": {"design": "Keep it small.", "sentence": "A small change.", "complexity": None, "owner_question": None},
     "decision": {"accept": True, "sentence": "It meets the goal.", "findings": [], "plan": None,
                  "summary": "The user can do it now.", "follow_ups": []},
     "final": {"action": "stop", "sentence": "The approach does not work.", "summary": None, "replacement": None},
+    "report": {"summary": "The user has it now.", "sentence": "It is delivered.", "follow_ups": []},
     "answer": {"answer": "Do it the simple way.", "owner_question": None},
     "reply": {"reply": "Understood.", "tell_developer": False, "note": None, "unblock": False},
     "groom": {"items": [], "sentence": "Nothing to do."},

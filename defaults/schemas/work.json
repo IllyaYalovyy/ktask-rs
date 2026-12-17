@@ -5,7 +5,8 @@
   "result",
   "sentence",
   "demo",
-  "blocked_on"
+  "blocked_on",
+  "answers"
  ],
  "properties": {
   "result": {
@@ -26,6 +27,25 @@
     "string",
     "null"
    ]
+  },
+  "answers": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "problem",
+     "answer"
+    ],
+    "properties": {
+     "problem": {
+      "type": "string"
+     },
+     "answer": {
+      "type": "string"
+     }
+    }
+   }
   }
  }
 }

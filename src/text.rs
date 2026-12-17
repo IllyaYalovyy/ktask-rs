@@ -221,7 +221,7 @@ mod tests {
             goal: "Two files can have the same name.\n\nTell them apart.".into(),
             needs: vec![3, 14],
             complexity: "M".into(),
-            workflow: "reviewed".into(),
+            workflow: "end-to-end".into(),
             ..Task::default()
         };
         let mut read = Task::default();

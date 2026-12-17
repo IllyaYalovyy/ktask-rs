@@ -15,9 +15,14 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
 - **Queue and Incoming.** The queue holds approved work only. Follow-ups that the Lead suggests
   wait in Incoming until you or the Lead approve them. The Lead may approve a follow-up of your
   own work, but not a follow-up of a follow-up, so the factory cannot keep itself busy.
-- **Workflow.** Each task goes through the steps of a YAML file. `reviewed`: implement, check,
-  review, decide, integrate, full check, deliver; the Lead designs L and XL tasks first. `solo`: no review. Three repairs are the
-  limit; then the Lead accepts the work or stops.
+- **Workflow.** Each task goes through the steps of a YAML file. `end-to-end`, the default: one
+  developer takes the goal and delivers the result; a fresh reviewer says what is wrong, and the
+  developer decides how to fix it; the full check must pass. The Lead helps when the same task
+  fails twice, and tells you about the result after delivery. `reviewed`: the Lead decides about
+  every finding and designs L and XL tasks first. `solo`: no review. Three repairs are the limit;
+  then the Lead accepts the work or stops.
+- **A good result** is defined in one place, `prompts/part-task.md`. When you mark a result as not
+  what you wanted and say why, the Lead keeps it as an example for later tasks.
 - **The Lead** works for the whole project. Its memory is a file you can edit, and its session
   goes on from task to task. It answers you, and the developer, in Discussion.
 - **Prompts.** Every instruction to a model is a file: screen 6, or `mk4 files`. Each step keeps

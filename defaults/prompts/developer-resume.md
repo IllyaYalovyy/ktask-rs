@@ -8,4 +8,4 @@ Your turn was interrupted. The files are as you left them. Look at the current c
 
 Questions go to the Lead: {{ask_command}} "your question"
 
-Do not commit or push. Finish as instructed before: return result, sentence, demo (files go to {{demo_dir}}) and blocked_on.
+Do not commit or push. Finish as instructed before: return result, sentence, demo (files go to {{demo_dir}}), blocked_on and answers (one for each problem you were given; otherwise empty).

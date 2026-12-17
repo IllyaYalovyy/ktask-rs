@@ -3,7 +3,7 @@ use crate::{
     db::{Db, NewStep, Task},
     files::{Every, Model, Project, hash},
     git::{Delivered, Repo},
-    lead::{Decision, Design, Final, Help},
+    lead::{Decision, Design, Final, Help, Report},
     process::{self, Line, Spec, Tick},
     prompt::{Vars, render},
     text,
@@ -22,9 +22,19 @@ struct Work {
 
 #[derive(Deserialize)]
 struct Review {
-    blockers: Vec<serde_json::Value>,
+    blockers: Vec<Problem>,
     #[serde(rename = "follow_ups")]
     _follow_ups: Vec<serde_json::Value>,
+}
+
+#[derive(Deserialize)]
+struct Problem {
+    title: String,
+    location: String,
+    in_scope: bool,
+    trigger: String,
+    evidence: String,
+    required: String,
 }
 
 /// Where a step leads.
@@ -273,17 +283,14 @@ impl Crew {
                 Action::Check(check) => self.check_step(&task, step, check, &repo, &version)?,
                 Action::Git(Git::Integrate) => self.integrate_step(&task, step, &repo, &version)?,
                 Action::Git(Git::Deliver) => {
-                    if let Some(decide) = workflow
-                        .steps
-                        .iter()
-                        .find(|s| s.output == Some(Output::Decision))
-                        && self.owner_spoke_since_decision(id)?
+                    if let Some(judge) = workflow.judge()
+                        && self.owner_spoke_since_judgement(id)?
                     {
                         self.db.event(
                             Some(id),
-                            "The owner wrote meanwhile, so the Lead decides again.",
+                            "The owner wrote meanwhile, so the work is judged again.",
                         )?;
-                        self.db.set(id, "cursor", &decide.id)?;
+                        self.db.set(id, "cursor", &judge.id)?;
                         continue;
                     }
                     self.deliver_step(&task, step, &repo, &version)?
@@ -428,6 +435,7 @@ impl Crew {
         vars.insert("review", text::or_none(reviews.join("\n\n")));
         match output {
             Output::Review => {
+                let judges = step.judges();
                 let end = self.turn::<Review>(Ask {
                     task: Some(task),
                     step: &step.id,
@@ -443,19 +451,37 @@ impl Crew {
                 let End::Answer { step, answer } = end else {
                     return Ok(Outcome::Interrupted);
                 };
-                let sentence = match answer.blockers.len() {
-                    0 => "The reviewer found nothing that blocks.".into(),
-                    1 => format!(
-                        "The reviewer reports: {}",
-                        answer.blockers[0]["title"].as_str().unwrap_or("a problem")
-                    ),
-                    n => format!(
-                        "The reviewer reports {n} problems, first: {}",
-                        answer.blockers[0]["title"].as_str().unwrap_or("")
+                // A problem outside the task stays in the answer, where the Lead's report finds it.
+                let blockers: Vec<&Problem> = answer
+                    .blockers
+                    .iter()
+                    .filter(|p| p.in_scope || !judges)
+                    .collect();
+                let sentence = match &blockers[..] {
+                    [] => "The reviewer found nothing that blocks.".into(),
+                    [only] => format!("The reviewer reports: {}", only.title),
+                    [first, ..] => format!(
+                        "The reviewer reports {} problems, first: {}",
+                        blockers.len(),
+                        first.title
                     ),
                 };
-                self.sentence(step, "passed", &sentence)?;
-                Ok(Outcome::Pass)
+                if !judges {
+                    self.sentence(step, "passed", &sentence)?;
+                    return Ok(Outcome::Pass);
+                }
+                self.heard(task, heard)?;
+                if blockers.is_empty() {
+                    self.sentence(step, "passed", &sentence)?;
+                    return Ok(Outcome::Pass);
+                }
+                self.sentence(step, "failed", &sentence)?;
+                let mut problems = Vec::new();
+                for problem in &blockers {
+                    self.finding(task, &problem.title, "blocker", &problem.evidence)?;
+                    problems.push(problem.describe());
+                }
+                Ok(Outcome::Fail(problems.join("\n\n")))
             }
             Output::Design => {
                 let End::Answer { answer, .. } = self.lead::<Design>(
@@ -503,8 +529,7 @@ impl Crew {
                 else {
                     return Ok(Outcome::Interrupted);
                 };
-                self.db
-                    .set_meta(&format!("heard:{}", task.id), &heard.to_string())?;
+                self.heard(task, heard)?;
                 self.decided(task, step, answer)
             }
             Output::Final => {
@@ -523,6 +548,25 @@ impl Crew {
                 self.sentence(step, "failed", &answer.sentence)?;
                 Ok(Outcome::Fail(task.guidance.clone()))
             }
+            Output::Report => {
+                vars.insert("commit", task.delivered_commit.clone().unwrap_or_default());
+                let End::Answer { answer, .. } = self.lead::<Report>(
+                    Some(task),
+                    &step.id,
+                    prompt,
+                    "report",
+                    vars,
+                    Some(version),
+                )?
+                else {
+                    return Ok(Outcome::Interrupted);
+                };
+                for item in &answer.follow_ups {
+                    self.file_follow_up(task, item)?;
+                }
+                self.deliverable(task, &answer.summary)?;
+                Ok(Outcome::Pass)
+            }
             Output::Work => bail!("Step {}: only the developer returns work.", step.id),
         }
     }
@@ -535,13 +579,24 @@ impl Crew {
         Ok(())
     }
 
+    fn finding(&self, task: &Task, title: &str, label: &str, reason: &str) -> Result<()> {
+        self.db.conn.execute(
+            "INSERT INTO findings (task, run, round, title, label, reason) VALUES (?1,?2,?3,?4,?5,?6)",
+            (task.id, task.run, task.round, title, label, reason),
+        )?;
+        Ok(())
+    }
+
+    /// Remembers the owner's last message that a judgement took into account.
+    fn heard(&self, task: &Task, message: i64) -> Result<()> {
+        self.db
+            .set_meta(&format!("heard:{}", task.id), &message.to_string())
+    }
+
     fn decided(&self, task: &Task, step: i64, decision: Decision) -> Result<Outcome> {
         let mut blockers = Vec::new();
         for finding in &decision.findings {
-            self.db.conn.execute(
-                "INSERT INTO findings (task, run, round, title, label, reason) VALUES (?1,?2,?3,?4,?5,?6)",
-                (task.id, task.run, task.round, &finding.title, &finding.label, &finding.reason),
-            )?;
+            self.finding(task, &finding.title, &finding.label, &finding.reason)?;
             if finding.label == "blocker" {
                 blockers.push(format!("- {}: {}", finding.title, finding.reason));
             }
@@ -835,6 +890,15 @@ impl Crew {
                 Ok(Outcome::Fail(sentence))
             }
         }
+    }
+}
+
+impl Problem {
+    fn describe(&self) -> String {
+        format!(
+            "### {}\n- Where: {}\n- When: {}\n- Evidence: {}\n- Must be true afterwards: {}",
+            self.title, self.location, self.trigger, self.evidence, self.required
+        )
     }
 }
 

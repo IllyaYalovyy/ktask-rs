@@ -19,6 +19,16 @@ impl World {
         Self::with_checks("test -f ok", "test -f ok")
     }
 
+    /// The same, with the workflow in which the Lead decides about every finding.
+    pub fn reviewed() -> Self {
+        let world = Self::new();
+        let config = world.ok(&["files", "show", "config.yaml"]);
+        let config = config.replace("default_workflow: end-to-end", "default_workflow: reviewed");
+        assert!(config.contains("default_workflow: reviewed"));
+        fs::write(world.path("mk4/config.yaml"), config).unwrap();
+        world
+    }
+
     pub fn with_checks(focused: &str, full: &str) -> Self {
         let world = Self {
             dir: tempfile::tempdir().unwrap(),

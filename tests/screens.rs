@@ -15,7 +15,7 @@ fn editor(world: &World, script: &str) {
 
 #[test]
 fn add_run_watch_and_judge_a_task_by_keyboard() {
-    let world = World::new();
+    let world = World::reviewed();
     editor(
         &world,
         r#"printf '# Title\nGreet people\n# Goal\nMake them feel welcome\n# Complexity\nhuge\n' > "$1""#,
@@ -64,7 +64,7 @@ fn add_run_watch_and_judge_a_task_by_keyboard() {
 fn choose_from_incoming_and_write_to_the_lead_by_mouse() {
     let world = World::new();
     world.fake("work.1.sh", "touch ok");
-    world.fake("decision.1.json", FOLLOW_UP);
+    world.fake("report.1.json", FOLLOW_UP);
     world.ok(&["add", "First"]);
     world.ok(&["run"]);
     let mut screen = Terminal::open(&world, 120, 32);
@@ -153,6 +153,7 @@ fn every_prompt_can_be_read_and_changed() {
         "developer-repair",
         "review.md",
         "lead-decide",
+        "end-to-end.yaml",
         "reviewed.yaml",
     ] {
         assert!(files.contains(name), "{name} is missing:\n{files}");

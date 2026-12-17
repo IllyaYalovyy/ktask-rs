@@ -4,12 +4,12 @@ models:
   lead:     {provider: claude, model: claude-fable-5-2, effort: high}
   reviewer: {provider: codex, model: gpt-6.2-astra, effort: high}
   # The developer's model follows the task's complexity.
-  S:  {provider: claude, model: claude-sonnet-5-5, effort: medium}
-  M:  {provider: claude, model: claude-sonnet-5-5, effort: high}
+  S:  {provider: claude, model: claude-opus-5-5, effort: medium}
+  M:  {provider: claude, model: claude-opus-5-5, effort: high}
   L:  {provider: claude, model: claude-opus-5-5, effort: xhigh}
-  XL: {provider: claude, model: claude-fable-5-2, effort: high}
+  XL: {provider: claude, model: claude-opus-5-5, effort: xhigh}
 
-default_workflow: reviewed
+default_workflow: end-to-end
 default_complexity: M
 
 # The Lead keeps one session across tasks and starts a new one, from the project

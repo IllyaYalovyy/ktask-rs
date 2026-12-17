@@ -6,6 +6,7 @@
   "decision",
   "help",
   "final",
+  "report",
   "answer",
   "reply",
   "groom",
@@ -194,6 +195,36 @@
          "type": "null"
         }
        ]
+      }
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "report": {
+   "anyOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "summary",
+      "sentence",
+      "follow_ups"
+     ],
+     "properties": {
+      "summary": {
+       "type": "string"
+      },
+      "sentence": {
+       "type": "string"
+      },
+      "follow_ups": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/follow_up"
+       }
       }
      }
     },

@@ -25,7 +25,7 @@ Reply in a few plain sentences. If they ask something, look it up and answer it.
 - note: what the developer should do differently, or null.
 - unblock: true if the task is blocked and this message settles it.
 
-If the owner states something that holds for the whole project, add it to the project memory.
+If the owner states something that holds for the whole project, add it to the project memory. If they say that a result is not what they wanted, add it as a lesson: what was delivered, what they wanted instead and why. Such examples teach everyone what the owner means by a good result.
 
 {{include part-memory-rule}}
 

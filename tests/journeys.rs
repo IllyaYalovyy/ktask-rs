@@ -3,8 +3,96 @@ mod support;
 use support::World;
 
 #[test]
-fn a_task_is_built_reviewed_decided_and_published() {
+fn one_developer_takes_a_task_from_the_goal_to_the_delivery() {
     let world = World::new();
+    world.fake("work.1.sh", "touch ok; echo hello > hello.txt");
+    world.fake(
+        "review.1.json",
+        r#"{"follow_ups":[{"title":"Greet by name","location":"a","impact":"Friendlier."}]}"#,
+    );
+    world.fake(
+        "report.1.json",
+        r#"{"summary":"The program greets everyone.","memory_add":[{"section":"Decisions","text":"Greetings are short."}],
+        "follow_ups":[{"title":"Use the name","why":"People feel unseen.","who":"Everyone.","if_skipped":"It stays stiff.","advice":"Do it.","technical":"src","complexity":"S"}]}"#,
+    );
+    world.ok(&["add", "Say hello", "--goal", "Greet the user"]);
+    world.ok(&["run"]);
+    let shown = world.ok(&["show", "1"]);
+    assert!(
+        shown.contains("done") && shown.contains("The program greets everyone."),
+        "{shown}"
+    );
+    assert_eq!(world.published("hello.txt").as_deref(), Some("hello\n"));
+    // Nobody stands between the developer and the delivery; the Lead looks at the result.
+    assert_eq!(world.prompt("decision.1") + &world.prompt("design.1"), "");
+    let report = world.prompt("report.1");
+    let commit = world.git("origin.git", &["rev-parse", "main"]);
+    assert!(
+        report.contains(&format!("git show {commit}")) && report.contains("Greet by name"),
+        "{report}"
+    );
+    assert!(
+        world
+            .ok(&["files", "show", "memory.md"])
+            .contains("Greetings are short.")
+    );
+    assert!(world.prompt("groom.1").contains("People feel unseen."));
+}
+
+#[test]
+fn the_reviewer_says_what_is_wrong_and_the_developer_decides() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    world.fake("review.1.json", r#"{"blockers":[
+        {"title":"Crashes on start","location":"main","in_scope":true,"trigger":"Starting it","evidence":"No file yet.","required":"It starts."},
+        {"title":"Too many colours","location":"view","in_scope":true,"trigger":"Looking","evidence":"Seven.","required":"Calm."},
+        {"title":"Old manual","location":"docs","in_scope":false,"trigger":"Reading","evidence":"From 2020.","required":"New."}]}"#);
+    world.fake("work.2.sh", "echo fixed > fixed");
+    world.fake("work.2.json", r#"{"answers":[
+        {"problem":"Crashes on start","answer":"It creates the file."},{"problem":"Too many colours","answer":"The goal asks for seven."}]}"#);
+    world.fake("review.2.json", r#"{"blockers":[
+        {"title":"Old manual","location":"docs","in_scope":false,"trigger":"Reading","evidence":"From 2020.","required":"New."}]}"#);
+    world.ok(&["add", "Start"]);
+    world.ok(&["run"]);
+    let repair = world.prompt("work.2");
+    assert!(
+        repair.contains("No file yet.") && repair.contains("Must be true afterwards: It starts."),
+        "{repair}"
+    );
+    assert!(!repair.contains("Old manual"), "outside the task: {repair}");
+    assert!(repair.starts_with("session=work-session-1\n"), "{repair}");
+    let second = world.prompt("review.2");
+    assert!(second.starts_with("session=None\n"), "a fresh look");
+    assert!(
+        second.contains("Too many colours. Seven.") && second.contains("The goal asks for seven."),
+        "{second}"
+    );
+    assert_eq!(world.prompt("work.3"), "", "only the task's own problems");
+    assert!(world.prompt("report.1").contains("Old manual"));
+    assert!(world.published("fixed").is_some());
+}
+
+#[test]
+fn the_work_is_reviewed_again_when_the_owner_writes_meanwhile() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    world.fake(
+        "review.1.sh",
+        &format!(
+            "cd ../../../../toy && {} say --task 1 'Make it blue.'",
+            env!("CARGO_BIN_EXE_mk4")
+        ),
+    );
+    world.ok(&["add", "Paint"]);
+    world.ok(&["run"]);
+    assert!(world.prompt("review.2").contains("Make it blue."));
+    assert_eq!(world.prompt("review.3"), "");
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
+fn a_task_is_built_reviewed_decided_and_published() {
+    let world = World::reviewed();
     world.fake("work.1.sh", "touch ok; echo hello > hello.txt");
     world.ok(&[
         "add",
@@ -76,7 +164,7 @@ fn three_repairs_are_the_limit_and_the_lead_helps_from_the_second() {
 
 #[test]
 fn the_lead_turns_a_finding_into_a_repair_and_settles_the_rest() {
-    let world = World::new();
+    let world = World::reviewed();
     world.fake("work.1.sh", "touch ok");
     world.fake("review.1.json", r#"{"blockers":[{"title":"Crashes on start","location":"a","in_scope":true,"trigger":"t","evidence":"e","required":"r"}]}"#);
     world.fake("decision.1.json", r#"{"accept":false,"sentence":"It crashes on start.","plan":"Open the file lazily.","summary":null,
@@ -100,7 +188,7 @@ fn the_lead_turns_a_finding_into_a_repair_and_settles_the_rest() {
 
 #[test]
 fn the_lead_remembers_across_tasks_and_the_owner_can_edit_it() {
-    let world = World::new();
+    let world = World::reviewed();
     world.fake("work.1.sh", "touch ok");
     world.fake(
         "decision.1.json",
@@ -148,7 +236,7 @@ fn a_developer_asks_the_lead_in_the_middle_of_its_work() {
 
 #[test]
 fn a_question_for_the_owner_blocks_one_task_and_the_queue_goes_on() {
-    let world = World::new();
+    let world = World::reviewed();
     world.fake(
         "design.1.json",
         r#"{"owner_question":"Delete old files too?"}"#,
@@ -233,8 +321,8 @@ fn incoming_never_runs_by_itself_and_follow_ups_of_follow_ups_wait_for_the_owner
             {{"title":"No reason","why":" ","who":"","if_skipped":"","advice":"","technical":"","complexity":"S"}}]}}"#
         )
     };
-    world.fake("decision.1.json", &follow_up("First"));
-    world.fake("decision.2.json", &follow_up("Second"));
+    world.fake("report.1.json", &follow_up("First"));
+    world.fake("report.2.json", &follow_up("Second"));
     world.fake("work.1.sh", "touch ok");
     world.fake("work.2.sh", "echo 2 > two");
     world.fake(
@@ -261,7 +349,7 @@ fn incoming_never_runs_by_itself_and_follow_ups_of_follow_ups_wait_for_the_owner
     world.fake("work.3.sh", "echo 3 > three");
     world.ok(&["add", "Another"]);
     world.ok(&["run"]);
-    assert!(world.prompt("decision.3").contains("- Second: Not needed"));
+    assert!(world.prompt("report.3").contains("- Second: Not needed"));
 }
 
 #[test]
@@ -269,7 +357,7 @@ fn newer_work_on_the_base_branch_is_merged_and_checked_before_delivery() {
     let world = World::new();
     world.fake("work.1.sh", "touch ok; echo mine > shared.txt");
     world.fake(
-        "decision.1.sh",
+        "review.1.sh",
         "cd ../../../../toy && echo theirs > shared.txt && git add -A && git commit -qm Other && git push -q",
     );
     world.fake("work.2.sh", "printf 'theirs\\nmine\\n' > shared.txt");
@@ -349,12 +437,12 @@ fn a_protected_test_changes_only_with_the_owners_approval() {
     world.ok(&["approve", "1"]);
     world.ok(&["run"]);
     assert_eq!(world.published("golden/screen").as_deref(), Some("old\n"));
-    // A refusal goes to the Lead like any other word of the owner.
+    // A refusal counts like any other word of the owner: the work is judged again.
     world.fake("work.2.sh", "echo new > golden/screen; echo 2 > two");
     world.fake("reply.1.json", r#"{"unblock":true}"#);
     world.fake(
-        "decision.3.json",
-        r#"{"accept":false,"plan":"Restore the screen.","summary":null}"#,
+        "review.3.json",
+        r#"{"blockers":[{"title":"The screen changed","location":"golden","in_scope":true,"trigger":"t","evidence":"The owner refused it.","required":"It is as before."}]}"#,
     );
     world.fake("work.3.sh", "echo old > golden/screen");
     world.ok(&["add", "Second"]);
@@ -365,7 +453,7 @@ fn a_protected_test_changes_only_with_the_owners_approval() {
     world.ok(&["run"]);
     assert!(
         world
-            .prompt("decision.3")
+            .prompt("review.3")
             .contains("The screen must stay as it is.")
     );
     assert_eq!(world.published("golden/screen").as_deref(), Some("old\n"));

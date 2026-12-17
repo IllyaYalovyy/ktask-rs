@@ -14,7 +14,7 @@ Repair {{round}} of {{repair_limit}} comes next.
 
 See the change with: git diff {{base}}
 
-Decide whether the cause is a mistake, a wrong approach, a wrong or unstable test, or something outside the task. Give one concrete plan that removes the cause for good. If the approach is wrong, say so and name a sound one, even if it means replacing work already done. Never plan another patch on top.
+Decide whether the cause is a mistake, a wrong approach, a wrong or unstable test, or something outside the task. Give one concrete plan that removes the cause for good. If the approach is wrong, say so and name a sound one, even if it means replacing work already done. Never plan another patch on top. If a reported problem is not real, or fixing it would cost something the goal asks for, say so. The developer knows the code best and decides how to carry out the plan.
 
 {{include part-memory-rule}}
 

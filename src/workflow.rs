@@ -48,6 +48,8 @@ pub enum Output {
     Design,
     Decision,
     Final,
+    /// What the Lead tells the owner and keeps in mind once a task is delivered.
+    Report,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
@@ -79,13 +81,23 @@ impl Step {
         self.only.is_empty() || self.only.iter().any(|c| c == complexity)
     }
 
+    pub fn judges(&self) -> bool {
+        match self.output {
+            Some(Output::Decision) => true,
+            Some(Output::Review) => self.fail.is_some(),
+            _ => false,
+        }
+    }
+
     pub fn action(&self) -> Result<Action<'_>> {
         match (self.agent, &self.prompt, self.output, self.check, self.git) {
             (Some(agent), Some(prompt), Some(output), None, None) => {
                 let role = match output {
                     Output::Work => Agent::Developer,
                     Output::Review => Agent::Reviewer,
-                    Output::Design | Output::Decision | Output::Final => Agent::Lead,
+                    Output::Design | Output::Decision | Output::Final | Output::Report => {
+                        Agent::Lead
+                    }
                 };
                 if role != agent {
                     bail!("Step {}: this output cannot come from this agent.", self.id);
@@ -180,6 +192,12 @@ impl Workflow {
             .with_context(|| format!("The workflow {} has no step {id}.", self.name))
     }
 
+    /// The step that says whether the work is good enough: the Lead's decision, or a review
+    /// whose problems go straight back to the developer.
+    pub fn judge(&self) -> Option<&Step> {
+        self.steps.iter().find(|s| s.judges())
+    }
+
     /// Where success leads: the named step, or the next one in the list.
     pub fn after(&self, step: &Step) -> String {
         step.pass.clone().unwrap_or_else(|| {
@@ -199,7 +217,7 @@ mod tests {
 
     #[test]
     fn the_built_in_workflows_are_valid() {
-        for name in ["reviewed", "solo"] {
+        for name in ["end-to-end", "reviewed", "solo"] {
             Workflow::parse(&default_text(&format!("workflows/{name}.yaml")).unwrap()).unwrap();
         }
     }

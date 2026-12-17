@@ -322,12 +322,7 @@ impl Project {
     pub fn editables(&self) -> Vec<Editable> {
         let mut names: Vec<String> = vec!["memory.md".into()];
         for folder in ["prompts", "workflows", "tasks", "schemas"] {
-            let mut group: Vec<String> = DEFAULTS
-                .get_dir(folder)
-                .into_iter()
-                .flat_map(|dir| dir.files())
-                .map(|file| file.path().to_string_lossy().into_owned())
-                .collect();
+            let mut group = default_names(folder);
             for base in [&self.home.0, &self.dir] {
                 let entries = std::fs::read_dir(base.join(folder)).into_iter().flatten();
                 for entry in entries.flatten() {
@@ -361,6 +356,16 @@ fn parse_config(text: &str) -> Result<Config> {
         crate::agent::Provider::parse(&model.provider)?;
     }
     Ok(config)
+}
+
+/// The files mk4 brings along in `folder`.
+pub fn default_names(folder: &str) -> Vec<String> {
+    DEFAULTS
+        .get_dir(folder)
+        .into_iter()
+        .flat_map(|dir| dir.files())
+        .map(|file| file.path().to_string_lossy().into_owned())
+        .collect()
 }
 
 pub fn default_text(name: &str) -> Result<String> {

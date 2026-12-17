@@ -163,9 +163,11 @@ fn all_names() -> Vec<&'static str> {
         "base",
         "checks",
         "claim",
+        "commit",
         "demo_dir",
         "design",
         "diffstat",
+        "discussed",
         "discussion",
         "full_check",
         "guidance",
@@ -211,8 +213,7 @@ mod tests {
 
     #[test]
     fn every_default_prompt_is_valid() {
-        for file in ["review", "lead-decide", "developer-implement", "part-task"] {
-            let name = format!("prompts/{file}.md");
+        for name in crate::files::default_names("prompts") {
             check(&name, &default_text(&name).unwrap()).unwrap();
         }
     }

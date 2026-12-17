@@ -1,0 +1,55 @@
+# One developer owns the task from the goal to the result. A fresh reviewer says what is wrong,
+# the developer decides how to fix it, and only the full check proves that it is done.
+# The Lead helps when the same task fails twice, and looks at the result after delivery.
+#
+# Each step has one of:
+#   agent: lead | developer | reviewer   with  prompt: and output:
+#   check: focused | full                a command from the project's settings
+#   git: integrate | deliver
+# only: [L, XL] skips the step for tasks of another complexity.
+# pass: and fail: name the next step. Without pass: the next step in the list follows.
+# A review with fail: sends its problems there. Without fail: the Lead has to decide on them.
+# repair: true marks the step that uses up one repair. After repair_limit, exhausted: follows.
+name: end-to-end
+repair_limit: 3
+exhausted: last-call
+steps:
+  - id: implement
+    agent: developer
+    prompt: developer-implement
+    output: work
+  - id: check
+    check: focused
+    fail: repair
+  - id: review
+    agent: reviewer
+    prompt: review
+    output: review
+    fail: repair
+  - id: integrate
+    git: integrate
+    fail: repair
+  - id: full
+    check: full
+    fail: repair
+  - id: deliver
+    git: deliver
+    moved: integrate
+    fail: repair
+  - id: report
+    agent: lead
+    prompt: lead-report
+    output: report
+    pass: done
+  - id: repair
+    agent: developer
+    prompt: developer-repair
+    output: work
+    repair: true
+    pass: check
+  - id: last-call
+    agent: lead
+    prompt: lead-final
+    output: final
+    pass: integrate
+    fail: stop

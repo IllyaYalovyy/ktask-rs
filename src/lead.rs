@@ -71,6 +71,12 @@ pub struct Final {
 }
 
 #[derive(Deserialize)]
+pub struct Report {
+    pub summary: String,
+    pub follow_ups: Vec<FollowUp>,
+}
+
+#[derive(Deserialize)]
 pub struct Answer {
     pub answer: String,
     pub owner_question: Option<String>,
@@ -563,6 +569,7 @@ impl Crew {
             .collect();
         vars.insert("checks", or_none(lines.join("\n")));
         vars.insert("settled", self.settled(task)?);
+        vars.insert("discussed", self.discussed(task)?);
         Ok(())
     }
 
@@ -578,6 +585,41 @@ impl Crew {
                 Ok(format!("- {title} ({label}): {reason}"))
             })?
             .collect::<rusqlite::Result<Vec<_>>>()?;
+        Ok(lines.join("\n"))
+    }
+
+    /// The problems that were reported, what the developer answered and how the Lead helped.
+    fn discussed(&self, task: &Task) -> Result<String> {
+        let steps = self.db.query_steps(
+            "WHERE task=?1 AND run=?2 AND result IS NOT NULL AND finished IS NOT NULL ORDER BY id",
+            [task.id, task.run],
+        )?;
+        let mut lines = Vec::new();
+        for step in &steps {
+            let result: serde_json::Value =
+                serde_json::from_str(step.result.as_deref().unwrap_or_default())
+                    .unwrap_or_default();
+            let word = |value: &serde_json::Value, name: &str| {
+                value[name].as_str().unwrap_or_default().to_owned()
+            };
+            let each = |name: &str| result[name].as_array().cloned().unwrap_or_default();
+            match step.kind.as_str() {
+                "reviewer" if step.state == "failed" => {
+                    lines.extend(each("blockers").iter().map(|p| {
+                        let (title, evidence) = (word(p, "title"), word(p, "evidence"));
+                        format!("- Reviewer, round {}: {title}. {evidence}", step.round)
+                    }));
+                }
+                "developer" => lines.extend(each("answers").iter().map(|a| {
+                    let (problem, answer) = (word(a, "problem"), word(a, "answer"));
+                    format!("- Developer on \"{problem}\": {answer}")
+                })),
+                "lead" if step.step == "help" => {
+                    lines.push(format!("- Lead: {}", word(&result, "plan")));
+                }
+                _ => {}
+            }
+        }
         Ok(lines.join("\n"))
     }
 
@@ -608,8 +650,8 @@ impl Crew {
         Ok(said.last().map_or(0, |m| m.id))
     }
 
-    /// Whether the owner wrote something about the task that the Lead's decision did not know.
-    pub fn owner_spoke_since_decision(&self, task: i64) -> Result<bool> {
+    /// Whether the owner wrote something about the task that the last judgement did not know.
+    pub fn owner_spoke_since_judgement(&self, task: i64) -> Result<bool> {
         let heard: i64 = self.db.meta(&format!("heard:{task}"))?.parse().unwrap_or(0);
         Ok(self.last_word(task)? > heard)
     }
