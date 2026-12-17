@@ -330,8 +330,9 @@ impl Crew {
             .event(Some(id), &format!("#{id} is in Incoming: {}", item.title))
     }
 
-    /// Answers a developer who is waiting. `None` means that the owner interrupted.
-    pub fn lead_answer(&self, task: &Task, question: &str) -> Result<Option<Answer>> {
+    /// Answers a question of the developer or the operator during a task, and keeps both in the
+    /// task's discussion. `None` means that the owner interrupted.
+    pub fn lead_answer(&self, task: &Task, from: &str, question: &str) -> Result<Option<Answer>> {
         let topic = self.db.topic_for(Some(task.id))?;
         let mut vars = self.vars(Some(task))?;
         let before = self.db.messages("t.task = ?1", task.id)?;
@@ -342,7 +343,7 @@ impl Crew {
         else {
             return Ok(None);
         };
-        self.db.post(topic, "developer", question)?;
+        self.db.post(topic, from, question)?;
         self.db.post(topic, "lead", &answer.answer)?;
         Ok(Some(answer))
     }

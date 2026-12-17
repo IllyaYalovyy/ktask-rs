@@ -5,6 +5,7 @@ mod engine;
 mod files;
 mod git;
 mod lead;
+mod operator;
 mod process;
 mod prompt;
 mod stats;
@@ -12,6 +13,7 @@ mod text;
 mod transfer;
 mod tui;
 mod turn;
+mod watch;
 mod workflow;
 
 fn main() -> std::process::ExitCode {

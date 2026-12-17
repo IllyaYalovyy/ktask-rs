@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Stands in for claude and codex. Each answer comes from a queue of files the test wrote:
 $FAKE/<kind>.<n>.json is the n-th answer of that kind; without one a harmless default is given.
-$FAKE/work.<n>.sh runs in the project before the n-th developer answer."""
+$FAKE/work.<n>.sh runs in the project before the n-th developer answer.
+$FAKE/work.<n>.command.<m> is the m-th command that it runs like a real agent, with its output in
+$FAKE/work.<n>.output.<m>."""
 import json, os, re, subprocess, sys
 
 fake = os.environ["FAKE"]
@@ -19,7 +21,7 @@ lead = "memory_add" in fields
 if lead:
     kind = re.findall(r"^Return `(\w+)` with ", prompt, re.M)[-1]
 else:
-    kind = "work" if "result" in fields else "review"
+    kind = "work" if "result" in fields else "operator" if "action" in fields else "review"
 n = 1
 while True:
     try:
@@ -39,8 +41,20 @@ say({"type": "thread.started", "thread_id": session} if codex
 script = f"{fake}/{kind}.{n}.sh"
 if os.path.exists(script):
     subprocess.run(["sh", "-e", script], check=True)
+m = 1
+while os.path.exists(f"{fake}/{kind}.{n}.command.{m}"):
+    command = open(f"{fake}/{kind}.{n}.command.{m}").read()
+    say({"type": "item.started", "item": {"id": f"c{m}", "type": "command_execution", "command": command}} if codex
+        else {"type": "assistant", "message": {"content": [{"type": "tool_use", "id": f"c{m}", "name": "Bash", "input": {"command": command}}]}})
+    ran = subprocess.run(["bash", "-c", command], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    with open(f"{fake}/{kind}.{n}.output.{m}", "w") as f:
+        f.write(ran.stdout)
+    say({"type": "item.completed", "item": {"id": f"c{m}", "type": "command_execution", "command": command, "aggregated_output": ran.stdout}} if codex
+        else {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": f"c{m}", "content": ran.stdout}]}})
+    m += 1
 answer = {
     "work": {"result": "done", "sentence": f"Work {n} is done.", "demo": f"Demo {n}.", "blocked_on": None, "answers": []},
+    "operator": {"action": "wait", "sentence": "It has a reason to wait."},
     "review": {"blockers": [], "follow_ups": []},
     "design": {"design": "Keep it small.", "sentence": "A small change.", "complexity": None, "owner_question": None},
     "decision": {"accept": True, "sentence": "It meets the goal.", "findings": [], "plan": None,

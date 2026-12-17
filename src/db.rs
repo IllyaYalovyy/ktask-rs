@@ -1,7 +1,7 @@
 //! One project's database. Every statement is short, so a writer never holds the others up.
 use crate::{agent::Usage, files::Project};
 use anyhow::{Context, Result, bail};
-use rusqlite::{Connection, OptionalExtension, Row, params};
+use rusqlite::{Connection, OptionalExtension, Row, Transaction, TransactionBehavior, params};
 use std::time::Duration;
 
 pub struct Db {
@@ -158,6 +158,45 @@ pub struct NewStep<'a> {
 const TASKS: &str = "SELECT t.*, (SELECT group_concat(needs) FROM needs WHERE task = t.id) AS needs
                      FROM tasks t";
 
+/// Databases made before the operator list who can take a step or write a message. SQLite can
+/// only drop such a rule by copying the table.
+fn allow_new_roles(conn: &Connection) -> Result<()> {
+    const RULES: [(&str, &str); 2] = [
+        (
+            "steps",
+            " CHECK (kind IN ('lead','developer','reviewer','check','git'))",
+        ),
+        (
+            "messages",
+            " CHECK (author IN ('owner','lead','developer'))",
+        ),
+    ];
+    for (table, rule) in RULES {
+        let old = || {
+            conn.query_row(
+                "SELECT sql FROM sqlite_master WHERE type='table' AND name=?1 AND instr(sql, ?2)",
+                [table, rule],
+                |r| r.get::<_, String>(0),
+            )
+            .optional()
+        };
+        if old()?.is_none() {
+            continue;
+        }
+        let change = Transaction::new_unchecked(conn, TransactionBehavior::Immediate)?;
+        // Another process may have done it while this one waited.
+        if let Some(sql) = old()? {
+            let copy = sql.replace(rule, "").replacen(table, "copied", 1);
+            conn.execute_batch(&format!(
+                "{copy}; INSERT INTO copied SELECT * FROM {table}; DROP TABLE {table};
+                 ALTER TABLE copied RENAME TO {table};"
+            ))?;
+        }
+        change.commit()?;
+    }
+    Ok(())
+}
+
 impl Db {
     pub fn open(project: &Project) -> Result<Self> {
         let conn = Connection::open(project.dir.join("project.db"))?;
@@ -165,6 +204,7 @@ impl Db {
         conn.pragma_update(None, "journal_mode", "WAL")?;
         conn.pragma_update(None, "synchronous", "NORMAL")?;
         conn.pragma_update(None, "foreign_keys", true)?;
+        allow_new_roles(&conn)?;
         conn.execute_batch(include_str!("schema.sql"))?;
         Ok(Self { conn })
     }
@@ -608,5 +648,40 @@ impl Db {
             params![hash, name, content, now()],
         )?;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_database_from_before_the_operator_keeps_its_rows_and_accepts_it() {
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch(
+            "CREATE TABLE steps (id INTEGER PRIMARY KEY AUTOINCREMENT,
+               kind TEXT NOT NULL CHECK (kind IN ('lead','developer','reviewer','check','git')));
+             CREATE TABLE messages (id INTEGER PRIMARY KEY AUTOINCREMENT,
+               author TEXT NOT NULL CHECK (author IN ('owner','lead','developer')));
+             INSERT INTO steps VALUES (7, 'lead'); INSERT INTO messages VALUES (3, 'owner');",
+        )
+        .unwrap();
+        for _ in 0..2 {
+            allow_new_roles(&conn).unwrap();
+        }
+        conn.execute_batch(
+            "INSERT INTO steps (kind) VALUES ('operator');
+             INSERT INTO messages (author) VALUES ('operator');",
+        )
+        .unwrap();
+        let rows: String = conn
+            .query_row(
+                "SELECT (SELECT group_concat(id || kind) FROM steps)
+                   || (SELECT group_concat(id || author) FROM messages)",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(rows, "7lead,8operator3owner,4operator");
     }
 }

@@ -22,11 +22,15 @@ impl World {
     /// The same, with the workflow in which the Lead decides about every finding.
     pub fn reviewed() -> Self {
         let world = Self::new();
-        let config = world.ok(&["files", "show", "config.yaml"]);
-        let config = config.replace("default_workflow: end-to-end", "default_workflow: reviewed");
-        assert!(config.contains("default_workflow: reviewed"));
-        fs::write(world.path("mk4/config.yaml"), config).unwrap();
+        world.setting("default_workflow: end-to-end", "default_workflow: reviewed");
         world
+    }
+
+    /// Changes one line of the settings.
+    pub fn setting(&self, from: &str, to: &str) {
+        let config = self.ok(&["files", "show", "config.yaml"]);
+        assert!(config.contains(from), "{config}");
+        fs::write(self.path("mk4/config.yaml"), config.replace(from, to)).unwrap();
     }
 
     pub fn with_checks(focused: &str, full: &str) -> Self {
@@ -133,6 +137,11 @@ impl World {
     /// Sets what an agent does or answers: `fake("work.1.sh", "touch ok")`.
     pub fn fake(&self, name: &str, content: &str) {
         fs::write(self.path("fake").join(name), content).unwrap();
+    }
+
+    /// What the `m`-th command of an agent printed: `output("work.1", 1)`.
+    pub fn output(&self, turn: &str, m: usize) -> String {
+        fs::read_to_string(self.path("fake").join(format!("{turn}.output.{m}"))).unwrap_or_default()
     }
 
     /// What an agent was asked, or an empty text if that turn never took place.

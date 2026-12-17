@@ -751,6 +751,12 @@ impl Crew {
             Duration::from_secs(minutes * 60),
         )?;
         let mut looked = std::time::Instant::now();
+        let mut watch = self.watch();
+        let whole = process::Command {
+            text: command.clone(),
+            ..Default::default()
+        };
+        let mut stuck = None;
         let code = loop {
             match running.tick()? {
                 Tick::Line(Line::Out(text) | Line::Err(text)) => record.log(&text)?,
@@ -765,6 +771,11 @@ impl Crew {
                         .end_step(id, "interrupted", "Interrupted by the owner.", None)?;
                     return Ok(Outcome::Interrupted);
                 }
+                stuck = self.stuck(Some(task), &mut watch, &running, &whole, &mut record)?;
+                if let Some(stuck) = &stuck {
+                    self.note_stop(Some(task), "the check", stuck, &mut record)?;
+                    break None;
+                }
             }
         };
         drop(running);
@@ -773,17 +784,18 @@ impl Crew {
             return Ok(Outcome::Pass);
         }
         let log = std::fs::read_to_string(record.dir.join("log.txt"))?;
-        let how = match code {
-            Some(code) => format!("ended with exit code {code}"),
-            None => format!("took longer than {minutes} minutes"),
+        let how = match (code, &stuck) {
+            (Some(code), _) => format!("ended with exit code {code}"),
+            (None, Some(stuck)) => format!("was stopped after {}, stuck", stuck.minutes),
+            (None, None) => format!("took longer than {minutes} minutes"),
         };
-        let sentence = match telling_line(&log) {
+        let sentence = match stuck.map(|s| s.sentence).or_else(|| telling_line(&log)) {
             Some(line) => format!("`{command}` {how}: {line}"),
             None => format!("`{command}` {how}."),
         };
         self.db.end_step(id, "failed", &sentence, None)?;
         Ok(Outcome::Fail(format!(
-            "The check `{command}` {how}. The end of its output:\n\n```\n{}\n```\n\nThe complete output is in {}.",
+            "The check {sentence}\n\nThe end of its output:\n\n```\n{}\n```\n\nThe complete output is in {}.",
             text::tail(&log, 120, 10_000),
             record.dir.join("log.txt").display()
         )))

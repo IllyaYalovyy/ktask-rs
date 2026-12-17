@@ -234,6 +234,115 @@ fn a_developer_asks_the_lead_in_the_middle_of_its_work() {
     );
 }
 
+/// The operator looks almost at once, so that nobody waits for minutes.
+fn with_quick_operator(world: &World) {
+    world.setting("stuck_after_minutes: 5", "stuck_after_minutes: 0.01");
+}
+
+const STOP: &str = r#"{"action":"stop","sentence":"It waits for a server that never answers."}"#;
+
+#[test]
+fn a_stuck_command_is_stopped_and_the_developer_reads_why_and_goes_on() {
+    let world = World::new();
+    with_quick_operator(&world);
+    world.fake("work.1.command.1", "echo begun; sleep infinity; echo never");
+    world.fake("work.1.command.2", "touch ok; echo second");
+    world.fake("operator.1.json", STOP);
+    world.ok(&["add", "Wait for nothing"]);
+    world.ok(&["run"]);
+    let asked = world.prompt("operator.1");
+    assert!(asked.contains("echo begun; sleep infinity"), "{asked}");
+    assert!(asked.contains("- sleep (pid "), "{asked}");
+    let output = world.output("work.1", 1);
+    assert!(
+        output.starts_with("begun\n")
+            && output.contains("It waits for a server that never answers.")
+            && !output.contains("never\n"),
+        "{output}"
+    );
+    assert_eq!(
+        world.output("work.1", 2),
+        "second\n",
+        "the same turn goes on"
+    );
+    assert_eq!(world.prompt("work.2") + &world.prompt("answer.1"), "");
+    let shown = world.ok(&["show", "1"]);
+    assert!(
+        shown.contains("done") && shown.contains("It waits for a server that never answers."),
+        "{shown}"
+    );
+}
+
+#[test]
+fn a_quiet_command_with_a_good_reason_runs_to_its_end() {
+    let world = World::new();
+    with_quick_operator(&world);
+    let gate = world.path("fake/gate");
+    let gate = gate.display();
+    world.fake(
+        "work.1.command.1",
+        &format!("mkfifo {gate}; cat {gate}; touch ok"),
+    );
+    // It ends only after the operator has looked and let it run.
+    world.fake("operator.1.sh", &format!("echo arrived > {gate}"));
+    world.ok(&["add", "Wait for a download"]);
+    world.ok(&["run"]);
+    assert_eq!(world.output("work.1", 1), "arrived\n");
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
+fn the_lead_is_asked_when_commands_get_stuck_again() {
+    let world = World::new();
+    with_quick_operator(&world);
+    for m in 1..=2 {
+        world.fake(&format!("work.1.command.{m}"), "touch ok; sleep infinity");
+        world.fake(&format!("operator.{m}.json"), STOP);
+    }
+    world.fake(
+        "answer.1.json",
+        r#"{"answer":"Replace the server by a fake."}"#,
+    );
+    world.ok(&["add", "Wait twice"]);
+    world.ok(&["run"]);
+    assert!(!world.output("work.1", 1).contains("the Lead"));
+    let output = world.output("work.1", 2);
+    assert!(output.contains("Replace the server by a fake."), "{output}");
+    let question = world.prompt("answer.1");
+    assert!(question.contains("- It waits for a server"), "{question}");
+    assert_eq!(world.prompt("answer.2"), "");
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
+fn a_stuck_check_fails_with_the_reason_and_is_repaired() {
+    let world = World::with_checks("test -f ok || sleep infinity", "test -f ok");
+    with_quick_operator(&world);
+    world.fake("operator.1.json", STOP);
+    world.fake("work.2.sh", "touch ok");
+    world.ok(&["add", "Check for ever"]);
+    world.ok(&["run"]);
+    let repair = world.prompt("work.2");
+    assert!(
+        repair.contains("It waits for a server that never answers."),
+        "{repair}"
+    );
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
+fn work_goes_on_when_the_operator_fails() {
+    let world = World::new();
+    with_quick_operator(&world);
+    world.fake("work.1.command.1", "touch ok; sleep infinity");
+    world.fake("operator.1.sh", "exit 1");
+    world.fake("operator.2.json", STOP);
+    world.ok(&["add", "Nobody looks"]);
+    world.ok(&["run"]);
+    assert!(world.output("work.1", 1).contains("never answers."));
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
 #[test]
 fn a_question_for_the_owner_blocks_one_task_and_the_queue_goes_on() {
     let world = World::reviewed();

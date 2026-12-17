@@ -1,11 +1,18 @@
 //! Runs one agent or check inside a bubblewrap sandbox. It can write only where it is allowed
 //! to, and every process it starts ends with it.
-use crate::files::{Config, Project, home_dir};
+use crate::{
+    files::{Config, Project, home_dir},
+    watch::{self, Process},
+};
 use anyhow::{Context, Result, bail};
+use nix::{
+    sys::signal::{Signal, kill},
+    unistd::Pid,
+};
 use std::{
     io::{BufRead, BufReader, Write},
     path::{Path, PathBuf},
-    process::{Child, Command, Stdio},
+    process::{Child, Stdio},
     sync::{
         atomic::{AtomicU64, Ordering},
         mpsc::{self, Receiver, RecvTimeoutError},
@@ -30,6 +37,16 @@ pub struct Spec<'a> {
 pub enum Line {
     Out(String),
     Err(String),
+}
+
+/// A command whose end somebody waits for.
+#[derive(Clone, Debug, Default)]
+pub struct Command {
+    pub id: String,
+    pub text: String,
+    /// When an agent started it, on the clock of `watch::uptime`. None if the sandbox runs
+    /// nothing else.
+    pub since: Option<f64>,
 }
 
 pub struct Running {
@@ -68,7 +85,7 @@ pub fn start(project: &Project, config: &Config, spec: Spec, limit: Duration) ->
     ));
     std::fs::create_dir_all(&scratch)?;
     let work = project.work();
-    let mut command = Command::new("bwrap");
+    let mut command = std::process::Command::new("bwrap");
     command.args(["--ro-bind", "/", "/", "--dev-bind", "/dev", "/dev"]);
     command.args(["--unshare-pid", "--proc", "/proc", "--die-with-parent"]);
     let mut open = vec![PathBuf::from("/tmp"), PathBuf::from("/run/user")];
@@ -141,6 +158,56 @@ impl Running {
             Err(RecvTimeoutError::Timeout) => Ok(Tick::Quiet),
         }
     }
+
+    /// Everything that runs in the sandbox, with bubblewrap's own process in it.
+    pub fn inside(&self) -> Vec<Process> {
+        watch::below(self.child.id() as i32)
+    }
+
+    /// The processes of `command`, without the agent that started it.
+    pub fn of(&self, command: &Command) -> Vec<Process> {
+        let mut found = self.inside();
+        let sandbox = self.child.id() as i32;
+        let init = found.iter().find(|p| p.parent == sandbox).map(|p| p.pid);
+        found.retain(|p| Some(p.pid) != init && p.state != 'Z');
+        if let Some(since) = command.since {
+            let agent = found
+                .iter()
+                .filter(|p| Some(p.parent) == init)
+                .min_by(|a, b| a.started.total_cmp(&b.started))
+                .map(|p| p.pid);
+            // The agent may report a command a moment after starting it.
+            found.retain(|p| Some(p.pid) != agent && p.started >= since - 1.0);
+        }
+        found
+    }
+
+    /// Ends the processes of `command` and nothing else. `last_words` appears in its output,
+    /// where the agent that waits for it finds out why.
+    pub fn end(&self, command: &Command, last_words: &str) {
+        // All are halted before the first one ends: a process can start another at any moment,
+        // and the agent starts its next command as soon as this one is over.
+        let mut halted: Vec<Process> = Vec::new();
+        loop {
+            let mut new = self.of(command);
+            new.retain(|p| !halted.iter().any(|known| known.pid == p.pid));
+            if new.is_empty() {
+                break;
+            }
+            for process in &new {
+                kill(Pid::from_raw(process.pid), Signal::SIGSTOP).ok();
+            }
+            halted.extend(new);
+        }
+        for process in &halted {
+            if !halted.iter().any(|other| other.pid == process.parent) {
+                process.say(&format!("\n{}\n", last_words.trim_end()));
+            }
+        }
+        for process in &halted {
+            kill(Pid::from_raw(process.pid), Signal::SIGKILL).ok();
+        }
+    }
 }
 
 impl Drop for Running {
@@ -157,7 +224,10 @@ impl Drop for Running {
 
 /// Runs a short command outside the sandbox and returns its output.
 pub fn capture(dir: &Path, program: &str, args: &[&str]) -> Result<String> {
-    let output = Command::new(program).args(args).current_dir(dir).output()?;
+    let output = std::process::Command::new(program)
+        .args(args)
+        .current_dir(dir)
+        .output()?;
     if !output.status.success() {
         let text = [&output.stderr[..], &output.stdout[..]].concat();
         bail!(

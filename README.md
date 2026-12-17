@@ -25,6 +25,10 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   what you wanted and say why, the Lead keeps it as an example for later tasks.
 - **The Lead** works for the whole project. Its memory is a file you can edit, and its session
   goes on from task to task. It answers you, and the developer, in Discussion.
+- **The operator** is a small model with one job. When a command has done almost nothing for
+  `stuck_after_minutes`, it decides whether the command is stuck. If so, only that command is
+  stopped and the agent reads why. When it happens again in the same task, the Lead says how to
+  go on. Work that uses the processor is never looked at.
 - **Prompts.** Every instruction to a model is a file: screen 6, or `mk4 files`. Each step keeps
   the exact prompt it was given. The agent CLIs add system prompts of their own, and they read
   the project's AGENTS.md or CLAUDE.md.

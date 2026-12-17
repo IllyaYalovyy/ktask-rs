@@ -146,6 +146,13 @@ impl Crew {
     pub fn turn<T: DeserializeOwned>(&self, ask: Ask) -> Result<End<T>> {
         let provider = Provider::parse(&ask.model.provider)?;
         let developer = ask.kind == "developer";
+        // Others wait for the operator's word, so it gets one quick try.
+        let operator = ask.kind == "operator";
+        let minutes = if operator {
+            5
+        } else {
+            self.config.turn_timeout_minutes
+        };
         self.db
             .remember_version(ask.prompt.hash(), ask.prompt.name(), ask.prompt.source())?;
         let step = self.db.start_step(&NewStep {
@@ -196,9 +203,11 @@ impl Crew {
                 extra,
             };
             let mut report = Report::new(provider);
-            let limit = Duration::from_secs(self.config.turn_timeout_minutes * 60);
+            let limit = Duration::from_secs(minutes * 60);
             let mut running = process::start(&self.project, &self.config, spec, limit)?;
             let mut looked = std::time::Instant::now();
+            let mut watch = self.watch();
+            let mut watched = String::new();
             let reason = loop {
                 let tick = running.tick()?;
                 if let Tick::Line(line) = &tick {
@@ -216,6 +225,28 @@ impl Crew {
                         }
                         if let Some(note) = self.note_for(task.id)? {
                             break Reason::Note(note);
+                        }
+                    }
+                    if let Some(command) = report.commands.first().filter(|_| !operator) {
+                        if watched != command.id {
+                            watched.clone_from(&command.id);
+                            watch.restart();
+                        }
+                        let stuck =
+                            self.stuck(ask.task, &mut watch, &running, command, &mut record)?;
+                        if let Some(stuck) = stuck {
+                            watch.restart();
+                            let question = self.stop_command(
+                                ask.task,
+                                developer,
+                                &running,
+                                command,
+                                &stuck,
+                                &mut record,
+                            )?;
+                            if let Some(question) = question {
+                                break Reason::Blocked(question);
+                            }
                         }
                     }
                 }
@@ -254,7 +285,6 @@ impl Crew {
                 }
                 Reason::Note(_) => continue,
                 Reason::TimedOut => {
-                    let minutes = self.config.turn_timeout_minutes;
                     report.fail(&format!("The turn took longer than {minutes} minutes."));
                 }
                 Reason::Exited(code) if !report.completed && report.error.is_empty() => {
@@ -287,6 +317,11 @@ impl Crew {
                         errors = 3;
                     }
                 }
+            }
+            if operator {
+                let sentence = format!("{} failed: {}", ask.model.provider, report.error);
+                self.db.end_step(step, "error", &sentence, None)?;
+                bail!(sentence);
             }
             if let Some(until) = report.limited_until {
                 if !self.wait_for_limit(ask.model, until)? {
@@ -389,7 +424,7 @@ impl Crew {
             let answer_file = question_file.with_extension("answer");
             let question = std::fs::read_to_string(&question_file)?;
             record.log(&format!("── Question to the Lead: {question}"))?;
-            let Some(answer) = self.lead_answer(task, &question)? else {
+            let Some(answer) = self.lead_answer(task, "developer", &question)? else {
                 return Ok(None); // Interrupted: the question is still there after Run.
             };
             record.log(&format!("── The Lead: {}", answer.answer))?;

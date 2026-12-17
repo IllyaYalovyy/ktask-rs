@@ -149,6 +149,10 @@ pub struct Checks {
     pub full: Option<String>,
 }
 
+fn quiet() -> f64 {
+    5.0
+}
+
 fn month() -> i64 {
     30
 }
@@ -183,6 +187,9 @@ pub struct Config {
     pub lead_session_tokens: i64,
     pub turn_timeout_minutes: u64,
     pub check_timeout_minutes: u64,
+    /// The operator looks at a command that has done almost nothing for so long; 0 turns it off.
+    #[serde(default = "quiet")]
+    pub stuck_after_minutes: f64,
     /// Logs of finished tasks are removed after this many days; 0 keeps them.
     #[serde(default = "month")]
     pub keep_logs_days: i64,
@@ -347,8 +354,14 @@ impl Project {
 }
 
 fn parse_config(text: &str) -> Result<Config> {
-    let config: Config = serde_yaml_ng::from_str(text).context("config.yaml is not valid")?;
-    for role in ["lead", "reviewer", "S", "M", "L", "XL"] {
+    let mut config: Config = serde_yaml_ng::from_str(text).context("config.yaml is not valid")?;
+    if !config.models.contains_key("operator") {
+        // Settings edited before there was an operator go on working.
+        let defaults: Config = serde_yaml_ng::from_str(&default_text("config.yaml")?)?;
+        let operator = defaults.models["operator"].clone();
+        config.models.insert("operator".into(), operator);
+    }
+    for role in ["lead", "reviewer", "operator", "S", "M", "L", "XL"] {
         let model = config
             .models
             .get(role)

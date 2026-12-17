@@ -1,5 +1,5 @@
 //! The coding-agent CLIs: how to start one turn and how to read what it reports.
-use crate::files::Model;
+use crate::{files::Model, process::Command, watch::uptime};
 use anyhow::{Result, bail};
 use serde_json::Value;
 use std::path::Path;
@@ -107,6 +107,8 @@ pub struct Report {
     /// Set when the provider refuses work until a time (0 if it names none).
     pub limited_until: Option<i64>,
     pub error: String,
+    /// The commands it waits for, oldest first.
+    pub commands: Vec<Command>,
 }
 
 impl Report {
@@ -120,7 +122,20 @@ impl Report {
             context: 0,
             limited_until: None,
             error: String::new(),
+            commands: Vec::new(),
         }
+    }
+
+    fn started(&mut self, id: &Value, text: &Value) {
+        self.commands.push(Command {
+            id: string(id),
+            text: string(text),
+            since: Some(uptime()),
+        });
+    }
+
+    fn ended(&mut self, id: &Value) {
+        self.commands.retain(|c| Some(c.id.as_str()) != id.as_str());
     }
 
     /// Reads one line of output and returns what a person should see of it.
@@ -193,6 +208,15 @@ impl Report {
                     .iter()
                     .filter_map(|name| usage[name].as_i64())
                     .sum();
+                }
+                for block in items(&value["message"]["content"]) {
+                    match block["type"].as_str() {
+                        Some("tool_use") if block["name"] == "Bash" => {
+                            self.started(&block["id"], &block["input"]["command"]);
+                        }
+                        Some("tool_result") => self.ended(&block["tool_use_id"]),
+                        _ => {}
+                    }
                 }
                 items(&value["message"]["content"])
                     .filter_map(|block| match block["type"].as_str()? {
@@ -280,11 +304,18 @@ impl Report {
                     text
                 }
             }
-            ("item.completed", Some("command_execution")) => format!(
-                "▸ {}\n{}",
-                string(&item["command"]),
-                indent(&string(&item["aggregated_output"]))
-            ),
+            ("item.started", Some("command_execution")) => {
+                self.started(&item["id"], &item["command"]);
+                String::new()
+            }
+            ("item.completed", Some("command_execution")) => {
+                self.ended(&item["id"]);
+                format!(
+                    "▸ {}\n{}",
+                    string(&item["command"]),
+                    indent(&string(&item["aggregated_output"]))
+                )
+            }
             ("item.completed", Some("file_change")) => format!(
                 "▸ Edit {}",
                 items(&item["changes"])
@@ -355,6 +386,21 @@ mod tests {
                 output: 4,
             }
         );
+    }
+
+    #[test]
+    fn both_tell_which_command_they_wait_for() {
+        let mut claude = Report::new(Provider::Claude);
+        let mut codex = Report::new(Provider::Codex);
+        claude.line(r#"{"type":"assistant","message":{"content":[{"type":"tool_use","id":"a","name":"Read","input":{"file_path":"x"}},{"type":"tool_use","id":"b","name":"Bash","input":{"command":"make"}}]}}"#);
+        codex.line(r#"{"type":"item.started","item":{"id":"b","type":"command_execution","command":"make"}}"#);
+        for report in [&claude, &codex] {
+            let waits: Vec<&str> = report.commands.iter().map(|c| c.text.as_str()).collect();
+            assert_eq!(waits, ["make"]);
+        }
+        claude.line(r#"{"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"b","content":"ok"}]}}"#);
+        codex.line(r#"{"type":"item.completed","item":{"id":"b","type":"command_execution","command":"make","aggregated_output":"ok"}}"#);
+        assert!(claude.commands.is_empty() && codex.commands.is_empty());
     }
 
     #[test]

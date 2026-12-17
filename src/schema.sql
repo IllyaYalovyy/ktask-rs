@@ -51,7 +51,8 @@ CREATE TABLE IF NOT EXISTS steps (
   run INTEGER NOT NULL DEFAULT 0,
   round INTEGER NOT NULL DEFAULT 0,
   step TEXT NOT NULL,
-  kind TEXT NOT NULL CHECK (kind IN ('lead','developer','reviewer','check','git')),
+  -- lead, developer, reviewer, operator, check or git.
+  kind TEXT NOT NULL,
   provider TEXT, model TEXT, effort TEXT, session TEXT,
   workflow TEXT, workflow_hash TEXT, prompt TEXT, prompt_hash TEXT,
   state TEXT NOT NULL CHECK (state IN ('running','passed','failed','interrupted','error')),
@@ -78,7 +79,8 @@ CREATE TABLE IF NOT EXISTS topics (
 CREATE TABLE IF NOT EXISTS messages (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   topic INTEGER NOT NULL REFERENCES topics(id) ON DELETE CASCADE,
-  author TEXT NOT NULL CHECK (author IN ('owner','lead','developer')),
+  -- owner, lead, developer or operator.
+  author TEXT NOT NULL,
   body TEXT NOT NULL,
   created INTEGER NOT NULL,
   edited INTEGER,

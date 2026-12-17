@@ -1,0 +1,20 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "action",
+  "sentence"
+ ],
+ "properties": {
+  "action": {
+   "type": "string",
+   "enum": [
+    "stop",
+    "wait"
+   ]
+  },
+  "sentence": {
+   "type": "string"
+  }
+ }
+}
