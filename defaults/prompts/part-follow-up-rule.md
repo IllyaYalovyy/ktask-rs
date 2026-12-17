@@ -9,4 +9,4 @@ Write each field in plain words:
 - advice: your recommendation and the rough size.
 - technical: files and details for whoever implements it. This is the only field for code.
 
-If you cannot describe an ordinary situation where it matters, do not file it. Do not file tidying, naming, duplicate code or missing tests as follow-ups. Do not file what Incoming or the queue already covers, or what the owner rejected before.
+If you cannot describe an ordinary situation where it matters, do not file it. Do not file tidying, naming, duplicate code or missing tests as follow-ups. A test that fails now and then is worth filing: it can stop any later task for no reason. Do not file what Incoming or the queue already covers, or what the owner rejected before.
