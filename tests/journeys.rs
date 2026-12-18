@@ -1238,3 +1238,164 @@ fn finish(world: &World) {
         .lock()
         .unwrap();
 }
+
+/// A database as the old ktask keeps it, with the tables and columns the migration reads.
+fn old_ktask(world: &World, root: &str) -> std::path::PathBuf {
+    let file = world.path("old.sqlite3");
+    if file.exists() {
+        return file;
+    }
+    let db = rusqlite::Connection::open(&file).unwrap();
+    db.execute_batch(
+        "CREATE TABLE projects (id INTEGER PRIMARY KEY, name TEXT, root_path BLOB);
+         CREATE TABLE tasks (id INTEGER PRIMARY KEY, project_id INTEGER, lifecycle TEXT,
+           origin TEXT, origin_task_id INTEGER, order_key TEXT);
+         CREATE TABLE task_revisions (task_id INTEGER, revision INTEGER, title TEXT, goal TEXT);
+         CREATE TABLE acceptance_criteria (task_id INTEGER, revision INTEGER, ordinal INTEGER,
+           description TEXT);
+         CREATE TABLE discussion_messages (id INTEGER PRIMARY KEY, task_id INTEGER, author TEXT,
+           body TEXT);
+         CREATE TABLE project_checks (project_id INTEGER, command TEXT, enabled INTEGER,
+           quick INTEGER);
+         CREATE TABLE project_delivery (project_id INTEGER, mode TEXT, base_branch TEXT);
+         CREATE TABLE knowledge_entries (project_id INTEGER, title TEXT, guidance TEXT,
+           status TEXT);
+         INSERT INTO tasks VALUES (6, 1, 'succeeded', 'planner', NULL, '1'),
+           (7, 1, 'ready', 'planner', NULL, '2'), (8, 1, 'ready', 'worker', 7, '3'),
+           (9, 1, 'new', 'worker', 7, '4');
+         INSERT INTO task_revisions VALUES (6, 1, 'Finished long ago', 'Done.'),
+           (7, 1, 'Say hallo', 'An older wording.'), (7, 2, 'Say hello', 'Greet whoever starts it.'),
+           (8, 1, '[finding #7] Hello fails on a ship', 'It needs land.'),
+           (9, 1, '[finding #7] Hello is slow on the moon', 'Nobody is there.');
+         INSERT INTO acceptance_criteria VALUES (7, 1, 1, 'An old criterion.'),
+           (7, 2, 1, 'It greets.'), (7, 2, 2, 'It is polite.');
+         INSERT INTO discussion_messages VALUES (1, 7, 'owner', 'Keep it short.');
+         INSERT INTO project_checks VALUES (1, 'true', 1, 0), (1, 'false', 0, 0);
+         INSERT INTO project_delivery VALUES (1, 'direct', '');
+         INSERT INTO knowledge_entries VALUES (1, 'Greetings', 'Always in lower case.', 'active'),
+           (1, 'Withdrawn', 'Shout.', 'archived');",
+    )
+    .unwrap();
+    db.execute(
+        "INSERT INTO projects VALUES (1, 'other', ?1)",
+        [root.as_bytes()],
+    )
+    .unwrap();
+    file
+}
+
+/// Runs the migration script on the folder `other` with a stand-in for the AI.
+fn migrate(world: &World, step: &str, ai: &str) -> std::process::Output {
+    let reviewer = world.path("bin/reviewer");
+    std::fs::write(&reviewer, format!("#!/bin/sh\n{ai}\n")).unwrap();
+    std::fs::set_permissions(
+        &reviewer,
+        std::os::unix::fs::PermissionsExt::from_mode(0o755),
+    )
+    .unwrap();
+    let other = world.path("other");
+    let old = old_ktask(world, other.to_str().unwrap());
+    let script = concat!(env!("CARGO_MANIFEST_DIR"), "/scripts/migrate-from-ktask");
+    world
+        .command(script, ".")
+        .args([step, other.to_str().unwrap()])
+        .env("KTASK_DB", old)
+        .env("MK4_MIGRATION", world.path("migration"))
+        .env("MIGRATE_AI", reviewer)
+        .env("MK4", env!("CARGO_BIN_EXE_mk4"))
+        .output()
+        .unwrap()
+}
+
+const REVIEWS: &str = r#"cat > "$MIGRATE_DIR/prompt.txt"
+printf '| 7 | keep | Still wanted. | queue/01-hello.md |\n| 8 | keep | Ships are common. | incoming/01-ship.md |\n' > "$MIGRATE_DIR/table.md"
+printf '# Title\nSay hello\n# Goal\nGreet whoever starts it.\n# Details\nWas #7 in the old ktask.\n# Complexity\nS\n' > "$MIGRATE_DIR/queue/01-hello.md"
+printf '# Title\nSay hello on a ship\n# Goal\nIt works at sea.\n# Details\nWas #8 in the old ktask.\n# Complexity\nM\n' > "$MIGRATE_DIR/incoming/01-ship.md"
+echo Kept 2."#;
+
+#[test]
+fn the_open_tasks_of_the_old_ktask_are_reviewed_and_loaded() {
+    let world = World::new();
+    let text = |output: &std::process::Output| {
+        let both = [&output.stdout[..], &output.stderr[..]].concat();
+        String::from_utf8_lossy(&both).into_owned()
+    };
+    let review = migrate(&world, "review", REVIEWS);
+    let said = text(&review);
+    for part in [
+        "Added other.",
+        "delivery: push   full check: true",
+        "Reviewing 3 open tasks of other.",
+        "The table says nothing about #9. Decide about them yourself.",
+        "For the queue:  1 tasks",
+        "For Incoming:   1 tasks",
+        "Old project knowledge is in ",
+    ] {
+        assert!(said.contains(part), "{part} is missing: {said}");
+    }
+    assert!(review.status.success(), "{said}");
+    // The AI got mk4's own prompt, the folder, and the newest wording of every open task.
+    let read = |name: &str| std::fs::read_to_string(world.path("migration/other").join(name));
+    let prompt = read("prompt.txt").unwrap();
+    let folder = world.path("migration/other");
+    assert!(
+        prompt.starts_with("You prepare the open tasks of an old task queue")
+            && prompt.contains(&format!("The folder to write into: {}", folder.display())),
+        "{prompt}"
+    );
+    let exported = read("old-tasks.json").unwrap();
+    for part in [
+        r#""old_id":7"#,
+        r#""made_by":"planner""#,
+        r#""title":"Say hello""#,
+        r#""criteria":"It greets.\nIt is polite.""#,
+        r#""discussion":"owner: Keep it short.""#,
+        r#""found_during":7"#,
+        r#""state":"new""#,
+    ] {
+        assert!(exported.contains(part), "{part} is missing: {exported}");
+    }
+    assert!(!exported.contains("Finished long ago") && !exported.contains("An old"));
+    assert_eq!(
+        read("old-knowledge.md").unwrap(),
+        "## Greetings\nAlways in lower case.\n\n"
+    );
+    // A second review would overwrite what the owner corrected.
+    let again = text(&migrate(&world, "review", REVIEWS));
+    assert!(again.contains("is already reviewed"), "{again}");
+    // The owner's task goes to the queue, the finding to Incoming, each once.
+    let load = text(&migrate(&world, "load", ""));
+    assert!(
+        load.contains("#1  queue/01-hello.md") && load.contains("#2  incoming/01-ship.md"),
+        "{load}"
+    );
+    // What the old ktask left unfinished in the folder would stop mk4, so it is named.
+    std::fs::write(world.path("other/half.txt"), "half\n").unwrap();
+    let again = text(&migrate(&world, "load", ""));
+    assert!(!again.contains("queue/01-hello.md"), "{again}");
+    assert!(
+        again.contains("has 1 files with changes that are not committed, on branch\n  main."),
+        "{again}"
+    );
+    let status = world.ok(&["-p", "other", "status"]);
+    assert!(
+        status.contains("#1    ready    S  Say hello") && status.contains("1 in Incoming"),
+        "{status}"
+    );
+    assert!(
+        world
+            .ok(&["-p", "other", "show", "2"])
+            .contains("Was #8 in the old ktask.")
+    );
+}
+
+#[test]
+fn a_review_that_changes_the_project_is_refused() {
+    let world = World::new();
+    let review = migrate(&world, "review", "cat > /dev/null; echo oops > changed.txt");
+    let said = String::from_utf8_lossy(&review.stderr);
+    assert!(
+        !review.status.success() && said.contains("The review changed files in "),
+        "{said}"
+    );
+}

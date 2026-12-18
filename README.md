@@ -80,6 +80,23 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   use another clone. Changes that nobody committed are never thrown away: mk4 stops and names
   them.
 
+## Coming from the old ktask
+
+`scripts/migrate-from-ktask` brings the open tasks of one project over. Finished tasks stay in
+the old ktask.
+
+    scripts/migrate-from-ktask review ~/Projects/example
+    # read ~/mk4-migration/example/table.md; edit or delete task files you disagree with
+    scripts/migrate-from-ktask load ~/Projects/example
+
+`review` registers the project with mk4 with the checks, base branch and delivery the old ktask
+had, exports its open tasks, and lets an AI look at each one against the current code: drop it,
+merge it with others, or keep it, rewritten as an mk4 task. The table gives every old number
+its verdict and reason. `load` puts your own tasks into the Queue and the surviving findings
+into Incoming. The instructions for the review are the prompt `migrate-review`, which you can
+edit like every other. First let the old ktask finish its running task on that project, and do
+not run it there again.
+
 Everything is in `~/.local/state/ktask-mk4`: settings, edited prompts, and for each project its
 database, memory and the full record of every step. Logs of finished tasks go after
 `keep_logs_days`.

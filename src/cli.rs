@@ -32,7 +32,7 @@ enum Cmd {
         path: PathBuf,
         #[arg(long)]
         name: Option<String>,
-        /// The branch, tag or commit to build on.
+        /// The branch to build on.
         #[arg(long, default_value = "main")]
         base: String,
         /// push: publish each task to origin. local: commit to the folder's branch only.

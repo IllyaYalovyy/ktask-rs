@@ -14,3 +14,6 @@ the owner can see into and change. It is a tool for learning which way of workin
   database and terminal; only the models are fake. Wait for events, never for time.
 - **Check:** `cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test`.
 - The old ktask stays installed as `ktask`. mk4 shares no files with it and reads nothing of it.
+  The one bridge is `scripts/migrate-from-ktask`, which brings a project's open tasks over once.
+- **Every change raises the version** in `Cargo.toml` by semantic versioning: the last number for
+  a fix, the middle one for something new.
