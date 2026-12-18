@@ -91,7 +91,7 @@ pub fn detach(project: &Project, command: &str) -> Result<()> {
         .arg("--fork")
         .arg(std::env::current_exe()?)
         .args(["--project", &project.name, command])
-        .env("MK4_HOME", &project.home.0)
+        .env("KTASK_MK4_HOME", &project.home.0)
         .stdin(std::process::Stdio::null())
         .stdout(log.try_clone()?)
         .stderr(log)
@@ -835,7 +835,7 @@ impl Crew {
         let job = Job {
             what: "the coverage measurement",
             command,
-            env: vec![("MK4_COVERAGE", report.to_string_lossy().into_owned())],
+            env: vec![("KTASK_MK4_COVERAGE", report.to_string_lossy().into_owned())],
             writes: vec![record.dir.clone()],
         };
         let ran = self.execute(None, job, &mut record)?;
@@ -853,7 +853,9 @@ impl Crew {
             ),
             (Ran::Exited(0), None) => (
                 "failed",
-                format!("`{command}` wrote no lcov report to the file named in $MK4_COVERAGE."),
+                format!(
+                    "`{command}` wrote no lcov report to the file named in $KTASK_MK4_COVERAGE."
+                ),
                 None,
             ),
             (ran, _) => {
@@ -992,7 +994,7 @@ impl Crew {
         let job = Job {
             what: "the check",
             command,
-            env: vec![("MK4_BASE_COMMIT", repo.base()?)],
+            env: vec![("KTASK_MK4_BASE_COMMIT", repo.base()?)],
             writes: Vec::new(),
         };
         let ran = self.execute(Some(task), job, &mut record)?;

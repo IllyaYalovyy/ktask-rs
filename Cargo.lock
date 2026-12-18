@@ -709,6 +709,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "ktask-mk4"
+version = "0.4.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "crossterm",
+ "include_dir",
+ "nix 0.31.4",
+ "portable-pty",
+ "ratatui",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "serde_yaml_ng",
+ "sha2",
+ "tempfile",
+ "time",
+ "unicode-width",
+ "vt100",
+]
+
+[[package]]
 name = "lab"
 version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -835,28 +857,6 @@ dependencies = [
  "log",
  "wasi",
  "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "mk4"
-version = "0.3.0"
-dependencies = [
- "anyhow",
- "clap",
- "crossterm",
- "include_dir",
- "nix 0.31.4",
- "portable-pty",
- "ratatui",
- "rusqlite",
- "serde",
- "serde_json",
- "serde_yaml_ng",
- "sha2",
- "tempfile",
- "time",
- "unicode-width",
- "vt100",
 ]
 
 [[package]]

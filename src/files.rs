@@ -15,9 +15,9 @@ static DEFAULTS: Dir<'_> = include_dir!("$CARGO_MANIFEST_DIR/defaults");
 pub struct Home(pub PathBuf);
 
 impl Home {
-    /// `MK4_HOME`, or `~/.local/state/ktask-mk4`.
+    /// `KTASK_MK4_HOME`, or `~/.local/state/ktask-mk4`.
     pub fn open() -> Result<Self> {
-        let path = match std::env::var_os("MK4_HOME") {
+        let path = match std::env::var_os("KTASK_MK4_HOME") {
             Some(path) => PathBuf::from(path),
             None => home_dir()?.join(".local/state/ktask-mk4"),
         };
@@ -52,7 +52,7 @@ impl Home {
     pub fn project(&self, name: &str) -> Result<Project> {
         let dir = self.0.join("projects").join(name);
         if !dir.join("project.yaml").exists() {
-            bail!("There is no project named {name}. See `mk4 projects`.");
+            bail!("There is no project named {name}. See `ktask-mk4 projects`.");
         }
         self.load(dir)
     }
@@ -83,7 +83,7 @@ pub fn home_dir() -> Result<PathBuf> {
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Settings {
-    /// The repository's folder. mk4 works in it, one task at a time, on a branch per task.
+    /// The repository's folder. ktask-mk4 works in it, one task at a time, on a branch per task.
     pub root: PathBuf,
     #[serde(default = "main_branch")]
     pub base: String,
@@ -95,7 +95,7 @@ pub struct Settings {
     /// Files and folders that a task may change only with the owner's approval.
     #[serde(default)]
     pub protected: Vec<String>,
-    /// Tasks from `tasks/` that mk4 queues again and again: `simplify: every 20 tasks`.
+    /// Tasks from `tasks/` that ktask-mk4 queues again and again: `simplify: every 20 tasks`.
     #[serde(default)]
     pub schedule: BTreeMap<String, Every>,
     #[serde(default)]
@@ -148,7 +148,7 @@ pub enum Delivery {
 pub struct Checks {
     pub focused: Option<String>,
     pub full: Option<String>,
-    /// Runs the tests and writes an lcov report to the file named in $MK4_COVERAGE.
+    /// Runs the tests and writes an lcov report to the file named in $KTASK_MK4_COVERAGE.
     #[serde(default)]
     pub coverage: Option<String>,
 }
@@ -282,7 +282,7 @@ impl Project {
         }
     }
 
-    /// Stores `text` after checking that mk4 can still use the file.
+    /// Stores `text` after checking that ktask-mk4 can still use the file.
     pub fn write(&self, name: &str, text: &str, only_here: bool) -> Result<()> {
         self.check(name, text)?;
         let path = self.edit_path(name, only_here);
@@ -296,7 +296,7 @@ impl Project {
     fn check(&self, name: &str, text: &str) -> Result<()> {
         if name.starts_with("schemas/") {
             bail!(
-                "The fields of an answer are fixed by mk4. Change the prompt that explains them."
+                "The fields of an answer are fixed by ktask-mk4. Change the prompt that explains them."
             );
         } else if name.starts_with("prompts/") {
             crate::prompt::check(name, text)?;
@@ -391,7 +391,7 @@ fn parse_config(text: &str) -> Result<Config> {
     Ok(config)
 }
 
-/// The files mk4 brings along in `folder`.
+/// The files ktask-mk4 brings along in `folder`.
 pub fn default_names(folder: &str) -> Vec<String> {
     DEFAULTS
         .get_dir(folder)

@@ -927,7 +927,7 @@ impl App {
             Action::RemoveProject => {
                 let name = self.card().context("no project")?.project.name.clone();
                 let title = format!(
-                    "This deletes mk4's tasks and history of {name}, not your repository. Type the name to confirm"
+                    "This deletes ktask-mk4's tasks and history of {name}, not your repository. Type the name to confirm"
                 );
                 self.ask(&title, "", Purpose::RemoveProject(name));
             }
@@ -1092,7 +1092,7 @@ impl App {
         let folder = typed_path(folder)?;
         // The same command as on the command line, with its defaults.
         let output = std::process::Command::new(std::env::current_exe()?)
-            .env("MK4_HOME", &self.home.0)
+            .env("KTASK_MK4_HOME", &self.home.0)
             .arg("init")
             .arg(&folder)
             .output()?;

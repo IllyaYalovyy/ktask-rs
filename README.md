@@ -1,12 +1,12 @@
-# ktask mk4
+# ktask-mk4
 
 An autonomous software factory that you can see into and change. You keep a queue of features; a
 Lead and a developer design, build, review and deliver them, and you judge the results.
 
     cargo install --path .
-    mk4 init ~/Projects/example --deliver local --full "make check"
-    mk4                         # in the project's folder: the screens
-    mk4 --help                  # everything on the command line
+    ktask-mk4 init ~/Projects/example --deliver local --full "make check"
+    ktask-mk4                         # in the project's folder: the screens
+    ktask-mk4 --help                  # everything on the command line
 
 You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
 
@@ -41,43 +41,43 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   nearly full. It can remove only what the task itself left there and Git does not keep. Work never waits for the operator.
 - **Nothing is left behind.** Each step has a `/tmp` of its own, which is removed after the step.
   The branches of a delivered task are removed too: its work is one commit on the base branch.
-- **Health.** The list of projects and `mk4 stats` say in one sentence whether it is time for a
+- **Health.** The list of projects and `ktask-mk4 stats` say in one sentence whether it is time for a
   bug hunt or a refactoring. It compares the last ten delivered tasks with the ten before: the
   faults found in their results, and how often work went back to the developer. When it is time,
   the matching prepared task appears in Incoming, and you decide.
-- **Prompts.** Every instruction to a model is a file: screen 9 (Settings), or `mk4 files`. Each step keeps
+- **Prompts.** Every instruction to a model is a file: screen 9 (Settings), or `ktask-mk4 files`. Each step keeps
   the exact prompt it was given. The agent CLIs add system prompts of their own, and they read
   the project's AGENTS.md or CLAUDE.md.
-- **Metrics.** `mk4 stats workflow` compares results by workflow version; also by prompts, model,
+- **Metrics.** `ktask-mk4 stats workflow` compares results by workflow version; also by prompts, model,
   complexity and week. Among them: how many findings were duplicates, and how long one complete
-  run of the full check takes. `mk4 stats` and `mk4 stats week` add the project as a whole: the
+  run of the full check takes. `ktask-mk4 stats` and `ktask-mk4 stats week` add the project as a whole: the
   backlog (every task that is neither done nor cancelled), its growth in the week, and the line
   coverage. For coverage, name a command under `checks: coverage:` in project.yaml that runs
-  the tests and writes an lcov report to the file named in `$MK4_COVERAGE`. It runs after a
+  the tests and writes an lcov report to the file named in `$KTASK_MK4_COVERAGE`. It runs after a
   delivery, at most once in `coverage_every_days`, and never holds up a task.
 - **Protected tests.** List files or folders under `protected:` in project.yaml. A task that
   changes them waits, finished, until you approve exactly that change.
 - **Prepared tasks.** `tasks/` holds tasks such as `simplify` or `dependencies`. Add one with
-  `mk4 add --prepared simplify`, or put `simplify: every 20 tasks` under `schedule:` in
-  project.yaml. Each delivers its one best improvement instead of a list of findings. mk4 looks
+  `ktask-mk4 add --prepared simplify`, or put `simplify: every 20 tasks` under `schedule:` in
+  project.yaml. Each delivers its one best improvement instead of a list of findings. ktask-mk4 looks
   at the schedule when it runs. Put your own `.md` files into `tasks/` beside config.yaml.
-- **Moving.** `mk4 export FILE` writes a project with its unfinished work to one file, and
-  `mk4 import FILE REPOSITORY` adds it on another computer. The file is not encrypted: use
-  `mk4 export - | gpg -c > FILE`. Your edits for all projects are the files beside `projects/`.
+- **Moving.** `ktask-mk4 export FILE` writes a project with its unfinished work to one file, and
+  `ktask-mk4 import FILE REPOSITORY` adds it on another computer. The file is not encrypted: use
+  `ktask-mk4 export - | gpg -c > FILE`. Your edits for all projects are the files beside `projects/`.
 - **Discussion.** One screen for the project. A topic is about the project or about one task:
   `d` on a task opens its topics, and a topic started there belongs to it. Topics stay in the
   order they were started; one with new messages is marked. The developer of a task reads its
   topics, and what you say about the project goes into the Lead's memory.
-- **Versions.** Every screen shows mk4's version. Each change raises it by semantic versioning,
+- **Versions.** Every screen shows ktask-mk4's version. Each change raises it by semantic versioning,
   and the developer's prompt asks the same of every project that has a version number.
-- **Source control.** mk4 works in the project's folder itself, which must be a Git repository,
-  on a branch `mk4/task-N` per task. Each task starts from the newest base branch and is
+- **Source control.** ktask-mk4 works in the project's folder itself, which must be a Git repository,
+  on a branch `ktask-mk4/task-N` per task. Each task starts from the newest base branch and is
   delivered as one commit on top of it, after the newest base is merged in and the full check
   passed on the result. `deliver: push` takes the base from origin and pushes the commit there;
   a task is done only when origin has it. `deliver: local` commits to the base branch in the
   folder and pushes nothing. Between tasks the folder is on the base branch with everything
-  that is delivered. The folder belongs to mk4 while it runs: to work on the project yourself,
-  use another clone. Changes that nobody committed are never thrown away: mk4 stops and names
+  that is delivered. The folder belongs to ktask-mk4 while it runs: to work on the project yourself,
+  use another clone. Changes that nobody committed are never thrown away: ktask-mk4 stops and names
   them.
 
 ## Coming from the old ktask
@@ -86,12 +86,12 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
 the old ktask.
 
     scripts/migrate-from-ktask review ~/Projects/example
-    # read ~/mk4-migration/example/table.md; edit or delete task files you disagree with
+    # read ~/ktask-mk4-migration/example/table.md; edit or delete task files you disagree with
     scripts/migrate-from-ktask load ~/Projects/example
 
-`review` registers the project with mk4 with the checks, base branch and delivery the old ktask
+`review` registers the project with ktask-mk4 with the checks, base branch and delivery the old ktask
 had, exports its open tasks, and lets an AI look at each one against the current code: drop it,
-merge it with others, or keep it, rewritten as an mk4 task. The table gives every old number
+merge it with others, or keep it, rewritten as a ktask-mk4 task. The table gives every old number
 its verdict and reason. `load` puts your own tasks into the Queue and the surviving findings
 into Incoming. The instructions for the review are the prompt `migrate-review`, which you can
 edit like every other. First let the old ktask finish its running task on that project, and do

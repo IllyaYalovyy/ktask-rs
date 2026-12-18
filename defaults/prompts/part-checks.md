@@ -1,6 +1,6 @@
 {{#if full_check}}
 ### The full check
-mk4 runs `{{full_check}}` itself when the developer has finished, before anyone reviews the work, and sends any failure back. Nobody else runs it or asks for it, whatever the project's own instructions say: it would only be done twice. While working, the developer runs just the tests that cover the change and, before finishing, the format and lint steps of that check when they can run on their own.
+ktask-mk4 runs `{{full_check}}` itself when the developer has finished, before anyone reviews the work, and sends any failure back. Nobody else runs it or asks for it, whatever the project's own instructions say: it would only be done twice. While working, the developer runs just the tests that cover the change and, before finishing, the format and lint steps of that check when they can run on their own.
 {{/if}}
 {{#if protected}}
 ### Protected tests

@@ -19,7 +19,7 @@ pub enum Delivered {
 }
 
 impl Repo {
-    /// The project's folder. mk4 works there itself, one task at a time, on a branch per task.
+    /// The project's folder. ktask-mk4 works there itself, one task at a time, on a branch per task.
     pub fn open(project: &Project) -> Result<Self> {
         let repo = Self {
             work: project.work(),
@@ -42,7 +42,7 @@ impl Repo {
                 "fetch",
                 "--quiet",
                 &file,
-                "refs/heads/mk4/*:refs/heads/mk4/*",
+                "refs/heads/ktask-mk4/*:refs/heads/ktask-mk4/*",
             ])?;
             std::fs::remove_file(&bundle)?;
         }
@@ -81,7 +81,7 @@ impl Repo {
     }
 
     fn branch(task: i64) -> String {
-        format!("mk4/task-{task}")
+        format!("ktask-mk4/task-{task}")
     }
 
     /// Checks out the task's branch, new from the base or as it was left. Changes that nobody
@@ -93,7 +93,10 @@ impl Repo {
         if now == branch {
             return Ok(());
         }
-        if let Some(other) = now.strip_prefix("mk4/task-").and_then(|n| n.parse().ok()) {
+        if let Some(other) = now
+            .strip_prefix("ktask-mk4/task-")
+            .and_then(|n| n.parse().ok())
+        {
             self.save(other)?;
         }
         let changed = self.git(&["status", "--porcelain"])?;
@@ -104,7 +107,7 @@ impl Repo {
                 .map(|line| line[2..].trim())
                 .collect();
             bail!(
-                "{} has changes that are not committed, such as {}. mk4 works in this folder: commit them or move them away, then run again.",
+                "{} has changes that are not committed, such as {}. ktask-mk4 works in this folder: commit them or move them away, then run again.",
                 self.work.display(),
                 files.join(", ")
             );
@@ -192,9 +195,15 @@ impl Repo {
 
     /// Writes the branches of unfinished tasks into one file.
     pub fn bundle(&self, file: &Path) -> Result<()> {
-        if !self.git(&["branch", "--list", "mk4/*"])?.is_empty() {
+        if !self.git(&["branch", "--list", "ktask-mk4/*"])?.is_empty() {
             let file = file.to_string_lossy();
-            self.git(&["bundle", "create", "--quiet", &file, "--branches=mk4/*"])?;
+            self.git(&[
+                "bundle",
+                "create",
+                "--quiet",
+                &file,
+                "--branches=ktask-mk4/*",
+            ])?;
         }
         Ok(())
     }

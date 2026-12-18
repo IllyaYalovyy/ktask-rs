@@ -104,7 +104,7 @@ fn button_lines(app: &App, width: u16) -> Vec<Vec<(String, Action)>> {
 }
 
 /// The product and its version, as every screen shows it.
-const PRODUCT: &str = concat!("ktask mk4 ", env!("CARGO_PKG_VERSION"), " ");
+const PRODUCT: &str = concat!("ktask-mk4 ", env!("CARGO_PKG_VERSION"), " ");
 
 fn draw_header(app: &App, frame: &mut Frame, area: Rect) {
     let version = Paragraph::new(Span::styled(PRODUCT, QUIET)).right_aligned();

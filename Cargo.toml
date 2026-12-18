@@ -1,9 +1,9 @@
 [package]
-name = "mk4"
-version = "0.3.0"
+name = "ktask-mk4"
+version = "0.4.0"
 edition = "2024"
 publish = false
-description = "ktask mk4: an autonomous software factory you can see into and change"
+description = "ktask-mk4: an autonomous software factory you can see into and change"
 
 [dependencies]
 anyhow = "1"

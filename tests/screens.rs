@@ -123,7 +123,7 @@ fn every_screen_works_from_the_start_and_shows_its_table() {
     let mut screen = Terminal::open_in(&world, ".", 150, 44);
     let projects = screen.until("In/Queue/Done");
     for part in [
-        concat!("ktask mk4 ", env!("CARGO_PKG_VERSION")),
+        concat!("ktask-mk4 ", env!("CARGO_PKG_VERSION")),
         "5 Discussion 2 new     9 Settings  0 Projects",
         "Project              In/Queue/Done  Task  Status      Time  Title",
         "0/1/1  #2    ready",

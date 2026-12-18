@@ -34,7 +34,7 @@ impl Provider {
     }
 
     /// The arguments of one turn. The prompt is written to its standard input. The sandbox that
-    /// mk4 starts it in decides what can be written, so the CLIs' own write limits are off.
+    /// ktask-mk4 starts it in decides what can be written, so the CLIs' own write limits are off.
     pub fn args(
         self,
         model: &Model,

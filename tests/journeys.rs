@@ -148,7 +148,7 @@ fn only_findings_with_a_real_impact_reach_the_developer() {
 fn the_lead_judges_again_when_the_owner_writes_meanwhile() {
     let world = World::new();
     world.fake("work.1.sh", "touch ok");
-    let say = |text: &str| format!("{} say --task 1 '{text}'", env!("CARGO_BIN_EXE_mk4"));
+    let say = |text: &str| format!("{} say --task 1 '{text}'", env!("CARGO_BIN_EXE_ktask-mk4"));
     world.fake("review.1.sh", &say("Make it blue."));
     world.fake("decision.1.sh", &say("No, green."));
     world.fake(
@@ -186,7 +186,7 @@ fn the_lead_designs_a_big_task_first_and_the_result_is_published() {
     assert!(
         world
             .git("origin.git", &["log", "-1", "--format=%B", "main"])
-            .contains("mk4 task #1")
+            .contains("ktask-mk4 task #1")
     );
     // The folder is left clean, on its branch, with what was delivered.
     assert_eq!(
@@ -194,7 +194,7 @@ fn the_lead_designs_a_big_task_first_and_the_result_is_published() {
         "## main...origin/main"
     );
     assert!(world.path("toy/hello.txt").exists());
-    assert_eq!(world.git("toy", &["branch", "--list", "mk4/*"]), "");
+    assert_eq!(world.git("toy", &["branch", "--list", "ktask-mk4/*"]), "");
     assert!(world.prompt("work.1").contains("Greet the user"));
     assert!(world.prompt("work.1").contains("Keep it small."));
     // The full check had passed on the same files, so it did not run twice.
@@ -209,9 +209,9 @@ fn the_lead_designs_a_big_task_first_and_the_result_is_published() {
     );
     assert!(stats.contains("Without repairs        100%"), "{stats}");
     assert!(stats.contains("Written tokens per task"), "{stats}");
-    // Everyone knows which check mk4 runs, so nobody runs or asks for it too.
+    // Everyone knows which check ktask-mk4 runs, so nobody runs or asks for it too.
     for turn in ["work.1", "review.1"] {
-        assert!(world.prompt(turn).contains("mk4 runs `"), "{turn}");
+        assert!(world.prompt(turn).contains("ktask-mk4 runs `"), "{turn}");
     }
 }
 
@@ -361,7 +361,7 @@ fn local_delivery_commits_to_the_folders_branch_and_follows_the_owners_commits()
     world.ok(&["add", "One"]);
     world.ok(&["run"]);
     let delivered = world.git("toy", &["log", "-1", "--format=%B", "main"]);
-    assert!(delivered.contains("mk4 task #1"), "{delivered}");
+    assert!(delivered.contains("ktask-mk4 task #1"), "{delivered}");
     assert_eq!(
         world.git("toy", &["status", "--porcelain", "--branch"]),
         "## main...origin/main [ahead 1]"
@@ -392,7 +392,7 @@ fn local_delivery_commits_to_the_folders_branch_and_follows_the_owners_commits()
 #[test]
 fn the_metrics_show_duplicates_the_backlog_the_check_and_the_coverage() {
     let world = World::new();
-    measure_coverage_with(&world, r#"printf "LF:40\nLH:30\n" > "$MK4_COVERAGE""#);
+    measure_coverage_with(&world, r#"printf "LF:40\nLH:30\n" > "$KTASK_MK4_COVERAGE""#);
     world.fake("work.1.sh", "touch ok");
     // Two reviewers report the same thing.
     for review in ["review.1.json", "code-review.1.json"] {
@@ -598,7 +598,7 @@ fn a_developer_asks_the_lead_in_the_middle_of_its_work() {
     let world = World::new();
     let ask = format!(
         "{} ask 'Which format?' > answer.txt; touch ok",
-        env!("CARGO_BIN_EXE_mk4")
+        env!("CARGO_BIN_EXE_ktask-mk4")
     );
     world.fake("work.1.sh", &ask);
     world.ok(&["add", "Export"]);
@@ -808,7 +808,7 @@ fn the_operator_removes_what_a_delivered_task_left_behind() {
     // What is left is not worth a question, and no branch of a delivered task stays.
     assert_eq!(world.prompt("tidy.2"), "");
     assert!(world.ok(&["show", "2"]).contains("Nothing to tidy up: "));
-    let branches = world.git("toy", &["branch", "--list", "mk4/*"]);
+    let branches = world.git("toy", &["branch", "--list", "ktask-mk4/*"]);
     assert_eq!(branches, "", "{branches}");
 }
 
@@ -1204,7 +1204,7 @@ fn an_exported_project_goes_on_in_another_place() {
                 world.path("toy/README.md").to_str().unwrap(),
                 moved
             ])
-            .contains("is not an exported mk4 project")
+            .contains("is not an exported ktask-mk4 project")
     );
     world.ok(&["import", file, moved]);
     assert!(
@@ -1300,9 +1300,9 @@ fn migrate(world: &World, step: &str, ai: &str) -> std::process::Output {
         .command(script, ".")
         .args([step, other.to_str().unwrap()])
         .env("KTASK_DB", old)
-        .env("MK4_MIGRATION", world.path("migration"))
+        .env("KTASK_MK4_MIGRATION", world.path("migration"))
         .env("MIGRATE_AI", reviewer)
-        .env("MK4", env!("CARGO_BIN_EXE_mk4"))
+        .env("KTASK_MK4", env!("CARGO_BIN_EXE_ktask-mk4"))
         .output()
         .unwrap()
 }
@@ -1334,7 +1334,7 @@ fn the_open_tasks_of_the_old_ktask_are_reviewed_and_loaded() {
         assert!(said.contains(part), "{part} is missing: {said}");
     }
     assert!(review.status.success(), "{said}");
-    // The AI got mk4's own prompt, the folder, and the newest wording of every open task.
+    // The AI got ktask-mk4's own prompt, the folder, and the newest wording of every open task.
     let read = |name: &str| std::fs::read_to_string(world.path("migration/other").join(name));
     let prompt = read("prompt.txt").unwrap();
     let folder = world.path("migration/other");
@@ -1369,7 +1369,7 @@ fn the_open_tasks_of_the_old_ktask_are_reviewed_and_loaded() {
         load.contains("#1  queue/01-hello.md") && load.contains("#2  incoming/01-ship.md"),
         "{load}"
     );
-    // What the old ktask left unfinished in the folder would stop mk4, so it is named.
+    // What the old ktask left unfinished in the folder would stop ktask-mk4, so it is named.
     std::fs::write(world.path("other/half.txt"), "half\n").unwrap();
     let again = text(&migrate(&world, "load", ""));
     assert!(!again.contains("queue/01-hello.md"), "{again}");
@@ -1398,4 +1398,24 @@ fn a_review_that_changes_the_project_is_refused() {
         !review.status.success() && said.contains("The review changed files in "),
         "{said}"
     );
+}
+
+#[test]
+fn the_program_works_under_another_name() {
+    let world = World::new();
+    let link = world.path("bin/tasks");
+    std::os::unix::fs::symlink(env!("CARGO_BIN_EXE_ktask-mk4"), &link).unwrap();
+    let run = |args: &[&str]| {
+        let output = world
+            .command(link.to_str().unwrap(), "toy")
+            .args(args)
+            .output()
+            .unwrap();
+        assert!(output.status.success(), "{args:?}");
+        String::from_utf8_lossy(&output.stdout).into_owned()
+    };
+    // Help speaks of the name that was typed.
+    assert!(run(&["--help"]).contains("Usage: tasks "));
+    world.ok(&["add", "Say hello", "--goal", "Greet."]);
+    assert!(run(&["status"]).contains("toy: Ready. Run starts #1."));
 }

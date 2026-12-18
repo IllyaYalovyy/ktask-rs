@@ -1,4 +1,4 @@
-//! A private mk4 with fake agents and real Git, sandbox, database and processes.
+//! A private ktask-mk4 with fake agents and real Git, sandbox, database and processes.
 #![allow(dead_code)]
 use std::{
     fs,
@@ -14,7 +14,7 @@ pub struct World {
 }
 
 impl World {
-    /// A repository `toy` with a remote, registered with mk4 and delivering by push. `other`
+    /// A repository `toy` with a remote, registered with ktask-mk4 and delivering by push. `other`
     /// is another developer's clone of the same remote.
     pub fn new() -> Self {
         Self::with_checks("test -f ok", "test -f ok")
@@ -37,7 +37,7 @@ impl World {
     /// The project's full check passes on the code as it is. A task that changes something
     /// must make `full` pass as well.
     pub fn with_checks(focused: &str, full: &str) -> Self {
-        let full = format!(r#"{{ {full}; }} || git diff --quiet "$MK4_BASE_COMMIT" HEAD"#);
+        let full = format!(r#"{{ {full}; }} || git diff --quiet "$KTASK_MK4_BASE_COMMIT" HEAD"#);
         Self::with_exact_checks(focused, &full)
     }
 
@@ -101,7 +101,7 @@ impl World {
         vec![
             ("PATH", format!("{}:{path}", text("bin"))),
             ("HOME", text("home")),
-            ("MK4_HOME", text("mk4")),
+            ("KTASK_MK4_HOME", text("mk4")),
             ("FAKE", text("fake")),
             ("EDITOR", text("bin/editor")),
             ("GIT_CONFIG_NOSYSTEM", "1".into()),
@@ -118,24 +118,30 @@ impl World {
     }
 
     pub fn mk4(&self, args: &[&str]) -> Output {
-        self.command(env!("CARGO_BIN_EXE_mk4"), "toy")
+        self.command(env!("CARGO_BIN_EXE_ktask-mk4"), "toy")
             .args(args)
             .output()
             .unwrap()
     }
 
-    /// Runs mk4, expects success and returns what it printed.
+    /// Runs ktask-mk4, expects success and returns what it printed.
     pub fn ok(&self, args: &[&str]) -> String {
         let output = self.mk4(args);
         let text = String::from_utf8_lossy(&output.stdout).into_owned();
         let error = String::from_utf8_lossy(&output.stderr);
-        assert!(output.status.success(), "mk4 {args:?}: {error}\n{text}");
+        assert!(
+            output.status.success(),
+            "ktask-mk4 {args:?}: {error}\n{text}"
+        );
         text
     }
 
     pub fn refused(&self, args: &[&str]) -> String {
         let output = self.mk4(args);
-        assert!(!output.status.success(), "mk4 {args:?} should be refused");
+        assert!(
+            !output.status.success(),
+            "ktask-mk4 {args:?} should be refused"
+        );
         String::from_utf8_lossy(&output.stderr).into_owned()
     }
 
@@ -200,7 +206,7 @@ impl Terminal {
             pixel_height: 0,
         };
         let pair = portable_pty::native_pty_system().openpty(size).unwrap();
-        let mut command = portable_pty::CommandBuilder::new(env!("CARGO_BIN_EXE_mk4"));
+        let mut command = portable_pty::CommandBuilder::new(env!("CARGO_BIN_EXE_ktask-mk4"));
         command.cwd(world.path(folder));
         command.env_remove("VISUAL");
         command.env("TERM", "xterm-256color");

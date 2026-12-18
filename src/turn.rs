@@ -182,7 +182,7 @@ impl Crew {
                 std::fs::create_dir_all(&demo)?;
                 let mailbox = self.mailbox(task.id);
                 std::fs::create_dir_all(&mailbox)?;
-                env.push(("MK4_MAILBOX", mailbox.to_string_lossy().into_owned()));
+                env.push(("KTASK_MK4_MAILBOX", mailbox.to_string_lossy().into_owned()));
                 extra.extend([demo, mailbox]);
                 self.db
                     .conn
@@ -410,7 +410,7 @@ impl Crew {
         Ok((!notes.is_empty()).then(|| notes.join("\n\n")))
     }
 
-    /// Answers the questions the developer asked with `mk4 ask`. Returns the question that only
+    /// Answers the questions the developer asked with `ktask-mk4 ask`. Returns the question that only
     /// the owner can decide, if the Lead passed one on.
     fn answer_developer(&self, task: &Task, record: &mut Record) -> Result<Option<String>> {
         let Ok(entries) = std::fs::read_dir(self.mailbox(task.id)) else {
@@ -474,12 +474,12 @@ enum Reason {
     Blocked(String),
 }
 
-/// `mk4 ask`, called by a developer inside its turn: leaves the question for the runner and
+/// `ktask-mk4 ask`, called by a developer inside its turn: leaves the question for the runner and
 /// waits for the answer. Asking the same question again returns the answer it already has.
 pub fn ask_from_inside(question: &str) -> Result<String> {
     let mailbox = PathBuf::from(
-        std::env::var_os("MK4_MAILBOX")
-            .context("`mk4 ask` works only inside a developer's turn.")?,
+        std::env::var_os("KTASK_MK4_MAILBOX")
+            .context("`ktask-mk4 ask` works only inside a developer's turn.")?,
     );
     let file = mailbox.join(crate::files::hash(question));
     let answer = file.with_extension("answer");

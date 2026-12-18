@@ -23,7 +23,7 @@ use std::{
 };
 
 static NEXT: AtomicU64 = AtomicU64::new(0);
-const SCRATCH: &str = "/tmp/mk4-";
+const SCRATCH: &str = "/tmp/ktask-mk4-";
 
 pub struct Spec<'a> {
     pub program: &'a str,

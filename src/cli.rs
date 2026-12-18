@@ -9,11 +9,11 @@ use anyhow::{Result, bail};
 use clap::{Parser, Subcommand};
 use std::{io::Read, path::PathBuf};
 
-/// ktask mk4: an autonomous software factory you can see into and change.
+/// ktask-mk4: an autonomous software factory you can see into and change.
 ///
 /// Without a command it opens the screens.
 #[derive(Parser)]
-#[command(version, name = "mk4")]
+#[command(version, name = "ktask-mk4")]
 struct Args {
     /// The project's name. Default: the project of the current folder.
     #[arg(long, short, global = true)]
@@ -28,7 +28,7 @@ enum Cmd {
     Projects,
     /// Register a Git repository as a project.
     Init {
-        /// The repository's folder. mk4 works in it, on a branch per task.
+        /// The repository's folder. ktask-mk4 works in it, on a branch per task.
         path: PathBuf,
         #[arg(long)]
         name: Option<String>,
@@ -46,14 +46,14 @@ enum Cmd {
         full: Option<String>,
     },
     /// Write the project to one file: tasks, history, discussions, memory, settings, logs and
-    /// unfinished work. `-` writes to stdout, such as: mk4 export - | gpg -c > project.gpg
+    /// unfinished work. `-` writes to stdout, such as: ktask-mk4 export - | gpg -c > project.gpg
     Export {
         file: String,
         /// Leave out logs and demonstrations.
         #[arg(long)]
         no_logs: bool,
     },
-    /// Add an exported project. `-` reads from stdin, such as: gpg -d project.gpg | mk4 import - …
+    /// Add an exported project. `-` reads from stdin, such as: gpg -d project.gpg | ktask-mk4 import - …
     Import {
         file: String,
         /// The repository on this computer.
@@ -87,7 +87,7 @@ enum Cmd {
         /// Put it into Incoming instead of the queue.
         #[arg(long)]
         incoming: bool,
-        /// Add a prepared task, such as simplify. `mk4 files` lists them under tasks/.
+        /// Add a prepared task, such as simplify. `ktask-mk4 files` lists them under tasks/.
         #[arg(long, conflicts_with = "title")]
         prepared: Option<String>,
     },
@@ -204,9 +204,9 @@ pub fn main() -> Result<()> {
                 let value = value.as_ref().map_or(Ok("null".into()), |v| quoted(v))?;
                 yaml.push_str(&format!("  {key}: {value}\n"));
             }
-            yaml.push_str("  # Optional, for the line coverage metric: run the tests and write an lcov report to the file\n  # named in $MK4_COVERAGE, such as  cargo llvm-cov --lcov --output-path \"$MK4_COVERAGE\"\n  coverage: null\n");
+            yaml.push_str("  # Optional, for the line coverage metric: run the tests and write an lcov report to the file\n  # named in $KTASK_MK4_COVERAGE, such as  cargo llvm-cov --lcov --output-path \"$KTASK_MK4_COVERAGE\"\n  coverage: null\n");
             yaml.push_str("# Tests that a task may change only with your approval, such as  [tests/golden, tests/journeys.rs]\nprotected: []\n");
-            yaml.push_str("# Prepared tasks that mk4 queues by itself, such as  simplify: every 20 tasks  or  dependencies: every 30 days\nschedule: {}\n");
+            yaml.push_str("# Prepared tasks that ktask-mk4 queues by itself, such as  simplify: every 20 tasks  or  dependencies: every 30 days\nschedule: {}\n");
             yaml.push_str("# Models for this project only, such as  lead: {provider: …, model: …, effort: …}\nmodels: {}\n");
             let project = files::add_project(&home, &name, &yaml)?;
             println!(
@@ -229,7 +229,7 @@ pub fn main() -> Result<()> {
         return crate::tui::open(home, project);
     };
     let Some(project) = project else {
-        bail!("This folder is not in a project. Use --project or `mk4 init`.");
+        bail!("This folder is not in a project. Use --project or `ktask-mk4 init`.");
     };
     let db = Db::open(&project)?;
     match command {

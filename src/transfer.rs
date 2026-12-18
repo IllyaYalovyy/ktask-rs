@@ -106,7 +106,7 @@ fn unpack(file: &str, dir: &Path, root: &Path) -> Result<()> {
         .status()?;
     let settings = dir.join("project.yaml");
     if !status.success() || !settings.exists() || !dir.join("project.db").exists() {
-        bail!("{file} is not an exported mk4 project.");
+        bail!("{file} is not an exported ktask-mk4 project.");
     }
     let root = serde_json::to_string(&root.to_string_lossy())?;
     let text: Vec<String> = fs::read_to_string(&settings)?
