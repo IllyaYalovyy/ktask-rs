@@ -8,7 +8,7 @@ use crate::{
     prompt::{Vars, render},
     review::{self, Decision, Finding, Review},
     text,
-    turn::{Ask, Crew, End, Halt},
+    turn::{Ask, Crew, End, Halt, Record},
     workflow::{Action, Agent, Check, DONE, Git, Output, STOP, Step, Workflow},
 };
 use anyhow::{Context, Result, bail};
@@ -29,6 +29,24 @@ struct Reviewing<'a> {
     vars: &'a Vars,
     tree: &'a str,
     version: &'a str,
+}
+
+/// A command of the project to run in its clone.
+struct Job<'a> {
+    /// What it is called when the operator stops it.
+    what: &'a str,
+    command: &'a str,
+    env: Vec<(&'static str, String)>,
+    /// Folders outside the clone that it may write to.
+    writes: Vec<std::path::PathBuf>,
+}
+
+/// How a command of the project ended.
+enum Ran {
+    Exited(i32),
+    TimedOut,
+    Stuck(crate::operator::Stuck),
+    Interrupted,
 }
 
 /// Where a step leads.
@@ -250,6 +268,9 @@ impl Crew {
             self.run_task(task.id)?;
             self.suggest_review()?;
             let task = self.db.task(task.id)?;
+            if task.state == "done" {
+                self.measure_coverage()?;
+            }
             if task.stop_after && !matches!(task.state.as_str(), "active" | "ready") {
                 self.db.set(task.id, "stop_after", false)?;
                 return self.db.event(
@@ -722,6 +743,126 @@ impl Crew {
         Ok(true)
     }
 
+    /// Runs a command of the project in its clone, with the output in the step's log. The
+    /// operator watches it like every command.
+    fn execute(&self, task: Option<&Task>, job: Job, record: &mut Record) -> Result<Ran> {
+        record.log(&format!("$ {}", job.command))?;
+        let spec = Spec {
+            program: "sh",
+            args: vec!["-c".into(), job.command.into()],
+            input: String::new(),
+            env: job.env,
+            write: true,
+            extra: job.writes,
+        };
+        let limit = Duration::from_secs(self.config.check_timeout_minutes * 60);
+        let mut running = process::start(&self.project, &self.config, spec, limit)?;
+        let mut looked = std::time::Instant::now();
+        let mut watch = self.watch();
+        let whole = process::Command {
+            text: job.command.into(),
+            ..Default::default()
+        };
+        loop {
+            match running.tick()? {
+                Tick::Line(Line::Out(text) | Line::Err(text)) => record.log(&text)?,
+                Tick::Exited(code) => return Ok(Ran::Exited(code)),
+                Tick::TimedOut => return Ok(Ran::TimedOut),
+                Tick::Quiet => {}
+            }
+            if looked.elapsed() > Duration::from_millis(500) {
+                looked = std::time::Instant::now();
+                if self.interrupted()? {
+                    return Ok(Ran::Interrupted);
+                }
+                if let Some(stuck) = self.stuck(task, &mut watch, &running, &whole, record)? {
+                    self.note_stop(task, job.what, &stuck, record)?;
+                    return Ok(Ran::Stuck(stuck));
+                }
+            }
+        }
+    }
+
+    /// One sentence on a command that did not succeed, with the most telling line of its log.
+    fn failure(&self, command: &str, ran: Ran, log: &str) -> String {
+        let (how, line) = match ran {
+            Ran::Exited(code) => (format!("ended with exit code {code}"), telling_line(log)),
+            Ran::Stuck(stuck) => (
+                format!("was stopped after {}, stuck", stuck.minutes),
+                Some(stuck.sentence),
+            ),
+            Ran::TimedOut | Ran::Interrupted => (
+                format!(
+                    "took longer than {} minutes",
+                    self.config.check_timeout_minutes
+                ),
+                telling_line(log),
+            ),
+        };
+        match line {
+            Some(line) => format!("`{command}` {how}: {line}"),
+            None => format!("`{command}` {how}."),
+        }
+    }
+
+    /// Measures how much of the code the tests reach, when the project has a command for it
+    /// and the last measurement is old enough. Whatever happens there, work goes on.
+    fn measure_coverage(&self) -> Result<()> {
+        let Some(command) = &self.project.settings.checks.coverage else {
+            return Ok(());
+        };
+        // A changed command is tried at once, the same one only when its time has come.
+        let last: Option<i64> = self.db.conn.query_row(
+            "SELECT max(started) FROM steps WHERE task IS NULL AND step='coverage'
+               AND command=?1 AND state IN ('passed','failed')",
+            [command],
+            |r| r.get(0),
+        )?;
+        let every = self.config.coverage_every_days as i64 * 86_400;
+        if last.is_some_and(|at| crate::db::now() - at < every) {
+            return Ok(());
+        }
+        let id = self.db.start_step(&NewStep {
+            step: "coverage",
+            kind: "check",
+            command: Some(command),
+            ..NewStep::default()
+        })?;
+        let mut record = self.record(id, None, "coverage")?;
+        let report = record.dir.join("coverage.lcov");
+        let job = Job {
+            what: "the coverage measurement",
+            command,
+            env: vec![("MK4_COVERAGE", report.to_string_lossy().into_owned())],
+            writes: vec![record.dir.clone()],
+        };
+        let ran = self.execute(None, job, &mut record)?;
+        let measured = std::fs::read_to_string(&report)
+            .ok()
+            .and_then(|report| crate::stats::Coverage::of_lcov(&report));
+        // The numbers stay, the report with every line of the project does not.
+        std::fs::remove_file(&report).ok();
+        let (state, sentence, result) = match (ran, measured) {
+            (Ran::Interrupted, _) => ("interrupted", "Interrupted by the owner.".into(), None),
+            (Ran::Exited(0), Some(coverage)) => (
+                "passed",
+                coverage.sentence(),
+                Some(serde_json::to_string(&coverage)?),
+            ),
+            (Ran::Exited(0), None) => (
+                "failed",
+                format!("`{command}` wrote no lcov report to the file named in $MK4_COVERAGE."),
+                None,
+            ),
+            (ran, _) => {
+                let log = std::fs::read_to_string(record.dir.join("log.txt"))?;
+                ("failed", self.failure(command, ran, &log), None)
+            }
+        };
+        self.db.end_step(id, state, &sentence, result.as_deref())?;
+        self.db.event(None, &sentence)
+    }
+
     /// Remembers the owner's last message that a judgement took into account.
     fn heard(&self, task: &Task, message: i64) -> Result<()> {
         self.db
@@ -846,65 +987,27 @@ impl Crew {
             return Ok(Outcome::Pass);
         }
         let mut record = self.record(id, Some(task.id), &step.id)?;
-        record.log(&format!("$ {command}"))?;
-        let spec = Spec {
-            program: "sh",
-            args: vec!["-c".into(), command.clone()],
-            input: String::new(),
+        let job = Job {
+            what: "the check",
+            command,
             env: vec![("MK4_BASE_COMMIT", repo.base()?)],
-            write: true,
-            extra: Vec::new(),
+            writes: Vec::new(),
         };
-        let minutes = self.config.check_timeout_minutes;
-        let mut running = process::start(
-            &self.project,
-            &self.config,
-            spec,
-            Duration::from_secs(minutes * 60),
-        )?;
-        let mut looked = std::time::Instant::now();
-        let mut watch = self.watch();
-        let whole = process::Command {
-            text: command.clone(),
-            ..Default::default()
-        };
-        let mut stuck = None;
-        let code = loop {
-            match running.tick()? {
-                Tick::Line(Line::Out(text) | Line::Err(text)) => record.log(&text)?,
-                Tick::Exited(code) => break Some(code),
-                Tick::TimedOut => break None,
-                Tick::Quiet => {}
+        let ran = self.execute(Some(task), job, &mut record)?;
+        match ran {
+            Ran::Interrupted => {
+                self.db
+                    .end_step(id, "interrupted", "Interrupted by the owner.", None)?;
+                return Ok(Outcome::Interrupted);
             }
-            if looked.elapsed() > Duration::from_millis(500) {
-                looked = std::time::Instant::now();
-                if self.interrupted()? {
-                    self.db
-                        .end_step(id, "interrupted", "Interrupted by the owner.", None)?;
-                    return Ok(Outcome::Interrupted);
-                }
-                stuck = self.stuck(Some(task), &mut watch, &running, &whole, &mut record)?;
-                if let Some(stuck) = &stuck {
-                    self.note_stop(Some(task), "the check", stuck, &mut record)?;
-                    break None;
-                }
+            Ran::Exited(0) => {
+                self.db.end_step(id, "passed", "", None)?;
+                return Ok(Outcome::Pass);
             }
-        };
-        drop(running);
-        if code == Some(0) {
-            self.db.end_step(id, "passed", "", None)?;
-            return Ok(Outcome::Pass);
+            _ => {}
         }
         let log = std::fs::read_to_string(record.dir.join("log.txt"))?;
-        let how = match (code, &stuck) {
-            (Some(code), _) => format!("ended with exit code {code}"),
-            (None, Some(stuck)) => format!("was stopped after {}, stuck", stuck.minutes),
-            (None, None) => format!("took longer than {minutes} minutes"),
-        };
-        let sentence = match stuck.map(|s| s.sentence).or_else(|| telling_line(&log)) {
-            Some(line) => format!("`{command}` {how}: {line}"),
-            None => format!("`{command}` {how}."),
-        };
+        let sentence = self.failure(command, ran, &log);
         self.db.end_step(id, "failed", &sentence, None)?;
         Ok(Outcome::Fail(format!(
             "The check {sentence}\n\nThe end of its output:\n\n```\n{}\n```\n\nThe complete output is in {}.",

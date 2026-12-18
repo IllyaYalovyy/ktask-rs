@@ -307,6 +307,111 @@ fn a_task_does_not_begin_on_starting_code_that_cannot_be_mended() {
     assert_eq!(world.prompt("final.1"), "", "there is no work to accept");
 }
 
+/// Sets the project's coverage command.
+fn measure_coverage_with(world: &World, command: &str) {
+    let file = world.path("mk4/projects/toy/project.yaml");
+    let settings = std::fs::read_to_string(&file).unwrap();
+    assert!(settings.contains("coverage: null"), "{settings}");
+    let set = format!("coverage: '{command}'");
+    std::fs::write(file, settings.replace("coverage: null", &set)).unwrap();
+}
+
+#[test]
+fn the_metrics_show_duplicates_the_backlog_the_check_and_the_coverage() {
+    let world = World::new();
+    measure_coverage_with(&world, r#"printf "LF:40\nLH:30\n" > "$MK4_COVERAGE""#);
+    world.fake("work.1.sh", "touch ok");
+    // Two reviewers report the same thing.
+    for review in ["review.1.json", "code-review.1.json"] {
+        let blockers = problem("Start is broken");
+        world.fake(review, &format!(r#"{{"blockers":[{blockers}]}}"#));
+    }
+    world.fake(
+        "decision.1.json",
+        r#"{"sentence":"It crashes on start.","findings":[
+        {"number":1,"label":"duplicate","reason":"The same as 2."},
+        {"number":2,"label":"blocker","reason":"Every user sees it."}]}"#,
+    );
+    world.ok(&["add", "Start"]);
+    world.ok(&["add", "An idea", "--incoming"]);
+    world.ok(&["run"]);
+    // Time does not pass for a fake agent, so the check gets its ninety seconds here.
+    let db = rusqlite::Connection::open(world.path("mk4/projects/toy/project.db")).unwrap();
+    db.execute(
+        "UPDATE steps SET finished = started + 90 WHERE kind = 'check' AND dir <> ''",
+        [],
+    )
+    .unwrap();
+    let stats = world.ok(&["stats"]);
+    for line in [
+        "Delivered              1",
+        "Duplicate findings     50%",
+        "Full check, one run    1m 30s",
+        "Backlog                1",
+        "Backlog growth, week   +1",
+        "Line coverage          75.0%",
+    ] {
+        assert!(stats.contains(line), "{line} is missing: {stats}");
+    }
+    let weeks = world.ok(&["stats", "week"]);
+    assert!(
+        weeks.contains("\nWeek of 2") && weeks.contains("Line coverage          75.0%"),
+        "{weeks}"
+    );
+    // Other comparisons are not periods, so they say nothing about the project as a whole.
+    let workflows = world.ok(&["stats", "workflow"]);
+    assert!(
+        workflows.contains("Duplicate findings     50%") && !workflows.contains("Backlog"),
+        "{workflows}"
+    );
+    // The next delivery comes too soon for another measurement.
+    world.ok(&["add", "More"]);
+    world.ok(&["run"]);
+    let measured = |db: &rusqlite::Connection| -> Vec<(String, String)> {
+        db.prepare("SELECT state, sentence FROM steps WHERE step = 'coverage' ORDER BY id")
+            .unwrap()
+            .query_map([], |r| Ok((r.get(0)?, r.get(1)?)))
+            .unwrap()
+            .collect::<Result<_, _>>()
+            .unwrap()
+    };
+    assert_eq!(
+        measured(&db),
+        [(
+            "passed".to_string(),
+            "Tests reach 75.0% of the lines: 30 of 40.".to_string()
+        )]
+    );
+}
+
+#[test]
+fn a_coverage_command_that_fails_stops_nothing() {
+    let world = World::new();
+    measure_coverage_with(&world, "echo error: no llvm-tools >&2; exit 3");
+    world.fake("work.1.sh", "touch ok");
+    world.ok(&["add", "Start"]);
+    world.ok(&["add", "More"]);
+    world.ok(&["run"]);
+    let status = world.ok(&["status"]);
+    assert!(status.contains("The queue is empty."), "{status}");
+    let stats = world.ok(&["stats"]);
+    assert!(stats.contains("Delivered              2"), "{stats}");
+    assert!(stats.contains("Line coverage          N/A"), "{stats}");
+    // It is not tried again after every task.
+    let db = rusqlite::Connection::open(world.path("mk4/projects/toy/project.db")).unwrap();
+    let failed: Vec<String> = db
+        .prepare("SELECT sentence FROM steps WHERE step = 'coverage' AND state = 'failed'")
+        .unwrap()
+        .query_map([], |r| r.get(0))
+        .unwrap()
+        .collect::<Result<_, _>>()
+        .unwrap();
+    assert_eq!(
+        failed,
+        ["`echo error: no llvm-tools >&2; exit 3` ended with exit code 3: error: no llvm-tools"]
+    );
+}
+
 #[test]
 fn three_repairs_are_the_limit_and_failing_checks_do_not_count() {
     let world = World::new();

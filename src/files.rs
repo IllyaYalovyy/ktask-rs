@@ -147,6 +147,13 @@ pub enum Delivery {
 pub struct Checks {
     pub focused: Option<String>,
     pub full: Option<String>,
+    /// Runs the tests and writes an lcov report to the file named in $MK4_COVERAGE.
+    #[serde(default)]
+    pub coverage: Option<String>,
+}
+
+fn week() -> u64 {
+    7
 }
 
 fn quiet() -> f64 {
@@ -198,6 +205,9 @@ pub struct Config {
     /// takes more space than this.
     #[serde(default = "worth_a_look")]
     pub tidy_above_mb: u64,
+    /// The project's coverage command runs after a delivery, at most once in this many days.
+    #[serde(default = "week")]
+    pub coverage_every_days: u64,
     /// Logs of finished tasks are removed after this many days; 0 keeps them.
     #[serde(default = "month")]
     pub keep_logs_days: i64,

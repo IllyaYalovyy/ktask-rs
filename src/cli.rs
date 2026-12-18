@@ -204,6 +204,7 @@ pub fn main() -> Result<()> {
                 let value = value.as_ref().map_or(Ok("null".into()), |v| quoted(v))?;
                 yaml.push_str(&format!("  {key}: {value}\n"));
             }
+            yaml.push_str("  # Optional, for the line coverage metric: run the tests and write an lcov report to the file\n  # named in $MK4_COVERAGE, such as  cargo llvm-cov --lcov --output-path \"$MK4_COVERAGE\"\n  coverage: null\n");
             yaml.push_str("# Tests that a task may change only with your approval, such as  [tests/golden, tests/journeys.rs]\nprotected: []\n");
             yaml.push_str("# Prepared tasks that mk4 queues by itself, such as  simplify: every 20 tasks  or  dependencies: every 30 days\nschedule: {}\n");
             yaml.push_str("# Models for this project only, such as  lead: {provider: …, model: …, effort: …}\nmodels: {}\n");
@@ -344,7 +345,8 @@ pub fn main() -> Result<()> {
         },
         Cmd::Stats { by } => {
             println!("{}\n", crate::health::of(&db)?.sentence);
-            for group in stats::groups(&db, &by)? {
+            let full = project.settings.checks.full.as_deref();
+            for group in stats::groups(&db, &by, full)? {
                 println!("{}", group.name);
                 for (name, value) in group.metrics() {
                     println!("  {name:22} {value}");

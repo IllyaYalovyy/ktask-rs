@@ -167,7 +167,8 @@ impl App {
             card.running = running;
             card.load()?;
             if self.screen == Screen::Projects {
-                card.groups = stats::groups(&card.db, stats::GROUPS[compare])?;
+                let full = card.project.settings.checks.full.as_deref();
+                card.groups = stats::groups(&card.db, stats::GROUPS[compare], full)?;
                 card.health = crate::health::of(&card.db)?.sentence;
                 card.grouped_by = compare;
             } else {

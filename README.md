@@ -49,7 +49,12 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   the exact prompt it was given. The agent CLIs add system prompts of their own, and they read
   the project's AGENTS.md or CLAUDE.md.
 - **Metrics.** `mk4 stats workflow` compares results by workflow version; also by prompts, model,
-  complexity and week.
+  complexity and week. Among them: how many findings were duplicates, and how long one complete
+  run of the full check takes. `mk4 stats` and `mk4 stats week` add the project as a whole: the
+  backlog (every task that is neither done nor cancelled), its growth in the week, and the line
+  coverage. For coverage, name a command under `checks: coverage:` in project.yaml that runs
+  the tests and writes an lcov report to the file named in `$MK4_COVERAGE`. It runs after a
+  delivery, at most once in `coverage_every_days`, and never holds up a task.
 - **Protected tests.** List files or folders under `protected:` in project.yaml. A task that
   changes them waits, finished, until you approve exactly that change.
 - **Prepared tasks.** `tasks/` holds tasks such as `simplify` or `dependencies`. Add one with

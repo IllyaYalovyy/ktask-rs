@@ -32,6 +32,10 @@ stuck_after_minutes: 5
 # build results, once that takes more megabytes than this. It removes what nobody needs.
 tidy_above_mb: 100
 
+# A project can name a command that measures how much of its code the tests reach (checks:
+# coverage: in its project.yaml). It runs after a delivery, at most once in this many days.
+coverage_every_days: 7
+
 # The logs and prompts of finished tasks are removed after this many days. 0 keeps them.
 # What happened, the answers of the models and the demonstrations always stay.
 keep_logs_days: 30

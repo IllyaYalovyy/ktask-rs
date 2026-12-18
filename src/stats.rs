@@ -1,6 +1,54 @@
 //! The metrics that compare workflows, prompts and models. A value without data is N/A.
 use crate::db::Db;
 use anyhow::{Result, bail};
+use serde::{Deserialize, Serialize};
+
+/// What one coverage measurement found.
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq)]
+pub struct Coverage {
+    /// Lines that can run, and those that tests reached.
+    pub lines: i64,
+    pub covered: i64,
+}
+
+impl Coverage {
+    /// The totals of an lcov report, the format that coverage tools of most languages write.
+    pub fn of_lcov(report: &str) -> Option<Self> {
+        let sum = |key: &str| -> i64 {
+            report
+                .lines()
+                .filter_map(|line| line.strip_prefix(key)?.trim().parse::<i64>().ok())
+                .sum()
+        };
+        let (lines, covered) = (sum("LF:"), sum("LH:"));
+        (lines > 0).then_some(Self { lines, covered })
+    }
+
+    fn percent(&self) -> String {
+        format!("{:.1}%", 100.0 * self.covered as f64 / self.lines as f64)
+    }
+
+    pub fn sentence(&self) -> String {
+        format!(
+            "Tests reach {} of the lines: {} of {}.",
+            self.percent(),
+            crate::text::amount(self.covered),
+            crate::text::amount(self.lines)
+        )
+    }
+}
+
+/// The state of the whole project at the end of a period.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Period {
+    name: String,
+    /// Tasks that are neither done nor cancelled, Incoming included.
+    pub backlog: i64,
+    /// How many more than a week before.
+    pub growth: i64,
+    /// The latest measurement by then.
+    pub coverage: Option<Coverage>,
+}
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Group {
@@ -17,6 +65,14 @@ pub struct Group {
     pub agent_seconds: i64,
     pub elapsed_seconds: i64,
     pub questions: i64,
+    /// Findings the Lead labelled, and those it called duplicates.
+    pub findings: i64,
+    pub duplicates: i64,
+    /// Complete runs of the full check that passed, and the time they took together.
+    pub full_checks: i64,
+    pub full_check_seconds: i64,
+    /// Only where the group is a period: all tasks, or one week.
+    pub period: Option<Period>,
 }
 
 pub const GROUPS: [&str; 6] = ["all", "workflow", "prompts", "model", "complexity", "week"];
@@ -32,7 +88,8 @@ impl Group {
         let time = |v: f64| crate::text::duration(v as i64);
         let percent = |v: f64| format!("{:.0}%", v * 100.0);
         let tokens = |v: i64| number(self.per(v as f64), |v| crate::text::amount(v as i64));
-        vec![
+        let share = |part: i64, of: i64| (of > 0).then(|| part as f64 / of as f64);
+        let mut metrics = vec![
             ("Delivered", self.delivered.to_string()),
             (
                 "Without repairs",
@@ -65,12 +122,71 @@ impl Group {
                 "Questions per task",
                 number(self.per(self.questions as f64), |v| format!("{v:.1}")),
             ),
-        ]
+            (
+                "Duplicate findings",
+                number(share(self.duplicates, self.findings), percent),
+            ),
+            (
+                "Full check, one run",
+                number(share(self.full_check_seconds, self.full_checks), time),
+            ),
+        ];
+        if let Some(period) = &self.period {
+            let coverage = period.coverage.map_or("N/A".into(), |c| c.percent());
+            metrics.extend([
+                ("Backlog", period.backlog.to_string()),
+                ("Backlog growth, week", format!("{:+}", period.growth)),
+                ("Line coverage", coverage),
+            ]);
+        }
+        metrics
     }
 }
 
+/// Every week since the first task, the newest first: the backlog at its end (now, for this
+/// week), its growth, and the coverage measured by then.
+fn weeks(db: &Db) -> Result<Vec<Period>> {
+    let open_at = |at: &str| {
+        format!(
+            "(SELECT count(*) FROM tasks WHERE created < {at} AND (closed IS NULL OR closed >= {at}))"
+        )
+    };
+    let query = format!(
+        "WITH RECURSIVE week(day) AS (
+           SELECT date(min(created), 'unixepoch', 'localtime', {MONDAY}) FROM tasks
+           UNION ALL
+           SELECT date(day, '+7 days') FROM week
+             WHERE date(day, '+7 days') <= date(?1, 'unixepoch', 'localtime')),
+         span AS (SELECT day, CAST(strftime('%s', day, 'utc') AS INTEGER) AS s,
+             CAST(strftime('%s', day, '+7 days', 'utc') AS INTEGER) AS e
+           FROM week WHERE day IS NOT NULL)
+         SELECT 'Week of ' || day, {}, {},
+           (SELECT result FROM steps WHERE task IS NULL AND step = 'coverage'
+              AND state = 'passed' AND started < e ORDER BY id DESC LIMIT 1)
+         FROM span ORDER BY day DESC",
+        open_at("e"),
+        open_at("s"),
+    );
+    let mut statement = db.conn.prepare(&query)?;
+    let rows = statement.query_map([crate::db::now()], |r| {
+        let (end, start): (i64, i64) = (r.get(1)?, r.get(2)?);
+        let coverage: Option<String> = r.get(3)?;
+        Ok(Period {
+            name: r.get(0)?,
+            backlog: end,
+            growth: end - start,
+            coverage: coverage.and_then(|c| serde_json::from_str(&c).ok()),
+        })
+    })?;
+    Ok(rows.collect::<rusqlite::Result<_>>()?)
+}
+
+/// The Monday of a day's week, as SQLite date modifiers.
+const MONDAY: &str = "'weekday 0', '-6 days'";
+
 /// Counts only tasks that were really delivered: marked as done by hand does not count.
-pub fn groups(db: &Db, by: &str) -> Result<Vec<Group>> {
+/// `full_check` is the project's full check, whose run time is a metric.
+pub fn groups(db: &Db, by: &str, full_check: Option<&str>) -> Result<Vec<Group>> {
     let key = match by {
         "all" => "'All tasks'",
         // The version matters: a changed workflow is another workflow.
@@ -90,13 +206,22 @@ pub fn groups(db: &Db, by: &str) -> Result<Vec<Group>> {
                AND kind = 'developer' ORDER BY id LIMIT 1), '')"
         }
         "complexity" => "t.complexity",
-        "week" => "strftime('%Y week %W', t.closed, 'unixepoch', 'localtime')",
+        "week" => &format!("'Week of ' || date(t.closed, 'unixepoch', 'localtime', {MONDAY})"),
         _ => bail!("Group by one of: {}.", GROUPS.join(", ")),
     };
     let spent = |kinds: &str| {
         format!(
             "coalesce(sum((SELECT sum(finished - started) FROM steps
                WHERE task = t.id AND kind {kinds} AND finished IS NOT NULL)), 0)"
+        )
+    };
+    let findings =
+        |which: &str| format!("sum((SELECT count(*) FROM findings WHERE task = t.id{which}))");
+    // Complete runs only: one that passed before on the same files took no time.
+    let full_checks = |what: &str| {
+        format!(
+            "sum((SELECT coalesce({what}, 0) FROM steps WHERE task = t.id AND kind = 'check'
+               AND state = 'passed' AND dir <> '' AND command = ?1))"
         )
     };
     let query = format!(
@@ -110,14 +235,19 @@ pub fn groups(db: &Db, by: &str) -> Result<Vec<Group>> {
            sum((SELECT coalesce(sum(output), 0) FROM steps WHERE task = t.id)),
            {}, {},
            coalesce(sum(t.closed - t.started), 0),
-           sum((SELECT count(*) FROM events WHERE task = t.id AND text LIKE '%is blocked.%'))
+           sum((SELECT count(*) FROM events WHERE task = t.id AND text LIKE '%is blocked.%')),
+           {}, {}, {}, {}
          FROM tasks t WHERE t.state = 'done' AND NOT t.manual
          GROUP BY name ORDER BY max(t.closed) DESC",
         spent("= 'check'"),
         spent("IN ('lead','developer','reviewer')"),
+        findings(""),
+        findings(" AND label = 'duplicate'"),
+        full_checks("count(*)"),
+        full_checks("sum(finished - started)"),
     );
     let mut statement = db.conn.prepare(&query)?;
-    let rows = statement.query_map([], |r| {
+    let rows = statement.query_map([full_check.unwrap_or_default()], |r| {
         Ok(Group {
             name: r.get(0)?,
             delivered: r.get(1)?,
@@ -131,7 +261,57 @@ pub fn groups(db: &Db, by: &str) -> Result<Vec<Group>> {
             agent_seconds: r.get(9)?,
             elapsed_seconds: r.get(10)?,
             questions: r.get(11)?,
+            findings: r.get(12)?,
+            duplicates: r.get(13)?,
+            full_checks: r.get(14)?,
+            full_check_seconds: r.get(15)?,
+            period: None,
         })
     })?;
-    Ok(rows.collect::<rusqlite::Result<_>>()?)
+    let mut groups: Vec<Group> = rows.collect::<rusqlite::Result<_>>()?;
+    match by {
+        // The project as it is now, and how this week changed it.
+        "all" => {
+            if let (Some(all), Some(now)) = (groups.first_mut(), weeks(db)?.into_iter().next()) {
+                all.period = Some(now);
+            }
+        }
+        // Every week counts, also one in which nothing was delivered.
+        "week" => {
+            let delivered = std::mem::take(&mut groups);
+            for week in weeks(db)? {
+                let group = delivered.iter().find(|g| g.name == week.name).cloned();
+                groups.push(Group {
+                    name: week.name.clone(),
+                    period: Some(week),
+                    ..group.unwrap_or_default()
+                });
+            }
+        }
+        _ => {}
+    }
+    Ok(groups)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_lcov_report_is_summed_over_its_files() {
+        let report = "SF:src/a.rs\nDA:1,1\nLF:10\nLH:9\nend_of_record\nSF:src/b.rs\nLF:30\nLH:21\nend_of_record\n";
+        let coverage = Coverage::of_lcov(report).unwrap();
+        assert_eq!(
+            coverage,
+            Coverage {
+                lines: 40,
+                covered: 30
+            }
+        );
+        assert_eq!(
+            coverage.sentence(),
+            "Tests reach 75.0% of the lines: 30 of 40."
+        );
+        assert_eq!(Coverage::of_lcov("no report"), None);
+    }
 }
