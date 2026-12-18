@@ -2,14 +2,14 @@
 use super::{App, Screen};
 use crate::{
     cli,
-    db::{Db, Message, StepRow, Task, Topic, now},
+    db::{Db, Effort, Message, StepRow, Task, Topic, now},
     engine,
     files::{Editable, Project},
     stats::{self, Group},
     workflow::Workflow,
 };
 use anyhow::{Context, Result};
-use std::path::PathBuf;
+use std::{collections::HashMap, path::PathBuf};
 
 /// One project as the list of projects shows it. Its connection stays open.
 pub struct Card {
@@ -19,6 +19,8 @@ pub struct Card {
     pub running: bool,
     pub current: Option<Task>,
     pub situation: String,
+    /// The runner ended with an error.
+    pub halted: bool,
     pub queued: usize,
     pub incoming: usize,
     pub incoming_is_empty: bool,
@@ -40,6 +42,10 @@ pub struct Data {
     pub messages: Vec<Message>,
     pub files: Vec<Editable>,
     pub file_text: String,
+    /// What each listed task took.
+    pub efforts: HashMap<i64, Effort>,
+    /// The model that builds the shown task, with its effort.
+    pub developer: String,
     /// Messages about the shown task: all and unread.
     pub talk: (i64, i64),
 }
@@ -86,6 +92,7 @@ impl App {
                     running: false,
                     current: None,
                     situation: String::new(),
+                    halted: false,
                     queued: 0,
                     incoming: 0,
                     incoming_is_empty: true,
@@ -203,6 +210,17 @@ impl App {
                 if let Some(task) = &shown {
                     data.steps = db.steps(task.id)?;
                     data.workflow = card.project.workflow(&task.workflow).ok();
+                    // The one that worked, or before that the one that will.
+                    let used = data.steps.iter().rev().find(|s| s.kind == "developer");
+                    data.developer = match used {
+                        Some(step) => step.model.clone(),
+                        None => card.project.config().ok().map_or(String::new(), |config| {
+                            let model = config.models.get(&task.complexity);
+                            model.map_or(String::new(), |m| {
+                                format!("{} {}", m.model, m.effort.as_deref().unwrap_or(""))
+                            })
+                        }),
+                    };
                     data.talk = db.conn.query_row(
                         "SELECT count(m.id), coalesce(sum(m.author <> 'owner' AND NOT m.seen), 0)
                          FROM messages m JOIN topics t ON t.id = m.topic WHERE t.task = ?1",
@@ -220,10 +238,20 @@ impl App {
                 };
                 data.tasks
                     .retain(|t| found(&format!("#{} {} {}", t.id, t.title, t.goal)));
+                if self.screen == Screen::History {
+                    data.efforts = db.efforts()?;
+                }
             }
             Screen::Discussion => {
                 data.topics = db.topics()?;
-                if let Some(topic) = data.topics.get(self.list().selected) {
+                if let Some(task) = self.talk_about {
+                    data.topics.retain(|t| t.task == Some(task));
+                }
+                // The selection stays on its topic when others are added or go.
+                let kept = self.at_topic;
+                let kept = kept.and_then(|id| data.topics.iter().position(|t| t.id == id));
+                let selected = kept.unwrap_or(self.list().selected);
+                if let Some(topic) = data.topics.get(selected) {
                     data.messages = db.messages("m.topic = ?1", topic.id)?;
                     db.conn.execute(
                         "UPDATE messages SET seen=1 WHERE topic=?1 AND NOT seen",
@@ -240,6 +268,16 @@ impl App {
                 }
             }
             Screen::Projects => {}
+        }
+        let at = match self.at_topic {
+            Some(id) => data.topics.iter().position(|t| t.id == id),
+            None => None,
+        };
+        if self.screen == Screen::Discussion {
+            let last = data.topics.len().saturating_sub(1);
+            let selected = at.unwrap_or(self.list().selected).min(last);
+            self.list_mut().selected = selected;
+            self.at_topic = data.topics.get(selected).map(|t| t.id);
         }
         let read = data
             .topics
@@ -300,11 +338,12 @@ impl Card {
         self.current = self.db.next()?;
         self.situation = cli::situation(&self.project, &self.db)?;
         self.queued = queue.len();
+        self.halted = !self.db.meta("halted")?.is_empty() && !self.running;
         self.attention = queue
             .iter()
             .filter(|t| matches!(t.state.as_str(), "blocked" | "failed"))
             .count()
-            + usize::from(!self.db.meta("halted")?.is_empty() && !self.running);
+            + usize::from(self.halted);
         let count = |query: &str| self.db.conn.query_row(query, [], |r| r.get::<_, i64>(0));
         self.incoming = count("SELECT count(*) FROM tasks WHERE state='incoming'")? as usize;
         self.incoming_is_empty = self.incoming == 0;

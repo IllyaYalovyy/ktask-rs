@@ -37,7 +37,7 @@ pub const SCREENS: [(char, &str, Screen); 7] = [
     ('3', "Incoming", Screen::Incoming),
     ('4', "History", Screen::History),
     ('5', "Discussion", Screen::Discussion),
-    ('6', "Prompts & settings", Screen::Prompts),
+    ('9', "Settings", Screen::Prompts),
     ('0', "Projects", Screen::Projects),
 ];
 
@@ -68,6 +68,8 @@ pub enum Action {
     Discuss,
     Write,
     NewTopic,
+    /// Show only the topics of the selected topic's task, or all of them again.
+    Narrow,
     EditMessage,
     DeleteMessage,
     MessageToTopic,
@@ -172,6 +174,10 @@ pub struct App {
     pub viewer: Option<Viewer>,
     pub message: usize,
     pub on_messages: bool,
+    /// Discussion shows only the topics of this task.
+    pub talk_about: Option<i64>,
+    /// The selected topic, so that the selection stays on it when topics are added.
+    pub at_topic: Option<i64>,
     pub compare: usize,
     pub dialog: Option<Dialog>,
     pub help: bool,
@@ -212,6 +218,8 @@ impl App {
             viewer: None,
             message: 0,
             on_messages: false,
+            talk_about: None,
+            at_topic: None,
             compare: 0,
             dialog: None,
             help: false,
@@ -222,14 +230,16 @@ impl App {
             quit: false,
         };
         app.load_projects()?;
-        if let Some(project) = project {
-            app.open = app
-                .cards
-                .iter()
-                .position(|c| c.project.name == project.name);
-            app.lists[6].selected = app.open.unwrap_or(0);
+        // The project of this folder, or else the one that was open last: every screen works
+        // from the start.
+        let last = std::fs::read_to_string(app.last_project()).unwrap_or_default();
+        let named = |name: &str| app.cards.iter().position(|c| c.project.name == name);
+        let here = project.and_then(|p| named(&p.name));
+        if here.is_some() {
             app.screen = Screen::Current;
         }
+        app.lists[6].selected = here.or(named(last.trim())).unwrap_or(0);
+        app.open_selected();
         app.refresh(true)?;
         Ok(app)
     }
@@ -303,6 +313,27 @@ impl App {
         }
     }
 
+    fn last_project(&self) -> std::path::PathBuf {
+        self.home.0.join("last-project")
+    }
+
+    /// Makes the project selected in the list of projects the one all screens show.
+    fn open_selected(&mut self) {
+        let selected = self.lists[6].selected;
+        if selected >= self.cards.len() || self.open == Some(selected) {
+            return;
+        }
+        self.open = Some(selected);
+        for list in &mut self.lists[..6] {
+            *list = List::default();
+        }
+        self.draft = None;
+        self.talk_about = None;
+        self.at_topic = None;
+        // Only a convenience for the next start.
+        std::fs::write(self.last_project(), &self.cards[selected].project.name).ok();
+    }
+
     pub fn list(&self) -> &List {
         &self.lists[self.index()]
     }
@@ -347,6 +378,7 @@ impl App {
             list.selected = selected;
             list.detail = 0;
             self.message = usize::MAX;
+            self.at_topic = None;
         }
     }
 
@@ -481,12 +513,24 @@ impl App {
                 return list;
             }
             Screen::Discussion => {
+                let new = match self.talk_about {
+                    Some(_) => "New topic about this task",
+                    None => "New topic about the project",
+                };
                 let Some(topic) = self.topic() else {
-                    list.push(('n', "New topic", Action::NewTopic));
+                    list.push(('n', new, Action::NewTopic));
+                    if self.talk_about.is_some() {
+                        list.push(('f', "All topics", Action::Narrow));
+                    }
                     return list;
                 };
                 list.push(('w', "Write", Action::Write));
-                list.push(('n', "New topic", Action::NewTopic));
+                list.push(('n', new, Action::NewTopic));
+                if self.talk_about.is_some() {
+                    list.push(('f', "All topics", Action::Narrow));
+                } else if topic.task.is_some() {
+                    list.push(('f', "Only this task", Action::Narrow));
+                }
                 if self.on_messages {
                     if let Some(message) = self.data.messages.get(self.message) {
                         if message.author == "owner" {
@@ -629,10 +673,15 @@ impl App {
         self.help = false;
         match action {
             Action::Go(screen) => {
+                if self.screen == Screen::Projects {
+                    self.open_selected();
+                }
                 if self.open.is_none() && screen != Screen::Projects {
-                    bail!("Open a project first.");
+                    bail!("Add a project first.");
                 }
                 self.viewer = None;
+                self.talk_about = None;
+                self.at_topic = None;
                 self.looked_at = None;
                 self.on_messages = false;
                 self.screen = screen;
@@ -647,6 +696,7 @@ impl App {
                 list.selected = index;
                 list.detail = 0;
                 self.message = usize::MAX;
+                self.at_topic = None;
             }
             Action::SelectMessage(index) => {
                 self.on_messages = true;
@@ -654,13 +704,8 @@ impl App {
             }
             Action::Open => match self.screen {
                 Screen::Projects => {
-                    let selected = self.list().selected;
-                    if selected < self.cards.len() {
-                        self.open = Some(selected);
-                        for list in &mut self.lists[..6] {
-                            *list = List::default();
-                        }
-                        self.draft = None;
+                    self.open_selected();
+                    if self.open.is_some() {
                         self.screen = Screen::Current;
                     }
                 }
@@ -682,8 +727,11 @@ impl App {
                     self.screen = from;
                 } else if !self.list().filter.is_empty() {
                     self.list_mut().filter.clear();
-                } else {
+                } else if self.on_messages {
                     self.on_messages = false;
+                } else if self.screen == Screen::Discussion && self.talk_about.take().is_some() {
+                    // Back to all topics, still on the one that was selected.
+                    self.at_topic = self.topic().map(|t| t.id);
                 }
             }
             Action::Run => {
@@ -797,12 +845,10 @@ impl App {
                 let topic = self.db()?.topic_for(Some(id))?;
                 self.looked_at = None;
                 self.screen = Screen::Discussion;
-                self.refresh(true)?;
-                let index = self.data.topics.iter().position(|t| t.id == topic);
-                *self.list_mut() = List {
-                    selected: index.unwrap_or(0),
-                    ..List::default()
-                };
+                self.on_messages = false;
+                self.talk_about = Some(id);
+                self.at_topic = Some(topic);
+                *self.list_mut() = List::default();
                 self.message = usize::MAX;
             }
             Action::Write => {
@@ -810,7 +856,22 @@ impl App {
                 let (id, title) = (topic.id, format!("To the Lead · {}", topic.title));
                 self.ask(&title, "", Purpose::Message(id));
             }
-            Action::NewTopic => self.ask("Title of the new topic", "", Purpose::NewTopic(None)),
+            Action::NewTopic => {
+                let title = match self.talk_about {
+                    Some(task) => format!("Title of the new topic about #{task}"),
+                    None => "Title of the new topic about the project".into(),
+                };
+                self.ask(&title, "", Purpose::NewTopic(self.talk_about));
+            }
+            Action::Narrow => {
+                let topic = self.topic().map(|t| (t.id, t.task));
+                self.talk_about = match self.talk_about {
+                    Some(_) => None,
+                    None => topic.and_then(|t| t.1),
+                };
+                self.on_messages = false;
+                self.at_topic = topic.map(|t| t.0);
+            }
             Action::EditMessage => {
                 let message = self.message()?;
                 let (id, body) = (message.id, message.body.clone());
@@ -978,6 +1039,7 @@ impl App {
                 }
                 let topic = db.new_topic(*task, typed)?;
                 *self.list_mut() = List::default();
+                self.at_topic = Some(topic);
                 self.ask(
                     &format!("To the Lead · {typed}"),
                     "",
@@ -988,7 +1050,13 @@ impl App {
                 if typed.is_empty() {
                     bail!("The topic needs a title.");
                 }
-                let topic = db.new_topic(None, typed)?;
+                // It stays with the task that the message was about.
+                let task: Option<i64> = db.conn.query_row(
+                    "SELECT t.task FROM topics t JOIN messages m ON m.topic = t.id WHERE m.id=?1",
+                    [*id],
+                    |r| r.get(0),
+                )?;
+                let topic = db.new_topic(task, typed)?;
                 db.conn.execute(
                     "INSERT INTO messages (topic, author, body, created, seen, answered)
                      SELECT ?2, author, body, created, 1, 1 FROM messages WHERE id=?1",
@@ -996,6 +1064,7 @@ impl App {
                 )?;
                 self.on_messages = false;
                 *self.list_mut() = List::default();
+                self.at_topic = Some(topic);
             }
             Purpose::RenameTopic(id) => {
                 if typed.is_empty() {
@@ -1031,8 +1100,7 @@ impl App {
             bail!("{}", String::from_utf8_lossy(&output.stderr).trim());
         }
         self.load_projects()?;
-        self.notice =
-            "Added. Set its checks and delivery in project.yaml, on Prompts & settings.".into();
+        self.notice = "Added. Set its checks and delivery in project.yaml, on Settings.".into();
         Ok(())
     }
 

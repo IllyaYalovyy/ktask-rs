@@ -1,5 +1,5 @@
 //! How tasks, times and lists are written, for people and for prompts alike.
-use crate::db::{Message, Task, now};
+use crate::db::{Message, Task};
 use anyhow::{Result, bail};
 use time::{OffsetDateTime, UtcOffset};
 
@@ -15,12 +15,9 @@ pub fn clock(at: i64) -> String {
     format!("{:02}:{:02}", t.hour(), t.minute())
 }
 
-/// Today's time, or the day for anything older.
+/// The day and the time, always both: a column of them reads as one table.
 pub fn when(at: i64) -> String {
     let t = local(at);
-    if t.date() == local(now()).date() {
-        return clock(at);
-    }
     let month = t.month().to_string();
     format!(
         "{} {:>2} {:02}:{:02}",

@@ -125,11 +125,22 @@ pub struct StepRow {
     pub output: Option<i64>,
 }
 
+/// What a task took: working time, repairs, the developer's model, and how often the Lead had
+/// to step in because the work was stuck.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Effort {
+    pub seconds: i64,
+    pub repairs: i64,
+    pub model: String,
+    pub escalations: i64,
+}
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Topic {
     pub id: i64,
     pub task: Option<i64>,
     pub title: String,
+    pub created: i64,
     pub total: i64,
     pub unread: i64,
 }
@@ -274,6 +285,30 @@ impl Db {
 
     pub fn incoming(&self) -> Result<Vec<Task>> {
         self.tasks("WHERE state = 'incoming' ORDER BY position, id")
+    }
+
+    /// What each task took, for the list of finished tasks.
+    pub fn efforts(&self) -> Result<std::collections::HashMap<i64, Effort>> {
+        let mut statement = self.conn.prepare(
+            "SELECT task, sum(coalesce(finished, started) - started),
+               (SELECT coalesce(sum(m), 0) FROM
+                 (SELECT max(round) AS m FROM steps WHERE task = s.task GROUP BY run)),
+               coalesce((SELECT model || coalesce(' ' || effort, '') FROM steps d
+                 WHERE d.task = s.task AND d.kind = 'developer' ORDER BY d.id LIMIT 1), ''),
+               sum(kind = 'lead' AND prompt IN
+                 ('lead-help', 'lead-answer', 'lead-final', 'operator-ask-lead'))
+             FROM steps s WHERE task IS NOT NULL GROUP BY task",
+        )?;
+        let rows = statement.query_map([], |r| {
+            let effort = Effort {
+                seconds: r.get(1)?,
+                repairs: r.get(2)?,
+                model: r.get(3)?,
+                escalations: r.get(4)?,
+            };
+            Ok((r.get(0)?, effort))
+        })?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
     }
 
     pub fn history(&self) -> Result<Vec<Task>> {
@@ -607,9 +642,9 @@ impl Db {
     pub fn topics(&self) -> Result<Vec<Topic>> {
         let mut statement = self.conn.prepare(
             "SELECT t.id, t.task, t.title, count(m.id),
-               coalesce(sum(m.author <> 'owner' AND NOT m.seen), 0)
+               coalesce(sum(m.author <> 'owner' AND NOT m.seen), 0), t.created
              FROM topics t LEFT JOIN messages m ON m.topic = t.id
-             GROUP BY t.id ORDER BY coalesce(max(m.created), t.created) DESC, t.id DESC",
+             GROUP BY t.id ORDER BY t.id DESC",
         )?;
         let rows = statement.query_map([], |r| {
             Ok(Topic {
@@ -618,6 +653,7 @@ impl Db {
                 title: r.get(2)?,
                 total: r.get(3)?,
                 unread: r.get(4)?,
+                created: r.get(5)?,
             })
         })?;
         Ok(rows.collect::<rusqlite::Result<_>>()?)

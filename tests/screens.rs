@@ -46,7 +46,7 @@ fn add_run_watch_and_judge_a_task_by_keyboard() {
     screen.keys("x");
     screen.until("You are the Lead engineer of this project.");
     screen.keys("\x1b");
-    screen.until("What happened, newest first");
+    screen.until("Activity, newest first");
     screen.keys("\x1b");
     screen.until("History, newest first");
     screen.keys("v");
@@ -55,7 +55,7 @@ fn add_run_watch_and_judge_a_task_by_keyboard() {
     let projects = screen.until("Results by workflow");
     assert!(projects.contains("Too early to say: 1 of 10"), "{projects}");
     assert!(
-        projects.contains("Without repairs       100%"),
+        projects.contains("Without repairs         100%"),
         "{projects}"
     );
     screen.quit();
@@ -109,6 +109,90 @@ fn choose_from_incoming_and_write_to_the_lead_by_mouse() {
 }
 
 #[test]
+fn every_screen_works_from_the_start_and_shows_its_table() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    world.ok(&["add", "Greet", "--goal", "Say hello to everyone."]);
+    world.ok(&["run"]);
+    world.ok(&["add", "Wave"]);
+    world.ok(&["say", "--task", "1", "Is it loud enough?"]);
+    world.ok(&["__reply"]);
+    world.ok(&["say", "How is the project doing?"]);
+    world.ok(&["__reply"]);
+    // Started outside every project: the first one is open, so all screens work at once.
+    let mut screen = Terminal::open_in(&world, ".", 150, 44);
+    let projects = screen.until("In/Queue/Done");
+    for part in [
+        concat!("ktask mk4 ", env!("CARGO_PKG_VERSION")),
+        "5 Discussion 2 new     9 Settings  0 Projects",
+        "Project              In/Queue/Done  Task  Status      Time  Title",
+        "0/1/1  #2    ready",
+        "Wave",
+    ] {
+        assert!(projects.contains(part), "{part} is missing:\n{projects}");
+    }
+    // Current: what the task asks for, who builds it, and one table of what happened.
+    screen.keys("4\r");
+    let current = screen.until("Activity, newest first");
+    for part in [
+        "Started      Step         Repair    Took  What happened",
+        "Say hello to everyone.",
+        "M · end-to-end · attempt 1 · developer ",
+        "✓ start  →  ✓ implement  →  ✓ check  →  ✓ full  →  ✓ review ×4",
+        "Selected step: reply",
+    ] {
+        assert!(current.contains(part), "{part} is missing:\n{current}");
+    }
+    // Every row has its day, also today's.
+    let row = current
+        .lines()
+        .find(|line| line.contains("✓ implement  ") && line.contains("Work 1 is done."))
+        .unwrap();
+    let day: Vec<&str> = row.trim_start_matches('│').split(' ').collect();
+    assert!(
+        day[0].len() == 3 && day[0].chars().all(char::is_alphabetic),
+        "a month name starts the row: {row}"
+    );
+    screen.keys("q");
+    let history = screen.until("History, newest first");
+    assert!(
+        history.contains("Finished        Took  Att Rep  Lead Developer"),
+        "{history}"
+    );
+    let row = history.lines().find(|line| line.contains("Greet")).unwrap();
+    assert!(row.contains("   1   0  ") && row.contains("✓ #1 "), "{row}");
+    // Discussion: topics in the order they were started, each about a task or the project.
+    screen.keys("5");
+    let talk = screen.until("All topics, newest first");
+    let order = (
+        talk.find("project ").unwrap(),
+        talk.find("#1      ").unwrap(),
+    );
+    assert!(
+        talk.contains("About   Started") && order.0 < order.1,
+        "{talk}"
+    );
+    screen.keys("\x1b[B");
+    screen.until("Greet · about task #1");
+    screen.click("[f Only this task]");
+    let narrowed = screen.until("Topics about #1, newest first");
+    assert!(
+        !narrowed.contains("How is the project doing?"),
+        "{narrowed}"
+    );
+    screen.click("[n New topic about this task]");
+    screen.until("Title of the new topic about #1");
+    screen.keys("Volume\r");
+    screen.until("To the Lead · Volume");
+    screen.keys("Louder, please.\r");
+    screen.until("Volume · about task #1");
+    screen.click("[f All topics]");
+    let all = screen.until("All topics, newest first");
+    assert!(all.contains("Volume") && all.contains("project "), "{all}");
+    screen.quit();
+}
+
+#[test]
 fn pause_and_order_the_queue_in_a_small_terminal() {
     let world = World::new();
     world.fake("work.1.sh", "sleep 600");
@@ -147,7 +231,7 @@ fn every_prompt_can_be_read_and_changed() {
     let world = World::new();
     editor(&world, r#"echo 'Look at {{nothing}}' > "$1""#);
     let mut screen = Terminal::open(&world, 120, 60);
-    screen.click("6 Prompts");
+    screen.click("9 Settings");
     let files = screen.until("Lead's memory");
     for name in [
         "developer-implement",
@@ -183,7 +267,7 @@ fn approve_a_protected_change_and_move_the_project() {
     .unwrap();
     world.fake("work.1.sh", "echo new > golden; touch ok");
     let mut screen = Terminal::open(&world, 120, 50);
-    screen.click("6 Prompts");
+    screen.click("9 Settings");
     screen.click("tasks/simplify.md");
     screen.until("without a user noticing");
     screen.click("[a Add to the queue]");

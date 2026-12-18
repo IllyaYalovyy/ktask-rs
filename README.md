@@ -45,7 +45,7 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   bug hunt or a refactoring. It compares the last ten delivered tasks with the ten before: the
   faults found in their results, and how often work went back to the developer. When it is time,
   the matching prepared task appears in Incoming, and you decide.
-- **Prompts.** Every instruction to a model is a file: screen 6, or `mk4 files`. Each step keeps
+- **Prompts.** Every instruction to a model is a file: screen 9 (Settings), or `mk4 files`. Each step keeps
   the exact prompt it was given. The agent CLIs add system prompts of their own, and they read
   the project's AGENTS.md or CLAUDE.md.
 - **Metrics.** `mk4 stats workflow` compares results by workflow version; also by prompts, model,
@@ -64,6 +64,12 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
 - **Moving.** `mk4 export FILE` writes a project with its unfinished work to one file, and
   `mk4 import FILE REPOSITORY` adds it on another computer. The file is not encrypted: use
   `mk4 export - | gpg -c > FILE`. Your edits for all projects are the files beside `projects/`.
+- **Discussion.** One screen for the project. A topic is about the project or about one task:
+  `d` on a task opens its topics, and a topic started there belongs to it. Topics stay in the
+  order they were started; one with new messages is marked. The developer of a task reads its
+  topics, and what you say about the project goes into the Lead's memory.
+- **Versions.** Every screen shows mk4's version. Each change raises it by semantic versioning,
+  and the developer's prompt asks the same of every project that has a version number.
 - **Source control.** mk4 works in the project's folder itself, which must be a Git repository,
   on a branch `mk4/task-N` per task. Each task starts from the newest base branch and is
   delivered as one commit on top of it, after the newest base is merged in and the full check

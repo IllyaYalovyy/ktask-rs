@@ -2,10 +2,10 @@
 use super::{Action, App, Dialog, SCREENS, Screen, data::worked};
 use crate::{
     db::{StepRow, Task, now},
-    files::Origin,
+    files::{Checks, Origin},
     stats,
     text::{amount, brief, duration, when},
-    workflow::Workflow,
+    workflow::{Check, Step, Workflow},
 };
 use ratatui::{
     Frame,
@@ -103,9 +103,20 @@ fn button_lines(app: &App, width: u16) -> Vec<Vec<(String, Action)>> {
     lines
 }
 
+/// The product and its version, as every screen shows it.
+const PRODUCT: &str = concat!("ktask mk4 ", env!("CARGO_PKG_VERSION"), " ");
+
 fn draw_header(app: &App, frame: &mut Frame, area: Rect) {
+    let version = Paragraph::new(Span::styled(PRODUCT, QUIET)).right_aligned();
+    frame.render_widget(version, area);
+    let area = Rect::new(
+        area.x,
+        area.y,
+        area.width.saturating_sub(PRODUCT.len() as u16 + 1),
+        1,
+    );
     let Some(card) = app.open.and_then(|i| app.cards.get(i)) else {
-        frame.render_widget(Paragraph::new(" mk4".bold()), area);
+        frame.render_widget(Paragraph::new(" No project yet".fg(QUIET)), area);
         return;
     };
     let mut spans = vec![Span::styled(
@@ -130,9 +141,14 @@ fn draw_tabs(app: &mut App, frame: &mut Frame, area: Rect) {
     let mut x = area.x;
     let card = app.open.and_then(|i| app.cards.get(i));
     let counts = card.map(|c| (c.queued, c.incoming, c.unread));
+    // Settings and Projects stand apart from the screens of the daily work.
+    const GAP: u16 = 3;
     let full: usize = SCREENS.iter().map(|s| s.1.width() + 8).sum();
-    let short = full > area.width as usize;
+    let short = full + GAP as usize > area.width as usize;
     for (key, name, screen) in SCREENS {
+        if screen == Screen::Prompts {
+            x += GAP;
+        }
         let count = match (screen, counts) {
             (Screen::Queue, Some((n, ..))) if n > 0 => format!(" {n}"),
             (Screen::Incoming, Some((_, n, _))) if n > 0 => format!(" {n}"),
@@ -194,7 +210,7 @@ fn draw_list(
     area: Rect,
     title: &str,
     empty: &str,
-    rows: Vec<Line<'static>>,
+    (header, rows): (&str, Vec<Line<'static>>),
 ) {
     let filter = app.list().filter.clone();
     let title = if filter.is_empty() {
@@ -203,8 +219,14 @@ fn draw_list(
         format!("{title} · “{filter}”")
     };
     let frame_block = block(&title, !app.on_messages);
-    let inner = frame_block.inner(area);
+    let mut inner = frame_block.inner(area);
     frame.render_widget(frame_block, area);
+    if !header.is_empty() && !rows.is_empty() && inner.height > 1 {
+        let place = Rect::new(inner.x, inner.y, inner.width, 1);
+        frame.render_widget(Paragraph::new(header.to_owned()).style(QUIET), place);
+        inner.y += 1;
+        inner.height -= 1;
+    }
     if rows.is_empty() {
         let text = if filter.is_empty() {
             empty
@@ -336,52 +358,127 @@ fn took(step: &StepRow) -> String {
     duration(step.finished.unwrap_or_else(now) - step.started)
 }
 
-/// The workflow with what became of each step in this attempt, and how often it failed.
-fn diagram(workflow: &Workflow, task: &Task, steps: &[StepRow], width: u16) -> Vec<Line<'static>> {
+/// Puts labelled marks side by side, on as many lines as they need.
+fn flow(parts: Vec<(String, Style)>, between: &str, width: u16) -> Vec<Line<'static>> {
     let mut lines = vec![Line::default()];
     let mut used = 0;
-    for step in &workflow.steps {
-        let mut runs = steps
-            .iter()
-            .filter(|s| s.run == task.run && s.step == step.id);
-        let failures = runs.clone().filter(|s| s.state == "failed").count();
-        let last = runs.next();
-        let aside = step.limit.is_some() || workflow.exhausted == step.id;
-        if (aside || !step.applies(&task.complexity)) && last.is_none() {
-            continue;
+    for (label, style) in parts {
+        if used > 0 && used + between.width() + label.width() > width as usize {
+            lines.push(Line::default());
+            used = 0;
         }
-        let waits = task.cursor.as_deref() == Some(&step.id);
-        let state = match last {
-            Some(last) => last.state.as_str(),
-            None if waits && task.state == "active" => "running",
-            None => "",
+        let Some(line) = lines.last_mut() else {
+            continue;
         };
+        if used > 0 {
+            line.push_span(Span::styled(between.to_owned(), QUIET));
+            used += between.width();
+        }
+        used += label.width();
+        line.push_span(Span::styled(label, style));
+    }
+    lines
+}
+
+/// The way through the workflow in this attempt: what is done, what runs and what is still to
+/// come. Steps that only repair follow on a line of their own, once they were needed.
+fn diagram(
+    workflow: &Workflow,
+    task: &Task,
+    steps: &[StepRow],
+    checks: &Checks,
+    width: u16,
+) -> Vec<Line<'static>> {
+    // Newest first, as the steps are listed.
+    let runs = |id: &str| -> Vec<&StepRow> {
+        let of_step = |s: &&StepRow| s.run == task.run && s.step == id;
+        steps.iter().filter(of_step).collect()
+    };
+    let repairs = |step: &Step| step.limit.is_some() || workflow.exhausted == step.id;
+    let unused = |step: &Step| {
+        let no_command = match step.check {
+            Some(Check::Focused) => checks.focused.is_none(),
+            Some(Check::Full) => checks.full.is_none(),
+            None => false,
+        };
+        no_command || !step.applies(&task.complexity)
+    };
+    let way: Vec<&Step> = workflow
+        .steps
+        .iter()
+        .filter(|s| !repairs(s) && !unused(s))
+        .collect();
+    // Where the work stands. From a repair it comes back to the step that follows the repair.
+    let cursor = workflow
+        .steps
+        .iter()
+        .find(|s| task.open() && task.cursor.as_deref() == Some(&s.id));
+    let back_at = cursor.map(|step| match repairs(step) {
+        true => workflow.after(step),
+        false => step.id.clone(),
+    });
+    let at = back_at
+        .and_then(|id| way.iter().position(|s| s.id == id))
+        .unwrap_or(way.len());
+    let mark = |state: &str, running: Option<&StepRow>| {
         let (glyph, color) = match state {
             "" => ("○", QUIET),
             state => state_style(state),
         };
-        let mut label = format!("{glyph} {}", step.id);
-        if failures > 0 {
-            label.push_str(&format!(" ✗{failures}"));
-        }
-        if let Some(last) = last.filter(|_| state == "running") {
-            label.push_str(&format!(" {}", took(last)));
-        }
-        let arrow = if used == 0 { "" } else { "  →  " };
-        if used + arrow.width() + label.width() > width as usize && used > 0 {
-            lines.push(Line::default());
-            used = 0;
-        }
-        let arrow = if used == 0 { "" } else { arrow };
-        used += arrow.width() + label.width();
+        let time = running.map_or(String::new(), |row| format!(" {}", took(row)));
         let mut style = Style::new().fg(color);
         if state == "running" {
             style = style.bold();
         }
-        if let Some(line) = lines.last_mut() {
-            line.push_span(Span::styled(arrow, QUIET));
-            line.push_span(Span::styled(label, style));
+        (glyph, time, style)
+    };
+    let mut main = Vec::new();
+    for (index, step) in way.iter().enumerate() {
+        let rows = runs(&step.id);
+        let here = cursor.is_some_and(|c| c.id == step.id);
+        let state = match rows.first() {
+            // What an earlier round found there is to be done again.
+            _ if index > at => "",
+            Some(row) if index < at || row.round == task.round => row.state.as_str(),
+            // It was passed by without running, or it is newer than this task.
+            None if index < at => "skipped",
+            _ if here && task.state == "active" => "running",
+            _ => "",
+        };
+        let running = rows.first().filter(|_| state == "running");
+        let (glyph, time, style) = mark(state, running.copied());
+        let mut label = format!("{glyph} {}", step.id);
+        let together = step.prompt.as_ref().map_or(1, |p| p.names().len());
+        if together > 1 {
+            label.push_str(&format!(" ×{together}"));
         }
+        // For a check or a delivery a failure is a fault; for a decision it is an answer.
+        let failures = rows.iter().filter(|s| s.state == "failed").count();
+        if failures > 0 && step.agent.is_none() {
+            label.push_str(&format!(" ✗{failures}"));
+        }
+        label.push_str(&time);
+        main.push((label, style));
+    }
+    let mut lines = flow(main, "  →  ", width);
+    let mut again = Vec::new();
+    for step in workflow.steps.iter().filter(|s| repairs(s)) {
+        let rows = runs(&step.id);
+        let Some(last) = rows.first() else {
+            continue;
+        };
+        let times = rows.iter().filter(|s| s.state != "interrupted").count();
+        let running = Some(*last).filter(|s| s.state == "running");
+        let (glyph, time, style) = mark(&last.state, running);
+        let of = step
+            .limit
+            .map_or(String::new(), |limit| format!(" of {limit}"));
+        let label = format!("{glyph} {} {}{of}{time}", step.id, times.max(1));
+        again.push((label, style));
+    }
+    if !again.is_empty() {
+        again.insert(0, ("Went back:".into(), Style::new().fg(QUIET)));
+        lines.extend(flow(again, "  ", width));
     }
     lines
 }
@@ -419,12 +516,21 @@ fn draw_current(app: &mut App, frame: &mut Frame, area: Rect) {
             .take(4),
     );
     if let Some(workflow) = &app.data.workflow {
-        top.extend(diagram(workflow, &task, &steps, width));
-        if task.round > 0 {
-            let text = format!("Attempt {} · repair {}", task.run, task.round);
-            top.push(Line::styled(text, Color::Yellow));
-        }
+        let checks = app.card().map(|c| c.project.settings.checks.clone());
+        let checks = checks.unwrap_or_default();
+        top.extend(diagram(workflow, &task, &steps, &checks, width));
     }
+    let mut about = format!("{} · {}", task.complexity, task.workflow);
+    if task.run > 0 {
+        about.push_str(&format!(" · attempt {}", task.run));
+    }
+    if task.round > 0 {
+        about.push_str(&format!(" · repair {}", task.round));
+    }
+    if !app.data.developer.trim().is_empty() {
+        about.push_str(&format!(" · developer {}", app.data.developer.trim()));
+    }
+    top.push(Line::styled(about, QUIET));
     let [upper, lower] =
         Layout::vertical([Constraint::Length(top.len() as u16 + 2), Constraint::Min(4)])
             .areas(area);
@@ -435,43 +541,70 @@ fn draw_current(app: &mut App, frame: &mut Frame, area: Rect) {
         upper,
     );
     let [left, right] = halves(lower, 60);
+    // The whole sentence of the selected step, when there is room for it under the table.
+    let below = if left.height >= 14 { 6 } else { 0 };
+    let [table, selected] =
+        Layout::vertical([Constraint::Min(4), Constraint::Length(below)]).areas(left);
     let rows = steps
         .iter()
         .map(|step| {
             let (glyph, color) = state_style(&step.state);
-            let mut spans = vec![
+            let repair = match step.round {
+                0 => String::new(),
+                round => format!("{round}"),
+            };
+            Line::from(vec![
                 Span::styled(format!("{} ", when(step.started)), QUIET),
                 Span::styled(format!("{glyph} "), color),
-                Span::raw(format!("{:<10}", step.step)),
-                Span::styled(format!("{:>8}  ", took(step)), QUIET),
-            ];
-            if step.round > 0 {
-                spans.push(Span::styled(
-                    format!("repair {} ", step.round),
-                    Color::Yellow,
-                ));
-            }
-            spans.push(Span::raw(step.sentence.clone()));
-            Line::from(spans)
+                Span::raw(format!("{:<11}", clip(&step.step, 10))),
+                Span::styled(format!("{repair:<7}"), Color::Yellow),
+                Span::styled(format!("{:>7}  ", took(step)), QUIET),
+                Span::raw(step.sentence.clone()),
+            ])
         })
         .collect();
+    let header = format!(
+        "{:<13}{:<13}{:<7}{:>7}  What happened",
+        "Started", "Step", "Repair", "Took"
+    );
     draw_list(
         app,
         frame,
-        left,
-        "What happened, newest first",
+        table,
+        "Activity, newest first",
         "Nothing yet. Press r to run.",
-        rows,
+        (&header, rows),
     );
+    if let Some(step) = steps.get(app.list().selected).filter(|_| below > 0) {
+        let mut facts = vec![step.kind.clone()];
+        if !step.model.is_empty() {
+            facts.push(step.model.clone());
+        }
+        if let Some(prompt) = &step.prompt {
+            facts.push(format!("prompt {prompt}"));
+        }
+        facts.push(took(step));
+        if step.input.is_some() || step.output.is_some() {
+            let tokens = |count: Option<i64>| amount(count.unwrap_or(0));
+            facts.push(format!(
+                "tokens {} new, {} reread, {} written",
+                tokens(step.input),
+                tokens(step.cached),
+                tokens(step.output)
+            ));
+        }
+        let title = format!("Selected step: {}", step.step);
+        let frame_block = block(&title, false);
+        let inner = frame_block.inner(selected);
+        frame.render_widget(frame_block, selected);
+        let mut lines = wrap(&facts.join(" · "), inner.width, Style::new().fg(QUIET));
+        lines.extend(wrap(&step.sentence, inner.width, Style::new()));
+        frame.render_widget(Paragraph::new(lines), inner);
+    }
+    // What was asked for comes first, until there is a result to show.
     let mut text = brief(&task);
-    if let Some(step) = steps
-        .get(app.list().selected)
-        .filter(|s| !s.sentence.is_empty())
-    {
-        text = format!(
-            "**Selected step: {}**\n{}\n\n{text}",
-            step.step, step.sentence
-        );
+    if text.is_empty() {
+        text = "**Goal**\nNo description: the title is the whole task.".into();
     }
     if !task.summary.is_empty() {
         text = format!(
@@ -482,6 +615,15 @@ fn draw_current(app: &mut App, frame: &mut Frame, area: Rect) {
     text.push_str(&facts(app, &task, &steps));
     app.data.steps = steps;
     draw_detail(app, frame, right, "Task", &text);
+}
+
+/// At most `width` characters, with a mark when something is cut.
+fn clip(text: &str, width: usize) -> String {
+    if text.chars().count() <= width {
+        return text.to_owned();
+    }
+    let kept: String = text.chars().take(width.saturating_sub(1)).collect();
+    format!("{kept}…")
 }
 
 /// The state and why, as a sentence.
@@ -526,9 +668,14 @@ fn facts(app: &App, task: &Task, steps: &[StepRow]) -> String {
 }
 
 fn draw_tasks(app: &mut App, frame: &mut Frame, area: Rect) {
-    let [left, right] = halves(area, 55);
-    let tasks = std::mem::take(&mut app.data.tasks);
     let history = app.screen == Screen::History;
+    // The finished tasks are a table and need the whole width.
+    let [left, right] = if history {
+        Layout::vertical([Constraint::Percentage(50), Constraint::Percentage(50)]).areas(area)
+    } else {
+        halves(area, 55)
+    };
+    let tasks = std::mem::take(&mut app.data.tasks);
     let rows = tasks
         .iter()
         .map(|task| {
@@ -540,15 +687,32 @@ fn draw_tasks(app: &mut App, frame: &mut Frame, area: Rect) {
             if task.stop_after {
                 spans.push(Span::styled("■ ", Color::Yellow));
             }
-            match task.verdict.as_str() {
-                "accepted" => spans.push(Span::styled("♥ ", Color::Green)),
-                "rejected" => spans.push(Span::styled("✗ ", Color::Red)),
-                _ => {}
-            }
+            let (verdict, color) = match task.verdict.as_str() {
+                "accepted" => ("♥ ", Color::Green),
+                "rejected" => ("✗ ", Color::Red),
+                _ if history => ("  ", QUIET),
+                _ => ("", QUIET),
+            };
+            spans.push(Span::styled(verdict, color));
             spans.push(Span::styled(format!("{:<2} ", task.complexity), QUIET));
             if history {
                 let closed = task.closed.map_or(String::new(), when);
-                spans.push(Span::styled(format!("{closed:<13}"), QUIET));
+                let effort = app.data.efforts.get(&task.id).cloned().unwrap_or_default();
+                let took = match effort.seconds {
+                    0 => String::new(),
+                    seconds => duration(seconds),
+                };
+                let lead = match effort.escalations {
+                    0 => String::new(),
+                    times => format!("⚑{times}"),
+                };
+                spans.push(Span::styled(format!("{closed:<13}{took:>7} "), QUIET));
+                spans.push(Span::raw(format!("{:>4}{:>4}  ", task.run, effort.repairs)));
+                spans.push(Span::styled(format!("{lead:<5}"), Color::Yellow));
+                spans.push(Span::styled(
+                    format!("{:<23}", clip(&effort.model, 22)),
+                    QUIET,
+                ));
             }
             spans.push(Span::raw(task.title.clone()));
             if !task.needs.is_empty() && !history {
@@ -558,6 +722,14 @@ fn draw_tasks(app: &mut App, frame: &mut Frame, area: Rect) {
             Line::from(spans)
         })
         .collect();
+    let header = if history {
+        format!(
+            "{:<8}{:<2}{:<3}{:<13}{:>7} {:>4}{:>4}  {:<5}{:<23}Title",
+            "  Task", "♥", "Sz", "Finished", "Took", "Att", "Rep", "Lead", "Developer"
+        )
+    } else {
+        String::new()
+    };
     let (title, empty) = match app.screen {
         Screen::Queue => (
             "Queue, in order",
@@ -567,9 +739,12 @@ fn draw_tasks(app: &mut App, frame: &mut Frame, area: Rect) {
             "Incoming: nothing here runs until you or the Lead approve it",
             "Nothing new. Follow-ups that the Lead suggests appear here.",
         ),
-        _ => ("History, newest first", "Nothing is finished yet."),
+        _ => (
+            "History, newest first · ♥ your verdict · Att attempts · Rep repairs · Lead ⚑ had to step in",
+            "Nothing is finished yet.",
+        ),
     };
-    draw_list(app, frame, left, title, empty, rows);
+    draw_list(app, frame, left, title, empty, (&header, rows));
     let text = tasks
         .get(app.list().selected)
         .map_or(String::new(), |task| {
@@ -606,36 +781,44 @@ fn draw_tasks(app: &mut App, frame: &mut Frame, area: Rect) {
 }
 
 fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
-    let [left, right] = halves(area, 35);
+    let [left, right] = halves(area, 45);
     let rows = app
         .data
         .topics
         .iter()
         .map(|topic| {
-            let mut spans = Vec::new();
-            if topic.unread > 0 {
-                spans.push(Span::styled(
-                    format!("{} new ", topic.unread),
-                    Color::Yellow,
-                ));
-            }
-            if let Some(task) = topic.task {
-                spans.push(Span::styled(format!("#{task} "), ACCENT));
-            }
-            spans.push(Span::raw(topic.title.clone()));
-            spans.push(Span::styled(format!("  {}", topic.total), QUIET));
-            Line::from(spans)
+            let about = topic.task.map_or("project".into(), |id| format!("#{id}"));
+            let (mark, style) = match topic.unread {
+                0 => ("  ", Style::new()),
+                _ => ("● ", Style::new().fg(Color::Yellow).bold()),
+            };
+            Line::from(vec![
+                Span::styled(mark, Color::Yellow),
+                Span::styled(format!("{about:<8}"), ACCENT),
+                Span::styled(format!("{} ", when(topic.created)), QUIET),
+                Span::styled(format!("{:>4}  ", topic.total), QUIET),
+                Span::styled(topic.title.clone(), style),
+            ])
         })
         .collect();
-    draw_list(
-        app,
-        frame,
-        left,
-        "Topics",
-        "No discussion yet. Press n to start one with the Lead.",
-        rows,
-    );
-    let title = app.topic().map_or(String::new(), |t| t.title.clone());
+    let header = format!("  {:<8}{:<13}{:>4}  Topic", "About", "Started", "Msgs");
+    let (title, empty) = match app.talk_about {
+        Some(task) => (
+            format!("Topics about #{task}, newest first · f shows all"),
+            "No topic about this task yet. Press n to start one with the Lead.",
+        ),
+        None => (
+            "All topics, newest first · ● has new messages".to_owned(),
+            "No discussion yet. Press n to start one with the Lead.",
+        ),
+    };
+    draw_list(app, frame, left, &title, empty, (&header, rows));
+    let title = app.topic().map_or(String::new(), |topic| {
+        let about = topic
+            .task
+            .map_or("the project".into(), |id| format!("task #{id}"));
+        format!("{} · about {about}", topic.title)
+    });
     let frame_block = block(&title, app.on_messages);
     let inner = frame_block.inner(right);
     frame.render_widget(frame_block, right);
@@ -717,7 +900,7 @@ fn draw_files(app: &mut App, frame: &mut Frame, area: Rect) {
         left,
         "Every text that steers the work",
         "",
-        rows,
+        ("", rows),
     );
     let mut text = app.data.file_text.clone();
     let name = app
@@ -740,45 +923,56 @@ fn draw_files(app: &mut App, frame: &mut Frame, area: Rect) {
 }
 
 fn draw_projects(app: &mut App, frame: &mut Frame, area: Rect) {
-    let [left, right] = halves(area, 55);
+    let [left, right] = halves(area, 60);
     let rows = app
         .cards
         .iter()
         .map(|card| {
-            let state = match &card.current {
-                _ if card.attention > 0 => "blocked",
-                Some(_) if card.running => "active",
-                Some(task) if task.state == "active" => "interrupted",
-                _ => "ready",
+            let active = card.current.as_ref().filter(|t| t.state == "active");
+            let status = match &card.current {
+                _ if card.halted => "stopped",
+                Some(_) if active.is_some() && card.running => "active",
+                Some(_) if active.is_some() => "paused",
+                Some(task) => task.state.as_str(),
+                None => "idle",
             };
-            let (glyph, color) = state_style(state);
+            let (glyph, color) = state_style(match status {
+                "stopped" => "failed",
+                "paused" => "interrupted",
+                "idle" => "",
+                other => other,
+            });
+            let counts = format!("{}/{}/{}", card.incoming, card.queued, card.history);
+            let task = card.current.as_ref();
+            let id = task.map_or(String::new(), |t| format!("#{}", t.id));
+            let time = card.elapsed().map_or(String::new(), duration);
             let mut spans = vec![
                 Span::styled(format!("{glyph} "), color),
-                Span::raw(format!("{:<16} ", card.project.name)).bold(),
-                Span::styled(
-                    format!("{:>3} queued {:>4} done ", card.queued, card.history),
-                    QUIET,
-                ),
+                Span::raw(format!("{:<21}", clip(&card.project.name, 20))).bold(),
+                Span::raw(format!("{counts:>13}  ")),
+                Span::raw(format!("{id:<6}")),
+                Span::styled(format!("{status:<9}"), color),
+                Span::styled(format!("{time:>7}  "), QUIET),
+                Span::raw(task.map_or(String::new(), |t| t.title.clone())),
             ];
             if card.unread > 0 {
-                spans.push(Span::styled(format!("{} new ", card.unread), Color::Yellow));
-            }
-            if let Some(seconds) = card.elapsed() {
-                spans.push(Span::styled(format!("{} ", duration(seconds)), QUIET));
-            }
-            if let Some(task) = &card.current {
-                spans.push(Span::raw(task.title.clone()));
+                let new = format!("  ● {} new", card.unread);
+                spans.push(Span::styled(new, Color::Yellow));
             }
             Line::from(spans)
         })
         .collect();
+    let header = format!(
+        "  {:<21}{:>13}  {:<6}{:<9}{:>7}  Title",
+        "Project", "In/Queue/Done", "Task", "Status", "Time"
+    );
     draw_list(
         app,
         frame,
         left,
         "Projects",
         "No projects. Press a to add a Git repository.",
-        rows,
+        (&header, rows),
     );
     let mut text = String::new();
     if let Some(card) = app.card() {
@@ -796,7 +990,7 @@ fn draw_projects(app: &mut App, frame: &mut Frame, area: Rect) {
         for group in &card.groups {
             text.push_str(&format!("\n**{}**\n", group.name));
             for (name, value) in group.metrics() {
-                text.push_str(&format!("{name:<22}{value}\n"));
+                text.push_str(&format!("{name:<24}{value}\n"));
             }
         }
     }
@@ -947,7 +1141,7 @@ fn draw_dialog(app: &mut App, frame: &mut Frame) {
 
 fn draw_help(frame: &mut Frame) {
     let text = "\
-1–6, 0        change the screen
+1–5, 9, 0     change the screen
 ↑ ↓ or wheel  move in a list
 PgUp PgDn     scroll the details
 Enter, click  open what is selected
@@ -959,11 +1153,12 @@ Every action is a button at the bottom, with its key.
 Work goes on when you quit.
 
 A task goes through the steps of its workflow. The Lead
-prepares it, decides on the result and answers you in
-Discussion. Suggestions wait in Incoming.
+decides on the findings and answers you in Discussion.
+A topic there is about the project or about one task:
+d on a task opens its topics. Suggestions wait in Incoming.
 
-Prompts & settings shows every text that models get, and
-the Lead's memory. All of it can be changed.";
+Settings shows every text that models get, and the Lead's
+memory. All of it can be changed.";
     let area = centered(frame, 62, text.lines().count() as u16 + 2);
     frame.render_widget(Clear, area);
     frame.render_widget(Paragraph::new(text).block(block("Help", true)), area);

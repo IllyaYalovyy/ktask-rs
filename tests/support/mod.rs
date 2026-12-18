@@ -187,7 +187,12 @@ pub struct Terminal {
 }
 
 impl Terminal {
+    /// The screens, started in the project's folder.
     pub fn open(world: &World, columns: u16, rows: u16) -> Self {
+        Self::open_in(world, "toy", columns, rows)
+    }
+
+    pub fn open_in(world: &World, folder: &str, columns: u16, rows: u16) -> Self {
         let size = portable_pty::PtySize {
             rows,
             cols: columns,
@@ -196,7 +201,7 @@ impl Terminal {
         };
         let pair = portable_pty::native_pty_system().openpty(size).unwrap();
         let mut command = portable_pty::CommandBuilder::new(env!("CARGO_BIN_EXE_mk4"));
-        command.cwd(world.path("toy"));
+        command.cwd(world.path(folder));
         command.env_remove("VISUAL");
         command.env("TERM", "xterm-256color");
         for (key, value) in world.environment() {
