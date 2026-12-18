@@ -12,12 +12,10 @@ Git ignores these or does not know them. The sizes are what they take on the dis
 
 This is everything there is to see. Do not use tools.
 
-Remove:
-- what nobody will use again: logs, dumps, temporary files, old reports and screenshots, copies and backups;
-- build results and caches, when no task waits in the queue or less than a tenth of the disk is free. The next build brings them back.
+Remove what nobody will use again: logs, dumps, temporary files, old reports and screenshots, copies and backups.
 
 Keep:
-- build results and caches while tasks wait in the queue: the next task is faster with them;
+- build results and caches: the next task is faster with them. Only when less than a tenth of the disk is free, remove them: the next build brings them back, and a full disk stops all work;
 - what a build does not bring back: settings, keys, databases, downloaded tools and installed packages;
 - anything you cannot tell what it is.
 

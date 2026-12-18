@@ -21,8 +21,12 @@ lead = "memory_add" in fields
 if lead:
     kind = re.findall(r"^Return `(\w+)` with ", prompt, re.M)[-1]
 else:
+    # Each review has answers of its own: review for the result and for a repair, then
+    # code-review, architecture-review and tests-review.
+    focus = re.match(r"You are an independent reviewer of the (\w+)", prompt)
+    focus = "review" if not focus or focus[1] == "result" else f"{focus[1]}-review"
     kind = ("work" if "result" in fields else "operator" if "action" in fields
-            else "tidy" if "remove" in fields else "review")
+            else "tidy" if "remove" in fields else focus)
 n = 1
 while True:
     try:
@@ -58,6 +62,9 @@ answer = {
     "operator": {"action": "wait", "sentence": "It has a reason to wait."},
     "tidy": {"sentence": "Everything stays.", "remove": []},
     "review": {"blockers": [], "follow_ups": []},
+    "code-review": {"blockers": [], "follow_ups": []},
+    "architecture-review": {"blockers": [], "follow_ups": []},
+    "tests-review": {"blockers": [], "follow_ups": []},
     "design": {"design": "Keep it small.", "sentence": "A small change.", "complexity": None, "owner_question": None},
     "decision": {"sentence": "The Lead has decided.", "findings": [], "missing": []},
     "final": {"action": "stop", "sentence": "The approach does not work.", "summary": None, "replacement": None},

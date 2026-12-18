@@ -22,6 +22,15 @@ struct Work {
     blocked_on: Option<String>,
 }
 
+/// What every reviewer of one review step is given.
+struct Reviewing<'a> {
+    task: &'a Task,
+    step: &'a str,
+    vars: &'a Vars,
+    tree: &'a str,
+    version: &'a str,
+}
+
 /// Where a step leads.
 enum Outcome {
     Pass,
@@ -294,8 +303,8 @@ impl Crew {
                 continue;
             }
             let outcome = match step.action()? {
-                Action::Agent(agent, prompt, output) => self.agent_step(
-                    &task, step, agent, prompt, output, &repo, &workflow, &version,
+                Action::Agent(agent, prompts, output) => self.agent_step(
+                    &task, step, agent, prompts, output, &repo, &workflow, &version,
                 )?,
                 Action::Check(check) => self.check_step(&task, step, check, &repo, &version)?,
                 Action::Git(Git::Integrate) => self.integrate_step(&task, step, &repo, &version)?,
@@ -367,12 +376,12 @@ impl Crew {
     fn enter(&self, id: i64, next: &str, workflow: &Workflow, repo: &Repo) -> Result<Entered> {
         let mut next = next.to_owned();
         let task = self.db.task(id)?;
-        let limit = workflow.step(&next).ok().and_then(|s| s.limit);
-        if let Some(limit) = limit {
+        let limited = workflow.step(&next).ok().filter(|s| s.limit.is_some());
+        if let Some((step, limit)) = limited.and_then(|s| Some((s, s.limit?))) {
             let round = task.round + 1;
             let used = self.times(&task, &next, round)?;
             if used >= limit {
-                next = workflow.exhausted.clone();
+                next = step.exhausted.clone().unwrap_or(workflow.exhausted.clone());
                 // It may have its say again once the developer has changed something since.
                 let name = next.replace('\'', "");
                 if let Some(visit) = self.db.last_result(&task, &format!("step='{name}'"))? {
@@ -435,7 +444,7 @@ impl Crew {
         task: &Task,
         step: &Step,
         agent: Agent,
-        prompt: &str,
+        prompts: &[String],
         output: Output,
         repo: &Repo,
         workflow: &Workflow,
@@ -448,14 +457,20 @@ impl Crew {
             vars.insert("round", time.to_string());
             vars.insert("repair_limit", limit.to_string());
         }
+        // An earlier round, not this one: a step that was interrupted goes on as it began.
         let before = self.db.last_result(
             task,
-            &format!("step='{}' AND state='passed'", step.id.replace('\'', "")),
+            &format!(
+                "step='{}' AND state='passed' AND round<{}",
+                step.id.replace('\'', ""),
+                task.round
+            ),
         )?;
-        let prompt = match (&step.again, &before) {
-            (Some(again), Some(_)) => again,
-            _ => prompt,
+        let prompts = match (&step.again, &before) {
+            (Some(again), Some(_)) => std::slice::from_ref(again),
+            _ => prompts,
         };
+        let prompt = prompts[0].as_str();
         match agent {
             Agent::Developer => {
                 let outcome = self.developer_step(task, step, prompt, vars, version)?;
@@ -486,35 +501,55 @@ impl Crew {
                     .optional()?
                     .flatten();
                 vars.insert("reviewed", last.unwrap_or(repo.base()?));
-                let end = self.turn::<Review>(Ask {
-                    task: Some(task),
+                // A review that had finished before an interruption is not asked again.
+                let mut open: Vec<&String> = Vec::new();
+                for prompt in prompts {
+                    let done: bool = self.db.conn.query_row(
+                        "SELECT EXISTS (SELECT 1 FROM steps WHERE task=?1 AND run=?2 AND round=?3
+                           AND step=?4 AND prompt=?5 AND tree=?6 AND state='passed')",
+                        (task.id, task.run, task.round, &step.id, prompt, &tree),
+                        |r| r.get(0),
+                    )?;
+                    if !done {
+                        open.push(prompt);
+                    }
+                }
+                let review = Reviewing {
+                    task,
                     step: &step.id,
-                    kind: "reviewer",
-                    model: &self.config.models["reviewer"],
-                    session: None,
-                    prompt: render(&self.project, prompt, &vars)?,
-                    schema: "review",
-                    part: None,
-                    workflow_hash: Some(version),
-                    vars,
-                })?;
-                let End::Answer { step, answer } = end else {
-                    return Ok(Outcome::Interrupted);
+                    vars: &vars,
+                    tree: &tree,
+                    version,
                 };
-                self.db
-                    .conn
-                    .execute("UPDATE steps SET tree=?2 WHERE id=?1", (step, tree))?;
-                let sentence = match &answer.blockers[..] {
-                    [] => "The reviewer found nothing that blocks.".into(),
-                    [only] => format!("The reviewer reports: {}", only.title),
-                    [first, ..] => format!(
-                        "The reviewer reports {} problems, first: {}",
-                        answer.blockers.len(),
-                        first.title
-                    ),
+                let finished = match &open[..] {
+                    [only] => vec![self.review(&review, only)],
+                    // Each reviewer in its own thread, with its own connection to the database.
+                    several => std::thread::scope(|scope| {
+                        let reviews: Vec<_> = several
+                            .iter()
+                            .map(|prompt| {
+                                let (review, project, obeys) =
+                                    (&review, self.project.clone(), self.obeys);
+                                scope.spawn(move || {
+                                    Self::open(project, obeys)?.review(review, prompt)
+                                })
+                            })
+                            .collect();
+                        reviews
+                            .into_iter()
+                            .map(|review| review.join().expect("a reviewer's thread"))
+                            .collect()
+                    }),
                 };
-                self.sentence(step, "passed", &sentence)?;
-                Ok(Outcome::Pass)
+                let mut all = true;
+                for finished in finished {
+                    all &= finished?;
+                }
+                Ok(if all {
+                    Outcome::Pass
+                } else {
+                    Outcome::Interrupted
+                })
             }
             Output::Design => {
                 let End::Answer { answer, .. } = self.lead::<Design>(
@@ -649,6 +684,42 @@ impl Crew {
             (step, state, sentence),
         )?;
         Ok(())
+    }
+
+    /// One reviewer's look at the work. Returns false if the owner interrupted.
+    fn review(&self, review: &Reviewing, prompt: &str) -> Result<bool> {
+        // A model named like the prompt is that review's own.
+        let models = &self.config.models;
+        let end = self.turn::<Review>(Ask {
+            task: Some(review.task),
+            step: review.step,
+            kind: "reviewer",
+            model: models.get(prompt).unwrap_or(&models["reviewer"]),
+            session: None,
+            prompt: render(&self.project, prompt, review.vars)?,
+            schema: "review",
+            part: None,
+            workflow_hash: Some(review.version),
+            vars: review.vars.clone(),
+        })?;
+        let End::Answer { step, answer } = end else {
+            return Ok(false);
+        };
+        self.db
+            .conn
+            .execute("UPDATE steps SET tree=?2 WHERE id=?1", (step, review.tree))?;
+        let name = review::name(prompt);
+        let sentence = match &answer.blockers[..] {
+            [] => format!("The {name} found nothing that blocks."),
+            [only] => format!("The {name} reports: {}", only.title),
+            [first, ..] => format!(
+                "The {name} reports {} problems, first: {}",
+                answer.blockers.len(),
+                first.title
+            ),
+        };
+        self.sentence(step, "passed", &sentence)?;
+        Ok(true)
     }
 
     /// Remembers the owner's last message that a judgement took into account.

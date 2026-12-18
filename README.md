@@ -16,14 +16,18 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   wait in Incoming until you approve them. The Lead takes one up by itself only if it repairs a
   fault that one of your tasks left in its own result. Older problems, improvements and
   follow-ups of follow-ups wait for you, so the factory cannot keep itself busy.
-- **Workflow.** Each task goes through the steps of a YAML file. `end-to-end`, the default: one
-  developer takes the goal and builds the result, and the full check must pass. Then a fresh
-  reviewer looks at everything once. The Lead labels each finding as blocker, follow-up, dismissed
-  or duplicate, and only blockers go back to the developer, who decides how to fix them. Later
-  reviews look only at the repair. After three repairs the Lead accepts the work or stops. A
-  failing check is fixed without using up a repair. The Lead also helps when the same step fails
-  twice, and tells you about the result. `reviewed`: the Lead also designs L and XL tasks first.
-  `solo`: no review.
+- **Workflow.** Each task goes through the steps of a YAML file. `end-to-end`, the default:
+  the project's full check must pass on the starting code, so that no task is blamed for an
+  older failure; this costs nothing when the same files passed before. One developer takes the
+  goal and builds the result, and the full check must pass again. Then four fresh reviewers look
+  at everything once, at the same time: one at the result, one at the code, one at the
+  architecture and one at the tests. The Lead labels each finding as blocker, follow-up,
+  dismissed or duplicate, and only blockers go back to the developer, who decides how to fix
+  them. Later reviews look only at the repair. After three repairs the Lead accepts the work or
+  stops. A failing check is fixed without using up a repair. The Lead also helps when the same
+  step fails twice, and tells you about the result. `reviewed`: the Lead also designs L and XL
+  tasks first. `solo`: no review. A review's list of prompts is its list of reviewers: add your
+  own, remove one, or give one a model of its own in config.yaml.
 - **A good result** is defined in one place, `prompts/part-task.md`. When you mark a result as not
   what you wanted and say why, the Lead keeps it as an example for later tasks.
 - **The Lead** works for the whole project. Its memory is a file you can edit, and its session
@@ -33,8 +37,8 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   command is stuck. If so, only that command is stopped and the agent reads why; when it happens
   again in the same task, the Lead says how to go on. And after each delivered task it looks at
   what lies beside the project's files, once that takes more than `tidy_above_mb`: it removes
-  what nobody will use again, and build results when no task waits or the disk is nearly full.
-  It can remove only what Git does not keep. Work never waits for the operator.
+  what nobody will use again, such as logs and dumps. Build results stay unless the disk is
+  nearly full. It can remove only what Git does not keep. Work never waits for the operator.
 - **Nothing is left behind.** Each step has a `/tmp` of its own, which is removed after the step.
   The branches of a delivered task are removed too: its work is one commit on the base branch.
 - **Health.** The list of projects and `mk4 stats` say in one sentence whether it is time for a

@@ -5,13 +5,20 @@
 #   agent: lead | developer | reviewer | operator   with  prompt: and output:
 #   check: focused | full                a command from the project's settings
 #   git: integrate | deliver
+# A review takes a list of prompts: each gets a reviewer of its own, all at the same time.
 # again: the prompt for when the step comes round again in the same attempt.
 # only: [L, XL] skips the step for tasks of another complexity.
 # pass: and fail: name the next step. Without pass: the next step in the list follows.
-# limit: how often an attempt may come to a step. After that, exhausted: follows.
+# limit: how often an attempt may come to a step. After that, exhausted: follows: the step's
+#   own, or the workflow's.
 name: end-to-end
 exhausted: last-call
 steps:
+  # The starting code must pass first, so that no task is blamed for an older failure. It costs
+  # nothing when exactly these files passed before, as after every delivery.
+  - id: start
+    check: full
+    fail: mend
   - id: implement
     agent: developer
     prompt: developer-implement
@@ -23,10 +30,11 @@ steps:
   - id: full
     check: full
     fail: fix
-  # The first review looks at everything, later ones only at the repair.
+  # Four reviewers look at everything once, each with its own questions. Later reviews look
+  # only at the repair.
   - id: review
     agent: reviewer
-    prompt: review
+    prompt: [review-task, review-code, review-architecture, review-tests]
     again: review-repair
     output: review
   # The Lead labels each finding. Only blockers go back to the developer.
@@ -69,6 +77,13 @@ steps:
     output: work
     limit: 5
     pass: check
+  - id: mend
+    agent: developer
+    prompt: developer-baseline
+    output: work
+    limit: 3
+    exhausted: stop
+    pass: start
   - id: last-call
     agent: lead
     prompt: lead-final

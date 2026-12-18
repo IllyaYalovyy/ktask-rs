@@ -38,10 +38,10 @@ fn add_run_watch_and_judge_a_task_by_keyboard() {
         "{history}"
     );
     screen.keys("\r");
-    let steps = screen.until("✓ design  →  ✓ implement  →  ✓ check");
+    let steps = screen.until("✓ start  →  ✓ design  →  ✓ implement");
     assert!(steps.contains("Delivered as "), "{steps}");
-    // Down to the first step: the log, then the exact prompt it was given.
-    screen.keys("\x1b[F\r");
+    // Down to the Lead's first step: the log, then the exact prompt it was given.
+    screen.keys("\x1b[F\x1b[A\r");
     screen.until("Thinking about design.");
     screen.keys("x");
     screen.until("You are the Lead engineer of this project.");
@@ -146,28 +146,28 @@ fn pause_and_order_the_queue_in_a_small_terminal() {
 fn every_prompt_can_be_read_and_changed() {
     let world = World::new();
     editor(&world, r#"echo 'Look at {{nothing}}' > "$1""#);
-    let mut screen = Terminal::open(&world, 120, 40);
+    let mut screen = Terminal::open(&world, 120, 60);
     screen.click("6 Prompts");
     let files = screen.until("Lead's memory");
     for name in [
         "developer-implement",
         "developer-repair",
-        "review.md",
+        "review-task.md",
         "lead-decide",
         "end-to-end.yaml",
         "reviewed.yaml",
     ] {
         assert!(files.contains(name), "{name} is missing:\n{files}");
     }
-    screen.click("prompts/review.md");
-    screen.until("You are an independent reviewer.");
+    screen.click("prompts/review-task.md");
+    screen.until("You are an independent reviewer of the result.");
     screen.click("[e Edit]");
-    screen.until("not available in prompts/review.md");
+    screen.until("not available in prompts/review-task.md");
     editor(&world, r#"echo 'Be kind about {{title}}.' > "$1""#);
     screen.click("[e Edit]");
     screen.until("Be kind about {{title}}.");
     screen.click("[z Back to default]");
-    screen.until("You are an independent reviewer.");
+    screen.until("You are an independent reviewer of the result.");
     screen.quit();
 }
 

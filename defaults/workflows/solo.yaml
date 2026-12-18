@@ -2,6 +2,9 @@
 name: solo
 exhausted: stop
 steps:
+  - id: start
+    check: full
+    fail: mend
   - id: implement
     agent: developer
     prompt: developer-implement
@@ -16,6 +19,13 @@ steps:
     git: deliver
     moved: integrate
     fail: fix
+  - id: mend
+    agent: developer
+    prompt: developer-baseline
+    output: work
+    limit: 3
+    exhausted: stop
+    pass: start
   - id: tidy
     agent: operator
     prompt: operator-tidy

@@ -57,12 +57,18 @@ fn only_findings_with_a_real_impact_reach_the_developer() {
             r#"{{"blockers":[{found}],"follow_ups":[{{"title":"Old manual","location":"docs","impact":"It is from 2020."}}]}}"#
         ),
     );
+    // Another reviewer saw the same thing. Its findings come first: architecture, code, task, tests.
+    world.fake(
+        "code-review.1.json",
+        &format!(r#"{{"blockers":[{}]}}"#, problem("Start is broken")),
+    );
     world.fake(
         "decision.1.json",
         r#"{"sentence":"It crashes on start.","findings":[
-        {"number":1,"label":"blocker","reason":"Every user sees it."},
-        {"number":2,"label":"dismissed","reason":"Nobody will hit it."},
-        {"number":3,"label":"follow-up","reason":"People do read it."}]}"#,
+        {"number":1,"label":"duplicate","reason":"The same as 2."},
+        {"number":2,"label":"blocker","reason":"Every user sees it."},
+        {"number":3,"label":"dismissed","reason":"Nobody will hit it."},
+        {"number":4,"label":"follow-up","reason":"People do read it."}]}"#,
     );
     world.fake("work.2.sh", "echo fixed > fixed");
     world.fake(
@@ -72,11 +78,26 @@ fn only_findings_with_a_real_impact_reach_the_developer() {
     world.ok(&["add", "Start"]);
     world.ok(&["run"]);
     let asked = world.prompt("decision.1");
-    assert!(
-        asked.contains("#### 2. Needs perfect timing (reported as a blocker)")
-            && asked.contains("#### 3. Old manual (suggested for later)"),
-        "{asked}"
-    );
+    for part in [
+        "#### 1. Start is broken (reported as a blocker by the code review)",
+        "#### 3. Needs perfect timing (reported as a blocker by the task review)",
+        "#### 4. Old manual (suggested for later by the task review)",
+    ] {
+        assert!(asked.contains(part), "{part} is missing: {asked}");
+    }
+    // Four reviewers looked, each with its own questions.
+    for (turn, question) in [
+        ("review.1", "Can the user do it now?"),
+        (
+            "code-review.1",
+            "Which comments or duplicate code can be removed?",
+        ),
+        ("architecture-review.1", "Does each responsibility belong"),
+        ("tests-review.1", "What regression would each one catch?"),
+    ] {
+        let prompt = world.prompt(turn);
+        assert!(prompt.contains(question), "{turn}: {prompt}");
+    }
     let repair = world.prompt("work.2");
     for part in [
         "### Crashes on start",
@@ -88,12 +109,18 @@ fn only_findings_with_a_real_impact_reach_the_developer() {
         assert!(repair.contains(part), "{part} is missing: {repair}");
     }
     assert!(!repair.contains("perfect timing") && !repair.contains("Old manual"));
+    assert!(!repair.contains("Start is broken"), "a duplicate: {repair}");
     assert!(repair.starts_with("session=work-session-1\n"), "{repair}");
     // The second review looks at the repair only, with fresh eyes.
     let first = world.prompt("review.1");
     assert!(first.contains("the only complete review"), "{first}");
     let second = world.prompt("review.2");
     assert!(second.starts_with("session=None\n"), "a fresh look");
+    assert_eq!(
+        world.prompt("code-review.2"),
+        "",
+        "one reviewer checks a repair"
+    );
     for part in [
         "Judge that change and nothing else",
         "### Crashes on start",
@@ -102,7 +129,7 @@ fn only_findings_with_a_real_impact_reach_the_developer() {
     ] {
         assert!(second.contains(part), "{part} is missing: {second}");
     }
-    let range = second.split("git diff ").nth(1).unwrap();
+    let range = second.split("See it with: git diff ").nth(1).unwrap();
     let range: Vec<&str> = range.lines().next().unwrap().split(' ').collect();
     let change = world.git(
         "mk4/projects/toy/work",
@@ -220,6 +247,64 @@ fn a_check_that_never_passes_ends_the_task_and_the_lead_helps_from_the_second_fi
             .starts_with("session=work-session-1\n")
     );
     assert_eq!(world.published("nearly"), None);
+}
+
+#[test]
+fn starting_code_that_fails_its_check_is_mended_before_the_task_begins() {
+    let world = World::with_exact_checks("true", "test -f ok");
+    world.fake("work.1.sh", "touch ok");
+    world.fake("work.2.sh", "echo hello > hello.txt");
+    world.fake("work.3.sh", "echo more > more.txt");
+    world.ok(&["add", "Say hello"]);
+    world.ok(&["add", "Say more"]);
+    world.ok(&["run"]);
+    let mend = world.prompt("work.1");
+    for part in [
+        "cannot start yet",
+        "try 1 of 3",
+        "The check `test -f ok` ended with exit code 1.",
+        "Do not start the task itself.",
+    ] {
+        assert!(mend.contains(part), "{part} is missing: {mend}");
+    }
+    // Then the task begins, with the same developer.
+    let begin = world.prompt("work.2");
+    assert!(
+        begin.starts_with("session=work-session-1\nYou are the developer. You own this task"),
+        "{begin}"
+    );
+    assert!(world.published("ok").is_some() && world.published("hello.txt").is_some());
+    // What was delivered had passed, so the next task starts at once.
+    let second = world.ok(&["show", "2"]);
+    assert!(second.contains("done"), "{second}");
+    let start = second
+        .lines()
+        .find(|line| line.contains(" start "))
+        .unwrap();
+    assert!(
+        start.contains("Passed before on exactly these files."),
+        "{start}"
+    );
+    assert!(world.prompt("work.3").contains("You own this task"));
+}
+
+#[test]
+fn a_task_does_not_begin_on_starting_code_that_cannot_be_mended() {
+    let world = World::with_exact_checks("true", "test -f ok");
+    world.ok(&["add", "Say hello"]);
+    world.ok(&["run"]);
+    let shown = world.ok(&["show", "1"]);
+    assert!(
+        shown.contains("failed") && shown.contains("`test -f ok` ended with exit code 1."),
+        "{shown}"
+    );
+    assert!(world.prompt("work.3").contains("try 3 of 3"));
+    assert_eq!(
+        world.prompt("work.4"),
+        "",
+        "a fourth try, or the task itself"
+    );
+    assert_eq!(world.prompt("final.1"), "", "there is no work to accept");
 }
 
 #[test]
@@ -772,7 +857,7 @@ fn an_edited_prompt_is_what_the_agent_gets() {
     std::fs::write(&editor, "#!/bin/sh\necho '{{nonsense}}' > \"$1\"\n").unwrap();
     assert!(
         world
-            .refused(&["files", "edit", "prompts/review.md"])
+            .refused(&["files", "edit", "prompts/review-task.md"])
             .contains("nonsense")
     );
     world.ok(&["files", "reset", "prompts/developer-implement.md"]);
@@ -839,7 +924,7 @@ fn old_logs_go_and_what_happened_stays() {
     world.fake("work.1.sh", "touch ok");
     world.ok(&["add", "Long ago"]);
     world.ok(&["run"]);
-    let logs = world.path("mk4/projects/toy/artifacts/task-1/00001-implement");
+    let logs = world.path("mk4/projects/toy/artifacts/task-1/00002-implement");
     assert!(logs.join("log.txt").exists());
     world.ok(&["run"]);
     assert!(logs.exists(), "a recent log stays");

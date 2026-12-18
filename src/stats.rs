@@ -81,7 +81,8 @@ pub fn groups(db: &Db, by: &str) -> Result<Vec<Group>> {
         "prompts" => {
             "coalesce((SELECT group_concat(v, ' ') FROM (SELECT DISTINCT prompt || ':' ||
                substr(prompt_hash, 1, 6) AS v FROM steps WHERE task = t.id
-               AND prompt IN ('developer-implement','review','lead-design','lead-decide')
+               AND (prompt IN ('developer-implement','lead-design','lead-decide')
+                 OR prompt LIKE 'review-%')
                ORDER BY prompt)), '')"
         }
         "model" => {

@@ -20,6 +20,9 @@ pub struct Problem {
     pub impact: String,
     pub evidence: String,
     pub required: String,
+    /// Which review reported it, when several looked at the work.
+    #[serde(skip)]
+    pub from: String,
 }
 
 #[derive(Deserialize)]
@@ -27,6 +30,16 @@ pub struct Suggestion {
     pub title: String,
     pub location: String,
     pub impact: String,
+    #[serde(skip)]
+    pub from: String,
+}
+
+/// What a review is called after its prompt: `review-code` is the code review.
+pub fn name(prompt: &str) -> String {
+    match prompt.strip_prefix("review-") {
+        Some(focus) if focus != "repair" => format!("{focus} review"),
+        _ => "review".into(),
+    }
 }
 
 pub enum Finding {
@@ -110,13 +123,24 @@ pub fn numbered(findings: &[Finding]) -> String {
         .iter()
         .enumerate()
         .map(|(index, finding)| {
-            let kind = match finding {
-                Finding::Problem(problem) if problem.in_scope => "reported as a blocker",
-                Finding::Problem(_) => "reported as a blocker outside the task",
-                Finding::Suggestion(_) => "suggested for later",
+            let (kind, from) = match finding {
+                Finding::Problem(problem) if problem.in_scope => {
+                    ("reported as a blocker", &problem.from)
+                }
+                Finding::Problem(problem) => {
+                    ("reported as a blocker outside the task", &problem.from)
+                }
+                Finding::Suggestion(suggestion) => ("suggested for later", &suggestion.from),
+            };
+            let by = match from.as_str() {
+                "" | "review" => String::new(),
+                from => format!(" by the {from}"),
             };
             let (number, title) = (index + 1, finding.title());
-            format!("#### {number}. {title} ({kind})\n{}", finding.describe())
+            format!(
+                "#### {number}. {title} ({kind}{by})\n{}",
+                finding.describe()
+            )
         })
         .collect();
     crate::text::or_none(lines.join("\n\n"))
@@ -166,14 +190,22 @@ impl Crew {
     /// What the reviewers reported in one round of a task, problems first.
     pub fn findings(&self, task: &Task, round: i64) -> Result<Vec<Finding>> {
         let steps = self.db.query_steps(
-            "WHERE task=?1 AND run=?2 AND round=?3 AND kind='reviewer' AND state='passed' ORDER BY id",
+            "WHERE task=?1 AND run=?2 AND round=?3 AND kind='reviewer' AND state='passed'
+             ORDER BY prompt, id",
             [task.id, task.run, round],
         )?;
         let (mut problems, mut suggestions) = (Vec::new(), Vec::new());
         for step in steps {
             let review: Review = serde_json::from_str(&step.result.unwrap_or_default())?;
-            problems.extend(review.blockers.into_iter().map(Finding::Problem));
-            suggestions.extend(review.follow_ups.into_iter().map(Finding::Suggestion));
+            let from = name(&step.prompt.unwrap_or_default());
+            for mut problem in review.blockers {
+                problem.from = from.clone();
+                problems.push(Finding::Problem(problem));
+            }
+            for mut suggestion in review.follow_ups {
+                suggestion.from = from.clone();
+                suggestions.push(Finding::Suggestion(suggestion));
+            }
         }
         problems.extend(suggestions);
         Ok(problems)

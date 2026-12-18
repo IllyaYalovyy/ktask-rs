@@ -233,11 +233,11 @@ mod tests {
 
     #[test]
     fn an_edit_that_uses_an_unknown_value_is_refused() {
-        let error = check("prompts/review.md", "Look at {{question}}").unwrap_err();
+        let error = check("prompts/review-task.md", "Look at {{question}}").unwrap_err();
         assert!(
             error
                 .to_string()
-                .contains("not available in prompts/review.md")
+                .contains("not available in prompts/review-task.md")
         );
         assert!(check("prompts/review.md", "{{#if task}} open").is_err());
     }

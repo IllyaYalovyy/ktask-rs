@@ -33,7 +33,15 @@ impl World {
         fs::write(self.path("mk4/config.yaml"), config.replace(from, to)).unwrap();
     }
 
+    /// The project's full check passes on the code as it is. A task that changes something
+    /// must make `full` pass as well.
     pub fn with_checks(focused: &str, full: &str) -> Self {
+        let full = format!(r#"{{ {full}; }} || git diff --quiet "$MK4_BASE_COMMIT" HEAD"#);
+        Self::with_exact_checks(focused, &full)
+    }
+
+    /// The same with `full` as the whole check, which the code as it is may fail.
+    pub fn with_exact_checks(focused: &str, full: &str) -> Self {
         // Not under /tmp: a step has a /tmp of its own and would not see the fake agents.
         let world = Self {
             dir: tempfile::tempdir_in(env!("CARGO_TARGET_TMPDIR")).unwrap(),

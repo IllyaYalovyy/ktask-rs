@@ -16,7 +16,7 @@ pub struct Workflow {
 pub struct Step {
     pub id: String,
     pub agent: Option<Agent>,
-    pub prompt: Option<String>,
+    pub prompt: Option<Prompts>,
     /// The prompt to use instead when the step comes round again in the same attempt.
     pub again: Option<String>,
     pub output: Option<Output>,
@@ -28,9 +28,29 @@ pub struct Step {
     pub moved: Option<String>,
     /// How often an attempt may come here. Every way back through a failure needs such a step.
     pub limit: Option<i64>,
+    /// Where this step's limit leads when it is used up, instead of the workflow's `exhausted:`.
+    pub exhausted: Option<String>,
     /// The complexities this step is for. Other tasks go on as if it had passed.
     #[serde(default)]
     pub only: Vec<String>,
+}
+
+/// One prompt, or a list of them for reviewers: each gets a reviewer of its own, and they all
+/// look at the same work at the same time.
+#[derive(Clone, Debug, Deserialize)]
+#[serde(untagged)]
+pub enum Prompts {
+    One(String),
+    Several(Vec<String>),
+}
+
+impl Prompts {
+    pub fn names(&self) -> &[String] {
+        match self {
+            Self::One(name) => std::slice::from_ref(name),
+            Self::Several(names) => names,
+        }
+    }
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
@@ -71,7 +91,7 @@ pub enum Git {
 }
 
 pub enum Action<'a> {
-    Agent(Agent, &'a str, Output),
+    Agent(Agent, &'a [String], Output),
     Check(Check),
     Git(Git),
 }
@@ -87,7 +107,14 @@ impl Step {
 
     pub fn action(&self) -> Result<Action<'_>> {
         match (self.agent, &self.prompt, self.output, self.check, self.git) {
-            (Some(agent), Some(prompt), Some(output), None, None) => {
+            (Some(agent), Some(prompts), Some(output), None, None) => {
+                let prompts = prompts.names();
+                if prompts.is_empty() || (prompts.len() > 1 && output != Output::Review) {
+                    bail!(
+                        "Step {}: give one prompt. Only a review takes a list of them.",
+                        self.id
+                    );
+                }
                 let role = match output {
                     Output::Work => Agent::Developer,
                     Output::Review => Agent::Reviewer,
@@ -105,7 +132,7 @@ impl Step {
                         self.id
                     );
                 }
-                Ok(Action::Agent(agent, prompt, output))
+                Ok(Action::Agent(agent, prompts, output))
             }
             (None, None, None, Some(check), None) => Ok(Action::Check(check)),
             (None, None, None, None, Some(git)) => Ok(Action::Git(git)),
@@ -145,7 +172,8 @@ impl Workflow {
             {
                 bail!("The step name {} cannot be used here.", step.id);
             }
-            for target in [&step.pass, &step.fail, &step.moved].into_iter().flatten() {
+            let targets = [&step.pass, &step.fail, &step.moved, &step.exhausted];
+            for target in targets.into_iter().flatten() {
                 if !known(target) {
                     bail!("Step {} leads to {target}, which does not exist.", step.id);
                 }
