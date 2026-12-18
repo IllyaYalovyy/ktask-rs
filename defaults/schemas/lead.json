@@ -367,7 +367,8 @@
     "if_skipped",
     "advice",
     "technical",
-    "complexity"
+    "complexity",
+    "caused_by_task"
    ],
    "properties": {
     "title": {
@@ -396,6 +397,9 @@
       "L",
       "XL"
      ]
+    },
+    "caused_by_task": {
+     "type": "boolean"
     }
    }
   },

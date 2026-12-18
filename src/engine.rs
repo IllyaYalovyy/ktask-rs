@@ -162,11 +162,7 @@ impl Crew {
     fn queue_scheduled(&self) -> Result<()> {
         for (name, every) in &self.project.settings.schedule {
             let key = format!("scheduled:{name}");
-            let delivered: i64 = self.db.conn.query_row(
-                "SELECT count(*) FROM tasks WHERE state='done' AND NOT manual",
-                [],
-                |r| r.get(0),
-            )?;
+            let delivered = self.db.deliveries()?;
             let now = crate::db::now();
             // "deliveries time task", as they were when it was last queued.
             let last = self.db.meta(&key)?;
@@ -196,6 +192,40 @@ impl Crew {
         Ok(())
     }
 
+    /// Puts the review that the project's health calls for into Incoming, where the owner
+    /// decides. It is suggested again only after as many deliveries as the health looks at.
+    fn suggest_review(&self) -> Result<()> {
+        let health = crate::health::of(&self.db)?;
+        let Some(advice) = health.advice else {
+            return Ok(());
+        };
+        let key = format!("advised:{}", advice.prepared());
+        let delivered = self.db.deliveries()?;
+        // "deliveries task", as they were when it was last suggested.
+        let last = self.db.meta(&key)?;
+        let last: Vec<i64> = last.split(' ').filter_map(|n| n.parse().ok()).collect();
+        if let &[count, task] = &last[..] {
+            let waits = |t: Task| t.open() || t.state == "incoming";
+            if delivered - count < crate::health::WINDOW as i64
+                || self.db.task(task).is_ok_and(waits)
+            {
+                return Ok(());
+            }
+        }
+        let id = self.db.add(&Task {
+            state: "incoming".into(),
+            source: "lead".into(),
+            generation: 1,
+            why: health.sentence.clone(),
+            ..crate::cli::prepared_task(&self.project, advice.prepared())?
+        })?;
+        self.db.set_meta(&key, &format!("{delivered} {id}"))?;
+        self.db.event(
+            Some(id),
+            &format!("#{id} is in Incoming. {}", health.sentence),
+        )
+    }
+
     fn run_queue(&self) -> Result<()> {
         loop {
             if self.interrupted()? {
@@ -209,6 +239,7 @@ impl Crew {
                 return self.db.event(None, "Nothing is ready to run.");
             };
             self.run_task(task.id)?;
+            self.suggest_review()?;
             let task = self.db.task(task.id)?;
             if task.stop_after && !matches!(task.state.as_str(), "active" | "ready") {
                 self.db.set(task.id, "stop_after", false)?;
@@ -308,6 +339,7 @@ impl Crew {
                 Entered::Done => {
                     self.db.set(id, "cursor", None::<String>)?;
                     let sentence = self.last_sentence(&task)?;
+                    repo.finish(id)?;
                     return self.db.transition(id, "done", &sentence);
                 }
                 Entered::Failed => {
@@ -424,10 +456,20 @@ impl Crew {
             (Some(again), Some(_)) => again,
             _ => prompt,
         };
-        if agent == Agent::Developer {
-            let outcome = self.developer_step(task, step, prompt, vars, version)?;
-            repo.save(task.id)?;
-            return Ok(outcome);
+        match agent {
+            Agent::Developer => {
+                let outcome = self.developer_step(task, step, prompt, vars, version)?;
+                repo.save(task.id)?;
+                return Ok(outcome);
+            }
+            // Whatever happens there, the task is delivered.
+            Agent::Operator => {
+                return Ok(match self.tidy(task, step, prompt, repo, version)? {
+                    true => Outcome::Pass,
+                    false => Outcome::Interrupted,
+                });
+            }
+            Agent::Lead | Agent::Reviewer => {}
         }
         self.describe_change(task, repo, &mut vars)?;
         match output {
@@ -592,7 +634,12 @@ impl Crew {
                 self.deliverable(task, &answer.summary)?;
                 Ok(Outcome::Pass)
             }
-            Output::Work => bail!("Step {}: only the developer returns work.", step.id),
+            Output::Work | Output::Tidy => {
+                bail!(
+                    "Step {}: this is not a step of the Lead or a reviewer.",
+                    step.id
+                )
+            }
         }
     }
 

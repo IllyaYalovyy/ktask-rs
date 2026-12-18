@@ -153,6 +153,10 @@ fn quiet() -> f64 {
     5.0
 }
 
+fn worth_a_look() -> u64 {
+    100
+}
+
 fn month() -> i64 {
     30
 }
@@ -190,6 +194,10 @@ pub struct Config {
     /// The operator looks at a command that has done almost nothing for so long; 0 turns it off.
     #[serde(default = "quiet")]
     pub stuck_after_minutes: f64,
+    /// The operator looks at what a delivered task left beside the project's files once that
+    /// takes more space than this.
+    #[serde(default = "worth_a_look")]
+    pub tidy_above_mb: u64,
     /// Logs of finished tasks are removed after this many days; 0 keeps them.
     #[serde(default = "month")]
     pub keep_logs_days: i64,

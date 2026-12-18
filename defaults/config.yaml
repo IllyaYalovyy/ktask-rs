@@ -26,11 +26,16 @@ check_timeout_minutes: 120
 # is stuck. If so, only that command is stopped and the agent is told why. 0 turns this off.
 stuck_after_minutes: 5
 
+# After each delivered task the operator looks at what lies beside the project's files, such as
+# build results, once that takes more megabytes than this. It removes what nobody needs.
+tidy_above_mb: 100
+
 # The logs and prompts of finished tasks are removed after this many days. 0 keeps them.
 # What happened, the answers of the models and the demonstrations always stay.
 keep_logs_days: 30
 
-# Agents and checks can write only to the project's clone, /tmp and these folders.
+# Agents and checks can write only to the project's clone, these folders and /tmp. Their /tmp
+# is a folder of their own that is removed after each step.
 writable:
   - ~/.claude
   - ~/.claude.json

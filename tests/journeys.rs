@@ -13,7 +13,7 @@ fn one_developer_takes_a_task_from_the_goal_to_the_delivery() {
     world.fake(
         "report.1.json",
         r#"{"summary":"The program greets everyone.","memory_add":[{"section":"Decisions","text":"Greetings are short."}],
-        "follow_ups":[{"title":"Use the name","why":"People feel unseen.","who":"Everyone.","if_skipped":"It stays stiff.","advice":"Do it.","technical":"src","complexity":"S"}]}"#,
+        "follow_ups":[{"title":"Use the name","why":"People feel unseen.","who":"Everyone.","if_skipped":"It stays stiff.","advice":"Do it.","technical":"src","complexity":"S","caused_by_task":true}]}"#,
     );
     world.ok(&["add", "Say hello", "--goal", "Greet the user"]);
     world.ok(&["run"]);
@@ -179,6 +179,10 @@ fn the_lead_designs_a_big_task_first_and_the_result_is_published() {
         "{shown}"
     );
     let stats = world.ok(&["stats"]);
+    assert!(
+        stats.starts_with("Too early to say: 1 of 10 tasks are delivered.\n"),
+        "{stats}"
+    );
     assert!(stats.contains("Without repairs        100%"), "{stats}");
     assert!(stats.contains("Written tokens per task"), "{stats}");
     // Everyone knows which check mk4 runs, so nobody runs or asks for it too.
@@ -457,6 +461,113 @@ fn work_goes_on_when_the_operator_fails() {
 }
 
 #[test]
+fn many_faults_in_delivered_work_put_a_bug_hunt_into_incoming_once() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    for n in 1..=11 {
+        world.fake(
+            &format!("report.{n}.json"),
+            &format!(
+                r#"{{"follow_ups":[{{"title":"Fault {n}","why":"It breaks.","who":"Everyone.","if_skipped":"It stays broken.","advice":"Do it.","technical":"src","complexity":"S","caused_by_task":true}}]}}"#
+            ),
+        );
+        world.fake(&format!("work.{}.sh", n + 1), &format!("echo {n} > file"));
+        world.ok(&["add", &format!("Feature {n}")]);
+    }
+    world.ok(&["run"]);
+    let stats = world.ok(&["stats"]);
+    assert!(
+        stats.starts_with(
+            "Time for a bug hunt: the last 10 tasks left 10 faults in their results, and 11 known faults are without a fix.\n"
+        ),
+        "{stats}"
+    );
+    // Suggested after the tenth delivery, with the reason, and not again after the eleventh.
+    let status = world.ok(&["status"]);
+    assert!(status.contains("12 in Incoming"), "{status}");
+    let hunt = world.ok(&["show", "22"]);
+    for part in [
+        "incoming",
+        "Find and fix the faults that users meet most",
+        "Time for a bug hunt: the last 10 tasks left 10 faults",
+    ] {
+        assert!(hunt.contains(part), "{part} is missing: {hunt}");
+    }
+    // It waits for the owner: the Lead is not even asked about it.
+    assert!(!world.prompt("groom.1").contains("Find and fix"));
+}
+
+/// A delivered task that leaves 2 MB of build results, a small report and a key file behind.
+const LEAVES_A_BUILD: &str = "touch ok; printf 'build/\\nkeys\\n' > .gitignore; mkdir -p build/cache build/out
+    head -c 2000000 /dev/urandom > build/cache/big; head -c 300000 /dev/urandom > build/out/report; echo secret > keys";
+
+#[test]
+fn the_operator_removes_what_a_delivered_task_left_behind() {
+    let world = World::new();
+    world.setting("tidy_above_mb: 100", "tidy_above_mb: 1");
+    world.fake("work.1.sh", LEAVES_A_BUILD);
+    world.fake(
+        "tidy.1.json",
+        r#"{"sentence":"The build cache goes, as the next build brings it back.","remove":[
+        {"path":"build/cache","reason":"A cache."},
+        {"path":"README.md","reason":"Not needed."},
+        {"path":"../../../../toy","reason":"Old."}]}"#,
+    );
+    world.fake("work.2.sh", "echo 2 > two");
+    world.ok(&["add", "Build"]);
+    world.ok(&["add", "Again"]);
+    world.ok(&["run"]);
+    let asked = world.prompt("tidy.1");
+    for part in [
+        "Task #1 is delivered",
+        "- build/ (2.",
+        "  - build/cache (1.9 MB)",
+        "- keys (",
+        " free of ",
+        "- #2 Again",
+    ] {
+        assert!(asked.contains(part), "{part} is missing: {asked}");
+    }
+    assert!(
+        !asked.contains("build/out") && !asked.contains("README"),
+        "{asked}"
+    );
+    // Only what was shown can go, and nothing that Git keeps.
+    let left = |name: &str| world.path("mk4/projects/toy/work").join(name).exists();
+    assert!(!left("build/cache"));
+    assert!(left("build/out/report") && left("keys") && left("README.md"));
+    assert!(world.path("toy/README.md").exists());
+    let shown = world.ok(&["show", "1"]);
+    assert!(
+        shown.contains("done") && shown.contains("brings it back. Freed 1.9 MB."),
+        "{shown}"
+    );
+    // What is left is not worth a question, and no branch of a delivered task stays.
+    assert_eq!(world.prompt("tidy.2"), "");
+    assert!(world.ok(&["show", "2"]).contains("Nothing to tidy up: "));
+    let branches = world.git("mk4/projects/toy/work", &["branch", "--list", "mk4/*"]);
+    assert_eq!(branches, "", "{branches}");
+}
+
+#[test]
+fn a_task_is_delivered_even_when_the_operator_cannot_tidy_up() {
+    let world = World::new();
+    world.setting("tidy_above_mb: 100", "tidy_above_mb: 1");
+    world.fake("work.1.sh", LEAVES_A_BUILD);
+    world.fake("tidy.1.sh", "exit 1");
+    world.ok(&["add", "Build"]);
+    world.ok(&["run"]);
+    let shown = world.ok(&["show", "1"]);
+    let failed = |line: &str| line.contains(" tidy ") && line.contains(" error ");
+    assert!(
+        shown.contains("done") && shown.lines().any(failed),
+        "{shown}"
+    );
+    assert!(world.path("mk4/projects/toy/work/build/cache/big").exists());
+    assert!(world.published("ok").is_some());
+}
+
+#[test]
 fn a_question_for_the_owner_blocks_one_task_and_the_queue_goes_on() {
     let world = World::reviewed();
     world.fake(
@@ -510,29 +621,25 @@ fn the_owners_words_reach_a_working_developer() {
 }
 
 #[test]
-fn temporary_files_have_room_for_a_socket_and_go_away() {
+fn a_step_has_a_short_temporary_folder_of_its_own_that_goes_away() {
     let world = World::with_checks("test -f ok", "python3 -I socket.py");
-    let place = world.path("fake/place");
+    let name = world.dir.path().file_name().unwrap().to_str().unwrap();
+    let left = format!("/tmp/left-by-{name}");
     world.fake(
         "work.1.sh",
         &format!(
-            r#"touch ok; cat > socket.py <<'EOF'
+            r#"touch ok {left}; test "$TMPDIR" = /tmp; cat > socket.py <<'EOF'
 import os, socket
-path = os.environ["TMPDIR"] + "/" + "x" * 60
-socket.socket(socket.AF_UNIX).bind(path)
-open("{}", "w").write(path)
-EOF"#,
-            place.display()
+socket.socket(socket.AF_UNIX).bind(os.environ["TMPDIR"] + "/" + "x" * 90)
+assert not os.path.exists("{left}"), "left by an earlier step"
+EOF"#
         ),
     );
     world.ok(&["add", "Listen"]);
     world.ok(&["run"]);
     let shown = world.ok(&["show", "1"]);
     assert!(shown.contains("done"), "{shown}");
-    let path = std::fs::read_to_string(place).unwrap();
-    assert!(path.starts_with("/tmp/mk4-"), "{path}");
-    let folder = std::path::Path::new(&path).parent().unwrap();
-    assert!(!folder.exists(), "{path}");
+    assert!(!std::path::Path::new(&left).exists(), "{left}");
 }
 
 #[test]
@@ -561,39 +668,57 @@ fn pause_and_stop_keep_the_work_and_run_goes_on() {
 }
 
 #[test]
-fn incoming_never_runs_by_itself_and_follow_ups_of_follow_ups_wait_for_the_owner() {
+fn the_lead_takes_up_only_faults_of_the_owners_tasks_by_itself() {
     let world = World::new();
-    let follow_up = |title: &str| {
+    let follow_up = |title: &str, why: &str, caused: bool| {
         format!(
-            r#"{{"follow_ups":[{{"title":"{title}","why":"People lose track.","who":"Everyone.","if_skipped":"They search.","advice":"Do it.","technical":"src","complexity":"S"}},
-            {{"title":"No reason","why":" ","who":"","if_skipped":"","advice":"","technical":"","complexity":"S"}}]}}"#
+            r#"{{"title":"{title}","why":"{why}","who":"Everyone.","if_skipped":"They search.","advice":"Do it.","technical":"src","complexity":"S","caused_by_task":{caused}}}"#
         )
     };
-    world.fake("report.1.json", &follow_up("First"));
-    world.fake("report.2.json", &follow_up("Second"));
+    let report = |items: &[String]| format!(r#"{{"follow_ups":[{}]}}"#, items.join(","));
+    world.fake(
+        "report.1.json",
+        &report(&[
+            follow_up("First", "People lose track.", true),
+            follow_up("No reason", " ", true),
+            follow_up("Older trouble", "It was always slow.", false),
+        ]),
+    );
+    world.fake(
+        "report.2.json",
+        &report(&[follow_up("Second", "It broke again.", true)]),
+    );
     world.fake("work.1.sh", "touch ok");
     world.fake("work.2.sh", "echo 2 > two");
     world.fake(
         "groom.1.json",
-        r#"{"items":[{"id":2,"action":"promote","reason":"Worth it."}]}"#,
-    );
-    world.fake(
-        "groom.2.json",
-        r#"{"items":[{"id":3,"action":"promote","reason":"More work."}]}"#,
+        r#"{"items":[{"id":2,"action":"promote","reason":"Worth it."},{"id":3,"action":"promote","reason":"Why not."}]}"#,
     );
     world.ok(&["add", "Start"]);
     world.ok(&["run"]);
-    assert!(world.prompt("groom.1").contains("People lose track."));
-    assert!(world.ok(&["show", "2"]).contains("done"));
+    let asked = world.prompt("groom.1");
+    assert!(asked.contains("People lose track."), "{asked}");
+    assert!(!asked.contains("Older trouble"), "{asked}");
+    let first = world.ok(&["show", "2"]);
     assert!(
-        world.ok(&["show", "3"]).contains("incoming"),
+        first.contains("done") && first.contains("A fault in the result of #1."),
+        "{first}"
+    );
+    let older = world.ok(&["show", "3"]);
+    assert!(
+        older.contains("incoming") && older.contains("Found during #1."),
+        "an older problem waits for the owner: {older}"
+    );
+    assert!(
+        world.ok(&["show", "4"]).contains("incoming"),
         "the Lead must not feed itself"
     );
+    assert_eq!(world.prompt("groom.2"), "", "nothing it may take up");
     assert!(
-        world.refused(&["show", "4"]).contains("no task #4"),
+        world.refused(&["show", "5"]).contains("no task #5"),
         "a follow-up without a reason"
     );
-    world.ok(&["cancel", "3", "Not needed"]);
+    world.ok(&["cancel", "4", "Not needed"]);
     world.fake("work.3.sh", "echo 3 > three");
     world.ok(&["add", "Another"]);
     world.ok(&["run"]);

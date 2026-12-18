@@ -4,7 +4,7 @@ use std::os::unix::fs::PermissionsExt;
 use support::{Terminal, World};
 
 const FOLLOW_UP: &str = r#"{"follow_ups":[{"title":"Remember the name","why":"People type it every day.",
-    "who":"Everyone.","if_skipped":"It feels unfinished.","advice":"Do it.","technical":"src","complexity":"S"}]}"#;
+    "who":"Everyone.","if_skipped":"It feels unfinished.","advice":"Do it.","technical":"src","complexity":"S","caused_by_task":true}]}"#;
 
 /// An editor that replaces the first line that starts with `<!--` after `heading`.
 fn editor(world: &World, script: &str) {
@@ -53,6 +53,7 @@ fn add_run_watch_and_judge_a_task_by_keyboard() {
     screen.until("♥");
     screen.keys("0g");
     let projects = screen.until("Results by workflow");
+    assert!(projects.contains("Too early to say: 1 of 10"), "{projects}");
     assert!(
         projects.contains("Without repairs       100%"),
         "{projects}"
@@ -181,7 +182,7 @@ fn approve_a_protected_change_and_move_the_project() {
     )
     .unwrap();
     world.fake("work.1.sh", "echo new > golden; touch ok");
-    let mut screen = Terminal::open(&world, 120, 40);
+    let mut screen = Terminal::open(&world, 120, 50);
     screen.click("6 Prompts");
     screen.click("tasks/simplify.md");
     screen.until("without a user noticing");

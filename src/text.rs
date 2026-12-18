@@ -40,6 +40,22 @@ pub fn amount(count: i64) -> String {
     }
 }
 
+/// Space on a disk, as people say it.
+pub fn bytes(count: u64) -> String {
+    const UNITS: [&str; 4] = ["KB", "MB", "GB", "TB"];
+    let mut value = count as f64 / 1024.0;
+    let mut unit = 0;
+    while value >= 1000.0 && unit < UNITS.len() - 1 {
+        value /= 1024.0;
+        unit += 1;
+    }
+    if value < 10.0 && unit > 0 {
+        format!("{value:.1} {}", UNITS[unit])
+    } else {
+        format!("{value:.0} {}", UNITS[unit])
+    }
+}
+
 pub fn duration(seconds: i64) -> String {
     match seconds.max(0) {
         s @ 0..60 => format!("{s}s"),
@@ -154,7 +170,15 @@ pub fn from_document(text: &str, task: &mut Task) -> Result<()> {
 
 /// What a task asks for, as Markdown without empty sections.
 pub fn brief(task: &Task) -> String {
+    let kind = match (task.source_task, task.fault) {
+        (Some(from), true) => format!("A fault in the result of #{from}."),
+        (Some(from), false) => {
+            format!("Found during #{from}. It was there before, or it is an improvement.")
+        }
+        (None, _) => String::new(),
+    };
     let parts = [
+        ("Kind", &kind),
         ("Goal", &task.goal),
         ("Why", &task.why),
         ("Who runs into it", &task.who),

@@ -169,6 +169,7 @@ fn all_names() -> Vec<&'static str> {
         "demo_dir",
         "design",
         "diffstat",
+        "disk",
         "discussed",
         "discussion",
         "earlier",
@@ -176,6 +177,7 @@ fn all_names() -> Vec<&'static str> {
         "guidance",
         "history",
         "incoming",
+        "leftovers",
         "memory",
         "message",
         "minutes",
@@ -201,6 +203,7 @@ fn all_names() -> Vec<&'static str> {
         "task",
         "task_id",
         "title",
+        "waiting",
     ]
 }
 

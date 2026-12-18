@@ -140,6 +140,42 @@ impl Repo {
         Ok(())
     }
 
+    /// Removes the branches of a task whose work is in the base branch, earlier attempts
+    /// included. Work that was never delivered keeps its branch.
+    pub fn finish(&self, task: i64) -> Result<()> {
+        let branch = Self::branch(task);
+        let base = self.base_ref();
+        if self
+            .git(&["merge-base", "--is-ancestor", &branch, &base])
+            .is_err()
+        {
+            return Ok(());
+        }
+        self.git(&["checkout", "--quiet", "--force", "--detach", &base])?;
+        let attempts = format!("refs/heads/{branch}-attempt-*");
+        let listed = self.git(&[
+            "for-each-ref",
+            "--format=%(refname:short)",
+            &format!("refs/heads/{branch}"),
+            &attempts,
+        ])?;
+        for name in listed.lines() {
+            self.git(&["branch", "--quiet", "-D", name])?;
+        }
+        Ok(())
+    }
+
+    /// What lies in the clone without being part of the project: everything Git ignores or does
+    /// not know, with a folder named once.
+    pub fn untracked(&self) -> Result<Vec<String>> {
+        let listed = self.git(&["ls-files", "--others", "--directory", "-z"])?;
+        Ok(listed
+            .split('\0')
+            .filter(|path| !path.is_empty())
+            .map(str::to_owned)
+            .collect())
+    }
+
     /// Forgets the branch, so the next attempt starts from the base. The work stays reachable.
     pub fn restart(&self, task: i64, run: i64) -> Result<()> {
         let branch = Self::branch(task);

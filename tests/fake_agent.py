@@ -21,7 +21,8 @@ lead = "memory_add" in fields
 if lead:
     kind = re.findall(r"^Return `(\w+)` with ", prompt, re.M)[-1]
 else:
-    kind = "work" if "result" in fields else "operator" if "action" in fields else "review"
+    kind = ("work" if "result" in fields else "operator" if "action" in fields
+            else "tidy" if "remove" in fields else "review")
 n = 1
 while True:
     try:
@@ -55,6 +56,7 @@ while os.path.exists(f"{fake}/{kind}.{n}.command.{m}"):
 answer = {
     "work": {"result": "done", "sentence": f"Work {n} is done.", "demo": f"Demo {n}.", "blocked_on": None, "answers": []},
     "operator": {"action": "wait", "sentence": "It has a reason to wait."},
+    "tidy": {"sentence": "Everything stays.", "remove": []},
     "review": {"blockers": [], "follow_ups": []},
     "design": {"design": "Keep it small.", "sentence": "A small change.", "complexity": None, "owner_question": None},
     "decision": {"sentence": "The Lead has decided.", "findings": [], "missing": []},

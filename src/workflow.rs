@@ -39,6 +39,7 @@ pub enum Agent {
     Lead,
     Developer,
     Reviewer,
+    Operator,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
@@ -51,6 +52,8 @@ pub enum Output {
     Final,
     /// What the Lead tells the owner and keeps in mind once a task is delivered.
     Report,
+    /// What the operator removes of the leftovers once a task is delivered.
+    Tidy,
 }
 
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
@@ -91,6 +94,7 @@ impl Step {
                     Output::Design | Output::Decision | Output::Final | Output::Report => {
                         Agent::Lead
                     }
+                    Output::Tidy => Agent::Operator,
                 };
                 if role != agent {
                     bail!("Step {}: this output cannot come from this agent.", self.id);

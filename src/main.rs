@@ -4,6 +4,7 @@ mod db;
 mod engine;
 mod files;
 mod git;
+mod health;
 mod lead;
 mod operator;
 mod process;

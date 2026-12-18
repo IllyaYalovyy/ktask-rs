@@ -27,6 +27,7 @@ pub struct Task {
     pub source: String,
     pub generation: i64,
     pub source_task: Option<i64>,
+    pub fault: bool,
     pub why: String,
     pub who: String,
     pub if_skipped: String,
@@ -65,6 +66,7 @@ impl Task {
             source: row.get("source")?,
             generation: row.get("generation")?,
             source_task: row.get("source_task")?,
+            fault: row.get("fault")?,
             why: row.get("why")?,
             who: row.get("who")?,
             if_skipped: row.get("if_skipped")?,
@@ -155,6 +157,31 @@ pub struct NewStep<'a> {
     pub tree: Option<&'a str>,
 }
 
+/// Databases made before a column existed get it here. A new database gets it from the schema.
+fn add_new_columns(conn: &Connection) -> Result<()> {
+    const COLUMNS: [(&str, &str, &str); 1] = [("tasks", "fault", "INTEGER NOT NULL DEFAULT 0")];
+    for (table, column, kind) in COLUMNS {
+        let known = |name: &str| {
+            conn.query_row(
+                "SELECT count(*) FROM pragma_table_info(?1) WHERE ?2 IN ('', name)",
+                [table, name],
+                |r| r.get::<_, i64>(0),
+            )
+        };
+        if known("")? > 0 && known(column)? == 0 {
+            // Two processes can open an old database at once: the second one finds it done.
+            let added = conn.execute(
+                &format!("ALTER TABLE {table} ADD COLUMN {column} {kind}"),
+                [],
+            );
+            if known(column)? == 0 {
+                added?;
+            }
+        }
+    }
+    Ok(())
+}
+
 const TASKS: &str = "SELECT t.*, (SELECT group_concat(needs) FROM needs WHERE task = t.id) AS needs
                      FROM tasks t";
 
@@ -205,6 +232,7 @@ impl Db {
         conn.pragma_update(None, "synchronous", "NORMAL")?;
         conn.pragma_update(None, "foreign_keys", true)?;
         allow_new_roles(&conn)?;
+        add_new_columns(&conn)?;
         conn.execute_batch(include_str!("schema.sql"))?;
         Ok(Self { conn })
     }
@@ -231,6 +259,15 @@ impl Db {
         Ok(rows.collect::<rusqlite::Result<_>>()?)
     }
 
+    /// How many tasks were really delivered: marked as done by hand does not count.
+    pub fn deliveries(&self) -> Result<i64> {
+        Ok(self.conn.query_row(
+            "SELECT count(*) FROM tasks WHERE state='done' AND NOT manual",
+            [],
+            |r| r.get(0),
+        )?)
+    }
+
     pub fn queue(&self) -> Result<Vec<Task>> {
         self.tasks("WHERE state IN ('ready','active','blocked','failed') ORDER BY position, id")
     }
@@ -247,10 +284,10 @@ impl Db {
         self.conn.execute(
             "INSERT INTO tasks (title, goal, in_scope, out_scope, details, criteria, complexity,
                workflow, state, position, source, generation, source_task, why, who, if_skipped,
-               advice, created)
+               advice, created, fault)
              VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,
                (SELECT coalesce(max(position), 0) + 1 FROM tasks),
-               ?10,?11,?12,?13,?14,?15,?16,?17)",
+               ?10,?11,?12,?13,?14,?15,?16,?17,?18)",
             params![
                 task.title,
                 task.goal,
@@ -268,7 +305,8 @@ impl Db {
                 task.who,
                 task.if_skipped,
                 task.advice,
-                now()
+                now(),
+                task.fault
             ],
         )?;
         let id = self.conn.last_insert_rowid();
@@ -654,6 +692,23 @@ impl Db {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_database_from_before_a_column_gets_it_and_a_new_one_is_left_alone() {
+        let conn = Connection::open_in_memory().unwrap();
+        add_new_columns(&conn).unwrap();
+        conn.execute_batch(
+            "CREATE TABLE tasks (id INTEGER PRIMARY KEY); INSERT INTO tasks VALUES (4);",
+        )
+        .unwrap();
+        for _ in 0..2 {
+            add_new_columns(&conn).unwrap();
+        }
+        let fault: bool = conn
+            .query_row("SELECT fault FROM tasks WHERE id=4", [], |r| r.get(0))
+            .unwrap();
+        assert!(!fault);
+    }
 
     #[test]
     fn a_database_from_before_the_operator_keeps_its_rows_and_accepts_it() {

@@ -1,0 +1,32 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "sentence",
+  "remove"
+ ],
+ "properties": {
+  "sentence": {
+   "type": "string"
+  },
+  "remove": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "path",
+     "reason"
+    ],
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "reason": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

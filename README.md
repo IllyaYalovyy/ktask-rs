@@ -13,8 +13,9 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
 ## How it works
 
 - **Queue and Incoming.** The queue holds approved work only. Follow-ups that the Lead suggests
-  wait in Incoming until you or the Lead approve them. The Lead may approve a follow-up of your
-  own work, but not a follow-up of a follow-up, so the factory cannot keep itself busy.
+  wait in Incoming until you approve them. The Lead takes one up by itself only if it repairs a
+  fault that one of your tasks left in its own result. Older problems, improvements and
+  follow-ups of follow-ups wait for you, so the factory cannot keep itself busy.
 - **Workflow.** Each task goes through the steps of a YAML file. `end-to-end`, the default: one
   developer takes the goal and builds the result, and the full check must pass. Then a fresh
   reviewer looks at everything once. The Lead labels each finding as blocker, follow-up, dismissed
@@ -27,10 +28,19 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   what you wanted and say why, the Lead keeps it as an example for later tasks.
 - **The Lead** works for the whole project. Its memory is a file you can edit, and its session
   goes on from task to task. It answers you, and the developer, in Discussion.
-- **The operator** is a small model with one job. When a command has done almost nothing for
-  `stuck_after_minutes`, it decides whether the command is stuck. If so, only that command is
-  stopped and the agent reads why. When it happens again in the same task, the Lead says how to
-  go on. Work that uses the processor is never looked at.
+- **The operator** is a small model for what needs a look but no engineer. It has two jobs.
+  When a command has done almost nothing for `stuck_after_minutes`, it decides whether the
+  command is stuck. If so, only that command is stopped and the agent reads why; when it happens
+  again in the same task, the Lead says how to go on. And after each delivered task it looks at
+  what lies beside the project's files, once that takes more than `tidy_above_mb`: it removes
+  what nobody will use again, and build results when no task waits or the disk is nearly full.
+  It can remove only what Git does not keep. Work never waits for the operator.
+- **Nothing is left behind.** Each step has a `/tmp` of its own, which is removed after the step.
+  The branches of a delivered task are removed too: its work is one commit on the base branch.
+- **Health.** The list of projects and `mk4 stats` say in one sentence whether it is time for a
+  bug hunt or a refactoring. It compares the last ten delivered tasks with the ten before: the
+  faults found in their results, and how often work went back to the developer. When it is time,
+  the matching prepared task appears in Incoming, and you decide.
 - **Prompts.** Every instruction to a model is a file: screen 6, or `mk4 files`. Each step keeps
   the exact prompt it was given. The agent CLIs add system prompts of their own, and they read
   the project's AGENTS.md or CLAUDE.md.

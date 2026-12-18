@@ -343,6 +343,7 @@ pub fn main() -> Result<()> {
             }
         },
         Cmd::Stats { by } => {
+            println!("{}\n", crate::health::of(&db)?.sentence);
             for group in stats::groups(&db, &by)? {
                 println!("{}", group.name);
                 for (name, value) in group.metrics() {

@@ -1,7 +1,7 @@
 # Like end-to-end, but the Lead designs big tasks before the developer starts.
 #
 # Each step has one of:
-#   agent: lead | developer | reviewer   with  prompt: and output:
+#   agent: lead | developer | reviewer | operator   with  prompt: and output:
 #   check: focused | full                a command from the project's settings
 #   git: integrate | deliver
 # again: the prompt for when the step comes round again in the same attempt.
@@ -54,6 +54,11 @@ steps:
     agent: lead
     prompt: lead-report
     output: report
+  # The task is delivered. The operator removes what it left behind and nobody needs.
+  - id: tidy
+    agent: operator
+    prompt: operator-tidy
+    output: tidy
     pass: done
   - id: repair
     agent: developer

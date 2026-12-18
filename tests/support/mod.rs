@@ -34,8 +34,9 @@ impl World {
     }
 
     pub fn with_checks(focused: &str, full: &str) -> Self {
+        // Not under /tmp: a step has a /tmp of its own and would not see the fake agents.
         let world = Self {
-            dir: tempfile::tempdir().unwrap(),
+            dir: tempfile::tempdir_in(env!("CARGO_TARGET_TMPDIR")).unwrap(),
         };
         for folder in ["bin", "fake", "home"] {
             fs::create_dir(world.path(folder)).unwrap();
@@ -73,6 +74,9 @@ impl World {
             "--full",
             full,
         ]);
+        // The fake agents keep what they were asked beside the project.
+        let own = format!("writable:\n  - {}", world.dir.path().display());
+        world.setting("writable:", &own);
         world
     }
 

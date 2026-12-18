@@ -32,6 +32,7 @@ pub struct FollowUp {
     pub advice: String,
     pub technical: String,
     pub complexity: String,
+    pub caused_by_task: bool,
 }
 
 #[derive(Deserialize)]
@@ -94,8 +95,9 @@ struct WithMemory<T> {
     memory: Memory,
 }
 
-/// The oldest generation of follow-ups that the Lead may put into the queue by itself. A
-/// follow-up of a follow-up waits for the owner, so the factory cannot feed itself.
+/// The oldest generation of follow-ups that the Lead may put into the queue by itself, and only
+/// those for a fault that the task left in its own result. Older problems, improvements and
+/// follow-ups of follow-ups wait for the owner, so the factory cannot feed itself.
 const LEAD_MAY_PROMOTE: i64 = 1;
 const FOLLOW_UPS_PER_TASK: i64 = 2;
 
@@ -308,6 +310,7 @@ impl Crew {
             source: "lead".into(),
             generation: task.generation + 1,
             source_task: Some(task.id),
+            fault: item.caused_by_task,
             ..Task::default()
         })?;
         self.db
@@ -412,7 +415,7 @@ impl Crew {
             .db
             .incoming()?
             .into_iter()
-            .filter(|t| t.source == "owner" || t.generation <= LEAD_MAY_PROMOTE)
+            .filter(|t| t.source == "owner" || (t.fault && t.generation <= LEAD_MAY_PROMOTE))
             .collect();
         let newest = items.iter().map(|t| t.id).max().unwrap_or(0).to_string();
         if items.is_empty() || self.db.meta("groomed")? == newest {

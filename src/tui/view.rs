@@ -783,10 +783,11 @@ fn draw_projects(app: &mut App, frame: &mut Frame, area: Rect) {
     let mut text = String::new();
     if let Some(card) = app.card() {
         text = format!(
-            "# {}\n{}\n{}\n\n**Results by {}**\n",
+            "# {}\n{}\n{}\n\n**Health**\n{}\n\n**Results by {}**\n",
             card.project.name,
             card.project.settings.root.display(),
             card.situation,
+            card.health,
             stats::GROUPS[app.compare]
         );
         if card.groups.is_empty() {

@@ -1,16 +1,99 @@
-//! The operator: a small, quick model that decides whether a command that has gone quiet is
-//! stuck. It has no other job. It is a help, never a condition: without it work goes on.
+//! The operator: a small, quick model for what needs a look but no engineer. It decides whether
+//! a command that has gone quiet is stuck, and what is left over once a task is delivered. It
+//! is a help, never a condition: without it work goes on.
 use crate::{
-    db::Task,
+    db::{NewStep, Task},
+    git::Repo,
     process::{Command, Running},
     prompt::{Vars, render},
-    text::{duration, or_none, tail},
+    text::{self, duration, or_none, tail},
     turn::{Ask, Crew, End, Record},
     watch::{Process, Watch, uptime},
+    workflow::Step,
 };
 use anyhow::Result;
-use serde::Deserialize;
-use std::collections::BTreeMap;
+use serde::{Deserialize, Serialize};
+use std::{cmp::Reverse, collections::BTreeMap, os::unix::fs::MetadataExt, path::Path};
+
+/// An entry of a large folder is shown from this size on, so that a part of the folder can go.
+const SHOWN_INSIDE: u64 = 1 << 20;
+
+#[derive(Deserialize, Serialize)]
+struct Tidy {
+    sentence: String,
+    remove: Vec<Removal>,
+}
+
+#[derive(Deserialize, Serialize)]
+struct Removal {
+    path: String,
+    reason: String,
+}
+
+/// Something in the clone that is not part of the project, with its largest entries.
+struct Leftover {
+    path: String,
+    bytes: u64,
+    inside: Vec<(String, u64)>,
+}
+
+/// The space a file or folder takes on the disk. Links are not followed.
+fn size(path: &Path) -> u64 {
+    let Ok(found) = path.symlink_metadata() else {
+        return 0;
+    };
+    let mut bytes = found.blocks() * 512;
+    if found.is_dir() {
+        let entries = std::fs::read_dir(path).into_iter().flatten().flatten();
+        bytes += entries.map(|entry| size(&entry.path())).sum::<u64>();
+    }
+    bytes
+}
+
+impl Leftover {
+    /// `large`: from this size on a folder shows what is in it.
+    fn measure(work: &Path, path: &str, large: u64) -> Self {
+        let full = work.join(path);
+        let mut inside = Vec::new();
+        if full.symlink_metadata().is_ok_and(|found| found.is_dir()) {
+            for entry in std::fs::read_dir(&full).into_iter().flatten().flatten() {
+                let name = entry.file_name();
+                let name = format!("{}/{}", path.trim_end_matches('/'), name.to_string_lossy());
+                inside.push((name, size(&entry.path())));
+            }
+        }
+        let bytes = size(&full);
+        inside.sort_by_key(|(_, bytes)| Reverse(*bytes));
+        inside.retain(|(_, part)| bytes >= large && *part >= SHOWN_INSIDE);
+        inside.truncate(8);
+        Self {
+            path: path.to_owned(),
+            bytes,
+            inside,
+        }
+    }
+
+    fn describe(&self) -> String {
+        let mut lines = vec![format!("- {} ({})", self.path, text::bytes(self.bytes))];
+        for (path, bytes) in &self.inside {
+            lines.push(format!("  - {path} ({})", text::bytes(*bytes)));
+        }
+        lines.join("\n")
+    }
+}
+
+/// How full the disk under `path` is.
+fn disk(path: &Path) -> Result<String> {
+    let found = nix::sys::statvfs::statvfs(path)?;
+    let unit = found.fragment_size();
+    let (free, all) = (found.blocks_available() * unit, found.blocks() * unit);
+    let percent = free * 100 / all.max(1);
+    Ok(format!(
+        "{} free of {} ({percent}%)",
+        text::bytes(free),
+        text::bytes(all)
+    ))
+}
 
 #[derive(Debug, Deserialize)]
 struct Verdict {
@@ -44,6 +127,123 @@ fn age(processes: &[Process]) -> String {
 }
 
 impl Crew {
+    /// Lets the operator remove what a delivered task left beside the project's files. Only
+    /// what was shown to it can go, and nothing that Git keeps. Returns false if the owner
+    /// interrupted.
+    pub fn tidy(
+        &self,
+        task: &Task,
+        step: &Step,
+        prompt: &str,
+        repo: &Repo,
+        version: &str,
+    ) -> Result<bool> {
+        let work = self.project.work();
+        let worth_a_look = self.config.tidy_above_mb << 20;
+        let mut found: Vec<Leftover> = repo
+            .untracked()?
+            .iter()
+            .map(|path| Leftover::measure(&work, path, worth_a_look))
+            .collect();
+        found.sort_by_key(|item| Reverse(item.bytes));
+        found.truncate(30);
+        let all: u64 = found.iter().map(|item| item.bytes).sum();
+        if all < worth_a_look {
+            let id = self.db.start_step(&NewStep {
+                task: Some(task),
+                step: &step.id,
+                kind: "operator",
+                workflow_hash: Some(version),
+                ..NewStep::default()
+            })?;
+            let sentence = format!(
+                "Nothing to tidy up: {} lie beside the project's files.",
+                text::bytes(all)
+            );
+            self.db.end_step(id, "passed", &sentence, None)?;
+            return Ok(true);
+        }
+        let listed: Vec<String> = found.iter().map(Leftover::describe).collect();
+        let waiting: Vec<String> = self
+            .db
+            .queue()?
+            .iter()
+            .filter(|other| other.id != task.id)
+            .map(|other| format!("- #{} {}", other.id, other.title))
+            .collect();
+        let mut vars = self.vars(Some(task))?;
+        vars.insert("leftovers", listed.join("\n"));
+        vars.insert("disk", disk(&work)?);
+        vars.insert("waiting", or_none(waiting.join("\n")));
+        let end = self.turn::<Tidy>(Ask {
+            task: Some(task),
+            step: &step.id,
+            kind: "operator",
+            model: &self.config.models["operator"],
+            session: None,
+            prompt: render(&self.project, prompt, &vars)?,
+            schema: "tidy",
+            part: None,
+            workflow_hash: Some(version),
+            vars,
+        });
+        let (id, answer) = match end {
+            Ok(End::Answer { step, answer }) => (step, answer),
+            Ok(End::Interrupted) => return Ok(false),
+            Ok(End::Blocked(_)) => return Ok(true),
+            Err(error) => {
+                let text = format!(
+                    "The operator could not tidy up after #{}: {error:#}",
+                    task.id
+                );
+                self.db.event(Some(task.id), &text)?;
+                return Ok(true);
+            }
+        };
+        let mut record = self.record(id, Some(task.id), &step.id)?;
+        let mut freed = 0;
+        for item in &answer.remove {
+            let shown = found
+                .iter()
+                .flat_map(|left| {
+                    [(&left.path, left.bytes)]
+                        .into_iter()
+                        .chain(left.inside.iter().map(|(p, b)| (p, *b)))
+                })
+                .find(|(path, _)| path.trim_end_matches('/') == item.path.trim_end_matches('/'));
+            let Some((path, bytes)) = shown else {
+                record.log(&format!(
+                    "── Not removed, it was not on the list: {}",
+                    item.path
+                ))?;
+                continue;
+            };
+            let full = work.join(path);
+            let removed = match full.symlink_metadata() {
+                Ok(found) if found.is_dir() => std::fs::remove_dir_all(&full),
+                Ok(_) => std::fs::remove_file(&full),
+                // It went with the folder it was in.
+                Err(_) => continue,
+            };
+            match removed {
+                Ok(()) => {
+                    freed += bytes;
+                    let size = text::bytes(bytes);
+                    record.log(&format!("── Removed {path} ({size}): {}", item.reason))?;
+                }
+                Err(error) => record.log(&format!("── {path} could not be removed: {error}"))?,
+            }
+        }
+        if freed > 0 {
+            let sentence = format!("{} Freed {}.", answer.sentence.trim(), text::bytes(freed));
+            self.db
+                .conn
+                .execute("UPDATE steps SET sentence=?2 WHERE id=?1", (id, &sentence))?;
+            self.db.event(Some(task.id), &sentence)?;
+        }
+        Ok(true)
+    }
+
     pub fn watch(&self) -> Watch {
         Watch::new(self.config.stuck_after_minutes * 60.0)
     }

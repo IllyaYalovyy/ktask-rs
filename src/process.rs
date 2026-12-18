@@ -79,8 +79,8 @@ fn writable(config: &Config) -> Result<Vec<PathBuf>> {
         .collect())
 }
 
-/// A folder for temporary files that goes away with the process. Its name is short, because the
-/// full name of a socket has room for only about a hundred characters.
+/// The folder that a step sees as /tmp. It goes away with the step, so nothing an agent or a
+/// check leaves there stays on the computer or reaches the next step.
 fn scratch() -> Result<PathBuf> {
     let number = NEXT.fetch_add(1, Ordering::Relaxed);
     let path = PathBuf::from(format!("{SCRATCH}{}-{number}", std::process::id()));
@@ -115,9 +115,10 @@ pub fn start(project: &Project, config: &Config, spec: Spec, limit: Duration) ->
     let mut command = std::process::Command::new("bwrap");
     command.args(["--ro-bind", "/", "/", "--dev-bind", "/dev", "/dev"]);
     command.args(["--unshare-pid", "--proc", "/proc", "--die-with-parent"]);
-    let mut open = vec![PathBuf::from("/tmp"), PathBuf::from("/run/user")];
+    // First, so that what is allowed below stays visible even if it lies under /tmp.
+    command.arg("--bind").arg(&scratch).arg("/tmp");
+    let mut open = vec![PathBuf::from("/run/user")];
     open.extend(writable(config)?);
-    open.push(scratch.clone());
     open.extend(spec.extra);
     if spec.write {
         open.push(work.clone());
@@ -126,12 +127,12 @@ pub fn start(project: &Project, config: &Config, spec: Spec, limit: Duration) ->
         command.arg("--bind-try").arg(path).arg(path);
     }
     if !spec.write {
-        // Also when a writable folder contains the clone, as /tmp can.
+        // Also when a writable folder contains the clone.
         command.arg("--ro-bind").arg(&work).arg(&work);
     }
     command.arg("--chdir").arg(&work);
     command.arg("--").arg(spec.program).args(&spec.args);
-    command.env("TMPDIR", &scratch);
+    command.env("TMPDIR", "/tmp");
     command.envs(&config.environment).envs(spec.env);
     let mut child = command
         .stdin(Stdio::piped())

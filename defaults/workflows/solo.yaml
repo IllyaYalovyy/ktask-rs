@@ -16,6 +16,10 @@ steps:
     git: deliver
     moved: integrate
     fail: fix
+  - id: tidy
+    agent: operator
+    prompt: operator-tidy
+    output: tidy
     pass: done
   - id: fix
     agent: developer

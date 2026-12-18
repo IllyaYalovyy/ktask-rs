@@ -26,6 +26,7 @@ pub struct Card {
     pub attention: usize,
     pub unread: i64,
     pub groups: Vec<Group>,
+    pub health: String,
     grouped_by: usize,
 }
 
@@ -92,6 +93,7 @@ impl App {
                     attention: 0,
                     unread: 0,
                     groups: Vec::new(),
+                    health: String::new(),
                     grouped_by: usize::MAX,
                 })
             })
@@ -166,6 +168,7 @@ impl App {
             card.load()?;
             if self.screen == Screen::Projects {
                 card.groups = stats::groups(&card.db, stats::GROUPS[compare])?;
+                card.health = crate::health::of(&card.db)?.sentence;
                 card.grouped_by = compare;
             } else {
                 card.grouped_by = usize::MAX;
