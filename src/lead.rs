@@ -358,9 +358,6 @@ impl Crew {
             else {
                 return Ok(());
             };
-            if !self.project.work().exists() {
-                crate::git::Repo::open(&self.project)?;
-            }
             let new = self
                 .db
                 .messages("NOT m.answered AND m.topic = ?1", first.topic)?;

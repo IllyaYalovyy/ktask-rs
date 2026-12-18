@@ -1,4 +1,4 @@
-//! Git in the project's own clone. A task is one branch, delivered as one commit.
+//! Git in the project's folder. A task is one branch, delivered as one commit.
 use crate::{
     files::{Delivery, Project},
     process::capture,
@@ -19,58 +19,34 @@ pub enum Delivered {
 }
 
 impl Repo {
-    /// The project's clone, made on first use from the owner's repository.
+    /// The project's folder. mk4 works there itself, one task at a time, on a branch per task.
     pub fn open(project: &Project) -> Result<Self> {
-        let work = project.work();
-        let root = &project.settings.root;
         let repo = Self {
-            work: work.clone(),
+            work: project.work(),
             base: project.settings.base.clone(),
             deliver: project.settings.deliver,
         };
-        // The runner and a reply of the Lead can both come first.
-        let lock = std::fs::File::create(project.dir.join("clone.lock"))?;
-        lock.lock()?;
-        let new = !work.join(".git").exists();
-        if new {
-            let (from, to) = (root.to_string_lossy(), work.to_string_lossy());
-            capture(
-                &project.dir,
-                "git",
-                &["clone", "--quiet", "--no-checkout", &from, &to],
-            )
-            .context("The project could not be cloned")?;
-            if let Ok(url) = capture(root, "git", &["remote", "get-url", "origin"]) {
-                repo.git(&["remote", "set-url", "origin", &url])?;
-            } else if repo.deliver == Delivery::Push {
-                bail!(
-                    "{} has no remote named origin, so nothing can be pushed. Use deliver: local.",
-                    root.display()
-                );
-            }
-            copy_identity(root, &work)?;
-            let bundle = project.dir.join(crate::transfer::BUNDLE);
-            if bundle.exists() {
-                let file = bundle.to_string_lossy();
-                repo.git(&[
-                    "fetch",
-                    "--quiet",
-                    &file,
-                    "refs/heads/mk4/*:refs/heads/mk4/*",
-                ])?;
-                std::fs::remove_file(&bundle)?;
-            }
+        let folder = repo.work.display();
+        repo.git(&["rev-parse", "--git-dir"])
+            .with_context(|| format!("{folder} is not a Git repository"))?;
+        if repo.deliver == Delivery::Push && repo.git(&["remote", "get-url", "origin"]).is_err() {
+            bail!(
+                "{folder} has no remote named origin, so nothing can be pushed. Use deliver: local."
+            );
+        }
+        // Unfinished work that came with an imported project.
+        let bundle = project.dir.join(crate::transfer::BUNDLE);
+        if bundle.exists() {
+            let file = bundle.to_string_lossy();
+            repo.git(&[
+                "fetch",
+                "--quiet",
+                &file,
+                "refs/heads/mk4/*:refs/heads/mk4/*",
+            ])?;
+            std::fs::remove_file(&bundle)?;
         }
         repo.fetch()?;
-        if new {
-            repo.git(&[
-                "checkout",
-                "--quiet",
-                "--force",
-                "--detach",
-                &repo.base_ref(),
-            ])?;
-        }
         Ok(repo)
     }
 
@@ -78,65 +54,84 @@ impl Repo {
         capture(&self.work, "git", args)
     }
 
-    /// Where accepted work is. With local delivery this is a branch of the clone.
+    /// Where accepted work is: on origin, or with local delivery on the folder's own branch.
     fn base_ref(&self) -> String {
         match self.deliver {
             Delivery::Push => format!("origin/{}", self.base),
-            Delivery::Local => format!("mk4/{}", self.base),
+            Delivery::Local => self.base.clone(),
         }
     }
 
     fn fetch(&self) -> Result<()> {
         if self.deliver == Delivery::Push {
             self.git(&["fetch", "--quiet", "origin"])?;
-        } else if self
-            .git(&["rev-parse", "--verify", "--quiet", &self.base_ref()])
-            .is_err()
-        {
-            // `base` can name a branch, a tag or a commit: the point a trial starts from.
-            let start = self
-                .git(&[
-                    "rev-parse",
-                    "--verify",
-                    "--quiet",
-                    &format!("origin/{}", self.base),
-                ])
-                .or_else(|_| self.git(&["rev-parse", "--verify", &self.base]))?;
-            self.git(&["branch", &self.base_ref(), &start])?;
         }
+        self.git(&["rev-parse", "--verify", "--quiet", &self.base_ref()])
+            .with_context(|| format!("There is no branch {}", self.base_ref()))?;
         Ok(())
+    }
+
+    fn exists(&self, branch: &str) -> bool {
+        self.git(&["rev-parse", "--verify", "--quiet", branch])
+            .is_ok()
+    }
+
+    fn on_branch(&self) -> Option<String> {
+        self.git(&["symbolic-ref", "--short", "HEAD"]).ok()
     }
 
     fn branch(task: i64) -> String {
         format!("mk4/task-{task}")
     }
 
-    /// Checks out the task's branch, new from the base or as it was left.
+    /// Checks out the task's branch, new from the base or as it was left. Changes that nobody
+    /// committed are never thrown away: those of another task go onto its branch, and anything
+    /// else is the owner's and stops the work.
     pub fn start(&self, task: i64) -> Result<()> {
         let branch = Self::branch(task);
-        if self
-            .git(&["symbolic-ref", "--short", "HEAD"])
-            .is_ok_and(|head| head == branch)
-        {
+        let now = self.on_branch().unwrap_or_default();
+        if now == branch {
             return Ok(());
         }
-        if self
-            .git(&["rev-parse", "--verify", "--quiet", &branch])
-            .is_ok()
-        {
-            self.git(&["checkout", "--quiet", "--force", &branch])?;
-        } else {
-            self.git(&[
-                "checkout",
-                "--quiet",
-                "--force",
-                "-B",
-                &branch,
-                &self.base_ref(),
-            ])?;
+        if let Some(other) = now.strip_prefix("mk4/task-").and_then(|n| n.parse().ok()) {
+            self.save(other)?;
         }
-        // Leftovers of another task; ignored files such as build output stay.
-        self.git(&["clean", "-qfd"])?;
+        let changed = self.git(&["status", "--porcelain"])?;
+        if !changed.is_empty() {
+            let files: Vec<&str> = changed
+                .lines()
+                .take(3)
+                .map(|line| line[2..].trim())
+                .collect();
+            bail!(
+                "{} has changes that are not committed, such as {}. mk4 works in this folder: commit them or move them away, then run again.",
+                self.work.display(),
+                files.join(", ")
+            );
+        }
+        if self.exists(&branch) {
+            self.git(&["checkout", "--quiet", &branch])?;
+        } else {
+            self.git(&["checkout", "--quiet", "-B", &branch, &self.base_ref()])?;
+        }
+        Ok(())
+    }
+
+    /// Leaves the folder on the base branch, with everything that is delivered.
+    fn rest(&self) -> Result<()> {
+        let delivered = self.base_ref();
+        let behind = || {
+            self.git(&["merge-base", "--is-ancestor", &self.base, &delivered])
+                .is_ok()
+        };
+        if self.deliver == Delivery::Local {
+            self.git(&["checkout", "--quiet", &self.base])?;
+        } else if !self.exists(&self.base) || behind() {
+            self.git(&["checkout", "--quiet", "-B", &self.base, &delivered])?;
+        } else {
+            // The folder's branch has commits that origin does not have. They stay as they are.
+            self.git(&["checkout", "--quiet", "--detach", &delivered])?;
+        }
         Ok(())
     }
 
@@ -151,7 +146,7 @@ impl Repo {
         {
             return Ok(());
         }
-        self.git(&["checkout", "--quiet", "--force", "--detach", &base])?;
+        self.rest()?;
         let attempts = format!("refs/heads/{branch}-attempt-*");
         let listed = self.git(&[
             "for-each-ref",
@@ -165,8 +160,8 @@ impl Repo {
         Ok(())
     }
 
-    /// What lies in the clone without being part of the project: everything Git ignores or does
-    /// not know, with a folder named once.
+    /// What lies in the folder without being part of the project: everything Git ignores or
+    /// does not know, with a folder named once.
     pub fn untracked(&self) -> Result<Vec<String>> {
         let listed = self.git(&["ls-files", "--others", "--directory", "-z"])?;
         Ok(listed
@@ -179,11 +174,11 @@ impl Repo {
     /// Forgets the branch, so the next attempt starts from the base. The work stays reachable.
     pub fn restart(&self, task: i64, run: i64) -> Result<()> {
         let branch = Self::branch(task);
-        if self
-            .git(&["rev-parse", "--verify", "--quiet", &branch])
-            .is_ok()
-        {
-            self.git(&["checkout", "--quiet", "--force", "--detach"])?;
+        if self.exists(&branch) {
+            if self.on_branch().as_deref() == Some(&branch) {
+                self.save(task)?;
+            }
+            self.git(&["checkout", "--quiet", "--detach"])?;
             self.git(&[
                 "branch",
                 "--force",
@@ -195,7 +190,7 @@ impl Repo {
         Ok(())
     }
 
-    /// Writes the tasks' branches and what was delivered locally into one file.
+    /// Writes the branches of unfinished tasks into one file.
     pub fn bundle(&self, file: &Path) -> Result<()> {
         if !self.git(&["branch", "--list", "mk4/*"])?.is_empty() {
             let file = file.to_string_lossy();
@@ -207,12 +202,7 @@ impl Repo {
     /// Records the current files on the task's branch.
     pub fn save(&self, task: i64) -> Result<()> {
         let branch = Self::branch(task);
-        if self
-            .git(&["symbolic-ref", "--short", "HEAD"])
-            .ok()
-            .as_deref()
-            != Some(&branch)
-        {
+        if self.on_branch().as_deref() != Some(&branch) {
             // The developer changed branches: what they have now is the work.
             self.git(&["checkout", "--quiet", "-B", &branch])?;
         }
@@ -348,24 +338,4 @@ impl Repo {
         }
         Ok(Delivered::Commit(commit))
     }
-}
-
-/// The owner's name and hook choices for this repository live in its local settings.
-fn copy_identity(root: &Path, work: &Path) -> Result<()> {
-    let listed = capture(
-        root,
-        "git",
-        &[
-            "config",
-            "--local",
-            "--get-regexp",
-            "^(user|hooks|commit|gpg)\\.",
-        ],
-    );
-    for line in listed.unwrap_or_default().lines() {
-        if let Some((key, value)) = line.split_once(' ') {
-            capture(work, "git", &["config", "--local", key, value])?;
-        }
-    }
-    Ok(())
 }

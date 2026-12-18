@@ -38,7 +38,7 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   again in the same task, the Lead says how to go on. And after each delivered task it looks at
   what lies beside the project's files, once that takes more than `tidy_above_mb`: it removes
   what nobody will use again, such as logs and dumps. Build results stay unless the disk is
-  nearly full. It can remove only what Git does not keep. Work never waits for the operator.
+  nearly full. It can remove only what the task itself left there and Git does not keep. Work never waits for the operator.
 - **Nothing is left behind.** Each step has a `/tmp` of its own, which is removed after the step.
   The branches of a delivered task are removed too: its work is one commit on the base branch.
 - **Health.** The list of projects and `mk4 stats` say in one sentence whether it is time for a
@@ -64,10 +64,16 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
 - **Moving.** `mk4 export FILE` writes a project with its unfinished work to one file, and
   `mk4 import FILE REPOSITORY` adds it on another computer. The file is not encrypted: use
   `mk4 export - | gpg -c > FILE`. Your edits for all projects are the files beside `projects/`.
-- **Your repository is not touched.** mk4 works in its own clone. `deliver: push` publishes each
-  task as one commit to the base branch of origin; `local` keeps the commits on the clone's
-  branch `mk4/<base>`.
+- **Source control.** mk4 works in the project's folder itself, which must be a Git repository,
+  on a branch `mk4/task-N` per task. Each task starts from the newest base branch and is
+  delivered as one commit on top of it, after the newest base is merged in and the full check
+  passed on the result. `deliver: push` takes the base from origin and pushes the commit there;
+  a task is done only when origin has it. `deliver: local` commits to the base branch in the
+  folder and pushes nothing. Between tasks the folder is on the base branch with everything
+  that is delivered. The folder belongs to mk4 while it runs: to work on the project yourself,
+  use another clone. Changes that nobody committed are never thrown away: mk4 stops and names
+  them.
 
 Everything is in `~/.local/state/ktask-mk4`: settings, edited prompts, and for each project its
-database, memory, clone and the full record of every step. Logs of finished tasks go after
+database, memory and the full record of every step. Logs of finished tasks go after
 `keep_logs_days`.

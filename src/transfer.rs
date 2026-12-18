@@ -14,7 +14,7 @@ use std::{
     process::{Command, Stdio},
 };
 
-/// The branches of the clone: unfinished work, and what was delivered locally.
+/// The branches of unfinished tasks.
 pub const BUNDLE: &str = "work.bundle";
 const KEPT: [&str; 6] = [
     "project.yaml",
@@ -40,13 +40,11 @@ pub fn export(project: &Project, file: &str, logs: bool) -> Result<()> {
         "VACUUM INTO ?1",
         [staging.join("project.db").to_string_lossy()],
     )?;
-    if project.work().exists() {
-        let repo = Repo::open(project)?;
-        if let Some(task) = db.next()?.filter(|t| t.state == "active") {
-            repo.save(task.id)?;
-        }
-        repo.bundle(&staging.join(BUNDLE))?;
+    let repo = Repo::open(project)?;
+    if let Some(task) = db.next()?.filter(|t| t.state == "active") {
+        repo.save(task.id)?;
     }
+    repo.bundle(&staging.join(BUNDLE))?;
     let mut command = Command::new("tar");
     command.args(["--create", "--gzip", "--file", "-", "--directory"]);
     command.arg(&staging).arg(".").arg("--directory");

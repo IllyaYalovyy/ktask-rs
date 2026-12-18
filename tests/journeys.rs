@@ -131,10 +131,7 @@ fn only_findings_with_a_real_impact_reach_the_developer() {
     }
     let range = second.split("See it with: git diff ").nth(1).unwrap();
     let range: Vec<&str> = range.lines().next().unwrap().split(' ').collect();
-    let change = world.git(
-        "mk4/projects/toy/work",
-        &["diff", "--name-only", range[0], "HEAD"],
-    );
+    let change = world.git("toy", &["diff", "--name-only", range[0], "HEAD"]);
     assert_eq!(change, "fixed", "only what changed since the first review");
     // Without a problem there is nothing to decide, and the Lead hears what was set aside.
     assert_eq!(world.prompt("decision.2"), "");
@@ -151,12 +148,7 @@ fn only_findings_with_a_real_impact_reach_the_developer() {
 fn the_lead_judges_again_when_the_owner_writes_meanwhile() {
     let world = World::new();
     world.fake("work.1.sh", "touch ok");
-    let say = |text: &str| {
-        format!(
-            "cd ../../../../toy && {} say --task 1 '{text}'",
-            env!("CARGO_BIN_EXE_mk4")
-        )
-    };
+    let say = |text: &str| format!("{} say --task 1 '{text}'", env!("CARGO_BIN_EXE_mk4"));
     world.fake("review.1.sh", &say("Make it blue."));
     world.fake("decision.1.sh", &say("No, green."));
     world.fake(
@@ -196,8 +188,13 @@ fn the_lead_designs_a_big_task_first_and_the_result_is_published() {
             .git("origin.git", &["log", "-1", "--format=%B", "main"])
             .contains("mk4 task #1")
     );
-    // The owner's own folder is never touched.
-    assert_eq!(world.git("toy", &["status", "--porcelain"]), "");
+    // The folder is left clean, on its branch, with what was delivered.
+    assert_eq!(
+        world.git("toy", &["status", "--porcelain", "--branch"]),
+        "## main...origin/main"
+    );
+    assert!(world.path("toy/hello.txt").exists());
+    assert_eq!(world.git("toy", &["branch", "--list", "mk4/*"]), "");
     assert!(world.prompt("work.1").contains("Greet the user"));
     assert!(world.prompt("work.1").contains("Keep it small."));
     // The full check had passed on the same files, so it did not run twice.
@@ -307,13 +304,89 @@ fn a_task_does_not_begin_on_starting_code_that_cannot_be_mended() {
     assert_eq!(world.prompt("final.1"), "", "there is no work to accept");
 }
 
-/// Sets the project's coverage command.
-fn measure_coverage_with(world: &World, command: &str) {
+/// Changes one line of the project's own settings.
+fn project_setting(world: &World, from: &str, to: &str) {
     let file = world.path("mk4/projects/toy/project.yaml");
     let settings = std::fs::read_to_string(&file).unwrap();
-    assert!(settings.contains("coverage: null"), "{settings}");
-    let set = format!("coverage: '{command}'");
-    std::fs::write(file, settings.replace("coverage: null", &set)).unwrap();
+    assert!(settings.contains(from), "{settings}");
+    std::fs::write(file, settings.replace(from, to)).unwrap();
+}
+
+/// Sets the project's coverage command.
+fn measure_coverage_with(world: &World, command: &str) {
+    project_setting(world, "coverage: null", &format!("coverage: '{command}'"));
+}
+
+#[test]
+fn changes_nobody_committed_stop_the_run_and_stay_as_they_are() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    std::fs::write(world.path("toy/notes.txt"), "mine\n").unwrap();
+    world.ok(&["add", "Start"]);
+    world.refused(&["run"]);
+    let status = world.ok(&["status"]);
+    assert!(
+        status.contains("Stopped: ")
+            && status.contains("has changes that are not committed, such as notes.txt.")
+            && status.contains("#1    ready"),
+        "{status}"
+    );
+    assert_eq!(world.prompt("work.1"), "", "nothing was started");
+    let notes = std::fs::read_to_string(world.path("toy/notes.txt")).unwrap();
+    assert_eq!(notes, "mine\n");
+    // Committed, they are the owner's own work. It is not published and not lost.
+    world.git("toy", &["add", "--all"]);
+    world.git("toy", &["commit", "--quiet", "-m", "Mine"]);
+    world.ok(&["run"]);
+    assert!(world.published("ok").is_some() && world.published("notes.txt").is_none());
+    let mine = world.git("toy", &["log", "-1", "--format=%s", "main"]);
+    assert_eq!(mine, "Mine");
+    assert_eq!(
+        world.git("toy", &["rev-parse", "HEAD"]),
+        world.git("toy", &["rev-parse", "origin/main"]),
+        "the folder shows what is delivered"
+    );
+}
+
+#[test]
+fn local_delivery_commits_to_the_folders_branch_and_follows_the_owners_commits() {
+    let world = World::new();
+    project_setting(&world, "deliver: push", "deliver: local");
+    world.setting("tidy_above_mb: 100", "tidy_above_mb: 1");
+    // Something of the owner's that Git ignores.
+    std::fs::write(world.path("toy/.git/info/exclude"), "mine/\n").unwrap();
+    std::fs::create_dir(world.path("toy/mine")).unwrap();
+    std::fs::write(world.path("toy/mine/big"), vec![7; 2_000_000]).unwrap();
+    world.fake("work.1.sh", "touch ok; echo one > one");
+    world.ok(&["add", "One"]);
+    world.ok(&["run"]);
+    let delivered = world.git("toy", &["log", "-1", "--format=%B", "main"]);
+    assert!(delivered.contains("mk4 task #1"), "{delivered}");
+    assert_eq!(
+        world.git("toy", &["status", "--porcelain", "--branch"]),
+        "## main...origin/main [ahead 1]"
+    );
+    assert!(world.published("one").is_none(), "nothing is pushed");
+    // The operator sees only what the task left, so what lay there before is not its business.
+    assert_eq!(world.prompt("tidy.1"), "");
+    let shown = world.ok(&["show", "1"]);
+    assert!(
+        shown.contains("Nothing to tidy up: the task left "),
+        "{shown}"
+    );
+    assert!(world.path("toy/mine/big").exists());
+    // What the owner commits there is where the next task starts.
+    std::fs::write(world.path("toy/theirs.txt"), "theirs\n").unwrap();
+    world.git("toy", &["add", "--all"]);
+    world.git("toy", &["commit", "--quiet", "-m", "Mine"]);
+    world.fake("work.2.sh", "cp theirs.txt two");
+    world.ok(&["add", "Two"]);
+    world.ok(&["run"]);
+    let log = world.git("toy", &["log", "-3", "--format=%s", "main"]);
+    let log: Vec<&str> = log.lines().collect();
+    assert_eq!(log[1], "Mine", "{log:?}");
+    let two = std::fs::read_to_string(world.path("toy/two")).unwrap();
+    assert_eq!(two, "theirs\n");
 }
 
 #[test]
@@ -455,7 +528,7 @@ fn a_check_that_fails_after_the_last_call_is_still_fixed() {
     }
     world.fake(
         "final.1.sh",
-        "cd ../../../../toy && touch other && git add . && git commit -qm Other && git push -q",
+        "cd ../other && git pull -q && touch other && git add . && git commit -qm Other && git push -q",
     );
     world.fake(
         "final.1.json",
@@ -478,7 +551,7 @@ fn a_settled_problem_does_not_come_back_when_newer_work_breaks_the_check() {
     world.fake("work.2.sh", "touch repaired");
     world.fake(
         "review.2.sh",
-        "cd ../../../../toy && touch other && git add . && git commit -qm Other && git push -q",
+        "cd ../other && git pull -q && touch other && git add . && git commit -qm Other && git push -q",
     );
     world.fake("work.3.sh", "touch both");
     world.ok(&["add", "Start"]);
@@ -701,7 +774,7 @@ fn the_operator_removes_what_a_delivered_task_left_behind() {
         r#"{"sentence":"The build cache goes, as the next build brings it back.","remove":[
         {"path":"build/cache","reason":"A cache."},
         {"path":"README.md","reason":"Not needed."},
-        {"path":"../../../../toy","reason":"Old."}]}"#,
+        {"path":"../other","reason":"Old."}]}"#,
     );
     world.fake("work.2.sh", "echo 2 > two");
     world.ok(&["add", "Build"]);
@@ -723,10 +796,10 @@ fn the_operator_removes_what_a_delivered_task_left_behind() {
         "{asked}"
     );
     // Only what was shown can go, and nothing that Git keeps.
-    let left = |name: &str| world.path("mk4/projects/toy/work").join(name).exists();
+    let left = |name: &str| world.path("toy").join(name).exists();
     assert!(!left("build/cache"));
     assert!(left("build/out/report") && left("keys") && left("README.md"));
-    assert!(world.path("toy/README.md").exists());
+    assert!(world.path("other/README.md").exists());
     let shown = world.ok(&["show", "1"]);
     assert!(
         shown.contains("done") && shown.contains("brings it back. Freed 1.9 MB."),
@@ -735,7 +808,7 @@ fn the_operator_removes_what_a_delivered_task_left_behind() {
     // What is left is not worth a question, and no branch of a delivered task stays.
     assert_eq!(world.prompt("tidy.2"), "");
     assert!(world.ok(&["show", "2"]).contains("Nothing to tidy up: "));
-    let branches = world.git("mk4/projects/toy/work", &["branch", "--list", "mk4/*"]);
+    let branches = world.git("toy", &["branch", "--list", "mk4/*"]);
     assert_eq!(branches, "", "{branches}");
 }
 
@@ -753,7 +826,7 @@ fn a_task_is_delivered_even_when_the_operator_cannot_tidy_up() {
         shown.contains("done") && shown.lines().any(failed),
         "{shown}"
     );
-    assert!(world.path("mk4/projects/toy/work/build/cache/big").exists());
+    assert!(world.path("toy/build/cache/big").exists());
     assert!(world.published("ok").is_some());
 }
 
@@ -921,7 +994,7 @@ fn newer_work_on_the_base_branch_is_merged_and_checked_before_delivery() {
     world.fake("work.1.sh", "touch ok; echo mine > shared.txt");
     world.fake(
         "review.1.sh",
-        "cd ../../../../toy && echo theirs > shared.txt && git add -A && git commit -qm Other && git push -q",
+        "cd ../other && git pull -q && echo theirs > shared.txt && git add -A && git commit -qm Other && git push -q",
     );
     world.fake("work.2.sh", "printf 'theirs\\nmine\\n' > shared.txt");
     world.ok(&["add", "Share"]);
@@ -1105,7 +1178,7 @@ fn an_exported_project_goes_on_in_another_place() {
             .refused(&["export", file])
             .contains("Pause toy first.")
     );
-    while !world.path("mk4/projects/toy/work/half").exists() {
+    while !world.path("toy/half").exists() {
         std::thread::sleep(std::time::Duration::from_millis(20));
     }
     world.ok(&["pause"]);

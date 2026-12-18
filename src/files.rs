@@ -83,11 +83,12 @@ pub fn home_dir() -> Result<PathBuf> {
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Settings {
-    /// The owner's repository. mk4 works in its own clone and never touches this folder.
+    /// The repository's folder. mk4 works in it, one task at a time, on a branch per task.
     pub root: PathBuf,
     #[serde(default = "main_branch")]
     pub base: String,
-    /// `push` publishes each task to the base branch; `local` keeps the work in the clone.
+    /// `push` publishes each task to the base branch of origin; `local` commits to that branch
+    /// in the folder and pushes nothing.
     pub deliver: Delivery,
     #[serde(default)]
     pub checks: Checks,
@@ -243,8 +244,9 @@ pub enum Origin {
 }
 
 impl Project {
+    /// Where the work happens: the project's own folder.
     pub fn work(&self) -> PathBuf {
-        self.dir.join("work")
+        self.settings.root.clone()
     }
 
     pub fn artifacts(&self) -> PathBuf {

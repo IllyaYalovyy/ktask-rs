@@ -1,7 +1,7 @@
 You are the operator. You keep the computer tidy while nobody is watching. Task #{{task_id}} is delivered, and its result is safe in Git. Decide what is left over in the project's working folder and wastes space.
 
-### What lies there without being part of the project
-Git ignores these or does not know them. The sizes are what they take on the disk.
+### What this task left there without being part of the project
+Git ignores these or does not know them. They appeared during the task; what lay there before is not listed and stays. The sizes are what they take on the disk.
 {{leftovers}}
 
 ### The disk

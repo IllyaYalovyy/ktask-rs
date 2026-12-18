@@ -31,13 +31,13 @@ struct Reviewing<'a> {
     version: &'a str,
 }
 
-/// A command of the project to run in its clone.
+/// A command of the project to run in its folder.
 struct Job<'a> {
     /// What it is called when the operator stops it.
     what: &'a str,
     command: &'a str,
     env: Vec<(&'static str, String)>,
-    /// Folders outside the clone that it may write to.
+    /// Folders outside the project that it may write to.
     writes: Vec<std::path::PathBuf>,
 }
 
@@ -291,6 +291,10 @@ impl Crew {
         let version = hash(&source);
         self.db
             .remember_version(&version, &task.workflow, &source)?;
+        // First, so that a folder that is not ready leaves the task as it was.
+        let repo = Repo::open(&self.project)?;
+        repo.start(id)?;
+        self.note_what_lay_there(id, &repo)?;
         if task.state == "ready" {
             if task.cursor.is_none() {
                 self.db.set(id, "run", task.run + 1)?;
@@ -302,8 +306,6 @@ impl Crew {
             self.db.set_meta(&format!("asked:{id}"), "")?;
             self.db.transition(id, "active", "")?;
         }
-        let repo = Repo::open(&self.project)?;
-        repo.start(id)?;
         let mut moves = 0;
         loop {
             task = self.db.task(id)?;
@@ -743,7 +745,7 @@ impl Crew {
         Ok(true)
     }
 
-    /// Runs a command of the project in its clone, with the output in the step's log. The
+    /// Runs a command of the project in its folder, with the output in the step's log. The
     /// operator watches it like every command.
     fn execute(&self, task: Option<&Task>, job: Job, record: &mut Record) -> Result<Ran> {
         record.log(&format!("$ {}", job.command))?;

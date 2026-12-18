@@ -866,7 +866,7 @@ impl App {
             Action::RemoveProject => {
                 let name = self.card().context("no project")?.project.name.clone();
                 let title = format!(
-                    "This deletes mk4's tasks, history and clone of {name}, not your repository. Type the name to confirm"
+                    "This deletes mk4's tasks and history of {name}, not your repository. Type the name to confirm"
                 );
                 self.ask(&title, "", Purpose::RemoveProject(name));
             }

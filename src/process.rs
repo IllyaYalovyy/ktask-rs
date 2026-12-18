@@ -30,7 +30,7 @@ pub struct Spec<'a> {
     pub args: Vec<String>,
     pub input: String,
     pub env: Vec<(&'static str, String)>,
-    /// May change the project's clone.
+    /// May change the project's folder.
     pub write: bool,
     pub extra: Vec<PathBuf>,
 }
@@ -127,7 +127,7 @@ pub fn start(project: &Project, config: &Config, spec: Spec, limit: Duration) ->
         command.arg("--bind-try").arg(path).arg(path);
     }
     if !spec.write {
-        // Also when a writable folder contains the clone.
+        // Also when a writable folder contains the project.
         command.arg("--ro-bind").arg(&work).arg(&work);
     }
     command.arg("--chdir").arg(&work);

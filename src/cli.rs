@@ -28,14 +28,14 @@ enum Cmd {
     Projects,
     /// Register a Git repository as a project.
     Init {
-        /// The repository. mk4 works in its own clone of it.
+        /// The repository's folder. mk4 works in it, on a branch per task.
         path: PathBuf,
         #[arg(long)]
         name: Option<String>,
         /// The branch, tag or commit to build on.
         #[arg(long, default_value = "main")]
         base: String,
-        /// push: publish each task to origin. local: keep the work in mk4's clone.
+        /// push: publish each task to origin. local: commit to the folder's branch only.
         #[arg(long, default_value = "local")]
         deliver: String,
         /// A quick check after each change.
@@ -108,7 +108,7 @@ enum Cmd {
     /// Queue a failed or blocked task again.
     Retry {
         id: i64,
-        /// Start from the base branch. The earlier work stays on a branch of mk4's clone.
+        /// Start from the base branch. The earlier work stays on a branch of its own.
         #[arg(long)]
         fresh: bool,
     },
@@ -196,7 +196,7 @@ pub fn main() -> Result<()> {
             let name = name.clone().unwrap_or_else(|| folder_name(&root));
             let quoted = |text: &str| serde_json::to_string(text);
             let mut yaml = format!(
-                "root: {}\nbase: {}\n# push publishes each task to origin; local keeps the work in mk4's clone.\ndeliver: {deliver}\n# Shell commands, run in the project's folder. focused runs after each change.\nchecks:\n",
+                "root: {}\nbase: {}\n# push publishes each task to origin, and a task is done only when origin has it; local\n# commits to this branch in the folder and pushes nothing.\ndeliver: {deliver}\n# Shell commands, run in the project's folder. focused runs after each change.\nchecks:\n",
                 quoted(&root.to_string_lossy())?,
                 quoted(base)?
             );

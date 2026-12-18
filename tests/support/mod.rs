@@ -14,7 +14,8 @@ pub struct World {
 }
 
 impl World {
-    /// A repository `toy` with a remote, registered with mk4 and delivering by push.
+    /// A repository `toy` with a remote, registered with mk4 and delivering by push. `other`
+    /// is another developer's clone of the same remote.
     pub fn new() -> Self {
         Self::with_checks("test -f ok", "test -f ok")
     }
@@ -71,6 +72,8 @@ impl World {
             &["remote", "add", "origin", origin.to_str().unwrap()],
         );
         world.git("toy", &["push", "--quiet", "-u", "origin", "main"]);
+        // Where another developer works.
+        world.git(".", &["clone", "--quiet", "origin.git", "other"]);
         let toy = world.path("toy");
         world.ok(&[
             "init",

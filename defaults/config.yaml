@@ -40,7 +40,7 @@ coverage_every_days: 7
 # What happened, the answers of the models and the demonstrations always stay.
 keep_logs_days: 30
 
-# Agents and checks can write only to the project's clone, these folders and /tmp. Their /tmp
+# Agents and checks can write only to the project's folder, these folders and /tmp. Their /tmp
 # is a folder of their own that is removed after each step.
 writable:
   - ~/.claude

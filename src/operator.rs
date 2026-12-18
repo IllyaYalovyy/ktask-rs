@@ -30,7 +30,7 @@ struct Removal {
     reason: String,
 }
 
-/// Something in the clone that is not part of the project, with its largest entries.
+/// Something in the folder that is not part of the project, with its largest entries.
 struct Leftover {
     path: String,
     bytes: u64,
@@ -48,6 +48,11 @@ fn size(path: &Path) -> u64 {
         bytes += entries.map(|entry| size(&entry.path())).sum::<u64>();
     }
     bytes
+}
+
+/// Where the list of what lay beside the project's files before a task began is kept.
+fn lay_there(task: i64) -> String {
+    format!("lay-there:{task}")
 }
 
 impl Leftover {
@@ -127,6 +132,15 @@ fn age(processes: &[Process]) -> String {
 }
 
 impl Crew {
+    /// Remembers, once per task, what lies beside the project's files before the task begins.
+    pub fn note_what_lay_there(&self, task: i64, repo: &Repo) -> Result<()> {
+        if self.db.meta(&lay_there(task))?.is_empty() {
+            let found = serde_json::to_string(&repo.untracked()?)?;
+            self.db.set_meta(&lay_there(task), &found)?;
+        }
+        Ok(())
+    }
+
     /// Lets the operator remove what a delivered task left beside the project's files. Only
     /// what was shown to it can go, and nothing that Git keeps. Returns false if the owner
     /// interrupted.
@@ -140,11 +154,16 @@ impl Crew {
     ) -> Result<bool> {
         let work = self.project.work();
         let worth_a_look = self.config.tidy_above_mb << 20;
+        // Only what the task brought: what lay there before may be the owner's.
+        let before = self.db.meta(&lay_there(task.id))?;
+        let before: Option<Vec<String>> = serde_json::from_str(&before).ok();
         let mut found: Vec<Leftover> = repo
             .untracked()?
             .iter()
+            .filter(|path| before.as_ref().is_some_and(|b| !b.contains(path)))
             .map(|path| Leftover::measure(&work, path, worth_a_look))
             .collect();
+        self.db.set_meta(&lay_there(task.id), "")?;
         found.sort_by_key(|item| Reverse(item.bytes));
         found.truncate(30);
         let all: u64 = found.iter().map(|item| item.bytes).sum();
@@ -157,7 +176,7 @@ impl Crew {
                 ..NewStep::default()
             })?;
             let sentence = format!(
-                "Nothing to tidy up: {} lie beside the project's files.",
+                "Nothing to tidy up: the task left {} beside the project's files.",
                 text::bytes(all)
             );
             self.db.end_step(id, "passed", &sentence, None)?;
