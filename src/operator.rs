@@ -194,11 +194,13 @@ impl Crew {
         vars.insert("leftovers", listed.join("\n"));
         vars.insert("disk", disk(&work)?);
         vars.insert("waiting", or_none(waiting.join("\n")));
+        let model = self.model("operator", "operator")?;
         let end = self.turn::<Tidy>(Ask {
             task: Some(task),
             step: &step.id,
             kind: "operator",
-            model: &self.config.models["operator"],
+            role: "operator",
+            model: &model,
             session: None,
             prompt: render(&self.project, prompt, &vars)?,
             schema: "tidy",
@@ -209,7 +211,7 @@ impl Crew {
         let (id, answer) = match end {
             Ok(End::Answer { step, answer }) => (step, answer),
             Ok(End::Interrupted) => return Ok(false),
-            Ok(End::Blocked(_)) => return Ok(true),
+            Ok(End::Blocked(_) | End::ModelChanged) => return Ok(true),
             Err(error) => {
                 let text = format!(
                     "The operator could not tidy up after #{}: {error:#}",
@@ -303,11 +305,13 @@ impl Crew {
             ("processes", list.join("\n")),
             ("output", or_none(output.join("\n\n"))),
         ]);
+        let model = self.model("operator", "operator")?;
         let end = self.turn::<Verdict>(Ask {
             task,
             step: "operator",
             kind: "operator",
-            model: &self.config.models["operator"],
+            role: "operator",
+            model: &model,
             session: None,
             prompt: render(&self.project, "operator-look", &vars)?,
             schema: "operator",
@@ -329,7 +333,7 @@ impl Crew {
             Ok(End::Answer { answer, .. }) => {
                 record.log(&format!("── The operator lets it run: {}", answer.sentence))?;
             }
-            Ok(End::Interrupted | End::Blocked(_)) => {}
+            Ok(End::Interrupted | End::Blocked(_) | End::ModelChanged) => {}
             Err(error) => record.log(&format!("── The operator could not look: {error:#}"))?,
         }
         watch.wait_longer();

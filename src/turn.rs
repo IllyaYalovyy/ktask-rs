@@ -5,12 +5,14 @@ use crate::{
     files::{Config, Model, Project},
     process::{self, Line, Spec, Tick},
     prompt::{Rendered, Vars, render},
+    text::when,
 };
 use anyhow::{Context, Result, bail};
 use serde::de::DeserializeOwned;
 use std::{
+    cell::RefCell,
     fmt,
-    fs::{File, OpenOptions},
+    fs::{File, OpenOptions, TryLockError},
     io::Write,
     path::{Path, PathBuf},
     time::Duration,
@@ -36,12 +38,23 @@ pub enum End<T> {
     Interrupted,
     /// The Lead needs the owner's decision first; the question is in the discussion.
     Blocked(String),
+    /// The owner chose another model while this one refused work: ask again with that one.
+    ModelChanged,
+}
+
+/// Why a step that waited for its provider stops waiting.
+enum Waited {
+    AskAgain,
+    ModelChanged,
+    Interrupted,
 }
 
 pub struct Ask<'a> {
     pub task: Option<&'a Task>,
     pub step: &'a str,
     pub kind: &'static str,
+    /// The name in `models:` that `model` was found under.
+    pub role: &'a str,
     pub model: &'a Model,
     pub session: Option<String>,
     pub prompt: Rendered,
@@ -60,6 +73,8 @@ pub struct Crew {
     pub db: Db,
     /// The runner stops when the owner presses Pause or Stop; a reply in the discussion does not.
     pub obeys: bool,
+    /// The turns it has open, the outer one first: a developer's, and in it the Lead's answer.
+    open: RefCell<Vec<i64>>,
 }
 
 /// A step's folder with everything it sent, received and showed.
@@ -107,6 +122,7 @@ impl Crew {
     pub fn open(project: Project, obeys: bool) -> Result<Self> {
         Ok(Self {
             obeys,
+            open: RefCell::default(),
             config: project.config()?,
             db: Db::open(&project)?,
             project,
@@ -143,16 +159,28 @@ impl Crew {
         self.project.artifacts().join(format!("task-{task}/demo"))
     }
 
+    /// The model for a role as the settings are now, so that a change counts from the next turn
+    /// on. A role without a model of its own has that of its kind.
+    pub fn model(&self, role: &str, kind: &str) -> Result<Model> {
+        let models = self
+            .project
+            .home
+            .project(&self.project.name)?
+            .config()?
+            .models;
+        let model = models.get(role).or_else(|| models.get(kind));
+        model
+            .cloned()
+            .with_context(|| format!("config.yaml has no model for {role}"))
+    }
+
     pub fn turn<T: DeserializeOwned>(&self, ask: Ask) -> Result<End<T>> {
-        let provider = Provider::parse(&ask.model.provider)?;
-        let developer = ask.kind == "developer";
-        // Others wait for the operator's word, so it gets one quick try.
-        let operator = ask.kind == "operator";
-        let minutes = if operator {
-            5
-        } else {
-            self.config.turn_timeout_minutes
-        };
+        let step = self.begin(&ask)?;
+        self.take(step, ask)
+    }
+
+    /// Opens the step of a turn, so that it can be seen before the model is asked.
+    pub fn begin(&self, ask: &Ask) -> Result<i64> {
         self.db
             .remember_version(ask.prompt.hash(), ask.prompt.name(), ask.prompt.source())?;
         let step = self.db.start_step(&NewStep {
@@ -164,6 +192,31 @@ impl Crew {
             prompt: Some((ask.prompt.name(), ask.prompt.hash())),
             ..NewStep::default()
         })?;
+        self.open.borrow_mut().push(step);
+        Ok(step)
+    }
+
+    /// Takes the turn of a step that `begin` opened.
+    pub fn take<T: DeserializeOwned>(&self, step: i64, ask: Ask) -> Result<End<T>> {
+        let end = self.converse(step, ask);
+        self.close(step);
+        end
+    }
+
+    pub fn close(&self, step: i64) {
+        self.open.borrow_mut().retain(|open| *open != step);
+    }
+
+    fn converse<T: DeserializeOwned>(&self, step: i64, ask: Ask) -> Result<End<T>> {
+        let provider = Provider::parse(&ask.model.provider)?;
+        let developer = ask.kind == "developer";
+        // Others wait for the operator's word, so it gets one quick try.
+        let operator = ask.kind == "operator";
+        let minutes = if operator {
+            5
+        } else {
+            self.config.turn_timeout_minutes
+        };
         let mut record = self.record(step, ask.task.map(|t| t.id), ask.step)?;
         let schema = self.project.read(&format!("schemas/{}.json", ask.schema))?;
         let schema: serde_json::Value = serde_json::from_str(&schema)?;
@@ -324,10 +377,18 @@ impl Crew {
                 bail!(sentence);
             }
             if let Some(until) = report.limited_until {
-                if !self.wait_for_limit(ask.model, until)? {
-                    self.db
-                        .end_step(step, "interrupted", "Interrupted by the owner.", None)?;
-                    return Ok(End::Interrupted);
+                match self.wait_for_limit(step, &ask, until)? {
+                    Waited::AskAgain => {}
+                    Waited::ModelChanged => {
+                        let sentence = "The owner chose another model, which goes on.";
+                        self.db.end_step(step, "interrupted", sentence, None)?;
+                        return Ok(End::ModelChanged);
+                    }
+                    Waited::Interrupted => {
+                        self.db
+                            .end_step(step, "interrupted", "Interrupted by the owner.", None)?;
+                        return Ok(End::Interrupted);
+                    }
                 }
             } else {
                 errors += 1;
@@ -439,8 +500,9 @@ impl Crew {
         Ok(None)
     }
 
-    /// Waits until the provider accepts work again. Returns false if the owner interrupted.
-    fn wait_for_limit(&self, model: &Model, until: i64) -> Result<bool> {
+    /// Waits until the provider accepts work again, the owner asks to check the limit now, or
+    /// the owner chooses another model.
+    fn wait_for_limit(&self, step: i64, ask: &Ask, until: i64) -> Result<Waited> {
         const RETRY: i64 = 15 * 60;
         let until = if until > now() {
             until + 30
@@ -448,20 +510,67 @@ impl Crew {
             now() + RETRY
         };
         let sentence = format!(
-            "The {} limit is reached. Work continues at {}.",
-            model.provider,
-            crate::text::clock(until)
+            "The {} limit is reached for {}. Checked {}, next check {}.",
+            ask.model.provider,
+            ask.model.model,
+            when(now()),
+            when(until)
         );
-        self.db.event(None, &sentence)?;
-        self.db.set_meta("waiting", &sentence)?;
-        while now() < until {
+        self.db.event(ask.task.map(|t| t.id), &sentence)?;
+        // What this turn was asked for waits with it.
+        let open = self.open.borrow().clone();
+        self.db.hold_steps(&open, &sentence, Some(until))?;
+        let waited = loop {
             if self.interrupted()? {
-                self.db.set_meta("waiting", "")?;
+                break Waited::Interrupted;
+            }
+            // Settings that cannot be read just now are no reason to stop waiting.
+            let chosen = self.model(ask.role, ask.kind);
+            if chosen.is_ok_and(|model| model.label() != ask.model.label()) {
+                break Waited::ModelChanged;
+            }
+            if now() >= self.db.waits_until(step)? {
+                break Waited::AskAgain;
+            }
+            std::thread::sleep(Duration::from_millis(500));
+        };
+        self.db.resume_steps(&open)?;
+        Ok(waited)
+    }
+
+    /// Waits for the Lead's turn. One that waits for its provider keeps the turn, so whoever
+    /// comes after it waits for the provider too. Returns false if the owner interrupted.
+    pub fn wait_for_lead(&self, lock: &File) -> Result<bool> {
+        let open = self.open.borrow().clone();
+        let mut shown = None;
+        loop {
+            match lock.try_lock() {
+                Ok(()) => break,
+                Err(TryLockError::WouldBlock) => {}
+                Err(TryLockError::Error(error)) => return Err(error.into()),
+            }
+            if self.interrupted()? {
                 return Ok(false);
             }
-            std::thread::sleep(Duration::from_secs(1));
+            let waits = self
+                .db
+                .query_steps(
+                    "WHERE kind='lead' AND state='waiting' AND until IS NOT NULL ORDER BY id",
+                    [],
+                )?
+                .pop()
+                .map(|step| step.sentence);
+            if waits != shown {
+                match &waits {
+                    // Without a time of its own: it goes on when the other one is done.
+                    Some(sentence) => self.db.hold_steps(&open, sentence, None)?,
+                    None => self.db.resume_steps(&open)?,
+                }
+                shown = waits;
+            }
+            std::thread::sleep(Duration::from_millis(200));
         }
-        self.db.set_meta("waiting", "")?;
+        self.db.resume_steps(&open)?;
         Ok(true)
     }
 }

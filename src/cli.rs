@@ -1,6 +1,6 @@
 //! The command line: everything the screens can do, for scripts and for other agents.
 use crate::{
-    db::{Db, Task},
+    db::{Db, StepRow, Task},
     engine,
     files::{self, Home, Origin, Project},
     stats, text, transfer, turn,
@@ -71,6 +71,8 @@ enum Cmd {
     Pause,
     /// Interrupt the work and return the task to the queue. The changes are kept.
     Stop,
+    /// Ask a provider again at once, when work waits for a usage limit.
+    CheckLimit,
     /// Show what runs and what waits.
     Status,
     /// Show a task with everything that happened.
@@ -249,17 +251,23 @@ pub fn main() -> Result<()> {
         }
         Cmd::Pause => engine::control(&project, &db, "pause")?,
         Cmd::Stop => engine::control(&project, &db, "stop")?,
+        Cmd::CheckLimit => {
+            check_limit(&db)?;
+            println!("Checking the limit now.");
+        }
         Cmd::Status => {
             println!("{}: {}", project.name, situation(&project, &db)?);
+            let (running, waits) = (engine::running(&project), db.runner_waits()?);
             for task in db.queue()? {
-                println!("{}", line(&task));
+                let state = standing(&task, running, waits.is_some());
+                println!("{}", line(&task, state));
             }
             let incoming = db.incoming()?.len();
             if incoming > 0 {
                 println!("{incoming} in Incoming");
             }
         }
-        Cmd::Show { id } => show(&db, id)?,
+        Cmd::Show { id } => show(&project, &db, id)?,
         Cmd::Add {
             title,
             goal,
@@ -483,16 +491,19 @@ pub fn edit_file(project: &Project, name: &str, here: bool) -> Result<()> {
 /// One sentence on what the project is doing and, if it stands still, why.
 pub fn situation(project: &Project, db: &Db) -> Result<String> {
     let running = engine::running(project);
-    let waiting = db.meta("waiting")?;
+    let waits = db.runner_waits()?;
     let halted = db.meta("halted")?;
     let task = db.next()?;
     Ok(match task {
-        Some(task) if running && !waiting.is_empty() => format!("#{} waits. {waiting}", task.id),
-        Some(task) if running => match &task.cursor {
-            Some(step) => format!("Working on #{}: {step}.", task.id),
-            None => format!("Starting #{}.", task.id),
+        Some(task) if running => match (waits, &task.cursor) {
+            (Some(reason), _) => format!("#{} waits. {reason}", task.id),
+            (None, Some(step)) => format!("Working on #{}: {step}.", task.id),
+            (None, None) => format!("Starting #{}.", task.id),
         },
-        None if running => "The Lead looks through Incoming.".into(),
+        None if running => match waits {
+            Some(reason) => format!("The Lead waits to look through Incoming. {reason}"),
+            None => "The Lead looks through Incoming.".into(),
+        },
         _ if !halted.is_empty() => format!("Stopped: {halted}"),
         Some(task) if task.state == "active" => format!("Paused at #{}.", task.id),
         Some(task) => format!("Ready. Run starts #{}.", task.id),
@@ -506,7 +517,43 @@ pub fn situation(project: &Project, db: &Db) -> Result<String> {
     })
 }
 
-fn line(task: &Task) -> String {
+/// What a task is really doing: an active one works only while a runner does, and not while that
+/// waits for a provider.
+pub fn standing(task: &Task, running: bool, waits: bool) -> &str {
+    match task.state.as_str() {
+        "active" if !running => "paused",
+        "active" if waits => "waiting",
+        state => state,
+    }
+}
+
+/// The steps of a task as they really stand: what its process left open when it died has ended.
+pub fn steps(project: &Project, db: &Db, task: i64) -> Result<Vec<StepRow>> {
+    let mut steps = db.steps(task)?;
+    let (running, replying) = (engine::running(project), engine::replying(project));
+    for step in steps.iter_mut().filter(|s| s.finished.is_none()) {
+        if !(if step.step == "reply" {
+            replying
+        } else {
+            running
+        }) {
+            step.state = "interrupted".into();
+            step.sentence = "ktask-mk4 ended during this step.".into();
+            step.finished = Some(step.started);
+        }
+    }
+    Ok(steps)
+}
+
+/// Makes work that waits for a usage limit ask its provider at once.
+pub fn check_limit(db: &Db) -> Result<()> {
+    if !db.check_limits()? {
+        bail!("Nothing waits for a limit.");
+    }
+    Ok(())
+}
+
+fn line(task: &Task, state: &str) -> String {
     let mark = if task.stop_after {
         " ■ stop after"
     } else {
@@ -514,23 +561,25 @@ fn line(task: &Task) -> String {
     };
     format!(
         "#{:<4} {:8} {:2} {}{mark}",
-        task.id, task.state, task.complexity, task.title
+        task.id, state, task.complexity, task.title
     )
 }
 
-fn show(db: &Db, id: i64) -> Result<()> {
+fn show(project: &Project, db: &Db, id: i64) -> Result<()> {
     let task = db.task(id)?;
-    println!("{}\n{}\n", line(&task), task.sentence);
+    let (running, waits) = (engine::running(project), db.runner_waits()?.is_some());
+    let state = standing(&task, running, waits);
+    println!("{}\n{}\n", line(&task, state), task.sentence);
     println!("{}\n", text::brief(&task));
     for (name, body) in [("Result", &task.summary), ("Demonstration", &task.demo)] {
         if !body.is_empty() {
             println!("{name}\n{body}\n");
         }
     }
-    for step in db.steps(id)?.iter().rev() {
+    for step in steps(project, db, id)?.iter().rev() {
         let took = step
             .finished
-            .map_or("running".into(), |end| text::duration(end - step.started));
+            .map_or(step.state.clone(), |end| text::duration(end - step.started));
         println!(
             "{} attempt {} repair {} {:10} {:11} {took:>8}  {}",
             text::when(step.started),

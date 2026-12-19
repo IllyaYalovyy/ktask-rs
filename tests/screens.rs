@@ -193,6 +193,44 @@ fn every_screen_works_from_the_start_and_shows_its_table() {
 }
 
 #[test]
+fn work_that_waits_for_a_limit_looks_like_it_and_can_be_woken() {
+    let world = World::new();
+    world.limit("reply.1");
+    world.limit("work.1");
+    world.fake("work.2.sh", "touch ok");
+    world.ok(&["add", "Patience"]);
+    let mut screen = Terminal::open(&world, 140, 32);
+    screen.until("Ready. Run starts #1.");
+    screen.click("[r Run]");
+    let shown = screen.until("#1 waits. The claude limit is reached");
+    assert!(
+        shown.contains("◷ #1 Patience") && shown.contains("→  ◷ implement"),
+        "{shown}"
+    );
+    assert!(!shown.contains('▶'), "{shown}");
+    screen.keys("2");
+    screen.until("│◷ #1    M");
+    screen.keys("0");
+    let projects = screen.until("Selected project");
+    assert!(
+        projects.contains("◷ toy") && projects.contains("waiting"),
+        "{projects}"
+    );
+    // A reply that waits says so where the owner looks for it.
+    world.ok(&["say", "--task", "1", "How is it?"]);
+    screen.keys("5");
+    screen.until("◷ The Lead's reply waits. The claude limit is reached");
+    screen.keys("1");
+    screen.until("Activity, newest first");
+    screen.click("[l Check the limit now]");
+    let idle = screen.until("The queue is empty.");
+    assert!(!idle.contains("Check the limit"), "{idle}");
+    screen.keys("5");
+    screen.until("Understood.");
+    screen.quit();
+}
+
+#[test]
 fn pause_and_order_the_queue_in_a_small_terminal() {
     let world = World::new();
     world.fake("work.1.sh", "sleep 600");

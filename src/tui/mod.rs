@@ -49,6 +49,7 @@ pub enum Action {
     Open,
     Back,
     Run,
+    CheckLimit,
     Pause,
     Stop,
     Add,
@@ -500,6 +501,9 @@ impl App {
                 list.push(('s', "Stop", Action::Stop));
             }
         }
+        if card.limited {
+            list.push(('l', "Check the limit now", Action::CheckLimit));
+        }
         match self.screen {
             Screen::Projects => {
                 list.insert(0, ('↵', "Open", Action::Open));
@@ -738,6 +742,10 @@ impl App {
                 let card = self.card().context("Open a project first.")?;
                 engine::detach(&card.project, "__run")?;
                 self.notice = "Starting.".into();
+            }
+            Action::CheckLimit => {
+                cli::check_limit(&self.card().context("Open a project first.")?.db)?;
+                self.notice = "Checking the limit now.".into();
             }
             Action::Pause | Action::Stop => {
                 let card = self.card().context("Open a project first.")?;

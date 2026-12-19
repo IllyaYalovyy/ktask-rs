@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Stands in for claude and codex. Each answer comes from a queue of files the test wrote:
 $FAKE/<kind>.<n>.json is the n-th answer of that kind; without one a harmless default is given.
+$FAKE/<kind>.<n>.limit makes that turn of claude end at its usage limit, which resets at the time in
+the file.
 $FAKE/work.<n>.sh runs in the project before the n-th developer answer.
 $FAKE/work.<n>.command.<m> is the m-th command that it runs like a real agent, with its output in
 $FAKE/work.<n>.output.<m>."""
@@ -44,6 +46,11 @@ def say(value):
 
 say({"type": "thread.started", "thread_id": session} if codex
     else {"type": "system", "subtype": "init", "session_id": session})
+limit = f"{fake}/{kind}.{n}.limit"
+if os.path.exists(limit):
+    say({"type": "rate_limit_event", "rate_limit_info": {"status": "rejected", "resetsAt": int(open(limit).read())}})
+    say({"type": "result", "subtype": "success", "is_error": True, "result": "You've hit your Fable limit"})
+    sys.exit(1)
 script = f"{fake}/{kind}.{n}.sh"
 if os.path.exists(script):
     subprocess.run(["sh", "-e", script], check=True)

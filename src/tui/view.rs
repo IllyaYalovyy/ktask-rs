@@ -27,7 +27,8 @@ fn state_style(state: &str) -> (&'static str, Color) {
         "blocked" => ("?", Color::Yellow),
         "failed" | "error" => ("✗", Color::Red),
         "done" | "passed" => ("✓", Color::Green),
-        "interrupted" => ("‖", Color::Yellow),
+        "waiting" => ("◷", Color::Yellow),
+        "interrupted" | "paused" => ("‖", Color::Yellow),
         _ => ("–", QUIET),
     }
 }
@@ -124,11 +125,7 @@ fn draw_header(app: &App, frame: &mut Frame, area: Rect) {
         Style::new().fg(ACCENT).bold(),
     )];
     if let Some(task) = &card.current {
-        let state = match (task.state.as_str(), card.running) {
-            ("active", false) => "interrupted",
-            (state, _) => state,
-        };
-        let (glyph, color) = state_style(state);
+        let (glyph, color) = state_style(card.standing(task));
         spans.push(Span::styled(format!(" {glyph} "), color));
         spans.push(Span::raw(format!("#{} {}", task.id, task.title)));
     } else {
@@ -385,6 +382,7 @@ fn flow(parts: Vec<(String, Style)>, between: &str, width: u16) -> Vec<Line<'sta
 fn diagram(
     workflow: &Workflow,
     task: &Task,
+    standing: &str,
     steps: &[StepRow],
     checks: &Checks,
     width: u16,
@@ -420,6 +418,7 @@ fn diagram(
     let at = back_at
         .and_then(|id| way.iter().position(|s| s.id == id))
         .unwrap_or(way.len());
+    let open = |state: &str| matches!(state, "running" | "waiting");
     let mark = |state: &str, running: Option<&StepRow>| {
         let (glyph, color) = match state {
             "" => ("○", QUIET),
@@ -427,7 +426,7 @@ fn diagram(
         };
         let time = running.map_or(String::new(), |row| format!(" {}", took(row)));
         let mut style = Style::new().fg(color);
-        if state == "running" {
+        if open(state) {
             style = style.bold();
         }
         (glyph, time, style)
@@ -442,10 +441,11 @@ fn diagram(
             Some(row) if index < at || row.round == task.round => row.state.as_str(),
             // It was passed by without running, or it is newer than this task.
             None if index < at => "skipped",
-            _ if here && task.state == "active" => "running",
+            _ if here && standing == "active" => "running",
+            _ if here && matches!(standing, "waiting" | "paused") => standing,
             _ => "",
         };
-        let running = rows.first().filter(|_| state == "running");
+        let running = rows.first().filter(|_| open(state));
         let (glyph, time, style) = mark(state, running.copied());
         let mut label = format!("{glyph} {}", step.id);
         let together = step.prompt.as_ref().map_or(1, |p| p.names().len());
@@ -468,7 +468,7 @@ fn diagram(
             continue;
         };
         let times = rows.iter().filter(|s| s.state != "interrupted").count();
-        let running = Some(*last).filter(|s| s.state == "running");
+        let running = Some(*last).filter(|s| open(&s.state));
         let (glyph, time, style) = mark(&last.state, running);
         let of = step
             .limit
@@ -504,12 +504,8 @@ fn draw_current(app: &mut App, frame: &mut Frame, area: Rect) {
         (None, Some(card)) if task.open() => card.situation.clone(),
         _ => outcome(&task),
     };
-    let (_, color) = state_style(
-        match (task.state.as_str(), app.card().is_some_and(|c| c.running)) {
-            ("active", false) => "interrupted",
-            (state, _) => state,
-        },
-    );
+    let standing = app.card().map_or("", |c| c.standing(&task));
+    let (_, color) = state_style(standing);
     top.extend(
         wrap(&situation, width, Style::new().fg(color).bold())
             .into_iter()
@@ -518,7 +514,7 @@ fn draw_current(app: &mut App, frame: &mut Frame, area: Rect) {
     if let Some(workflow) = &app.data.workflow {
         let checks = app.card().map(|c| c.project.settings.checks.clone());
         let checks = checks.unwrap_or_default();
-        top.extend(diagram(workflow, &task, &steps, &checks, width));
+        top.extend(diagram(workflow, &task, standing, &steps, &checks, width));
     }
     let mut about = format!("{} · {}", task.complexity, task.workflow);
     if task.run > 0 {
@@ -676,10 +672,11 @@ fn draw_tasks(app: &mut App, frame: &mut Frame, area: Rect) {
         halves(area, 55)
     };
     let tasks = std::mem::take(&mut app.data.tasks);
+    let card = app.card();
     let rows = tasks
         .iter()
         .map(|task| {
-            let (glyph, color) = state_style(&task.state);
+            let (glyph, color) = state_style(card.map_or("", |c| c.standing(task)));
             let mut spans = vec![
                 Span::styled(format!("{glyph} "), color),
                 Span::raw(format!("#{:<4} ", task.id)),
@@ -820,8 +817,16 @@ fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
         format!("{} · about {about}", topic.title)
     });
     let frame_block = block(&title, app.on_messages);
-    let inner = frame_block.inner(right);
+    let mut inner = frame_block.inner(right);
     frame.render_widget(frame_block, right);
+    if let Some(reason) = &app.data.reply_waits {
+        let text = format!("◷ The Lead's reply waits. {reason}");
+        let lines = wrap(&text, inner.width, Style::new().fg(Color::Yellow));
+        let height = (lines.len() as u16).min(inner.height);
+        inner.height -= height;
+        let place = Rect::new(inner.x, inner.y + inner.height, inner.width, height);
+        frame.render_widget(Paragraph::new(lines), place);
+    }
     let mut lines: Vec<(usize, Line)> = Vec::new();
     for (index, message) in app.data.messages.iter().enumerate() {
         let color = match message.author.as_str() {
@@ -928,17 +933,15 @@ fn draw_projects(app: &mut App, frame: &mut Frame, area: Rect) {
         .cards
         .iter()
         .map(|card| {
-            let active = card.current.as_ref().filter(|t| t.state == "active");
             let status = match &card.current {
                 _ if card.halted => "stopped",
-                Some(_) if active.is_some() && card.running => "active",
-                Some(_) if active.is_some() => "paused",
-                Some(task) => task.state.as_str(),
+                Some(task) => card.standing(task),
+                None if card.waits => "waiting",
+                None if card.running => "active",
                 None => "idle",
             };
             let (glyph, color) = state_style(match status {
                 "stopped" => "failed",
-                "paused" => "interrupted",
                 "idle" => "",
                 other => other,
             });

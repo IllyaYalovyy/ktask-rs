@@ -1,7 +1,7 @@
 //! Runs a project's queue: takes the next task through its workflow, step by step.
 use crate::{
     db::{Db, NewStep, Task},
-    files::{Every, Model, Project, hash},
+    files::{Every, Project, hash},
     git::{Delivered, Repo},
     lead::{Design, Final, Help, Report},
     process::{self, Line, Spec, Tick},
@@ -73,12 +73,21 @@ pub fn lock(project: &Project) -> Result<Option<File>> {
 
 /// Looks with a shared lock, so that several programs can look at the same time.
 pub fn running(project: &Project) -> bool {
-    File::create(project.dir.join("runner.lock")).is_ok_and(|file| {
+    held(project, "runner.lock")
+}
+
+fn held(project: &Project, lock: &str) -> bool {
+    File::create(project.dir.join(lock)).is_ok_and(|file| {
         matches!(
             file.try_lock_shared(),
             Err(std::fs::TryLockError::WouldBlock)
         )
     })
+}
+
+/// Whether a process replies to the owner.
+pub fn replying(project: &Project) -> bool {
+    held(project, "reply.lock")
 }
 
 /// Starts a runner, or a reply of the Lead, that lives on when this program ends.
@@ -134,12 +143,8 @@ pub fn run(project: Project) -> Result<()> {
     let crew = Crew::open(project, true)?;
     crew.db.set_meta("control", "")?;
     crew.db.set_meta("halted", "")?;
-    // Only a runner that died leaves a step running.
-    crew.db.conn.execute(
-        "UPDATE steps SET state='interrupted', sentence='The runner ended during this step.',
-           finished=started WHERE state='running' AND (task IS NOT NULL OR step='groom')",
-        [],
-    )?;
+    // Only a runner that died leaves a step open. A reply of the Lead is a process of its own.
+    crew.db.end_abandoned(false)?;
     crew.remove_old_logs()?;
     process::remove_old_scratch();
     let end = crew.run_queue();
@@ -155,7 +160,6 @@ pub fn run(project: Project) -> Result<()> {
         )?;
     }
     crew.db.set_meta("control", "")?;
-    crew.db.set_meta("waiting", "")?;
     if let Err(error) = &end {
         crew.db.set_meta("halted", &format!("{error:#}"))?;
         crew.db.event(None, &format!("Stopped: {error:#}"))?;
@@ -712,22 +716,27 @@ impl Crew {
 
     /// One reviewer's look at the work. Returns false if the owner interrupted.
     fn review(&self, review: &Reviewing, prompt: &str) -> Result<bool> {
-        // A model named like the prompt is that review's own.
-        let models = &self.config.models;
-        let end = self.turn::<Review>(Ask {
-            task: Some(review.task),
-            step: review.step,
-            kind: "reviewer",
-            model: models.get(prompt).unwrap_or(&models["reviewer"]),
-            session: None,
-            prompt: render(&self.project, prompt, review.vars)?,
-            schema: "review",
-            part: None,
-            workflow_hash: Some(review.version),
-            vars: review.vars.clone(),
-        })?;
-        let End::Answer { step, answer } = end else {
-            return Ok(false);
+        let (step, answer) = loop {
+            // A model named like the prompt is that review's own.
+            let model = self.model(prompt, "reviewer")?;
+            let end = self.turn::<Review>(Ask {
+                task: Some(review.task),
+                step: review.step,
+                kind: "reviewer",
+                role: prompt,
+                model: &model,
+                session: None,
+                prompt: render(&self.project, prompt, review.vars)?,
+                schema: "review",
+                part: None,
+                workflow_hash: Some(review.version),
+                vars: review.vars.clone(),
+            })?;
+            match end {
+                End::Answer { step, answer } => break (step, answer),
+                End::ModelChanged => {}
+                End::Interrupted | End::Blocked(_) => return Ok(false),
+            }
         };
         self.db
             .conn
@@ -879,13 +888,6 @@ impl Crew {
         self.db.set(task.id, "summary", summary)
     }
 
-    fn developer_model(&self, task: &Task) -> Result<&Model> {
-        self.config
-            .models
-            .get(&task.complexity)
-            .with_context(|| format!("config.yaml has no model for {}", task.complexity))
-    }
-
     fn developer_step(
         &self,
         task: &Task,
@@ -894,7 +896,7 @@ impl Crew {
         vars: Vars,
         version: &str,
     ) -> Result<Outcome> {
-        let model = self.developer_model(task)?;
+        let model = self.model(&task.complexity, "developer")?;
         // The developer keeps its session for the whole task while the model stays the same.
         let label = [Some(&model.model), model.effort.as_ref()];
         let label = label
@@ -916,20 +918,23 @@ impl Crew {
             .and_then(|s| s.session.clone());
         let resumes =
             session.is_some() && before.is_some_and(|s| s.state != "passed" && s.step == step.id);
-        let prompt = if resumes { "developer-resume" } else { prompt };
+        let starts = if resumes { "developer-resume" } else { prompt };
         let end = self.turn::<Work>(Ask {
             task: Some(task),
             step: &step.id,
             kind: "developer",
-            model,
+            role: &task.complexity,
+            model: &model,
             session,
-            prompt: render(&self.project, prompt, &vars)?,
+            prompt: render(&self.project, starts, &vars)?,
             schema: "work",
             part: None,
             workflow_hash: Some(version),
-            vars,
+            vars: vars.clone(),
         })?;
         match end {
+            // The new model starts this step anew, on the work as it is.
+            End::ModelChanged => self.developer_step(task, step, prompt, vars, version),
             End::Interrupted => Ok(Outcome::Interrupted),
             End::Blocked(question) => Ok(Outcome::Blocked(question)),
             End::Answer { step, answer } if answer.result == "blocked" => {

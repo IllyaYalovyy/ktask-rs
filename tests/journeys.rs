@@ -1284,6 +1284,121 @@ fn an_exported_project_goes_on_in_another_place() {
     assert!(world.ok(&["-p", "moved", "show", "1"]).contains("done"));
 }
 
+#[test]
+fn a_limit_is_shown_as_waiting_and_checked_again_when_the_owner_asks() {
+    let world = World::new();
+    world.limit("work.1");
+    world.limit("work.2");
+    world.fake("work.3.sh", "touch ok");
+    world.ok(&["add", "Patience"]);
+    assert!(
+        world
+            .refused(&["check-limit"])
+            .contains("Nothing waits for a limit.")
+    );
+    world.ok(&["run", "--detach"]);
+    let status = world.until(
+        &["status"],
+        "#1 waits. The claude limit is reached for claude-",
+    );
+    assert!(status.contains("#1    waiting"), "{status}");
+    let shown = world.ok(&["show", "1"]);
+    assert!(
+        shown.contains("implement  waiting") && !shown.contains("running"),
+        "{shown}"
+    );
+    // The limit still holds, so it waits again, in the same session.
+    world.ok(&["check-limit"]);
+    support_wait(&world, "work.2");
+    world.until(&["status"], "#1 waits.");
+    world.ok(&["check-limit"]);
+    support_wait(&world, "work.3");
+    assert!(
+        world
+            .prompt("work.3")
+            .starts_with("session=work-session-1\n")
+    );
+    finish(&world);
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
+fn another_model_goes_on_at_once_when_the_first_one_reached_its_limit() {
+    let world = World::new();
+    world.limit("work.1");
+    world.fake("work.2.sh", "touch ok");
+    world.ok(&["add", "Switch"]);
+    world.ok(&["run", "--detach"]);
+    world.until(&["status"], "#1 waits.");
+    world.setting(
+        "M:  {provider: claude, model: claude-opus-5-5, effort: high}",
+        "M:  {provider: claude, model: another-model}",
+    );
+    finish(&world);
+    let shown = world.ok(&["show", "1"]);
+    assert!(
+        shown.contains("done") && shown.contains("The owner chose another model, which goes on."),
+        "{shown}"
+    );
+    // A new model has not read the old one's session, so it gets the whole task.
+    let asked = world.prompt("work.2");
+    assert!(
+        asked.starts_with("session=None\n") && asked.contains("Switch"),
+        "{asked}"
+    );
+}
+
+#[test]
+fn a_reply_that_waits_for_a_limit_neither_hides_nor_blocks_the_work() {
+    let world = World::new();
+    world.limit("reply.1");
+    let ask = format!(
+        "{} ask 'Which way?' > answer",
+        env!("CARGO_BIN_EXE_ktask-mk4")
+    );
+    world.fake(
+        "work.1.sh",
+        &format!("while [ ! -e \"$FAKE/go\" ]; do sleep 0.05; done; {ask}"),
+    );
+    world.fake("work.2.sh", &format!("{ask}; touch ok"));
+    world.ok(&["add", "Talk"]);
+    world.ok(&["say", "--task", "1", "How is it?"]);
+    world.until(&["show", "1"], "reply      waiting");
+    world.ok(&["run", "--detach"]);
+    support_wait(&world, "work.1");
+    let status = world.ok(&["status"]);
+    assert!(
+        status.contains("Working on #1: implement.") && status.contains("#1    active"),
+        "{status}"
+    );
+    let shown = world.ok(&["show", "1"]);
+    assert!(
+        shown.contains("reply      waiting") && shown.contains("implement  running"),
+        "{shown}"
+    );
+    // Now the developer needs the Lead, who still waits: so does the task, and Pause works.
+    world.fake("go", "");
+    world.until(&["status"], "#1 waits. The claude limit is reached");
+    assert!(world.ok(&["show", "1"]).contains("implement  waiting"));
+    world.ok(&["pause"]);
+    finish(&world);
+    assert!(world.ok(&["status"]).contains("#1    paused"));
+    world.ok(&["run", "--detach"]);
+    world.until(&["status"], "#1 waits.");
+    world.ok(&["check-limit"]);
+    finish(&world);
+    let shown = world.ok(&["show", "1"]);
+    assert!(
+        shown.contains("done") && !shown.contains("waiting"),
+        "{shown}"
+    );
+    assert!(world.ok(&["discussion", "1"]).contains("Understood."));
+    assert_eq!(
+        world.published("answer").as_deref(),
+        Some("Do it the simple way.\n")
+    );
+}
+
 /// Waits for an agent's turn to begin, which the fake agent marks with a file.
 fn support_wait(world: &World, turn: &str) {
     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);

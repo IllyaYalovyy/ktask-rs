@@ -19,6 +19,10 @@ pub struct Card {
     pub running: bool,
     pub current: Option<Task>,
     pub situation: String,
+    /// The runner does nothing until a provider accepts work again.
+    pub waits: bool,
+    /// Something waits for a provider's limit: the runner or a reply of the Lead.
+    pub limited: bool,
     /// The runner ended with an error.
     pub halted: bool,
     pub queued: usize,
@@ -48,6 +52,8 @@ pub struct Data {
     pub developer: String,
     /// Messages about the shown task: all and unread.
     pub talk: (i64, i64),
+    /// Why the Lead's reply in the selected topic does not come yet.
+    pub reply_waits: Option<String>,
 }
 
 /// A log or a prompt over the whole screen.
@@ -92,6 +98,8 @@ impl App {
                     running: false,
                     current: None,
                     situation: String::new(),
+                    waits: false,
+                    limited: false,
                     halted: false,
                     queued: 0,
                     incoming: 0,
@@ -208,7 +216,7 @@ impl App {
                     None => card.current.clone().or(db.queue()?.into_iter().next()),
                 };
                 if let Some(task) = &shown {
-                    data.steps = db.steps(task.id)?;
+                    data.steps = cli::steps(&card.project, db, task.id)?;
                     data.workflow = card.project.workflow(&task.workflow).ok();
                     // The one that worked, or before that the one that will.
                     let used = data.steps.iter().rev().find(|s| s.kind == "developer");
@@ -253,6 +261,13 @@ impl App {
                 let selected = kept.unwrap_or(self.list().selected);
                 if let Some(topic) = data.topics.get(selected) {
                     data.messages = db.messages("m.topic = ?1", topic.id)?;
+                    if engine::replying(&card.project) {
+                        let waits = db.query_steps(
+                            "WHERE step='reply' AND state='waiting' AND task IS ?1",
+                            [topic.task],
+                        )?;
+                        data.reply_waits = waits.into_iter().next().map(|s| s.sentence);
+                    }
                     db.conn.execute(
                         "UPDATE messages SET seen=1 WHERE topic=?1 AND NOT seen",
                         [topic.id],
@@ -337,6 +352,14 @@ impl Card {
         let queue = self.db.queue()?;
         self.current = self.db.next()?;
         self.situation = cli::situation(&self.project, &self.db)?;
+        let replying = engine::replying(&self.project);
+        self.waits = self.running && self.db.runner_waits()?.is_some();
+        self.limited = self.db.conn.query_row(
+            "SELECT EXISTS (SELECT 1 FROM steps WHERE state='waiting'
+               AND CASE step WHEN 'reply' THEN ?1 ELSE ?2 END)",
+            [replying, self.running],
+            |r| r.get(0),
+        )?;
         self.queued = queue.len();
         self.halted = !self.db.meta("halted")?.is_empty() && !self.running;
         self.attention = queue
@@ -353,10 +376,15 @@ impl Card {
         Ok(())
     }
 
+    /// What a task of this project is really doing.
+    pub fn standing<'a>(&self, task: &'a Task) -> &'a str {
+        cli::standing(task, self.running, self.waits)
+    }
+
     /// How long the active task has been worked on, without the time it stood still.
     pub fn elapsed(&self) -> Option<i64> {
         let task = self.current.as_ref().filter(|t| t.state == "active")?;
-        worked(&self.db.steps(task.id).ok()?)
+        worked(&cli::steps(&self.project, &self.db, task.id).ok()?)
     }
 }
 

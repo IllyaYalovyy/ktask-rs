@@ -10,11 +10,6 @@ fn local(at: i64) -> OffsetDateTime {
         .to_offset(offset)
 }
 
-pub fn clock(at: i64) -> String {
-    let t = local(at);
-    format!("{:02}:{:02}", t.hour(), t.minute())
-}
-
 /// The day and the time, always both: a column of them reads as one table.
 pub fn when(at: i64) -> String {
     let t = local(at);

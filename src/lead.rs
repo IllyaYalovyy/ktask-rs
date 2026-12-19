@@ -127,55 +127,66 @@ impl Crew {
         vars: Vars,
         workflow_hash: Option<&str>,
     ) -> Result<End<T>> {
-        let lock = File::create(self.project.dir.join("lead.lock"))?;
-        lock.lock()?;
-        let model = &self.config.models["lead"];
-        let label = model.label();
-        let kept = self.db.meta("lead_session")?;
-        // "session turns label", written below.
-        let mut parts = kept.splitn(3, ' ');
-        let (id, turns) = (
-            parts.next().unwrap_or_default(),
-            parts.next().unwrap_or("0"),
-        );
-        let turns: i64 = turns.parse().unwrap_or(0);
-        let context: i64 = self.db.meta(&format!("context:{id}"))?.parse().unwrap_or(0);
-        // A provider that does not say how full the session is gets a fixed number of turns.
-        let full = context > self.config.lead_session_tokens || (context == 0 && turns >= 12);
-        let goes_on = !id.is_empty() && parts.next() == Some(&label) && !full;
-        let end = self.turn::<WithMemory<T>>(Ask {
-            task,
-            step,
-            kind: "lead",
-            model,
-            session: goes_on.then(|| id.to_owned()),
-            prompt: render(&self.project, prompt, &vars)?,
-            schema: "lead",
-            part: Some(part),
-            workflow_hash,
-            vars,
-        })?;
-        let (step, answer) = match end {
-            End::Answer { step, answer } => (step, answer),
-            End::Interrupted => return Ok(End::Interrupted),
-            End::Blocked(question) => return Ok(End::Blocked(question)),
-        };
-        let session: Option<String> =
-            self.db
-                .conn
-                .query_row("SELECT session FROM steps WHERE id=?1", [step], |r| {
-                    r.get(0)
-                })?;
-        if let Some(session) = session {
-            let turns = if session == id { turns + 1 } else { 1 };
-            self.db
-                .set_meta("lead_session", &format!("{session} {turns} {label}"))?;
+        loop {
+            let model = self.model("lead", "lead")?;
+            let mut ask = Ask {
+                task,
+                step,
+                kind: "lead",
+                role: "lead",
+                model: &model,
+                session: None,
+                prompt: render(&self.project, prompt, &vars)?,
+                schema: "lead",
+                part: Some(part),
+                workflow_hash,
+                vars: vars.clone(),
+            };
+            let opened = self.begin(&ask)?;
+            let lock = File::create(self.project.dir.join("lead.lock"))?;
+            if !self.wait_for_lead(&lock)? {
+                self.close(opened);
+                self.db
+                    .end_step(opened, "interrupted", "Interrupted by the owner.", None)?;
+                return Ok(End::Interrupted);
+            }
+            let label = model.label();
+            let kept = self.db.meta("lead_session")?;
+            // "session turns label", written below.
+            let mut parts = kept.splitn(3, ' ');
+            let (id, turns) = (
+                parts.next().unwrap_or_default(),
+                parts.next().unwrap_or("0"),
+            );
+            let turns: i64 = turns.parse().unwrap_or(0);
+            let context: i64 = self.db.meta(&format!("context:{id}"))?.parse().unwrap_or(0);
+            // A provider that does not say how full the session is gets a fixed number of turns.
+            let full = context > self.config.lead_session_tokens || (context == 0 && turns >= 12);
+            let goes_on = !id.is_empty() && parts.next() == Some(&label) && !full;
+            ask.session = goes_on.then(|| id.to_owned());
+            let (step, answer) = match self.take::<WithMemory<T>>(opened, ask)? {
+                End::Answer { step, answer } => (step, answer),
+                End::Interrupted => return Ok(End::Interrupted),
+                End::Blocked(question) => return Ok(End::Blocked(question)),
+                End::ModelChanged => continue,
+            };
+            let session: Option<String> =
+                self.db
+                    .conn
+                    .query_row("SELECT session FROM steps WHERE id=?1", [step], |r| {
+                        r.get(0)
+                    })?;
+            if let Some(session) = session {
+                let turns = if session == id { turns + 1 } else { 1 };
+                self.db
+                    .set_meta("lead_session", &format!("{session} {turns} {label}"))?;
+            }
+            self.remember(&answer.memory)?;
+            return Ok(End::Answer {
+                step,
+                answer: answer.answer,
+            });
         }
-        self.remember(&answer.memory)?;
-        Ok(End::Answer {
-            step,
-            answer: answer.answer,
-        })
     }
 
     pub fn memory(&self) -> Result<String> {
@@ -349,6 +360,8 @@ impl Crew {
         // has answered.
         let lock = File::create(self.project.dir.join("reply.lock"))?;
         lock.lock()?;
+        // Only one replies at a time, so what is still open is of one that is gone.
+        self.db.end_abandoned(true)?;
         loop {
             let Some(first) = self
                 .db

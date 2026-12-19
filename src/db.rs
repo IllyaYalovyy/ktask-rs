@@ -170,7 +170,10 @@ pub struct NewStep<'a> {
 
 /// Databases made before a column existed get it here. A new database gets it from the schema.
 fn add_new_columns(conn: &Connection) -> Result<()> {
-    const COLUMNS: [(&str, &str, &str); 1] = [("tasks", "fault", "INTEGER NOT NULL DEFAULT 0")];
+    const COLUMNS: [(&str, &str, &str); 2] = [
+        ("tasks", "fault", "INTEGER NOT NULL DEFAULT 0"),
+        ("steps", "until", "INTEGER"),
+    ];
     for (table, column, kind) in COLUMNS {
         let known = |name: &str| {
             conn.query_row(
@@ -196,13 +199,17 @@ fn add_new_columns(conn: &Connection) -> Result<()> {
 const TASKS: &str = "SELECT t.*, (SELECT group_concat(needs) FROM needs WHERE task = t.id) AS needs
                      FROM tasks t";
 
-/// Databases made before the operator list who can take a step or write a message. SQLite can
-/// only drop such a rule by copying the table.
-fn allow_new_roles(conn: &Connection) -> Result<()> {
-    const RULES: [(&str, &str); 2] = [
+/// Older databases list who can take a step or write a message, and the states of a step. SQLite
+/// can only drop such a rule by copying the table.
+fn drop_old_rules(conn: &Connection) -> Result<()> {
+    const RULES: [(&str, &str); 3] = [
         (
             "steps",
             " CHECK (kind IN ('lead','developer','reviewer','check','git'))",
+        ),
+        (
+            "steps",
+            " CHECK (state IN ('running','passed','failed','interrupted','error'))",
         ),
         (
             "messages",
@@ -242,7 +249,7 @@ impl Db {
         conn.pragma_update(None, "journal_mode", "WAL")?;
         conn.pragma_update(None, "synchronous", "NORMAL")?;
         conn.pragma_update(None, "foreign_keys", true)?;
-        allow_new_roles(&conn)?;
+        drop_old_rules(&conn)?;
         add_new_columns(&conn)?;
         conn.execute_batch(include_str!("schema.sql"))?;
         Ok(Self { conn })
@@ -545,6 +552,73 @@ impl Db {
         Ok(())
     }
 
+    /// Marks steps as waiting: nothing happens in them until `until`, or until the owner asks.
+    pub fn hold_steps(&self, steps: &[i64], sentence: &str, until: Option<i64>) -> Result<()> {
+        for step in steps {
+            self.conn.execute(
+                "UPDATE steps SET state='waiting', sentence=?2, until=?3 WHERE id=?1",
+                params![step, sentence, until],
+            )?;
+        }
+        Ok(())
+    }
+
+    /// Marks waiting steps as running again.
+    pub fn resume_steps(&self, steps: &[i64]) -> Result<()> {
+        for step in steps {
+            self.conn.execute(
+                "UPDATE steps SET state='running', sentence='', until=NULL
+                 WHERE id=?1 AND state='waiting'",
+                [step],
+            )?;
+        }
+        Ok(())
+    }
+
+    /// When a waiting step asks its provider again.
+    pub fn waits_until(&self, step: i64) -> Result<i64> {
+        Ok(self.conn.query_row(
+            "SELECT coalesce(until, 0) FROM steps WHERE id=?1",
+            [step],
+            |r| r.get(0),
+        )?)
+    }
+
+    /// Makes every waiting step ask its provider at once. Returns whether there was one.
+    pub fn check_limits(&self) -> Result<bool> {
+        let asked = self.conn.execute(
+            "UPDATE steps SET until=0 WHERE state='waiting' AND until IS NOT NULL",
+            [],
+        )?;
+        Ok(asked > 0)
+    }
+
+    /// Why the runner does nothing, if all it has begun waits. The Lead's replies to the owner
+    /// are not the runner's: work can go on beside them.
+    pub fn runner_waits(&self) -> Result<Option<String>> {
+        Ok(self
+            .conn
+            .query_row(
+                "SELECT sentence FROM steps WHERE state='waiting' AND step<>'reply'
+                   AND NOT EXISTS (SELECT 1 FROM steps WHERE state='running' AND step<>'reply')
+                 ORDER BY id DESC LIMIT 1",
+                [],
+                |r| r.get(0),
+            )
+            .optional()?)
+    }
+
+    /// Ends what a process left open that is gone: the runner, or the one that replies.
+    pub fn end_abandoned(&self, replies: bool) -> Result<()> {
+        self.conn.execute(
+            "UPDATE steps SET state='interrupted', sentence='ktask-mk4 ended during this step.',
+               finished=started, until=NULL
+             WHERE state IN ('running','waiting') AND (step='reply') = ?1",
+            [replies],
+        )?;
+        Ok(())
+    }
+
     pub fn step_session(&self, id: i64, session: &str) -> Result<()> {
         self.conn.execute(
             "UPDATE steps SET session=?2 WHERE id=?1",
@@ -747,32 +821,33 @@ mod tests {
     }
 
     #[test]
-    fn a_database_from_before_the_operator_keeps_its_rows_and_accepts_it() {
+    fn an_old_database_keeps_its_rows_and_accepts_new_roles_and_states() {
         let conn = Connection::open_in_memory().unwrap();
         conn.execute_batch(
             "CREATE TABLE steps (id INTEGER PRIMARY KEY AUTOINCREMENT,
-               kind TEXT NOT NULL CHECK (kind IN ('lead','developer','reviewer','check','git')));
+               kind TEXT NOT NULL CHECK (kind IN ('lead','developer','reviewer','check','git')),
+               state TEXT NOT NULL CHECK (state IN ('running','passed','failed','interrupted','error')));
              CREATE TABLE messages (id INTEGER PRIMARY KEY AUTOINCREMENT,
                author TEXT NOT NULL CHECK (author IN ('owner','lead','developer')));
-             INSERT INTO steps VALUES (7, 'lead'); INSERT INTO messages VALUES (3, 'owner');",
+             INSERT INTO steps VALUES (7, 'lead', 'passed'); INSERT INTO messages VALUES (3, 'owner');",
         )
         .unwrap();
         for _ in 0..2 {
-            allow_new_roles(&conn).unwrap();
+            drop_old_rules(&conn).unwrap();
         }
         conn.execute_batch(
-            "INSERT INTO steps (kind) VALUES ('operator');
+            "INSERT INTO steps (kind, state) VALUES ('operator', 'waiting');
              INSERT INTO messages (author) VALUES ('operator');",
         )
         .unwrap();
         let rows: String = conn
             .query_row(
-                "SELECT (SELECT group_concat(id || kind) FROM steps)
+                "SELECT (SELECT group_concat(id || kind || state) FROM steps)
                    || (SELECT group_concat(id || author) FROM messages)",
                 [],
                 |r| r.get(0),
             )
             .unwrap();
-        assert_eq!(rows, "7lead,8operator3owner,4operator");
+        assert_eq!(rows, "7leadpassed,8operatorwaiting3owner,4operator");
     }
 }

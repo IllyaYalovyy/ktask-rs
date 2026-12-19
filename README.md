@@ -49,6 +49,12 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   what lies beside the project's files, once that takes more than `tidy_above_mb`: it removes
   what nobody will use again, such as logs and dumps. Build results stay unless the disk is
   nearly full. It can remove only what the task itself left there and Git does not keep. Work never waits for the operator.
+- **Usage limits.** When a provider refuses work because a limit is reached, the step waits and is
+  shown as waiting (◷), with the time of the next check. Work goes on by itself at that time.
+  `l` on any screen, or `ktask-mk4 check-limit`, asks the provider at once, for example after a
+  reset or an upgrade. Choosing another model in Settings also ends the wait: the step starts
+  anew with that model, on the work as it is. A changed model counts from the next turn on,
+  without a restart. Pause and Stop work while something waits.
 - **Nothing is left behind.** Each step has a `/tmp` of its own, which is removed after the step.
   The branches of a delivered task are removed too: its work is one commit on the base branch.
 - **Health.** The list of projects and `ktask-mk4 stats` say in one sentence whether it is time for a

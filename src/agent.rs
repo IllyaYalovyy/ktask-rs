@@ -162,10 +162,13 @@ impl Report {
             "rate limit",
             "rate_limit",
             "usage limit",
-            "hit your limit",
             "too many requests",
         ];
-        if limits.iter().any(|words| lower.contains(words)) {
+        // "You've hit your limit", or with a model's name: "You've hit your Opus limit".
+        let hit = lower
+            .split_once("hit your ")
+            .is_some_and(|(_, rest)| rest.split_whitespace().take(3).any(|w| w == "limit"));
+        if hit || limits.iter().any(|words| lower.contains(words)) {
             self.limited_until.get_or_insert(0);
         }
         self.error = text.chars().take(600).collect();
@@ -423,5 +426,8 @@ mod tests {
         let mut report = Report::new(Provider::Codex);
         report.line(r#"{"type":"error","message":"Please sign in again"}"#);
         assert!(report.signed_out() && report.limited_until.is_none());
+        let mut report = Report::new(Provider::Claude);
+        report.fail("You've hit your Fable limit · resets Dec 20, 3pm");
+        assert_eq!(report.limited_until, Some(0));
     }
 }

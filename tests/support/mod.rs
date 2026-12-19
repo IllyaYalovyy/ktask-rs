@@ -160,6 +160,28 @@ impl World {
         fs::write(self.path("fake").join(name), content).unwrap();
     }
 
+    /// Lets an agent's turn end at a usage limit that resets in a day.
+    pub fn limit(&self, turn: &str) {
+        let now = std::time::UNIX_EPOCH.elapsed().unwrap().as_secs();
+        self.fake(&format!("{turn}.limit"), &(now + 86_400).to_string());
+    }
+
+    /// Waits until a command prints `text` and returns what it printed.
+    pub fn until(&self, args: &[&str], text: &str) -> String {
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
+        loop {
+            let printed = self.ok(args);
+            if printed.contains(text) {
+                return printed;
+            }
+            assert!(
+                std::time::Instant::now() < deadline,
+                "{args:?} never printed {text:?}:\n{printed}"
+            );
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+    }
+
     /// What the `m`-th command of an agent printed: `output("work.1", 1)`.
     pub fn output(&self, turn: &str, m: usize) -> String {
         fs::read_to_string(self.path("fake").join(format!("{turn}.output.{m}"))).unwrap_or_default()

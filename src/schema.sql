@@ -58,7 +58,11 @@ CREATE TABLE IF NOT EXISTS steps (
   kind TEXT NOT NULL,
   provider TEXT, model TEXT, effort TEXT, session TEXT,
   workflow TEXT, workflow_hash TEXT, prompt TEXT, prompt_hash TEXT,
-  state TEXT NOT NULL CHECK (state IN ('running','passed','failed','interrupted','error')),
+  -- running, waiting, passed, failed, interrupted or error. A waiting step does nothing until
+  -- its provider accepts work again; the sentence says why.
+  state TEXT NOT NULL,
+  -- When a waiting step asks its provider again; 0 is at once.
+  until INTEGER,
   sentence TEXT NOT NULL DEFAULT '',
   result TEXT,
   command TEXT, tree TEXT,
