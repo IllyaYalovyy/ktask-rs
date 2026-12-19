@@ -16,6 +16,8 @@ pub enum Delivered {
     Commit(String),
     /// The base branch got new commits; integrate and check again.
     Moved,
+    /// The files of the commit have not been checked. Nothing is published.
+    Unchecked,
 }
 
 impl Repo {
@@ -99,7 +101,7 @@ impl Repo {
         {
             self.save(other)?;
         }
-        let changed = self.git(&["status", "--porcelain"])?;
+        let changed = self.changes()?;
         if !changed.is_empty() {
             let files: Vec<&str> = changed
                 .lines()
@@ -118,6 +120,11 @@ impl Repo {
             self.git(&["checkout", "--quiet", "-B", &branch, &self.base_ref()])?;
         }
         Ok(())
+    }
+
+    /// The files that are not committed, one per line with what happened to each.
+    pub fn changes(&self) -> Result<String> {
+        self.git(&["status", "--porcelain"])
     }
 
     /// Leaves the folder on the base branch, with everything that is delivered.
@@ -216,7 +223,7 @@ impl Repo {
             self.git(&["checkout", "--quiet", "-B", &branch])?;
         }
         self.git(&["add", "--all"])?;
-        if !self.git(&["status", "--porcelain"])?.is_empty() || self.merging() {
+        if !self.changes()?.is_empty() || self.merging() {
             self.git(&["commit", "--quiet", "--no-verify", "-m", "Work in progress"])?;
         }
         Ok(())
@@ -293,8 +300,13 @@ impl Repo {
             .replace("HEAD:", ""))
     }
 
-    /// Makes one commit on the base branch and publishes it.
-    pub fn deliver(&self, message: &str) -> Result<Delivered> {
+    /// Makes one commit on the base branch and publishes it, if `checked` accepts its tree. It
+    /// is asked about the commit itself: the project's hooks can change files while it is made.
+    pub fn deliver(
+        &self,
+        message: &str,
+        checked: impl Fn(&str) -> Result<bool>,
+    ) -> Result<Delivered> {
         self.fetch()?;
         let base = self.git(&["rev-parse", &self.base_ref()])?;
         let saved = self.git(&["rev-parse", "HEAD"])?;
@@ -318,6 +330,11 @@ impl Repo {
             return Err(error.context("The commit was refused"));
         }
         let commit = self.git(&["rev-parse", "HEAD"])?;
+        if !checked(&self.tree()?)? {
+            // Back to the work, with whatever the hooks made of the files.
+            self.git(&["reset", "--quiet", "--soft", &saved])?;
+            return Ok(Delivered::Unchecked);
+        }
         match self.deliver {
             Delivery::Local => {
                 self.git(&[

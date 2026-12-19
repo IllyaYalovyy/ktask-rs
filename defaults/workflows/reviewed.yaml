@@ -7,6 +7,8 @@
 # A review takes a list of prompts: each gets a reviewer of its own, all at the same time.
 # again: the prompt for when the step comes round again in the same attempt.
 # only: [L, XL] skips the step for tasks of another complexity.
+# once_reviewed: names an earlier check that is enough once the work has had a review. The step
+# is then left for later, if the named one passed since the work last changed.
 # pass: and fail: name the next step. Without pass: the next step in the list follows.
 # limit: how often an attempt may come to a step. After that, exhausted: follows: the step's
 #   own, or the workflow's.
@@ -31,8 +33,12 @@ steps:
   - id: check
     check: focused
     fail: fix
+  # A repair goes back to the reviewers after `check` alone: should they send it back again,
+  # the full check would have run for nothing. `merged` runs it before anything is delivered.
+  # A project without a focused check runs it here every time.
   - id: full
     check: full
+    once_reviewed: check
     fail: fix
   # Four reviewers look at everything once, each with its own questions. Later reviews look
   # only at the repair.

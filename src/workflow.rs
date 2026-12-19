@@ -21,6 +21,9 @@ pub struct Step {
     pub again: Option<String>,
     pub output: Option<Output>,
     pub check: Option<Check>,
+    /// For a check: an earlier check step that is enough once the work has had a review. This one
+    /// is then left for later, if that step passed since the work last changed.
+    pub once_reviewed: Option<String>,
     pub git: Option<Git>,
     pub pass: Option<String>,
     pub fail: Option<String>,
@@ -166,6 +169,15 @@ impl Workflow {
                     step.id
                 );
             }
+            if let Some(other) = &step.once_reviewed {
+                let mut earlier = workflow.steps[..index].iter();
+                if step.check.is_none() || !earlier.any(|s| s.id == *other && s.check.is_some()) {
+                    bail!(
+                        "Step {}: only a check takes once_reviewed:, and it names an earlier check.",
+                        step.id
+                    );
+                }
+            }
             if workflow.steps[..index].iter().any(|s| s.id == step.id)
                 || step.id == DONE
                 || step.id == STOP
@@ -267,6 +279,8 @@ mod tests {
     fn unknown_targets_and_mixed_steps_are_refused() {
         let text = default_text("workflows/solo.yaml").unwrap();
         assert!(Workflow::parse(&text.replace("moved: integrate", "moved: nowhere")).is_err());
+        let ahead = "id: start\n    once_reviewed: full";
+        assert!(Workflow::parse(&text.replace("id: start", ahead)).is_err());
         assert!(Workflow::parse(&text.replace("limit: 5", "limit: 5\n    only: [big]")).is_err());
         assert!(
             Workflow::parse(&text.replace("    check: full", "    check: full\n    git: deliver"))

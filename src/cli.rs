@@ -198,7 +198,7 @@ pub fn main() -> Result<()> {
             let name = name.clone().unwrap_or_else(|| folder_name(&root));
             let quoted = |text: &str| serde_json::to_string(text);
             let mut yaml = format!(
-                "root: {}\nbase: {}\n# push publishes each task to origin, and a task is done only when origin has it; local\n# commits to this branch in the folder and pushes nothing.\ndeliver: {deliver}\n# Shell commands, run in the project's folder. focused runs after each change.\nchecks:\n",
+                "root: {}\nbase: {}\n# push publishes each task to origin, and a task is done only when origin has it; local\n# commits to this branch in the folder and pushes nothing.\ndeliver: {deliver}\n# Shell commands, run in the project's folder. focused is a short check that runs after each change;\n# with it, a repair is reviewed before full runs. full has to pass before anything is delivered;\n# with focused and no full, a finished task waits until you set full.\nchecks:\n",
                 quoted(&root.to_string_lossy())?,
                 quoted(base)?
             );

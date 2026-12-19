@@ -580,6 +580,281 @@ fn three_repairs_are_the_limit_and_failing_checks_do_not_count() {
     assert!(world.published("fixed").is_some());
 }
 
+/// A full check that notes the files of each of its runs beside the project.
+const NOTED: &str = "git rev-parse 'HEAD^{tree}' >> ../fake/full-runs";
+
+/// The files of each run of the noted full check, oldest first.
+fn full_runs(world: &World) -> Vec<String> {
+    let noted = std::fs::read_to_string(world.path("fake/full-runs")).unwrap();
+    noted.lines().map(str::to_owned).collect()
+}
+
+#[test]
+fn a_repair_goes_to_review_after_the_short_check_if_the_project_has_one() {
+    // The last two: the project has none, and the workflow leaves it out for a task of this size.
+    for (workflow, focused, scoped, short) in [
+        ("end-to-end", "test -f ok", false, true),
+        // Like a formatter: it changes a file each time, and still covers the repair.
+        ("reviewed", "test -f ok && echo x >> formatted", false, true),
+        ("end-to-end", "", false, false),
+        ("end-to-end", "test -f ok", true, false),
+    ] {
+        let world = World::with_exact_checks("test -f ok", NOTED);
+        let setting = match focused {
+            "" => "focused: null".into(),
+            command => format!("focused: '{command}'"),
+        };
+        project_setting(&world, r#"focused: "test -f ok""#, &setting);
+        if scoped {
+            let text = world.ok(&["files", "show", "workflows/end-to-end.yaml"]);
+            let step = "    check: focused\n";
+            let only = format!("{step}    only: [L, XL]\n");
+            std::fs::create_dir_all(world.path("mk4/workflows")).unwrap();
+            let file = world.path("mk4/workflows/end-to-end.yaml");
+            std::fs::write(file, text.replace(step, &only)).unwrap();
+        }
+        world.fake("work.1.sh", "touch ok");
+        let found = problem("Crashes on start");
+        world.fake("review.1.json", &format!(r#"{{"blockers":[{found}]}}"#));
+        // The repair breaks the short check, and its fix goes the same short way.
+        world.fake("work.2.sh", if short { "rm ok" } else { "touch repaired" });
+        world.fake("work.3.sh", "touch ok repaired");
+        world.fake(
+            "review.2.sh",
+            "cp ../fake/full-runs ../fake/before-second-review",
+        );
+        world.ok(&["add", "Start", "--workflow", workflow]);
+        world.ok(&["run"]);
+
+        let shown = world.ok(&["show", "1"]);
+        assert!(shown.contains("done"), "{shown}");
+        let before = std::fs::read_to_string(world.path("fake/before-second-review")).unwrap();
+        let runs = full_runs(&world);
+        // The starting code and the first implementation, and then the repaired result.
+        assert_eq!(runs.len(), 3, "{runs:?}\n{shown}");
+        assert_eq!(before.lines().count(), if short { 2 } else { 3 }, "{shown}");
+        let delivered = world.git("origin.git", &["rev-parse", "main^{tree}"]);
+        assert_eq!(runs.last(), Some(&delivered), "{shown}");
+        // Nobody takes the run on the files before the repair for one on these.
+        let second = world.prompt("review.2");
+        let full = second.lines().find(|line| line.starts_with("- full: "));
+        let expected = if short {
+            "- full: skipped. Not run yet: it runs before delivery."
+        } else {
+            "- full: passed. "
+        };
+        assert_eq!(
+            full.map(str::trim_end),
+            Some(expected.trim_end()),
+            "{second}"
+        );
+    }
+}
+
+#[test]
+fn a_full_check_that_fails_after_the_review_goes_back_to_the_developer() {
+    let world = World::with_checks("test -f ok", "test ! -f bad");
+    world.fake("work.1.sh", "touch ok");
+    let found = problem("Crashes on start");
+    world.fake("review.1.json", &format!(r#"{{"blockers":[{found}]}}"#));
+    world.fake("work.2.sh", "touch bad");
+    // Nothing was delivered when the developer hears of it.
+    world.fake(
+        "work.3.sh",
+        "test -z \"$(git ls-tree origin/main ok bad)\"; rm bad",
+    );
+    world.ok(&["add", "Start"]);
+    world.ok(&["run"]);
+    let fix = world.prompt("work.3");
+    assert!(
+        fix.contains("fix 1 of 5") && fix.contains("The check `{ test ! -f bad; }"),
+        "{fix}"
+    );
+    // The reviewer of the fix is not shown the failure of files that no longer exist.
+    let after = world.prompt("review.3");
+    assert!(
+        after.contains("- check: passed") && !after.contains("merged: failed"),
+        "{after}"
+    );
+    assert!(world.ok(&["show", "1"]).contains("done"));
+    assert!(world.published("ok").is_some() && world.published("bad").is_none());
+}
+
+#[test]
+fn files_that_the_full_check_did_not_pass_on_are_not_delivered() {
+    // Like a lock file, the check writes one after the version, also when it was already checked.
+    let full = format!("{NOTED}; test ! -f VERSION || cp VERSION lock");
+    let world = World::with_exact_checks("true", &full);
+    for file in ["VERSION", "lock"] {
+        std::fs::write(world.path("other").join(file), "1.1.0\n").unwrap();
+    }
+    world.git("other", &["add", "--all"]);
+    world.git("other", &["commit", "-qm", "Release"]);
+    world.git("other", &["push", "-q"]);
+    world.fake("work.1.sh", "touch ok");
+    // The last full check before delivery is the one that rewrites the lock file.
+    world.fake("version.1.sh", "echo 1.1.1 > VERSION");
+    world.ok(&["add", "Fix a bug"]);
+    world.ok(&["run"]);
+    let fix = world.prompt("work.2");
+    assert!(
+        fix.contains("has not passed on exactly the files to deliver") && fix.contains("M lock"),
+        "{fix}"
+    );
+    let delivered = world.git("origin.git", &["rev-parse", "main^{tree}"]);
+    assert_eq!(full_runs(&world).last(), Some(&delivered));
+    assert_eq!(world.published("lock").as_deref(), Some("1.1.1\n"));
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
+fn what_a_commit_hook_changes_is_checked_before_it_is_published() {
+    for delivery in ["push", "local"] {
+        let world = World::with_exact_checks("true", NOTED);
+        project_setting(&world, "deliver: push", &format!("deliver: {delivery}"));
+        // Like a formatter that stages what it changed.
+        let hook = world.path("toy/.git/hooks/pre-commit");
+        std::fs::write(
+            &hook,
+            "#!/bin/sh\nif grep -qx hi greeting; then echo 'hi!' > greeting; git add greeting; fi\n",
+        )
+        .unwrap();
+        let executable = std::os::unix::fs::PermissionsExt::from_mode(0o755);
+        std::fs::set_permissions(&hook, executable).unwrap();
+        world.fake("work.1.sh", "echo hi > greeting");
+        world.ok(&["add", "Greet"]);
+        world.ok(&["run"]);
+        let fix = world.prompt("work.2");
+        assert!(
+            fix.contains("has not passed on exactly the files to deliver")
+                && fix.contains("M  greeting"),
+            "{delivery}: {fix}"
+        );
+        let repository = if delivery == "push" {
+            "origin.git"
+        } else {
+            "toy"
+        };
+        let delivered = world.git(repository, &["rev-parse", "main^{tree}"]);
+        assert_eq!(full_runs(&world).last(), Some(&delivered), "{delivery}");
+        assert_eq!(world.git(repository, &["show", "main:greeting"]), "hi!");
+        assert!(world.ok(&["show", "1"]).contains("done"), "{delivery}");
+    }
+}
+
+#[test]
+fn a_full_check_that_rewrites_a_file_does_not_pass_the_files_it_was_given() {
+    // It refreshes the lock file and then tests what it wrote.
+    let world = World::with_exact_checks("true", &format!("echo new > lock; {NOTED}"));
+    std::fs::write(world.path("other/lock"), "old\n").unwrap();
+    world.git("other", &["add", "--all"]);
+    world.git("other", &["commit", "-qm", "Lock"]);
+    world.git("other", &["push", "-q"]);
+    // The old file is put back twice: before the first full check of the work, and after it.
+    world.fake("work.1.sh", "touch ok; echo old > lock");
+    world.fake("version.1.sh", "echo old > lock");
+    world.ok(&["add", "Start"]);
+    world.ok(&["run"]);
+    assert_eq!(world.published("lock").as_deref(), Some("new\n"));
+    let delivered = world.git("origin.git", &["rev-parse", "main^{tree}"]);
+    assert_eq!(full_runs(&world).last(), Some(&delivered));
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
+fn a_pass_recorded_before_the_upgrade_is_checked_again() {
+    // It refreshes the lock file and then tests what it wrote.
+    let world = World::with_exact_checks("true", &format!("{NOTED}; echo new > lock"));
+    std::fs::write(world.path("other/lock"), "old\n").unwrap();
+    world.git("other", &["add", "--all"]);
+    world.git("other", &["commit", "-qm", "Lock"]);
+    world.git("other", &["push", "-q"]);
+    // The first full check of the work gets the old lock file, and the task then waits.
+    world.fake("work.1.sh", "touch ok; echo old > lock");
+    let found = problem("Crashes on start");
+    world.fake("review.1.json", &format!(r#"{{"blockers":[{found}]}}"#));
+    world.fake(
+        "work.2.json",
+        r#"{"result":"blocked","blocked_on":"a key"}"#,
+    );
+    world.ok(&["add", "Start"]);
+    world.ok(&["run"]);
+    let tested = full_runs(&world)[1].clone();
+    // The database as 0.6.0 left it: that run passed the tree it was given, and no more.
+    let db = rusqlite::Connection::open(world.path("mk4/projects/toy/project.db")).unwrap();
+    db.execute("ALTER TABLE steps DROP COLUMN verified_tree", [])
+        .unwrap();
+    drop(db);
+    // The repair puts the old lock file back, so the files are those of the old pass.
+    world.fake("work.3.sh", "echo old > lock");
+    world.ok(&["retry", "1"]);
+    world.ok(&["run"]);
+    let runs = full_runs(&world);
+    assert_eq!(runs.get(2), Some(&tested), "not run again: {runs:?}");
+    assert_eq!(world.published("lock").as_deref(), Some("new\n"));
+    let delivered = world.git("origin.git", &["rev-parse", "main^{tree}"]);
+    assert_eq!(runs.last(), Some(&delivered), "{runs:?}");
+    // What has passed since the upgrade is not run again.
+    world.ok(&["add", "Nothing to change"]);
+    world.ok(&["run"]);
+    assert_eq!(full_runs(&world), runs);
+    let shown = world.ok(&["show", "2"]);
+    for step in [" start ", " full ", " merged "] {
+        let line = shown.lines().find(|line| line.contains(step)).unwrap();
+        assert!(
+            line.contains("Passed before on exactly these files."),
+            "{shown}"
+        );
+    }
+}
+
+#[test]
+fn a_project_with_only_a_short_check_delivers_once_it_has_a_full_one() {
+    let world = World::with_exact_checks("true", NOTED);
+    let settings = world.path("mk4/projects/toy/project.yaml");
+    std::fs::copy(&settings, world.path("fake/project.yaml")).unwrap();
+    let full = format!("full: {}", serde_json::to_string(NOTED).unwrap());
+    project_setting(&world, &full, "full: null");
+    world.fake("work.1.sh", "touch ok");
+    // While the next task is built, the owner sets the check and tries the first one again.
+    let mk4 = env!("CARGO_BIN_EXE_ktask-mk4");
+    world.fake(
+        "work.2.sh",
+        &format!(
+            "test -z \"$(git ls-tree origin/main ok)\"
+             {mk4} show 1 > ../fake/held
+             cp ../fake/project.yaml ../mk4/projects/toy/project.yaml
+             {mk4} retry 1
+             echo two > two"
+        ),
+    );
+    world.ok(&["add", "One"]);
+    world.ok(&["add", "Two"]);
+    world.ok(&["run"]);
+    let held = std::fs::read_to_string(world.path("fake/held")).unwrap();
+    assert!(
+        held.contains("blocked") && held.contains("Set full under checks in project.yaml"),
+        "{held}"
+    );
+    // The same runner took it up again, and nobody had to repair anything.
+    assert!(world.published("ok").is_some() && world.published("two").is_some());
+    let shown = world.ok(&["show", "1"]);
+    assert!(
+        shown.contains("done") && !shown.contains(" fix "),
+        "{shown}"
+    );
+    let delivered = world.git("origin.git", &["rev-parse", "main^{tree}"]);
+    assert_eq!(full_runs(&world).last(), Some(&delivered));
+
+    // A project without any check has nothing to wait for.
+    project_setting(&world, r#"focused: "true""#, "focused: null");
+    project_setting(&world, &full, "full: null");
+    world.fake("work.3.sh", "echo three > three");
+    world.ok(&["add", "Three"]);
+    world.ok(&["run"]);
+    assert!(world.published("three").is_some());
+}
+
 #[test]
 fn a_check_that_fails_after_the_last_call_is_still_fixed() {
     // Newer work on the base branch breaks the check after the Lead has accepted.

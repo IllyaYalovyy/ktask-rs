@@ -170,9 +170,11 @@ pub struct NewStep<'a> {
 
 /// Databases made before a column existed get it here. A new database gets it from the schema.
 fn add_new_columns(conn: &Connection) -> Result<()> {
-    const COLUMNS: [(&str, &str, &str); 2] = [
+    const COLUMNS: [(&str, &str, &str); 3] = [
         ("tasks", "fault", "INTEGER NOT NULL DEFAULT 0"),
         ("steps", "until", "INTEGER"),
+        // Stays empty for older checks: whether they changed files was not recorded.
+        ("steps", "verified_tree", "TEXT"),
     ];
     for (table, column, kind) in COLUMNS {
         let known = |name: &str| {
@@ -548,6 +550,16 @@ impl Db {
         self.conn.execute(
             "UPDATE steps SET state=?2, sentence=?3, result=?4, finished=?5 WHERE id=?1",
             params![id, state, sentence, result, now()],
+        )?;
+        Ok(())
+    }
+
+    /// Ends a check that ran and passed, together with the tree it vouches for, if any.
+    pub fn pass_check(&self, id: i64, sentence: &str, verified: Option<&str>) -> Result<()> {
+        self.conn.execute(
+            "UPDATE steps SET state='passed', sentence=?2, verified_tree=?3, finished=?4
+             WHERE id=?1",
+            params![id, sentence, verified, now()],
         )?;
         Ok(())
     }

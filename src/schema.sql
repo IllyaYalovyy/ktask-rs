@@ -66,6 +66,8 @@ CREATE TABLE IF NOT EXISTS steps (
   sentence TEXT NOT NULL DEFAULT '',
   result TEXT,
   command TEXT, tree TEXT,
+  -- For a check that ran and passed: the tree it vouches for. Empty if the run changed files.
+  verified_tree TEXT,
   dir TEXT NOT NULL DEFAULT '',
   started INTEGER NOT NULL, finished INTEGER,
   input INTEGER, cached INTEGER, output INTEGER

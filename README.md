@@ -33,7 +33,12 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   at everything once, at the same time: one at the result, one at the code, one at the
   architecture and one at the tests. The Lead labels each finding as blocker, follow-up,
   dismissed or duplicate, and only blockers go back to the developer, who decides how to fix
-  them. Later reviews look only at the repair. After three repairs the Lead accepts the work or
+  them. Later reviews look only at the repair. If project.yaml names a `focused` check, a short
+  one, a repair goes back to review after it alone: the full check waits until just before
+  delivery, and if it fails there, the developer fixes it first. Without a focused check the full
+  one runs before every review. The short check alone never delivers: a project with a focused
+  check and no full one holds the finished task until you set `full`, which may be the same
+  command, and choose Try again. After three repairs the Lead accepts the work or
   stops. A failing check is fixed without using up a repair. The Lead also helps when the same
   step fails twice, and tells you about the result. `reviewed`: the Lead also designs L and XL
   tasks first. `solo`: no review. A review's list of prompts is its list of reviewers: add your
@@ -94,10 +99,11 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
 - **Source control.** ktask-mk4 works in the project's folder itself, which must be a Git repository,
   on a branch `ktask-mk4/task-N` per task. Each task starts from the newest base branch and is
   delivered as one commit on top of it, after the newest base is merged in and the full check
-  passed on the result. `deliver: push` takes the base from origin and pushes the commit there;
-  a task is done only when origin has it. `deliver: local` commits to the base branch in the
-  folder and pushes nothing. Between tasks the folder is on the base branch with everything
-  that is delivered. The folder belongs to ktask-mk4 while it runs: to work on the project yourself,
+  passed on the result. Should the check or a commit hook of the project change files, the
+  developer deals with that first, so that only checked files are delivered. `deliver: push`
+  takes the base from origin and pushes the commit there; a task is done only when origin has
+  it. `deliver: local` commits to the base branch in the folder and pushes nothing. Between
+  tasks the folder is on the base branch with everything that is delivered. The folder belongs to ktask-mk4 while it runs: to work on the project yourself,
   use another clone. Changes that nobody committed are never thrown away: ktask-mk4 stops and names
   them.
 
@@ -136,9 +142,17 @@ Check for edited settings in every project:
 A project override or a shared edit takes precedence over a bundled default. If a workflow is
 edited, merge in the new `version` step after `integrate` and before the final full check, or
 return to the bundled workflow with `files reset workflows/end-to-end.yaml` (the same applies
-to `reviewed` and `solo`). Back up your edits before resetting them. If the project has edited
+to `reviewed` and `solo`). For repairs to be reviewed without waiting for the full check, the
+`full` step of `end-to-end` and `reviewed` also needs `once_reviewed: check`. Back up your
+edits before resetting them. If the project has edited
 prompts, merge in the new version requirement and check that `developer-version.md` is in effect.
 The `files` command shows where each file comes from.
+
+Checks that passed before this update do not count for delivery, since it was not recorded
+whether they changed files. So the full check runs once more, also on files it passed before.
+
+A project whose project.yaml has a `focused` check and no `full` one no longer delivers. Set
+`full` there, which may be the same command, before you resume it.
 
 Resume the projects that should continue running:
 

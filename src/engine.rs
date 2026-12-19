@@ -354,7 +354,7 @@ impl Crew {
                 Outcome::Moved => {
                     moves += 1;
                     if moves > MOVES {
-                        let halt = "The base branch keeps changing during delivery. Press Run to try again.";
+                        let halt = "Delivery was tried several times: the base branch keeps changing, or no step of the workflow runs the full check before delivery. Press Run to try again.";
                         return Err(Halt(halt.into()).into());
                     }
                     step.moved.clone().unwrap_or_else(|| step.id.clone())
@@ -969,11 +969,7 @@ impl Crew {
         version: &str,
     ) -> Result<Outcome> {
         repo.save(task.id)?;
-        let command = match check {
-            Check::Focused => &self.project.settings.checks.focused,
-            Check::Full => &self.project.settings.checks.full,
-        };
-        let Some(command) = command else {
+        let Some(command) = &self.command(check)? else {
             return Ok(Outcome::Pass);
         };
         let tree = repo.tree()?;
@@ -986,14 +982,20 @@ impl Crew {
             tree: Some(&tree),
             ..NewStep::default()
         })?;
-        let known: bool = self.db.conn.query_row(
-            "SELECT EXISTS (SELECT 1 FROM steps WHERE kind='check' AND state='passed' AND command=?1 AND tree=?2)",
-            [command, &tree],
-            |r| r.get(0),
-        )?;
-        if known {
+        if self.passed(command, &tree)? {
             self.db
                 .end_step(id, "passed", "Passed before on exactly these files.", None)?;
+            return Ok(Outcome::Pass);
+        }
+        if let Some(enough) = &step.once_reviewed
+            && self.reviewed(task)?
+            && self
+                .checks(task)?
+                .iter()
+                .any(|run| run.step == *enough && run.state == "passed")
+        {
+            let sentence = "Not run yet: it runs before delivery.";
+            self.db.end_step(id, "skipped", sentence, None)?;
             return Ok(Outcome::Pass);
         }
         let mut record = self.record(id, Some(task.id), &step.id)?;
@@ -1011,7 +1013,14 @@ impl Crew {
                 return Ok(Outcome::Interrupted);
             }
             Ran::Exited(0) => {
-                self.db.end_step(id, "passed", "", None)?;
+                // A pass vouches for files that the check left as they were. When it rewrote
+                // some, what it tested is neither what it was given nor surely what it left.
+                let (sentence, verified) = if repo.changes()?.is_empty() && repo.tree()? == tree {
+                    ("", Some(tree.as_str()))
+                } else {
+                    ("Passed, but changed files while it ran.", None)
+                };
+                self.db.pass_check(id, sentence, verified)?;
                 return Ok(Outcome::Pass);
             }
             _ => {}
@@ -1024,6 +1033,34 @@ impl Crew {
             text::tail(&log, 120, 10_000),
             record.dir.join("log.txt").display()
         )))
+    }
+
+    /// The project's command for a check, if it has one. Read anew, so that the owner can set
+    /// one for work that waits for it, without a restart.
+    pub fn command(&self, check: Check) -> Result<Option<String>> {
+        let project = self.project.home.project(&self.project.name)?;
+        Ok(match check {
+            Check::Focused => project.settings.checks.focused,
+            Check::Full => project.settings.checks.full,
+        })
+    }
+
+    /// Whether this check command has passed on exactly these files. It decides both whether to
+    /// run it again and whether the files may be delivered.
+    fn passed(&self, command: &str, tree: &str) -> Result<bool> {
+        Ok(self.db.conn.query_row(
+            "SELECT EXISTS (SELECT 1 FROM steps WHERE command=?1 AND verified_tree=?2)",
+            [command, tree],
+            |r| r.get(0),
+        )?)
+    }
+
+    /// Whether a reviewer has seen the work of this attempt.
+    fn reviewed(&self, task: &Task) -> Result<bool> {
+        let seen = self
+            .db
+            .last_result(task, "kind='reviewer' AND state='passed'")?;
+        Ok(seen.is_some())
     }
 
     fn git_step(&self, task: &Task, step: &Step, version: &str) -> Result<i64> {
@@ -1080,6 +1117,8 @@ impl Crew {
             .last_result(task, "kind='developer' AND state='passed'")?;
         vars.insert("sentence", said.map(|s| s.sentence).unwrap_or_default());
         let message = render(&self.project, "commit-message", &vars)?;
+        // What a check or anything else left behind becomes part of the work here.
+        let left = repo.changes()?;
         repo.save(task.id)?;
         let change = repo.change_in(&self.project.settings.protected)?;
         if !change.is_empty() && self.db.meta(&format!("approved:{}", task.id))? != hash(&change) {
@@ -1098,7 +1137,14 @@ impl Crew {
                 step.id
             )));
         }
-        match repo.deliver(message.text()) {
+        let full = self.command(Check::Full)?;
+        // Whatever the workflow ran or left for later: only checked files are published. A
+        // short check alone never delivers; a project without any check has nothing to ask.
+        let checked = |tree: &str| match &full {
+            Some(command) => self.passed(command, tree),
+            None => Ok(self.command(Check::Focused)?.is_none()),
+        };
+        match repo.deliver(message.text(), checked) {
             Ok(Delivered::Commit(commit)) => {
                 self.db.set(task.id, "delivered_commit", &commit)?;
                 if task.summary.is_empty() {
@@ -1111,6 +1157,28 @@ impl Crew {
                     None,
                 )?;
                 Ok(Outcome::Pass)
+            }
+            Ok(Delivered::Unchecked) => {
+                let Some(command) = &full else {
+                    let sentence = "Waits for a full check.";
+                    self.db.end_step(id, "interrupted", sentence, None)?;
+                    return Ok(Outcome::Blocked("The work is finished, but it is not delivered: this project has a focused check and no full check. Set full under checks in project.yaml, on Settings (it can be the same command as focused), then choose Try again.".into()));
+                };
+                // What commit hooks changed is still there, not committed.
+                let changed = format!("{left}\n{}", repo.changes()?);
+                if changed.trim().is_empty() {
+                    // Nothing rewrote them: they were just never checked, so check them.
+                    let sentence = "The full check has not run on these files yet.";
+                    self.db.end_step(id, "interrupted", sentence, None)?;
+                    return Ok(Outcome::Moved);
+                }
+                let sentence =
+                    "These files have not passed the full check, so nothing was delivered.";
+                self.db.end_step(id, "failed", sentence, None)?;
+                Ok(Outcome::Fail(format!(
+                    "The full check `{command}` has not passed on exactly the files to deliver. What changed after the last step, by a check or a commit hook:\n{}",
+                    changed.trim()
+                )))
             }
             Ok(Delivered::Moved) => {
                 self.db.end_step(
