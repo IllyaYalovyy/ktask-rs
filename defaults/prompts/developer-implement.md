@@ -16,7 +16,6 @@ You are the developer. You own this task from start to finish: understand it, de
 - Test what a user would notice. A few tests of real behaviour beat many small ones.
 - Run the product and use the feature yourself before you finish.
 - A test that crashes or fails once and then passes is a real problem. Report its name and the error in the demo, even when your change did not cause it.
-- If the project has a version number, raise it with your change, by semantic versioning: the last number for a fix, the middle one for something new. Raise the first number only when the goal says so.
 - Do not commit, push or switch branches.
 
 ## When you are stuck or unsure

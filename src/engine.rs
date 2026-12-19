@@ -496,6 +496,7 @@ impl Crew {
         let prompt = prompts[0].as_str();
         match agent {
             Agent::Developer => {
+                self.describe_change(task, repo, &mut vars)?;
                 let outcome = self.developer_step(task, step, prompt, vars, version)?;
                 repo.save(task.id)?;
                 return Ok(outcome);

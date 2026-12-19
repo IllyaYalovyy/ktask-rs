@@ -268,6 +268,7 @@ fn approve_a_protected_change_and_move_the_project() {
     world.fake("work.1.sh", "echo new > golden; touch ok");
     let mut screen = Terminal::open(&world, 120, 50);
     screen.click("9 Settings");
+    screen.keys("/tasks/simplify.md\r");
     screen.click("tasks/simplify.md");
     screen.until("without a user noticing");
     screen.click("[a Add to the queue]");

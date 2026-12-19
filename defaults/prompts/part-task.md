@@ -14,4 +14,6 @@ Solve the whole problem the goal describes, at its cause, in a way nobody will h
 
 - Too hacky: new labels existed only in English, so the labels, which the goal asked for, were deleted to keep the old translations.
 - Too much: removing one old folder grew to 2,400 lines, guarding against states that no user can get into.
+{{include part-version}}
+
 {{include part-checks}}

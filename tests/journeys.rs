@@ -39,6 +39,72 @@ fn one_developer_takes_a_task_from_the_goal_to_the_delivery() {
     assert!(world.prompt("groom.1").contains("People feel unseen."));
 }
 
+#[test]
+fn every_bundled_workflow_checks_the_version_of_the_integrated_result_before_delivery() {
+    for workflow in ["end-to-end", "reviewed", "solo"] {
+        let world = World::new();
+        std::fs::write(world.path("other/VERSION"), "1.1.0\n").unwrap();
+        world.git("other", &["add", "VERSION"]);
+        world.git("other", &["commit", "-qm", "Release"]);
+        world.git("other", &["push", "-q"]);
+        // The developer forgot the bump; the dedicated step can still fix it.
+        world.fake("work.1.sh", "touch ok");
+        world.fake(
+            "version.1.sh",
+            "test \"$(cat VERSION)\" = 1.1.0; echo 1.1.1 > VERSION",
+        );
+        world.ok(&["add", "Fix a bug", "--workflow", workflow]);
+        world.ok(&["run"]);
+        let prompt = world.prompt("version.1");
+        assert!(
+            prompt.contains("Every delivered task") && prompt.contains("git diff"),
+            "{workflow}: {prompt}"
+        );
+        assert!(
+            prompt.contains("Do not increase the version a second time"),
+            "{prompt}"
+        );
+        assert_eq!(world.published("VERSION").as_deref(), Some("1.1.1\n"));
+        assert!(world.ok(&["show", "1"]).contains("done"));
+
+        // The next developer remembered the bump. It should stay exactly as it is.
+        world.fake("work.2.sh", "echo feature > feature; echo 1.2.0 > VERSION");
+        world.fake("version.2.sh", "test \"$(cat VERSION)\" = 1.2.0");
+        world.ok(&["add", "Add a feature", "--workflow", workflow]);
+        world.ok(&["run"]);
+        assert_eq!(world.published("VERSION").as_deref(), Some("1.2.0\n"));
+        assert!(world.ok(&["show", "2"]).contains("done"));
+    }
+}
+
+#[test]
+fn the_version_is_checked_again_if_the_base_moves_during_delivery() {
+    let world = World::new();
+    std::fs::write(world.path("other/VERSION"), "1.1.0\n").unwrap();
+    world.git("other", &["add", "VERSION"]);
+    world.git("other", &["commit", "-qm", "Release"]);
+    world.git("other", &["push", "-q"]);
+    world.fake("work.1.sh", "touch ok");
+    world.fake(
+        "version.1.sh",
+        "echo 1.1.1 > VERSION; cd ../other; echo 1.1.1 > VERSION; git add VERSION; git commit -qm Other; git push -q",
+    );
+    world.fake(
+        "version.2.sh",
+        "test \"$(cat VERSION)\" = 1.1.1; echo 1.1.2 > VERSION",
+    );
+    world.ok(&["add", "Fix a bug"]);
+    world.ok(&["run"]);
+    let prompt = world.prompt("version.2");
+    let other = world.git("other", &["rev-parse", "HEAD"]);
+    assert!(
+        prompt.contains(&format!("git diff {other} HEAD")),
+        "{prompt}"
+    );
+    assert_eq!(world.published("VERSION").as_deref(), Some("1.1.2\n"));
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
 /// A problem as a reviewer reports it.
 fn problem(title: &str) -> String {
     format!(

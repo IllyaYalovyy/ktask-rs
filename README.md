@@ -69,7 +69,12 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   order they were started; one with new messages is marked. The developer of a task reads its
   topics, and what you say about the project goes into the Lead's memory.
 - **Versions.** Every screen shows ktask-mk4's version. Each change raises it by semantic versioning,
-  and the developer's prompt asks the same of every project that has a version number.
+  and each task that changes a versioned project must raise that project's version as well.
+  Fixes and maintenance raise the patch, new functionality raises the minor, and major increases
+  require an explicit request. Before delivery, every bundled workflow has the developer inspect
+  the actual version files against the integrated base, correct any missing or stale increase,
+  then run the full check. Repairs and retries keep one increase per task. Projects without a
+  versioning system need no version file.
 - **Source control.** ktask-mk4 works in the project's folder itself, which must be a Git repository,
   on a branch `ktask-mk4/task-N` per task. Each task starts from the newest base branch and is
   delivered as one commit on top of it, after the newest base is merged in and the full check
@@ -79,6 +84,49 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   that is delivered. The folder belongs to ktask-mk4 while it runs: to work on the project yourself,
   use another clone. Changes that nobody committed are never thrown away: ktask-mk4 stops and names
   them.
+
+## Updating an installed ktask-mk4
+
+From the existing host, list the registered projects:
+
+    ktask-mk4 projects
+
+For each running project, let the current task finish and stop its queue before the next task
+starts. Find the task number with `status`, then mark it with `stop-after`:
+
+    ktask-mk4 -p example status
+    ktask-mk4 -p example stop-after 42
+
+Wait until the runner has stopped. Do this for every running project. If a project already has
+an interrupted or blocked task, its work and queue are kept. A task paused past the integration
+step can resume past the new version step, so finish such a task before updating if possible.
+
+In a separate clone of ktask-mk4 itself (outside the registered project folders), update and
+reinstall:
+
+    git pull --ff-only origin main
+    cargo install --path . --locked --force
+    ktask-mk4 --version
+
+The installed binary contains the new default workflows and prompts. The existing state folder
+(`KTASK_MK4_HOME` or `~/.local/state/ktask-mk4`) is reused, including projects, tasks, history and
+memory. There is no import or migration step.
+
+Check for edited settings in every project:
+
+    ktask-mk4 -p example files
+    ktask-mk4 -p example files show workflows/end-to-end.yaml
+
+A project override or a shared edit takes precedence over a bundled default. If a workflow is
+edited, merge in the new `version` step after `integrate` and before the final full check, or
+return to the bundled workflow with `files reset workflows/end-to-end.yaml` (the same applies
+to `reviewed` and `solo`). Back up your edits before resetting them. If the project has edited
+prompts, merge in the new version requirement and check that `developer-version.md` is in effect.
+The `files` command shows where each file comes from.
+
+Resume the projects that should continue running:
+
+    ktask-mk4 -p example run --detach
 
 ## Coming from the old ktask
 

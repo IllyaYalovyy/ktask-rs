@@ -18,7 +18,7 @@ See the change with: git diff {{base}}
 {{include part-blocker-rule}}
 
 Choose one:
-- accept: the goal is met and what is left does not block under the rule above. The checks still have to pass, so do not accept work while one fails.
+- accept: the goal and the required version increase are met and what is left does not block under the rule above. The checks still have to pass, so do not accept work while one fails.
 - stop: it does not work. The changes are kept. If a different task would reach the goal, describe it in replacement; it goes to Incoming.
 
 {{include part-memory-rule}}

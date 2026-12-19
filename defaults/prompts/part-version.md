@@ -1,0 +1,4 @@
+### Version of the delivered project
+Every delivered task that changes a versioned project must raise its own version, even when the goal does not mention versions. Find the project's authoritative version and release conventions. For semantic versions, raise the patch for fixes and other maintenance, the minor for new functionality, and the major only when the owner explicitly requests it. Follow any project-specific versioning convention.
+
+Compare against the base branch: the task gets one appropriate increase, shared by all of its repairs and retries. Update the project's related manifests, lockfiles and other version metadata consistently. When newer work changes the base version, recalculate the increase from that version. Do not raise dependency versions just to satisfy this requirement. If the project has no version of its own, do not invent a versioning system. A repair of the starting code alone does not get a separate increase.

@@ -25,7 +25,8 @@ else:
     # code-review, architecture-review and tests-review.
     focus = re.match(r"You are an independent reviewer of the (\w+)", prompt)
     focus = "review" if not focus or focus[1] == "result" else f"{focus[1]}-review"
-    kind = ("work" if "result" in fields else "operator" if "action" in fields
+    kind = ("version" if prompt.startswith("You are the developer making the final version check")
+            else "work" if "result" in fields else "operator" if "action" in fields
             else "tidy" if "remove" in fields else focus)
 n = 1
 while True:
@@ -57,7 +58,10 @@ while os.path.exists(f"{fake}/{kind}.{n}.command.{m}"):
     say({"type": "item.completed", "item": {"id": f"c{m}", "type": "command_execution", "command": command, "aggregated_output": ran.stdout}} if codex
         else {"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": f"c{m}", "content": ran.stdout}]}})
     m += 1
+# The version step retains the implementation's result unless the test says otherwise.
+work_n = len([name for name in os.listdir(fake) if re.fullmatch(r"work\.\d+\.prompt", name)])
 answer = {
+    "version": {"result": "done", "sentence": f"Work {work_n} is done.", "demo": f"Demo {work_n}.", "blocked_on": None, "answers": []},
     "work": {"result": "done", "sentence": f"Work {n} is done.", "demo": f"Demo {n}.", "blocked_on": None, "answers": []},
     "operator": {"action": "wait", "sentence": "It has a reason to wait."},
     "tidy": {"sentence": "Everything stays.", "remove": []},

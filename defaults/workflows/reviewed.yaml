@@ -50,6 +50,10 @@ steps:
   - id: integrate
     git: integrate
     fail: fix
+  - id: version
+    agent: developer
+    prompt: developer-version
+    output: work
   # Costs nothing unless newer work on the base branch came in.
   - id: merged
     check: full

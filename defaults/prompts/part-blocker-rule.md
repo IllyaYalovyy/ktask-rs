@@ -1,6 +1,6 @@
 ## What may block
 A finding blocks only when its impact is real. Ask who meets it, how often, and what it costs them. Then one of these must be true:
-- a requirement of the task is not met;
+- a requirement of the task or of every delivered change is not met;
 - behaviour that worked before this change is broken;
 - in ordinary use, a user can lose data or a security boundary fails;
 - it is a hack: the cause is still there, so the problem will come back or someone will have to undo this;

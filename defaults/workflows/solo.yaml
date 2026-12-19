@@ -12,6 +12,10 @@ steps:
   - id: integrate
     git: integrate
     fail: fix
+  - id: version
+    agent: developer
+    prompt: developer-version
+    output: work
   - id: full
     check: full
     fail: fix
@@ -19,6 +23,7 @@ steps:
     git: deliver
     moved: integrate
     fail: fix
+    pass: tidy
   - id: mend
     agent: developer
     prompt: developer-baseline
