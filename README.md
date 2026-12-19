@@ -53,7 +53,13 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   again in the same task, the Lead says how to go on. And after each delivered task it looks at
   what lies beside the project's files, once that takes more than `tidy_above_mb`: it removes
   what nobody will use again, such as logs and dumps. Build results stay unless the disk is
-  nearly full. It can remove only what the task itself left there and Git does not keep. Work never waits for the operator.
+  nearly full or too full for a new task to start. It can remove only what the task itself left
+  there and Git does not keep. Work never waits for the operator.
+- **Full disk.** Before a task starts, ktask-mk4 looks at the disk with the project's folder.
+  When more of it is in use than `disk_limit_percent` in project.yaml says, 75 if you do not
+  set it, the task waits in the queue and you read why; no attempt is used up. Free space, raise
+  the limit or set it to 0, which turns the check off, then press Run. A task that is already
+  being worked on goes on.
 - **Usage limits.** When a provider refuses work because a limit is reached, the step waits and is
   shown as waiting (◷), with the time of the next check. Work goes on by itself at that time.
   `l` on any screen, or `ktask-mk4 check-limit`, asks the provider at once, for example after a
@@ -150,6 +156,9 @@ The `files` command shows where each file comes from.
 
 Checks that passed before this update do not count for delivery, since it was not recorded
 whether they changed files. So the full check runs once more, also on files it passed before.
+
+No new task starts while the disk with a project's folder is more than 75% full. To change that
+or turn it off, set `disk_limit_percent` in the project's project.yaml.
 
 A project whose project.yaml has a `focused` check and no `full` one no longer delivers. Set
 `full` there, which may be the same command, before you resume it.

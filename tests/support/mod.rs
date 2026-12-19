@@ -9,8 +9,16 @@ use std::{
 };
 use tempfile::TempDir;
 
+/// Set where a test runs again beside its own disk: the folder of the world there.
+const OWN_DISK: &str = "KTASK_TEST_OWN_DISK";
+
+/// A developer's script that leaves the project's own disk far above the default limit.
+pub const FILLS_THE_DISK: &str = "touch ok; head -c 90000000 /dev/zero > fill";
+
 pub struct World {
-    pub dir: TempDir,
+    pub dir: PathBuf,
+    /// Removes the folder, unless a test that runs beside its own disk left that to its caller.
+    temp: Option<TempDir>,
 }
 
 impl World {
@@ -34,19 +42,105 @@ impl World {
         fs::write(self.path("mk4/config.yaml"), config.replace(from, to)).unwrap();
     }
 
+    /// Changes one line of the project's own settings.
+    pub fn project_setting(&self, from: &str, to: &str) {
+        let file = self.path("mk4/projects/toy/project.yaml");
+        let settings = fs::read_to_string(&file).unwrap();
+        assert!(settings.contains(from), "{settings}");
+        fs::write(file, settings.replace(from, to)).unwrap();
+    }
+
+    /// A script for a developer that changes the disk limit while its task runs.
+    pub fn sets_disk_limit(percent: u8) -> String {
+        format!(
+            r#"sed -i 's/^disk_limit_percent: .*/disk_limit_percent: {percent}/' "$KTASK_MK4_HOME/projects/toy/project.yaml""#
+        )
+    }
+
     /// The project's full check passes on the code as it is. A task that changes something
     /// must make `full` pass as well.
     pub fn with_checks(focused: &str, full: &str) -> Self {
-        let full = format!(r#"{{ {full}; }} || git diff --quiet "$KTASK_MK4_BASE_COMMIT" HEAD"#);
-        Self::with_exact_checks(focused, &full)
+        Self::with_exact_checks(focused, &Self::passing_at_the_start(full))
+    }
+
+    fn passing_at_the_start(full: &str) -> String {
+        format!(r#"{{ {full}; }} || git diff --quiet "$KTASK_MK4_BASE_COMMIT" HEAD"#)
     }
 
     /// The same with `full` as the whole check, which the code as it is may fail.
     pub fn with_exact_checks(focused: &str, full: &str) -> Self {
-        // Not under /tmp: a step has a /tmp of its own and would not see the fake agents.
-        let world = Self {
-            dir: tempfile::tempdir_in(env!("CARGO_TARGET_TMPDIR")).unwrap(),
-        };
+        let temp = Self::temporary();
+        let mut world = Self::build(temp.path().into(), focused, full);
+        world.temp = Some(temp);
+        // How full the disk of the build folder is must not decide a test.
+        world.project_setting("disk_limit_percent: 75", "disk_limit_percent: 0");
+        world
+    }
+
+    // Not under /tmp: a step has a /tmp of its own and would not see the fake agents.
+    fn temporary() -> TempDir {
+        tempfile::tempdir_in(env!("CARGO_TARGET_TMPDIR")).unwrap()
+    }
+
+    /// Runs a journey on a project whose folder is a disk of its own of 100 MB, with the default
+    /// limit. Only the test and its tasks fill it. The test runs again inside the sandbox that
+    /// has the disk, so that it, the runner and the screens see the same files and usage.
+    pub fn on_own_disk(journey: fn(&World)) {
+        if let Some(dir) = std::env::var_os(OWN_DISK) {
+            let check = "test -f ok";
+            let world = Self::build(dir.into(), check, &Self::passing_at_the_start(check));
+            // What fills the disk is no part of the project.
+            fs::write(world.path("toy/.git/info/exclude"), "fill\n").unwrap();
+            return journey(&world);
+        }
+        let temp = Self::temporary();
+        // With a space, and too long for one row of any screen.
+        let name = format!("own disk {}", "long".repeat(45));
+        let dir = temp.path().canonicalize().unwrap().join(name);
+        fs::create_dir_all(dir.join("toy")).unwrap();
+        let test = std::thread::current();
+        // The processes stay visible to all: a runner removes the temporary folders in /tmp of
+        // those it cannot see.
+        let output = Command::new("bwrap")
+            .args(["--dev-bind", "/", "/", "--die-with-parent"])
+            .args(["--size", "104857600", "--tmpfs"])
+            .arg(dir.join("toy"))
+            .arg("--")
+            .arg(std::env::current_exe().unwrap())
+            .args([test.name().unwrap(), "--exact", "--nocapture"])
+            .env(OWN_DISK, &dir)
+            .output()
+            .unwrap();
+        let said = String::from_utf8_lossy(&output.stdout);
+        assert!(
+            output.status.success() && said.contains("1 passed"),
+            "{said}{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+    }
+
+    /// Fills the project's own disk until exactly `percent` of it is in use.
+    pub fn fill(&self, percent: u64) {
+        let file = self.path("toy/fill");
+        fs::remove_file(&file).ok();
+        let disk = nix::sys::statvfs::statvfs(&self.path("toy")).unwrap();
+        let more = disk.blocks() * percent / 100 - (disk.blocks() - disk.blocks_free());
+        fs::write(file, vec![1; (more * disk.fragment_size()) as usize]).unwrap();
+    }
+
+    /// How full the project's disk is, as `df` says it, such as `80%`.
+    pub fn used_percent(&self) -> String {
+        let df = self
+            .command("df", "toy")
+            .args(["--output=pcent", "."])
+            .output()
+            .unwrap();
+        let said = String::from_utf8_lossy(&df.stdout);
+        said.lines().last().unwrap().trim().to_owned()
+    }
+
+    fn build(dir: PathBuf, focused: &str, full: &str) -> Self {
+        let world = Self { dir, temp: None };
         for folder in ["bin", "fake", "home"] {
             fs::create_dir(world.path(folder)).unwrap();
         }
@@ -86,13 +180,13 @@ impl World {
             full,
         ]);
         // The fake agents keep what they were asked beside the project.
-        let own = format!("writable:\n  - {}", world.dir.path().display());
+        let own = format!("writable:\n  - {}", world.dir.display());
         world.setting("writable:", &own);
         world
     }
 
     pub fn path(&self, name: &str) -> PathBuf {
-        self.dir.path().join(name)
+        self.dir.join(name)
     }
 
     pub fn environment(&self) -> Vec<(&'static str, String)> {

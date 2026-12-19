@@ -1,7 +1,7 @@
 //! The same journeys on the screens, in a real terminal, by keyboard and by mouse.
 mod support;
 use std::os::unix::fs::PermissionsExt;
-use support::{Terminal, World};
+use support::{FILLS_THE_DISK, Terminal, World};
 
 const FOLLOW_UP: &str = r#"{"follow_ups":[{"title":"Remember the name","why":"People type it every day.",
     "who":"Everyone.","if_skipped":"It feels unfinished.","advice":"Do it.","technical":"src","complexity":"S","caused_by_task":true}]}"#;
@@ -228,6 +228,65 @@ fn work_that_waits_for_a_limit_looks_like_it_and_can_be_woken() {
     screen.keys("5");
     screen.until("Understood.");
     screen.quit();
+}
+
+/// Whether the rows from "Stopped:" on are `sentence`, wrapped: a break may fall inside a word,
+/// and takes no more than the space it falls on.
+fn shows_wrapped(screen: &str, sentence: &str) -> bool {
+    let mut rest = sentence;
+    for row in screen
+        .lines()
+        .skip_while(|row| !row.starts_with("Stopped: "))
+    {
+        if row.starts_with(rest) {
+            return true;
+        }
+        let Some(after) = rest.strip_prefix(row.trim_end()) else {
+            return false;
+        };
+        rest = after.strip_prefix(' ').unwrap_or(after);
+    }
+    false
+}
+
+#[test]
+fn the_queue_screen_says_why_the_next_task_is_held_back() {
+    World::on_own_disk(|world| {
+        world.fake("work.1.sh", FILLS_THE_DISK);
+        world.fake("work.2.sh", "echo two > two");
+        world.ok(&["add", "Alpha"]);
+        world.ok(&["add", "Beta"]);
+        let held = || {
+            format!(
+                "Stopped: The next task waits in the queue: the disk with {} is {} full, \
+                 and the limit is 75%.",
+                world.path("toy").display(),
+                world.used_percent()
+            )
+        };
+        let mut screen = Terminal::open(world, 150, 32);
+        screen.until("Ready. Run starts #1.");
+        screen.keys("2");
+        screen.until("Queue, in order");
+        // The queue goes on from the first task by itself, and the second is held.
+        screen.keys("r");
+        screen.wait("why #2 is held", |s| {
+            !s.contains("#1 ") && shows_wrapped(s, &held())
+        });
+        // Run looks again, and finds the disk fuller still.
+        world.fill(95);
+        screen.keys("r");
+        screen.wait("the new measure", |s| shows_wrapped(s, &held()));
+        std::fs::remove_file(world.path("toy/fill")).unwrap();
+        screen.keys("r");
+        screen.until("The queue is empty.");
+        let shown = world.ok(&["show", "2"]);
+        assert!(
+            shown.contains("attempt 1") && !shown.contains("attempt 2"),
+            "{shown}"
+        );
+        screen.quit();
+    });
 }
 
 #[test]

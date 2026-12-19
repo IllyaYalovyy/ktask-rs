@@ -1,6 +1,6 @@
 //! What the owner relies on, from a task to its delivery, through the real program.
 mod support;
-use support::World;
+use support::{FILLS_THE_DISK, World};
 
 #[test]
 fn one_developer_takes_a_task_from_the_goal_to_the_delivery() {
@@ -370,17 +370,9 @@ fn a_task_does_not_begin_on_starting_code_that_cannot_be_mended() {
     assert_eq!(world.prompt("final.1"), "", "there is no work to accept");
 }
 
-/// Changes one line of the project's own settings.
-fn project_setting(world: &World, from: &str, to: &str) {
-    let file = world.path("mk4/projects/toy/project.yaml");
-    let settings = std::fs::read_to_string(&file).unwrap();
-    assert!(settings.contains(from), "{settings}");
-    std::fs::write(file, settings.replace(from, to)).unwrap();
-}
-
 /// Sets the project's coverage command.
 fn measure_coverage_with(world: &World, command: &str) {
-    project_setting(world, "coverage: null", &format!("coverage: '{command}'"));
+    world.project_setting("coverage: null", &format!("coverage: '{command}'"));
 }
 
 #[test]
@@ -417,7 +409,7 @@ fn changes_nobody_committed_stop_the_run_and_stay_as_they_are() {
 #[test]
 fn local_delivery_commits_to_the_folders_branch_and_follows_the_owners_commits() {
     let world = World::new();
-    project_setting(&world, "deliver: push", "deliver: local");
+    world.project_setting("deliver: push", "deliver: local");
     world.setting("tidy_above_mb: 100", "tidy_above_mb: 1");
     // Something of the owner's that Git ignores.
     std::fs::write(world.path("toy/.git/info/exclude"), "mine/\n").unwrap();
@@ -604,7 +596,7 @@ fn a_repair_goes_to_review_after_the_short_check_if_the_project_has_one() {
             "" => "focused: null".into(),
             command => format!("focused: '{command}'"),
         };
-        project_setting(&world, r#"focused: "test -f ok""#, &setting);
+        world.project_setting(r#"focused: "test -f ok""#, &setting);
         if scoped {
             let text = world.ok(&["files", "show", "workflows/end-to-end.yaml"]);
             let step = "    check: focused\n";
@@ -711,7 +703,7 @@ fn files_that_the_full_check_did_not_pass_on_are_not_delivered() {
 fn what_a_commit_hook_changes_is_checked_before_it_is_published() {
     for delivery in ["push", "local"] {
         let world = World::with_exact_checks("true", NOTED);
-        project_setting(&world, "deliver: push", &format!("deliver: {delivery}"));
+        world.project_setting("deliver: push", &format!("deliver: {delivery}"));
         // Like a formatter that stages what it changed.
         let hook = world.path("toy/.git/hooks/pre-commit");
         std::fs::write(
@@ -814,7 +806,7 @@ fn a_project_with_only_a_short_check_delivers_once_it_has_a_full_one() {
     let settings = world.path("mk4/projects/toy/project.yaml");
     std::fs::copy(&settings, world.path("fake/project.yaml")).unwrap();
     let full = format!("full: {}", serde_json::to_string(NOTED).unwrap());
-    project_setting(&world, &full, "full: null");
+    world.project_setting(&full, "full: null");
     world.fake("work.1.sh", "touch ok");
     // While the next task is built, the owner sets the check and tries the first one again.
     let mk4 = env!("CARGO_BIN_EXE_ktask-mk4");
@@ -847,8 +839,8 @@ fn a_project_with_only_a_short_check_delivers_once_it_has_a_full_one() {
     assert_eq!(full_runs(&world).last(), Some(&delivered));
 
     // A project without any check has nothing to wait for.
-    project_setting(&world, r#"focused: "true""#, "focused: null");
-    project_setting(&world, &full, "full: null");
+    world.project_setting(r#"focused: "true""#, "focused: null");
+    world.project_setting(&full, "full: null");
     world.fake("work.3.sh", "echo three > three");
     world.ok(&["add", "Three"]);
     world.ok(&["run"]);
@@ -1109,6 +1101,8 @@ const LEAVES_A_BUILD: &str = "touch ok; printf 'build/\\nkeys\\n' > .gitignore; 
 fn the_operator_removes_what_a_delivered_task_left_behind() {
     let world = World::new();
     world.setting("tidy_above_mb: 100", "tidy_above_mb: 1");
+    // The highest limit: the operator is told it, and no disk is above it.
+    world.project_setting("disk_limit_percent: 0", "disk_limit_percent: 100");
     world.fake("work.1.sh", LEAVES_A_BUILD);
     world.fake(
         "tidy.1.json",
@@ -1127,7 +1121,9 @@ fn the_operator_removes_what_a_delivered_task_left_behind() {
         "- build/ (2.",
         "  - build/cache (1.9 MB)",
         "- keys (",
+        "% full, ",
         " free of ",
+        "No new task starts while it is more than 100% full.",
         "- #2 Again",
     ] {
         assert!(asked.contains(part), "{part} is missing: {asked}");
@@ -1227,7 +1223,7 @@ fn the_owners_words_reach_a_working_developer() {
 #[test]
 fn a_step_has_a_short_temporary_folder_of_its_own_that_goes_away() {
     let world = World::with_checks("test -f ok", "python3 -I socket.py");
-    let name = world.dir.path().file_name().unwrap().to_str().unwrap();
+    let name = world.dir.file_name().unwrap().to_str().unwrap();
     let left = format!("/tmp/left-by-{name}");
     world.fake(
         "work.1.sh",
@@ -1244,6 +1240,82 @@ EOF"#
     let shown = world.ok(&["show", "1"]);
     assert!(shown.contains("done"), "{shown}");
     assert!(!std::path::Path::new(&left).exists(), "{left}");
+}
+
+#[test]
+fn a_task_waits_in_the_queue_while_the_disk_is_too_full() {
+    World::on_own_disk(|world| {
+        world.fake("work.1.sh", FILLS_THE_DISK);
+        world.fake("work.2.sh", "echo two > two");
+        // The limit is lowered again while this one is worked on.
+        let lowers = World::sets_disk_limit(75);
+        world.fake("work.3.sh", &format!("echo three > three; {lowers}"));
+        world.fake("work.4.sh", "echo four > four");
+        world.fake("work.5.sh", "echo five > five");
+        let held = |limit: u8| {
+            format!(
+                "the disk with {} is {} full, and the limit is {limit}%.",
+                world.path("toy").display(),
+                world.used_percent()
+            )
+        };
+        let attempts = |id: &str| {
+            let shown = world.ok(&["show", id]);
+            (shown.contains("attempt 1"), shown.contains("attempt 2"))
+        };
+        world.ok(&["add", "One"]);
+        world.ok(&["add", "Two"]);
+        // The first task starts, crosses the limit and finishes all the same. The queue goes on
+        // by itself and holds the second.
+        let why = world.refused(&["run"]);
+        assert!(why.contains(&held(75)), "{why}");
+        assert!(world.ok(&["show", "1"]).contains("done"));
+        let status = world.ok(&["status"]);
+        assert!(
+            status.contains("Stopped: The next task waits in the queue")
+                && status.contains("#2    ready"),
+            "{status}"
+        );
+        // Run looks again.
+        let why = world.refused(&["run"]);
+        assert!(why.contains(&held(75)), "{why}");
+        assert_eq!(attempts("2"), (false, false));
+        assert_eq!(world.prompt("work.2"), "", "nothing was started");
+        // Space again, with the same limit.
+        std::fs::remove_file(world.path("toy/fill")).unwrap();
+        world.ok(&["run"]);
+        assert!(world.published("two").is_some());
+        assert_eq!(attempts("2"), (true, false));
+        // One block above the limit is too full, and a higher limit lets the task start.
+        world.fill(75);
+        let fill = std::fs::OpenOptions::new()
+            .append(true)
+            .open(world.path("toy/fill"));
+        std::io::Write::write_all(&mut fill.unwrap(), &[1; 4096]).unwrap();
+        world.ok(&["add", "Three"]);
+        world.ok(&["add", "Four"]);
+        let why = world.refused(&["run"]);
+        assert!(
+            why.contains(&held(75)) && why.contains(" is 76% full"),
+            "{why}"
+        );
+        world.project_setting("_percent: 75", "_percent: 90");
+        // The limit that the third task lowers counts for the next one, without a restart.
+        let why = world.refused(&["run"]);
+        assert!(why.contains(&held(75)), "{why}");
+        assert!(world.published("three").is_some() && world.published("four").is_none());
+        // At the limit a task starts.
+        world.fill(75);
+        world.ok(&["run"]);
+        assert!(world.published("four").is_some());
+        // Turned off.
+        world.fill(90);
+        world.ok(&["add", "Five"]);
+        world.refused(&["run"]);
+        world.project_setting("_percent: 75", "_percent: 0");
+        world.ok(&["run"]);
+        assert!(world.published("five").is_some());
+    });
 }
 
 #[test]

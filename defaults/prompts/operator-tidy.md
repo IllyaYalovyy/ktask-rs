@@ -6,6 +6,9 @@ Git ignores these or does not know them. They appeared during the task; what lay
 
 ### The disk
 {{disk}}
+{{#if disk_limit}}
+No new task starts while it is more than {{disk_limit}}% full.
+{{/if}}
 
 ### Tasks that wait in the queue
 {{waiting}}
@@ -15,7 +18,7 @@ This is everything there is to see. Do not use tools.
 Remove what nobody will use again: logs, dumps, temporary files, old reports and screenshots, copies and backups.
 
 Keep:
-- build results and caches: the next task is faster with them. Only when less than a tenth of the disk is free, remove them: the next build brings them back, and a full disk stops all work;
+- build results and caches: the next task is faster with them. Remove them only when less than a tenth of the disk is free, or it is too full for a new task to start: the next build brings them back, and a full disk stops all work;
 - what a build does not bring back: settings, keys, databases, downloaded tools and installed packages;
 - anything you cannot tell what it is.
 

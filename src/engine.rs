@@ -1,6 +1,7 @@
 //! Runs a project's queue: takes the next task through its workflow, step by step.
 use crate::{
     db::{Db, NewStep, Task},
+    disk,
     files::{Every, Project, hash},
     git::{Delivered, Repo},
     lead::{Design, Final, Help, Report},
@@ -269,6 +270,10 @@ impl Crew {
                 }
                 return self.db.event(None, "Nothing is ready to run.");
             };
+            // A task that is already being worked on can finish.
+            if task.state == "ready" {
+                self.need_room()?;
+            }
             self.run_task(task.id)?;
             self.suggest_review()?;
             let task = self.db.task(task.id)?;
@@ -283,6 +288,24 @@ impl Crew {
                 );
             }
         }
+    }
+
+    /// Halts the queue when the disk is too full to begin a task: a disk that fills up during
+    /// one breaks its checks for a reason that has nothing to do with it.
+    fn need_room(&self) -> Result<()> {
+        let Some(limit) = self.project.disk_limit()? else {
+            return Ok(());
+        };
+        let folder = self.project.work();
+        let full = disk::of(&folder)?.used_percent;
+        if full > u64::from(limit) {
+            let halt = format!(
+                "The next task waits in the queue: the disk with {} is {full}% full, and the limit is {limit}%. Free space, or change disk_limit_percent in project.yaml (0 turns the check off), then press Run.",
+                folder.display()
+            );
+            return Err(Halt(halt).into());
+        }
+        Ok(())
     }
 
     fn run_task(&self, id: i64) -> Result<()> {

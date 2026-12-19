@@ -37,9 +37,11 @@ pub fn draw(app: &mut App, frame: &mut Frame) {
     app.hits.clear();
     app.detail_area = Rect::default();
     let buttons = button_lines(app, frame.area().width);
-    let [header, tabs, body, notice, bar] = Layout::vertical([
+    let stopped = stopped_lines(app, frame.area().width);
+    let [header, tabs, why, body, notice, bar] = Layout::vertical([
         Constraint::Length(1),
         Constraint::Length(1),
+        Constraint::Length(stopped.len() as u16),
         Constraint::Min(5),
         Constraint::Length(1),
         Constraint::Length(buttons.len() as u16),
@@ -47,6 +49,7 @@ pub fn draw(app: &mut App, frame: &mut Frame) {
     .areas(frame.area());
     draw_header(app, frame, header);
     draw_tabs(app, frame, tabs);
+    frame.render_widget(Paragraph::new(stopped), why);
     if app.viewer.is_some() {
         draw_viewer(app, frame, body);
     } else {
@@ -82,6 +85,23 @@ pub fn draw(app: &mut App, frame: &mut Frame) {
     }
     if app.dialog.is_some() {
         draw_dialog(app, frame);
+    }
+}
+
+/// Why the open project stopped, for every screen: each offers Run, and the queue can stop while
+/// any of them is watched.
+fn stopped_lines(app: &App, width: u16) -> Vec<Line<'static>> {
+    // These say it in their own text, unless a log lies over it.
+    let told = app.viewer.is_none()
+        && match app.screen {
+            Screen::Projects => true,
+            Screen::Current => app.looked_at.is_none(),
+            _ => false,
+        };
+    let card = app.open.and_then(|i| app.cards.get(i));
+    match card.filter(|card| card.halted && !told) {
+        Some(card) => wrap(&card.situation, width, Style::new().fg(Color::Red)),
+        None => Vec::new(),
     }
 }
 

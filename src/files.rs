@@ -90,6 +90,9 @@ pub struct Settings {
     /// `push` publishes each task to the base branch of origin; `local` commits to that branch
     /// in the folder and pushes nothing.
     pub deliver: Delivery,
+    /// No task starts while the disk with `root` is fuller than this; 0 turns that off.
+    #[serde(default = "disk_limit")]
+    pub disk_limit_percent: u8,
     #[serde(default)]
     pub checks: Checks,
     /// Files and folders that a task may change only with the owner's approval.
@@ -151,6 +154,10 @@ pub struct Checks {
     /// Runs the tests and writes an lcov report to the file named in $KTASK_MK4_COVERAGE.
     #[serde(default)]
     pub coverage: Option<String>,
+}
+
+fn disk_limit() -> u8 {
+    75
 }
 
 fn week() -> u64 {
@@ -251,6 +258,13 @@ impl Project {
 
     pub fn artifacts(&self) -> PathBuf {
         self.dir.join("artifacts")
+    }
+
+    /// The disk limit as project.yaml says now, so that a change counts at the next start.
+    /// `None` when the owner turned it off.
+    pub fn disk_limit(&self) -> Result<Option<u8>> {
+        let settings = self.home.project(&self.name)?.settings;
+        Ok(Some(settings.disk_limit_percent).filter(|limit| *limit > 0))
     }
 
     /// The text in effect: the project's own file, then the owner's edit, then the default.

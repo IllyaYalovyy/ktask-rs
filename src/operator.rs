@@ -3,6 +3,7 @@
 //! is a help, never a condition: without it work goes on.
 use crate::{
     db::{NewStep, Task},
+    disk,
     git::Repo,
     process::{Command, Running},
     prompt::{Vars, render},
@@ -85,19 +86,6 @@ impl Leftover {
         }
         lines.join("\n")
     }
-}
-
-/// How full the disk under `path` is.
-fn disk(path: &Path) -> Result<String> {
-    let found = nix::sys::statvfs::statvfs(path)?;
-    let unit = found.fragment_size();
-    let (free, all) = (found.blocks_available() * unit, found.blocks() * unit);
-    let percent = free * 100 / all.max(1);
-    Ok(format!(
-        "{} free of {} ({percent}%)",
-        text::bytes(free),
-        text::bytes(all)
-    ))
 }
 
 #[derive(Debug, Deserialize)]
@@ -192,7 +180,9 @@ impl Crew {
             .collect();
         let mut vars = self.vars(Some(task))?;
         vars.insert("leftovers", listed.join("\n"));
-        vars.insert("disk", disk(&work)?);
+        vars.insert("disk", disk::of(&work)?.to_string());
+        let limit = self.project.disk_limit()?;
+        vars.insert("disk_limit", limit.map_or(String::new(), |l| l.to_string()));
         vars.insert("waiting", or_none(waiting.join("\n")));
         let model = self.model("operator", "operator")?;
         let end = self.turn::<Tidy>(Ask {

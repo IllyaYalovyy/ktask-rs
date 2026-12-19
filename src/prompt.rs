@@ -170,6 +170,7 @@ fn all_names() -> Vec<&'static str> {
         "design",
         "diffstat",
         "disk",
+        "disk_limit",
         "discussed",
         "discussion",
         "earlier",

@@ -1,6 +1,7 @@
 mod agent;
 mod cli;
 mod db;
+mod disk;
 mod engine;
 mod files;
 mod git;
