@@ -10,6 +10,16 @@ Lead and a developer design, build, review and deliver them, and you judge the r
 
 You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
 
+## Screenshots
+
+**Current task**
+
+![Current task showing workflow stages, repair history and acceptance criteria](docs/screenshots/current-task.png)
+
+**Task queue**
+
+![Ordered task queue with dependencies and selected task details](docs/screenshots/queue.png)
+
 ## How it works
 
 - **Queue and Incoming.** The queue holds approved work only. Follow-ups that the Lead suggests
