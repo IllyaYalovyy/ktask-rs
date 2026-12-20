@@ -359,6 +359,9 @@ impl Crew {
         // Only one replies at a time, so what is still open is of one that is gone.
         self.db.end_abandoned(true)?;
         loop {
+            if self.interrupted()? {
+                return Ok(());
+            }
             let Some(first) = self
                 .db
                 .messages("NOT m.answered AND m.id > ?1", 0)?

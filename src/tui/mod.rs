@@ -8,6 +8,7 @@ use crate::{
     db::{Db, Task},
     engine,
     files::{self, Home, Project},
+    shutdown::{self, Entry},
     text, transfer,
 };
 use anyhow::{Context, Result, bail};
@@ -115,6 +116,29 @@ pub enum Purpose {
     DeleteMessage(i64),
 }
 
+impl Purpose {
+    /// The typed text is the owner's own words, not a name or a path to find something.
+    fn is_writing(&self) -> bool {
+        match self {
+            Self::Message(_)
+            | Self::EditMessage(_)
+            | Self::NewTopic(_)
+            | Self::TopicFrom(_)
+            | Self::RenameTopic(_)
+            | Self::CancelTask(_)
+            | Self::MarkDone(_) => true,
+            Self::Search
+            | Self::AddProject
+            | Self::RemoveProject
+            | Self::ExportProject
+            | Self::ImportProject
+            | Self::ImportInto(_)
+            | Self::DeleteTopic(_)
+            | Self::DeleteMessage(_) => false,
+        }
+    }
+}
+
 pub struct Dialog {
     pub title: String,
     pub text: String,
@@ -196,10 +220,14 @@ pub struct App {
     pub hits: Vec<(Rect, Action)>,
     pub detail_area: Rect,
     pub quit: bool,
+    /// What the owner has to know after a shutdown closed the screens.
+    parting: Vec<String>,
+    /// Tells a shutdown which project is open here. The last one, so that it outlives `cards`.
+    entry: Entry,
 }
 
-pub fn open(home: Home, project: Option<Project>) -> Result<()> {
-    let mut app = App::new(home, project)?;
+pub fn open(home: Home, project: Option<Project>, entry: Entry) -> Result<()> {
+    let mut app = App::new(home, project, entry)?;
     let mut terminal = ratatui::init();
     crossterm::execute!(std::io::stdout(), EnableMouseCapture, EnableBracketedPaste)?;
     let result = app.run(&mut terminal);
@@ -210,13 +238,22 @@ pub fn open(home: Home, project: Option<Project>) -> Result<()> {
     )
     .ok();
     ratatui::restore();
+    if shutdown::asked(&app.home) {
+        println!("The screens were closed by `ktask-mk4 shutdown`.");
+        app.keep_unsent();
+        for text in &app.parting {
+            println!("{text}");
+        }
+    }
     result
 }
 
 impl App {
-    fn new(home: Home, project: Option<Project>) -> Result<Self> {
+    fn new(home: Home, project: Option<Project>, entry: Entry) -> Result<Self> {
         let mut app = Self {
             home,
+            entry,
+            parting: Vec::new(),
             cards: Vec::new(),
             open: None,
             screen: Screen::Projects,
@@ -256,7 +293,7 @@ impl App {
     fn run(&mut self, terminal: &mut ratatui::DefaultTerminal) -> Result<()> {
         let mut looked = Instant::now();
         let mut draw = true;
-        while !self.quit {
+        while !self.quit && !shutdown::asked(&self.home) {
             if draw {
                 // The terminal shows the frame at once, never half of it.
                 crossterm::execute!(std::io::stdout(), BeginSynchronizedUpdate)?;
@@ -318,7 +355,38 @@ impl App {
             self.notice.clear();
             if let Err(error) = self.act(action, terminal) {
                 self.notice = format!("{error:#}");
+                if shutdown::asked(&self.home) {
+                    self.parting.push(self.notice.clone());
+                }
             }
+        }
+    }
+
+    /// Writes what the owner had typed but not sent, and a task that still has to be corrected,
+    /// to files.
+    fn keep_unsent(&mut self) {
+        let dialog = self.dialog.take().filter(|d| d.purpose.is_writing());
+        let dialog = dialog.map(|d| (d.title, d.text));
+        let draft = self.draft.take().map(|(id, text)| {
+            let task = id.map_or("a new task".into(), |id| format!("#{id}"));
+            (format!("Text of {task}"), text)
+        });
+        let dir = self
+            .card()
+            .map_or(self.home.0.clone(), |c| c.project.dir.clone());
+        for (number, (title, text)) in dialog.into_iter().chain(draft).enumerate() {
+            if text.trim().is_empty() {
+                continue;
+            }
+            let file = dir.join(format!(
+                "unsent-{}-{}-{number}.md",
+                crate::db::now(),
+                std::process::id()
+            ));
+            self.parting.push(match std::fs::write(&file, &text) {
+                Ok(()) => format!("{title}: not sent or saved. It is in {}.", file.display()),
+                Err(_) => format!("{title}: not sent or saved:\n{text}"),
+            });
         }
     }
 
@@ -339,8 +407,10 @@ impl App {
         self.draft = None;
         self.talk_about = None;
         self.at_topic = None;
+        let name = &self.cards[selected].project.name;
+        self.entry.about(Some(name)).ok();
         // Only a convenience for the next start.
-        std::fs::write(self.last_project(), &self.cards[selected].project.name).ok();
+        std::fs::write(self.last_project(), name).ok();
     }
 
     pub fn list(&self) -> &List {
@@ -1071,9 +1141,9 @@ impl App {
         let (project, db) = (&card.project, &card.db);
         match &dialog.purpose {
             Purpose::Message(topic) => {
-                cli::say(project, db, *topic, typed)?;
+                let wakes = cli::say(project, db, *topic, typed)?;
                 self.message = usize::MAX;
-                self.notice = "Sent. The Lead will answer here.".into();
+                self.sent(wakes);
             }
             Purpose::EditMessage(id) => {
                 if typed.is_empty() {
@@ -1084,7 +1154,8 @@ impl App {
                     "UPDATE messages SET body=?2, edited=?3, answered=0 WHERE id=?1",
                     (id, typed, crate::db::now()),
                 )?;
-                engine::detach(project, "__reply")?;
+                let wakes = engine::detach(project, "__reply")?;
+                self.sent(wakes);
             }
             Purpose::DeleteMessage(id) => {
                 db.conn.execute("DELETE FROM messages WHERE id=?1", [id])?;
@@ -1144,6 +1215,16 @@ impl App {
         Ok(())
     }
 
+    /// Says what happens to a message that is saved.
+    fn sent(&mut self, wakes: bool) {
+        if wakes {
+            self.notice = "Sent. The Lead will answer here.".into();
+        } else {
+            self.notice = cli::KEPT.into();
+            self.parting.push(cli::KEPT.into());
+        }
+    }
+
     fn add_project(&mut self, folder: &str) -> Result<()> {
         let folder = typed_path(folder)?;
         // The same command as on the command line, with its defaults.
@@ -1192,7 +1273,7 @@ impl App {
             Some((of, text)) if of == id => text,
             _ => text::to_document(&task),
         };
-        let after = suspended(terminal, || files::edit_text(&before, ".md", &project.dir))?;
+        let after = suspended(terminal, || files::edit_text(&before, ".md", &project))?;
         if after == before {
             self.notice = "Nothing was changed.".into();
             return Ok(());

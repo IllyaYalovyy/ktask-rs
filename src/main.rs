@@ -11,6 +11,7 @@ mod operator;
 mod process;
 mod prompt;
 mod review;
+mod shutdown;
 mod stats;
 mod text;
 mod transfer;
@@ -24,6 +25,9 @@ fn main() -> std::process::ExitCode {
         Ok(()) => std::process::ExitCode::SUCCESS,
         Err(error) => {
             eprintln!("{error:#}");
+            if error.is::<shutdown::Refused>() {
+                return shutdown::Refused::CODE.into();
+            }
             std::process::ExitCode::FAILURE
         }
     }

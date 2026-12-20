@@ -2723,3 +2723,266 @@ fn the_program_works_under_another_name() {
     world.ok(&["add", "Say hello", "--goal", "Greet."]);
     assert!(run(&["status"]).contains("toy: Ready. Run starts #1."));
 }
+
+#[test]
+fn shutdown_pauses_every_project_and_run_goes_on() {
+    let world = World::new();
+    // The second project is in its full check, the first one at its developer.
+    let full = r#"[ ! -e late ] || { cat late >> "$FAKE/checks"; [ -e "$FAKE/go" ] || { touch "$FAKE/checking"; sleep 600; }; }"#;
+    world.ok(&["init", "../other", "--full", full]);
+    world.fake(
+        "work.1.sh",
+        "echo half > half; touch \"$FAKE/working\"; sleep 600",
+    );
+    world.fake("work.2.sh", "echo late work > late");
+    for title in ["Long work", "Second", "Third"] {
+        world.ok(&["add", title]);
+    }
+    world.ok(&["move", "3", "1"]);
+    world.ok(&["-p", "other", "add", "Slow check"]);
+    world.ok(&["run", "--detach"]);
+    world.until_exists("working");
+    world.ok(&["-p", "other", "run", "--detach"]);
+    world.until_exists("checking");
+    let before = world.ok(&["status"]);
+
+    let anywhere = |args: &[&str]| {
+        let program = env!("CARGO_BIN_EXE_ktask-mk4");
+        let output = world.command(program, ".").args(args).output().unwrap();
+        assert!(output.status.success(), "{output:?}");
+        String::from_utf8(output.stdout).unwrap()
+    };
+    let said = anywhere(&["shutdown"]);
+    assert_eq!(world.processes(), Vec::<String>::new());
+    assert!(
+        said.contains("toy: Paused at #1.") && said.contains("other: Paused at #1."),
+        "{said}"
+    );
+    assert!(anywhere(&["shutdown"]).contains("Nothing was running."));
+    let after = world.ok(&["status"]);
+    let order = |text: &str| {
+        let lines = text.lines().filter(|l| l.starts_with('#'));
+        lines.map(|l| l[..5].to_owned()).collect::<Vec<_>>()
+    };
+    assert_eq!(order(&before), ["#1   ", "#3   ", "#2   "]);
+    assert_eq!(order(&before), order(&after));
+    assert!(after.contains("#1    paused") && after.contains("#3    ready"));
+
+    // The second project goes on at the check that was cut off, on the file of its developer.
+    let checks = || std::fs::read_to_string(world.path("fake/checks")).unwrap();
+    assert_eq!(checks(), "late work\n");
+    assert!(anywhere(&["-p", "other", "status"]).contains("#1    paused"));
+    world.fake("go", "");
+    world.ok(&["-p", "other", "run"]);
+    assert_eq!(checks(), "late work\nlate work\n");
+    let shown = world.ok(&["-p", "other", "show", "1"]);
+    let steps: Vec<String> = shown
+        .lines()
+        .filter(|line| line.contains(" attempt "))
+        .map(|line| {
+            let words: Vec<&str> = line.split_whitespace().collect();
+            words[7..9].join(" ")
+        })
+        .collect();
+    assert_eq!(
+        steps[..4],
+        [
+            "start passed",
+            "implement passed",
+            "full interrupted",
+            "full passed"
+        ],
+        "{shown}"
+    );
+    assert!(shown.contains("done"), "{shown}");
+    assert_eq!(world.git("other", &["show", "main:late"]), "late work");
+    world.ok(&["stop-after", "1"]);
+    world.fake("work.3.sh", "touch ok");
+    world.ok(&["run"]);
+    let asked = world.prompt("work.3");
+    assert!(asked.contains("Your turn was interrupted."), "{asked}");
+    assert!(world.published("half").is_some() && world.published("ok").is_some());
+}
+
+#[test]
+fn shutdown_ends_what_waits_for_a_limit_the_lead_or_a_lock() {
+    let world = World::new();
+    world.limit("reply.1");
+    let ask = format!("{} ask 'Which way?'", env!("CARGO_BIN_EXE_ktask-mk4"));
+    world.fake("work.1.sh", &ask);
+    world.ok(&["add", "Talk"]);
+    world.ok(&["say", "--task", "1", "How is it?"]);
+    world.until(&["show", "1"], "reply      waiting");
+    // This one waits for the first reply, and the runner for the Lead.
+    world.ok(&["say", "--task", "1", "Are you there?"]);
+    world.ok(&["run", "--detach"]);
+    world.until(&["status"], "#1 waits.");
+    let said = world.ok(&["shutdown"]);
+    assert_eq!(world.processes(), Vec::<String>::new());
+    assert!(
+        said.contains("toy: Paused at #1.")
+            && said.matches("toy: ended a reply of the Lead.").count() == 2,
+        "{said}"
+    );
+    let talk = world.ok(&["discussion", "1"]);
+    assert_eq!(talk.matches("(not answered yet)").count(), 2, "{talk}");
+    world.ok(&["say", "--task", "1", "And now?"]);
+    let talk = world.until(&["discussion", "1"], "Understood.");
+    assert!(!talk.contains("(not answered yet)"), "{talk}");
+    let asked = world.prompt("reply.2");
+    assert!(
+        asked.contains("How is it?") && asked.contains("Are you there?"),
+        "{asked}"
+    );
+    // A runner that waits for its own limit.
+    world.limit("work.2");
+    world.ok(&["run", "--detach"]);
+    world.until(&["status"], "for claude-");
+    assert!(world.ok(&["shutdown"]).contains("toy: Paused at #1."));
+    assert_eq!(world.processes(), Vec::<String>::new());
+}
+
+#[test]
+fn shutdown_asks_everything_at_once_and_names_what_does_not_end() {
+    let world = World::new();
+    // A project whose delivery takes its time, and one that could end at once.
+    world.ok(&["init", "../other"]);
+    world.fake("work.1.sh", "touch \"$FAKE/working\"; sleep 600");
+    world.ok(&["-p", "other", "add", "Long"]);
+    world.ok(&["-p", "other", "run", "--detach"]);
+    world.until_exists("working");
+    world.limit("reply.1");
+    world.ok(&["-p", "other", "say", "Hello?"]);
+    world.began("reply.1");
+    let hook = world.path("toy/.git/hooks/pre-commit");
+    let wait = r#"touch "$FAKE/committing"; while [ ! -e "$FAKE/go" ]; do sleep 0.05; done"#;
+    std::fs::create_dir_all(hook.parent().unwrap()).unwrap();
+    std::fs::write(&hook, format!("#!/bin/sh\n{wait}\n")).unwrap();
+    use std::os::unix::fs::PermissionsExt;
+    std::fs::set_permissions(&hook, std::fs::Permissions::from_mode(0o755)).unwrap();
+    world.fake("work.2.sh", "touch ok");
+    world.ok(&["add", "First"]);
+    world.ok(&["add", "Second"]);
+    world.ok(&["run", "--detach"]);
+    world.until_exists("committing");
+    // A mistake in settings is no reason to leave anything running or unnamed.
+    let settings = world.path("mk4/projects/other/project.yaml");
+    let good = std::fs::read_to_string(&settings).unwrap();
+    std::fs::write(&settings, "deliver: [").unwrap();
+
+    let shutdown = world
+        .command(env!("CARGO_BIN_EXE_ktask-mk4"), ".")
+        .arg("shutdown")
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .unwrap();
+    // While it waits for the delivery, nothing starts and nobody is told that it did.
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(20);
+    while !world
+        .mk4(&["-p", "toy", "run", "--detach"])
+        .stdout
+        .is_empty()
+    {
+        assert!(std::time::Instant::now() < deadline, "never refused");
+    }
+    let refused = world.refused(&["-p", "toy", "run", "--detach"]);
+    assert!(refused.contains("is being shut down"), "{refused}");
+    let output = shutdown.wait_with_output().unwrap();
+    let said = String::from_utf8(output.stdout).unwrap();
+    let error = String::from_utf8(output.stderr).unwrap();
+    assert!(
+        !output.status.success() && error.contains("toy: the runner (process "),
+        "{error}"
+    );
+    assert!(
+        said.contains("other: ended the runner. Its work is kept.")
+            && said.contains("other: ended a reply of the Lead."),
+        "the others did not wait for the delivery: {said}{error}"
+    );
+    // The one that is left remembers that it was asked.
+    world.fake("go", "");
+    finish(&world);
+    world.ok(&["shutdown"]);
+    assert_eq!(world.processes(), Vec::<String>::new());
+    assert!(world.ok(&["shutdown"]).contains("Nothing was running."));
+    std::fs::write(&settings, good).unwrap();
+    let other = world.ok(&["-p", "other", "status"]);
+    assert!(other.contains("other: Paused at #1."), "{other}");
+    assert!(world.published("ok").is_some());
+    assert!(world.ok(&["status"]).contains("#2    ready"));
+    assert_eq!(world.prompt("work.3"), "");
+    let talk = world.ok(&["-p", "other", "discussion"]);
+    assert!(talk.contains("(not answered yet)"), "{talk}");
+}
+
+#[test]
+fn shutdown_ends_commands_that_wait_for_input_output_or_a_server() {
+    let world = World::new();
+    world.ok(&["add", "Again"]);
+    // Git asks a server that never answers.
+    let slow = "#!/bin/sh\ntouch \"$FAKE/asking\"; sleep 600\n";
+    let file = world.path("bin/slow");
+    std::fs::write(&file, slow).unwrap();
+    use std::os::unix::fs::PermissionsExt;
+    std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let pack = file.to_str().unwrap();
+    world.git("toy", &["config", "remote.origin.uploadpack", pack]);
+    // Large enough to fill the pipe that nobody reads.
+    world.ok(&["init", "../other"]);
+    std::fs::create_dir_all(world.path("mk4/projects/other/artifacts")).unwrap();
+    let mut noise = std::fs::File::open("/dev/urandom").unwrap();
+    let mut log = std::fs::File::create(world.path("mk4/projects/other/artifacts/log")).unwrap();
+    std::io::copy(&mut std::io::Read::take(&mut noise, 1 << 20), &mut log).unwrap();
+    let start = |args: &[&str]| {
+        world
+            .command(env!("CARGO_BIN_EXE_ktask-mk4"), "toy")
+            .args(args)
+            .stdin(std::process::Stdio::piped())
+            .stdout(std::process::Stdio::piped())
+            .spawn()
+            .unwrap()
+    };
+    // A runner that waits for the same server, in a project of its own.
+    world.git(".", &["clone", "--quiet", "origin.git", "third"]);
+    world.git("third", &["config", "remote.origin.uploadpack", pack]);
+    world.ok(&["init", "../third", "--deliver", "push"]);
+    world.ok(&["-p", "third", "add", "Fetch"]);
+    world.ok(&["-p", "third", "run", "--detach"]);
+    world.until_exists("asking");
+    std::fs::remove_file(world.path("fake/asking")).unwrap();
+    let mut waiting = [
+        start(&["add", "-"]),
+        start(&["retry", "1", "--fresh"]),
+        start(&["import", "-", "../toy", "--name", "new"]),
+        start(&["-p", "other", "export", "-"]),
+    ];
+    world.until_exists("asking");
+    let staged = || {
+        let all = std::fs::read_dir(world.path("mk4")).unwrap().flatten();
+        all.filter(|e| e.file_name().to_string_lossy().starts_with("import-"))
+            .count()
+    };
+    world.until_started(5, &["tar --extract", "tar --create"]);
+    let said = world.ok(&["shutdown"]);
+    assert_eq!(world.processes(), Vec::<String>::new());
+    for part in [
+        "new: ended an import. Nothing was added.",
+        "other: ended an export.",
+        "toy: ended a command that had not finished.",
+        "toy: ended an `add` that had no task yet.",
+    ] {
+        assert!(said.contains(part), "{said}");
+    }
+    for child in &mut waiting {
+        assert!(!child.wait().unwrap().success());
+    }
+    assert!(
+        said.contains("third: Ready. Run starts #1."),
+        "being cut off is not a failure of the runner: {said}"
+    );
+    assert_eq!(staged(), 0);
+    assert!(!world.path("mk4/projects/new").exists());
+    assert!(!world.path("mk4/projects/other/tmp/export").exists());
+    assert_eq!(world.ok(&["status"]).matches('#').count(), 2);
+}

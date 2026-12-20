@@ -5,6 +5,7 @@ use crate::{
     files::{Config, Model, Project},
     process::{self, Line, Spec, Tick},
     prompt::{Rendered, Vars, render},
+    shutdown,
     text::when,
 };
 use anyhow::{Context, Result, bail};
@@ -34,7 +35,7 @@ pub enum End<T> {
         step: i64,
         answer: T,
     },
-    /// The owner pressed Pause or Stop.
+    /// The owner pressed Pause or Stop, or shuts ktask-mk4 down.
     Interrupted,
     /// The Lead needs the owner's decision first; the question is in the discussion.
     Blocked(String),
@@ -150,8 +151,10 @@ impl Crew {
         })
     }
 
+    /// Whether the owner wants this process to let go of its work: by Pause, Stop or a shutdown.
     pub fn interrupted(&self) -> Result<bool> {
-        Ok(self.obeys && !self.db.meta("control")?.is_empty())
+        Ok(shutdown::asked(&self.project.home)
+            || self.obeys && !self.db.meta("control")?.is_empty())
     }
 
     fn mailbox(&self, task: i64) -> PathBuf {
@@ -564,18 +567,22 @@ impl Crew {
         let mut shown = None;
         let mut stopped = false;
         loop {
-            match lock.try_lock() {
-                Ok(()) => break,
-                Err(TryLockError::WouldBlock) => {}
+            let free = match lock.try_lock() {
+                Ok(()) => true,
+                Err(TryLockError::WouldBlock) => false,
                 Err(TryLockError::Error(error)) => return Err(error.into()),
-            }
+            };
             // Whatever the other one does with its turn, nothing happens here until it ends.
-            if !stopped {
+            if !stopped && !free {
                 self.db.stop_clock(&open)?;
                 stopped = true;
             }
+            // Also when it is free: a shutdown ends the one that had the turn as well.
             if self.interrupted()? {
                 return Ok(false);
+            }
+            if free {
+                break;
             }
             let waits = self
                 .db

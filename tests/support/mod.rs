@@ -429,6 +429,56 @@ impl World {
         fs::read_to_string(self.path("fake").join(format!("{name}.prompt"))).unwrap_or_default()
     }
 
+    /// The command line of everything that runs for this world, in and out of the sandbox.
+    pub fn processes(&self) -> Vec<String> {
+        let own = format!("FAKE={}", self.path("fake").display());
+        let mut found = Vec::new();
+        for entry in fs::read_dir("/proc").unwrap().flatten() {
+            let read = |name: &str| {
+                let text = fs::read(entry.path().join(name)).unwrap_or_default();
+                String::from_utf8_lossy(&text).replace('\0', " ")
+            };
+            if read("environ").contains(&own) {
+                found.push(read("cmdline"));
+            }
+        }
+        found
+    }
+
+    /// Waits until so many processes have left a record and programs run that begin like these.
+    pub fn until_started(&self, records: usize, programs: &[&str]) {
+        let recorded = || {
+            let files = fs::read_dir(self.path("mk4/processes")).into_iter();
+            let files = files.flatten().flatten();
+            files
+                .filter(|f| f.path().extension().is_some_and(|e| e == "json"))
+                .count()
+        };
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
+        loop {
+            let run = self.processes();
+            let runs = |program: &&str| run.iter().any(|p| p.starts_with(*program));
+            if recorded() == records && programs.iter().all(runs) {
+                return;
+            }
+            assert!(std::time::Instant::now() < deadline, "{run:?}");
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        }
+    }
+
+    /// Waits until a script of the test has made this file among the fake agents'.
+    pub fn until_exists(&self, name: &str) {
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
+        while !self.path("fake").join(name).exists() {
+            assert!(
+                std::time::Instant::now() < deadline,
+                "{name} never came: {}",
+                self.ok(&["status"])
+            );
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+    }
+
     /// A file on origin's main branch.
     pub fn published(&self, file: &str) -> Option<String> {
         let output = self
@@ -448,7 +498,9 @@ pub struct Terminal {
     parser: std::sync::Arc<std::sync::Mutex<vt100::Parser>>,
     writer: Box<dyn std::io::Write + Send>,
     child: Box<dyn portable_pty::Child + Send + Sync>,
-    _master: Box<dyn portable_pty::MasterPty + Send>,
+    master: Box<dyn portable_pty::MasterPty + Send>,
+    /// Ends once the program has closed the terminal. `None` after it was waited for.
+    reader: Option<std::thread::JoinHandle<()>>,
     /// Where the projects of this world keep what their runners wrote.
     projects: PathBuf,
 }
@@ -479,7 +531,7 @@ impl Terminal {
             std::sync::Arc::new(std::sync::Mutex::new(vt100::Parser::new(rows, columns, 0)));
         let mut reader = pair.master.try_clone_reader().unwrap();
         let shown = parser.clone();
-        std::thread::spawn(move || {
+        let reader = std::thread::spawn(move || {
             const END: &[u8] = b"\x1b[?2026l";
             let mut bytes = [0; 8192];
             let mut waiting = Vec::new();
@@ -494,12 +546,14 @@ impl Terminal {
                     shown.lock().unwrap().process(&frames);
                 }
             }
+            shown.lock().unwrap().process(&waiting);
         });
         Self {
             parser,
             writer: pair.master.take_writer().unwrap(),
             child,
-            _master: pair.master,
+            master: pair.master,
+            reader: Some(reader),
             projects: world.path("mk4/projects"),
         }
     }
@@ -548,6 +602,25 @@ impl Terminal {
         let column = line[..line.find(text).unwrap()].chars().count() + 2;
         let row = row + 1;
         self.keys(&format!("\x1b[<0;{column};{row}M\x1b[<0;{column};{row}m"));
+    }
+
+    /// Waits until the program has ended by itself, checks that the terminal is as it was before
+    /// and returns what it shows.
+    pub fn closed(mut self) -> String {
+        assert!(self.child.wait().unwrap().success());
+        self.reader.take().unwrap().join().unwrap();
+        let tty = self.master.tty_name().unwrap();
+        let modes = Command::new("stty").arg("-a").arg("-F").arg(tty).output();
+        let modes = String::from_utf8(modes.unwrap().stdout).unwrap();
+        assert!(
+            modes.contains(" icanon") && modes.contains(" echo "),
+            "{modes}"
+        );
+        let parser = self.parser.lock().unwrap();
+        let screen = parser.screen();
+        assert!(!screen.alternate_screen() && !screen.hide_cursor() && !screen.bracketed_paste());
+        assert_eq!(screen.mouse_protocol_mode(), vt100::MouseProtocolMode::None);
+        screen.contents()
     }
 
     pub fn quit(mut self) {

@@ -143,6 +143,17 @@ pub fn below(root: i32) -> Vec<Process> {
     }
 }
 
+/// When a process started, on the clock of `uptime`.
+pub fn started(pid: i32) -> Option<f64> {
+    Process::read(pid).map(|p| p.started)
+}
+
+/// Whether the process that started then still runs. One that only waits to be forgotten by its
+/// parent has ended.
+pub fn lives(pid: i32, started: f64) -> bool {
+    Process::read(pid).is_some_and(|p| p.state != 'Z' && (p.started - started).abs() < 0.5 / TICKS)
+}
+
 /// How long a command has done almost nothing.
 #[derive(Debug)]
 pub struct Watch {

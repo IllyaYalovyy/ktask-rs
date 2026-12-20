@@ -895,6 +895,108 @@ fn approve_a_protected_change_and_move_the_project() {
 }
 
 #[test]
+fn shutdown_closes_the_screens_and_keeps_what_is_in_an_open_editor() {
+    let world = World::new();
+    world.limit("reply.1");
+    editor(
+        &world,
+        r#"trap 'echo unsaved > "$1.save"; exit 1' TERM
+echo saved > "$1"; touch "$FAKE/editing"; while :; do sleep 0.05; done"#,
+    );
+    let mut talk = Terminal::open(&world, 120, 32);
+    talk.until("The queue is empty.");
+    talk.keys("5n");
+    talk.until("[Enter OK]");
+    talk.keys("Plans\r");
+    talk.until("To the Lead · Plans");
+    talk.keys("What next?\r");
+    talk.until("◷ The Lead's reply waits.");
+    let mut editing = Terminal::open(&world, 120, 32);
+    editing.until("The queue is empty.");
+    editing.keys("a");
+    world.until_exists("editing");
+
+    let said = world.ok(&["shutdown"]);
+    assert_eq!(world.processes(), Vec::<String>::new());
+    assert_eq!(
+        said.matches("toy: ended an open screen.").count(),
+        2,
+        "{said}"
+    );
+    assert!(talk.closed().contains("closed by `ktask-mk4 shutdown`"));
+    let last = editing.closed();
+    assert!(last.contains("Your text as you last saved it"), "{last}");
+    let mut kept = Vec::new();
+    for file in std::fs::read_dir(world.path("mk4/projects/toy")).unwrap() {
+        let path = file.unwrap().path();
+        if path.to_string_lossy().contains("/.edit-") {
+            kept.push(std::fs::read_to_string(path).unwrap());
+        }
+    }
+    kept.sort();
+    assert_eq!(kept, ["saved\n", "unsaved\n"]);
+
+    let mut screen = Terminal::open(&world, 120, 32);
+    screen.keys("5");
+    let open = screen.until("What next?");
+    assert!(open.contains("not answered yet"), "{open}");
+    screen.quit();
+}
+
+#[test]
+fn shutdown_keeps_what_was_not_sent_or_still_has_to_be_corrected() {
+    let world = World::new();
+    editor(
+        &world,
+        r#"printf '# Title\nGreet\n# Goal\nA long story\n# Complexity\nhuge\n' > "$1""#,
+    );
+    let mut task = Terminal::open(&world, 120, 32);
+    task.until("The queue is empty.");
+    task.keys("a");
+    task.until("Press a to correct it");
+    let mut talk = Terminal::open(&world, 120, 32);
+    talk.until("The queue is empty.");
+    talk.keys("5n");
+    talk.until("[Enter OK]");
+    talk.keys("Plans\r");
+    talk.until("To the Lead · Plans");
+    talk.keys("Half a thou");
+    talk.until("Half a thou");
+    world.ok(&["shutdown"]);
+    let kept = |screen: Terminal| {
+        // The terminal breaks the long line.
+        let shown = screen.closed().replace('\n', "");
+        let at = shown.find("It is in ").expect(&shown) + "It is in ".len();
+        let end = at + shown[at..].find(".md").unwrap() + ".md".len();
+        std::fs::read_to_string(&shown[at..end]).unwrap()
+    };
+    assert_eq!(kept(talk), "Half a thou");
+    assert!(kept(task).contains("A long story"));
+    assert_eq!(world.ok(&["discussion"]).trim(), "");
+}
+
+#[test]
+fn a_message_sent_during_a_shutdown_is_kept_and_no_answer_is_promised() {
+    let world = World::new();
+    world.ok(&["add", "Wait"]);
+    let mut screen = Terminal::open(&world, 120, 32);
+    screen.until("Ready. Run starts #1.");
+    let gate = std::fs::File::create(world.path("mk4/shutdown.lock")).unwrap();
+    gate.lock().unwrap();
+    screen.keys("r");
+    screen.until("is being shut down, so nothing was started.");
+    screen.keys("5n");
+    screen.until("[Enter OK]");
+    screen.keys("Plans\r");
+    screen.until("To the Lead · Plans");
+    screen.keys("What next?\r");
+    screen.until("Your message is kept, but ktask-mk4 is being shut down.");
+    screen.until("not answered yet");
+    drop(gate);
+    screen.quit();
+}
+
+#[test]
 fn a_runner_that_dies_is_told_apart_from_a_pause_on_every_screen() {
     let world = World::new();
     world.fake("work.1.sh", "sleep 600");

@@ -5,6 +5,7 @@ use crate::{
     files::{self, Home, Project, Settings},
     git::Repo,
     process::capture,
+    shutdown,
 };
 use anyhow::{Context, Result, bail};
 use serde_yaml_ng::Value;
@@ -47,6 +48,12 @@ pub fn export(project: &Project, file: &str, logs: bool) -> Result<()> {
         fs::remove_dir_all(&staging)?;
     }
     fs::create_dir_all(&staging)?;
+    let written = write(project, &db, &staging, file, logs);
+    fs::remove_dir_all(&staging)?;
+    written
+}
+
+fn write(project: &Project, db: &Db, staging: &Path, file: &str, logs: bool) -> Result<()> {
     db.conn.execute(
         "VACUUM INTO ?1",
         [staging.join("project.db").to_string_lossy()],
@@ -81,7 +88,7 @@ pub fn export(project: &Project, file: &str, logs: bool) -> Result<()> {
     }
     let mut command = Command::new("tar");
     command.args(["--create", "--gzip", "--file", "-", "--directory"]);
-    command.arg(&staging).arg(".").arg("--directory");
+    command.arg(staging).arg(".").arg("--directory");
     command.arg(&project.dir);
     let logs = LOGS.iter().filter(|_| logs);
     for name in KEPT.iter().chain(logs) {
@@ -99,13 +106,12 @@ pub fn export(project: &Project, file: &str, logs: bool) -> Result<()> {
             .with_context(|| format!("{file} cannot be created"))?;
         command.stdout(target);
     }
-    let done = command.status()?.success();
-    fs::remove_dir_all(&staging)?;
-    if !done {
-        if file != "-" {
-            // Half an archive must not pass for a backup.
-            fs::remove_file(file)?;
-        }
+    let done = shutdown::wait_for(&project.home, &mut command.spawn()?);
+    if file != "-" && !done.as_ref().is_ok_and(|status| status.success()) {
+        // Half an archive must not pass for a backup.
+        fs::remove_file(file)?;
+    }
+    if !done?.success() {
         bail!("The archive could not be written.");
     }
     Ok(())
@@ -126,7 +132,7 @@ pub fn import(home: &Home, file: &str, root: &Path, name: &str) -> Result<String
     let dir = home.new_project(name)?;
     let staging = home.0.join(format!("import-{}", std::process::id()));
     fs::create_dir_all(&staging)?;
-    let added = unpack(file, &staging, &root)
+    let added = unpack(home, file, &staging, &root)
         .and_then(|()| keep_values(&staging, &root))
         .and_then(|expected| {
             let kept = keep_settings(home, &staging)?;
@@ -344,7 +350,7 @@ fn keep_settings(home: &Home, dir: &Path) -> Result<usize> {
     Ok(kept)
 }
 
-fn unpack(file: &str, dir: &Path, root: &Path) -> Result<()> {
+fn unpack(home: &Home, file: &str, dir: &Path, root: &Path) -> Result<()> {
     let source = if file == "-" {
         Stdio::inherit()
     } else {
@@ -352,12 +358,13 @@ fn unpack(file: &str, dir: &Path, root: &Path) -> Result<()> {
             .with_context(|| format!("{file} cannot be read"))?
             .into()
     };
-    let status = Command::new("tar")
+    let mut tar = Command::new("tar")
         .args(["--extract", "--gzip", "--no-same-owner", "--file", "-"])
         .arg("--directory")
         .arg(dir)
         .stdin(source)
-        .status()?;
+        .spawn()?;
+    let status = shutdown::wait_for(home, &mut tar)?;
     let settings = dir.join("project.yaml");
     if !status.success() || !settings.exists() || !dir.join("project.db").exists() {
         bail!("{file} is not an exported ktask-mk4 project.");

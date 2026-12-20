@@ -1,5 +1,6 @@
 //! Everything the owner can edit is a plain file: settings, prompts, workflows, project memory.
 //! Defaults are built in. A file exists on disk only once it was edited, so defaults can improve.
+use crate::shutdown;
 use anyhow::{Context, Result, bail};
 use include_dir::{Dir, include_dir};
 use serde::{Deserialize, Deserializer, Serialize, de::Error as _};
@@ -597,15 +598,20 @@ pub fn add_project(home: &Home, name: &str, settings: &str) -> Result<Project> {
 }
 
 /// Opens the owner's editor on `text` and returns what they saved.
-pub fn edit_text(text: &str, suffix: &str, folder: &Path) -> Result<String> {
-    let file = folder.join(format!(".edit-{}{suffix}", std::process::id()));
+pub fn edit_text(text: &str, suffix: &str, project: &Project) -> Result<String> {
+    let name = format!(".edit-{}{suffix}", std::process::id());
+    let file = project.dir.join(name);
     std::fs::write(&file, text)?;
-    let edited = edit_file(&file).and_then(|()| Ok(std::fs::read_to_string(&file)?));
-    std::fs::remove_file(&file).ok();
+    let edited = edit_file(&project.home, &file);
+    let edited = edited.and_then(|()| Ok(std::fs::read_to_string(&file)?));
+    // After a shutdown it is all that is left of the owner's words.
+    if edited.is_ok() || !shutdown::asked(&project.home) {
+        std::fs::remove_file(&file).ok();
+    }
     edited
 }
 
-fn edit_file(file: &Path) -> Result<()> {
+fn edit_file(home: &Home, file: &Path) -> Result<()> {
     let editor = ["VISUAL", "EDITOR"]
         .iter()
         .find_map(|name| std::env::var(name).ok().filter(|v| !v.trim().is_empty()))
@@ -616,10 +622,16 @@ fn edit_file(file: &Path) -> Result<()> {
                 .map(|e| e.to_string())
         })
         .context("No editor found. Set EDITOR.")?;
-    let status = std::process::Command::new("sh")
+    let mut child = std::process::Command::new("sh")
         .args(["-c", &format!("{editor} \"$1\""), "sh"])
         .arg(file)
-        .status()?;
+        .spawn()?;
+    let status = shutdown::wait_for(home, &mut child).with_context(|| {
+        format!(
+            "The editor was closed. Your text as you last saved it is in {}. What you had not saved is beside it, if your editor keeps such copies",
+            file.display()
+        )
+    })?;
     if !status.success() {
         bail!("{editor} ended with an error, so nothing was changed.");
     }

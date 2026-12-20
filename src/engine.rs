@@ -8,7 +8,7 @@ use crate::{
     process::{self, Line, Spec, Tick},
     prompt::{Vars, render},
     review::{self, Decision, Finding, Review},
-    text,
+    shutdown, text,
     turn::{Ask, Crew, End, Halt, Record},
     workflow::{Action, Agent, Check, DONE, Git, Output, STOP, Step, Workflow},
 };
@@ -183,17 +183,20 @@ pub fn start(project: &Project) -> Result<()> {
     // A runner in the background can only write to its log, so settings that it could not read
     // are reported here, to the one who asked.
     project.home.project(&project.name)?;
-    detach(project, "__run")
+    if !detach(project, "__run")? {
+        return Err(shutdown::Refused.into());
+    }
+    Ok(())
 }
 
-/// Starts a runner, or a reply of the Lead, that lives on when this program ends.
-pub fn detach(project: &Project, command: &str) -> Result<()> {
+/// Starts a runner, or a reply of the Lead, that lives on when this program ends. Returns once
+/// a shutdown would find it, and false if one goes on that refused it.
+pub fn detach(project: &Project, command: &str) -> Result<bool> {
     let log = File::options()
         .create(true)
         .append(true)
         .open(project.dir.join("runner.log"))?;
     let mut child = Command::new("setsid")
-        .arg("--fork")
         .arg(std::env::current_exe()?)
         .args(["--project", &project.name, command])
         .env("KTASK_MK4_HOME", &project.home.0)
@@ -201,8 +204,17 @@ pub fn detach(project: &Project, command: &str) -> Result<()> {
         .stdout(log.try_clone()?)
         .stderr(log)
         .spawn()?;
-    child.wait()?;
-    Ok(())
+    loop {
+        if let Some(status) = child.try_wait()? {
+            return Ok(status.code() != Some(shutdown::Refused::CODE.into()));
+        }
+        if shutdown::knows(&project.home, child.id()) {
+            // The screens can outlive it and must not keep it as a dead process.
+            std::thread::spawn(move || child.wait());
+            return Ok(true);
+        }
+        std::thread::sleep(Duration::from_millis(10));
+    }
 }
 
 /// Asks a working runner to pause or stop. Without one, a stop takes effect at once.
@@ -238,7 +250,11 @@ pub fn run(project: Project) -> Result<()> {
     crew.db.recover_stop(DIED)?;
     // Stays if this process ends before it can say how it ended.
     crew.db.set_meta("halted", DIED)?;
-    let end = crew.work();
+    let mut end = crew.work();
+    if end.is_err() && shutdown::asked(&crew.project.home) {
+        // Cut off in the middle of a step, which is repeated like after Pause.
+        end = Ok(());
+    }
     crew.db.set_meta("control", "")?;
     let why = end.as_ref().err().map(|error| format!("{error:#}"));
     crew.db
@@ -1312,6 +1328,11 @@ impl Crew {
                     None,
                 )?;
                 Ok(Outcome::Moved)
+            }
+            Err(_) if shutdown::asked(&self.project.home) => {
+                self.db
+                    .end_step(id, "interrupted", "Interrupted by the owner.", None)?;
+                Ok(Outcome::Interrupted)
             }
             Err(error) => {
                 let sentence = format!("{error:#}");

@@ -1,12 +1,18 @@
 //! Git in the project's folder. A task is one branch, delivered as one commit.
 use crate::{
-    files::{Delivery, Project},
+    files::{Delivery, Home, Project},
     process::capture,
+    shutdown,
 };
 use anyhow::{Context, Result, bail};
-use std::path::{Path, PathBuf};
+use std::{
+    io::Read,
+    path::{Path, PathBuf},
+    process::{Command, Stdio},
+};
 
 pub struct Repo {
+    home: Home,
     work: PathBuf,
     base: String,
     deliver: Delivery,
@@ -37,6 +43,7 @@ impl Repo {
     /// The same for what is in the folder already: it asks nothing of origin.
     pub fn offline(project: &Project) -> Result<Self> {
         let repo = Self {
+            home: project.home.clone(),
             work: project.work(),
             base: project.settings.base.clone(),
             deliver: project.settings.deliver,
@@ -72,10 +79,31 @@ impl Repo {
 
     fn fetch(&self) -> Result<()> {
         if self.deliver == Delivery::Push {
-            self.git(&["fetch", "--quiet", "origin"])?;
+            self.download()?;
         }
         self.git(&["rev-parse", "--verify", "--quiet", &self.base_ref()])
             .with_context(|| format!("There is no branch {}", self.base_ref()))?;
+        Ok(())
+    }
+
+    /// Waits for a server, so unlike other Git commands it ends with a shutdown.
+    fn download(&self) -> Result<()> {
+        let mut child = Command::new("git")
+            .args(["fetch", "--quiet", "origin"])
+            .current_dir(&self.work)
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::piped())
+            .spawn()?;
+        let mut stderr = child.stderr.take().context("no standard error")?;
+        let said = std::thread::spawn(move || {
+            let mut said = String::new();
+            stderr.read_to_string(&mut said).ok();
+            said
+        });
+        if !shutdown::wait_for(&self.home, &mut child)?.success() {
+            bail!("git fetch: {}", said.join().unwrap_or_default().trim());
+        }
         Ok(())
     }
 

@@ -897,6 +897,11 @@ fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
             &message.author
         };
         let edited = if message.edited { " · edited" } else { "" };
+        let open = if message.answered {
+            ""
+        } else {
+            " · not answered yet"
+        };
         let chosen = app.on_messages && index == app.message;
         let mark = if chosen { "▌" } else { " " };
         lines.push((
@@ -904,7 +909,7 @@ fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
             Line::from(vec![
                 Span::styled(mark, ACCENT),
                 Span::styled(name.to_owned(), Style::new().fg(color).bold()),
-                Span::styled(format!("  {}{edited}", when(message.created)), QUIET),
+                Span::styled(format!("  {}{edited}{open}", when(message.created)), QUIET),
             ]),
         ));
         for line in wrap(&message.body, inner.width.saturating_sub(3), Style::new()) {

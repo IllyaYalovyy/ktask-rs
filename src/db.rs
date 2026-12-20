@@ -174,6 +174,8 @@ pub struct Message {
     pub body: String,
     pub created: i64,
     pub edited: bool,
+    /// The Lead has read it, or it needs no answer.
+    pub answered: bool,
 }
 
 /// What a step starts with; the rest is recorded when it ends.
@@ -976,7 +978,8 @@ impl Db {
 
     pub fn messages(&self, filter: &str, value: i64) -> Result<Vec<Message>> {
         let mut statement = self.conn.prepare(&format!(
-            "SELECT m.id, m.topic, m.author, m.body, m.created, m.edited IS NOT NULL
+            "SELECT m.id, m.topic, m.author, m.body, m.created, m.edited IS NOT NULL,
+               m.answered
              FROM messages m JOIN topics t ON t.id = m.topic WHERE {filter} ORDER BY m.id"
         ))?;
         let rows = statement.query_map([value], |r| {
@@ -987,6 +990,7 @@ impl Db {
                 body: r.get(3)?,
                 created: r.get(4)?,
                 edited: r.get(5)?,
+                answered: r.get(6)?,
             })
         })?;
         Ok(rows.collect::<rusqlite::Result<_>>()?)

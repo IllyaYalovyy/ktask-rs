@@ -72,6 +72,14 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   reset or an upgrade. Choosing another model in Settings also ends the wait: the step starts
   anew with that model, on the work as it is. A changed model counts from the next turn on,
   without a restart. Pause and Stop work while something waits.
+- **Shutdown.** `ktask-mk4 shutdown` ends every ktask-mk4 process that uses this state folder, such as
+  before an upgrade or before you turn the computer off. It works from any folder and for all
+  projects. Running tasks are paused, so `run` continues each at the same step with its files. A
+  reply of the Lead ends, and your message is answered with the next reply. Screens and editors
+  close, and each terminal says in which file the text is that you had not sent or saved.
+  Commands that wait for input or for a server end without having changed anything. Nothing new
+  starts meanwhile. The command returns when all have ended. What has not ended after 30 seconds,
+  such as a commit hook that takes long, is named, and the command fails.
 - **Nothing is left behind.** Each step has a `/tmp` of its own, which is removed after the step.
   The branches of a delivered task are removed too: its work is one commit on the base branch.
 - **Health.** The list of projects and `ktask-mk4 stats` say in one sentence whether it is time for a
@@ -154,58 +162,35 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
 
 ## Updating an installed ktask-mk4
 
-From the existing host, list the registered projects:
+End everything that runs, from any folder:
 
-    ktask-mk4 projects
+    ktask-mk4 shutdown
 
-For each running project, let the current task finish and stop its queue before the next task
-starts. Find the task number with `status`, then mark it with `stop-after`:
-
-    ktask-mk4 -p example status
-    ktask-mk4 -p example stop-after 42
-
-Wait until the runner has stopped. Do this for every running project. If a project already has
-an interrupted or blocked task, its work and queue are kept. A task paused past the integration
-step can resume past the new version step, so finish such a task before updating if possible.
-
-In a separate clone of ktask-mk4 itself (outside the registered project folders), update and
-reinstall:
+Then, in a clone of ktask-mk4 outside the registered project folders:
 
     git pull --ff-only origin main
     cargo install --path . --locked --force
     ktask-mk4 --version
 
-The installed binary contains the new default workflows and prompts. The existing state folder
-(`KTASK_MK4_HOME` or `~/.local/state/ktask-mk4`) is reused, including projects, tasks, history and
-memory. There is no import or migration step.
-
-Check for edited settings in every project:
-
-    ktask-mk4 -p example files
-    ktask-mk4 -p example files show workflows/end-to-end.yaml
-
-A project override or a shared edit takes precedence over a bundled default. If a workflow is
-edited, merge in the new `version` step after `integrate` and before the final full check, or
-return to the bundled workflow with `files reset workflows/end-to-end.yaml` (the same applies
-to `reviewed` and `solo`). For repairs to be reviewed without waiting for the full check, the
-`full` step of `end-to-end` and `reviewed` also needs `once_reviewed: check`. Back up your
-edits before resetting them. If the project has edited
-prompts, merge in the new version requirement and check that `developer-version.md` is in effect.
-The `files` command shows where each file comes from.
-
-Checks that passed before this update do not count for delivery, since it was not recorded
-whether they changed files. So the full check runs once more, also on files it passed before.
-
-No new task starts while the disk with a project's folder is more than 75% full. To change that
-or turn it off, set `disk_limit_percent` in the project's project.yaml. It takes 0 to 100: a
-project with a higher value is not opened until you correct it, and the others work as before.
-
-A project whose project.yaml has a `focused` check and no `full` one no longer delivers. Set
-`full` there, which may be the same command, before you resume it.
-
-Resume the projects that should continue running:
+Start each project again that should go on; `ktask-mk4 projects` lists them:
 
     ktask-mk4 -p example run --detach
+
+Projects, tasks, history and memory stay where they are, and there is nothing to import. New
+default prompts and workflows count at once, except where you edited one: your edit stays in
+effect. `ktask-mk4 -p example files` shows which are edited, and `files reset NAME` returns to the
+default.
+
+Coming from a version before 0.11.0, check this once, as far as it still applies:
+
+- It has no `shutdown`, and the new version does not see its processes. Pause every project,
+  close the screens, and end what is left with `kill`, once, before you install.
+- An edited workflow needs the new `version` step after `integrate` and before the final full
+  check, and the `full` step of `end-to-end` and `reviewed` needs `once_reviewed: check` for
+  repairs to be reviewed without waiting for the full check. Merge them in, or reset the file.
+- A project with a `focused` check and no `full` one no longer delivers. Set `full` in its
+  project.yaml, which may be the same command, before you resume it.
+- The full check may run once more on files it passed before.
 
 ## Coming from the old ktask
 

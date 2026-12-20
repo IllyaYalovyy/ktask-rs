@@ -250,6 +250,20 @@ impl Drop for Running {
     }
 }
 
+/// Asks a program and everything it started to end, and waits until all have. Editors keep what
+/// was not saved when they are asked.
+pub fn end_gently(child: &mut Child) -> Result<()> {
+    let below = watch::below(child.id() as i32);
+    for pid in below.iter().map(|p| p.pid).chain([child.id() as i32]) {
+        kill(Pid::from_raw(pid), Signal::SIGTERM).ok();
+    }
+    child.wait()?;
+    while below.iter().any(|p| watch::lives(p.pid, p.started)) {
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    Ok(())
+}
+
 /// Runs a short command outside the sandbox and returns its output.
 pub fn capture(dir: &Path, program: &str, args: &[&str]) -> Result<String> {
     let output = std::process::Command::new(program)

@@ -3,11 +3,16 @@ use crate::{
     db::{Db, StepRow, Task},
     engine::{self, Runner},
     files::{self, Home, Origin, Project},
+    shutdown::{self, Entry, Kind},
     stats, text, transfer, turn,
 };
 use anyhow::{Result, bail};
 use clap::{Parser, Subcommand};
-use std::{io::Read, path::PathBuf};
+use std::{
+    io::Read,
+    path::{Path, PathBuf},
+    sync::mpsc::{self, TryRecvError},
+};
 
 /// ktask-mk4: an autonomous software factory you can see into and change.
 ///
@@ -72,6 +77,8 @@ enum Cmd {
     Pause,
     /// Interrupt the work and return the task to the queue. The changes are kept.
     Stop,
+    /// Pause the work in all projects and end every ktask-mk4 process, such as before an upgrade.
+    Shutdown,
     /// Ask a provider again at once, when work waits for a usage limit.
     CheckLimit,
     /// Show what runs and what waits.
@@ -220,8 +227,10 @@ pub fn main() -> Result<()> {
             );
             return Ok(());
         }
+        Some(Cmd::Shutdown) => return shutdown::all(&home),
         Some(Cmd::Import { file, path, name }) => {
             let name = name.clone().unwrap_or_else(|| folder_name(path));
+            let _entry = Entry::new(&home, kind(args.command.as_ref()), Some(&name))?;
             println!("{}", transfer::import(&home, file, path, &name)?);
             return Ok(());
         }
@@ -229,11 +238,13 @@ pub fn main() -> Result<()> {
     }
     let project = find(&home, args.project.as_deref())?;
     let Some(command) = args.command else {
-        return crate::tui::open(home, project);
+        let entry = Entry::new(&home, kind(None), None)?;
+        return crate::tui::open(home, project, entry);
     };
     let Some(project) = project else {
         bail!("No project was found for this folder. Use --project or `ktask-mk4 init`.");
     };
+    let _entry = Entry::new(&home, kind(Some(&command)), Some(&project.name))?;
     let db = Db::open(&project)?;
     match command {
         Cmd::Export { file, no_logs } => transfer::export(&project, &file, !no_logs)?,
@@ -289,8 +300,7 @@ pub fn main() -> Result<()> {
             }
             match title.as_deref() {
                 Some("-") => {
-                    let mut document = String::new();
-                    std::io::stdin().read_to_string(&mut document)?;
+                    let document = read_input(&home)?;
                     text::from_document(&document, &mut task)?;
                 }
                 Some(title) => {
@@ -299,8 +309,7 @@ pub fn main() -> Result<()> {
                 }
                 None if prepared.is_some() => {}
                 None => {
-                    let document =
-                        files::edit_text(&text::to_document(&task), ".md", &project.dir)?;
+                    let document = files::edit_text(&text::to_document(&task), ".md", &project)?;
                     text::from_document(&document, &mut task)?;
                 }
             }
@@ -308,7 +317,7 @@ pub fn main() -> Result<()> {
         }
         Cmd::Edit { id } => {
             let mut task = db.task(id)?;
-            let document = files::edit_text(&text::to_document(&task), ".md", &project.dir)?;
+            let document = files::edit_text(&text::to_document(&task), ".md", &project)?;
             text::from_document(&document, &mut task)?;
             project.workflow(&task.workflow)?;
             db.update(&task)?;
@@ -324,14 +333,20 @@ pub fn main() -> Result<()> {
         Cmd::StopAfter { id } => db.set(id, "stop_after", !db.task(id)?.stop_after)?,
         Cmd::Say { task, message } => {
             let topic = db.topic_for(task)?;
-            say(&project, &db, topic, &message)?;
+            if !say(&project, &db, topic, &message)? {
+                println!("{KEPT}");
+            }
         }
         Cmd::Discussion { task } => {
             let topic = db.topic_for(task)?;
-            println!(
-                "{}",
-                text::conversation(&db.messages("m.topic = ?1", topic)?)
-            );
+            for message in db.messages("m.topic = ?1", topic)? {
+                let open = if message.answered {
+                    ""
+                } else {
+                    "\n(not answered yet)"
+                };
+                println!("{}{open}\n", text::conversation(&[message]));
+            }
             db.conn
                 .execute("UPDATE messages SET seen=1 WHERE topic=?1", [topic])?;
         }
@@ -362,12 +377,61 @@ pub fn main() -> Result<()> {
                 }
             }
         }
-        Cmd::Projects | Cmd::Init { .. } | Cmd::Import { .. } | Cmd::Ask { .. } => {}
+        Cmd::Projects | Cmd::Init { .. } | Cmd::Import { .. } | Cmd::Shutdown | Cmd::Ask { .. } => {
+        }
     }
     Ok(())
 }
 
-pub fn folder_name(path: &std::path::Path) -> String {
+/// What a shutdown has to know about a command.
+fn kind(command: Option<&Cmd>) -> Kind {
+    match command {
+        None => Kind::Screen,
+        Some(Cmd::Run { detach: false } | Cmd::RunHere) => Kind::Runner,
+        Some(Cmd::Reply) => Kind::Reply,
+        Some(
+            Cmd::Edit { .. }
+            | Cmd::Files {
+                command: Some(FileCmd::Edit { .. }),
+            }
+            | Cmd::Add {
+                title: None,
+                prepared: None,
+                ..
+            },
+        ) => Kind::Editor,
+        Some(Cmd::Add { .. }) => Kind::Add,
+        Some(Cmd::Export { .. }) => Kind::Export,
+        Some(Cmd::Import { .. }) => Kind::Import,
+        Some(
+            Cmd::Status
+            | Cmd::Show { .. }
+            | Cmd::Discussion { .. }
+            | Cmd::Stats { .. }
+            | Cmd::Files {
+                command: None | Some(FileCmd::Show { .. }),
+            },
+        ) => Kind::Look,
+        Some(_) => Kind::Change,
+    }
+}
+
+/// Standard input up to its end, or until a shutdown.
+fn read_input(home: &Home) -> Result<String> {
+    let (sender, read) = mpsc::channel();
+    std::thread::spawn(move || {
+        let mut text = String::new();
+        let done = std::io::stdin().read_to_string(&mut text);
+        sender.send(done.map(|_| text)).ok();
+    });
+    shutdown::wait_until(home, || match read.try_recv() {
+        Ok(text) => Ok(Some(text?)),
+        Err(TryRecvError::Empty) => Ok(None),
+        Err(error) => Err(error.into()),
+    })
+}
+
+pub fn folder_name(path: &Path) -> String {
     let path = path.canonicalize().unwrap_or(path.into());
     path.file_name()
         .map(|n| n.to_string_lossy().into_owned())
@@ -483,8 +547,12 @@ pub fn set_verdict(db: &Db, id: i64, verdict: &str) -> Result<()> {
     db.set(id, "verdict", verdict)
 }
 
-/// Posts the owner's message and wakes the Lead, whether or not a runner works.
-pub fn say(project: &Project, db: &Db, topic: i64, message: &str) -> Result<()> {
+/// What the owner reads about a message that came in the middle of a shutdown.
+pub const KEPT: &str = "Your message is kept, but ktask-mk4 is being shut down. The Lead answers it with its next reply.";
+
+/// Posts the owner's message and wakes the Lead, whether or not a runner works. Returns false
+/// if a shutdown goes on, so that the Lead does not answer now.
+pub fn say(project: &Project, db: &Db, topic: i64, message: &str) -> Result<bool> {
     db.post(topic, "owner", message)?;
     engine::detach(project, "__reply")
 }
@@ -492,7 +560,7 @@ pub fn say(project: &Project, db: &Db, topic: i64, message: &str) -> Result<()> 
 pub fn edit_file(project: &Project, name: &str, here: bool) -> Result<()> {
     let before = project.read(name)?;
     let suffix = format!("-{}", name.rsplit('/').next().unwrap_or(name));
-    let after = files::edit_text(&before, &suffix, &project.dir)?;
+    let after = files::edit_text(&before, &suffix, project)?;
     if after != before {
         project.write(name, &after, here)?;
     }
