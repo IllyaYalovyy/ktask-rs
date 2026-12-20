@@ -1803,7 +1803,7 @@ fn everything_about_a_project_reaches_another_computer() {
     assert_eq!(
         said,
         "toy is imported. Settings files that it keeps, because those for all projects here \
-         are different: 4.\n"
+         are different: 6.\n"
     );
     assert_eq!(world.there(&["-p", "other", "files"]), before);
 
@@ -1829,10 +1829,7 @@ fn everything_about_a_project_reaches_another_computer() {
     let same = world
         .command("diff", ".")
         .args(["-r", "mk4/projects/toy", "mk4-there/projects/toy"])
-        .args(
-            ["project.*", "*.lock", "tmp", "prompts", "workflows", "team"]
-                .map(|name| format!("--exclude={name}")),
-        )
+        .args(["project.*", "*.lock", "tmp", "inherited"].map(|name| format!("--exclude={name}")))
         .output()
         .unwrap();
     let differ = String::from_utf8_lossy(&same.stdout).into_owned();
@@ -1888,6 +1885,168 @@ fn everything_about_a_project_reaches_another_computer() {
             && !listed.contains("artifacts")
             && !listed.contains("runner.log"),
         "{listed}"
+    );
+}
+
+#[test]
+fn a_reset_after_a_move_returns_to_the_shared_text_of_the_first_computer() {
+    let world = World::new();
+    let write = |file: &str, text: &str| {
+        let file = world.path(file);
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::write(file, text).unwrap();
+    };
+    let (solo, review, implement) = (
+        "workflows/solo.yaml",
+        "prompts/review-task.md",
+        "prompts/developer-implement.md",
+    );
+    let text = world.ok(&["files", "show", solo]);
+    let limit = |n: u8| text.replace("limit: 5", &format!("limit: {n}"));
+    write("mk4/workflows/solo.yaml", &limit(4));
+    write("mk4/projects/toy/workflows/solo.yaml", &limit(3));
+    write("mk4-there/workflows/solo.yaml", &limit(2));
+    // Only the default is behind this one, which the other computer has changed.
+    let default = world.ok(&["files", "show", review]);
+    write("mk4/projects/toy/prompts/review-task.md", "Be strict.\n");
+    write("mk4-there/prompts/review-task.md", "Be quick.\n");
+    write("mk4/prompts/developer-implement.md", "Build {{title}}.\n");
+    // The shared settings leave a value to the program, which chose another one there.
+    let config = world.ok(&["files", "show", "config.yaml"]);
+    let shared = config.replace("\nkeep_logs_days: 30\n", "\n");
+    assert_ne!(shared, config);
+    write("mk4/config.yaml", &shared);
+    let own = config.replace("keep_logs_days: 30", "keep_logs_days: 0");
+    write("mk4/projects/toy/config.yaml", &own);
+    let file = world.path("toy.tar.gz");
+    world.ok(&["export", file.to_str().unwrap()]);
+    let older = world.changed_archive(
+        file.to_str().unwrap(),
+        "effective/overridden/config.yaml",
+        "s/^keep_logs_days: 30/keep_logs_days: 12/",
+    );
+
+    for folder in ["moved", "again"] {
+        world.git(".", &["clone", "--quiet", "origin.git", folder]);
+    }
+    let folder = |name: &str| world.path(name).to_str().unwrap().to_owned();
+    world.there(&["init", &folder("other")]);
+    let others = || {
+        ["config.yaml", solo, review, implement]
+            .map(|name| world.there(&["-p", "other", "files", "show", name]))
+    };
+    let before = others();
+    world.there(&["import", &older, &folder("moved"), "--name", "moved"]);
+    // Moved once more before any reset, it still has both texts.
+    let second = folder("second.tar.gz");
+    world.there(&["-p", "moved", "export", &second]);
+    world.there(&["import", &second, &folder("again"), "--name", "again"]);
+
+    for project in ["moved", "again"] {
+        let show = |name: &str| world.there(&["-p", project, "files", "show", name]);
+        let reset = |name: &str| {
+            world.there(&["-p", project, "files", "reset", name]);
+            show(name)
+        };
+        assert_eq!(show(solo), limit(3));
+        assert_eq!(reset(solo), limit(4));
+        assert_eq!(show(review), "Be strict.\n");
+        assert_eq!(reset(review), default);
+        assert_eq!(show("config.yaml"), own);
+        assert_eq!(
+            reset("config.yaml"),
+            format!("{shared}keep_logs_days: 12\n")
+        );
+        // The same for what the project changes only now.
+        world
+            .command("sh", "moved")
+            .env("KTASK_MK4_HOME", world.path("mk4-there"))
+            .env("EDITOR", "echo 'Only here: {{title}}.' >")
+            .args(["-c", "\"$0\" -p \"$1\" files edit --here \"$2\""])
+            .args([env!("CARGO_BIN_EXE_ktask-mk4"), project, implement])
+            .status()
+            .unwrap();
+        assert_eq!(show(implement), "Only here: {{title}}.\n");
+        assert_eq!(reset(implement), "Build {{title}}.\n");
+        let listed = world.there(&["-p", project, "files"]);
+        for name in ["config.yaml", solo, review, implement] {
+            let line = format!("{name:38} imported");
+            assert!(listed.lines().any(|l| l == line), "{listed}");
+        }
+        // One more gives up what came with the project.
+        assert_eq!(reset(solo), limit(2));
+    }
+    assert_eq!(others(), before);
+    // What a reset returned to is what the project works with.
+    world.there(&["-p", "moved", "add", "Alpha", "--workflow", "solo"]);
+    world.fake("work.1.sh", "touch ok");
+    world.there(&["-p", "moved", "run"]);
+    assert!(world.prompt("work.1").contains("Build Alpha."));
+}
+
+#[test]
+fn a_reset_after_a_move_is_safe_from_later_edits_and_for_the_other_projects() {
+    let world = World::new();
+    let write = |file: &str, text: &str| {
+        let file = world.path(file);
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::write(file, text).unwrap();
+    };
+    let (solo, review, mine) = (
+        "workflows/solo.yaml",
+        "prompts/review-task.md",
+        "workflows/mine.yaml",
+    );
+    let text = world.ok(&["files", "show", solo]);
+    let default = world.ok(&["files", "show", review]);
+    let limit = |n: u8| text.replace("limit: 5", &format!("limit: {n}"));
+    // Both computers agree on everything for all projects when the project moves.
+    let config = world.ok(&["files", "show", "config.yaml"]);
+    for home in ["mk4", "mk4-there"] {
+        write(&format!("{home}/config.yaml"), &config);
+        write(&format!("{home}/workflows/solo.yaml"), &limit(4));
+    }
+    write("mk4/projects/toy/workflows/solo.yaml", &limit(3));
+    write("mk4/projects/toy/prompts/review-task.md", "Be strict.\n");
+    write("mk4/projects/toy/workflows/mine.yaml", &limit(3));
+    let file = world.path("toy.tar.gz");
+    let file = file.to_str().unwrap();
+    world.ok(&["export", file]);
+    world.git(".", &["clone", "--quiet", "origin.git", "moved"]);
+    let moved = world.path("moved");
+    let said = world.there(&["import", file, moved.to_str().unwrap(), "--name", "toy"]);
+    assert_eq!(said, "toy is imported.\n");
+
+    // Only then the owner changes the texts for all projects there.
+    write("mk4-there/workflows/solo.yaml", &limit(2));
+    write("mk4-there/prompts/review-task.md", "Be quick.\n");
+    write("mk4-there/workflows/mine.yaml", &limit(1));
+    world.there(&["init", world.path("other").to_str().unwrap()]);
+    let show = |project: &str, name: &str| world.there(&["-p", project, "files", "show", name]);
+    let reset = |name: &str| world.there(&["-p", "toy", "files", "reset", name]);
+    let others = || [solo, review, mine].map(|name| show("other", name));
+    let before = others();
+    for (name, original, shared) in [
+        (solo, limit(4), limit(2)),
+        (review, default, "Be quick.\n".into()),
+    ] {
+        let said = reset(name);
+        assert!(
+            said.contains("gives that up, for this project only."),
+            "{said}"
+        );
+        assert_eq!(show("toy", name), original);
+        let said = reset(name);
+        assert!(said.contains("removes it for all of them."), "{said}");
+        assert_eq!(show("toy", name), shared);
+    }
+    // Nothing was behind this one where it came from, so the first reset already says so.
+    let said = reset(mine);
+    assert!(said.contains("removes it for all of them."), "{said}");
+    assert_eq!(others(), before);
+    assert_eq!(
+        reset(mine),
+        "workflows/mine.yaml is removed. It has no default.\n"
     );
 }
 

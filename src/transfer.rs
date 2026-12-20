@@ -20,7 +20,11 @@ pub const BUNDLE: &str = "work.bundle";
 /// The settings, prompts, workflows and prepared tasks that were in effect without being the
 /// project's own files. Archives of earlier versions have no such folder.
 const INHERITED: &str = "inherited";
-/// The values read from each of `files::SETTINGS`, with those that the program supplied.
+/// Those that were not in effect, because the project has its own: what a reset returns to. They
+/// are apart because version 0.10.0 would put everything in `INHERITED` into effect.
+const OVERRIDDEN: &str = "overridden";
+/// The values read from each of `files::SETTINGS`, with those that the program supplied. Here too
+/// `OVERRIDDEN` is a folder of its own.
 const EFFECTIVE: &str = "effective";
 const KEPT: [&str; 7] = [
     "project.yaml",
@@ -52,8 +56,22 @@ pub fn export(project: &Project, file: &str, logs: bool) -> Result<()> {
         repo.save_if_there(task.id)?;
     }
     repo.bundle(&staging.join(BUNDLE))?;
-    for (name, text) in project.inherited()? {
-        put(&staging.join(INHERITED).join(name), &text)?;
+    for shared in project.shared()? {
+        let folder = match shared.overridden {
+            true => OVERRIDDEN,
+            false => INHERITED,
+        };
+        put(&staging.join(folder).join(&shared.name), &shared.text)?;
+        // Settings that are not in use here may be broken; then there are no values to tell.
+        if shared.overridden
+            && files::SETTINGS.contains(&shared.name.as_str())
+            && let Ok(values) =
+                files::effective(&shared.name, &String::from_utf8_lossy(&shared.text))
+        {
+            let text = serde_yaml_ng::to_string(&values)?;
+            let file = staging.join(EFFECTIVE).join(OVERRIDDEN).join(&shared.name);
+            put(&file, text.as_bytes())?;
+        }
     }
     for name in files::SETTINGS {
         let values = files::effective(name, &project.read(name)?)
@@ -111,23 +129,23 @@ pub fn import(home: &Home, file: &str, root: &Path, name: &str) -> Result<String
     let added = unpack(file, &staging, &root)
         .and_then(|()| keep_values(&staging, &root))
         .and_then(|expected| {
-            let own = keep_settings(home, &staging)?;
+            let kept = keep_settings(home, &staging)?;
             // Read as every run reads them, before the project has its name.
             if let Some(expected) = expected {
                 expected.verify(&home.load(staging.clone())?)?;
             }
-            Ok(own)
+            Ok(kept)
         })
-        .and_then(|own| Ok((own, fs::rename(&staging, &dir)?)));
-    let own = match added {
-        Ok((own, ())) => own,
+        .and_then(|kept| Ok((kept, fs::rename(&staging, &dir)?)));
+    let kept = match added {
+        Ok((kept, ())) => kept,
         Err(error) => {
             fs::remove_dir_all(&staging)?;
             return Err(error);
         }
     };
     home.project(name)?;
-    Ok(match own {
+    Ok(match kept {
         0 => format!("{name} is imported."),
         n => format!(
             "{name} is imported. Settings files that it keeps, because those for all projects here are different: {n}."
@@ -169,28 +187,37 @@ fn keep_values(dir: &Path, root: &Path) -> Result<Option<Expected>> {
     if !effective.exists() {
         return Ok(None);
     }
-    let keep = |name: &str| -> Result<Value> {
-        let mut file = dir.join(name);
-        if !file.exists() {
-            file = dir.join(INHERITED).join(name);
-        }
-        let text = fs::read_to_string(&file)?;
+    let keep = |name: &str, file: &Path, values: &Path| -> Result<Value> {
+        let text = fs::read_to_string(file)?;
         let here = files::effective(name, &text)
             .with_context(|| format!("The archive's {name} is not valid"))?;
-        let mut there: Value = serde_yaml_ng::from_str(&fs::read_to_string(effective.join(name))?)?;
+        let mut there: Value = serde_yaml_ng::from_str(&fs::read_to_string(values)?)?;
         if name == "project.yaml" {
             there["root"] = serde_yaml_ng::to_value(root)?;
         }
         let expected = known_here(&there, &here);
         if here != expected {
-            fs::write(&file, saying(name, &text, &expected)?)?;
+            fs::write(file, saying(name, &text, &expected)?)?;
         }
         Ok(expected)
     };
-    let expected = Expected {
-        config: keep("config.yaml")?,
-        project: keep("project.yaml")?,
+    let in_effect = |name: &str| {
+        let own = dir.join(name);
+        let file = match own.exists() {
+            true => own,
+            false => dir.join(INHERITED).join(name),
+        };
+        keep(name, &file, &effective.join(name))
     };
+    let expected = Expected {
+        config: in_effect("config.yaml")?,
+        project: in_effect("project.yaml")?,
+    };
+    let overridden = Path::new(OVERRIDDEN).join("config.yaml");
+    let values = effective.join(&overridden);
+    if values.exists() {
+        keep("config.yaml", &dir.join(overridden), &values)?;
+    }
     fs::remove_dir_all(effective)?;
     Ok(Some(expected))
 }
@@ -226,10 +253,10 @@ fn saying(name: &str, text: &str, expected: &Value) -> Result<String> {
     for (path, value) in &omitted {
         completed = with_line(&completed, path, value)?;
     }
-    if files::effective(name, &completed).is_ok_and(|read| read == *expected) {
-        return Ok(completed);
-    }
-    Ok(serde_yaml_ng::to_string(expected)?)
+    [completed, serde_yaml_ng::to_string(expected)?]
+        .into_iter()
+        .find(|text| files::effective(name, text).is_ok_and(|read| read == *expected))
+        .with_context(|| format!("The settings in {name} would be different on this computer."))
 }
 
 /// Lists, with its place, each setting that is not in `written` and is read here as something
@@ -283,14 +310,24 @@ fn with_line(text: &str, path: &[String], value: &Value) -> Result<String> {
     Ok(lines.join("\n") + "\n")
 }
 
-/// Lets the project work here as it did where it was exported. Where a text for all projects is
-/// different here, by an edit or another version's default, the project gets a file of its own;
-/// the other projects are left alone. Returns the number of those files.
+/// Lets the project work here as it did where it was exported, also after a reset. Where a text
+/// for all projects is different here, by an edit or another version's default, the project keeps
+/// the one it came with; the other projects are left alone. Returns the number of those files.
+/// What the project overrides is always kept, since the text here may change before the reset.
 fn keep_settings(home: &Home, dir: &Path) -> Result<usize> {
-    let inherited = dir.join(INHERITED);
-    let mut own = 0;
-    for name in files::texts_in(&inherited)? {
-        let text = fs::read(inherited.join(&name))?;
+    let folders = [INHERITED, OVERRIDDEN].map(|folder| dir.join(folder));
+    let mut shared = Vec::new();
+    for folder in &folders {
+        for name in files::texts_in(folder)? {
+            let text = fs::read(folder.join(&name))?;
+            shared.push((name, text, folder.ends_with(OVERRIDDEN)));
+        }
+        if folder.exists() {
+            fs::remove_dir_all(folder)?;
+        }
+    }
+    let mut kept = 0;
+    for (name, text, overridden) in shared {
         let here = home.text(&name)?;
         // The same settings can be written in different ways.
         let same = here.as_ref() == Some(&text)
@@ -299,15 +336,12 @@ fn keep_settings(home: &Home, dir: &Path) -> Result<usize> {
                     let values = |text| files::effective(&name, &String::from_utf8_lossy(text));
                     values(&here).is_ok_and(|here| values(&text).is_ok_and(|text| text == here))
                 });
-        if !same {
-            put(&dir.join(&name), &text)?;
-            own += 1;
+        if overridden || !same {
+            put(&dir.join(files::IMPORTED).join(&name), &text)?;
         }
+        kept += usize::from(!same);
     }
-    if inherited.exists() {
-        fs::remove_dir_all(inherited)?;
-    }
-    Ok(own)
+    Ok(kept)
 }
 
 fn unpack(file: &str, dir: &Path, root: &Path) -> Result<()> {

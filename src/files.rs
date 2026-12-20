@@ -66,14 +66,8 @@ impl Home {
 
     /// A text for all projects: the owner's edit, or the default if there is one.
     pub fn text(&self, name: &str) -> Result<Option<Vec<u8>>> {
-        let file = self.0.join(name);
-        match std::fs::read(&file) {
-            Ok(text) => Ok(Some(text)),
-            Err(error) if error.kind() == ErrorKind::NotFound => {
-                Ok(default_text(name).ok().map(String::into_bytes))
-            }
-            Err(error) => Err(error).context(format!("{} cannot be read", file.display())),
-        }
+        let edited = read_if_there(&self.0.join(name))?;
+        Ok(edited.or_else(|| default_text(name).ok().map(String::into_bytes)))
     }
 
     /// The project in `dir`, which an import reads before it is in its place.
@@ -102,6 +96,14 @@ pub struct Projects {
     pub usable: Vec<Project>,
     /// Why each of the others cannot be opened, naming its file.
     pub unusable: Vec<String>,
+}
+
+fn read_if_there(file: &Path) -> Result<Option<Vec<u8>>> {
+    match std::fs::read(file) {
+        Ok(text) => Ok(Some(text)),
+        Err(error) if error.kind() == ErrorKind::NotFound => Ok(None),
+        Err(error) => Err(error).context(format!("{} cannot be read", file.display())),
+    }
 }
 
 pub fn home_dir() -> Result<PathBuf> {
@@ -295,8 +297,22 @@ pub struct Editable {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Origin {
     Default,
+    /// For all projects.
     Edited,
+    /// For all projects where this one was imported from, and different here.
+    Imported,
     Project,
+}
+
+/// The folder of a project with its `Origin::Imported` texts.
+pub const IMPORTED: &str = "inherited";
+
+/// A text for all projects, as it counts for one of them.
+pub struct Shared {
+    pub name: String,
+    pub text: Vec<u8>,
+    /// The project has a text of its own instead, until that is reset.
+    pub overridden: bool,
 }
 
 impl Project {
@@ -316,24 +332,31 @@ impl Project {
         Ok(Some(settings.disk_limit_percent).filter(|limit| *limit > 0))
     }
 
-    /// The text in effect: the project's own file, then the owner's edit, then the default.
+    /// The text in effect.
     pub fn read(&self, name: &str) -> Result<String> {
-        match self.origin(name) {
-            Origin::Default if name == "memory.md" => Ok(crate::lead::EMPTY_MEMORY.into()),
-            Origin::Project => Ok(std::fs::read_to_string(self.dir.join(name))?),
-            Origin::Edited => Ok(std::fs::read_to_string(self.home.0.join(name))?),
-            Origin::Default => default_text(name),
+        match self.file(name) {
+            Some((_, file)) => Ok(std::fs::read_to_string(file)?),
+            None if name == "memory.md" => Ok(crate::lead::EMPTY_MEMORY.into()),
+            None => default_text(name),
         }
     }
 
     pub fn origin(&self, name: &str) -> Origin {
-        if self.dir.join(name).exists() {
-            Origin::Project
-        } else if self.home.0.join(name).exists() && !name.starts_with("schemas/") {
-            Origin::Edited
-        } else {
-            Origin::Default
-        }
+        self.file(name)
+            .map_or(Origin::Default, |(origin, _)| origin)
+    }
+
+    /// The file in effect: the project's own, then the one it was imported with, then the
+    /// owner's edit for all projects. Without any, the default counts.
+    fn file(&self, name: &str) -> Option<(Origin, PathBuf)> {
+        [
+            (Origin::Project, self.dir.join(name)),
+            (Origin::Imported, self.dir.join(IMPORTED).join(name)),
+            (Origin::Edited, self.home.0.join(name)),
+        ]
+        .into_iter()
+        .filter(|(origin, _)| *origin != Origin::Edited || !name.starts_with("schemas/"))
+        .find(|(_, file)| file.exists())
     }
 
     /// Where an edit goes: only for this project, or for every project.
@@ -383,18 +406,26 @@ impl Project {
         Ok(())
     }
 
-    /// Returns to the default text; a project's own text goes first.
-    pub fn reset(&self, name: &str) -> Result<bool> {
+    /// Gives up the file in effect. Says which text counts now and whom another reset concerns.
+    pub fn reset(&self, name: &str) -> Result<String> {
         if matches!(name, "memory.md" | "project.yaml") {
             bail!("{name} has no default.");
         }
-        let path = match self.origin(name) {
-            Origin::Project => self.dir.join(name),
-            Origin::Edited => self.home.0.join(name),
-            Origin::Default => return Ok(false),
-        };
-        std::fs::remove_file(path)?;
-        Ok(true)
+        match self.file(name) {
+            Some((_, file)) => std::fs::remove_file(file)?,
+            // Nothing to give up, but a mistyped name is refused.
+            None => drop(default_text(name)?),
+        }
+        Ok(match self.origin(name) {
+            Origin::Imported => format!(
+                "{name} is back to the text this project was imported with. Another reset gives that up, for this project only."
+            ),
+            Origin::Edited => format!(
+                "{name} is back to your text for all projects. Another reset removes it for all of them."
+            ),
+            _ if default_text(name).is_err() => format!("{name} is removed. It has no default."),
+            _ => format!("{name} is back to its default."),
+        })
     }
 
     pub fn config(&self) -> Result<Config> {
@@ -408,19 +439,31 @@ impl Project {
             .with_context(|| format!("The workflow {name} is not usable"))
     }
 
-    /// Every text that steers the work without being a file of the project's own, by name.
-    pub fn inherited(&self) -> Result<BTreeMap<String, Vec<u8>>> {
+    /// Every text that steers the work, or would after a reset of the project's own.
+    pub fn shared(&self) -> Result<Vec<Shared>> {
+        let imported = self.dir.join(IMPORTED);
         let mut names = texts_in(&self.home.0)?;
+        names.extend(texts_in(&imported)?);
         names.extend(TEXTS.iter().flat_map(|(folder, _)| default_names(folder)));
         names.push("config.yaml".into());
-        let mut found = BTreeMap::new();
+        names.sort();
+        names.dedup();
+        let mut found = Vec::new();
         for name in names {
             let file = self.dir.join(&name);
-            let own = file
+            let overridden = file
                 .try_exists()
                 .with_context(|| format!("{} cannot be read", file.display()))?;
-            if !own && let Some(text) = self.home.text(&name)? {
-                found.insert(name, text);
+            let text = match read_if_there(&imported.join(&name))? {
+                None => self.home.text(&name)?,
+                text => text,
+            };
+            if let Some(text) = text {
+                found.push(Shared {
+                    name,
+                    text,
+                    overridden,
+                });
             }
         }
         Ok(found)
@@ -431,7 +474,7 @@ impl Project {
         let mut names: Vec<String> = vec!["memory.md".into()];
         for (folder, kind) in TEXTS.into_iter().chain([("schemas", "json")]) {
             let mut group = default_names(folder);
-            for base in [&self.home.0, &self.dir] {
+            for base in [&self.home.0, &self.dir.join(IMPORTED), &self.dir] {
                 names_in(base, folder, kind, &mut group)?;
             }
             group.sort();

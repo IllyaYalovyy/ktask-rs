@@ -103,11 +103,16 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   `ktask-mk4 import FILE REPOSITORY`, or `i`, adds the project on another computer. The file does
   not replace your repository: import needs a checkout of it, and brings back the branches of
   unfinished tasks. The project works as it did before: where the texts for all projects differ on
-  that computer, or came with another version of ktask-mk4, it keeps its own. A setting that your
+  that computer, or came with another version of ktask-mk4, it keeps those it came with, shown as
+  `imported`. It always keeps the ones behind its own texts, also where they are the same on both
+  computers, so that a later edit there does not change what a reset returns to. A setting that your
   file leaves out is written into it if this version would choose another value; a file that no
   line can be added to is written anew, without its comments.
-  `ktask-mk4 files reset NAME` gives one up. A message that the Lead had not answered yet is
-  answered with your next one.
+  `ktask-mk4 files reset NAME` gives up the text in effect and says which one counts now. What it
+  removes depends on what `ktask-mk4 files` shows for that name: `this project` and `imported` are
+  texts of this project only, and the other projects keep theirs; `edited` is your text for all
+  projects on that computer, and a reset removes it for every one of them. So look before you reset
+  a second time. A message that the Lead had not answered yet is answered with your next one.
   To analyze a project, unpack the file. This shows the steps of task 42, their time and tokens,
   and the folder with the log of each:
 
@@ -121,8 +126,9 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   that were used. Times are Unix seconds, and [src/schema.sql](src/schema.sql) explains the
   rest. A step's folder also has the `prompt.md` and the raw `output.jsonl`; `runner.log` has the
   errors of the background runner. The settings in effect are the project's own files beside
-  `project.yaml` and, for everything else, the files in `inherited/`. `effective/` has every value
-  that was read from `config.yaml` and `project.yaml`, also for what those leave out; models in
+  `project.yaml` and, for everything else, the files in `inherited/`. `overridden/`
+  has the texts for all projects that the project's own files replace, to which a reset returns.
+  `effective/` has every value that was read from `config.yaml` and `project.yaml`, also for what those leave out; models in
   project.yaml come before those in config.yaml.
 - **Discussion.** One screen for the project. A topic is about the project or about one task:
   `d` on a task opens its topics, and a topic started there belongs to it. Topics stay in the

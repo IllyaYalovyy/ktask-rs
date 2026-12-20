@@ -951,8 +951,7 @@ impl App {
             }
             Action::ResetFile => {
                 let name = self.file()?;
-                self.card().context("no project")?.project.reset(&name)?;
-                self.notice = format!("{name} is back to its default.");
+                self.notice = self.card().context("no project")?.project.reset(&name)?;
             }
             Action::Search => {
                 let filter = self.list().filter.clone();

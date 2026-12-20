@@ -160,7 +160,8 @@ enum FileCmd {
         #[arg(long)]
         here: bool,
     },
-    /// Return to the default text.
+    /// Give up the text in effect: this project's own, then the imported one, then your edit for
+    /// all projects. Says what counts now.
     Reset { name: String },
 }
 
@@ -341,6 +342,7 @@ pub fn main() -> Result<()> {
                         _ if file.fixed => "fixed",
                         Origin::Default => "default",
                         Origin::Edited => "edited",
+                        Origin::Imported => "imported",
                         Origin::Project => "this project",
                     };
                     println!("{:38} {state}", file.name);
@@ -348,9 +350,7 @@ pub fn main() -> Result<()> {
             }
             Some(FileCmd::Show { name }) => print!("{}", project.read(&name)?),
             Some(FileCmd::Edit { name, here }) => edit_file(&project, &name, here)?,
-            Some(FileCmd::Reset { name }) => {
-                project.reset(&name)?;
-            }
+            Some(FileCmd::Reset { name }) => println!("{}", project.reset(&name)?),
         },
         Cmd::Stats { by } => {
             println!("{}\n", crate::health::of(&db)?.sentence);

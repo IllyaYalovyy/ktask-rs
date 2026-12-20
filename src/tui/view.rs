@@ -947,6 +947,7 @@ fn draw_files(app: &mut App, frame: &mut Frame, area: Rect) {
                 _ if file.fixed => ("fixed", QUIET),
                 Origin::Default => ("", QUIET),
                 Origin::Edited => ("edited", Color::Yellow),
+                Origin::Imported => ("imported", Color::Yellow),
                 Origin::Project if file.name == "project.yaml" => ("", QUIET),
                 Origin::Project => ("this project", Color::Yellow),
             };
