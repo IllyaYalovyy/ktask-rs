@@ -3,7 +3,7 @@ use super::{App, Screen};
 use crate::{
     cli,
     db::{Db, Effort, Message, StepRow, Task, Topic, now},
-    engine,
+    engine::{self, Runner},
     files::{Editable, Project},
     stats::{self, Group},
     workflow::Workflow,
@@ -16,15 +16,14 @@ pub struct Card {
     pub project: Project,
     pub db: Db,
     version: i64,
-    pub running: bool,
+    /// As the last read of the card saw it.
+    runner: Runner,
     pub current: Option<Task>,
     pub situation: String,
     /// The runner does nothing until a provider accepts work again.
     pub waits: bool,
     /// Something waits for a provider's limit: the runner or a reply of the Lead.
     pub limited: bool,
-    /// The queue stopped without the owner asking for it.
-    pub stopped: bool,
     pub queued: usize,
     pub incoming: usize,
     pub incoming_is_empty: bool,
@@ -95,12 +94,11 @@ impl App {
                     db: Db::open(&project)?,
                     project,
                     version: -1,
-                    running: false,
+                    runner: Runner::Idle,
                     current: None,
                     situation: String::new(),
                     waits: false,
                     limited: false,
-                    stopped: false,
                     queued: 0,
                     incoming: 0,
                     incoming_is_empty: true,
@@ -191,12 +189,11 @@ impl App {
             let regroup = self.screen == Screen::Projects && card.grouped_by != compare;
             // Elapsed times move on while something runs.
             changed |= running;
-            if version == card.version && running == card.running && !touched && !regroup {
+            if version == card.version && running == card.running() && !touched && !regroup {
                 continue;
             }
             changed = true;
             card.version = version;
-            card.running = running;
             card.load()?;
             if self.screen == Screen::Projects {
                 let full = card.project.settings.checks.full.as_deref();
@@ -366,19 +363,20 @@ impl App {
 
 impl Card {
     fn load(&mut self) -> Result<()> {
+        // One look for all that the card says about the runner, and for the keys it offers.
+        self.runner = engine::runner(&self.project, &self.db)?;
         let queue = self.db.queue()?;
         self.current = self.db.next()?;
-        self.situation = cli::situation(&self.project, &self.db)?;
+        self.situation = cli::situation(&self.db, &self.runner)?;
         let replying = engine::replying(&self.project);
-        self.waits = self.running && self.db.runner_waits()?.is_some();
-        self.limited = self.db.limited(replying, self.running)?;
+        self.waits = self.running() && self.db.runner_waits()?.is_some();
+        self.limited = self.db.limited(replying, self.running())?;
         self.queued = queue.len();
-        self.stopped = engine::stopped(&self.project, &self.db)?.is_some();
         self.attention = queue
             .iter()
             .filter(|t| matches!(t.state.as_str(), "blocked" | "failed"))
             .count()
-            + usize::from(self.stopped);
+            + usize::from(self.stopped());
         let count = |query: &str| self.db.conn.query_row(query, [], |r| r.get::<_, i64>(0));
         self.incoming = count("SELECT count(*) FROM tasks WHERE state='incoming'")? as usize;
         self.incoming_is_empty = self.incoming == 0;
@@ -388,9 +386,18 @@ impl Card {
         Ok(())
     }
 
+    pub fn running(&self) -> bool {
+        matches!(self.runner, Runner::Working)
+    }
+
+    /// The queue stopped without the owner asking for it.
+    pub fn stopped(&self) -> bool {
+        matches!(self.runner, Runner::Stopped(_))
+    }
+
     /// What a task of this project is really doing.
     pub fn standing<'a>(&self, task: &'a Task) -> &'a str {
-        cli::standing(task, self.running, self.waits, self.stopped)
+        cli::standing(task, &self.runner, self.waits)
     }
 
     /// How long the active task has been worked on, without the time it stood still.

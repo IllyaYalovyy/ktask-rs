@@ -404,6 +404,8 @@ pub struct Terminal {
     writer: Box<dyn std::io::Write + Send>,
     child: Box<dyn portable_pty::Child + Send + Sync>,
     _master: Box<dyn portable_pty::MasterPty + Send>,
+    /// Where the projects of this world keep what their runners wrote.
+    projects: PathBuf,
 }
 
 impl Terminal {
@@ -453,6 +455,7 @@ impl Terminal {
             writer: pair.master.take_writer().unwrap(),
             child,
             _master: pair.master,
+            projects: world.path("mk4/projects"),
         }
     }
 
@@ -505,5 +508,20 @@ impl Terminal {
     pub fn quit(mut self) {
         self.keys("\x03");
         assert!(self.child.wait().unwrap().success());
+    }
+}
+
+/// However a test with screens fails, it says what the runners in the background wrote: that
+/// tells whether one did not do something, or the screen did not show it.
+impl Drop for Terminal {
+    fn drop(&mut self) {
+        if !std::thread::panicking() {
+            return;
+        }
+        for project in fs::read_dir(&self.projects).into_iter().flatten().flatten() {
+            if let Ok(said) = fs::read_to_string(project.path().join("runner.log")) {
+                eprintln!("The runner of {:?} wrote:\n{said}", project.file_name());
+            }
+        }
     }
 }

@@ -503,7 +503,7 @@ impl App {
             return list;
         };
         // On Projects these act on the selected project, elsewhere on the open one.
-        if card.running {
+        if card.running() {
             list.push(('p', "Pause", Action::Pause));
             list.push(('s', "Stop", Action::Stop));
         } else {
@@ -511,10 +511,10 @@ impl App {
             if card.current.is_some()
                 || !card.incoming_is_empty
                 || !card.project.settings.schedule.is_empty()
-                || card.stopped
+                || card.stopped()
             {
                 // Only a pause is resumed; what stopped by itself is told to press Run.
-                let resume = paused && !card.stopped;
+                let resume = paused && !card.stopped();
                 list.push(('r', if resume { "Resume" } else { "Run" }, Action::Run));
             }
             if paused {
@@ -530,7 +530,7 @@ impl App {
                 list.push(('g', "Compare by", Action::Compare));
                 list.push(('a', "Add project", Action::AddProject));
                 list.push(('i', "Import", Action::ImportProject));
-                if !card.running {
+                if !card.running() {
                     list.push(('e', "Export", Action::ExportProject));
                     list.push(('x', "Remove", Action::RemoveProject));
                 }
@@ -615,7 +615,7 @@ impl App {
             }
         }
         if let Some(task) = &task {
-            let idle = !(card.running && task.state == "active");
+            let idle = !(card.running() && task.state == "active");
             match task.state.as_str() {
                 "incoming" => {
                     list.push(('v', "Approve", Action::Promote));

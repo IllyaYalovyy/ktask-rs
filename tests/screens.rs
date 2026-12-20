@@ -270,13 +270,17 @@ fn the_queue_screen_says_why_the_next_task_is_held_back() {
         screen.until("Queue, in order");
         // The queue goes on from the first task by itself, and the second is held.
         screen.keys("r");
-        screen.wait("why #2 is held", |s| {
+        // A screen that says the queue stopped takes the next Run at once.
+        let offers_run = |stopped: String| {
+            assert!(stopped.contains("[r Run]"), "no Run:\n{stopped}");
+        };
+        offers_run(screen.wait("why #2 is held", |s| {
             !s.contains("#1 ") && shows_wrapped(s, &held())
-        });
+        }));
         // Run looks again, and finds the disk fuller still.
         world.fill(95);
         screen.keys("r");
-        screen.wait("the new measure", |s| shows_wrapped(s, &held()));
+        offers_run(screen.wait("the new measure", |s| shows_wrapped(s, &held())));
         std::fs::remove_file(world.path("toy/fill")).unwrap();
         screen.keys("r");
         screen.until("The queue is empty.");

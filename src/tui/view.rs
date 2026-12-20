@@ -96,7 +96,7 @@ fn stopped_lines(app: &App, width: u16) -> Vec<Line<'static>> {
             _ => false,
         };
     let card = app.open.and_then(|i| app.cards.get(i));
-    match card.filter(|card| card.stopped && !told) {
+    match card.filter(|card| card.stopped() && !told) {
         Some(card) => wrap(&card.situation, width, Style::new().fg(Color::Red)),
         None => Vec::new(),
     }
@@ -980,10 +980,10 @@ fn draw_projects(app: &mut App, frame: &mut Frame, area: Rect) {
         .iter()
         .map(|card| {
             let status = match &card.current {
-                _ if card.stopped => "stopped",
+                _ if card.stopped() => "stopped",
                 Some(task) => card.standing(task),
                 None if card.waits => "waiting",
-                None if card.running => "active",
+                None if card.running() => "active",
                 None => "idle",
             };
             let (glyph, color) = state_style(match status {

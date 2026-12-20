@@ -127,13 +127,28 @@ pub fn replying(project: &Project) -> bool {
     held(project, "reply.lock")
 }
 
-/// Why the queue stopped without the owner asking for it, if it did.
-pub fn stopped(project: &Project, db: &Db) -> Result<Option<String>> {
+/// What the queue's runner is doing.
+pub enum Runner {
+    Working,
+    /// No runner works, and the queue did not stop by itself.
+    Idle,
+    /// The queue stopped without the owner asking for it, and why.
+    Stopped(String),
+}
+
+/// Looks once. Whatever is said together about the runner has to come from one look: it can
+/// end between two, and then a screen says that the queue stopped and offers no Run.
+pub fn runner(project: &Project, db: &Db) -> Result<Runner> {
     let Some(_idle) = idle(project)? else {
-        return Ok(None);
+        return Ok(Runner::Working);
     };
     db.recover_stop(DIED)?;
-    Ok(Some(db.meta("halted")?).filter(|why| !why.is_empty()))
+    let why = db.meta("halted")?;
+    Ok(if why.is_empty() {
+        Runner::Idle
+    } else {
+        Runner::Stopped(why)
+    })
 }
 
 /// Starts a runner in the background, or says at once why it cannot.

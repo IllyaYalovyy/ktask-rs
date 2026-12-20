@@ -1,7 +1,7 @@
 //! The command line: everything the screens can do, for scripts and for other agents.
 use crate::{
     db::{Db, StepRow, Task},
-    engine,
+    engine::{self, Runner},
     files::{self, Home, Origin, Project},
     stats, text, transfer, turn,
 };
@@ -173,12 +173,10 @@ pub fn main() -> Result<()> {
     match &args.command {
         Some(Cmd::Projects) => {
             for project in usable_projects(&home)? {
-                let state = if engine::running(&project) {
-                    "running"
-                } else if engine::stopped(&project, &Db::open(&project)?)?.is_some() {
-                    "stopped"
-                } else {
-                    ""
+                let state = match engine::runner(&project, &Db::open(&project)?)? {
+                    Runner::Working => "running",
+                    Runner::Stopped(_) => "stopped",
+                    Runner::Idle => "",
                 };
                 println!(
                     "{:20} {} {state}",
@@ -258,11 +256,11 @@ pub fn main() -> Result<()> {
             println!("Checking the limit now.");
         }
         Cmd::Status => {
-            println!("{}: {}", project.name, situation(&project, &db)?);
-            let (running, waits) = (engine::running(&project), db.runner_waits()?);
-            let stopped = engine::stopped(&project, &db)?.is_some();
+            let runner = engine::runner(&project, &db)?;
+            println!("{}: {}", project.name, situation(&db, &runner)?);
+            let waits = db.runner_waits()?.is_some();
             for task in db.queue()? {
-                let state = standing(&task, running, waits.is_some(), stopped);
+                let state = standing(&task, &runner, waits);
                 println!("{}", line(&task, state));
             }
             let incoming = db.incoming()?.len();
@@ -502,44 +500,39 @@ pub fn edit_file(project: &Project, name: &str, here: bool) -> Result<()> {
 }
 
 /// One sentence on what the project is doing and, if it stands still, why.
-pub fn situation(project: &Project, db: &Db) -> Result<String> {
-    let running = engine::running(project);
+pub fn situation(db: &Db, runner: &Runner) -> Result<String> {
     let waits = db.runner_waits()?;
-    let stopped = engine::stopped(project, db)?;
-    let task = db.next()?;
-    Ok(match task {
-        Some(task) if running => match (waits, &task.cursor) {
+    Ok(match (runner, db.next()?) {
+        (Runner::Working, Some(task)) => match (waits, &task.cursor) {
             (Some(reason), _) => format!("#{} waits. {reason}", task.id),
             (None, Some(step)) => format!("Working on #{}: {step}.", task.id),
             (None, None) => format!("Starting #{}.", task.id),
         },
-        None if running => match waits {
+        (Runner::Working, None) => match waits {
             Some(reason) => format!("The Lead waits to look through Incoming. {reason}"),
             None => "The Lead looks through Incoming.".into(),
         },
-        task => match (stopped, task) {
-            (Some(why), _) => format!("Stopped: {why}"),
-            (None, Some(task)) if task.state == "active" => format!("Paused at #{}.", task.id),
-            (None, Some(task)) => format!("Ready. Run starts #{}.", task.id),
-            (None, None) => match db.queue()?.first() {
-                Some(task) => format!(
-                    "Nothing can run. #{} is {}. {}",
-                    task.id, task.state, task.sentence
-                ),
-                None => "The queue is empty.".into(),
-            },
+        (Runner::Stopped(why), _) => format!("Stopped: {why}"),
+        (Runner::Idle, Some(task)) if task.state == "active" => format!("Paused at #{}.", task.id),
+        (Runner::Idle, Some(task)) => format!("Ready. Run starts #{}.", task.id),
+        (Runner::Idle, None) => match db.queue()?.first() {
+            Some(task) => format!(
+                "Nothing can run. #{} is {}. {}",
+                task.id, task.state, task.sentence
+            ),
+            None => "The queue is empty.".into(),
         },
     })
 }
 
 /// What a task is really doing: an active one works only while a runner does, and not while that
 /// waits for a provider. Without a runner it is paused only if the work did not stop by itself.
-pub fn standing(task: &Task, running: bool, waits: bool, stopped: bool) -> &str {
-    match task.state.as_str() {
-        "active" if stopped => "stopped",
-        "active" if !running => "paused",
-        "active" if waits => "waiting",
-        state => state,
+pub fn standing<'a>(task: &'a Task, runner: &Runner, waits: bool) -> &'a str {
+    match (task.state.as_str(), runner) {
+        ("active", Runner::Stopped(_)) => "stopped",
+        ("active", Runner::Idle) => "paused",
+        ("active", Runner::Working) if waits => "waiting",
+        (state, _) => state,
     }
 }
 
@@ -579,9 +572,8 @@ fn line(task: &Task, state: &str) -> String {
 
 fn show(project: &Project, db: &Db, id: i64) -> Result<()> {
     let task = db.task(id)?;
-    let (running, waits) = (engine::running(project), db.runner_waits()?.is_some());
-    let stopped = engine::stopped(project, db)?.is_some();
-    let state = standing(&task, running, waits, stopped);
+    let runner = engine::runner(project, db)?;
+    let state = standing(&task, &runner, db.runner_waits()?.is_some());
     println!("{}\n{}\n", line(&task, state), task.sentence);
     println!("{}\n", text::brief(&task));
     for (name, body) in [("Result", &task.summary), ("Demonstration", &task.demo)] {
