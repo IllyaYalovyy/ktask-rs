@@ -172,7 +172,7 @@ pub fn main() -> Result<()> {
     let home = Home::open()?;
     match &args.command {
         Some(Cmd::Projects) => {
-            for project in home.projects()? {
+            for project in usable_projects(&home)? {
                 let state = if engine::running(&project) {
                     "running"
                 } else if engine::stopped(&project, &Db::open(&project)?)?.is_some() {
@@ -233,7 +233,7 @@ pub fn main() -> Result<()> {
         return crate::tui::open(home, project);
     };
     let Some(project) = project else {
-        bail!("This folder is not in a project. Use --project or `ktask-mk4 init`.");
+        bail!("No project was found for this folder. Use --project or `ktask-mk4 init`.");
     };
     let db = Db::open(&project)?;
     match command {
@@ -382,10 +382,18 @@ fn find(home: &Home, name: Option<&str>) -> Result<Option<Project>> {
         return home.project(name).map(Some);
     }
     let here = std::env::current_dir()?;
-    Ok(home
-        .projects()?
+    Ok(usable_projects(home)?
         .into_iter()
         .find(|p| here.starts_with(&p.settings.root)))
+}
+
+/// The projects that can be opened. Says why each of the others cannot.
+fn usable_projects(home: &Home) -> Result<Vec<Project>> {
+    let found = home.projects()?;
+    for why in &found.unusable {
+        eprintln!("{why}");
+    }
+    Ok(found.usable)
 }
 
 // What the command line and the screens share.

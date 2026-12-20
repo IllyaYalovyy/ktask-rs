@@ -82,13 +82,13 @@ impl Viewer {
 
 impl App {
     pub(super) fn load_projects(&mut self) -> Result<()> {
-        let open = self
-            .open
-            .and_then(|i| self.cards.get(i))
-            .map(|c| c.project.name.clone());
-        self.cards = self
-            .home
-            .projects()?
+        let name = |index: usize| self.cards.get(index).map(|c| c.project.name.clone());
+        let open = self.open.and_then(name);
+        let highlighted = name(self.lists[6].selected);
+        let found = self.home.projects()?;
+        self.unusable = found.unusable;
+        self.cards = found
+            .usable
             .into_iter()
             .map(|project| {
                 Ok(Card {
@@ -113,7 +113,19 @@ impl App {
                 })
             })
             .collect::<Result<_>>()?;
-        self.open = open.and_then(|name| self.cards.iter().position(|c| c.project.name == name));
+        // By name, as projects come and go above and below them.
+        let position = |name: &Option<String>| {
+            let named = |card: &Card| Some(&card.project.name) == name.as_ref();
+            self.cards.iter().position(named)
+        };
+        let last = self.cards.len().saturating_sub(1);
+        self.open = position(&open);
+        self.lists[6].selected = position(&highlighted).unwrap_or(self.lists[6].selected.min(last));
+        // The open project can no longer be opened: another one takes its place.
+        if open.is_some() && self.open.is_none() {
+            self.screen = Screen::Projects;
+            self.open_selected();
+        }
         Ok(())
     }
 
@@ -166,6 +178,11 @@ impl App {
     /// Reads what changed. Returns whether the screen has to be drawn again.
     pub(super) fn refresh(&mut self, acted: bool) -> Result<bool> {
         let mut changed = acted;
+        // The owner corrects such a file outside these screens.
+        if !self.unusable.is_empty() && self.home.projects()?.unusable != self.unusable {
+            self.load_projects()?;
+            changed = true;
+        }
         let compare = self.compare;
         for (index, card) in self.cards.iter_mut().enumerate() {
             let version = card.db.data_version()?;

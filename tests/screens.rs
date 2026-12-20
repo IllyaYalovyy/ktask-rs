@@ -230,23 +230,23 @@ fn work_that_waits_for_a_limit_looks_like_it_and_can_be_woken() {
     screen.quit();
 }
 
-/// Whether the rows from "Stopped:" on are `sentence`, wrapped: a break may fall inside a word,
-/// and takes no more than the space it falls on.
+/// Whether the screen shows all of `sentence`, wrapped from the start of a row: a break may fall
+/// inside a word, and takes no more than the space it falls on.
 fn shows_wrapped(screen: &str, sentence: &str) -> bool {
-    let mut rest = sentence;
-    for row in screen
-        .lines()
-        .skip_while(|row| !row.starts_with("Stopped: "))
-    {
-        if row.starts_with(rest) {
-            return true;
+    let rows: Vec<&str> = screen.lines().collect();
+    (0..rows.len()).any(|first| {
+        let mut rest = sentence;
+        for row in &rows[first..] {
+            if row.starts_with(rest) {
+                return true;
+            }
+            let Some(after) = rest.strip_prefix(row.trim_end()) else {
+                return false;
+            };
+            rest = after.strip_prefix(' ').unwrap_or(after);
         }
-        let Some(after) = rest.strip_prefix(row.trim_end()) else {
-            return false;
-        };
-        rest = after.strip_prefix(' ').unwrap_or(after);
-    }
-    false
+        false
+    })
 }
 
 #[test]
@@ -349,6 +349,171 @@ fn every_prompt_can_be_read_and_changed() {
     screen.until("Be kind about {{title}}.");
     screen.click("[z Back to default]");
     screen.until("You are an independent reviewer of the result.");
+    screen.quit();
+}
+
+#[test]
+fn the_screens_show_the_accepted_range_of_the_disk_limit() {
+    let world = World::new();
+    let range = "disk_limit_percent must be from 1 to 100, or 0 to turn the check off, not 175";
+    world.ok(&["add", "Waits"]);
+    editor(
+        &world,
+        r#"sed -i 's/^disk_limit_percent: .*/disk_limit_percent: 175/' "$1""#,
+    );
+    let mut screen = Terminal::open(&world, 80, 40);
+    screen.click("9 Settings");
+    screen.keys("/project.yaml\r");
+    screen.until("disk_limit_percent: 0");
+    screen.keys("e");
+    screen.wait("the range", |s| shows_wrapped(s, range));
+    // Written into the file by hand while the screens are open: Run says it and starts nothing.
+    world.project_setting("disk_limit_percent: 0", "disk_limit_percent: 175");
+    screen.keys("r");
+    screen.wait("the range and the file", |s| {
+        let file = world.path("mk4/projects/toy/project.yaml");
+        shows_wrapped(s, &format!("{} is not valid: {range}", file.display()))
+    });
+    world.project_setting("disk_limit_percent: 175", "disk_limit_percent: 0");
+    assert!(world.ok(&["show", "1"]).contains("ready"));
+    screen.quit();
+}
+
+#[test]
+fn the_screens_open_beside_a_project_that_cannot_be_opened() {
+    let world = World::new();
+    let range = "disk_limit_percent must be from 1 to 100, or 0 to turn the check off, not 175";
+    let file = world.other_project(175);
+    let why = format!("{} is not valid: {range}", file.display());
+    world.git(".", &["clone", "--quiet", "origin.git", "third"]);
+    let third = world.path("third");
+    world.ok(&["init", third.to_str().unwrap(), "--deliver", "local"]);
+    let mut screen = Terminal::open(&world, 80, 40);
+    screen.wait("which project, and the range", |s| shows_wrapped(s, &why));
+    // On every screen, with the healthy project open.
+    screen.keys("2");
+    screen.wait("the queue of toy", |s| {
+        s.contains("Queue, in order") && s.contains(" toy ") && shows_wrapped(s, &why)
+    });
+    // The open one is mistyped as well: another takes its place, with all that it offers.
+    world.project_setting("disk_limit_percent: 0", "disk_limit_percent: 175");
+    screen.wait("the project that is left", |s| {
+        s.contains(" third ") && s.contains("# third") && s.contains("[e Export]")
+    });
+    world.project_setting("disk_limit_percent: 175", "disk_limit_percent: 0");
+    screen.wait("toy again, with third still selected", |s| {
+        s.contains("– toy") && s.contains("# third")
+    });
+    // Corrected outside the screens, it appears without a restart.
+    let settings = std::fs::read_to_string(&file).unwrap();
+    std::fs::write(&file, settings.replace(": 175", ": 75")).unwrap();
+    screen.wait("the reason gone", |s| !shows_wrapped(s, &why));
+    screen.wait("other, with third still selected", |s| {
+        s.contains("– other") && s.contains("# third")
+    });
+    // A refused import says why in full, where it was asked for.
+    let archive = world.path("toy.tar.gz");
+    let archive = archive.to_str().unwrap();
+    world.ok(&["export", archive]);
+    let mistyped = world.archive_with_disk_limit(archive, 175);
+    world.git(".", &["clone", "--quiet", "origin.git", "moved"]);
+    screen.keys("i");
+    screen.until("The exported file");
+    screen.keys(&format!("{mistyped}\r"));
+    screen.until("Folder of its Git repository");
+    screen.keys(&format!("{}\r", world.path("moved").display()));
+    screen.wait("the end of the refusal in the dialog", |s| {
+        s.lines()
+            .any(|row| row.contains('│') && row.contains("not 175"))
+    });
+    screen.keys("\x1b");
+    screen.without("[Esc Cancel]");
+    screen.quit();
+}
+
+#[test]
+fn a_refused_import_can_be_read_and_corrected_in_a_small_pane() {
+    let world = World::new();
+    let archive = world.path("toy.tar.gz");
+    let archive = archive.to_str().unwrap();
+    world.ok(&["export", archive]);
+    world.archive_with_disk_limit(archive, 175);
+    world.git(".", &["clone", "--quiet", "origin.git", "moved"]);
+    let mut screen = Terminal::open(&world, 40, 9);
+    screen.keys("0i");
+    screen.until("The exported file");
+    screen.keys("../repacked.tar.gz\r");
+    screen.until("Folder of its Git");
+    screen.keys("../moved\r");
+    // What was typed stays in sight, with the buttons, under as much as there is room for.
+    screen.wait("the start of the refusal", |s| {
+        [
+            "../moved",
+            "disk_limit_percent must be",
+            "PgDn for more",
+            "[Enter OK] [Esc Cancel]",
+        ]
+        .iter()
+        .all(|part| s.contains(part))
+    });
+    screen.keys("\x1b[6~");
+    screen.wait("the accepted range", |s| {
+        s.contains("from 1 to 100, or 0 to turn") && s.contains("the check off, not 175")
+    });
+    screen.keys("-2");
+    screen.until("../moved-2");
+    screen.keys("\x1b");
+    screen.without("[Esc Cancel]");
+    screen.quit();
+}
+
+#[test]
+fn a_question_about_one_project_never_acts_on_another() {
+    let world = World::new();
+    // With one project that cannot be opened from the start, the screens watch the files.
+    world.other_project(175);
+    world.git(".", &["clone", "--quiet", "origin.git", "third"]);
+    let third = world.path("third");
+    world.ok(&["init", third.to_str().unwrap(), "--deliver", "local"]);
+    let mut screen = Terminal::open(&world, 100, 40);
+    // The first topic of each project, so both have the same number.
+    for (select, name) in [("\x1b[A", "third"), ("\x1b[B", "toy")] {
+        screen.keys("0");
+        screen.until("In/Queue/Done");
+        screen.keys(select);
+        screen.until(&format!("# {name}"));
+        screen.keys("\r5n");
+        screen.until("Title of the new topic");
+        screen.keys(&format!("About {name}\r"));
+        screen.until("To the Lead · About");
+        screen.keys("\x1b");
+        screen.without("[Esc Cancel]");
+    }
+    screen.keys("d");
+    screen.until("Delete “About toy”");
+    // Meanwhile toy's settings are mistyped, and another project takes its place.
+    world.project_setting("disk_limit_percent: 0", "disk_limit_percent: 175");
+    let why = format!(
+        "{} is not valid: disk_limit_percent must be from 1 to 100",
+        world.path("mk4/projects/toy/project.yaml").display()
+    );
+    screen.wait("third as the open project, under the question", |s| {
+        s.starts_with(" third ") && s.contains("Delete “About toy”")
+    });
+    screen.keys("\r");
+    screen.wait("why nothing was deleted", |s| {
+        shows_wrapped(s, &format!("Nothing was done: {why}")) && !s.contains("[Esc Cancel]")
+    });
+    for name in ["toy", "third"] {
+        let file = world.path(&format!("mk4/projects/{name}/project.db"));
+        let db = rusqlite::Connection::open(file).unwrap();
+        let topic: (i64, String) = db
+            .query_row("SELECT id, title FROM topics", [], |r| {
+                Ok((r.get(0)?, r.get(1)?))
+            })
+            .unwrap();
+        assert_eq!(topic, (1, format!("About {name}")));
+    }
     screen.quit();
 }
 

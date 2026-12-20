@@ -50,6 +50,35 @@ impl World {
         fs::write(file, settings.replace(from, to)).unwrap();
     }
 
+    /// Another project, `other`, with `percent` as its disk limit, which the owner wrote into
+    /// its file.
+    pub fn other_project(&self, percent: u16) -> PathBuf {
+        let folder = self.path("other");
+        let folder = folder.to_str().unwrap();
+        self.ok(&["init", folder, "--deliver", "local"]);
+        let file = self.path("mk4/projects/other/project.yaml");
+        let settings = fs::read_to_string(&file).unwrap();
+        let limit = format!("disk_limit_percent: {percent}");
+        fs::write(&file, settings.replace("disk_limit_percent: 75", &limit)).unwrap();
+        file
+    }
+
+    /// A copy of an exported project with `percent` as its disk limit.
+    pub fn archive_with_disk_limit(&self, archive: &str, percent: u16) -> String {
+        let script = format!(
+            "mkdir repacked && tar -xzf \"$1\" -C repacked && \
+             sed -i 's/^disk_limit_percent: .*/disk_limit_percent: {percent}/' repacked/project.yaml && \
+             tar -czf repacked.tar.gz -C repacked ."
+        );
+        let done = self
+            .command("sh", ".")
+            .args(["-c", &script, "sh", archive])
+            .status()
+            .unwrap();
+        assert!(done.success(), "{script}");
+        self.path("repacked.tar.gz").to_string_lossy().into_owned()
+    }
+
     /// A script for a developer that changes the disk limit while its task runs.
     pub fn sets_disk_limit(percent: u8) -> String {
         format!(

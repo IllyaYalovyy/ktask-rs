@@ -139,6 +139,9 @@ pub fn stopped(project: &Project, db: &Db) -> Result<Option<String>> {
 /// Starts a runner in the background, or says at once why it cannot.
 pub fn start(project: &Project) -> Result<()> {
     free(project)?;
+    // A runner in the background can only write to its log, so settings that it could not read
+    // are reported here, to the one who asked.
+    project.home.project(&project.name)?;
     detach(project, "__run")
 }
 

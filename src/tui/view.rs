@@ -38,19 +38,20 @@ pub fn draw(app: &mut App, frame: &mut Frame) {
     app.hits.clear();
     app.detail_area = Rect::default();
     let buttons = button_lines(app, frame.area().width);
-    let stopped = stopped_lines(app, frame.area().width);
+    let problems = problem_lines(app, frame.area().width);
+    let notices = notice_lines(app, frame.area().width);
     let [header, tabs, why, body, notice, bar] = Layout::vertical([
         Constraint::Length(1),
         Constraint::Length(1),
-        Constraint::Length(stopped.len() as u16),
+        Constraint::Length(problems.len() as u16),
         Constraint::Min(5),
-        Constraint::Length(1),
+        Constraint::Length(notices.len() as u16),
         Constraint::Length(buttons.len() as u16),
     ])
     .areas(frame.area());
     draw_header(app, frame, header);
     draw_tabs(app, frame, tabs);
-    frame.render_widget(Paragraph::new(stopped), why);
+    frame.render_widget(Paragraph::new(problems), why);
     if app.viewer.is_some() {
         draw_viewer(app, frame, body);
     } else {
@@ -62,12 +63,7 @@ pub fn draw(app: &mut App, frame: &mut Frame) {
             Screen::Projects => draw_projects(app, frame, body),
         }
     }
-    let text = if app.notice.is_empty() {
-        Span::styled("? help   q quit", QUIET)
-    } else {
-        Span::styled(app.notice.clone(), Color::Yellow)
-    };
-    frame.render_widget(Paragraph::new(text), notice);
+    frame.render_widget(Paragraph::new(notices), notice);
     for (row, line) in buttons.into_iter().enumerate() {
         let mut x = bar.x;
         for (label, action) in line {
@@ -103,6 +99,23 @@ fn stopped_lines(app: &App, width: u16) -> Vec<Line<'static>> {
     match card.filter(|card| card.stopped && !told) {
         Some(card) => wrap(&card.situation, width, Style::new().fg(Color::Red)),
         None => Vec::new(),
+    }
+}
+
+/// What stands in the way, above every screen: the projects that cannot be opened, and why the
+/// open one stopped.
+fn problem_lines(app: &App, width: u16) -> Vec<Line<'static>> {
+    let red = Style::new().fg(Color::Red);
+    let unusable = app.unusable.iter().flat_map(|why| wrap(why, width, red));
+    unusable.chain(stopped_lines(app, width)).collect()
+}
+
+/// What the last action had to say, in full, or else where to get help.
+fn notice_lines(app: &App, width: u16) -> Vec<Line<'static>> {
+    if app.notice.is_empty() {
+        vec![Line::styled("? help   q quit", QUIET)]
+    } else {
+        wrap(&app.notice, width, Style::new().fg(Color::Yellow))
     }
 }
 
@@ -306,22 +319,28 @@ fn draw_detail(app: &mut App, frame: &mut Frame, area: Rect, title: &str, text: 
         .take(inner.height as usize)
         .collect();
     frame.render_widget(Paragraph::new(visible), inner);
-    if highest > 0 {
-        let more = if top < highest {
-            " PgDn for more "
-        } else {
-            " end "
-        };
-        let width = more.width() as u16;
-        let place = Rect::new(
-            area.right().saturating_sub(width + 2),
-            area.bottom() - 1,
-            width,
-            1,
-        );
-        frame.render_widget(Paragraph::new(more).style(QUIET), place);
-    }
+    scroll_hint(frame, area, top, highest);
     app.detail_area = area;
+}
+
+/// Says on the frame of `area` that there is more to read below, or that this is the end.
+fn scroll_hint(frame: &mut Frame, area: Rect, top: usize, highest: usize) {
+    if highest == 0 {
+        return;
+    }
+    let more = if top < highest {
+        " PgDn for more "
+    } else {
+        " end "
+    };
+    let width = more.width() as u16;
+    let place = Rect::new(
+        area.right().saturating_sub(width + 2),
+        area.bottom().saturating_sub(1),
+        width,
+        1,
+    );
+    frame.render_widget(Paragraph::new(more).style(QUIET), place.intersection(area));
 }
 
 /// Wraps at words and breaks only words that are longer than the line.
@@ -1107,13 +1126,18 @@ fn typed(dialog: &Dialog, width: u16) -> (Vec<String>, (usize, usize)) {
 }
 
 fn draw_dialog(app: &mut App, frame: &mut Frame) {
-    let Some(dialog) = &app.dialog else { return };
+    let Some(dialog) = &mut app.dialog else {
+        return;
+    };
     let confirms = dialog.confirms();
-    let width = (frame.area().width * 4 / 5).clamp(30, 100);
-    let title = wrap(&dialog.title, width - 4, Style::new().bold());
-    let (lines, cursor) = typed(dialog, width - 5);
+    let pane = frame.area().width;
+    let width = (pane * 4 / 5).clamp(30, 100).min(pane);
+    let text_width = width.saturating_sub(4);
+    let title = wrap(&dialog.title, text_width, Style::new().bold());
+    let refusal = wrap(&app.notice, text_width, Style::new().fg(Color::Yellow));
+    let (lines, cursor) = typed(dialog, text_width.saturating_sub(1));
     let room = if confirms { 0 } else { 8 };
-    let height = title.len() as u16 + room + 4 + u16::from(!app.notice.is_empty());
+    let height = (title.len() + refusal.len()) as u16 + room + 4;
     let area = centered(frame, width, height);
     frame.render_widget(Clear, area);
     let frame_block = Block::bordered()
@@ -1123,15 +1147,20 @@ fn draw_dialog(app: &mut App, frame: &mut Frame) {
         .inner(area)
         .inner(ratatui::layout::Margin::new(1, 0));
     frame.render_widget(frame_block, area);
+    // A small pane keeps the buttons and a row to type in. The title and the refusal share what
+    // is left, and the rest of a long refusal can be scrolled to.
+    let free = inner.height.saturating_sub(1 + u16::from(!confirms));
+    let title_rows = (title.len() as u16).min(free.saturating_sub(u16::from(!refusal.is_empty())));
+    let refusal_rows = (refusal.len() as u16).min(free - title_rows);
     let [head, body, error, bar] = Layout::vertical([
-        Constraint::Length(title.len() as u16),
+        Constraint::Length(title_rows),
         Constraint::Min(0),
-        Constraint::Length(u16::from(!app.notice.is_empty())),
+        Constraint::Length(refusal_rows),
         Constraint::Length(1),
     ])
     .areas(inner);
     frame.render_widget(Paragraph::new(title), head);
-    if !confirms {
+    if !confirms && !body.is_empty() {
         let top = (cursor.0 + 1).saturating_sub(body.height as usize);
         let visible: Vec<Line> = lines
             .into_iter()
@@ -1148,10 +1177,12 @@ fn draw_dialog(app: &mut App, frame: &mut Frame) {
             body.y + (cursor.0 - top) as u16,
         ));
     }
-    frame.render_widget(
-        Paragraph::new(app.notice.clone()).style(Color::Yellow),
-        error,
-    );
+    let highest = refusal.len() - usize::from(refusal_rows);
+    dialog.page = usize::from(refusal_rows).max(1);
+    dialog.scroll = dialog.scroll.min(highest);
+    let in_sight: Vec<Line> = refusal.into_iter().skip(dialog.scroll).collect();
+    frame.render_widget(Paragraph::new(in_sight), error);
+    scroll_hint(frame, area, dialog.scroll, highest);
     let mut x = bar.x;
     for (label, action) in [
         ("[Enter OK]", Action::Confirm),

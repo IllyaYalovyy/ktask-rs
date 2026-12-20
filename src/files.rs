@@ -2,7 +2,7 @@
 //! Defaults are built in. A file exists on disk only once it was edited, so defaults can improve.
 use anyhow::{Context, Result, bail};
 use include_dir::{Dir, include_dir};
-use serde::Deserialize;
+use serde::{Deserialize, Deserializer, de::Error as _};
 use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeMap,
@@ -25,15 +25,20 @@ impl Home {
         Ok(Self(path.canonicalize()?))
     }
 
-    pub fn projects(&self) -> Result<Vec<Project>> {
-        let mut found = Vec::new();
+    /// Every project. One whose settings cannot be read hides none of the others.
+    pub fn projects(&self) -> Result<Projects> {
+        let mut found = Projects::default();
         for entry in std::fs::read_dir(self.0.join("projects"))? {
             let dir = entry?.path();
             if dir.join("project.yaml").exists() {
-                found.push(self.load(dir)?);
+                match self.load(dir) {
+                    Ok(project) => found.usable.push(project),
+                    Err(error) => found.unusable.push(format!("{error:#}")),
+                }
             }
         }
-        found.sort_by(|a, b| a.name.cmp(&b.name));
+        found.usable.sort_by(|a, b| a.name.cmp(&b.name));
+        found.unusable.sort();
         Ok(found)
     }
 
@@ -63,7 +68,9 @@ impl Home {
             .map(|n| n.to_string_lossy().into_owned())
             .unwrap_or_default();
         let file = dir.join("project.yaml");
-        let settings = serde_yaml_ng::from_str(&std::fs::read_to_string(&file)?)
+        let text = std::fs::read_to_string(&file)
+            .with_context(|| format!("{} cannot be read", file.display()))?;
+        let settings = serde_yaml_ng::from_str(&text)
             .with_context(|| format!("{} is not valid", file.display()))?;
         Ok(Project {
             name,
@@ -72,6 +79,14 @@ impl Home {
             settings,
         })
     }
+}
+
+#[derive(Default)]
+pub struct Projects {
+    /// By name.
+    pub usable: Vec<Project>,
+    /// Why each of the others cannot be opened, naming its file.
+    pub unusable: Vec<String>,
 }
 
 pub fn home_dir() -> Result<PathBuf> {
@@ -91,7 +106,7 @@ pub struct Settings {
     /// in the folder and pushes nothing.
     pub deliver: Delivery,
     /// No task starts while the disk with `root` is fuller than this; 0 turns that off.
-    #[serde(default = "disk_limit")]
+    #[serde(default = "disk_limit", deserialize_with = "percent_or_off")]
     pub disk_limit_percent: u8,
     #[serde(default)]
     pub checks: Checks,
@@ -158,6 +173,19 @@ pub struct Checks {
 
 fn disk_limit() -> u8 {
     75
+}
+
+/// A disk is never more than 100% full, so a higher limit would hold nothing back.
+fn percent_or_off<'de, D: Deserializer<'de>>(value: D) -> Result<u8, D::Error> {
+    let number = i64::deserialize(value)?;
+    u8::try_from(number)
+        .ok()
+        .filter(|percent| *percent <= 100)
+        .ok_or_else(|| {
+            D::Error::custom(format!(
+                "disk_limit_percent must be from 1 to 100, or 0 to turn the check off, not {number}"
+            ))
+        })
 }
 
 fn week() -> u64 {

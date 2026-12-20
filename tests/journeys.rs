@@ -1460,6 +1460,80 @@ fn an_edited_prompt_is_what_the_agent_gets() {
 }
 
 #[test]
+fn a_disk_limit_that_no_disk_can_reach_is_refused_with_the_accepted_range() {
+    let world = World::new();
+    let range = "disk_limit_percent must be from 1 to 100, or 0 to turn the check off";
+    let file = world.path("mk4/projects/toy/project.yaml");
+    let good = std::fs::read_to_string(&file).unwrap();
+    // Typed in the editor, it is not saved.
+    let editor = world.path("bin/editor");
+    std::fs::write(
+        &editor,
+        "#!/bin/sh\nsed -i 's/^disk_limit_percent: .*/disk_limit_percent: 175/' \"$1\"\n",
+    )
+    .unwrap();
+    std::fs::set_permissions(&editor, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+    let why = world.refused(&["files", "edit", "project.yaml"]);
+    assert!(why.contains(range) && why.contains("not 175"), "{why}");
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), good);
+    // Written into the file by hand, it is named when the settings are read.
+    for wrong in ["101", "175", "300", "-1"] {
+        world.project_setting(
+            "disk_limit_percent: 0",
+            &format!("disk_limit_percent: {wrong}"),
+        );
+        let why = world.refused(&["run"]);
+        assert!(
+            why.contains("project.yaml is not valid")
+                && why.contains(range)
+                && why.contains(&format!("not {wrong}")),
+            "{why}"
+        );
+        std::fs::write(&file, &good).unwrap();
+    }
+    for right in ["1", "100"] {
+        world.project_setting(
+            "disk_limit_percent: 0",
+            &format!("disk_limit_percent: {right}"),
+        );
+        world.ok(&["status"]);
+        std::fs::write(&file, &good).unwrap();
+    }
+}
+
+#[test]
+fn one_projects_mistyped_disk_limit_leaves_the_others_usable() {
+    let world = World::new();
+    let file = world.other_project(175);
+    let why = format!(
+        "{} is not valid: disk_limit_percent must be from 1 to 100, or 0 to turn the check off, not 175",
+        file.display()
+    );
+    let from = |folder: &str, command: &str| {
+        let mut run = world.command(env!("CARGO_BIN_EXE_ktask-mk4"), folder);
+        let output = run.arg(command).output().unwrap();
+        let text = |bytes: &[u8]| String::from_utf8_lossy(bytes).into_owned();
+        (
+            output.status.success(),
+            text(&output.stdout),
+            text(&output.stderr),
+        )
+    };
+    // The healthy project's folder works, and says which other one does not.
+    let (done, out, err) = from("toy", "status");
+    assert!(done && out.contains("toy: "), "{out}{err}");
+    assert!(err.contains(&why), "{err}");
+    let (done, out, err) = from("toy", "projects");
+    assert!(done && out.starts_with("toy "), "{out}{err}");
+    assert!(err.contains(&why), "{err}");
+    let (done, _, err) = from("other", "status");
+    assert!(
+        !done && err.contains(&why) && err.contains("No project was found for this folder."),
+        "{err}"
+    );
+}
+
+#[test]
 fn a_protected_test_changes_only_with_the_owners_approval() {
     let world = World::new();
     let settings = world.path("mk4/projects/toy/project.yaml");
@@ -1618,6 +1692,19 @@ fn an_exported_project_goes_on_in_another_place() {
                 moved
             ])
             .contains("is not an exported ktask-mk4 project")
+    );
+    // One whose limit no disk can reach, as an earlier version let it be written, takes no name.
+    let mistyped = world.archive_with_disk_limit(file, 175);
+    let why = world.refused(&["import", &mistyped, moved]);
+    let range = "disk_limit_percent must be from 1 to 100, or 0 to turn the check off, not 175";
+    assert!(
+        why.contains(&format!("The archive's project.yaml is not valid: {range}")),
+        "{why}"
+    );
+    let listed = world.ok(&["projects"]);
+    assert!(
+        listed.starts_with("toy ") && listed.lines().count() == 1,
+        "{listed}"
     );
     world.ok(&["import", file, moved]);
     assert!(

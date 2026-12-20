@@ -57,7 +57,7 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   there and Git does not keep. Work never waits for the operator.
 - **Full disk.** Before a task starts, ktask-mk4 looks at the disk with the project's folder.
   When more of it is in use than `disk_limit_percent` in project.yaml says, 75 if you do not
-  set it, the task waits in the queue and you read why; no attempt is used up. Free space, raise
+  set it and 100 at most, the task waits in the queue and you read why; no attempt is used up. Free space, raise
   the limit or set it to 0, which turns the check off, then press Run. A task that is already
   being worked on goes on.
 - **Usage limits.** When a provider refuses work because a limit is reached, the step waits and is
@@ -158,7 +158,8 @@ Checks that passed before this update do not count for delivery, since it was no
 whether they changed files. So the full check runs once more, also on files it passed before.
 
 No new task starts while the disk with a project's folder is more than 75% full. To change that
-or turn it off, set `disk_limit_percent` in the project's project.yaml.
+or turn it off, set `disk_limit_percent` in the project's project.yaml. It takes 0 to 100: a
+project with a higher value is not opened until you correct it, and the others work as before.
 
 A project whose project.yaml has a `focused` check and no `full` one no longer delivers. Set
 `full` there, which may be the same command, before you resume it.

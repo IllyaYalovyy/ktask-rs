@@ -2,7 +2,7 @@
 use crate::{
     db::Db,
     engine,
-    files::{Home, Project},
+    files::{Home, Project, Settings},
     git::Repo,
     process::capture,
 };
@@ -120,7 +120,11 @@ fn unpack(file: &str, dir: &Path, root: &Path) -> Result<()> {
             false => line.to_owned(),
         })
         .collect();
-    fs::write(&settings, text.join("\n") + "\n")?;
+    let text = text.join("\n") + "\n";
+    // Refused here, before the project has its name.
+    serde_yaml_ng::from_str::<Settings>(&text)
+        .context("The archive's project.yaml is not valid")?;
+    fs::write(&settings, text)?;
     // The providers keep their sessions on the other computer.
     let db = rusqlite::Connection::open(dir.join("project.db"))?;
     db.execute("UPDATE steps SET session=NULL", [])?;

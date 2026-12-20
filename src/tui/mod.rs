@@ -106,7 +106,7 @@ pub enum Purpose {
     MarkDone(i64),
     Search,
     AddProject,
-    RemoveProject(String),
+    RemoveProject,
     ExportProject,
     ImportProject,
     /// The archive; the typed text is the repository's folder.
@@ -121,6 +121,11 @@ pub struct Dialog {
     /// The cursor's place in `text`, in bytes.
     pub at: usize,
     pub purpose: Purpose,
+    /// The project that it was opened for, if it is about one.
+    pub project: Option<String>,
+    /// How far down a long refusal is read, and how many of its rows are in sight.
+    pub scroll: usize,
+    pub page: usize,
 }
 
 impl Dialog {
@@ -183,6 +188,8 @@ pub struct App {
     pub dialog: Option<Dialog>,
     pub help: bool,
     pub notice: String,
+    /// Why each project that is missing from the list cannot be opened.
+    pub unusable: Vec<String>,
     /// A task document that could not be read; the next edit continues with it.
     draft: Option<(Option<i64>, String)>,
     /// Where the last frame put things that can be clicked or scrolled.
@@ -225,6 +232,7 @@ impl App {
             dialog: None,
             help: false,
             notice: String::new(),
+            unusable: Vec::new(),
             draft: None,
             hits: Vec::new(),
             detail_area: Rect::default(),
@@ -349,6 +357,13 @@ impl App {
     }
 
     fn wheel(&mut self, down: bool, details: bool) {
+        // A dialog lies over the lists: the wheel reads what it says.
+        if let Some(dialog) = &mut self.dialog {
+            dialog.scroll = dialog
+                .scroll
+                .saturating_add_signed(if down { 1 } else { -1 });
+            return;
+        }
         let step = |value: &mut usize, by: usize| {
             *value = if down {
                 *value + by
@@ -391,6 +406,8 @@ impl App {
                     dialog.insert("\n")
                 }
                 KeyCode::Enter => return Some(Action::Confirm),
+                KeyCode::PageUp => dialog.scroll = dialog.scroll.saturating_sub(dialog.page),
+                KeyCode::PageDown => dialog.scroll += dialog.page,
                 _ if dialog.confirms() => {}
                 KeyCode::Backspace => {
                     let end = dialog.at;
@@ -664,11 +681,18 @@ impl App {
     }
 
     fn ask(&mut self, title: &str, text: &str, purpose: Purpose) {
+        let project = match purpose {
+            Purpose::AddProject | Purpose::ImportProject | Purpose::ImportInto(_) => None,
+            _ => self.card().map(|card| card.project.name.clone()),
+        };
         self.dialog = Some(Dialog {
             title: title.into(),
             at: text.len(),
             text: text.into(),
             purpose,
+            project,
+            scroll: 0,
+            page: 0,
         });
     }
 
@@ -937,11 +961,11 @@ impl App {
             Action::Compare => self.compare = (self.compare + 1) % crate::stats::GROUPS.len(),
             Action::AddProject => self.ask("Folder of the Git repository", "", Purpose::AddProject),
             Action::RemoveProject => {
-                let name = self.card().context("no project")?.project.name.clone();
+                let name = &self.card().context("no project")?.project.name;
                 let title = format!(
                     "This deletes ktask-mk4's tasks and history of {name}, not your repository. Type the name to confirm"
                 );
-                self.ask(&title, "", Purpose::RemoveProject(name));
+                self.ask(&title, "", Purpose::RemoveProject);
             }
             Action::ExportProject => {
                 let name = self.card().context("no project")?.project.name.clone();
@@ -960,15 +984,31 @@ impl App {
     }
 
     fn confirm(&mut self) -> Result<()> {
-        let Some(dialog) = self.dialog.take() else {
+        let Some(mut dialog) = self.dialog.take() else {
             return Ok(());
         };
+        // One that fails this is over: it must not wait for an Enter on another project.
+        self.still_about(&dialog)?;
         let done = self.submit(&dialog);
         if done.is_err() {
             // What was typed stays there to be corrected.
+            dialog.scroll = 0;
             self.dialog = Some(dialog);
         }
         done
+    }
+
+    /// Fails unless the project that the dialog was opened for can still be opened and is the
+    /// one that the screen acts on: a reload may have put another in its place.
+    fn still_about(&self, dialog: &Dialog) -> Result<()> {
+        let Some(name) = &dialog.project else {
+            return Ok(());
+        };
+        self.home.project(name).context("Nothing was done")?;
+        if self.card().is_none_or(|card| card.project.name != *name) {
+            bail!("Nothing was done, because the screen no longer shows {name}.");
+        }
+        Ok(())
     }
 
     fn submit(&mut self, dialog: &Dialog) -> Result<()> {
@@ -1010,7 +1050,8 @@ impl App {
                 self.notice = format!("{} is imported.", project.name);
                 return Ok(());
             }
-            Purpose::RemoveProject(name) => {
+            Purpose::RemoveProject => {
+                let name = dialog.project.as_deref().context("no project")?;
                 if typed != name {
                     bail!("Type {name} to confirm.");
                 }
@@ -1094,7 +1135,7 @@ impl App {
             Purpose::MarkDone(id) => cli::mark_done(db, *id, typed)?,
             Purpose::Search
             | Purpose::AddProject
-            | Purpose::RemoveProject(_)
+            | Purpose::RemoveProject
             | Purpose::ExportProject
             | Purpose::ImportProject
             | Purpose::ImportInto(_) => {}
