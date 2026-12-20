@@ -208,6 +208,33 @@ fn only_findings_with_a_real_impact_reach_the_developer() {
     );
     assert!(!report.contains("(dismissed)"), "{report}");
     assert!(world.published("fixed").is_some());
+    // The review, the repair review and the Lead block by the same three rules.
+    for turn in ["review.1", "review.2", "decision.1"] {
+        assert_blocker_rule(&world.prompt(turn), turn);
+    }
+}
+
+/// Asserts that a prompt blocks only when ordinary use fails, an explicit requirement is unmet
+/// or the change breaks what worked, and shows a finding that does not block.
+fn assert_blocker_rule(prompt: &str, turn: &str) {
+    for part in [
+        "Ordinary use fails.",
+        "An explicit requirement is unmet.",
+        "This change breaks what worked.",
+        // How often a path runs decides only whether ordinary use fails.
+        "blocks however seldom its path runs",
+        "is not ordinary use, so it does not block for this reason",
+        "Nothing else blocks",
+        "A design preference.",
+        "A fault that was there before this change",
+        "Does not block: ",
+    ] {
+        assert!(prompt.contains(part), "{turn} lacks {part}: {prompt}");
+    }
+    assert!(
+        !prompt.contains("the ordinary use that reaches it"),
+        "{turn}: {prompt}"
+    );
 }
 
 #[test]
@@ -568,6 +595,7 @@ fn three_repairs_are_the_limit_and_failing_checks_do_not_count() {
     assert!(world.prompt("work.4").contains("repair 2 of 3"));
     assert!(world.prompt("work.5").contains("repair 3 of 3"));
     assert_eq!(world.prompt("work.6"), "", "a fourth repair");
+    assert_blocker_rule(&world.prompt("final.1"), "final.1");
     assert!(world.ok(&["show", "1"]).contains("done"));
     assert!(world.published("fixed").is_some());
 }

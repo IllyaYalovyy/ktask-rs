@@ -11,6 +11,6 @@ Look at the code this change adds or rewrites, not at what was there before.
 5. Is the code idiomatic for the language and like the code around it?
 6. What can be simplified without changing behaviour?
 
-Such a finding blocks only when it has a concrete cost: a reader will misunderstand it, the same fix will be needed in two places, or the next change here gets harder. Everything else is a follow-up or nothing.
+Most answers to these questions are follow-ups. One blocks only under the rule above, for example when copied code is already wrong in one of its copies. A cost to a later reader or a later change is a follow-up.
 
 {{include part-review-answer}}

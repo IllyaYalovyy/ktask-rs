@@ -35,10 +35,10 @@ Do not raise these again without new evidence.
 ## Judge the repair
 1. Is each problem above gone, at its cause? Report one that is still there under its old title. If the developer rejected it, judge the reason on its merits: if it holds, the matter is settled.
 2. Did this change break something that worked before it?
-3. Is the repair itself a hack, or over-engineered?
+3. Does the repair itself fail the standard for every change? Quote the words it fails.
 
 Do not search the rest of the work again. If you happen to see something else that matters, put it in follow_ups: it does not hold up this task.
 
 Return two lists. Either can be empty.
-- blockers: title, location, in_scope, trigger (the ordinary use that reaches it), impact (who meets it, how often, and what it costs them), evidence, required (what must be true afterwards, not how to get there).
+- blockers: title, location, in_scope, trigger (what a user does to reach it), impact (who meets it, how often, and what it costs them), evidence, required (what must be true afterwards, not how to get there).
 - follow_ups: title, location, impact. Only what is clearly worth doing later.

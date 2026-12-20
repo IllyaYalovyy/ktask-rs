@@ -1,16 +1,19 @@
 ## What may block
-A finding blocks only when its impact is real. Ask who meets it, how often, and what it costs them. Then one of these must be true:
-- a requirement of the task or of every delivered change is not met;
-- behaviour that worked before this change is broken;
-- in ordinary use, a user can lose data or a security boundary fails;
-- it is a hack: the cause is still there, so the problem will come back or someone will have to undo this;
-- it is over-engineered: you can name a part that neither the goal nor the cause needs today, and what it costs to keep.
+A finding blocks only when one of these three is true. Say which one.
+- **Ordinary use fails.** The normal path through what this task delivers does not work: it stops with an error, gives a wrong result, loses data or lets a security boundary fail. Ordinary use means what a normal user of this project does on a setup it supports; the project memory says what that is. A state that has to be built by hand, an exotic setup or an accident of timing is not ordinary use, so it does not block for this reason, whatever the damage would be.
+- **An explicit requirement is unmet.** Something the goal, the owner's messages or the requirements of every delivered change (the standard for every change, the version, the checks) state is missing or weakened. Quote the words it fails.
+- **This change breaks what worked.** Behaviour that worked on the base commit no longer works after this change.
 
-Ordinary use means what a normal user of this project does on a setup it supports. The project memory says what that is. A state that has to be built by hand, an exotic setup, or an accident of timing is not ordinary use. It does not block, whatever the damage would be.
+An unmet requirement or behaviour this change breaks blocks however seldom its path runs: when the goal asks for recovery from a rare failure, that recovery is required.
 
-A problem that was there before this change, and that the task does not ask to solve, does not block either. If it matters, it is a suggestion for later.
+Nothing else blocks:
+- A design preference. A different name, structure, library or style, when the change works and meets what was asked. "I would have done it differently" is not a blocker.
+- A fault that was there before this change, and that the task does not ask to solve. If it matters, it is a follow-up.
 
-- Blocks: turning off the split view closes a tab that the user already had open.
-- Does not block: a user switches panes and closes one in the few seconds a network drive needs to connect, the connection fails, and a message appears for the closed pane.
+For example:
+- Blocks, ordinary use fails: the new export command stops with "file not found" on a freshly created project.
+- Blocks, explicit requirement: the goal asks for the setting in every project, and it changes only the current one.
+- Blocks, this change breaks what worked: turning off the split view now closes a tab that the user already had open.
+- Does not block: the export works as asked, and its code could be split into two functions with clearer names.
 
 If nothing blocks, say so. An empty list is a good review.
