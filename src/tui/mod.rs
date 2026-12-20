@@ -969,7 +969,9 @@ impl App {
             }
             Action::ExportProject => {
                 let name = self.card().context("no project")?.project.name.clone();
-                let title = format!("Write {name}, with its logs and unfinished work, to the file");
+                let title = format!(
+                    "Write everything about {name}, with its logs and unfinished work, to the file"
+                );
                 self.ask(&title, &format!("~/{name}.tar.gz"), Purpose::ExportProject);
             }
             Action::ImportProject => {
@@ -1045,9 +1047,9 @@ impl App {
             }
             Purpose::ImportInto(file) => {
                 let root = typed_path(typed)?;
-                let project = transfer::import(&self.home, file, &root, &cli::folder_name(&root))?;
+                let said = transfer::import(&self.home, file, &root, &cli::folder_name(&root))?;
                 self.load_projects()?;
-                self.notice = format!("{} is imported.", project.name);
+                self.notice = said;
                 return Ok(());
             }
             Purpose::RemoveProject => {

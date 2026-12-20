@@ -45,8 +45,9 @@ enum Cmd {
         #[arg(long)]
         full: Option<String>,
     },
-    /// Write the project to one file: tasks, history, discussions, memory, settings, logs and
-    /// unfinished work. `-` writes to stdout, such as: ktask-mk4 export - | gpg -c > project.gpg
+    /// Write everything about the project to one file: queue, Incoming, history, metrics, logs,
+    /// discussions, memory, all its settings and unfinished work. `-` writes to stdout, such as:
+    /// ktask-mk4 export - | gpg -c > project.gpg
     Export {
         file: String,
         /// Leave out logs and demonstrations.
@@ -220,8 +221,7 @@ pub fn main() -> Result<()> {
         }
         Some(Cmd::Import { file, path, name }) => {
             let name = name.clone().unwrap_or_else(|| folder_name(path));
-            let project = transfer::import(&home, file, path, &name)?;
-            println!("Added {}.", project.name);
+            println!("{}", transfer::import(&home, file, path, &name)?);
             return Ok(());
         }
         _ => {}
@@ -336,7 +336,7 @@ pub fn main() -> Result<()> {
         }
         Cmd::Files { command } => match command {
             None => {
-                for file in project.editables() {
+                for file in project.editables()? {
                     let state = match file.origin {
                         _ if file.fixed => "fixed",
                         Origin::Default => "default",

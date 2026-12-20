@@ -23,19 +23,26 @@ pub enum Delivered {
 impl Repo {
     /// The project's folder. ktask-mk4 works there itself, one task at a time, on a branch per task.
     pub fn open(project: &Project) -> Result<Self> {
+        let repo = Self::offline(project)?;
+        if repo.deliver == Delivery::Push && repo.git(&["remote", "get-url", "origin"]).is_err() {
+            bail!(
+                "{} has no remote named origin, so nothing can be pushed. Use deliver: local.",
+                repo.work.display()
+            );
+        }
+        repo.fetch()?;
+        Ok(repo)
+    }
+
+    /// The same for what is in the folder already: it asks nothing of origin.
+    pub fn offline(project: &Project) -> Result<Self> {
         let repo = Self {
             work: project.work(),
             base: project.settings.base.clone(),
             deliver: project.settings.deliver,
         };
-        let folder = repo.work.display();
         repo.git(&["rev-parse", "--git-dir"])
-            .with_context(|| format!("{folder} is not a Git repository"))?;
-        if repo.deliver == Delivery::Push && repo.git(&["remote", "get-url", "origin"]).is_err() {
-            bail!(
-                "{folder} has no remote named origin, so nothing can be pushed. Use deliver: local."
-            );
-        }
+            .with_context(|| format!("{} is not a Git repository", repo.work.display()))?;
         // Unfinished work that came with an imported project.
         let bundle = project.dir.join(crate::transfer::BUNDLE);
         if bundle.exists() {
@@ -48,7 +55,6 @@ impl Repo {
             ])?;
             std::fs::remove_file(&bundle)?;
         }
-        repo.fetch()?;
         Ok(repo)
     }
 
@@ -225,6 +231,16 @@ impl Repo {
         self.git(&["add", "--all"])?;
         if !self.changes()?.is_empty() || self.merging() {
             self.git(&["commit", "--quiet", "--no-verify", "-m", "Work in progress"])?;
+        }
+        Ok(())
+    }
+
+    /// Records what nobody has recorded yet, if the folder is on the task's branch. Otherwise the
+    /// branch is the work, as it is for the next Run: after an import the folder is still on the
+    /// base branch.
+    pub fn save_if_there(&self, task: i64) -> Result<()> {
+        if self.on_branch() == Some(Self::branch(task)) {
+            self.save(task)?;
         }
         Ok(())
     }

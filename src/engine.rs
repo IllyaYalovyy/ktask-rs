@@ -127,6 +127,32 @@ pub fn replying(project: &Project) -> bool {
     held(project, "reply.lock")
 }
 
+/// Held by a reply of the Lead while it can change something, but not while it only waits for a
+/// provider's limit, and by an export.
+pub const REPLY_WORKS: &str = "reply-work.lock";
+
+/// Keeps everything that can change the project waiting or out while the result is held, for an
+/// export. Refuses while something works.
+pub fn hold_still(project: &Project) -> Result<[File; 3]> {
+    if running(project) {
+        bail!("Pause {} first.", project.name);
+    }
+    let folder = claim(project)?;
+    let replies = File::create(project.dir.join(REPLY_WORKS))?;
+    match replies.try_lock() {
+        Ok(()) => {}
+        Err(std::fs::TryLockError::WouldBlock) => bail!(
+            "The Lead is answering in Discussion. Export {} when it has finished.",
+            project.name
+        ),
+        Err(std::fs::TryLockError::Error(error)) => return Err(error.into()),
+    }
+    // Tells whoever is refused meanwhile why.
+    let exporting = File::create(project.dir.join("export.lock"))?;
+    exporting.lock()?;
+    Ok([folder, replies, exporting])
+}
+
 /// What the queue's runner is doing.
 pub enum Runner {
     Working,
@@ -234,7 +260,7 @@ impl Crew {
         if self.db.meta("control")? == "stop"
             && let Some(task) = self.db.next()?.filter(|t| t.state == "active")
         {
-            Repo::open(&self.project)?.save(task.id)?;
+            Repo::open(&self.project)?.save_if_there(task.id)?;
             self.db.transition(
                 task.id,
                 "ready",

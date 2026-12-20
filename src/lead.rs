@@ -353,6 +353,9 @@ impl Crew {
         // has answered.
         let lock = File::create(self.project.dir.join("reply.lock"))?;
         lock.lock()?;
+        if let Some(lock) = &self.reply_works {
+            lock.lock()?;
+        }
         // Only one replies at a time, so what is still open is of one that is gone.
         self.db.end_abandoned(true)?;
         loop {

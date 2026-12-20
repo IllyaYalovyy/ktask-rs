@@ -65,10 +65,15 @@ impl World {
 
     /// A copy of an exported project with `percent` as its disk limit.
     pub fn archive_with_disk_limit(&self, archive: &str, percent: u16) -> String {
+        let sed = format!("s/^disk_limit_percent: .*/disk_limit_percent: {percent}/");
+        self.changed_archive(archive, "project.yaml", &sed)
+    }
+
+    /// A copy of an exported project in which `sed` changed one file.
+    pub fn changed_archive(&self, archive: &str, file: &str, sed: &str) -> String {
         let script = format!(
-            "mkdir repacked && tar -xzf \"$1\" -C repacked && \
-             sed -i 's/^disk_limit_percent: .*/disk_limit_percent: {percent}/' repacked/project.yaml && \
-             tar -czf repacked.tar.gz -C repacked ."
+            "rm -rf repacked && mkdir repacked && tar -xzf \"$1\" -C repacked && \
+             sed -i '{sed}' repacked/{file} && tar -czf repacked.tar.gz -C repacked ."
         );
         let done = self
             .command("sh", ".")
@@ -245,6 +250,19 @@ impl World {
             .args(args)
             .output()
             .unwrap()
+    }
+
+    /// The same as `ok` on another computer, which shares no ktask-mk4 files with this one.
+    pub fn there(&self, args: &[&str]) -> String {
+        let output = self
+            .command(env!("CARGO_BIN_EXE_ktask-mk4"), "moved")
+            .env("KTASK_MK4_HOME", self.path("mk4-there"))
+            .args(args)
+            .output()
+            .unwrap();
+        let error = String::from_utf8_lossy(&output.stderr);
+        assert!(output.status.success(), "ktask-mk4 {args:?} there: {error}");
+        String::from_utf8_lossy(&output.stdout).into_owned()
     }
 
     /// Runs ktask-mk4, expects success and returns what it printed.

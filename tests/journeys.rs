@@ -1712,10 +1712,392 @@ fn an_exported_project_goes_on_in_another_place() {
             .ok(&["-p", "moved", "status"])
             .contains("Paused at #1.")
     );
-    world.ok(&["-p", "moved", "run"]);
+    // A backup before the first Run there has the unfinished work too, also without origin.
+    let work = world.git("toy", &["rev-parse", "ktask-mk4/task-1"]);
+    let again = world.path("again.tar.gz");
+    let again = again.to_str().unwrap();
+    std::fs::rename(world.path("origin.git"), world.path("unreachable")).unwrap();
+    world.ok(&["-p", "moved", "export", again]);
+    std::fs::rename(world.path("unreachable"), world.path("origin.git")).unwrap();
+    assert_eq!(world.git("moved", &["rev-parse", "ktask-mk4/task-1"]), work);
+    world.git(".", &["clone", "--quiet", "origin.git", "again"]);
+    world.ok(&["import", again, world.path("again").to_str().unwrap()]);
+    world.ok(&["-p", "again", "run"]);
     assert_eq!(world.published("half").as_deref(), Some("half\n"));
     assert!(world.prompt("work.2").starts_with("session=None\n"));
-    assert!(world.ok(&["-p", "moved", "show", "1"]).contains("done"));
+    assert!(world.ok(&["-p", "again", "show", "1"]).contains("done"));
+}
+
+#[test]
+fn everything_about_a_project_reaches_another_computer() {
+    let world = World::new();
+    let write = |file: &str, text: &str| {
+        let file = world.path(file);
+        std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+        std::fs::write(file, text).unwrap();
+    };
+    // Settings for all projects, for this one, and one that this one has hidden.
+    let solo = world.ok(&["files", "show", "workflows/solo.yaml"]);
+    write("mk4/workflows/team/mine.yaml", &solo);
+    write(
+        "mk4/tasks/team/paint.md",
+        "# Title\nPaint it\n\n# Goal\nMake it green\n",
+    );
+    let prompt = world.ok(&["files", "show", "prompts/developer-implement.md"]);
+    write(
+        "mk4/prompts/developer-implement.md",
+        &format!("{prompt}\nFor everyone here.\n"),
+    );
+    write(
+        "mk4/tasks/simplify.md",
+        "# Title\nHidden\n\n# Goal\nNothing\n",
+    );
+    let own = world.ok(&["files", "show", "tasks/tests.md"]);
+    write("mk4/projects/toy/tasks/simplify.md", &own);
+    let config = world.ok(&["files", "show", "config.yaml"]);
+    write(
+        "mk4/projects/toy/config.yaml",
+        &config.replace("keep_logs_days: 30", "keep_logs_days: 0"),
+    );
+
+    world.fake(
+        "work.1.sh",
+        "touch ok; echo seen > \"$(dirname \"$KTASK_MK4_MAILBOX\")/../artifacts/task-1/demo/seen.txt\"
+         ktask-mk4 ask 'Which way?'",
+    );
+    std::os::unix::fs::symlink(env!("CARGO_BIN_EXE_ktask-mk4"), world.path("bin/ktask-mk4"))
+        .unwrap();
+    world.fake(
+        "report.1.json",
+        r#"{"memory_add":[{"section":"Decisions","text":"Keep it short."}]}"#,
+    );
+    world.ok(&["add", "Alpha", "--workflow", "team/mine"]);
+    world.ok(&["run", "--detach"]);
+    world.until(&["show", "1"], "#1    done");
+    finish(&world);
+    world.ok(&["verdict", "1", "accepted"]);
+    world.ok(&["add", "Beta", "--workflow", "team/mine"]);
+    world.ok(&["add", "Gamma", "--incoming"]);
+    world.ok(&["say", "--task", "2", "Make it blue."]);
+    world.until(&["discussion", "2"], "Understood.");
+    write("mk4/projects/toy/runner.log", "A runner's last words\n");
+
+    let file = world.path("toy.tar.gz");
+    let file = file.to_str().unwrap();
+    replied(&world);
+    world.ok(&["export", file]);
+
+    // The other computer has edits of its own for its projects.
+    world.git(".", &["clone", "--quiet", "origin.git", "moved"]);
+    let review = world.ok(&["files", "show", "prompts/review-task.md"]);
+    write(
+        "mk4-there/prompts/review-task.md",
+        &format!("{review}\nOnly there.\n"),
+    );
+    write("mk4-there/workflows/theirs.yaml", &solo);
+    let other = world.path("other");
+    world.there(&["init", other.to_str().unwrap()]);
+    let before = world.there(&["-p", "other", "files"]);
+    let moved = world.path("moved");
+    let said = world.there(&["import", file, moved.to_str().unwrap(), "--name", "toy"]);
+    assert_eq!(
+        said,
+        "toy is imported. Settings files that it keeps, because those for all projects here \
+         are different: 4.\n"
+    );
+    assert_eq!(world.there(&["-p", "other", "files"]), before);
+
+    for look in [
+        &["status"][..],
+        &["show", "1"],
+        &["show", "2"],
+        &["show", "3"],
+        &["stats"],
+        &["stats", "week"],
+        &["discussion", "1"],
+        &["discussion", "2"],
+        &["files", "show", "memory.md"],
+        &["files", "show", "config.yaml"],
+        &["files", "show", "prompts/developer-implement.md"],
+        &["files", "show", "prompts/review-task.md"],
+        &["files", "show", "tasks/simplify.md"],
+        &["files", "show", "workflows/team/mine.yaml"],
+        &["files", "show", "tasks/team/paint.md"],
+    ] {
+        assert_eq!(world.there(look), world.ok(look), "{look:?}");
+    }
+    let same = world
+        .command("diff", ".")
+        .args(["-r", "mk4/projects/toy", "mk4-there/projects/toy"])
+        .args(
+            ["project.*", "*.lock", "tmp", "prompts", "workflows", "team"]
+                .map(|name| format!("--exclude={name}")),
+        )
+        .output()
+        .unwrap();
+    let differ = String::from_utf8_lossy(&same.stdout).into_owned();
+    assert!(same.status.success(), "{differ}");
+    for kept in ["artifacts/task-1/demo/seen.txt", "runner.log", "mailbox"] {
+        let kept = world.path("mk4-there/projects/toy").join(kept);
+        assert!(kept.exists(), "{}", kept.display());
+    }
+
+    // The rest of the queue is done there, the way it would have been here.
+    world.fake("work.2.sh", "echo blue > colour");
+    world.there(&["run"]);
+    assert_eq!(world.published("colour").as_deref(), Some("blue\n"));
+    assert!(world.prompt("work.2").contains("For everyone here."));
+    world.there(&["add", "--prepared", "team/paint"]);
+    assert!(world.there(&["show", "4"]).contains("Make it green"));
+
+    // A default of another version is part of what a project was set up with, too.
+    let older = world.changed_archive(
+        file,
+        "inherited/workflows/solo.yaml",
+        "s/limit: 5/limit: 4/",
+    );
+    world.there(&["import", &older, moved.to_str().unwrap(), "--name", "older"]);
+    let kept = world.there(&["-p", "older", "files", "show", "workflows/solo.yaml"]);
+    assert!(kept.contains("limit: 4") && solo.contains("limit: 5"));
+
+    // What cannot be read is not left out in silence.
+    let prompts = world.path("mk4/prompts");
+    let mode = |mode| {
+        let mode = std::os::unix::fs::PermissionsExt::from_mode(mode);
+        std::fs::set_permissions(&prompts, mode).unwrap();
+    };
+    mode(0o000);
+    let partial = world.path("partial.tar.gz");
+    let refused = world.refused(&["export", partial.to_str().unwrap()]);
+    mode(0o755);
+    assert!(
+        refused.contains(&format!("{} cannot be read", prompts.display())) && !partial.exists(),
+        "{refused}"
+    );
+
+    let bare = world.path("bare.tar.gz");
+    world.ok(&["export", "--no-logs", bare.to_str().unwrap()]);
+    let listed = world
+        .command("tar", ".")
+        .args(["-tzf", bare.to_str().unwrap()])
+        .output()
+        .unwrap();
+    let listed = String::from_utf8_lossy(&listed.stdout).into_owned();
+    assert!(
+        listed.contains("project.db")
+            && !listed.contains("artifacts")
+            && !listed.contains("runner.log"),
+        "{listed}"
+    );
+}
+
+#[test]
+fn settings_that_a_file_omits_stay_what_they_were_where_the_project_came_from() {
+    let world = World::new();
+    // As the owner wrote them before there was an operator or a limit for logs and disks.
+    let without = |text: &str, omitted: &[&str]| -> String {
+        let kept = text.lines().filter(|line| {
+            !omitted
+                .iter()
+                .any(|name| line.trim_start().starts_with(name))
+        });
+        kept.map(|line| format!("{line}\n")).collect()
+    };
+    let full = world
+        .ok(&["files", "show", "config.yaml"])
+        .replace("tidy_above_mb: 100", "tidy_above_mb: 0");
+    let old = without(&full, &["operator:", "keep_logs_days:"]);
+    std::fs::write(world.path("mk4/config.yaml"), &old).unwrap();
+    let settings = world.path("mk4/projects/toy/project.yaml");
+    let project = std::fs::read_to_string(&settings).unwrap();
+    std::fs::write(&settings, without(&project, &["disk_limit_percent:"])).unwrap();
+    world.ok(&["add", "Alpha"]);
+    let file = world.path("toy.tar.gz");
+    let file = file.to_str().unwrap();
+    world.ok(&["export", file]);
+
+    // Whoever reads the archive finds the owner's text, and the values it left out.
+    let read = |name: &str| std::fs::read_to_string(world.path("repacked").join(name)).unwrap();
+    let older = world.changed_archive(
+        file,
+        "effective/config.yaml",
+        "s/claude-haiku-5-5/claude-haiku-4-5/; s/^keep_logs_days: 30/keep_logs_days: 12/",
+    );
+    assert_eq!(read("inherited/config.yaml"), old);
+    let values = read("effective/config.yaml");
+    assert!(
+        values.contains("  operator:\n    provider: claude\n    model: claude-haiku-4-5\n")
+            && values.contains("\nkeep_logs_days: 12\n"),
+        "{values}"
+    );
+    assert!(read("effective/project.yaml").contains("\ndisk_limit_percent: 75\n"));
+
+    // The same settings, written out in full here, need no file of the project's own.
+    std::fs::create_dir(world.path("mk4-there")).unwrap();
+    std::fs::write(world.path("mk4-there/config.yaml"), &full).unwrap();
+    world.git(".", &["clone", "--quiet", "origin.git", "moved"]);
+    let moved = world.path("moved");
+    let moved = moved.to_str().unwrap();
+    assert_eq!(
+        world.there(&["import", file, moved, "--name", "same"]),
+        "same is imported.\n"
+    );
+
+    // A version with other defaults wrote this one. The owner's text stays; what it leaves to
+    // the program is what it was there, here also for the disk.
+    world.changed_archive(
+        &older,
+        "effective/project.yaml",
+        "s/percent: 75/percent: 100/",
+    );
+    let said = world.there(&["import", &older, moved, "--name", "toy"]);
+    assert!(said.ends_with("are different: 1.\n"), "{said}");
+    let config = world.there(&["-p", "toy", "files", "show", "config.yaml"]);
+    let operator = r#"  operator: {"provider":"claude","model":"claude-haiku-4-5","effort":null}"#;
+    assert_eq!(
+        config,
+        old.replace("models:\n", &format!("models:\n{operator}\n")) + "keep_logs_days: 12\n"
+    );
+    let project = world.there(&["-p", "toy", "files", "show", "project.yaml"]);
+    assert!(
+        project.contains(&format!("root: \"{moved}\""))
+            && project.ends_with("\ndisk_limit_percent: 100\n"),
+        "{project}"
+    );
+    world.fake("work.1.sh", "touch ok");
+    world.there(&["-p", "toy", "run"]);
+    let db = rusqlite::Connection::open(world.path("mk4-there/projects/toy/project.db")).unwrap();
+    let model: String = db
+        .query_row(
+            "SELECT model FROM steps WHERE prompt='operator-tidy'",
+            [],
+            |row| row.get(0),
+        )
+        .unwrap();
+    assert_eq!(model, "claude-haiku-4-5");
+}
+
+#[test]
+fn a_restored_setting_changes_no_other_one() {
+    let check = r#"test -f ok && test "$FEATURE_FLAG" = TRUE"#;
+    let world = World::with_checks(check, check);
+    let config = world
+        .ok(&["files", "show", "config.yaml"])
+        .replace("environment:\n", "environment:\n  FEATURE_FLAG: TRUE\n")
+        .replace("\nkeep_logs_days: 30\n", "\n")
+        .replace(
+            "  operator: {provider: claude, model: claude-haiku-5-5}\n",
+            "",
+        );
+    assert!(!config.contains("operator:"), "{config}");
+    assert!(config.contains("  FEATURE_FLAG: TRUE\n") && !config.contains("\nkeep_logs_days"));
+    let ended = format!("{config}...\n");
+    // Models on one line, where no line can be added for the one that is left out.
+    let (before, rest) = config.split_once("models:\n").unwrap();
+    let (_, after) = rest.split_once("\ndefault_workflow:").unwrap();
+    let model = "{provider: claude, model: claude-opus-5-5}";
+    let roles = ["lead", "reviewer", "S", "M", "L", "XL"].map(|role| format!("{role}: {model}"));
+    let roles = roles.join(", ");
+    let dense = format!("{before}models: {{{roles}}}\n\ndefault_workflow:{after}");
+    world.ok(&["add", "Alpha"]);
+
+    for (name, text) in [("ended", &ended), ("dense", &dense)] {
+        std::fs::write(world.path("mk4/config.yaml"), text).unwrap();
+        let file = world.path(&format!("{name}.tar.gz"));
+        let file = file.to_str().unwrap();
+        world.ok(&["export", file]);
+        // As a version with other defaults would have written it.
+        let older = world.changed_archive(
+            file,
+            "effective/config.yaml",
+            "s/^keep_logs_days: 30/keep_logs_days: 12/; s/claude-haiku-5-5/claude-haiku-4-5/",
+        );
+        world.git(".", &["clone", "--quiet", "origin.git", name]);
+        let folder = world.path(name);
+        world.ok(&["import", &older, folder.to_str().unwrap()]);
+        let restored = world.ok(&["-p", name, "files", "show", "config.yaml"]);
+        assert!(restored.contains("\nkeep_logs_days: 12\n"), "{restored}");
+        assert!(restored.contains("claude-haiku-4-5"), "{restored}");
+        if name == "ended" {
+            // Nothing but the two lines is new.
+            let kept = restored
+                .lines()
+                .filter(|line| *line != "keep_logs_days: 12" && !line.contains("claude-haiku-4-5"));
+            assert!(kept.eq(ended.lines()), "{restored}");
+        }
+    }
+    // Both run the project's check, which wants the exact word.
+    for (turn, name) in ["ended", "dense"].into_iter().enumerate() {
+        world.fake(
+            &format!("work.{}.sh", turn + 1),
+            &format!("touch ok; echo {name} > {name}"),
+        );
+        world.ok(&["-p", name, "run"]);
+        let shown = world.ok(&["-p", name, "show", "1"]);
+        assert!(shown.contains("#1    done"), "{shown}");
+    }
+}
+
+#[test]
+fn an_export_and_an_answer_of_the_lead_wait_for_each_other() {
+    let world = World::new();
+    world.fake(
+        "reply.1.sh",
+        "while [ ! -e \"$FAKE/go\" ]; do sleep 0.05; done",
+    );
+    world.ok(&["say", "First?"]);
+    world.began("reply.1");
+    let file = world.path("toy.tar.gz");
+    let refused = world.refused(&["export", file.to_str().unwrap()]);
+    assert!(
+        refused.contains("The Lead is answering in Discussion. Export toy when it has finished."),
+        "{refused}"
+    );
+    assert!(!file.exists());
+    world.fake("go", "");
+    world.until(&["discussion"], "Understood.");
+    replied(&world);
+
+    let (mut export, mut archive) = world.busy_export();
+    world.ok(&["say", "Second?"]);
+    assert_eq!(world.prompt("reply.2"), "");
+    std::io::copy(&mut archive, &mut std::io::sink()).unwrap();
+    assert!(export.wait().unwrap().success());
+    world.began("reply.2");
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
+    while world.ok(&["discussion"]).matches("Understood.").count() < 2 {
+        assert!(std::time::Instant::now() < deadline);
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+}
+
+#[test]
+fn an_export_need_not_wait_for_the_limit_that_an_answer_waits_for() {
+    let world = World::new();
+    world.limit("reply.1");
+    world.ok(&["say", "Are you there?"]);
+    world.began("reply.1");
+    // The reply lets go of it once it only waits for its provider.
+    std::fs::File::create(world.path("mk4/projects/toy/reply-work.lock"))
+        .unwrap()
+        .lock()
+        .unwrap();
+    let file = world.path("toy.tar.gz");
+    world.ok(&["export", file.to_str().unwrap()]);
+    world.git(".", &["clone", "--quiet", "origin.git", "moved"]);
+    let moved = world.path("moved");
+    world.ok(&["import", file.to_str().unwrap(), moved.to_str().unwrap()]);
+    // Nobody has answered yet; here it goes on, there it goes with the next message.
+    world.ok(&["check-limit"]);
+    world.until(&["discussion"], "Understood.");
+    let talk = world.ok(&["-p", "moved", "discussion"]);
+    assert!(
+        talk.contains("Are you there?") && !talk.contains("Understood."),
+        "{talk}"
+    );
+    world.ok(&["-p", "moved", "say", "Hello?"]);
+    world.until(&["-p", "moved", "discussion"], "Understood.");
+    assert!(world.prompt("reply.3").contains("Are you there?"));
 }
 
 #[test]
@@ -1989,6 +2371,14 @@ fn what_version_0_8_0_recorded_reads_as_a_crash_or_a_pause_after_the_upgrade() {
 /// Waits for the background runner to release its lock.
 fn finish(world: &World) {
     std::fs::File::create(world.path("mk4/projects/toy/runner.lock"))
+        .unwrap()
+        .lock()
+        .unwrap();
+}
+
+/// Waits until the process that replied has ended, a moment after its answer can be read.
+fn replied(world: &World) {
+    std::fs::File::create(world.path("mk4/projects/toy/reply.lock"))
         .unwrap()
         .lock()
         .unwrap();

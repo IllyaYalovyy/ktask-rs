@@ -289,7 +289,7 @@ impl App {
                 }
             }
             Screen::Prompts => {
-                data.files = card.project.editables();
+                data.files = card.project.editables()?;
                 data.files.retain(|f| found(&f.name));
                 let last = data.files.len().saturating_sub(1);
                 if let Some(file) = data.files.get(self.list().selected.min(last)) {

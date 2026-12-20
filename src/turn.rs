@@ -75,6 +75,8 @@ pub struct Crew {
     pub obeys: bool,
     /// The turns it has open, the outer one first: a developer's, and in it the Lead's answer.
     open: RefCell<Vec<i64>>,
+    /// For a reply: locked while it can change something, see `engine::REPLY_WORKS`.
+    pub reply_works: Option<File>,
 }
 
 /// A step's folder with everything it sent, received and showed.
@@ -120,8 +122,10 @@ fn append(path: &Path, text: &str) -> Result<()> {
 
 impl Crew {
     pub fn open(project: Project, obeys: bool) -> Result<Self> {
+        let lock = project.dir.join(crate::engine::REPLY_WORKS);
         Ok(Self {
             obeys,
+            reply_works: (!obeys).then(|| File::create(lock)).transpose()?,
             open: RefCell::default(),
             config: project.config()?,
             db: Db::open(&project)?,
@@ -521,22 +525,34 @@ impl Crew {
         // What this turn was asked for waits with it.
         let open = self.open.borrow().clone();
         self.db.hold_steps(&open, &sentence, Some(until))?;
-        let waited = loop {
+        // Nothing changes until the wait is over, so an export need not wait for it.
+        if let Some(lock) = &self.reply_works {
+            lock.unlock()?;
+        }
+        let waited = self.until_accepted(step, ask);
+        if let Some(lock) = &self.reply_works {
+            lock.lock()?;
+        }
+        let waited = waited?;
+        self.db.resume_steps(&open)?;
+        Ok(waited)
+    }
+
+    fn until_accepted(&self, step: i64, ask: &Ask) -> Result<Waited> {
+        loop {
             if self.interrupted()? {
-                break Waited::Interrupted;
+                return Ok(Waited::Interrupted);
             }
             // Settings that cannot be read just now are no reason to stop waiting.
             let chosen = self.model(ask.role, ask.kind);
             if chosen.is_ok_and(|model| model.label() != ask.model.label()) {
-                break Waited::ModelChanged;
+                return Ok(Waited::ModelChanged);
             }
             if now() >= self.db.waits_until(step)? {
-                break Waited::AskAgain;
+                return Ok(Waited::AskAgain);
             }
             std::thread::sleep(Duration::from_millis(500));
-        };
-        self.db.resume_steps(&open)?;
-        Ok(waited)
+        }
     }
 
     /// Waits for the Lead's turn. One that waits for its provider keeps the turn, so whoever

@@ -2,10 +2,12 @@
 //! Defaults are built in. A file exists on disk only once it was edited, so defaults can improve.
 use anyhow::{Context, Result, bail};
 use include_dir::{Dir, include_dir};
-use serde::{Deserialize, Deserializer, de::Error as _};
+use serde::{Deserialize, Deserializer, Serialize, de::Error as _};
+use serde_yaml_ng::Value;
 use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeMap,
+    io::ErrorKind,
     path::{Path, PathBuf},
 };
 
@@ -62,7 +64,20 @@ impl Home {
         self.load(dir)
     }
 
-    fn load(&self, dir: PathBuf) -> Result<Project> {
+    /// A text for all projects: the owner's edit, or the default if there is one.
+    pub fn text(&self, name: &str) -> Result<Option<Vec<u8>>> {
+        let file = self.0.join(name);
+        match std::fs::read(&file) {
+            Ok(text) => Ok(Some(text)),
+            Err(error) if error.kind() == ErrorKind::NotFound => {
+                Ok(default_text(name).ok().map(String::into_bytes))
+            }
+            Err(error) => Err(error).context(format!("{} cannot be read", file.display())),
+        }
+    }
+
+    /// The project in `dir`, which an import reads before it is in its place.
+    pub fn load(&self, dir: PathBuf) -> Result<Project> {
         let name = dir
             .file_name()
             .map(|n| n.to_string_lossy().into_owned())
@@ -95,7 +110,7 @@ pub fn home_dir() -> Result<PathBuf> {
         .context("HOME is not set")
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Settings {
     /// The repository's folder. ktask-mk4 works in it, one task at a time, on a branch per task.
@@ -121,8 +136,8 @@ pub struct Settings {
 }
 
 /// `every 20 tasks` counts deliveries; `every 30 days` counts days.
-#[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
-#[serde(try_from = "String")]
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(try_from = "String", into = "String")]
 pub enum Every {
     Tasks(i64),
     Days(i64),
@@ -145,6 +160,12 @@ impl TryFrom<String> for Every {
     }
 }
 
+impl From<Every> for String {
+    fn from(every: Every) -> Self {
+        every.to_string()
+    }
+}
+
 impl std::fmt::Display for Every {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         match self {
@@ -154,14 +175,14 @@ impl std::fmt::Display for Every {
     }
 }
 
-#[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 pub enum Delivery {
     Push,
     Local,
 }
 
-#[derive(Clone, Debug, Default, Deserialize)]
+#[derive(Clone, Debug, Default, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Checks {
     pub focused: Option<String>,
@@ -208,7 +229,7 @@ fn main_branch() -> String {
     "main".into()
 }
 
-#[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
+#[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(deny_unknown_fields)]
 pub struct Model {
     pub provider: String,
@@ -225,7 +246,7 @@ impl Model {
     }
 }
 
-#[derive(Clone, Debug, Deserialize)]
+#[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Config {
     pub models: BTreeMap<String, Model>,
@@ -387,31 +408,45 @@ impl Project {
             .with_context(|| format!("The workflow {name} is not usable"))
     }
 
+    /// Every text that steers the work without being a file of the project's own, by name.
+    pub fn inherited(&self) -> Result<BTreeMap<String, Vec<u8>>> {
+        let mut names = texts_in(&self.home.0)?;
+        names.extend(TEXTS.iter().flat_map(|(folder, _)| default_names(folder)));
+        names.push("config.yaml".into());
+        let mut found = BTreeMap::new();
+        for name in names {
+            let file = self.dir.join(&name);
+            let own = file
+                .try_exists()
+                .with_context(|| format!("{} cannot be read", file.display()))?;
+            if !own && let Some(text) = self.home.text(&name)? {
+                found.insert(name, text);
+            }
+        }
+        Ok(found)
+    }
+
     /// Every file the owner can look at, prompts first.
-    pub fn editables(&self) -> Vec<Editable> {
+    pub fn editables(&self) -> Result<Vec<Editable>> {
         let mut names: Vec<String> = vec!["memory.md".into()];
-        for folder in ["prompts", "workflows", "tasks", "schemas"] {
+        for (folder, kind) in TEXTS.into_iter().chain([("schemas", "json")]) {
             let mut group = default_names(folder);
             for base in [&self.home.0, &self.dir] {
-                let entries = std::fs::read_dir(base.join(folder)).into_iter().flatten();
-                for entry in entries.flatten() {
-                    group.push(format!("{folder}/{}", entry.file_name().to_string_lossy()));
-                }
+                names_in(base, folder, kind, &mut group)?;
             }
-            group.retain(|name| !name.ends_with(".new"));
             group.sort();
             group.dedup();
             names.extend(group);
         }
         names.extend(["config.yaml".into(), "project.yaml".into()]);
-        names
+        Ok(names
             .into_iter()
             .map(|name| Editable {
                 origin: self.origin(&name),
                 fixed: name.starts_with("schemas/"),
                 name,
             })
-            .collect()
+            .collect())
     }
 }
 
@@ -431,6 +466,59 @@ fn parse_config(text: &str) -> Result<Config> {
         crate::agent::Provider::parse(&model.provider)?;
     }
     Ok(config)
+}
+
+/// The files whose omitted settings get a value from the program.
+pub const SETTINGS: [&str; 2] = ["config.yaml", "project.yaml"];
+
+/// Every value that ktask-mk4 reads from one of `SETTINGS`, also for what the text omits.
+pub fn effective(name: &str, text: &str) -> Result<Value> {
+    Ok(match name {
+        "config.yaml" => serde_yaml_ng::to_value(parse_config(text)?)?,
+        _ => serde_yaml_ng::to_value(serde_yaml_ng::from_str::<Settings>(text)?)?,
+    })
+}
+
+/// The folders of texts that the owner can edit, and what their files end with.
+const TEXTS: [(&str, &str); 3] = [("prompts", "md"), ("workflows", "yaml"), ("tasks", "md")];
+
+/// Adds the names of the files in `folder` and the folders below it. Only a folder that is not
+/// there counts as empty: whatever cannot be looked at is an error.
+fn names_in(base: &Path, folder: &str, kind: &str, names: &mut Vec<String>) -> Result<()> {
+    let dir = base.join(folder);
+    let unreadable = || format!("{} cannot be read", dir.display());
+    let entries = match std::fs::read_dir(&dir) {
+        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(()),
+        entries => entries.with_context(unreadable)?,
+    };
+    for entry in entries {
+        let name = entry.with_context(unreadable)?.file_name();
+        let name = format!("{folder}/{}", name.to_string_lossy());
+        let path = base.join(&name);
+        let is_folder = match path.metadata() {
+            // A link to nothing, or removed meanwhile.
+            Err(error) if error.kind() == ErrorKind::NotFound => continue,
+            data => data.with_context(unreadable)?.is_dir(),
+        };
+        if is_folder {
+            names_in(base, &name, kind, names)?;
+        } else if path.extension().is_some_and(|end| end == kind) {
+            names.push(name);
+        }
+    }
+    Ok(())
+}
+
+/// The names of the texts that are files in `base`.
+pub fn texts_in(base: &Path) -> Result<Vec<String>> {
+    let mut names = Vec::new();
+    for (folder, kind) in TEXTS {
+        names_in(base, folder, kind, &mut names)?;
+    }
+    if base.join("config.yaml").try_exists()? {
+        names.push("config.yaml".into());
+    }
+    Ok(names)
 }
 
 /// The files ktask-mk4 brings along in `folder`.
