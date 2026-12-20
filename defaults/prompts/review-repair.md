@@ -41,4 +41,4 @@ Do not search the rest of the work again. If you happen to see something else th
 
 Return two lists. Either can be empty.
 - blockers: title, location, in_scope, trigger (what a user does to reach it), impact (who meets it, how often, and what it costs them), evidence, required (what must be true afterwards, not how to get there).
-- follow_ups: title, location, impact. Only what is clearly worth doing later.
+- follow_ups: title, location, impact. Only what is clearly worth doing later, and every edge case you can show; for an edge case, say in impact what leads to it.

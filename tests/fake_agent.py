@@ -79,7 +79,7 @@ answer = {
     "design": {"design": "Keep it small.", "sentence": "A small change.", "complexity": None, "owner_question": None},
     "decision": {"sentence": "The Lead has decided.", "findings": [], "missing": []},
     "final": {"action": "stop", "sentence": "The approach does not work.", "summary": None, "replacement": None},
-    "report": {"summary": "The user has it now.", "sentence": "It is delivered.", "follow_ups": []},
+    "report": {"summary": "The user has it now.", "sentence": "It is delivered.", "follow_ups": [], "edge_cases": []},
     "answer": {"answer": "Do it the simple way.", "owner_question": None},
     "reply": {"reply": "Understood.", "tell_developer": False, "note": None, "unblock": False},
     "groom": {"items": [], "sentence": "Nothing to do."},

@@ -35,4 +35,4 @@ Write a summary in three or four plain sentences: what a user can do now, how it
 
 {{include part-memory-rule}}
 
-Return `report` with summary, sentence (the result in one sentence), follow_ups. Set the other kinds of answer to null. Next to them, return memory_add and memory_remove.
+Return `report` with summary, sentence (the result in one sentence), follow_ups, edge_cases. Set the other kinds of answer to null. Next to them, return memory_add and memory_remove.

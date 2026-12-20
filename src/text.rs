@@ -162,12 +162,18 @@ pub fn from_document(text: &str, task: &mut Task) -> Result<()> {
 
 /// What a task asks for, as Markdown without empty sections.
 pub fn brief(task: &Task) -> String {
-    let kind = match (task.source_task, task.fault) {
-        (Some(from), true) => format!("A fault in the result of #{from}."),
-        (Some(from), false) => {
+    let kind = match (task.source_task, task.fault, task.edge_case) {
+        (Some(from), true, true) => format!(
+            "A rare case in the result of #{from}, which ordinary use does not reach. Only you can approve it."
+        ),
+        (Some(from), false, true) => format!(
+            "A rare case found during #{from}, which ordinary use does not reach. It was there before. Only you can approve it."
+        ),
+        (Some(from), true, false) => format!("A fault in the result of #{from}."),
+        (Some(from), false, false) => {
             format!("Found during #{from}. It was there before, or it is an improvement.")
         }
-        (None, _) => String::new(),
+        (None, ..) => String::new(),
     };
     let parts = [
         ("Kind", &kind),

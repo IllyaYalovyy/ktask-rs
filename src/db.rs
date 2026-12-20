@@ -28,6 +28,7 @@ pub struct Task {
     pub generation: i64,
     pub source_task: Option<i64>,
     pub fault: bool,
+    pub edge_case: bool,
     pub why: String,
     pub who: String,
     pub if_skipped: String,
@@ -67,6 +68,7 @@ impl Task {
             generation: row.get("generation")?,
             source_task: row.get("source_task")?,
             fault: row.get("fault")?,
+            edge_case: row.get("edge_case")?,
             why: row.get("why")?,
             who: row.get("who")?,
             if_skipped: row.get("if_skipped")?,
@@ -269,8 +271,11 @@ const RUNNER_COULD_HAVE_ASKED: &str = "
 /// Databases made before a column existed get it here. A new database gets it from the schema.
 fn add_new_columns(conn: &Connection) -> Result<()> {
     // With what fills the column for the rows that are there.
-    const COLUMNS: [(&str, &str, &str, &str); 5] = [
+    const COLUMNS: [(&str, &str, &str, &str); 7] = [
         ("tasks", "fault", "INTEGER NOT NULL DEFAULT 0", ""),
+        ("tasks", "edge_case", "INTEGER NOT NULL DEFAULT 0", ""),
+        // Older findings keep only their title, label and reason.
+        ("findings", "details", "TEXT NOT NULL DEFAULT ''", ""),
         ("steps", "until", "INTEGER", ""),
         // Stays empty for older checks: whether they changed files was not recorded.
         ("steps", "verified_tree", "TEXT", ""),
@@ -497,10 +502,10 @@ impl Db {
         self.conn.execute(
             "INSERT INTO tasks (title, goal, in_scope, out_scope, details, criteria, complexity,
                workflow, state, position, source, generation, source_task, why, who, if_skipped,
-               advice, created, fault)
+               advice, created, fault, edge_case)
              VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,
                (SELECT coalesce(max(position), 0) + 1 FROM tasks),
-               ?10,?11,?12,?13,?14,?15,?16,?17,?18)",
+               ?10,?11,?12,?13,?14,?15,?16,?17,?18,?19)",
             params![
                 task.title,
                 task.goal,
@@ -519,7 +524,8 @@ impl Db {
                 task.if_skipped,
                 task.advice,
                 now(),
-                task.fault
+                task.fault,
+                task.edge_case
             ],
         )?;
         let id = self.conn.last_insert_rowid();

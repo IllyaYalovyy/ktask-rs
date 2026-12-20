@@ -18,6 +18,8 @@ CREATE TABLE IF NOT EXISTS tasks (
   -- A follow-up for a fault that its source task left in its own result, not for an older
   -- problem or an improvement.
   fault INTEGER NOT NULL DEFAULT 0,
+  -- A follow-up for a fault that ordinary use does not reach. Only the owner takes it up.
+  edge_case INTEGER NOT NULL DEFAULT 0,
   why TEXT NOT NULL DEFAULT '',
   who TEXT NOT NULL DEFAULT '',
   if_skipped TEXT NOT NULL DEFAULT '',
@@ -89,7 +91,9 @@ CREATE TABLE IF NOT EXISTS findings (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   task INTEGER NOT NULL REFERENCES tasks(id),
   run INTEGER NOT NULL, round INTEGER NOT NULL,
-  title TEXT NOT NULL, label TEXT NOT NULL, reason TEXT NOT NULL
+  title TEXT NOT NULL, label TEXT NOT NULL, reason TEXT NOT NULL,
+  -- What the reviewer said about it: where, when, the impact and the evidence.
+  details TEXT NOT NULL DEFAULT ''
 );
 CREATE TABLE IF NOT EXISTS topics (
   id INTEGER PRIMARY KEY AUTOINCREMENT,

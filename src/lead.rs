@@ -60,6 +60,7 @@ pub struct Final {
 pub struct Report {
     pub summary: String,
     pub follow_ups: Vec<FollowUp>,
+    pub edge_cases: Vec<FollowUp>,
 }
 
 #[derive(Deserialize)]
@@ -97,9 +98,10 @@ struct WithMemory<T> {
 }
 
 /// The oldest generation of follow-ups that the Lead may put into the queue by itself, and only
-/// those for a fault that the task left in its own result. Older problems, improvements and
-/// follow-ups of follow-ups wait for the owner, so the factory cannot feed itself.
+/// those for a fault that the task left in its own result. Older problems, improvements, edge
+/// cases and follow-ups of follow-ups wait for the owner, so the factory cannot feed itself.
 const LEAD_MAY_PROMOTE: i64 = 1;
+/// Edge cases are not counted: each one is filed, since only the owner can take them up.
 const FOLLOW_UPS_PER_TASK: i64 = 2;
 
 pub const EMPTY_MEMORY: &str = "# Project memory
@@ -285,8 +287,9 @@ impl Crew {
         Ok(or_none(lines.join("\n")))
     }
 
-    /// Puts a follow-up into Incoming, if it tells the owner why it matters.
-    pub fn file_follow_up(&self, task: &Task, item: &FollowUp) -> Result<()> {
+    /// Puts a follow-up into Incoming, if it tells the owner why it matters. An edge case is a
+    /// fault that ordinary use does not reach.
+    pub fn file_follow_up(&self, task: &Task, item: &FollowUp, edge_case: bool) -> Result<()> {
         if [&item.title, &item.why, &item.who, &item.if_skipped]
             .iter()
             .any(|text| text.trim().is_empty())
@@ -294,11 +297,11 @@ impl Crew {
             return Ok(());
         }
         let filed: i64 = self.db.conn.query_row(
-            "SELECT count(*) FROM tasks WHERE source_task=?1 AND source='lead'",
+            "SELECT count(*) FROM tasks WHERE source_task=?1 AND source='lead' AND NOT edge_case",
             [task.id],
             |r| r.get(0),
         )?;
-        if filed >= FOLLOW_UPS_PER_TASK {
+        if !edge_case && filed >= FOLLOW_UPS_PER_TASK {
             return Ok(());
         }
         let id = self.db.add(&Task {
@@ -315,6 +318,7 @@ impl Crew {
             generation: task.generation + 1,
             source_task: Some(task.id),
             fault: item.caused_by_task,
+            edge_case,
             ..Task::default()
         })?;
         self.db
@@ -424,7 +428,9 @@ impl Crew {
             .db
             .incoming()?
             .into_iter()
-            .filter(|t| t.source == "owner" || (t.fault && t.generation <= LEAD_MAY_PROMOTE))
+            .filter(|t| {
+                t.source == "owner" || (t.fault && !t.edge_case && t.generation <= LEAD_MAY_PROMOTE)
+            })
             .collect();
         let newest = items.iter().map(|t| t.id).max().unwrap_or(0).to_string();
         if items.is_empty() || self.db.meta("groomed")? == newest {

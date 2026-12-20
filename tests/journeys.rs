@@ -1092,7 +1092,8 @@ fn many_faults_in_delivered_work_put_a_bug_hunt_into_incoming_once() {
         world.fake(
             &format!("report.{n}.json"),
             &format!(
-                r#"{{"follow_ups":[{{"title":"Fault {n}","why":"It breaks.","who":"Everyone.","if_skipped":"It stays broken.","advice":"Do it.","technical":"src","complexity":"S","caused_by_task":true}}]}}"#
+                r#"{{"follow_ups":[{{"title":"Fault {n}","why":"It breaks.","who":"Everyone.","if_skipped":"It stays broken.","advice":"Do it.","technical":"src","complexity":"S","caused_by_task":true}}],
+                "edge_cases":[{{"title":"Rare {n}","why":"It breaks.","who":"Someone who edits by hand.","if_skipped":"It stays broken.","advice":"Do it.","technical":"src","complexity":"S","caused_by_task":true}}]}}"#
             ),
         );
         world.fake(&format!("work.{}.sh", n + 1), &format!("echo {n} > file"));
@@ -1106,10 +1107,11 @@ fn many_faults_in_delivered_work_put_a_bug_hunt_into_incoming_once() {
         ),
         "{stats}"
     );
-    // Suggested after the tenth delivery, with the reason, and not again after the eleventh.
+    // Rare cases are not counted. Suggested after the tenth delivery, with the reason, and not
+    // again after the eleventh.
     let status = world.ok(&["status"]);
-    assert!(status.contains("12 in Incoming"), "{status}");
-    let hunt = world.ok(&["show", "22"]);
+    assert!(status.contains("23 in Incoming"), "{status}");
+    let hunt = world.ok(&["show", "32"]);
     for part in [
         "incoming",
         "Find and fix the faults that users meet most",
@@ -1427,6 +1429,87 @@ fn the_lead_takes_up_only_faults_of_the_owners_tasks_by_itself() {
     world.ok(&["add", "Another"]);
     world.ok(&["run"]);
     assert!(world.prompt("report.3").contains("- Second: Not needed"));
+}
+
+#[test]
+fn edge_cases_wait_in_incoming_until_the_owner_approves_them() {
+    let world = World::new();
+    let item = |title: &str, caused: bool| {
+        format!(
+            r#"{{"title":"{title}","why":"It breaks.","who":"Someone who edits the file by hand.","if_skipped":"It stays.","advice":"Do it.","technical":"src","complexity":"S","caused_by_task":{caused}}}"#
+        )
+    };
+    world.fake(
+        "review.1.json",
+        r#"{"follow_ups":[{"title":"Crash after a hand edit","location":"a","impact":"Only a hand-edited file leads to it."}]}"#,
+    );
+    world.fake(
+        "report.1.json",
+        &format!(
+            r#"{{"follow_ups":[{},{}],"edge_cases":[{},{},{}]}}"#,
+            item("First fault", true),
+            item("Older trouble", false),
+            item("Crash after a hand edit", true),
+            item("Lost line at midnight", true),
+            item("Odd shell", false),
+        ),
+    );
+    // The Lead tries to take up an edge case its task caused.
+    world.fake(
+        "groom.1.json",
+        r#"{"items":[{"id":2,"action":"promote","reason":"A fault."},{"id":4,"action":"promote","reason":"Caused by #1."}]}"#,
+    );
+    world.fake("work.1.sh", "touch ok");
+    world.fake("work.2.sh", "echo 2 > two");
+    world.ok(&["add", "Start"]);
+    world.ok(&["run"]);
+    assert!(
+        world
+            .prompt("review.1")
+            .contains("every edge case you can show")
+    );
+    let report = world.prompt("report.1");
+    assert!(
+        report.contains("Crash after a hand edit")
+            && report.contains("Impact: Only a hand-edited file leads to it.")
+            && report.contains("## Edge cases"),
+        "{report}"
+    );
+    let groom = world.prompt("groom.1");
+    assert!(groom.contains("First fault"), "{groom}");
+    assert!(
+        !groom.contains("hand edit") && !groom.contains("midnight"),
+        "{groom}"
+    );
+    assert!(world.ok(&["show", "2"]).contains("done"));
+    // Two follow-ups take the whole cap, and every edge case is still there.
+    for id in ["4", "5", "6"] {
+        let shown = world.ok(&["show", id]);
+        assert!(
+            shown.contains("incoming") && shown.contains("Only you can approve it."),
+            "{shown}"
+        );
+    }
+    assert!(
+        world
+            .ok(&["show", "4"])
+            .contains("A rare case in the result of #1")
+    );
+    // With the queue empty, nothing takes them up.
+    assert!(world.ok(&["show", "3"]).contains("incoming"));
+    world.ok(&["run"]);
+    assert_eq!(world.prompt("groom.2"), "");
+    assert_eq!(world.prompt("work.3"), "");
+    assert!(world.ok(&["show", "4"]).contains("incoming"));
+    // The owner rejects one and approves another.
+    world.ok(&["cancel", "6", "Not needed"]);
+    world.ok(&["promote", "5"]);
+    world.fake("work.3.sh", "echo 3 > three");
+    world.ok(&["run"]);
+    assert!(world.ok(&["show", "5"]).contains("done"));
+    let next = world.prompt("report.3");
+    assert!(next.contains("- Odd shell: Not needed"), "{next}");
+    assert!(next.contains("#4 Crash after a hand edit"), "{next}");
 }
 
 #[test]

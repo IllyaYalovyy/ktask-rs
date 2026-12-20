@@ -229,10 +229,10 @@ impl Crew {
             "DELETE FROM findings WHERE task=?1 AND run=?2 AND round=?3",
             [task.id, task.run, task.round],
         )?;
-        let keep = |title: &str, label: Label, reason: &str, location: &str| {
+        let keep = |title: &str, label: Label, reason: &str, location: &str, details: String| {
             self.db.conn.execute(
-                "INSERT INTO findings (task, run, round, title, label, reason)
-                 VALUES (?1,?2,?3,?4,?5,?6)",
+                "INSERT INTO findings (task, run, round, title, label, reason, details)
+                 VALUES (?1,?2,?3,?4,?5,?6,?7)",
                 (
                     task.id,
                     task.run,
@@ -240,23 +240,34 @@ impl Crew {
                     title,
                     label.name(),
                     format!("{reason} ({location})").trim(),
+                    details,
                 ),
             )
         };
         for (finding, label, reason) in decision.labelled(all) {
-            keep(finding.title(), label, reason, finding.location())?;
+            let details = finding.describe();
+            keep(finding.title(), label, reason, finding.location(), details)?;
         }
         for problem in &decision.missing {
             let reason = &problem.impact;
-            keep(&problem.title, Label::Blocker, reason, &problem.location)?;
+            let details = problem.describe();
+            keep(
+                &problem.title,
+                Label::Blocker,
+                reason,
+                &problem.location,
+                details,
+            )?;
         }
         Ok(())
     }
 
-    /// The findings of this attempt with one of these labels, one line each.
+    /// The findings of this attempt with one of these labels, each with what the reviewer said
+    /// about it.
     pub fn labelled(&self, task: &Task, labels: &[Label]) -> Result<String> {
         let mut statement = self.db.conn.prepare(
-            "SELECT title, label, reason FROM findings WHERE task=?1 AND run=?2 ORDER BY id",
+            "SELECT title, label, reason, details FROM findings WHERE task=?1 AND run=?2
+             ORDER BY id",
         )?;
         let rows = statement
             .query_map([task.id, task.run], |r| {
@@ -264,13 +275,20 @@ impl Crew {
                     r.get::<_, String>(0)?,
                     r.get::<_, String>(1)?,
                     r.get::<_, String>(2)?,
+                    r.get::<_, String>(3)?,
                 ))
             })?
             .collect::<rusqlite::Result<Vec<_>>>()?;
         let lines: Vec<String> = rows
             .iter()
-            .filter(|(_, label, _)| labels.iter().any(|wanted| wanted.name() == label))
-            .map(|(title, label, reason)| format!("- {title} ({label}): {reason}"))
+            .filter(|(_, label, ..)| labels.iter().any(|wanted| wanted.name() == label))
+            .map(|(title, label, reason, details)| {
+                let indented = details.lines().map(|line| format!("\n  {line}"));
+                format!(
+                    "- {title} ({label}): {reason}{}",
+                    indented.collect::<String>()
+                )
+            })
             .collect();
         Ok(lines.join("\n"))
     }

@@ -24,8 +24,10 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
 
 - **Queue and Incoming.** The queue holds approved work only. Follow-ups that the Lead suggests
   wait in Incoming until you approve them. The Lead takes one up by itself only if it repairs a
-  fault that one of your tasks left in its own result. Older problems, improvements and
-  follow-ups of follow-ups wait for you, so the factory cannot keep itself busy.
+  fault that one of your tasks left in its own result. Older problems, improvements, rare cases
+  that ordinary use does not reach and follow-ups of follow-ups wait for you, so the factory
+  cannot keep itself busy. Each rare case is filed on its own, besides the at most two other
+  follow-ups of a task.
 - **Workflow.** Each task goes through the steps of a YAML file. `end-to-end`, the default:
   the project's full check must pass on the starting code, so that no task is blamed for an
   older failure; this costs nothing when the same files passed before. One developer takes the

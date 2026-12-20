@@ -9,6 +9,7 @@ An unmet requirement or behaviour this change breaks blocks however seldom its p
 Nothing else blocks:
 - A design preference. A different name, structure, library or style, when the change works and meets what was asked. "I would have done it differently" is not a blocker.
 - A fault that was there before this change, and that the task does not ask to solve. If it matters, it is a follow-up.
+- An edge case: a real fault that only a state built by hand, an exotic setup or an accident of timing reaches, when it is neither an unmet requirement nor a regression. It is a follow-up, never dismissed: the owner decides about it.
 
 For example:
 - Blocks, ordinary use fails: the new export command stops with "file not found" on a freshly created project.

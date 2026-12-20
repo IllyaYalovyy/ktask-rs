@@ -813,7 +813,7 @@ impl Crew {
                     return Ok(Outcome::Pass);
                 }
                 if let Some(replacement) = &answer.replacement {
-                    self.file_follow_up(task, replacement)?;
+                    self.file_follow_up(task, replacement, false)?;
                 }
                 self.sentence(step, "failed", &answer.sentence)?;
                 Ok(Outcome::Fail(task.guidance.clone()))
@@ -832,7 +832,10 @@ impl Crew {
                     return Ok(Outcome::Interrupted);
                 };
                 for item in &answer.follow_ups {
-                    self.file_follow_up(task, item)?;
+                    self.file_follow_up(task, item, false)?;
+                }
+                for item in &answer.edge_cases {
+                    self.file_follow_up(task, item, true)?;
                 }
                 self.deliverable(task, &answer.summary)?;
                 Ok(Outcome::Pass)

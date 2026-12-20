@@ -193,7 +193,8 @@
      "required": [
       "summary",
       "sentence",
-      "follow_ups"
+      "follow_ups",
+      "edge_cases"
      ],
      "properties": {
       "summary": {
@@ -203,6 +204,12 @@
        "type": "string"
       },
       "follow_ups": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/follow_up"
+       }
+      },
+      "edge_cases": {
        "type": "array",
        "items": {
         "$ref": "#/$defs/follow_up"

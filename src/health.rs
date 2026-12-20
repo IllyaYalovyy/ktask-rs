@@ -39,7 +39,8 @@ pub struct Health {
 #[derive(Clone, Copy)]
 struct Period {
     tasks: usize,
-    /// Faults found in their results, and results the owner rejected.
+    /// Faults that ordinary use reaches, found in their results, and results the owner rejected.
+    /// Rare cases are left out: a bug hunt does not take them up.
     faults: i64,
     /// How often the work went back to the developer, for a repair or a failed check.
     returns: i64,
@@ -51,7 +52,7 @@ impl Period {
         let ids = ids.join(",");
         let count = |query: String| db.conn.query_row(&query, [], |r| r.get::<_, i64>(0));
         let found = count(format!(
-            "SELECT count(*) FROM tasks WHERE fault AND source_task IN ({ids})"
+            "SELECT count(*) FROM tasks WHERE fault AND NOT edge_case AND source_task IN ({ids})"
         ))?;
         let rejected = count(format!(
             "SELECT count(*) FROM tasks WHERE verdict='rejected' AND id IN ({ids})"
@@ -156,7 +157,7 @@ pub fn of(db: &Db) -> Result<Health> {
         _ => None,
     };
     let waiting = db.conn.query_row(
-        "SELECT count(*) FROM tasks WHERE fault
+        "SELECT count(*) FROM tasks WHERE fault AND NOT edge_case
            AND state IN ('incoming','ready','active','blocked','failed')",
         [],
         |r| r.get(0),
