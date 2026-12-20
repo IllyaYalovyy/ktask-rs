@@ -337,13 +337,40 @@ impl World {
         (export, archive)
     }
 
-    /// Puts in place of the project's database what version 0.8.0 wrote, see `tests/fixtures`.
-    pub fn left_by_0_8_0(&self, dump: &str) {
+    /// The project's database, for a test to set what only time could bring about.
+    pub fn db(&self) -> rusqlite::Connection {
+        let db = rusqlite::Connection::open(self.path("mk4/projects/toy/project.db")).unwrap();
+        db.busy_timeout(std::time::Duration::from_secs(20)).unwrap();
+        db
+    }
+
+    /// Waits until the clock of `count` steps stands still: they have begun to wait.
+    pub fn clocks_stopped(&self, count: i64) {
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
+        let stopped = "SELECT count(*) FROM waits WHERE until IS NULL";
+        while self
+            .db()
+            .query_row(stopped, [], |r| r.get::<_, i64>(0))
+            .unwrap()
+            != count
+        {
+            assert!(
+                std::time::Instant::now() < deadline,
+                "{count} clocks never stopped: {}",
+                self.ok(&["show", "1"])
+            );
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+    }
+
+    /// Puts in place of the project's database what an earlier version wrote, see
+    /// `tests/fixtures`.
+    pub fn left_by(&self, dump: &str) {
         let file = self.path("mk4/projects/toy/project.db");
         for end in ["", "-wal", "-shm"] {
             fs::remove_file(file.with_extension(format!("db{end}"))).ok();
         }
-        let db = rusqlite::Connection::open(file).unwrap();
+        let db = self.db();
         // A dump lists its tables in no order that their references allow.
         db.pragma_update(None, "foreign_keys", false).unwrap();
         db.execute_batch(dump).unwrap();

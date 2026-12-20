@@ -2336,10 +2336,10 @@ fn what_version_0_8_0_recorded_reads_as_a_crash_or_a_pause_after_the_upgrade() {
         );
     };
     // The runner died, and nothing has looked since.
-    world.left_by_0_8_0(include_str!("fixtures/0.8.0/died.sql"));
+    world.left_by(include_str!("fixtures/0.8.0/died.sql"));
     stopped("died");
     // The owner asked about it first, and the reply closed the step the runner died in.
-    world.left_by_0_8_0(include_str!("fixtures/0.8.0/died-asked.sql"));
+    world.left_by(include_str!("fixtures/0.8.0/died-asked.sql"));
     stopped("asked");
     stopped("looked again");
     let shown = world.ok(&["show", "1"]);
@@ -2348,7 +2348,7 @@ fn what_version_0_8_0_recorded_reads_as_a_crash_or_a_pause_after_the_upgrade() {
         "{shown}"
     );
     // A pause in the same step, after that crash, is a pause.
-    world.left_by_0_8_0(include_str!("fixtures/0.8.0/paused.sql"));
+    world.left_by(include_str!("fixtures/0.8.0/paused.sql"));
     for _ in 0..2 {
         let status = world.ok(&["status"]);
         assert!(
@@ -2357,7 +2357,7 @@ fn what_version_0_8_0_recorded_reads_as_a_crash_or_a_pause_after_the_upgrade() {
         );
     }
     // Stop settles a crash, also as the first thing asked of the new version.
-    world.left_by_0_8_0(include_str!("fixtures/0.8.0/died-asked.sql"));
+    world.left_by(include_str!("fixtures/0.8.0/died-asked.sql"));
     world.ok(&["stop"]);
     let status = world.ok(&["status"]);
     assert!(

@@ -45,6 +45,12 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   own, remove one, or give one a model of its own in config.yaml.
 - **A good result** is defined in one place, `prompts/part-task.md`. When you mark a result as not
   what you wanted and say why, the Lead keeps it as an example for later tasks.
+- **Working time.** The top of Current says how long the task has been worked on, over all
+  attempts. Time counts once when several reviewers work side by side. Waiting for a usage limit,
+  pauses, blocked time, replies in Discussion and waiting for the Lead to finish one do not
+  count. History and the list of projects show the same total. Versions before 0.10.0 did not
+  record waiting, so a total of theirs that may include a wait is marked as approximate
+  (`about`, or `~` in a table).
 - **The Lead** works for the whole project. Its memory is a file you can edit, and its session
   goes on from task to task. It answers you, and the developer, in Discussion.
 - **The operator** is a small model for what needs a look but no engineer. It has two jobs.

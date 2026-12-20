@@ -2,7 +2,7 @@
 use super::{App, Screen};
 use crate::{
     cli,
-    db::{Db, Effort, Message, StepRow, Task, Topic, now},
+    db::{Db, Effort, Message, StepRow, Task, Topic, Worked},
     engine::{self, Runner},
     files::{Editable, Project},
     stats::{self, Group},
@@ -47,6 +47,8 @@ pub struct Data {
     pub file_text: String,
     /// What each listed task took.
     pub efforts: HashMap<i64, Effort>,
+    /// The working time of the shown task, or of each in History.
+    pub worked: HashMap<i64, Worked>,
     /// The model that builds the shown task, with its effort.
     pub developer: String,
     /// Messages about the shown task: all and unread.
@@ -231,6 +233,7 @@ impl App {
                 };
                 if let Some(task) = &shown {
                     data.steps = cli::steps(&card.project, db, task.id)?;
+                    data.worked = db.worked(Some(task.id), card.running())?;
                     data.workflow = card.project.workflow(&task.workflow).ok();
                     // The one that worked, or before that the one that will.
                     let used = data.steps.iter().rev().find(|s| s.kind == "developer");
@@ -262,6 +265,7 @@ impl App {
                     .retain(|t| found(&format!("#{} {} {}", t.id, t.title, t.goal)));
                 if self.screen == Screen::History {
                     data.efforts = db.efforts()?;
+                    data.worked = db.worked(None, card.running())?;
                 }
             }
             Screen::Discussion => {
@@ -401,16 +405,9 @@ impl Card {
     }
 
     /// How long the active task has been worked on, without the time it stood still.
-    pub fn elapsed(&self) -> Option<i64> {
+    pub fn elapsed(&self) -> Option<Worked> {
         let task = self.current.as_ref().filter(|t| t.state == "active")?;
-        worked(&cli::steps(&self.project, &self.db, task.id).ok()?)
+        let mut worked = self.db.worked(Some(task.id), self.running()).ok()?;
+        worked.remove(&task.id)
     }
-}
-
-pub fn worked(steps: &[StepRow]) -> Option<i64> {
-    let total = steps
-        .iter()
-        .map(|s| s.finished.unwrap_or_else(now) - s.started)
-        .sum();
-    (!steps.is_empty()).then_some(total)
 }

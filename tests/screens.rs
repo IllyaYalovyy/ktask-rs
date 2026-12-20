@@ -125,7 +125,7 @@ fn every_screen_works_from_the_start_and_shows_its_table() {
     for part in [
         concat!("ktask-mk4 ", env!("CARGO_PKG_VERSION")),
         "5 Discussion 2 new     9 Settings  0 Projects",
-        "Project              In/Queue/Done  Task  Status      Time  Title",
+        "Project              In/Queue/Done  Task  Status       Time  Title",
         "0/1/1  #2    ready",
         "Wave",
     ] {
@@ -156,7 +156,7 @@ fn every_screen_works_from_the_start_and_shows_its_table() {
     screen.keys("q");
     let history = screen.until("History, newest first");
     assert!(
-        history.contains("Finished        Took  Att Rep  Lead Developer"),
+        history.contains("Finished         Took  Att Rep  Lead Developer"),
         "{history}"
     );
     let row = history.lines().find(|line| line.contains("Greet")).unwrap();
@@ -227,6 +227,330 @@ fn work_that_waits_for_a_limit_looks_like_it_and_can_be_woken() {
     assert!(!idle.contains("Check the limit"), "{idle}");
     screen.keys("5");
     screen.until("Understood.");
+    screen.quit();
+}
+
+#[test]
+fn every_screen_shows_how_long_a_task_was_in_progress() {
+    let world = World::new();
+    world.limit("work.1");
+    world.fake(
+        "work.2.sh",
+        "while [ ! -e \"$FAKE/go\" ]; do sleep 0.05; done; touch ok",
+    );
+    world.ok(&["add", "Patience"]);
+    let mut screen = Terminal::open(&world, 140, 32);
+    screen.until("Ready. Run starts #1.");
+    screen.keys("r");
+    screen.until("#1 waits.");
+
+    // Ten minutes of work before the limit, and two hours of waiting since: the clock holds.
+    world
+        .db()
+        .execute_batch(
+            "UPDATE waits SET since = unixepoch() - 7200;
+             UPDATE steps SET started = 0, finished = 0 WHERE step = 'start';
+             UPDATE steps SET started = (SELECT since FROM waits) - 600 WHERE step = 'implement';",
+        )
+        .unwrap();
+    let waiting = screen.until("Working time 10m 00s · M · end-to-end");
+    assert!(waiting.contains("#1 waits."), "{waiting}");
+    screen.keys("0");
+    let projects = screen.until("Selected project");
+    assert!(
+        projects.contains("waiting   10m 00s  Patience"),
+        "{projects}"
+    );
+
+    // Work goes on, and so does the clock: half an hour before the limit and as long after it.
+    screen.keys("1");
+    screen.click("[l Check the limit now]");
+    world.began("work.2");
+    screen.until("▶ implement");
+    world
+        .db()
+        .execute_batch(
+            "UPDATE waits SET since = unixepoch() - 7200, until = unixepoch() - 1800;
+             UPDATE steps SET started = unixepoch() - 9000 WHERE step = 'implement';",
+        )
+        .unwrap();
+    screen.until("Working time 1h 00m");
+    world.fake("go", "");
+    screen.until("The queue is empty.");
+    // The reply runs a quiet command, which the operator looks at.
+    world.setting("stuck_after_minutes: 5", "stuck_after_minutes: 0.01");
+    let gate = world.path("fake/gate");
+    let gate = gate.display();
+    world.fake("reply.1.command.1", &format!("mkfifo {gate}; cat {gate}"));
+    world.fake("operator.1.sh", &format!("echo arrived > {gate}"));
+    world.ok(&["say", "--task", "1", "Was it long?"]);
+    world.ok(&["__reply"]);
+
+    // 1h 05m of building, then four reviewers side by side for ten minutes, which count once.
+    // The reply in Discussion is not work on the task, nor is the operator's look for it.
+    world
+        .db()
+        .execute_batch(
+            "UPDATE steps SET started = 1000, finished = 1000;
+             UPDATE steps SET finished = 8500 WHERE step = 'implement';
+             UPDATE waits SET since = 1600, until = 5200;
+             UPDATE steps SET started = 10000, finished = 10600 WHERE step = 'review';
+             UPDATE steps SET started = 20000, finished = 30000 WHERE by_reply;
+             UPDATE steps SET started = 40000, finished = 40600 WHERE prompt = 'operator-look';",
+        )
+        .unwrap();
+    screen.keys("4");
+    let history = screen.until(" 1h 15m ");
+    assert!(!history.contains('~'), "{history}");
+    screen.keys("\r");
+    let current = screen.until("Working time 1h 15m · M · end-to-end");
+    assert!(current.contains("Activity, newest first"), "{current}");
+    screen.quit();
+    // The same total closes the facts of the task.
+    let mut tall = Terminal::open(&world, 140, 70);
+    tall.until("The queue is empty.");
+    tall.keys("4");
+    tall.until("History, newest first");
+    tall.keys("\r");
+    tall.until("│Working time 1h 15m");
+    tall.quit();
+}
+
+#[test]
+fn the_clock_holds_while_the_lead_is_busy_with_discussion() {
+    let world = World::new();
+    let go = "while [ ! -e \"$FAKE/go\" ]; do sleep 0.05; done";
+    world.fake("reply.1.sh", go);
+    let ask = env!("CARGO_BIN_EXE_ktask-mk4");
+    world.fake(
+        "work.1.sh",
+        &format!("{ask} ask 'Which way?' > answer; touch ok"),
+    );
+    world.ok(&["add", "Patience"]);
+    world.ok(&["say", "--task", "1", "How is it?"]);
+    world.began("reply.1");
+    world.ok(&["run", "--detach"]);
+    // The developer asks the Lead, who is still writing the reply: both of them wait.
+    world.clocks_stopped(2);
+    world
+        .db()
+        .execute_batch(
+            "UPDATE waits SET since = unixepoch() - 7200;
+             UPDATE steps SET started = 0, finished = 0 WHERE step = 'start';
+             UPDATE steps SET started = (SELECT min(since) FROM waits) - 600
+             WHERE kind = 'developer';",
+        )
+        .unwrap();
+    let screen = Terminal::open(&world, 140, 32);
+    let waiting = screen.until("Working time 10m 00s · M · end-to-end");
+    assert!(waiting.contains("▶ implement"), "{waiting}");
+    world.fake("go", "");
+    screen.until("The queue is empty.");
+    world.clocks_stopped(0);
+    screen.quit();
+}
+
+#[test]
+fn losing_the_runner_during_a_wait_keeps_the_time_worked_before_it() {
+    let world = World::new();
+    world.limit("work.1");
+    world.fake("work.2.sh", "touch ok");
+    world.ok(&["add", "Patience"]);
+    let mut runner = world.runner();
+    world.until(&["status"], "#1 waits.");
+    world
+        .db()
+        .execute_batch(
+            "UPDATE waits SET since = unixepoch() - 7200;
+             UPDATE steps SET started = 0, finished = 0 WHERE step = 'start';
+             UPDATE steps SET started = (SELECT since FROM waits) - 600 WHERE step = 'implement';",
+        )
+        .unwrap();
+    runner.kill().unwrap();
+    runner.wait().unwrap();
+
+    let mut screen = Terminal::open(&world, 140, 32);
+    let stopped = screen.until("Working time 10m 00s · M · end-to-end");
+    assert!(stopped.contains("Stopped: "), "{stopped}");
+    screen.keys("r");
+    screen.until("The queue is empty.");
+    // What the next runner did takes no time here, so that only the ten minutes remain.
+    world
+        .db()
+        .execute_batch(
+            "UPDATE steps SET finished = started
+             WHERE id > (SELECT min(id) FROM steps WHERE step = 'implement');",
+        )
+        .unwrap();
+    screen.keys("4");
+    screen.until(" 10m 00s ");
+    screen.quit();
+}
+
+#[test]
+fn losing_the_runner_keeps_the_time_of_a_finished_inspection() {
+    let world = World::new();
+    world.setting("stuck_after_minutes: 5", "stuck_after_minutes: 0.01");
+    // A quiet command that goes on after the operator has let it run.
+    world.fake("work.1.command.1", "sleep 600");
+    world.fake("operator.2.sh", "sleep 600");
+    world.fake("work.2.sh", "touch ok");
+    world.ok(&["add", "Patience"]);
+    let mut runner = world.runner();
+    world.until(&["show", "1"], "operator   passed");
+    // The operator took ten minutes to look.
+    world
+        .db()
+        .execute_batch(
+            "UPDATE steps SET started = 0, finished = 0 WHERE step = 'start';
+             UPDATE steps SET started = 0 WHERE step = 'implement';
+             UPDATE steps SET started = 1000, finished = 1600
+             WHERE id = (SELECT min(id) FROM steps WHERE prompt = 'operator-look');",
+        )
+        .unwrap();
+    runner.kill().unwrap();
+    runner.wait().unwrap();
+
+    let mut screen = Terminal::open(&world, 140, 32);
+    let stopped = screen.until("Working time 10m 00s · M · end-to-end");
+    assert!(stopped.contains("Stopped: "), "{stopped}");
+    screen.keys("r");
+    screen.until("The queue is empty.");
+    // What the next runner did takes no time here, so that only the ten minutes remain.
+    world
+        .db()
+        .execute_batch(
+            "UPDATE steps SET finished = started
+             WHERE id > (SELECT min(id) FROM steps WHERE prompt = 'operator-look');",
+        )
+        .unwrap();
+    screen.keys("4");
+    screen.until(" 10m 00s ");
+    screen.keys("\r");
+    screen.until("Working time 10m 00s · M · end-to-end");
+    screen.quit();
+}
+
+/// Gives #1 and #2 of the 0.8.0 history in `tests/fixtures` times to tell apart. Building #1 took
+/// 2h 05m, and the runner's look at a command of the report that was lost 10m. Building #2 took an
+/// hour. Each also has a look of 40m for a reply: #1 after it was done, #2 while nobody worked on
+/// it, before it was canceled. No two ways to count these looks give the same total.
+const TIMES_UNDER_0_8_0: &str = "
+    UPDATE steps SET started = 1000, finished = 1000 WHERE task IN (1, 2);
+    UPDATE steps SET finished = 8500 WHERE task = 1 AND step = 'implement';
+    UPDATE steps SET started = 9000, finished = 9000 WHERE task = 1 AND step = 'report';
+    UPDATE steps SET started = 10000, finished = 10000
+     WHERE task = 1 AND (step = 'tidy' OR step = 'report' AND state = 'passed');
+    UPDATE tasks SET closed = 10000 WHERE id = 1;
+    UPDATE steps SET started = 2000, finished = 5600
+     WHERE id = (SELECT max(id) FROM steps WHERE task = 2 AND step = 'implement');
+    UPDATE tasks SET closed = 30000 WHERE id = 2;
+    UPDATE steps SET started = 20000, finished = 23000 WHERE task IN (1, 2) AND step = 'reply';
+    UPDATE steps SET started = 20100, finished = 22500
+     WHERE task IN (1, 2) AND prompt = 'operator-look';
+    UPDATE steps SET started = 9100, finished = 9700
+     WHERE id = (SELECT min(id) FROM steps WHERE task = 1 AND prompt = 'operator-look');";
+
+/// Expects these working times in History, from the top, and in Current for each of its tasks.
+fn finished_tasks_took(world: &World, expected: &[(&str, &str)]) {
+    let mut screen = Terminal::open(world, 140, 32);
+    screen.until("The queue is empty.");
+    screen.keys("4");
+    for (place, (title, time)) in expected.iter().enumerate() {
+        let history = screen.until("History, newest first");
+        let row = history.lines().find(|line| line.contains(title)).unwrap();
+        assert!(row.contains(&format!(" {time} ")), "{history}");
+        screen.keys(&format!("{}\r", "\x1b[B".repeat(place.min(1))));
+        let current = screen.until("Activity, newest first");
+        assert!(
+            current.contains(title)
+                && current.contains(&format!("Working time {time} · M · end-to-end")),
+            "{current}"
+        );
+        screen.keys("q");
+    }
+    screen.quit();
+}
+
+#[test]
+fn an_inspection_for_discussion_recorded_by_version_0_8_0_is_no_working_time() {
+    let world = World::new();
+    world.left_by(include_str!("fixtures/0.8.0/finished-then-inspected.sql"));
+    world.db().execute_batch(TIMES_UNDER_0_8_0).unwrap();
+    finished_tasks_took(&world, &[("Greet", "1h 00m"), ("Patience", "2h 15m")]);
+}
+
+#[test]
+fn inspections_keep_their_owner_in_a_project_upgraded_release_by_release() {
+    let world = World::new();
+    world.left_by(include_str!("fixtures/0.8.2/upgraded-from-0.8.0.sql"));
+    world.db().execute_batch(TIMES_UNDER_0_8_0).unwrap();
+    // #3, under 0.8.2: the runner was lost after a look of ten minutes, which a reply was under
+    // way all along.
+    world
+        .db()
+        .execute_batch(
+            "UPDATE steps SET started = 40000, finished = 40000 WHERE task = 3;
+             UPDATE steps SET started = 30000, finished = 30000
+              WHERE task = 3 AND (step = 'start' OR state = 'interrupted');
+             UPDATE steps SET started = 30500, finished = 32000 WHERE step = 'reply' AND task = 3;
+             UPDATE steps SET started = 31000, finished = 31600
+              WHERE prompt = 'operator-look' AND task = 3;
+             UPDATE tasks SET closed = 40000 WHERE id = 3;",
+        )
+        .unwrap();
+    let expected = [
+        ("Wave", "10m 00s"),
+        ("Greet", "1h 00m"),
+        ("Patience", "2h 15m"),
+    ];
+    finished_tasks_took(&world, &expected);
+}
+
+#[test]
+fn a_time_that_may_count_an_unrecorded_wait_is_called_approximate() {
+    let world = World::new();
+    world.left_by(include_str!("fixtures/0.8.2/waited.sql"));
+    // The developer's step took 2h 05m, and the limit was reached while it ran.
+    world
+        .db()
+        .execute_batch(
+            "UPDATE steps SET started = 1000, finished = 1000;
+             UPDATE steps SET finished = 8500 WHERE step = 'implement';
+             UPDATE events SET at = 1600 WHERE text LIKE '% limit is reached %';",
+        )
+        .unwrap();
+    let mut screen = Terminal::open(&world, 140, 32);
+    screen.until("The queue is empty.");
+    screen.keys("4");
+    screen.until(" ~2h 05m ");
+    screen.keys("\r");
+    screen.until("Working time about 2h 05m · M · end-to-end");
+    screen.quit();
+}
+
+#[test]
+fn a_time_that_may_count_a_wait_behind_a_limited_reply_is_called_approximate() {
+    let world = World::new();
+    world.left_by(include_str!("fixtures/0.8.2/waited-for-reply.sql"));
+    // The limit was reached by a reply, before the task began. The developer then needed the
+    // Lead, who the reply still had.
+    world
+        .db()
+        .execute_batch(
+            "UPDATE steps SET started = 1000, finished = 1000;
+             UPDATE steps SET started = 500, finished = 9000 WHERE by_reply;
+             UPDATE steps SET finished = 8500 WHERE step = 'implement';
+             UPDATE steps SET started = 2000, finished = 8400 WHERE step = 'answer';
+             UPDATE events SET at = 600 WHERE text LIKE '% limit is reached %';",
+        )
+        .unwrap();
+    let mut screen = Terminal::open(&world, 140, 32);
+    screen.until("The queue is empty.");
+    screen.keys("4");
+    screen.until(" ~2h 05m ");
+    screen.keys("\r");
+    screen.until("Working time about 2h 05m · M · end-to-end");
     screen.quit();
 }
 
@@ -690,7 +1014,7 @@ fn a_crash_that_version_0_8_0_recorded_is_no_pause_either() {
     let world = World::new();
     world.name_the_developer_step_reply();
     world.fake("work.1.sh", "touch ok");
-    world.left_by_0_8_0(include_str!("fixtures/0.8.0/died-asked.sql"));
+    world.left_by(include_str!("fixtures/0.8.0/died-asked.sql"));
 
     // The screens are the first to look.
     let mut screen = Terminal::open(&world, 120, 32);

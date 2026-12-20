@@ -72,9 +72,19 @@ CREATE TABLE IF NOT EXISTS steps (
   verified_tree TEXT,
   dir TEXT NOT NULL DEFAULT '',
   started INTEGER NOT NULL, finished INTEGER,
-  input INTEGER, cached INTEGER, output INTEGER
+  input INTEGER, cached INTEGER, output INTEGER,
+  -- From a version that did not record waiting: its time may count a wait.
+  waits_unrecorded INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS steps_task ON steps(task, id);
+-- When a step did nothing but wait, for a provider's limit or for the Lead. No working time.
+CREATE TABLE IF NOT EXISTS waits (
+  step INTEGER NOT NULL REFERENCES steps(id),
+  since INTEGER NOT NULL,
+  -- NULL while it goes on, and if the step ended without going on.
+  until INTEGER
+);
+CREATE INDEX IF NOT EXISTS waits_step ON waits(step);
 CREATE TABLE IF NOT EXISTS findings (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   task INTEGER NOT NULL REFERENCES tasks(id),

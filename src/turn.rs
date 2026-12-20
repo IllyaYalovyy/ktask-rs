@@ -524,6 +524,7 @@ impl Crew {
         self.db.event(ask.task.map(|t| t.id), &sentence)?;
         // What this turn was asked for waits with it.
         let open = self.open.borrow().clone();
+        self.db.stop_clock(&open)?;
         self.db.hold_steps(&open, &sentence, Some(until))?;
         // Nothing changes until the wait is over, so an export need not wait for it.
         if let Some(lock) = &self.reply_works {
@@ -535,6 +536,7 @@ impl Crew {
         }
         let waited = waited?;
         self.db.resume_steps(&open)?;
+        self.db.start_clock(&open)?;
         Ok(waited)
     }
 
@@ -560,11 +562,17 @@ impl Crew {
     pub fn wait_for_lead(&self, lock: &File) -> Result<bool> {
         let open = self.open.borrow().clone();
         let mut shown = None;
+        let mut stopped = false;
         loop {
             match lock.try_lock() {
                 Ok(()) => break,
                 Err(TryLockError::WouldBlock) => {}
                 Err(TryLockError::Error(error)) => return Err(error.into()),
+            }
+            // Whatever the other one does with its turn, nothing happens here until it ends.
+            if !stopped {
+                self.db.stop_clock(&open)?;
+                stopped = true;
             }
             if self.interrupted()? {
                 return Ok(false);
@@ -588,6 +596,7 @@ impl Crew {
             std::thread::sleep(Duration::from_millis(200));
         }
         self.db.resume_steps(&open)?;
+        self.db.start_clock(&open)?;
         Ok(true)
     }
 }

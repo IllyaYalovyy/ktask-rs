@@ -1,7 +1,7 @@
 //! Draws the screens. Whatever can be clicked is noted in `hits` while it is drawn.
-use super::{Action, App, Dialog, SCREENS, Screen, data::worked};
+use super::{Action, App, Dialog, SCREENS, Screen};
 use crate::{
-    db::{StepRow, Task, now},
+    db::{StepRow, Task, Worked, now},
     files::{Checks, Origin},
     stats,
     text::{amount, brief, duration, when},
@@ -395,6 +395,12 @@ fn took(step: &StepRow) -> String {
     duration(step.finished.unwrap_or_else(now) - step.started)
 }
 
+/// A task's working time, with `mark` before it if it may count a wait.
+fn total(worked: Worked, mark: &str) -> String {
+    let mark = if worked.approximate { mark } else { "" };
+    format!("{mark}{}", duration(worked.seconds))
+}
+
 /// Puts labelled marks side by side, on as many lines as they need.
 fn flow(parts: Vec<(String, Style)>, between: &str, width: u16) -> Vec<Line<'static>> {
     let mut lines = vec![Line::default()];
@@ -568,7 +574,13 @@ fn draw_current(app: &mut App, frame: &mut Frame, area: Rect) {
     if !app.data.developer.trim().is_empty() {
         about.push_str(&format!(" · developer {}", app.data.developer.trim()));
     }
-    top.push(Line::styled(about, QUIET));
+    let mut about = vec![Span::styled(about, QUIET)];
+    // First, so that no width cuts it off.
+    if let Some(worked) = app.data.worked.get(&task.id) {
+        let time = format!("Working time {}", total(*worked, "about "));
+        about.splice(0..0, [Span::raw(time).bold(), Span::styled(" · ", QUIET)]);
+    }
+    top.push(Line::from(about));
     let [upper, lower] =
         Layout::vertical([Constraint::Length(top.len() as u16 + 2), Constraint::Min(4)])
             .areas(area);
@@ -698,10 +710,11 @@ fn facts(app: &App, task: &Task, steps: &[StepRow]) -> String {
         sum(|s| s.cached),
         sum(|s| s.output)
     );
-    let time = worked(steps).map_or("none".into(), duration);
-    let (total, unread) = app.data.talk;
+    let time = app.data.worked.get(&task.id);
+    let time = time.map_or("none".into(), |worked| total(*worked, "about "));
+    let (messages, unread) = app.data.talk;
     format!(
-        "\n\n**Facts**\nComplexity {} · workflow {}\nWorking time {time}\nTokens {tokens}\nMessages {total}, {unread} unread\n{}",
+        "\n\n**Facts**\nComplexity {} · workflow {}\nWorking time {time}\nTokens {tokens}\nMessages {messages}, {unread} unread\n{}",
         task.complexity,
         task.workflow,
         models.join("\n")
@@ -740,15 +753,13 @@ fn draw_tasks(app: &mut App, frame: &mut Frame, area: Rect) {
             if history {
                 let closed = task.closed.map_or(String::new(), when);
                 let effort = app.data.efforts.get(&task.id).cloned().unwrap_or_default();
-                let took = match effort.seconds {
-                    0 => String::new(),
-                    seconds => duration(seconds),
-                };
+                let took = app.data.worked.get(&task.id);
+                let took = took.map_or(String::new(), |worked| total(*worked, "~"));
                 let lead = match effort.escalations {
                     0 => String::new(),
                     times => format!("⚑{times}"),
                 };
-                spans.push(Span::styled(format!("{closed:<13}{took:>7} "), QUIET));
+                spans.push(Span::styled(format!("{closed:<13}{took:>8} "), QUIET));
                 spans.push(Span::raw(format!("{:>4}{:>4}  ", task.run, effort.repairs)));
                 spans.push(Span::styled(format!("{lead:<5}"), Color::Yellow));
                 spans.push(Span::styled(
@@ -766,7 +777,7 @@ fn draw_tasks(app: &mut App, frame: &mut Frame, area: Rect) {
         .collect();
     let header = if history {
         format!(
-            "{:<8}{:<2}{:<3}{:<13}{:>7} {:>4}{:>4}  {:<5}{:<23}Title",
+            "{:<8}{:<2}{:<3}{:<13}{:>8} {:>4}{:>4}  {:<5}{:<23}Title",
             "  Task", "♥", "Sz", "Finished", "Took", "Att", "Rep", "Lead", "Developer"
         )
     } else {
@@ -993,14 +1004,15 @@ fn draw_projects(app: &mut App, frame: &mut Frame, area: Rect) {
             let counts = format!("{}/{}/{}", card.incoming, card.queued, card.history);
             let task = card.current.as_ref();
             let id = task.map_or(String::new(), |t| format!("#{}", t.id));
-            let time = card.elapsed().map_or(String::new(), duration);
+            let time = card.elapsed();
+            let time = time.map_or(String::new(), |worked| total(worked, "~"));
             let mut spans = vec![
                 Span::styled(format!("{glyph} "), color),
                 Span::raw(format!("{:<21}", clip(&card.project.name, 20))).bold(),
                 Span::raw(format!("{counts:>13}  ")),
                 Span::raw(format!("{id:<6}")),
                 Span::styled(format!("{status:<9}"), color),
-                Span::styled(format!("{time:>7}  "), QUIET),
+                Span::styled(format!("{time:>8}  "), QUIET),
                 Span::raw(task.map_or(String::new(), |t| t.title.clone())),
             ];
             if card.unread > 0 {
@@ -1011,7 +1023,7 @@ fn draw_projects(app: &mut App, frame: &mut Frame, area: Rect) {
         })
         .collect();
     let header = format!(
-        "  {:<21}{:>13}  {:<6}{:<9}{:>7}  Title",
+        "  {:<21}{:>13}  {:<6}{:<9}{:>8}  Title",
         "Project", "In/Queue/Done", "Task", "Status", "Time"
     );
     draw_list(

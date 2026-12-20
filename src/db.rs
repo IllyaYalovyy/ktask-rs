@@ -2,7 +2,7 @@
 use crate::{agent::Usage, files::Project};
 use anyhow::{Context, Result, bail};
 use rusqlite::{Connection, OptionalExtension, Row, Transaction, TransactionBehavior, params};
-use std::time::Duration;
+use std::{collections::HashMap, time::Duration};
 
 pub struct Db {
     pub conn: Connection,
@@ -126,14 +126,34 @@ pub struct StepRow {
     pub output: Option<i64>,
 }
 
-/// What a task took: working time, repairs, the developer's model, and how often the Lead had
-/// to step in because the work was stuck.
+/// What a task took: repairs, the developer's model, and how often the Lead had to step in
+/// because the work was stuck.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Effort {
-    pub seconds: i64,
     pub repairs: i64,
     pub model: String,
     pub escalations: i64,
+}
+
+/// How long a task was in progress: the time during which at least one step of its own work was
+/// under way and did not wait for a provider's limit. Steps side by side count once; replies of
+/// the Lead in Discussion are not the task's work.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Worked {
+    pub seconds: i64,
+    /// Some of it may be a wait that an earlier version did not record.
+    pub approximate: bool,
+}
+
+/// How much of the time the stretches cover together.
+fn covered(mut stretches: Vec<(i64, i64)>) -> i64 {
+    stretches.sort_unstable();
+    let (mut total, mut reached) = (0, i64::MIN);
+    for (from, to) in stretches {
+        total += (to - from.max(reached)).max(0);
+        reached = reached.max(to);
+    }
+    total
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -201,10 +221,53 @@ const RUNNER_DIED: &str = "
              WHERE later.task IS s.task AND later.id>s.id AND NOT later.by_reply
                AND later.sentence='Interrupted by the owner.')";
 
+/// Earlier versions did not record how long a step waited. It may have waited if its task
+/// reached a limit while it was open, or if it needed the Lead while a reply in Discussion had
+/// the Lead: a turn of the Lead, or a developer that asked for one. A reply whose process was
+/// lost ended no later than the next turn of the Lead that passed.
+const MAY_HAVE_WAITED: &str = "
+    UPDATE steps SET waits_unrecorded=1
+     WHERE task IS NOT NULL AND NOT by_reply AND coalesce(finished > started, 1) AND (
+       EXISTS (SELECT 1 FROM events e WHERE e.task = steps.task
+         AND e.text LIKE 'The % limit is reached%'
+         AND e.at >= steps.started AND (steps.finished IS NULL OR e.at <= steps.finished))
+       OR EXISTS (SELECT 1 FROM steps turn, steps reply
+         WHERE turn.kind='lead' AND turn.prompt IS NOT NULL AND NOT turn.by_reply
+           AND turn.task = steps.task AND (turn.id = steps.id OR steps.kind='developer'
+             AND turn.id > steps.id
+             AND (steps.finished IS NULL OR turn.started < steps.finished))
+           AND reply.kind='lead' AND reply.by_reply AND reply.started <= turn.started
+           AND (steps.finished IS NULL OR reply.started < steps.finished)
+           AND steps.started < CASE WHEN reply.state IN ('running','waiting','interrupted')
+             THEN coalesce((SELECT min(later.finished) FROM steps later WHERE later.kind='lead'
+                    AND later.prompt IS NOT NULL AND later.state='passed'
+                    AND later.id > reply.id), 9223372036854775807)
+             ELSE reply.finished END));";
+
+/// Whether the look of the operator in `s` can have been asked by the task's own run. Versions up
+/// to 0.8.0 did not record that a look was for a reply in Discussion, so one is left out only if
+/// the history shows that no step of the run can have asked. None could once the task was closed,
+/// as that ends its last run. Until then a step could if it had begun and was not over. One whose
+/// process was lost has no end of its own, and was over at the latest when a step began that the
+/// runner does not take beside it or within it.
+const RUNNER_COULD_HAVE_ASKED: &str = "
+    NOT EXISTS (SELECT 1 FROM tasks t
+     WHERE t.id = s.task AND t.closed < coalesce(s.finished, s.started))
+    AND EXISTS (SELECT 1 FROM steps asker
+     WHERE asker.task = s.task AND asker.id < s.id AND NOT asker.by_reply
+       AND asker.kind <> 'operator' AND asker.started <= s.started
+       AND CASE WHEN asker.finished IS NULL
+                  OR asker.state = 'interrupted' AND asker.finished = asker.started
+           THEN NOT EXISTS (SELECT 1 FROM steps later
+                  WHERE later.id > asker.id AND later.id < s.id AND NOT later.by_reply
+                    AND (later.kind IN ('developer','check','git')
+                      OR later.kind = 'reviewer' AND later.step <> asker.step))
+           ELSE asker.finished >= s.finished END)";
+
 /// Databases made before a column existed get it here. A new database gets it from the schema.
 fn add_new_columns(conn: &Connection) -> Result<()> {
     // With what fills the column for the rows that are there.
-    const COLUMNS: [(&str, &str, &str, &str); 4] = [
+    const COLUMNS: [(&str, &str, &str, &str); 5] = [
         ("tasks", "fault", "INTEGER NOT NULL DEFAULT 0", ""),
         ("steps", "until", "INTEGER", ""),
         // Stays empty for older checks: whether they changed files was not recorded.
@@ -214,6 +277,12 @@ fn add_new_columns(conn: &Connection) -> Result<()> {
             "by_reply",
             "INTEGER NOT NULL DEFAULT 0",
             WHO_OPENED,
+        ),
+        (
+            "steps",
+            "waits_unrecorded",
+            "INTEGER NOT NULL DEFAULT 0",
+            MAY_HAVE_WAITED,
         ),
     ];
     for (table, column, kind, fill) in COLUMNS {
@@ -342,9 +411,9 @@ impl Db {
     }
 
     /// What each task took, for the list of finished tasks.
-    pub fn efforts(&self) -> Result<std::collections::HashMap<i64, Effort>> {
+    pub fn efforts(&self) -> Result<HashMap<i64, Effort>> {
         let mut statement = self.conn.prepare(
-            "SELECT task, sum(coalesce(finished, started) - started),
+            "SELECT task,
                (SELECT coalesce(sum(m), 0) FROM
                  (SELECT max(round) AS m FROM steps WHERE task = s.task GROUP BY run)),
                coalesce((SELECT model || coalesce(' ' || effort, '') FROM steps d
@@ -355,14 +424,67 @@ impl Db {
         )?;
         let rows = statement.query_map([], |r| {
             let effort = Effort {
-                seconds: r.get(1)?,
-                repairs: r.get(2)?,
-                model: r.get(3)?,
-                escalations: r.get(4)?,
+                repairs: r.get(1)?,
+                model: r.get(2)?,
+                escalations: r.get(3)?,
             };
             Ok((r.get(0)?, effort))
         })?;
         Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// The working time of `task`, or of every task; one without any work has none. `running`
+    /// says whether the runner lives: a step that a dead one left is known to have lasted only
+    /// up to the last wait that was recorded for it.
+    pub fn worked(&self, task: Option<i64>, running: bool) -> Result<HashMap<i64, Worked>> {
+        let own = format!(
+            "NOT s.by_reply AND s.task IS NOT NULL AND (?1 IS NULL OR s.task = ?1)
+             AND (s.prompt IS NOT 'operator-look' OR {RUNNER_COULD_HAVE_ASKED})"
+        );
+        let mut waits: HashMap<i64, Vec<(i64, Option<i64>)>> = HashMap::new();
+        let mut statement = self.conn.prepare(&format!(
+            "SELECT w.step, w.since, w.until FROM waits w JOIN steps s ON s.id = w.step
+             WHERE {own} ORDER BY w.since"
+        ))?;
+        let mut rows = statement.query([task])?;
+        while let Some(row) = rows.next()? {
+            let wait = (row.get(1)?, row.get(2)?);
+            waits.entry(row.get(0)?).or_default().push(wait);
+        }
+        let mut tasks: HashMap<i64, (Vec<(i64, i64)>, bool)> = HashMap::new();
+        let mut statement = self.conn.prepare(&format!(
+            "SELECT s.task, s.id, s.started, s.finished, s.waits_unrecorded FROM steps s
+             WHERE {own}"
+        ))?;
+        let mut rows = statement.query([task])?;
+        let now = now();
+        while let Some(row) = rows.next()? {
+            let (stretches, approximate) = tasks.entry(row.get(0)?).or_default();
+            let mut from: i64 = row.get(2)?;
+            let end = row
+                .get::<_, Option<i64>>(3)?
+                .unwrap_or(if running { now } else { from });
+            let waits = waits.remove(&row.get(1)?).unwrap_or_default();
+            let recorded = waits.iter().map(|(since, until)| until.unwrap_or(*since));
+            let end = recorded.fold(end, i64::max);
+            for (since, until) in waits {
+                stretches.push((from, since.min(end)));
+                from = from.max(until.unwrap_or(end));
+            }
+            stretches.push((from, end));
+            *approximate |= row.get::<_, bool>(4)?;
+        }
+        let worked = |(id, (stretches, approximate))| {
+            let seconds = covered(stretches);
+            (
+                id,
+                Worked {
+                    seconds,
+                    approximate,
+                },
+            )
+        };
+        Ok(tasks.into_iter().map(worked).collect())
     }
 
     pub fn history(&self) -> Result<Vec<Task>> {
@@ -607,6 +729,28 @@ impl Db {
              WHERE id=?1",
             params![id, sentence, verified, now()],
         )?;
+        Ok(())
+    }
+
+    /// Records that nothing happens in these steps from now on, until `start_clock`: that is no
+    /// working time.
+    pub fn stop_clock(&self, steps: &[i64]) -> Result<()> {
+        for step in steps {
+            self.conn.execute(
+                "INSERT INTO waits (step, since) VALUES (?1, ?2)",
+                [*step, now()],
+            )?;
+        }
+        Ok(())
+    }
+
+    pub fn start_clock(&self, steps: &[i64]) -> Result<()> {
+        for step in steps {
+            self.conn.execute(
+                "UPDATE waits SET until=?2 WHERE step=?1 AND until IS NULL",
+                [*step, now()],
+            )?;
+        }
         Ok(())
     }
 

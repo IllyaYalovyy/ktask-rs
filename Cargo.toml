@@ -1,6 +1,6 @@
 [package]
 name = "ktask-mk4"
-version = "0.9.0"
+version = "0.10.0"
 edition = "2024"
 publish = false
 description = "ktask-mk4: an autonomous software factory you can see into and change"
