@@ -400,3 +400,147 @@ fn approve_a_protected_change_and_move_the_project() {
     assert!(world.ok(&["-p", "moved", "show", "1"]).contains("done"));
     screen.quit();
 }
+
+#[test]
+fn a_runner_that_dies_is_told_apart_from_a_pause_on_every_screen() {
+    let world = World::new();
+    world.fake("work.1.sh", "sleep 600");
+    world.fake("work.2.sh", "touch ok");
+    world.ok(&["add", "Alpha"]);
+    let mut runner = world.runner();
+    // The developer is at work, so the next Run's developer takes the second turn.
+    world.began("work.1");
+    let mut screen = Terminal::open(&world, 120, 32);
+    screen.until("▶ implement");
+    // As a crash or a restart of the computer would: it has no chance to say goodbye.
+    runner.kill().unwrap();
+    runner.wait().unwrap();
+
+    let current = screen.wait("that the work stopped, with Run", |s| {
+        s.contains("Stopped: The work on the queue ended unexpectedly") && s.contains("[r Run]")
+    });
+    assert!(
+        current.contains("! #1 Alpha") && current.contains("→  ! implement"),
+        "{current}"
+    );
+    for (key, shown) in [
+        ("2", "Queue, in order"),
+        ("3", "Incoming: nothing here"),
+        ("4", "History, newest first"),
+        ("5", "All topics"),
+        ("9", "Every text that steers the work"),
+        ("0", "Selected project"),
+    ] {
+        screen.keys(key);
+        let other = screen.until(shown);
+        assert!(other.contains("unexpectedly"), "{other}");
+        assert!(
+            !other.contains('▶') && !other.contains("aused") && !other.contains("Resume"),
+            "{other}"
+        );
+    }
+    let projects = screen.screen();
+    assert!(
+        projects.contains("! toy") && projects.contains("stopped"),
+        "{projects}"
+    );
+    screen.keys("2");
+    screen.until("Queue, in order");
+    screen.keys("\r");
+    let task = screen.until("Activity, newest first");
+    assert!(
+        task.contains("Stopped. ") && !task.contains("Active."),
+        "{task}"
+    );
+
+    let status = world.ok(&["status"]);
+    assert!(
+        status.contains("toy: Stopped: The work on the queue ended unexpectedly")
+            && status.contains("#1    stopped"),
+        "{status}"
+    );
+    let shown = world.ok(&["show", "1"]);
+    assert!(
+        shown.starts_with("#1    stopped")
+            && shown.contains("implement  interrupted")
+            && !shown.contains("running"),
+        "{shown}"
+    );
+    let projects = world.ok(&["projects"]);
+    assert!(projects.trim_end().ends_with(" stopped"), "{projects}");
+    assert!(
+        world
+            .refused(&["check-limit"])
+            .contains("Nothing waits for a limit.")
+    );
+
+    // Stop is the owner's own decision, so the crash is no longer what stands in the way.
+    screen.keys("q1");
+    screen.until("[s Stop]");
+    screen.keys("s");
+    let ready = screen.until("Ready. Run starts #1.");
+    assert!(!ready.contains("unexpectedly"), "{ready}");
+    screen.keys("r");
+    let done = screen.until("The queue is empty.");
+    assert!(!done.contains("unexpectedly"), "{done}");
+    screen.quit();
+}
+
+#[test]
+fn run_and_stop_on_the_screen_while_the_project_is_exported() {
+    let world = World::new();
+    world.fake("work.1.sh", "sleep 600");
+    world.fake("work.2.sh", "touch ok");
+    world.ok(&["add", "Alpha"]);
+    let mut runner = world.runner();
+    world.began("work.1");
+    runner.kill().unwrap();
+    runner.wait().unwrap();
+
+    let (mut export, mut archive) = world.busy_export();
+    let mut screen = Terminal::open(&world, 120, 32);
+    screen.wait("that the work stopped, with Run", |s| {
+        s.contains("unexpectedly") && s.contains("[r Run]")
+    });
+    screen.keys("r");
+    screen.until("toy is being exported. Try again when that has finished.");
+    screen.keys("s");
+    screen.until("Ready. Run starts #1.");
+    std::io::copy(&mut archive, &mut std::io::sink()).unwrap();
+    assert!(export.wait().unwrap().success());
+    // Only a new Run starts the work.
+    let status = world.ok(&["status"]);
+    assert!(status.contains("#1    ready"), "{status}");
+    screen.keys("r");
+    screen.until("The queue is empty.");
+    screen.quit();
+}
+
+#[test]
+fn a_crash_that_version_0_8_0_recorded_is_no_pause_either() {
+    let world = World::new();
+    world.name_the_developer_step_reply();
+    world.fake("work.1.sh", "touch ok");
+    world.left_by_0_8_0(include_str!("fixtures/0.8.0/died-asked.sql"));
+
+    // The screens are the first to look.
+    let mut screen = Terminal::open(&world, 120, 32);
+    let current = screen.until("Stopped: The work on the queue ended unexpectedly");
+    assert!(
+        current.contains("! #1 Alpha") && current.contains("[r Run]"),
+        "{current}"
+    );
+    assert!(
+        !current.contains("aused") && !current.contains("Resume"),
+        "{current}"
+    );
+    let status = world.ok(&["status"]);
+    assert!(status.contains("#1    stopped"), "{status}");
+    // Stop settles it for good, and a new Run goes on with the task.
+    screen.keys("s");
+    let ready = screen.until("Ready. Run starts #1.");
+    assert!(!ready.contains("unexpectedly"), "{ready}");
+    screen.keys("r");
+    screen.until("The queue is empty.");
+    screen.quit();
+}

@@ -1207,9 +1207,9 @@ fn the_owners_words_reach_a_working_developer() {
     world.ok(&["add", "Paint"]);
     world.fake("work.1.sh", "touch started; sleep 600");
     world.ok(&["run", "--detach"]);
-    support_wait(&world, "work.1");
+    world.began("work.1");
     world.ok(&["say", "--task", "1", "Make it blue."]);
-    support_wait(&world, "work.2");
+    world.began("work.2");
     let told = world.prompt("work.2");
     assert!(
         told.contains("Make it blue.") && told.contains("Change the colour first."),
@@ -1325,7 +1325,7 @@ fn pause_and_stop_keep_the_work_and_run_goes_on() {
     world.fake("work.2.sh", "touch ok");
     world.ok(&["add", "Long work", "--complexity", "L"]);
     world.ok(&["run", "--detach"]);
-    support_wait(&world, "work.1");
+    world.began("work.1");
     world.ok(&["stop"]);
     finish(&world);
     assert!(world.ok(&["status"]).contains("#1    ready"));
@@ -1535,7 +1535,7 @@ fn messages_sent_quickly_are_answered_once() {
         "while [ ! -e \"$FAKE/go\" ]; do sleep 0.05; done",
     );
     world.ok(&["say", "One."]);
-    support_wait(&world, "reply.1");
+    world.began("reply.1");
     world.ok(&["say", "Two."]);
     world.fake("go", "");
     // Waits for the others, as they hold the lock until everything is answered.
@@ -1583,7 +1583,7 @@ fn an_exported_project_goes_on_in_another_place() {
     world.fake("work.2.sh", "touch ok");
     world.ok(&["add", "Long work"]);
     world.ok(&["run", "--detach"]);
-    support_wait(&world, "work.1");
+    world.began("work.1");
     let file = world.path("toy.tar.gz");
     let file = file.to_str().unwrap();
     assert!(
@@ -1656,10 +1656,10 @@ fn a_limit_is_shown_as_waiting_and_checked_again_when_the_owner_asks() {
     );
     // The limit still holds, so it waits again, in the same session.
     world.ok(&["check-limit"]);
-    support_wait(&world, "work.2");
+    world.began("work.2");
     world.until(&["status"], "#1 waits.");
     world.ok(&["check-limit"]);
-    support_wait(&world, "work.3");
+    world.began("work.3");
     assert!(
         world
             .prompt("work.3")
@@ -1712,7 +1712,7 @@ fn a_reply_that_waits_for_a_limit_neither_hides_nor_blocks_the_work() {
     world.ok(&["say", "--task", "1", "How is it?"]);
     world.until(&["show", "1"], "reply      waiting");
     world.ok(&["run", "--detach"]);
-    support_wait(&world, "work.1");
+    world.began("work.1");
     let status = world.ok(&["status"]);
     assert!(
         status.contains("Working on #1: implement.") && status.contains("#1    active"),
@@ -1746,17 +1746,157 @@ fn a_reply_that_waits_for_a_limit_neither_hides_nor_blocks_the_work() {
     );
 }
 
-/// Waits for an agent's turn to begin, which the fake agent marks with a file.
-fn support_wait(world: &World, turn: &str) {
-    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
-    while world.prompt(turn).is_empty() {
+#[test]
+fn a_crash_stays_a_crash_while_the_lead_replies_and_the_project_is_exported() {
+    let world = World::new();
+    world.limit("work.1");
+    world.fake("work.2.sh", "touch ok");
+    world.fake(
+        "reply.1.sh",
+        "while [ ! -e \"$FAKE/go\" ]; do sleep 0.05; done",
+    );
+    world.ok(&["add", "Alpha"]);
+    let mut runner = world.runner();
+    world.until(&["status"], "#1 waits.");
+    runner.kill().unwrap();
+    runner.wait().unwrap();
+
+    // The Lead answers meanwhile. Its reply runs; what the dead runner waited for does not.
+    world.ok(&["say", "--task", "1", "What happened?"]);
+    world.began("reply.1");
+    let stopped = || {
+        let status = world.ok(&["status"]);
         assert!(
-            std::time::Instant::now() < deadline,
-            "{turn} never began: {}",
-            world.ok(&["status"])
+            status.contains("toy: Stopped: The work on the queue ended unexpectedly")
+                && status.contains("#1    stopped"),
+            "{status}"
         );
-        std::thread::sleep(std::time::Duration::from_millis(50));
+        assert!(world.ok(&["projects"]).trim_end().ends_with(" stopped"));
+    };
+    stopped();
+    let shown = world.ok(&["show", "1"]);
+    assert!(
+        shown.contains("reply      running") && shown.contains("implement  interrupted"),
+        "{shown}"
+    );
+    assert!(
+        world
+            .refused(&["check-limit"])
+            .contains("Nothing waits for a limit.")
+    );
+    world.fake("go", "");
+    world.until(&["discussion", "1"], "Understood.");
+
+    let (mut export, mut archive) = world.busy_export();
+    stopped();
+    let shown = world.ok(&["show", "1"]);
+    assert!(
+        shown.contains("implement  interrupted") && !shown.contains("running"),
+        "{shown}"
+    );
+    // A Run asked for now is refused at once, and nothing of it waits.
+    for run in [&["run", "--detach"][..], &["run"]] {
+        let refused = world.refused(run);
+        assert!(refused.contains("toy is being exported."), "{refused}");
     }
+    world.ok(&["stop"]);
+    std::io::copy(&mut archive, &mut std::io::sink()).unwrap();
+    assert!(export.wait().unwrap().success());
+    let status = world.ok(&["status"]);
+    assert!(
+        status.contains("toy: Ready. Run starts #1.") && status.contains("#1    ready"),
+        "{status}"
+    );
+    world.ok(&["run"]);
+    assert!(world.ok(&["show", "1"]).contains("#1    done"));
+}
+
+#[test]
+fn a_workflow_step_named_reply_is_the_runners() {
+    let world = World::new();
+    world.name_the_developer_step_reply();
+    world.limit("work.1");
+    world.limit("work.2");
+    world.fake(
+        "reply.1.sh",
+        "while [ ! -e \"$FAKE/go\" ]; do sleep 0.05; done",
+    );
+    world.ok(&["add", "Alpha"]);
+    let mut runner = world.runner();
+    world.until(&["status"], "#1 waits.");
+    // No reply is under way, so it is the runner that can ask again. It does, and waits again.
+    world.ok(&["check-limit"]);
+    world.began("work.2");
+    world.until(&["status"], "#1 waits.");
+    runner.kill().unwrap();
+    runner.wait().unwrap();
+
+    world.ok(&["say", "--task", "1", "What happened?"]);
+    world.began("reply.1");
+    let status = world.ok(&["status"]);
+    assert!(
+        status.contains("toy: Stopped: ") && status.contains("#1    stopped"),
+        "{status}"
+    );
+    let shown = world.ok(&["show", "1"]);
+    let steps: Vec<&str> = shown.lines().filter(|l| l.contains(" reply ")).collect();
+    assert!(
+        steps.len() == 2 && steps[0].contains("interrupted") && steps[1].contains("running"),
+        "{shown}"
+    );
+    assert!(
+        world
+            .refused(&["check-limit"])
+            .contains("Nothing waits for a limit.")
+    );
+    world.fake("go", "");
+    world.until(&["discussion", "1"], "Understood.");
+}
+
+#[test]
+fn what_version_0_8_0_recorded_reads_as_a_crash_or_a_pause_after_the_upgrade() {
+    let world = World::new();
+    world.name_the_developer_step_reply();
+    world.fake("work.1.sh", "touch ok");
+    let stopped = |when: &str| {
+        let status = world.ok(&["status"]);
+        assert!(
+            status.contains("toy: Stopped: The work on the queue ended unexpectedly")
+                && status.contains("#1    stopped"),
+            "{when}: {status}"
+        );
+    };
+    // The runner died, and nothing has looked since.
+    world.left_by_0_8_0(include_str!("fixtures/0.8.0/died.sql"));
+    stopped("died");
+    // The owner asked about it first, and the reply closed the step the runner died in.
+    world.left_by_0_8_0(include_str!("fixtures/0.8.0/died-asked.sql"));
+    stopped("asked");
+    stopped("looked again");
+    let shown = world.ok(&["show", "1"]);
+    assert!(
+        shown.contains("reply      interrupted") && !shown.contains("running"),
+        "{shown}"
+    );
+    // A pause in the same step, after that crash, is a pause.
+    world.left_by_0_8_0(include_str!("fixtures/0.8.0/paused.sql"));
+    for _ in 0..2 {
+        let status = world.ok(&["status"]);
+        assert!(
+            status.contains("toy: Paused at #1.") && status.contains("#1    paused"),
+            "{status}"
+        );
+    }
+    // Stop settles a crash, also as the first thing asked of the new version.
+    world.left_by_0_8_0(include_str!("fixtures/0.8.0/died-asked.sql"));
+    world.ok(&["stop"]);
+    let status = world.ok(&["status"]);
+    assert!(
+        status.contains("toy: Ready. Run starts #1.") && status.contains("#1    ready"),
+        "{status}"
+    );
+    world.ok(&["run"]);
+    assert!(world.ok(&["show", "1"]).contains("#1    done"));
 }
 
 /// Waits for the background runner to release its lock.

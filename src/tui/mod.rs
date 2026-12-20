@@ -494,8 +494,11 @@ impl App {
             if card.current.is_some()
                 || !card.incoming_is_empty
                 || !card.project.settings.schedule.is_empty()
+                || card.stopped
             {
-                list.push(('r', if paused { "Resume" } else { "Run" }, Action::Run));
+                // Only a pause is resumed; what stopped by itself is told to press Run.
+                let resume = paused && !card.stopped;
+                list.push(('r', if resume { "Resume" } else { "Run" }, Action::Run));
             }
             if paused {
                 list.push(('s', "Stop", Action::Stop));
@@ -740,11 +743,12 @@ impl App {
             }
             Action::Run => {
                 let card = self.card().context("Open a project first.")?;
-                engine::detach(&card.project, "__run")?;
+                engine::start(&card.project)?;
                 self.notice = "Starting.".into();
             }
             Action::CheckLimit => {
-                cli::check_limit(&self.card().context("Open a project first.")?.db)?;
+                let card = self.card().context("Open a project first.")?;
+                cli::check_limit(&card.project, &card.db)?;
                 self.notice = "Checking the limit now.".into();
             }
             Action::Pause | Action::Stop => {
@@ -1010,10 +1014,12 @@ impl App {
                 if typed != name {
                     bail!("Type {name} to confirm.");
                 }
-                let dir = self.home.project(name)?.dir;
+                let project = self.home.project(name)?;
+                // Not from under a runner or an export.
+                let _folder = engine::claim(&project)?;
                 self.open = None;
                 self.cards.clear();
-                std::fs::remove_dir_all(dir)?;
+                std::fs::remove_dir_all(project.dir)?;
                 self.load_projects()?;
                 return Ok(());
             }

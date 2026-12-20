@@ -29,6 +29,7 @@ fn state_style(state: &str) -> (&'static str, Color) {
         "done" | "passed" => ("✓", Color::Green),
         "waiting" => ("◷", Color::Yellow),
         "interrupted" | "paused" => ("‖", Color::Yellow),
+        "stopped" => ("!", Color::Red),
         _ => ("–", QUIET),
     }
 }
@@ -99,7 +100,7 @@ fn stopped_lines(app: &App, width: u16) -> Vec<Line<'static>> {
             _ => false,
         };
     let card = app.open.and_then(|i| app.cards.get(i));
-    match card.filter(|card| card.halted && !told) {
+    match card.filter(|card| card.stopped && !told) {
         Some(card) => wrap(&card.situation, width, Style::new().fg(Color::Red)),
         None => Vec::new(),
     }
@@ -458,6 +459,8 @@ fn diagram(
         let state = match rows.first() {
             // What an earlier round found there is to be done again.
             _ if index > at => "",
+            // Where the work was when it stopped, whatever the step had come to.
+            _ if here && standing == "stopped" => standing,
             Some(row) if index < at || row.round == task.round => row.state.as_str(),
             // It was passed by without running, or it is newer than this task.
             None if index < at => "skipped",
@@ -522,7 +525,7 @@ fn draw_current(app: &mut App, frame: &mut Frame, area: Rect) {
     let mut top: Vec<Line> = Vec::new();
     let situation = match (&app.looked_at, app.card()) {
         (None, Some(card)) if task.open() => card.situation.clone(),
-        _ => outcome(&task),
+        _ => outcome(&task, app.card().map_or("", |c| c.standing(&task))),
     };
     let standing = app.card().map_or("", |c| c.standing(&task));
     let (_, color) = state_style(standing);
@@ -642,13 +645,16 @@ fn clip(text: &str, width: usize) -> String {
     format!("{kept}…")
 }
 
-/// The state and why, as a sentence.
-fn outcome(task: &Task) -> String {
-    let state = match task.state.as_str() {
+/// What the task is really doing and why, as a sentence.
+fn outcome(task: &Task, standing: &str) -> String {
+    let state = match standing {
         "done" if task.manual => "Closed",
         "done" => "Delivered",
         "ready" => "Ready",
         "active" => "Active",
+        "waiting" => "Waiting",
+        "paused" => "Paused",
+        "stopped" => "Stopped",
         "blocked" => "Blocked",
         "failed" => "Failed",
         "incoming" => "Incoming",
@@ -767,7 +773,8 @@ fn draw_tasks(app: &mut App, frame: &mut Frame, area: Rect) {
         .map_or(String::new(), |task| {
             let mut text = format!("# {}\n", task.title);
             if !task.sentence.is_empty() {
-                text.push_str(&format!("{}\n", outcome(task)));
+                let standing = app.card().map_or("", |c| c.standing(task));
+                text.push_str(&format!("{}\n", outcome(task, standing)));
             }
             if !task.summary.is_empty() {
                 text.push_str(&format!("\n**Result**\n{}\n", task.summary));
@@ -954,14 +961,13 @@ fn draw_projects(app: &mut App, frame: &mut Frame, area: Rect) {
         .iter()
         .map(|card| {
             let status = match &card.current {
-                _ if card.halted => "stopped",
+                _ if card.stopped => "stopped",
                 Some(task) => card.standing(task),
                 None if card.waits => "waiting",
                 None if card.running => "active",
                 None => "idle",
             };
             let (glyph, color) = state_style(match status {
-                "stopped" => "failed",
                 "idle" => "",
                 other => other,
             });

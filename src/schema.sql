@@ -56,6 +56,8 @@ CREATE TABLE IF NOT EXISTS steps (
   step TEXT NOT NULL,
   -- lead, developer, reviewer, operator, check or git.
   kind TEXT NOT NULL,
+  -- A reply of the Lead in the discussion opened it, not the runner.
+  by_reply INTEGER NOT NULL DEFAULT 0,
   provider TEXT, model TEXT, effort TEXT, session TEXT,
   workflow TEXT, workflow_hash TEXT, prompt TEXT, prompt_hash TEXT,
   -- running, waiting, passed, failed, interrupted or error. A waiting step does nothing until

@@ -110,6 +110,7 @@ pub struct StepRow {
     pub run: i64,
     pub round: i64,
     pub step: String,
+    pub by_reply: bool,
     pub kind: String,
     pub model: String,
     pub session: Option<String>,
@@ -158,6 +159,8 @@ pub struct Message {
 /// What a step starts with; the rest is recorded when it ends.
 #[derive(Default)]
 pub struct NewStep<'a> {
+    /// A reply of the Lead in the discussion opens it, not the runner.
+    pub by_reply: bool,
     pub task: Option<&'a Task>,
     pub step: &'a str,
     pub kind: &'a str,
@@ -168,15 +171,52 @@ pub struct NewStep<'a> {
     pub tree: Option<&'a str>,
 }
 
+/// Earlier versions did not record who opened a step, but what they did record tells. A reply's
+/// own turn has its prompt and, unlike a step of a workflow, no workflow. An operator that a
+/// reply asked is one with no open step of the runner to have asked it. Nor did they record that
+/// a runner died, which is worked out from the steps later, see `recover_stop`.
+const WHO_OPENED: &str = "
+    INSERT OR REPLACE INTO meta VALUES ('stop_unrecorded', '1');
+    UPDATE steps SET by_reply=1
+     WHERE kind='lead' AND prompt='lead-reply' AND workflow_hash IS NULL;
+    UPDATE steps SET by_reply=1
+     WHERE prompt='operator-look' AND state IN ('running','waiting') AND NOT EXISTS (
+       SELECT 1 FROM steps asker WHERE asker.state IN ('running','waiting')
+         AND asker.kind<>'operator' AND NOT asker.by_reply AND asker.task IS steps.task);";
+
+/// What a step says that was found open with nobody working on it.
+const ABANDONED: &str = "ktask-mk4 ended during this step.";
+
+/// Whether a runner of an earlier version died. It left a step of its own open, or one that a
+/// reply or a later runner closed where the work still stands. A pause recorded after that step
+/// says that the work went on and the owner paused it. ?1 is `ABANDONED`.
+const RUNNER_DIED: &str = "
+    SELECT 1 FROM steps s LEFT JOIN tasks t ON t.id = s.task
+     WHERE NOT s.by_reply
+       AND (s.state IN ('running','waiting')
+              AND (s.task IS NULL OR t.state='active' AND s.run=t.run)
+         OR s.sentence=?1 AND t.state='active' AND s.run=t.run AND s.round=t.round
+              AND s.step=t.cursor)
+       AND NOT EXISTS (SELECT 1 FROM steps later
+             WHERE later.task IS s.task AND later.id>s.id AND NOT later.by_reply
+               AND later.sentence='Interrupted by the owner.')";
+
 /// Databases made before a column existed get it here. A new database gets it from the schema.
 fn add_new_columns(conn: &Connection) -> Result<()> {
-    const COLUMNS: [(&str, &str, &str); 3] = [
-        ("tasks", "fault", "INTEGER NOT NULL DEFAULT 0"),
-        ("steps", "until", "INTEGER"),
+    // With what fills the column for the rows that are there.
+    const COLUMNS: [(&str, &str, &str, &str); 4] = [
+        ("tasks", "fault", "INTEGER NOT NULL DEFAULT 0", ""),
+        ("steps", "until", "INTEGER", ""),
         // Stays empty for older checks: whether they changed files was not recorded.
-        ("steps", "verified_tree", "TEXT"),
+        ("steps", "verified_tree", "TEXT", ""),
+        (
+            "steps",
+            "by_reply",
+            "INTEGER NOT NULL DEFAULT 0",
+            WHO_OPENED,
+        ),
     ];
-    for (table, column, kind) in COLUMNS {
+    for (table, column, kind, fill) in COLUMNS {
         let known = |name: &str| {
             conn.query_row(
                 "SELECT count(*) FROM pragma_table_info(?1) WHERE ?2 IN ('', name)",
@@ -185,18 +225,23 @@ fn add_new_columns(conn: &Connection) -> Result<()> {
             )
         };
         if known("")? > 0 && known(column)? == 0 {
-            // Two processes can open an old database at once: the second one finds it done.
-            let added = conn.execute(
-                &format!("ALTER TABLE {table} ADD COLUMN {column} {kind}"),
-                [],
-            );
+            // Two processes can open an old database at once: the second one waits, and finds
+            // the column there and filled.
+            let change = Transaction::new_unchecked(conn, TransactionBehavior::Immediate)?;
             if known(column)? == 0 {
-                added?;
+                conn.execute_batch(&format!(
+                    "ALTER TABLE {table} ADD COLUMN {column} {kind}; {fill}"
+                ))?;
             }
+            change.commit()?;
         }
     }
     Ok(())
 }
+
+/// The steps that wait for a limit while their process lives: ?1 the reply's, ?2 the runner's.
+const ASKS_AGAIN: &str = "state='waiting' AND until IS NOT NULL
+                          AND CASE WHEN by_reply THEN ?1 ELSE ?2 END";
 
 const TASKS: &str = "SELECT t.*, (SELECT group_concat(needs) FROM needs WHERE task = t.id) AS needs
                      FROM tasks t";
@@ -517,8 +562,8 @@ impl Db {
         let task = new.task;
         self.conn.execute(
             "INSERT INTO steps (task, run, round, step, kind, provider, model, effort, workflow,
-               workflow_hash, prompt, prompt_hash, command, tree, state, started)
-             VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,'running',?15)",
+               workflow_hash, prompt, prompt_hash, command, tree, state, started, by_reply)
+             VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,'running',?15,?16)",
             params![
                 task.map(|t| t.id),
                 task.map_or(0, |t| t.run),
@@ -534,7 +579,8 @@ impl Db {
                 new.prompt.map(|p| p.1),
                 new.command,
                 new.tree,
-                now()
+                now(),
+                new.by_reply
             ],
         )?;
         Ok(self.conn.last_insert_rowid())
@@ -596,11 +642,20 @@ impl Db {
         )?)
     }
 
-    /// Makes every waiting step ask its provider at once. Returns whether there was one.
-    pub fn check_limits(&self) -> Result<bool> {
+    /// Whether a step waits for a limit and its process is there to ask again.
+    pub fn limited(&self, replying: bool, running: bool) -> Result<bool> {
+        Ok(self.conn.query_row(
+            &format!("SELECT EXISTS (SELECT 1 FROM steps WHERE {ASKS_AGAIN})"),
+            [replying, running],
+            |r| r.get(0),
+        )?)
+    }
+
+    /// Makes every such step ask its provider at once. Returns whether there was one.
+    pub fn check_limits(&self, replying: bool, running: bool) -> Result<bool> {
         let asked = self.conn.execute(
-            "UPDATE steps SET until=0 WHERE state='waiting' AND until IS NOT NULL",
-            [],
+            &format!("UPDATE steps SET until=0 WHERE {ASKS_AGAIN}"),
+            [replying, running],
         )?;
         Ok(asked > 0)
     }
@@ -611,8 +666,8 @@ impl Db {
         Ok(self
             .conn
             .query_row(
-                "SELECT sentence FROM steps WHERE state='waiting' AND step<>'reply'
-                   AND NOT EXISTS (SELECT 1 FROM steps WHERE state='running' AND step<>'reply')
+                "SELECT sentence FROM steps WHERE state='waiting' AND NOT by_reply
+                   AND NOT EXISTS (SELECT 1 FROM steps WHERE state='running' AND NOT by_reply)
                  ORDER BY id DESC LIMIT 1",
                 [],
                 |r| r.get(0),
@@ -620,13 +675,29 @@ impl Db {
             .optional()?)
     }
 
+    /// Once after an upgrade, and only while no runner works: records `reason` as why the queue
+    /// stopped if the steps show that a runner of the earlier version died. A reason that is
+    /// recorded already stays.
+    pub fn recover_stop(&self, reason: &str) -> Result<()> {
+        if self.meta("stop_unrecorded")?.is_empty() {
+            return Ok(());
+        }
+        self.conn.execute(
+            &format!(
+                "UPDATE meta SET value=?2 WHERE key='halted' AND value=''
+                   AND EXISTS ({RUNNER_DIED})"
+            ),
+            [ABANDONED, reason],
+        )?;
+        self.set_meta("stop_unrecorded", "")
+    }
+
     /// Ends what a process left open that is gone: the runner, or the one that replies.
     pub fn end_abandoned(&self, replies: bool) -> Result<()> {
         self.conn.execute(
-            "UPDATE steps SET state='interrupted', sentence='ktask-mk4 ended during this step.',
-               finished=started, until=NULL
-             WHERE state IN ('running','waiting') AND (step='reply') = ?1",
-            [replies],
+            "UPDATE steps SET state='interrupted', sentence=?2, finished=started, until=NULL
+             WHERE state IN ('running','waiting') AND by_reply = ?1",
+            params![replies, ABANDONED],
         )?;
         Ok(())
     }
@@ -666,6 +737,7 @@ impl Db {
                 run: row.get("run")?,
                 round: row.get("round")?,
                 step: row.get("step")?,
+                by_reply: row.get("by_reply")?,
                 kind: row.get("kind")?,
                 model: [model, effort]
                     .into_iter()

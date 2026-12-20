@@ -260,6 +260,61 @@ impl World {
         self.fake(&format!("{turn}.limit"), &(now + 86_400).to_string());
     }
 
+    /// A runner of its own, for a test to end as a crash would.
+    pub fn runner(&self) -> std::process::Child {
+        self.command(env!("CARGO_BIN_EXE_ktask-mk4"), "toy")
+            .arg("run")
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .unwrap()
+    }
+
+    /// An export that stays busy, holding the project, until the caller reads the archive to
+    /// its end.
+    pub fn busy_export(&self) -> (std::process::Child, std::process::ChildStdout) {
+        // Too much to fit in a pipe.
+        let mut noise = vec![0; 1 << 20];
+        let mut random = fs::File::open("/dev/urandom").unwrap();
+        std::io::Read::read_exact(&mut random, &mut noise).unwrap();
+        fs::write(self.path("mk4/projects/toy/artifacts/noise"), noise).unwrap();
+        let mut export = self
+            .command(env!("CARGO_BIN_EXE_ktask-mk4"), "toy")
+            .args(["export", "-"])
+            .stdout(std::process::Stdio::piped())
+            .spawn()
+            .unwrap();
+        let mut archive = export.stdout.take().unwrap();
+        // Once it writes, it has the project.
+        std::io::Read::read_exact(&mut archive, &mut [0; 1]).unwrap();
+        (export, archive)
+    }
+
+    /// Puts in place of the project's database what version 0.8.0 wrote, see `tests/fixtures`.
+    pub fn left_by_0_8_0(&self, dump: &str) {
+        let file = self.path("mk4/projects/toy/project.db");
+        for end in ["", "-wal", "-shm"] {
+            fs::remove_file(file.with_extension(format!("db{end}"))).ok();
+        }
+        let db = rusqlite::Connection::open(file).unwrap();
+        // A dump lists its tables in no order that their references allow.
+        db.pragma_update(None, "foreign_keys", false).unwrap();
+        db.execute_batch(dump).unwrap();
+    }
+
+    /// The bundled workflow with its developer step named `reply`, as 0.8.0 had it when it wrote
+    /// the fixtures.
+    pub fn name_the_developer_step_reply(&self) {
+        let workflow = self.ok(&["files", "show", "workflows/end-to-end.yaml"]);
+        assert!(workflow.contains("- id: implement"), "{workflow}");
+        fs::create_dir_all(self.path("mk4/workflows")).unwrap();
+        fs::write(
+            self.path("mk4/workflows/end-to-end.yaml"),
+            workflow.replace("- id: implement", "- id: reply"),
+        )
+        .unwrap();
+    }
+
     /// Waits until a command prints `text` and returns what it printed.
     pub fn until(&self, args: &[&str], text: &str) -> String {
         let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
@@ -271,6 +326,20 @@ impl World {
             assert!(
                 std::time::Instant::now() < deadline,
                 "{args:?} never printed {text:?}:\n{printed}"
+            );
+            std::thread::sleep(std::time::Duration::from_millis(50));
+        }
+    }
+
+    /// Waits for an agent's turn to begin, which the fake agent marks with a file. The step is
+    /// recorded as running before that, so a test that ends the runner waits for this.
+    pub fn began(&self, turn: &str) {
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
+        while self.prompt(turn).is_empty() {
+            assert!(
+                std::time::Instant::now() < deadline,
+                "{turn} never began: {}",
+                self.ok(&["status"])
             );
             std::thread::sleep(std::time::Duration::from_millis(50));
         }

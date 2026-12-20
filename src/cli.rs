@@ -175,6 +175,8 @@ pub fn main() -> Result<()> {
             for project in home.projects()? {
                 let state = if engine::running(&project) {
                     "running"
+                } else if engine::stopped(&project, &Db::open(&project)?)?.is_some() {
+                    "stopped"
                 } else {
                     ""
                 };
@@ -237,7 +239,7 @@ pub fn main() -> Result<()> {
     match command {
         Cmd::Export { file, no_logs } => transfer::export(&project, &file, !no_logs)?,
         Cmd::Run { detach: true } => {
-            engine::detach(&project, "__run")?;
+            engine::start(&project)?;
             println!("{} runs in the background.", project.name);
         }
         Cmd::Run { detach: false } | Cmd::RunHere => engine::run(project)?,
@@ -252,14 +254,15 @@ pub fn main() -> Result<()> {
         Cmd::Pause => engine::control(&project, &db, "pause")?,
         Cmd::Stop => engine::control(&project, &db, "stop")?,
         Cmd::CheckLimit => {
-            check_limit(&db)?;
+            check_limit(&project, &db)?;
             println!("Checking the limit now.");
         }
         Cmd::Status => {
             println!("{}: {}", project.name, situation(&project, &db)?);
             let (running, waits) = (engine::running(&project), db.runner_waits()?);
+            let stopped = engine::stopped(&project, &db)?.is_some();
             for task in db.queue()? {
-                let state = standing(&task, running, waits.is_some());
+                let state = standing(&task, running, waits.is_some(), stopped);
                 println!("{}", line(&task, state));
             }
             let incoming = db.incoming()?.len();
@@ -424,6 +427,8 @@ pub fn retry(project: &Project, db: &Db, id: i64, fresh: bool) -> Result<()> {
         if engine::running(project) {
             bail!("Pause the runner first.");
         }
+        // Neither a runner nor an export may use the branches that this renames.
+        let _folder = engine::claim(project)?;
         crate::git::Repo::open(project)?.restart(id, db.task(id)?.run)?;
         db.set(id, "cursor", None::<String>)?;
     }
@@ -492,7 +497,7 @@ pub fn edit_file(project: &Project, name: &str, here: bool) -> Result<()> {
 pub fn situation(project: &Project, db: &Db) -> Result<String> {
     let running = engine::running(project);
     let waits = db.runner_waits()?;
-    let halted = db.meta("halted")?;
+    let stopped = engine::stopped(project, db)?;
     let task = db.next()?;
     Ok(match task {
         Some(task) if running => match (waits, &task.cursor) {
@@ -504,23 +509,26 @@ pub fn situation(project: &Project, db: &Db) -> Result<String> {
             Some(reason) => format!("The Lead waits to look through Incoming. {reason}"),
             None => "The Lead looks through Incoming.".into(),
         },
-        _ if !halted.is_empty() => format!("Stopped: {halted}"),
-        Some(task) if task.state == "active" => format!("Paused at #{}.", task.id),
-        Some(task) => format!("Ready. Run starts #{}.", task.id),
-        None => match db.queue()?.first() {
-            Some(task) => format!(
-                "Nothing can run. #{} is {}. {}",
-                task.id, task.state, task.sentence
-            ),
-            None => "The queue is empty.".into(),
+        task => match (stopped, task) {
+            (Some(why), _) => format!("Stopped: {why}"),
+            (None, Some(task)) if task.state == "active" => format!("Paused at #{}.", task.id),
+            (None, Some(task)) => format!("Ready. Run starts #{}.", task.id),
+            (None, None) => match db.queue()?.first() {
+                Some(task) => format!(
+                    "Nothing can run. #{} is {}. {}",
+                    task.id, task.state, task.sentence
+                ),
+                None => "The queue is empty.".into(),
+            },
         },
     })
 }
 
 /// What a task is really doing: an active one works only while a runner does, and not while that
-/// waits for a provider.
-pub fn standing(task: &Task, running: bool, waits: bool) -> &str {
+/// waits for a provider. Without a runner it is paused only if the work did not stop by itself.
+pub fn standing(task: &Task, running: bool, waits: bool, stopped: bool) -> &str {
     match task.state.as_str() {
+        "active" if stopped => "stopped",
         "active" if !running => "paused",
         "active" if waits => "waiting",
         state => state,
@@ -532,11 +540,7 @@ pub fn steps(project: &Project, db: &Db, task: i64) -> Result<Vec<StepRow>> {
     let mut steps = db.steps(task)?;
     let (running, replying) = (engine::running(project), engine::replying(project));
     for step in steps.iter_mut().filter(|s| s.finished.is_none()) {
-        if !(if step.step == "reply" {
-            replying
-        } else {
-            running
-        }) {
+        if !(if step.by_reply { replying } else { running }) {
             step.state = "interrupted".into();
             step.sentence = "ktask-mk4 ended during this step.".into();
             step.finished = Some(step.started);
@@ -546,8 +550,8 @@ pub fn steps(project: &Project, db: &Db, task: i64) -> Result<Vec<StepRow>> {
 }
 
 /// Makes work that waits for a usage limit ask its provider at once.
-pub fn check_limit(db: &Db) -> Result<()> {
-    if !db.check_limits()? {
+pub fn check_limit(project: &Project, db: &Db) -> Result<()> {
+    if !db.check_limits(engine::replying(project), engine::running(project))? {
         bail!("Nothing waits for a limit.");
     }
     Ok(())
@@ -568,7 +572,8 @@ fn line(task: &Task, state: &str) -> String {
 fn show(project: &Project, db: &Db, id: i64) -> Result<()> {
     let task = db.task(id)?;
     let (running, waits) = (engine::running(project), db.runner_waits()?.is_some());
-    let state = standing(&task, running, waits);
+    let stopped = engine::stopped(project, db)?.is_some();
+    let state = standing(&task, running, waits, stopped);
     println!("{}\n{}\n", line(&task, state), task.sentence);
     println!("{}\n", text::brief(&task));
     for (name, body) in [("Result", &task.summary), ("Demonstration", &task.demo)] {

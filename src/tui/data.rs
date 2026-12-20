@@ -23,8 +23,8 @@ pub struct Card {
     pub waits: bool,
     /// Something waits for a provider's limit: the runner or a reply of the Lead.
     pub limited: bool,
-    /// The runner ended with an error.
-    pub halted: bool,
+    /// The queue stopped without the owner asking for it.
+    pub stopped: bool,
     pub queued: usize,
     pub incoming: usize,
     pub incoming_is_empty: bool,
@@ -100,7 +100,7 @@ impl App {
                     situation: String::new(),
                     waits: false,
                     limited: false,
-                    halted: false,
+                    stopped: false,
                     queued: 0,
                     incoming: 0,
                     incoming_is_empty: true,
@@ -263,7 +263,7 @@ impl App {
                     data.messages = db.messages("m.topic = ?1", topic.id)?;
                     if engine::replying(&card.project) {
                         let waits = db.query_steps(
-                            "WHERE step='reply' AND state='waiting' AND task IS ?1",
+                            "WHERE by_reply AND state='waiting' AND task IS ?1",
                             [topic.task],
                         )?;
                         data.reply_waits = waits.into_iter().next().map(|s| s.sentence);
@@ -354,19 +354,14 @@ impl Card {
         self.situation = cli::situation(&self.project, &self.db)?;
         let replying = engine::replying(&self.project);
         self.waits = self.running && self.db.runner_waits()?.is_some();
-        self.limited = self.db.conn.query_row(
-            "SELECT EXISTS (SELECT 1 FROM steps WHERE state='waiting'
-               AND CASE step WHEN 'reply' THEN ?1 ELSE ?2 END)",
-            [replying, self.running],
-            |r| r.get(0),
-        )?;
+        self.limited = self.db.limited(replying, self.running)?;
         self.queued = queue.len();
-        self.halted = !self.db.meta("halted")?.is_empty() && !self.running;
+        self.stopped = engine::stopped(&self.project, &self.db)?.is_some();
         self.attention = queue
             .iter()
             .filter(|t| matches!(t.state.as_str(), "blocked" | "failed"))
             .count()
-            + usize::from(self.halted);
+            + usize::from(self.stopped);
         let count = |query: &str| self.db.conn.query_row(query, [], |r| r.get::<_, i64>(0));
         self.incoming = count("SELECT count(*) FROM tasks WHERE state='incoming'")? as usize;
         self.incoming_is_empty = self.incoming == 0;
@@ -378,7 +373,7 @@ impl Card {
 
     /// What a task of this project is really doing.
     pub fn standing<'a>(&self, task: &'a Task) -> &'a str {
-        cli::standing(task, self.running, self.waits)
+        cli::standing(task, self.running, self.waits, self.stopped)
     }
 
     /// How long the active task has been worked on, without the time it stood still.

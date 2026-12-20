@@ -184,6 +184,7 @@ impl Crew {
         self.db
             .remember_version(ask.prompt.hash(), ask.prompt.name(), ask.prompt.source())?;
         let step = self.db.start_step(&NewStep {
+            by_reply: !self.obeys,
             task: ask.task,
             step: ask.step,
             kind: ask.kind,

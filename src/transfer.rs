@@ -27,9 +27,13 @@ const KEPT: [&str; 6] = [
 
 /// Writes the archive to a new file, or to standard output for `-`.
 pub fn export(project: &Project, file: &str, logs: bool) -> Result<()> {
-    let Some(_lock) = engine::lock(project)? else {
+    if engine::running(project) {
         bail!("Pause {} first.", project.name);
-    };
+    }
+    let _folder = engine::claim(project)?;
+    // Tells whoever is refused meanwhile why.
+    let exporting = File::create(project.dir.join("export.lock"))?;
+    exporting.lock()?;
     let db = Db::open(project)?;
     let staging = project.dir.join("tmp/export");
     if staging.exists() {

@@ -62,10 +62,46 @@ enum Outcome {
 
 const MOVES: usize = 5;
 
-/// Held while a runner works. `None` when another one already does.
-pub fn lock(project: &Project) -> Result<Option<File>> {
+/// What the owner reads when a runner could not say how it ended: it was killed, or it crashed,
+/// or the computer went down.
+const DIED: &str = "The work on the queue ended unexpectedly, without a Pause or Stop from you. It is kept as far as it got, and Run goes on with it.";
+
+/// Refuses while a runner or an export has the project's folder.
+fn free(project: &Project) -> Result<()> {
+    if running(project) {
+        bail!("{} is already running.", project.name);
+    }
+    if held(project, "export.lock") {
+        bail!(
+            "{} is being exported. Try again when that has finished.",
+            project.name
+        );
+    }
+    Ok(())
+}
+
+/// The use of the project's folder, which only one has at a time: a runner, an export, or
+/// whoever rewrites or removes it. It says nothing about whether a runner is alive. While a
+/// runner or an export has it, this refuses; anyone else is done in a moment and waited for.
+pub fn claim(project: &Project) -> Result<File> {
+    let file = File::create(project.dir.join("project.lock"))?;
+    loop {
+        // Also a runner of an earlier version, which holds only its own lock.
+        free(project)?;
+        match file.try_lock() {
+            Ok(()) => return Ok(file),
+            Err(std::fs::TryLockError::WouldBlock) => {}
+            Err(std::fs::TryLockError::Error(error)) => return Err(error.into()),
+        }
+        std::thread::sleep(Duration::from_millis(50));
+    }
+}
+
+/// Keeps runners from starting while it is held, for whoever looks at what the last one left
+/// behind. Any number can hold it at once. `None` while a runner works.
+fn idle(project: &Project) -> Result<Option<File>> {
     let file = File::create(project.dir.join("runner.lock"))?;
-    match file.try_lock() {
+    match file.try_lock_shared() {
         Ok(()) => Ok(Some(file)),
         Err(std::fs::TryLockError::WouldBlock) => Ok(None),
         Err(std::fs::TryLockError::Error(error)) => Err(error.into()),
@@ -91,6 +127,21 @@ pub fn replying(project: &Project) -> bool {
     held(project, "reply.lock")
 }
 
+/// Why the queue stopped without the owner asking for it, if it did.
+pub fn stopped(project: &Project, db: &Db) -> Result<Option<String>> {
+    let Some(_idle) = idle(project)? else {
+        return Ok(None);
+    };
+    db.recover_stop(DIED)?;
+    Ok(Some(db.meta("halted")?).filter(|why| !why.is_empty()))
+}
+
+/// Starts a runner in the background, or says at once why it cannot.
+pub fn start(project: &Project) -> Result<()> {
+    free(project)?;
+    detach(project, "__run")
+}
+
 /// Starts a runner, or a reply of the Lead, that lives on when this program ends.
 pub fn detach(project: &Project, command: &str) -> Result<()> {
     let log = File::options()
@@ -112,63 +163,69 @@ pub fn detach(project: &Project, command: &str) -> Result<()> {
 
 /// Asks a working runner to pause or stop. Without one, a stop takes effect at once.
 pub fn control(project: &Project, db: &Db, what: &str) -> Result<()> {
-    if running(project) {
+    let Some(_idle) = idle(project)? else {
         return db.set_meta("control", what);
-    }
-    if what == "stop"
-        && let Some(task) = db.next()?.filter(|t| t.state == "active")
-    {
-        db.transition(
-            task.id,
-            "ready",
-            "Stopped by the owner. The work so far is kept.",
-        )?;
+    };
+    if what == "stop" {
+        // The owner has now stopped the work, however it had ended before, also under an
+        // earlier version.
+        db.recover_stop(DIED)?;
+        db.set_meta("halted", "")?;
+        if let Some(task) = db.next()?.filter(|t| t.state == "active") {
+            db.transition(
+                task.id,
+                "ready",
+                "Stopped by the owner. The work so far is kept.",
+            )?;
+        }
     }
     Ok(())
 }
 
 /// Works through the queue until it is empty, or the owner or a problem stops it.
 pub fn run(project: Project) -> Result<()> {
-    // A screen that looks at the lock holds it for a moment; another runner keeps it.
-    let mut held = None;
-    for _ in 0..20 {
-        held = lock(&project)?;
-        if held.is_some() {
-            break;
-        }
-        std::thread::sleep(Duration::from_millis(50));
-    }
-    let Some(_lock) = held else {
-        bail!("{} is already running.", project.name);
-    };
+    let _folder = claim(&project)?;
+    // Says that a runner is alive. Those that look hold it for a moment.
+    let alive = File::create(project.dir.join("runner.lock"))?;
+    alive.lock()?;
     let crew = Crew::open(project, true)?;
     crew.db.set_meta("control", "")?;
-    crew.db.set_meta("halted", "")?;
-    // Only a runner that died leaves a step open. A reply of the Lead is a process of its own.
-    crew.db.end_abandoned(false)?;
-    crew.remove_old_logs()?;
-    process::remove_old_scratch();
-    let end = crew.run_queue();
-    let control = crew.db.meta("control")?;
-    if control == "stop"
-        && let Some(task) = crew.db.next()?.filter(|t| t.state == "active")
-    {
-        Repo::open(&crew.project)?.save(task.id)?;
-        crew.db.transition(
-            task.id,
-            "ready",
-            "Stopped by the owner. The work so far is kept.",
-        )?;
-    }
+    // What an earlier version left is settled before this runner writes its own.
+    crew.db.recover_stop(DIED)?;
+    // Stays if this process ends before it can say how it ended.
+    crew.db.set_meta("halted", DIED)?;
+    let end = crew.work();
     crew.db.set_meta("control", "")?;
-    if let Err(error) = &end {
-        crew.db.set_meta("halted", &format!("{error:#}"))?;
-        crew.db.event(None, &format!("Stopped: {error:#}"))?;
+    let why = end.as_ref().err().map(|error| format!("{error:#}"));
+    crew.db
+        .set_meta("halted", why.as_deref().unwrap_or_default())?;
+    if let Some(why) = why {
+        crew.db.event(None, &format!("Stopped: {why}"))?;
     }
     end
 }
 
 impl Crew {
+    /// Everything a runner does while it holds the lock.
+    fn work(&self) -> Result<()> {
+        // Only a runner that died leaves a step open. A reply of the Lead is a process of its own.
+        self.db.end_abandoned(false)?;
+        self.remove_old_logs()?;
+        process::remove_old_scratch();
+        let end = self.run_queue();
+        if self.db.meta("control")? == "stop"
+            && let Some(task) = self.db.next()?.filter(|t| t.state == "active")
+        {
+            Repo::open(&self.project)?.save(task.id)?;
+            self.db.transition(
+                task.id,
+                "ready",
+                "Stopped by the owner. The work so far is kept.",
+            )?;
+        }
+        end
+    }
+
     /// The database keeps what happened; only the files of long finished steps go.
     fn remove_old_logs(&self) -> Result<()> {
         let days = self.config.keep_logs_days;
