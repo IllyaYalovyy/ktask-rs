@@ -612,7 +612,7 @@ pub fn steps(project: &Project, db: &Db, task: i64) -> Result<Vec<StepRow>> {
         if !(if step.by_reply { replying } else { running }) {
             step.state = "interrupted".into();
             step.sentence = "ktask-mk4 ended during this step.".into();
-            step.finished = Some(step.started);
+            step.finished = Some(step.alive.unwrap_or(step.started).max(step.started));
         }
     }
     Ok(steps)

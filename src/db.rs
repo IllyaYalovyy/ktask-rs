@@ -127,6 +127,8 @@ pub struct StepRow {
     pub dir: String,
     pub started: i64,
     pub finished: Option<i64>,
+    /// While it is open: the last moment its process was seen working on it.
+    pub alive: Option<i64>,
     pub input: Option<i64>,
     pub cached: Option<i64>,
     pub output: Option<i64>,
@@ -147,7 +149,8 @@ pub struct Effort {
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Worked {
     pub seconds: i64,
-    /// Some of it may be a wait that an earlier version did not record.
+    /// Some of it may be a wait that an earlier version did not record, or it may miss the end
+    /// of a step whose process was lost.
     pub approximate: bool,
 }
 
@@ -275,7 +278,7 @@ const RUNNER_COULD_HAVE_ASKED: &str = "
 /// Databases made before a column existed get it here. A new database gets it from the schema.
 fn add_new_columns(conn: &Connection) -> Result<()> {
     // With what fills the column for the rows that are there.
-    const COLUMNS: [(&str, &str, &str, &str); 7] = [
+    const COLUMNS: [(&str, &str, &str, &str); 8] = [
         ("tasks", "fault", "INTEGER NOT NULL DEFAULT 0", ""),
         ("tasks", "edge_case", "INTEGER NOT NULL DEFAULT 0", ""),
         // Older findings keep only their title, label and reason.
@@ -283,6 +286,8 @@ fn add_new_columns(conn: &Connection) -> Result<()> {
         ("steps", "until", "INTEGER", ""),
         // Stays empty for older checks: whether they changed files was not recorded.
         ("steps", "verified_tree", "TEXT", ""),
+        // Older steps that a process left open lost what they had worked.
+        ("steps", "alive", "INTEGER", ""),
         (
             "steps",
             "by_reply",
@@ -445,8 +450,10 @@ impl Db {
     }
 
     /// The working time of `task`, or of every task; one without any work has none. `running`
-    /// says whether the runner lives: a step that a dead one left is known to have lasted only
-    /// up to the last wait that was recorded for it.
+    /// says whether the runner lives: a step that a dead one left is known to have lasted up to
+    /// the last moment the runner was seen working on it, or the last wait recorded for it.
+    /// Unless it was waiting then, how much longer it worked is not known: the time is
+    /// approximate.
     pub fn worked(&self, task: Option<i64>, running: bool) -> Result<HashMap<i64, Worked>> {
         // Not one filter for both: only a plain equality lets SQLite go to the task's own steps.
         let of = match task {
@@ -469,18 +476,24 @@ impl Db {
         }
         let mut tasks: HashMap<i64, (Vec<(i64, i64)>, bool)> = HashMap::new();
         let mut statement = self.conn.prepare(&format!(
-            "SELECT s.task, s.id, s.started, s.finished, s.waits_unrecorded FROM steps s
-             WHERE {own}"
+            "SELECT s.task, s.id, s.started, s.finished, s.alive, s.waits_unrecorded,
+               s.sentence = ?2 OR s.finished IS NULL AND NOT ?3
+             FROM steps s WHERE {own}"
         ))?;
-        let mut rows = statement.query(params_from_iter(task))?;
+        let mut rows = statement.query(params![task, ABANDONED, running])?;
         let now = now();
         while let Some(row) = rows.next()? {
             let (stretches, approximate) = tasks.entry(row.get(0)?).or_default();
             let mut from: i64 = row.get(2)?;
-            let end = row
-                .get::<_, Option<i64>>(3)?
-                .unwrap_or(if running { now } else { from });
+            let end = match row.get::<_, Option<i64>>(3)? {
+                Some(finished) => finished,
+                None if running => now,
+                None => row.get::<_, Option<i64>>(4)?.unwrap_or(from).max(from),
+            };
             let waits = waits.remove(&row.get(1)?).unwrap_or_default();
+            let lost: bool = row.get(6)?;
+            let waited_to_the_end = waits.last().is_some_and(|(_, until)| until.is_none());
+            *approximate |= row.get::<_, bool>(5)? || lost && !waited_to_the_end;
             let recorded = waits.iter().map(|(since, until)| until.unwrap_or(*since));
             let end = recorded.fold(end, i64::max);
             for (since, until) in waits {
@@ -488,7 +501,6 @@ impl Db {
                 from = from.max(until.unwrap_or(end));
             }
             stretches.push((from, end));
-            *approximate |= row.get::<_, bool>(4)?;
         }
         let worked = |(id, (stretches, approximate))| {
             let seconds = covered(stretches);
@@ -853,12 +865,33 @@ impl Db {
         self.set_meta("stop_unrecorded", "")
     }
 
-    /// Ends what a process left open that is gone: the runner, or the one that replies.
+    /// Ends what a process left open that is gone: the runner, or the one that replies. Each step
+    /// keeps the time up to the last moment its process was seen working on it.
     pub fn end_abandoned(&self, replies: bool) -> Result<()> {
         self.conn.execute(
-            "UPDATE steps SET state='interrupted', sentence=?2, finished=started, until=NULL
+            "UPDATE steps SET state='interrupted', sentence=?2,
+               finished=max(started, coalesce(alive, started)), until=NULL
              WHERE state IN ('running','waiting') AND by_reply = ?1",
             params![replies, ABANDONED],
+        )?;
+        Ok(())
+    }
+
+    /// Ends the step if nothing has ended it yet.
+    pub fn end_open_step(&self, id: i64, state: &str, sentence: &str) -> Result<()> {
+        self.conn.execute(
+            "UPDATE steps SET state=?2, sentence=?3, finished=?4, until=NULL
+             WHERE id=?1 AND state IN ('running','waiting')",
+            params![id, state, sentence, now()],
+        )?;
+        Ok(())
+    }
+
+    /// Records that the runner is still working on the steps it has open.
+    pub fn runner_alive(&self) -> Result<()> {
+        self.conn.execute(
+            "UPDATE steps SET alive=?1 WHERE state IN ('running','waiting') AND NOT by_reply",
+            [now()],
         )?;
         Ok(())
     }
@@ -914,6 +947,7 @@ impl Db {
                 dir: row.get("dir")?,
                 started: row.get("started")?,
                 finished: row.get("finished")?,
+                alive: row.get("alive")?,
                 input: row.get("input")?,
                 cached: row.get("cached")?,
                 output: row.get("output")?,

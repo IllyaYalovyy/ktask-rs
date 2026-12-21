@@ -212,10 +212,15 @@ impl Crew {
         Ok(step)
     }
 
-    /// Takes the turn of a step that `begin` opened.
+    /// Takes the turn of a step that `begin` opened. A turn that fails is over, also when the
+    /// one that asked for it goes on.
     pub fn take<T: Answer>(&self, step: i64, ask: Ask) -> Result<End<T>> {
         let end = self.converse(step, ask);
         self.close(step);
+        if let Err(error) = &end {
+            self.db
+                .end_open_step(step, "error", &format!("{error:#}"))?;
+        }
         end
     }
 

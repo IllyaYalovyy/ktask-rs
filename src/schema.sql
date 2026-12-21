@@ -74,6 +74,8 @@ CREATE TABLE IF NOT EXISTS steps (
   verified_tree TEXT,
   dir TEXT NOT NULL DEFAULT '',
   started INTEGER NOT NULL, finished INTEGER,
+  -- While it is open: the last moment its process was known to be working on it.
+  alive INTEGER,
   input INTEGER, cached INTEGER, output INTEGER,
   -- From a version that did not record waiting: its time may count a wait.
   waits_unrecorded INTEGER NOT NULL DEFAULT 0

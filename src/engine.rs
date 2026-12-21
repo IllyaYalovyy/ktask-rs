@@ -264,11 +264,31 @@ pub fn run(project: Project) -> Result<()> {
     end
 }
 
+/// How often a runner records that it still works on its open steps. If it dies, they keep
+/// their time up to that moment.
+const ALIVE_EVERY: Duration = Duration::from_secs(5);
+
+/// Records that the runner lives until the result is dropped, with a connection of its own so
+/// that a long write of the work does not hold it up. A busy database only skips one record.
+fn keep_alive(project: &Project) -> Result<std::sync::mpsc::Sender<()>> {
+    let db = Db::open(project)?;
+    let (stop, stopped) = std::sync::mpsc::channel::<()>();
+    std::thread::spawn(move || {
+        while let Err(std::sync::mpsc::RecvTimeoutError::Timeout) =
+            stopped.recv_timeout(ALIVE_EVERY)
+        {
+            db.runner_alive().ok();
+        }
+    });
+    Ok(stop)
+}
+
 impl Crew {
     /// Everything a runner does while it holds the lock.
     fn work(&self) -> Result<()> {
         // Only a runner that died leaves a step open. A reply of the Lead is a process of its own.
         self.db.end_abandoned(false)?;
+        let _alive = keep_alive(&self.project)?;
         self.remove_old_logs()?;
         process::remove_old_scratch();
         let end = self.run_queue();

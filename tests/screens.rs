@@ -390,6 +390,98 @@ fn losing_the_runner_during_a_wait_keeps_the_time_worked_before_it() {
 }
 
 #[test]
+fn losing_the_runner_in_a_long_step_keeps_the_time_it_was_seen_working() {
+    let world = World::new();
+    world.fake("work.1.sh", "sleep 600");
+    world.fake("work.2.sh", "touch ok");
+    world.ok(&["add", "Patience"]);
+    let mut runner = world.runner();
+    world.began("work.1");
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
+    let seen = "SELECT count(*) FROM steps WHERE step = 'implement' AND alive IS NOT NULL";
+    while world
+        .db()
+        .query_row(seen, [], |r| r.get::<_, i64>(0))
+        .unwrap()
+        == 0
+    {
+        assert!(
+            std::time::Instant::now() < deadline,
+            "{}",
+            world.ok(&["show", "1"])
+        );
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+    runner.kill().unwrap();
+    runner.wait().unwrap();
+    // The runner was last seen working on the step ten minutes after it began.
+    world
+        .db()
+        .execute_batch(
+            "UPDATE steps SET started = 0, finished = 0 WHERE step = 'start';
+             UPDATE steps SET started = alive - 600 WHERE step = 'implement';",
+        )
+        .unwrap();
+
+    let mut screen = Terminal::open(&world, 140, 32);
+    let stopped = screen.until("Working time about 10m 00s · M · end-to-end");
+    assert!(stopped.contains("Stopped: "), "{stopped}");
+    let step = stopped
+        .lines()
+        .find(|line| line.contains("ended during"))
+        .unwrap();
+    assert!(step.contains("10m 00s"), "{stopped}");
+    screen.keys("r");
+    screen.until("The queue is empty.");
+    // What the next runner did takes no time here, so that only the ten minutes remain.
+    world
+        .db()
+        .execute_batch(
+            "UPDATE steps SET finished = started
+             WHERE id > (SELECT min(id) FROM steps WHERE step = 'implement');",
+        )
+        .unwrap();
+    screen.keys("4");
+    screen.until(" ~10m 00s ");
+    screen.keys("\r");
+    screen.until("Working time about 10m 00s · M · end-to-end");
+    screen.quit();
+}
+
+#[test]
+fn a_look_that_cannot_start_is_over_while_the_queue_goes_on() {
+    let world = World::new();
+    world.setting("stuck_after_minutes: 5", "stuck_after_minutes: 0.01");
+    std::fs::create_dir_all(world.path("mk4/projects/toy/schemas")).unwrap();
+    std::fs::write(
+        world.path("mk4/projects/toy/schemas/operator.json"),
+        "unreadable",
+    )
+    .unwrap();
+    // A quiet command, which the operator cannot look at: its turn fails once it has begun.
+    let gate = world.path("fake/gate");
+    let gate = gate.display();
+    world.fake("work.1.sh", "touch ok");
+    world.fake("work.1.command.1", &format!("mkfifo {gate}; cat {gate}"));
+    world.ok(&["add", "Patience"]);
+    let mut runner = world.runner();
+    world.until(&["show", "1"], "operator   error");
+    world.fake("gate", "");
+    world.until(&["status"], "The queue is empty.");
+    runner.wait().unwrap();
+    let open = "SELECT count(*) FROM steps WHERE state IN ('running', 'waiting')";
+    assert_eq!(
+        world
+            .db()
+            .query_row(open, [], |r| r.get::<_, i64>(0))
+            .unwrap(),
+        0
+    );
+    let shown = world.ok(&["show", "1"]);
+    assert!(shown.contains("expected value"), "{shown}");
+}
+
+#[test]
 fn losing_the_runner_keeps_the_time_of_a_finished_inspection() {
     let world = World::new();
     world.setting("stuck_after_minutes: 5", "stuck_after_minutes: 0.01");
@@ -400,21 +492,23 @@ fn losing_the_runner_keeps_the_time_of_a_finished_inspection() {
     world.ok(&["add", "Patience"]);
     let mut runner = world.runner();
     world.until(&["show", "1"], "operator   passed");
-    // The operator took ten minutes to look.
+    runner.kill().unwrap();
+    runner.wait().unwrap();
+    // The operator took ten minutes to look. Nothing tells how long the command, or a look that
+    // may have begun after it, went on.
     world
         .db()
         .execute_batch(
-            "UPDATE steps SET started = 0, finished = 0 WHERE step = 'start';
+            "UPDATE steps SET alive = NULL;
+             UPDATE steps SET started = 0, finished = 0 WHERE step = 'start';
              UPDATE steps SET started = 0 WHERE step = 'implement';
              UPDATE steps SET started = 1000, finished = 1600
              WHERE id = (SELECT min(id) FROM steps WHERE prompt = 'operator-look');",
         )
         .unwrap();
-    runner.kill().unwrap();
-    runner.wait().unwrap();
 
     let mut screen = Terminal::open(&world, 140, 32);
-    let stopped = screen.until("Working time 10m 00s · M · end-to-end");
+    let stopped = screen.until("Working time about 10m 00s · M · end-to-end");
     assert!(stopped.contains("Stopped: "), "{stopped}");
     screen.keys("r");
     screen.until("The queue is empty.");
@@ -427,9 +521,9 @@ fn losing_the_runner_keeps_the_time_of_a_finished_inspection() {
         )
         .unwrap();
     screen.keys("4");
-    screen.until(" 10m 00s ");
+    screen.until(" ~10m 00s ");
     screen.keys("\r");
-    screen.until("Working time 10m 00s · M · end-to-end");
+    screen.until("Working time about 10m 00s · M · end-to-end");
     screen.quit();
 }
 
@@ -454,6 +548,7 @@ const TIMES_UNDER_0_8_0: &str = "
      WHERE id = (SELECT min(id) FROM steps WHERE task = 1 AND prompt = 'operator-look');";
 
 /// Expects these working times in History, from the top, and in Current for each of its tasks.
+/// Each of these tasks lost a runner during a step, so how long that step worked is not known.
 fn finished_tasks_took(world: &World, expected: &[(&str, &str)]) {
     let mut screen = Terminal::open(world, 140, 32);
     screen.until("The queue is empty.");
@@ -461,12 +556,12 @@ fn finished_tasks_took(world: &World, expected: &[(&str, &str)]) {
     for (place, (title, time)) in expected.iter().enumerate() {
         let history = screen.until("History, newest first");
         let row = history.lines().find(|line| line.contains(title)).unwrap();
-        assert!(row.contains(&format!(" {time} ")), "{history}");
+        assert!(row.contains(&format!(" ~{time} ")), "{history}");
         screen.keys(&format!("{}\r", "\x1b[B".repeat(place.min(1))));
         let current = screen.until("Activity, newest first");
         assert!(
             current.contains(title)
-                && current.contains(&format!("Working time {time} · M · end-to-end")),
+                && current.contains(&format!("Working time about {time} · M · end-to-end")),
             "{current}"
         );
         screen.keys("q");
