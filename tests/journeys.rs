@@ -108,7 +108,7 @@ fn the_version_is_checked_again_if_the_base_moves_during_delivery() {
 /// A problem as a reviewer reports it.
 fn problem(title: &str) -> String {
     format!(
-        r#"{{"title":"{title}","location":"main","in_scope":true,"trigger":"Starting it","impact":"Everyone, always.","evidence":"No file yet.","required":"It starts."}}"#
+        r#"{{"title":"{title}","location":"main","in_scope":true,"trigger":"Starting it","failure":"It stops at once.","impact":"Everyone, always.","evidence":"No file yet.","required":"It starts."}}"#
     )
 }
 
@@ -167,7 +167,7 @@ fn only_findings_with_a_real_impact_reach_the_developer() {
     let repair = world.prompt("work.2");
     for part in [
         "### Crashes on start",
-        "Impact: Everyone, always.",
+        "- What someone does: Starting it\n- What goes wrong: It stops at once.\n- How it affects them: Everyone, always.",
         "Must be true afterwards: It starts.",
         "Why it blocks: Every user sees it.",
         "repair 1 of 3",
@@ -235,6 +235,91 @@ fn assert_blocker_rule(prompt: &str, turn: &str) {
         !prompt.contains("the ordinary use that reaches it"),
         "{turn}: {prompt}"
     );
+}
+
+#[test]
+fn findings_that_cannot_explain_the_user_impact_are_rejected_and_clear_ones_go_through() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    let vague = r#"{"title":"Fragile export","location":"export","in_scope":true,"trigger":"Exporting","failure":" ","impact":"It could cause problems.","evidence":"e","required":"r"}"#;
+    world.fake(
+        "review.1.json",
+        &format!(
+            r#"{{"blockers":[{vague},{}],"follow_ups":[
+            {{"title":"Messy code","location":"a","trigger":"","failure":"","impact":"It is hard to read."}},
+            {{"title":"Old manual","location":"docs","trigger":"Reading the manual","failure":"It shows the old menu.","impact":"Every new user, once."}}]}}"#,
+            problem("Crashes on start")
+        ),
+    );
+    world.fake(
+        "decision.1.json",
+        r#"{"sentence":"It crashes on start.","findings":[
+        {"number":1,"label":"blocker","reason":"Every user sees it."},
+        {"number":2,"label":"follow-up","reason":"People do read it."}],
+        "missing":[{"title":"Not nice","location":"main","in_scope":true,"trigger":"Using it","failure":"","impact":"","evidence":"e","required":"r"}]}"#,
+    );
+    world.fake("work.2.sh", "echo fixed > fixed");
+    // The repair review reports only something vague: nobody decides and nothing is repaired.
+    world.fake("review.2.json", &format!(r#"{{"blockers":[{vague}]}}"#));
+    world.ok(&["add", "Start"]);
+    world.ok(&["run"]);
+    // Every reviewer and the Lead are told what a finding must say.
+    for turn in ["review.1", "code-review.1", "review.2", "decision.1"] {
+        let prompt = world.prompt(turn);
+        for part in [
+            "- trigger: what someone does to reach it.",
+            "- failure: what goes wrong then, as that person sees it.",
+            "- impact: how it affects them:",
+            "A finding that cannot say all three is vague",
+        ] {
+            assert!(prompt.contains(part), "{turn} lacks {part}: {prompt}");
+        }
+    }
+    let decide = world.prompt("decision.1");
+    assert!(decide.contains("without real impact, or vague"), "{decide}");
+    assert!(
+        decide.contains("#### 1. Crashes on start")
+            && decide.contains("#### 2. Old manual (suggested for later by the task review)\n- Where: docs\n- What someone does: Reading the manual\n- What goes wrong: It shows the old menu.\n- How it affects them: Every new user, once."),
+        "{decide}"
+    );
+    assert!(
+        !decide.contains("Fragile export") && !decide.contains("Messy code"),
+        "{decide}"
+    );
+    let repair = world.prompt("work.2");
+    assert!(repair.contains("### Crashes on start"), "{repair}");
+    assert!(
+        !repair.contains("Fragile export") && !repair.contains("Not nice"),
+        "{repair}"
+    );
+    assert_eq!(world.prompt("decision.2"), "");
+    assert_eq!(world.prompt("work.3"), "");
+    let report = world.prompt("report.1");
+    assert!(
+        report.contains("- Old manual (follow-up): People do read it."),
+        "{report}"
+    );
+    assert!(
+        report.contains("- why: what a person does, what goes wrong, and how that affects them.")
+            && report.contains("If why cannot say all three in plain words, do not file it"),
+        "{report}"
+    );
+    assert!(!report.contains("Messy code"), "{report}");
+    assert!(world.ok(&["show", "1"]).contains("done"));
+    // The owner can see what was rejected and why.
+    let artifacts = world.path("mk4/projects/toy/artifacts/task-1");
+    let logs: String = std::fs::read_dir(&artifacts)
+        .unwrap()
+        .map(|entry| {
+            std::fs::read_to_string(entry.unwrap().path().join("log.txt")).unwrap_or_default()
+        })
+        .collect();
+    for title in ["Fragile export", "Messy code", "Not nice"] {
+        assert!(
+            logs.contains(&format!("rejected: {title}. It does not say what someone does, what goes wrong and how that affects them.")),
+            "{title}: {logs}"
+        );
+    }
 }
 
 #[test]
@@ -1471,7 +1556,7 @@ fn edge_cases_wait_in_incoming_until_the_owner_approves_them() {
     let report = world.prompt("report.1");
     assert!(
         report.contains("Crash after a hand edit")
-            && report.contains("Impact: Only a hand-edited file leads to it.")
+            && report.contains("How it affects them: Only a hand-edited file leads to it.")
             && report.contains("## Edge cases"),
         "{report}"
     );

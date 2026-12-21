@@ -33,9 +33,10 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   older failure; this costs nothing when the same files passed before. One developer takes the
   goal and builds the result, and the full check must pass again. Then four fresh reviewers look
   at everything once, at the same time: one at the result, one at the code, one at the
-  architecture and one at the tests. The Lead labels each finding as blocker, follow-up,
-  dismissed or duplicate, and only blockers go back to the developer, who decides how to fix
-  them. Later reviews look only at the repair. If project.yaml names a `focused` check, a short
+  architecture and one at the tests. Every finding says in plain words what someone does, what
+  goes wrong and how that affects them; one that cannot is rejected and never repaired or
+  suggested for later. The Lead labels each finding as blocker, follow-up, dismissed or
+  duplicate, and only blockers go back to the developer, who decides how to fix them. Later reviews look only at the repair. If project.yaml names a `focused` check, a short
   one, a repair goes back to review after it alone: the full check waits until just before
   delivery, and if it fails there, the developer fixes it first. Without a focused check the full
   one runs before every review. The short check alone never delivers: a project with a focused

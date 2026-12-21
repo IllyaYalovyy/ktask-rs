@@ -418,6 +418,7 @@
     "location",
     "in_scope",
     "trigger",
+    "failure",
     "impact",
     "evidence",
     "required"
@@ -433,6 +434,9 @@
      "type": "boolean"
     },
     "trigger": {
+     "type": "string"
+    },
+    "failure": {
      "type": "string"
     },
     "impact": {

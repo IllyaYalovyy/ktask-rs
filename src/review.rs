@@ -15,7 +15,12 @@ pub struct Problem {
     pub title: String,
     pub location: String,
     pub in_scope: bool,
+    /// What someone does to reach it.
     pub trigger: String,
+    /// What goes wrong then. `None` when an older version recorded the finding without asking.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub failure: Option<String>,
+    /// How it affects them: who, how often and what it costs.
     #[serde(default)]
     pub impact: String,
     pub evidence: String,
@@ -29,6 +34,11 @@ pub struct Problem {
 pub struct Suggestion {
     pub title: String,
     pub location: String,
+    /// What someone does, and what goes wrong. `None` when an older version did not ask.
+    #[serde(default)]
+    pub trigger: Option<String>,
+    #[serde(default)]
+    pub failure: Option<String>,
     pub impact: String,
     #[serde(skip)]
     pub from: String,
@@ -98,21 +108,61 @@ impl Finding {
         }
     }
 
+    /// Whether it says what someone does, what goes wrong and how it affects them. A finding
+    /// that leaves one of them blank cannot show a user impact, so nobody acts on it.
+    pub fn explained(&self) -> bool {
+        match self {
+            Self::Problem(problem) => problem.explained(),
+            Self::Suggestion(s) => {
+                said(&[s.trigger.as_deref(), s.failure.as_deref(), Some(&s.impact)])
+            }
+        }
+    }
+
     fn describe(&self) -> String {
         match self {
             Self::Problem(problem) => problem.describe(),
-            Self::Suggestion(Suggestion {
-                location, impact, ..
-            }) => format!("- Where: {location}\n- Impact: {impact}"),
+            Self::Suggestion(s) => format!(
+                "- Where: {}\n{}",
+                s.location,
+                effect(s.trigger.as_deref(), s.failure.as_deref(), &s.impact)
+            ),
         }
     }
 }
 
+/// Every field that was asked for has words in it.
+fn said(fields: &[Option<&str>]) -> bool {
+    fields.iter().flatten().all(|text| !text.trim().is_empty())
+}
+
+/// What someone does, what goes wrong and how it affects them, leaving out what an older
+/// version did not ask for.
+fn effect(trigger: Option<&str>, failure: Option<&str>, impact: &str) -> String {
+    let lines = [
+        trigger.map(|t| format!("- What someone does: {t}")),
+        failure.map(|f| format!("- What goes wrong: {f}")),
+        Some(format!("- How it affects them: {impact}")),
+    ];
+    lines.into_iter().flatten().collect::<Vec<_>>().join("\n")
+}
+
 impl Problem {
+    pub fn explained(&self) -> bool {
+        said(&[
+            Some(&self.trigger),
+            self.failure.as_deref(),
+            Some(&self.impact),
+        ])
+    }
+
     fn describe(&self) -> String {
         format!(
-            "- Where: {}\n- When: {}\n- Impact: {}\n- Evidence: {}\n- Must be true afterwards: {}",
-            self.location, self.trigger, self.impact, self.evidence, self.required
+            "- Where: {}\n{}\n- Evidence: {}\n- Must be true afterwards: {}",
+            self.location,
+            effect(Some(&self.trigger), self.failure.as_deref(), &self.impact),
+            self.evidence,
+            self.required
         )
     }
 }
@@ -179,16 +229,22 @@ impl Decision {
                 format!("### {}\n{}{why}", finding.title(), finding.describe())
             });
         let missing = self
-            .missing
-            .iter()
+            .explained_missing()
             .map(|problem| format!("### {}\n{}", problem.title, problem.describe()));
         named.chain(missing).collect::<Vec<_>>().join("\n\n")
+    }
+
+    /// What the Lead found missing, when it says what someone does, what goes wrong and how it
+    /// affects them.
+    pub fn explained_missing(&self) -> impl Iterator<Item = &Problem> {
+        self.missing.iter().filter(|problem| problem.explained())
     }
 }
 
 impl Crew {
-    /// What the reviewers reported in one round of a task, problems first.
-    pub fn findings(&self, task: &Task, round: i64) -> Result<Vec<Finding>> {
+    /// What the reviewers reported in one round of a task, problems first, and apart from them
+    /// those that do not explain how they affect anyone.
+    pub fn findings(&self, task: &Task, round: i64) -> Result<(Vec<Finding>, Vec<Finding>)> {
         let steps = self.db.query_steps(
             "WHERE task=?1 AND run=?2 AND round=?3 AND kind='reviewer' AND state='passed'
              ORDER BY prompt, id",
@@ -208,7 +264,7 @@ impl Crew {
             }
         }
         problems.extend(suggestions);
-        Ok(problems)
+        Ok(problems.into_iter().partition(Finding::explained))
     }
 
     /// The problems the developer was last sent back with, unless they are settled.
@@ -220,7 +276,7 @@ impl Crew {
             return Ok(String::new());
         };
         let decision: Decision = serde_json::from_str(&step.result.unwrap_or_default())?;
-        Ok(decision.blocking(&self.findings(task, step.round)?))
+        Ok(decision.blocking(&self.findings(task, step.round)?.0))
     }
 
     /// Keeps the Lead's word on every finding of this round, also when it decides once more.
@@ -248,7 +304,7 @@ impl Crew {
             let details = finding.describe();
             keep(finding.title(), label, reason, finding.location(), details)?;
         }
-        for problem in &decision.missing {
+        for problem in decision.explained_missing() {
             let reason = &problem.impact;
             let details = problem.describe();
             keep(
@@ -318,7 +374,9 @@ mod tests {
         )
         .unwrap();
         let text = decision.blocking(&findings);
-        assert!(text.contains("### Crash\n- Where: a\n- When: Start it\n- Impact: Everyone"));
+        assert!(text.contains(
+            "### Crash\n- Where: a\n- What someone does: Start it\n- How it affects them: Everyone"
+        ));
         assert!(text.contains("- Why it blocks: Every user sees it."));
         assert!(!text.contains("Race") && !text.contains("Later"), "{text}");
         assert!(text.contains("### Passed over"), "{text}");

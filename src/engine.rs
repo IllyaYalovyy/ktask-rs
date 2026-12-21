@@ -754,7 +754,7 @@ impl Crew {
                 )
             }
             Output::Decision => {
-                let findings = self.findings(task, task.round)?;
+                let (findings, vague) = self.findings(task, task.round)?;
                 let reported = findings.iter().any(|f| matches!(f, Finding::Problem(_)));
                 let (id, decision) = if reported || self.owner_spoke_since_judgement(task.id)? {
                     vars.insert("review", review::numbered(&findings));
@@ -794,6 +794,14 @@ impl Crew {
                 for (finding, label, reason) in decision.labelled(&findings) {
                     let (label, title) = (label.name(), finding.title());
                     record.log(&format!("{label}: {title}. {reason}"))?;
+                }
+                let unexplained = vague.iter().map(Finding::title);
+                let missing = decision.missing.iter().filter(|p| !p.explained());
+                for title in unexplained.chain(missing.map(|p| p.title.as_str())) {
+                    record.log(&format!(
+                        "rejected: {title}. It does not say what someone does, what goes wrong \
+                         and how that affects them."
+                    ))?;
                 }
                 let blocking = decision.blocking(&findings);
                 if blocking.is_empty() {

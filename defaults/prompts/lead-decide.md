@@ -30,12 +30,14 @@ Reopen these only with new evidence.
 
 {{include part-blocker-rule}}
 
+{{include part-finding}}
+
 ## Decide
-1. Check each finding in the code. Is it true? Who meets it, how often, and what does it cost them? Reviewers tend to call too much a blocker.
+1. Check each finding in the code. Does it say in plain words what someone does, what goes wrong and how that affects them? Is it true? Who meets it, how often, and what does it cost them? Reviewers tend to call too much a blocker.
 2. Give every finding, by its number, one label and one sentence of reason:
    - blocker: it blocks under the rule above. Say which of the three it is.
    - follow-up: real and worth doing later, but this task is good without it, such as a fault that was there before or an edge case.
-   - dismissed: not true, a design preference, or without real impact. An edge case that is true is not dismissed for being rare.
+   - dismissed: not true, a design preference, without real impact, or vague. Never make a blocker or a follow-up of a vague finding, and do not fill in what the reviewer left out. An edge case that is true is not dismissed for being rare.
    - duplicate: another finding, an earlier one, or an open task already covers it. When two reviewers report the same thing, keep the one that states it best.
    When the goal and a finding pull against each other, the goal wins.
 3. Compare the result with what the owner said last. Only if it misses something they asked for, describe that in missing. Do not add findings of your own otherwise.
@@ -50,4 +52,4 @@ Say what is wrong and why it matters, never how to fix it: the developer knows t
 
 {{include part-memory-rule}}
 
-Return `decision` with sentence (the decision and its main reason, for the owner), findings (number, label, reason) and missing (usually empty; each with title, location, in_scope, trigger, impact, evidence, required). Set the other kinds of answer to null. Next to them, return memory_add and memory_remove.
+Return `decision` with sentence (the decision and its main reason, for the owner), findings (number, label, reason) and missing (usually empty; each with title, location, in_scope, trigger, failure, impact, evidence, required, written as a finding must be). Set the other kinds of answer to null. Next to them, return memory_add and memory_remove.

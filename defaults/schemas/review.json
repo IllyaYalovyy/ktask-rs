@@ -16,6 +16,7 @@
      "location",
      "in_scope",
      "trigger",
+     "failure",
      "impact",
      "evidence",
      "required"
@@ -31,6 +32,9 @@
       "type": "boolean"
      },
      "trigger": {
+      "type": "string"
+     },
+     "failure": {
       "type": "string"
      },
      "impact": {
@@ -53,6 +57,8 @@
     "required": [
      "title",
      "location",
+     "trigger",
+     "failure",
      "impact"
     ],
     "properties": {
@@ -60,6 +66,12 @@
       "type": "string"
      },
      "location": {
+      "type": "string"
+     },
+     "trigger": {
+      "type": "string"
+     },
+     "failure": {
       "type": "string"
      },
      "impact": {
