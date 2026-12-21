@@ -218,6 +218,7 @@ pub struct App {
     draft: Option<(Option<i64>, String)>,
     /// Where the last frame put things that can be clicked or scrolled.
     pub hits: Vec<(Rect, Action)>,
+    pub list_area: Rect,
     pub detail_area: Rect,
     pub quit: bool,
     /// What the owner has to know after a shutdown closed the screens.
@@ -272,6 +273,7 @@ impl App {
             unusable: Vec::new(),
             draft: None,
             hits: Vec::new(),
+            list_area: Rect::default(),
             detail_area: Rect::default(),
             quit: false,
         };
@@ -343,7 +345,7 @@ impl App {
                     }
                     MouseEventKind::ScrollDown | MouseEventKind::ScrollUp => {
                         let down = mouse.kind == MouseEventKind::ScrollDown;
-                        self.wheel(down, self.detail_area.contains(at));
+                        self.wheel(down, at);
                         None
                     }
                     _ => None,
@@ -426,7 +428,8 @@ impl App {
         SCREENS.iter().position(|s| s.2 == self.screen).unwrap_or(0)
     }
 
-    fn wheel(&mut self, down: bool, details: bool) {
+    /// The pane under the pointer moves; anywhere else, the one that has the focus.
+    fn wheel(&mut self, down: bool, at: Position) {
         // A dialog lies over the lists: the wheel reads what it says.
         if let Some(dialog) = &mut self.dialog {
             dialog.scroll = dialog
@@ -441,22 +444,39 @@ impl App {
                 value.saturating_sub(by)
             }
         };
+        let by = if down { 1 } else { -1 };
         if let Some(viewer) = &mut self.viewer {
             viewer.follow = false;
             step(&mut viewer.top, 3);
-        } else if details {
-            step(&mut self.list_mut().detail, 3);
+        } else if self.detail_area.contains(at) {
+            // Beside the list are the messages in Discussion, elsewhere the details.
+            if self.screen == Screen::Discussion {
+                self.select_message_by(by);
+            } else {
+                step(&mut self.list_mut().detail, 3);
+            }
+        } else if self.list_area.contains(at) {
+            self.select_row_by(by);
         } else {
-            self.select_by(if down { 1 } else { -1 });
+            self.select_by(by);
         }
     }
 
+    /// Moves in the pane that has the focus.
     fn select_by(&mut self, by: isize) {
         if self.screen == Screen::Discussion && self.on_messages {
-            let last = self.data.messages.len().saturating_sub(1);
-            self.message = self.message.saturating_add_signed(by).min(last);
-            return;
+            self.select_message_by(by);
+        } else {
+            self.select_row_by(by);
         }
+    }
+
+    fn select_message_by(&mut self, by: isize) {
+        let last = self.data.messages.len().saturating_sub(1);
+        self.message = self.message.saturating_add_signed(by).min(last);
+    }
+
+    fn select_row_by(&mut self, by: isize) {
         let last = self.rows().saturating_sub(1);
         let list = self.list_mut();
         let selected = list.selected.saturating_add_signed(by).min(last);
@@ -637,7 +657,8 @@ impl App {
                     list.push(('e', "Rename", Action::RenameTopic));
                     list.push(('d', "Delete topic", Action::DeleteTopic));
                 }
-                if topic.total > 0 {
+                // Also in a topic without messages, or a click on it would leave no way back.
+                if self.on_messages || topic.total > 0 {
                     list.push((
                         '↹',
                         if self.on_messages {
@@ -788,9 +809,9 @@ impl App {
                 self.screen = screen;
             }
             Action::Select(index) => {
-                let again = self.list().selected == index && !self.on_messages;
-                self.on_messages = false;
-                if again && self.screen != Screen::Discussion {
+                // The work is done in the messages: a click on a topic puts the focus there.
+                self.on_messages = self.screen == Screen::Discussion;
+                if !self.on_messages && self.list().selected == index {
                     return self.act(Action::Open, terminal);
                 }
                 let list = self.list_mut();

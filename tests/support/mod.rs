@@ -593,6 +593,19 @@ impl Terminal {
 
     /// Clicks on the first place where the screen shows `text`.
     pub fn click(&mut self, text: &str) {
+        let (column, row) = self.place(text);
+        self.keys(&format!("\x1b[<0;{column};{row}M\x1b[<0;{column};{row}m"));
+    }
+
+    /// Turns the mouse wheel over the first place where the screen shows `text`.
+    pub fn wheel(&mut self, text: &str, down: bool) {
+        let (column, row) = self.place(text);
+        let button = if down { 65 } else { 64 };
+        self.keys(&format!("\x1b[<{button};{column};{row}M"));
+    }
+
+    /// Where the mouse points at `text`, once the screen shows it.
+    fn place(&self, text: &str) -> (usize, usize) {
         let screen = self.until(text);
         let (row, line) = screen
             .lines()
@@ -600,8 +613,7 @@ impl Terminal {
             .find(|(_, l)| l.contains(text))
             .unwrap();
         let column = line[..line.find(text).unwrap()].chars().count() + 2;
-        let row = row + 1;
-        self.keys(&format!("\x1b[<0;{column};{row}M\x1b[<0;{column};{row}m"));
+        (column, row + 1)
     }
 
     /// Waits until the program has ended by itself, checks that the terminal is as it was before

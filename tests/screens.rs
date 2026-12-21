@@ -109,6 +109,60 @@ fn choose_from_incoming_and_write_to_the_lead_by_mouse() {
 }
 
 #[test]
+fn a_click_on_a_topic_puts_the_focus_on_its_messages() {
+    let world = World::new();
+    world.ok(&["add", "Greet"]);
+    world.ok(&["say", "--task", "1", "Is it loud enough?"]);
+    world.ok(&["__reply"]);
+    world.ok(&["say", "How is the project doing?"]);
+    world.ok(&["__reply"]);
+    let mut screen = Terminal::open(&world, 120, 32);
+    screen.click("5 Discussion");
+    screen.until("[d Delete topic]");
+    // The newest message is selected, and the buttons are the ones for messages.
+    screen.click("#1      ");
+    let talk = screen.until("[↹ To topics]");
+    assert!(
+        talk.contains("▌lead") && talk.contains("Greet · about task #1"),
+        "{talk}"
+    );
+    assert!(!talk.contains("[d Delete topic]"), "{talk}");
+    // A second click on the same topic leaves it that way.
+    screen.click("#1      ");
+    // Outside both panes, the wheel stays with the focused messages of this topic.
+    screen.wheel("[w Write]", false);
+    let talk = screen.until("▌you");
+    assert!(talk.contains("Greet · about task #1"), "{talk}");
+    screen.wheel("? help", true);
+    let talk = screen.until("▌lead");
+    assert!(talk.contains("Greet · about task #1"), "{talk}");
+    screen.wheel("▌lead", false);
+    screen.until("▌you");
+    screen.until("[e Edit]");
+    // The wheel over the topics still browses them, and the focus stays on the messages.
+    screen.wheel("#1      ", false);
+    let talk = screen.until("Project · about the project");
+    assert!(
+        talk.contains("▌lead") && talk.contains("[↹ To topics]"),
+        "{talk}"
+    );
+    screen.click("[↹ To topics]");
+    screen.until("[d Delete topic]");
+    // A topic without messages takes the focus too, and there is a way back from it.
+    screen.click("[n New topic about the project]");
+    screen.until("Title of the new topic about the project");
+    screen.keys("Empty\r");
+    screen.until("To the Lead · Empty");
+    screen.keys("\x1b");
+    screen.until("[d Delete topic]");
+    screen.click("0  Empty");
+    screen.until("[↹ To topics]");
+    screen.click("[↹ To topics]");
+    screen.until("[e Rename]");
+    screen.quit();
+}
+
+#[test]
 fn every_screen_works_from_the_start_and_shows_its_table() {
     let world = World::new();
     world.fake("work.1.sh", "touch ok");

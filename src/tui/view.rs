@@ -36,6 +36,7 @@ fn state_style(state: &str) -> (&'static str, Color) {
 
 pub fn draw(app: &mut App, frame: &mut Frame) {
     app.hits.clear();
+    app.list_area = Rect::default();
     app.detail_area = Rect::default();
     let buttons = button_lines(app, frame.area().width);
     let problems = problem_lines(app, frame.area().width);
@@ -252,6 +253,7 @@ fn draw_list(
     let frame_block = block(&title, !app.on_messages);
     let mut inner = frame_block.inner(area);
     frame.render_widget(frame_block, area);
+    app.list_area = area;
     if !header.is_empty() && !rows.is_empty() && inner.height > 1 {
         let place = Rect::new(inner.x, inner.y, inner.width, 1);
         frame.render_widget(Paragraph::new(header.to_owned()).style(QUIET), place);
@@ -876,6 +878,7 @@ fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
     let frame_block = block(&title, app.on_messages);
     let mut inner = frame_block.inner(right);
     frame.render_widget(frame_block, right);
+    app.detail_area = right;
     if let Some(reason) = &app.data.reply_waits {
         let text = format!("◷ The Lead's reply waits. {reason}");
         let lines = wrap(&text, inner.width, Style::new().fg(Color::Yellow));
