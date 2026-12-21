@@ -1,7 +1,9 @@
 //! One project's database. Every statement is short, so a writer never holds the others up.
 use crate::{agent::Usage, files::Project};
 use anyhow::{Context, Result, bail};
-use rusqlite::{Connection, OptionalExtension, Row, Transaction, TransactionBehavior, params};
+use rusqlite::{
+    Connection, OptionalExtension, Row, Transaction, TransactionBehavior, params, params_from_iter,
+};
 use std::{collections::HashMap, time::Duration};
 
 pub struct Db {
@@ -444,8 +446,13 @@ impl Db {
     /// says whether the runner lives: a step that a dead one left is known to have lasted only
     /// up to the last wait that was recorded for it.
     pub fn worked(&self, task: Option<i64>, running: bool) -> Result<HashMap<i64, Worked>> {
+        // Not one filter for both: only a plain equality lets SQLite go to the task's own steps.
+        let of = match task {
+            Some(_) => "s.task = ?1",
+            None => "s.task IS NOT NULL",
+        };
         let own = format!(
-            "NOT s.by_reply AND s.task IS NOT NULL AND (?1 IS NULL OR s.task = ?1)
+            "NOT s.by_reply AND {of}
              AND (s.prompt IS NOT 'operator-look' OR {RUNNER_COULD_HAVE_ASKED})"
         );
         let mut waits: HashMap<i64, Vec<(i64, Option<i64>)>> = HashMap::new();
@@ -453,7 +460,7 @@ impl Db {
             "SELECT w.step, w.since, w.until FROM waits w JOIN steps s ON s.id = w.step
              WHERE {own} ORDER BY w.since"
         ))?;
-        let mut rows = statement.query([task])?;
+        let mut rows = statement.query(params_from_iter(task))?;
         while let Some(row) = rows.next()? {
             let wait = (row.get(1)?, row.get(2)?);
             waits.entry(row.get(0)?).or_default().push(wait);
@@ -463,7 +470,7 @@ impl Db {
             "SELECT s.task, s.id, s.started, s.finished, s.waits_unrecorded FROM steps s
              WHERE {own}"
         ))?;
-        let mut rows = statement.query([task])?;
+        let mut rows = statement.query(params_from_iter(task))?;
         let now = now();
         while let Some(row) = rows.next()? {
             let (stretches, approximate) = tasks.entry(row.get(0)?).or_default();

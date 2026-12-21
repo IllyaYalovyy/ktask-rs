@@ -19,6 +19,9 @@ pub struct Card {
     /// As the last read of the card saw it.
     runner: Runner,
     pub current: Option<Task>,
+    /// What Current shows unless the owner looks at another task: the current one, or else the
+    /// first of the queue, which stands in the way of the rest.
+    front: Option<Task>,
     pub situation: String,
     /// The runner does nothing until a provider accepts work again.
     pub waits: bool,
@@ -98,6 +101,7 @@ impl App {
                     version: -1,
                     runner: Runner::Idle,
                     current: None,
+                    front: None,
                     situation: String::new(),
                     waits: false,
                     limited: false,
@@ -228,8 +232,7 @@ impl App {
             Screen::Current => {
                 let shown = match self.looked_at {
                     Some((id, _)) => Some(db.task(id)?),
-                    // Nothing can run: show what stands in the way.
-                    None => card.current.clone().or(db.queue()?.into_iter().next()),
+                    None => card.front.clone(),
                 };
                 if let Some(task) = &shown {
                     data.steps = cli::steps(&card.project, db, task.id)?;
@@ -381,6 +384,7 @@ impl Card {
             .filter(|t| matches!(t.state.as_str(), "blocked" | "failed"))
             .count()
             + usize::from(self.stopped());
+        self.front = self.current.clone().or_else(|| queue.into_iter().next());
         let count = |query: &str| self.db.conn.query_row(query, [], |r| r.get::<_, i64>(0));
         self.incoming = count("SELECT count(*) FROM tasks WHERE state='incoming'")? as usize;
         self.incoming_is_empty = self.incoming == 0;

@@ -140,6 +140,8 @@ fn every_screen_works_from_the_start_and_shows_its_table() {
         "M · end-to-end · attempt 1 · developer ",
         "✓ start  →  ✓ implement  →  ✓ check  →  ✓ full  →  ✓ review ×4",
         "Selected step: reply",
+        // The messages about this task, not those about the project.
+        "Messages 2, 1 unread",
     ] {
         assert!(current.contains(part), "{part} is missing:\n{current}");
     }

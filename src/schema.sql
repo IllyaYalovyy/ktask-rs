@@ -113,6 +113,9 @@ CREATE TABLE IF NOT EXISTS messages (
   seen INTEGER NOT NULL DEFAULT 0,
   answered INTEGER NOT NULL DEFAULT 0
 );
+-- So Current counts the messages about its task without reading those about every other.
+CREATE INDEX IF NOT EXISTS topics_task ON topics(task);
+CREATE INDEX IF NOT EXISTS messages_topic ON messages(topic);
 -- What a working developer must hear before it goes on.
 CREATE TABLE IF NOT EXISTS notes (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
