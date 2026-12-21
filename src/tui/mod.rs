@@ -208,6 +208,8 @@ pub struct App {
     pub talk_about: Option<i64>,
     /// The selected topic, so that the selection stays on it when topics are added.
     pub at_topic: Option<i64>,
+    /// The topic Discussion showed at the last reload, with its newest message then.
+    shown_topic: Option<(i64, Option<i64>)>,
     pub compare: usize,
     pub dialog: Option<Dialog>,
     pub help: bool,
@@ -266,6 +268,7 @@ impl App {
             on_messages: false,
             talk_about: None,
             at_topic: None,
+            shown_topic: None,
             compare: 0,
             dialog: None,
             help: false,

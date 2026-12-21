@@ -1290,3 +1290,51 @@ fn a_crash_that_version_0_8_0_recorded_is_no_pause_either() {
     screen.until("The queue is empty.");
     screen.quit();
 }
+
+#[test]
+fn a_new_message_appears_in_the_open_topic() {
+    let world = World::new();
+    world.ok(&["add", "Greet"]);
+    for question in ["First question?", "Second question?", "Third question?"] {
+        world.ok(&["say", "--task", "1", question]);
+        world.ok(&["__reply"]);
+    }
+    let mut screen = Terminal::open(&world, 120, 16);
+    screen.click("5 Discussion");
+    screen.click("#1      ");
+    screen.until("[↹ To topics]");
+    // Written elsewhere while the owner reads this topic, and answered by the Lead: both come
+    // into view by themselves.
+    world.ok(&["say", "--task", "1", "Fourth question?"]);
+    let talk = screen.until("    8  Greet");
+    assert!(
+        talk.contains("Fourth question?") && talk.contains("▌lead"),
+        "{talk}"
+    );
+    // Also while an earlier message is read, what arrives comes into view.
+    screen.wheel("▌lead", false);
+    screen.until("▌ Fourth question?");
+    world.ok(&["say", "--task", "1", "Fifth question?"]);
+    let talk = screen.until("   10  Greet");
+    assert!(
+        talk.contains("Fifth question?") && talk.contains("▌lead"),
+        "{talk}"
+    );
+    // Deleting the newest message elsewhere is no arrival: the reader stays where they are.
+    for _ in 0..3 {
+        screen.wheel("? help", false);
+    }
+    screen.until("▌ Fourth question?");
+    let mut other = Terminal::open(&world, 120, 16);
+    other.click("5 Discussion");
+    other.click("#1      ");
+    other.until("▌lead");
+    other.click("[d Delete]");
+    other.until("[Enter OK]");
+    other.click("[Enter OK]");
+    other.until("    9  Greet");
+    other.quit();
+    let talk = screen.until("    9  Greet");
+    assert!(talk.contains("▌ Fourth question?"), "{talk}");
+    screen.quit();
+}

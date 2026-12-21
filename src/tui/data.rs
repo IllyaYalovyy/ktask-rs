@@ -228,6 +228,8 @@ impl App {
             return Ok(());
         };
         let db = &card.db;
+        // The topic shown now, with its newest message, and whether one arrived in it.
+        let (mut open_topic, mut arrived) = (None, false);
         match self.screen {
             Screen::Current => {
                 let shown = match self.looked_at {
@@ -282,6 +284,12 @@ impl App {
                 let selected = kept.unwrap_or(self.list().selected);
                 if let Some(topic) = data.topics.get(selected) {
                     data.messages = db.messages("m.topic = ?1", topic.id)?;
+                    // A message that arrives in the topic already shown is selected, so it comes
+                    // into view. Ids only grow, so a deletion never looks like an arrival.
+                    let newest = data.messages.last().map(|m| m.id);
+                    arrived = matches!(self.shown_topic,
+                        Some((id, before)) if id == topic.id && newest > before);
+                    open_topic = Some((topic.id, newest));
                     if engine::replying(&card.project) {
                         let waits = db.query_steps(
                             "WHERE by_reply AND state='waiting' AND task IS ?1",
@@ -304,6 +312,10 @@ impl App {
                 }
             }
             Screen::Projects => {}
+        }
+        self.shown_topic = open_topic;
+        if arrived {
+            self.message = usize::MAX;
         }
         let at = match self.at_topic {
             Some(id) => data.topics.iter().position(|t| t.id == id),
