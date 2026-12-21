@@ -941,6 +941,26 @@ fn changes_nobody_committed_stop_the_run_and_stay_as_they_are() {
 }
 
 #[test]
+fn work_that_the_base_branch_already_has_is_delivered_without_a_commit() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok; echo same > shared.txt");
+    // While the task is reviewed, the same files arrive on the base branch from elsewhere.
+    world.fake(
+        "review.1.sh",
+        "cd ../other && touch ok && echo same > shared.txt && git add -A && git commit -qm Other && git push -q",
+    );
+    world.ok(&["add", "Share"]);
+    world.ok(&["run"]);
+    let other = world.git("other", &["rev-parse", "HEAD"]);
+    let shown = world.ok(&["show", "1"]);
+    assert!(
+        shown.contains(&format!("Delivered as {}.", &other[..10])),
+        "{shown}"
+    );
+    assert_eq!(world.git("origin.git", &["rev-parse", "main"]), other);
+}
+
+#[test]
 fn local_delivery_commits_to_the_folders_branch_and_follows_the_owners_commits() {
     let world = World::new();
     world.project_setting("deliver: push", "deliver: local");

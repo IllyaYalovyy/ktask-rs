@@ -361,6 +361,11 @@ impl Repo {
             // Nothing to publish: there is no change, or an interrupted delivery had finished.
             return Ok(Delivered::Commit(saved));
         }
+        if self.tree()? == self.git(&["rev-parse", &format!("{base}^{{tree}}")])? {
+            // Nothing to publish either: the branch has commits of its own, but the base branch
+            // has exactly its files, and Git refuses a commit without a change.
+            return Ok(Delivered::Commit(base));
+        }
         if self
             .git(&["merge-base", "--is-ancestor", &base, "HEAD"])
             .is_err()
