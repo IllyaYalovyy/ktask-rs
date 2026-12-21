@@ -1950,11 +1950,14 @@ fn a_task_waits_in_the_queue_while_the_disk_is_too_full() {
 #[test]
 fn pause_and_stop_keep_the_work_and_run_goes_on() {
     let world = World::new();
-    world.fake("work.1.sh", "echo half > half; sleep 600");
+    world.fake(
+        "work.1.sh",
+        "echo half > half; touch \"$FAKE/working\"; sleep 600",
+    );
     world.fake("work.2.sh", "touch ok");
     world.ok(&["add", "Long work", "--complexity", "L"]);
     world.ok(&["run", "--detach"]);
-    world.began("work.1");
+    world.until_exists("working");
     world.ok(&["stop"]);
     finish(&world);
     assert!(world.ok(&["status"]).contains("#1    ready"));
