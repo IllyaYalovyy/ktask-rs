@@ -714,6 +714,179 @@ fn a_failure_caused_by_the_change_still_goes_to_repair() {
     assert_eq!(items.unwrap(), 0);
 }
 
+/// What a developer says about work that would let the label printing be tried on standard Linux.
+fn printer_item(same_as: &str) -> String {
+    format!(
+        r#"{{"same_as":{same_as},"title":"Printing labels can be tried without the label printer","why":"The owner asks for a change to the labels, and nobody can see a printed label before it is delivered.","who":"Every task that changes the labels.","if_skipped":"Label changes are delivered untried.","advice":"A stand-in that records what would be printed. M.","technical":"src/print.rs talks to /dev/usb/lp0.","complexity":"M"}}"#
+    )
+}
+
+#[test]
+fn work_that_needs_a_special_environment_goes_to_incoming_once_and_the_task_goes_on() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok; echo labels > labels.txt");
+    world.fake(
+        "work.1.json",
+        &format!(r#"{{"environment":[{}]}}"#, printer_item("null")),
+    );
+    world.fake(
+        "review.1.json",
+        &format!(r#"{{"blockers":[{}]}}"#, problem("Start is broken")),
+    );
+    world.fake(
+        "decision.1.json",
+        r#"{"sentence":"It crashes on start.","findings":[{"number":1,"label":"blocker","reason":"Every user sees it."}]}"#,
+    );
+    // The repair sees the item and only points to it.
+    world.fake("work.2.sh", "echo fixed > fixed");
+    world.fake(
+        "work.2.json",
+        &format!(r#"{{"environment":[{}]}}"#, printer_item("2")),
+    );
+    world.ok(&["add", "Print labels"]);
+    world.ok(&["run"]);
+    let build = world.prompt("work.1");
+    for part in [
+        "When trying it needs a special environment",
+        "Do not do it in this task, and do not set up that hardware",
+        "Do not skip, weaken, delete or mark as ignored a test because the environment is missing.",
+        "Ordinary project dependencies are not special",
+    ] {
+        assert!(build.contains(part), "{part} is missing: {build}");
+    }
+    let review = world.prompt("review.1");
+    assert!(
+        review.contains("Making that testable on standard Linux is separate work")
+            && review.contains("still blocks, as an unmet requirement"),
+        "{review}"
+    );
+    let repair = world.prompt("work.2");
+    assert!(
+        repair.contains("repair 1 of")
+            && repair.contains("- #2 Printing labels can be tried without the label printer"),
+        "{repair}"
+    );
+    assert!(
+        world
+            .prompt("report.1")
+            .contains("work that lets something be tried on standard Linux"),
+        "{}",
+        world.prompt("report.1")
+    );
+
+    assert!(world.ok(&["show", "1"]).contains("done"));
+    assert_eq!(world.published("labels.txt").as_deref(), Some("labels\n"));
+    assert_eq!(world.published("fixed").as_deref(), Some("fixed\n"));
+    let items = world.db().query_row(
+        "SELECT group_concat(id || ' ' || state, ', ') FROM tasks WHERE id > 1",
+        [],
+        |r| r.get::<_, String>(0),
+    );
+    assert_eq!(items.unwrap(), "2 incoming", "filed more than once");
+    let item = world.ok(&["show", "2"]);
+    for part in [
+        "Printing labels can be tried without the label printer",
+        "Every task that changes the labels.",
+    ] {
+        assert!(item.contains(part), "{part} is missing: {item}");
+    }
+    let filed = world.db().query_row(
+        "SELECT group_concat(text, ' | ') FROM events WHERE task=2",
+        [],
+        |r| r.get::<_, String>(0),
+    );
+    assert!(
+        filed
+            .as_deref()
+            .unwrap()
+            .contains("Until it is done, part of #1 can be tried only in a special environment."),
+        "{filed:?}"
+    );
+}
+
+#[test]
+fn starting_code_that_needs_a_special_environment_waits_until_the_work_that_makes_it_testable_is_delivered()
+ {
+    // The check passes once the project is formatted and has a stand-in for the printer.
+    let world = World::with_exact_checks("true", "test -f formatted && test -f stand-in");
+    let outside = |same_as: &str| {
+        let item = printer_item(same_as);
+        let item = item.strip_suffix('}').unwrap();
+        format!(
+            r#"{{"result":"blocked","sentence":"The tests need the label printer.","demo":"No printer here.","blocked_on":"The label printer.","outside":{item},"special_environment":true}}}}"#
+        )
+    };
+    // The first task mends an ordinary fault of the starting code, then meets the printer.
+    world.fake("work.1.sh", "touch formatted; echo kept > repair");
+    world.fake("work.2.json", &outside("null"));
+    world.fake("work.3.json", &outside("3"));
+    world.ok(&["add", "Print labels"]);
+    world.ok(&["add", "Print receipts"]);
+    world.ok(&["run"]);
+    let mend = world.prompt("work.2");
+    for part in [
+        "When trying it needs a special environment",
+        "When the failure lies outside the project",
+        "Making a test that needs a special environment testable on standard Linux is separate work, unless it is what this task is for.",
+        "special_environment: true if the check fails only because a test needs a special environment",
+        "Report this dependency only here, never also in environment",
+    ] {
+        assert!(mend.contains(part), "{part} is missing: {mend}");
+    }
+    assert!(
+        world
+            .prompt("work.3")
+            .contains("- #3 Printing labels can be tried without the label printer")
+    );
+    let items = world.db().query_row(
+        "SELECT count(*) FROM tasks WHERE state='incoming'",
+        [],
+        |r| r.get::<_, i64>(0),
+    );
+    assert_eq!(items.unwrap(), 1, "filed more than once");
+    for task in ["1", "2"] {
+        let waits = world.ok(&["show", task]);
+        for part in [
+            "blocked",
+            "its check needs something that standard Linux does not have",
+            "What it needs: The label printer.",
+            &format!(
+                "#3 in Incoming makes it testable: approve #3, and once it is delivered, choose Try again on #{task}"
+            ),
+        ] {
+            assert!(waits.contains(part), "{part} is missing: {waits}");
+        }
+    }
+
+    // The owner approves the item. Its own starting code fails the same check, and making the
+    // printer testable is its work, so its developer mends it there.
+    world.fake("work.4.sh", "touch formatted stand-in");
+    world.ok(&["promote", "3"]);
+    world.ok(&["run"]);
+    assert!(world.prompt("work.4").contains(
+        "If making a dependency testable is what this task is for, it is the work of this task"
+    ));
+    assert!(world.ok(&["show", "3"]).contains("done"));
+    assert_eq!(world.published("stand-in").as_deref(), Some(""));
+
+    // Try again: the check runs on the delivered stand-in together with the first task's own
+    // mend, passes, and both tasks are delivered.
+    world.ok(&["retry", "1"]);
+    world.ok(&["retry", "2"]);
+    world.ok(&["run"]);
+    assert!(world.ok(&["show", "1"]).contains("done"));
+    assert!(world.ok(&["show", "2"]).contains("done"));
+    assert_eq!(world.published("repair").as_deref(), Some("kept\n"));
+    let starts = world.db().query_row(
+        "SELECT group_concat(state, ' ') FROM (SELECT state FROM steps
+           WHERE task=1 AND step='start' AND kind='check' ORDER BY id)",
+        [],
+        |r| r.get::<_, String>(0),
+    );
+    assert_eq!(starts.unwrap(), "failed failed passed");
+    assert_eq!(world.prompt("work.8"), "", "a task was repaired again");
+}
+
 /// Sets the project's coverage command.
 fn measure_coverage_with(world: &World, command: &str) {
     world.project_setting("coverage: null", &format!("coverage: '{command}'"));

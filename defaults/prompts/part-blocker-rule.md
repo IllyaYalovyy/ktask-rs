@@ -9,6 +9,7 @@ An unmet requirement or behaviour this change breaks blocks however seldom its p
 Nothing else blocks:
 - A design preference. A different name, structure, library or style, when the change works and meets what was asked. "I would have done it differently" is not a blocker.
 - A fault that was there before this change, and that the task does not ask to solve. If it matters, it is a follow-up.
+- Proof that only special hardware, a service or a machine setup that standard Linux does not have could give. Making that testable on standard Linux is separate work: a follow-up, filed once. A check the project requires that was skipped, weakened or removed because that environment is missing still blocks, as an unmet requirement.
 - An edge case: a real fault that only a state built by hand, an exotic setup or an accident of timing reaches, when it is neither an unmet requirement nor a regression. It is a follow-up, never dismissed: the owner decides about it.
 
 For example:

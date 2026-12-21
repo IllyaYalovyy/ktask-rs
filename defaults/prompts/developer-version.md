@@ -15,3 +15,4 @@ Return:
 - demo: preserve the demonstration of the whole result above, and add the version file, old and new versions, or the reason no version increase applies.
 - blocked_on: what is needed, if blocked; otherwise null.
 - answers: an empty list.
+- environment: an empty list.

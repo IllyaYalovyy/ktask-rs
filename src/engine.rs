@@ -24,11 +24,26 @@ struct Work {
     /// A failure that no change of the project can repair. Missing in what an older version saved.
     #[serde(default)]
     outside: Option<Outside>,
+    /// What can be tried only in a special environment, each to be made testable on standard
+    /// Linux as work of its own. Missing in what an older version saved.
+    #[serde(default)]
+    environment: Vec<Item>,
 }
 
 /// What the developer reports about a check that fails for a reason outside the project.
 #[derive(Deserialize)]
 struct Outside {
+    #[serde(flatten)]
+    item: Item,
+    /// The check needs a special environment: the item makes it testable on standard Linux, and
+    /// the check passes once that is delivered. Missing in what an older version saved.
+    #[serde(default)]
+    special_environment: bool,
+}
+
+/// Separate work the developer reports for Incoming.
+#[derive(Deserialize)]
+struct Item {
     /// An item in Incoming or the queue that already describes it.
     same_as: Option<i64>,
     title: String,
@@ -492,25 +507,30 @@ impl Crew {
                 self.db.set(id, "cursor", workflow.after(step))?;
                 continue;
             }
-            let outcome = match step.action()? {
-                Action::Agent(agent, prompts, output) => self.agent_step(
-                    &task, step, agent, prompts, output, &repo, &workflow, &version,
-                )?,
-                Action::Check(check) => self.check_step(&task, step, check, &repo, &version)?,
-                Action::Git(Git::Integrate) => self.integrate_step(&task, step, &repo, &version)?,
-                Action::Git(Git::Deliver) => {
-                    if let Some(judge) = workflow.judge()
-                        && self.owner_spoke_since_judgement(id)?
-                    {
-                        self.db.event(
-                            Some(id),
-                            "The owner wrote meanwhile, so the work is judged again.",
-                        )?;
-                        self.db.set(id, "cursor", &judge.id)?;
-                        continue;
+            let outcome = match self.bring_in_awaited(&task, step, &repo, &version)? {
+                Some(conflict) => conflict,
+                None => match step.action()? {
+                    Action::Agent(agent, prompts, output) => self.agent_step(
+                        &task, step, agent, prompts, output, &repo, &workflow, &version,
+                    )?,
+                    Action::Check(check) => self.check_step(&task, step, check, &repo, &version)?,
+                    Action::Git(Git::Integrate) => {
+                        self.integrate_step(&task, step, &repo, &version)?
                     }
-                    self.deliver_step(&task, step, &repo, &version)?
-                }
+                    Action::Git(Git::Deliver) => {
+                        if let Some(judge) = workflow.judge()
+                            && self.owner_spoke_since_judgement(id)?
+                        {
+                            self.db.event(
+                                Some(id),
+                                "The owner wrote meanwhile, so the work is judged again.",
+                            )?;
+                            self.db.set(id, "cursor", &judge.id)?;
+                            continue;
+                        }
+                        self.deliver_step(&task, step, &repo, &version)?
+                    }
+                },
             };
             let next = match outcome {
                 Outcome::Pass => workflow.after(step),
@@ -1123,96 +1143,162 @@ impl Crew {
             End::ModelChanged => self.developer_step(task, step, prompt, vars, version),
             End::Interrupted => Ok(Outcome::Interrupted),
             End::Blocked(question) => Ok(Outcome::Blocked(question)),
-            End::Answer {
-                step,
-                answer:
+            End::Answer { step, answer } => {
+                for item in &answer.environment {
+                    self.file(
+                        task,
+                        item,
+                        &format!(
+                            "Until it is done, part of #{} can be tried only in a special environment.",
+                            task.id
+                        ),
+                    )?;
+                }
+                match answer {
                     Work {
                         outside: Some(outside),
                         blocked_on,
                         ..
-                    },
-            } => {
-                // No work came of it, so it describes none.
-                self.db
-                    .conn
-                    .execute("UPDATE steps SET state='interrupted' WHERE id=?1", [step])?;
-                let wait = self.file_outside(task, &outside, blocked_on.as_deref())?;
-                Ok(Outcome::Outside { step, wait })
-            }
-            End::Answer { step, answer } if answer.result == "blocked" => {
-                self.db
-                    .conn
-                    .execute("UPDATE steps SET state='interrupted' WHERE id=?1", [step])?;
-                let need = answer
-                    .blocked_on
-                    .unwrap_or("something outside the project".into());
-                Ok(Outcome::Blocked(format!(
-                    "The developer cannot go on without this: {need}"
-                )))
-            }
-            End::Answer { step, .. } => {
-                let demo: String = self.db.conn.query_row(
-                    "SELECT coalesce(json_extract(result, '$.demo'), '') FROM steps WHERE id=?1",
-                    [step],
-                    |r| r.get(0),
-                )?;
-                self.db.set(task.id, "demo", demo)?;
-                Ok(Outcome::Pass)
+                    } => {
+                        // No work came of it, so it describes none.
+                        self.db
+                            .conn
+                            .execute("UPDATE steps SET state='interrupted' WHERE id=?1", [step])?;
+                        let wait = self.file_outside(task, &outside, blocked_on.as_deref())?;
+                        Ok(Outcome::Outside { step, wait })
+                    }
+                    Work {
+                        result, blocked_on, ..
+                    } if result == "blocked" => {
+                        self.db
+                            .conn
+                            .execute("UPDATE steps SET state='interrupted' WHERE id=?1", [step])?;
+                        let need = blocked_on.unwrap_or("something outside the project".into());
+                        Ok(Outcome::Blocked(format!(
+                            "The developer cannot go on without this: {need}"
+                        )))
+                    }
+                    Work { .. } => {
+                        let demo: String = self.db.conn.query_row(
+                            "SELECT coalesce(json_extract(result, '$.demo'), '') FROM steps WHERE id=?1",
+                            [step],
+                            |r| r.get(0),
+                        )?;
+                        self.db.set(task.id, "demo", demo)?;
+                        Ok(Outcome::Pass)
+                    }
+                }
             }
         }
     }
 
-    /// Files a failure outside the project in Incoming, unless an open item already describes
-    /// it or the owner rejected it before, and says what the owner reads about the waiting task.
-    fn file_outside(&self, task: &Task, item: &Outside, need: Option<&str>) -> Result<String> {
+    /// Files separate work in Incoming, unless an open item already describes it or the owner
+    /// rejected it before, and tells what it means for the task. Gives the item that describes it.
+    fn file(&self, task: &Task, item: &Item, means: &str) -> Result<Option<Task>> {
         let known = item
             .same_as
             .and_then(|id| self.db.task(id).ok())
             .filter(|t| t.open() || t.state == "incoming");
-        let filed = match known {
-            Some(known) => Some(known.id),
-            None if [&item.title, &item.why, &item.who, &item.if_skipped]
-                .iter()
-                .any(|text| text.trim().is_empty()) =>
-            {
-                None
-            }
-            None => {
-                let id = self.db.add(&Task {
-                    title: item.title.clone(),
-                    why: item.why.clone(),
-                    who: item.who.clone(),
-                    if_skipped: item.if_skipped.clone(),
-                    advice: item.advice.clone(),
-                    details: item.technical.clone(),
-                    complexity: item.complexity.clone(),
-                    workflow: task.workflow.clone(),
-                    state: "incoming".into(),
-                    source: "lead".into(),
-                    generation: 1,
-                    ..Task::default()
-                })?;
-                self.db.event(
-                    Some(id),
-                    &format!(
-                        "#{id} is in Incoming: {}. #{} cannot pass its check until it is solved.",
-                        item.title, task.id
-                    ),
-                )?;
-                Some(id)
-            }
-        };
+        if known.is_some() {
+            return Ok(known);
+        }
+        if [&item.title, &item.why, &item.who, &item.if_skipped]
+            .iter()
+            .any(|text| text.trim().is_empty())
+        {
+            return Ok(None);
+        }
+        let id = self.db.add(&Task {
+            title: item.title.clone(),
+            why: item.why.clone(),
+            who: item.who.clone(),
+            if_skipped: item.if_skipped.clone(),
+            advice: item.advice.clone(),
+            details: item.technical.clone(),
+            complexity: item.complexity.clone(),
+            workflow: task.workflow.clone(),
+            state: "incoming".into(),
+            source: "lead".into(),
+            generation: 1,
+            ..Task::default()
+        })?;
+        self.db.event(
+            Some(id),
+            &format!("#{id} is in Incoming: {}. {means}", item.title),
+        )?;
+        Ok(Some(self.db.task(id)?))
+    }
+
+    /// Files a failure outside the project and says what the owner reads about the waiting task.
+    fn file_outside(&self, task: &Task, outside: &Outside, need: Option<&str>) -> Result<String> {
         let need = need
             .map(|n| n.trim().trim_end_matches('.'))
-            .filter(|n| !n.is_empty())
-            .unwrap_or("the place where the checks run");
-        let filed = filed
-            .map(|id| format!(" #{id} in Incoming describes it."))
-            .unwrap_or_default();
+            .filter(|n| !n.is_empty());
+        let again = format!(
+            "choose Try again on #{}: the check runs again, and nothing is delivered before it passes.",
+            task.id
+        );
+        if !outside.special_environment {
+            let filed = self.file(
+                task,
+                &outside.item,
+                &format!("#{} cannot pass its check until it is solved.", task.id),
+            )?;
+            let filed = filed
+                .map(|item| format!(" #{} {} describes it.", item.id, place(&item)))
+                .unwrap_or_default();
+            return Ok(format!(
+                "#{task} waits: its check fails for a reason outside the project, which no change of the task can repair. What has to work again: {need}.{filed} When it works, {again}",
+                task = task.id,
+                need = need.unwrap_or("the place where the checks run"),
+            ));
+        }
+        let filed = self.file(
+            task,
+            &outside.item,
+            &format!("#{} cannot pass its check until it is delivered.", task.id),
+        )?;
+        self.db.set_meta(&format!("awaits:{}", task.id), "1")?;
+        let next = match filed {
+            Some(item) if item.state == "incoming" => format!(
+                "#{id} in Incoming makes it testable: approve #{id}, and once it is delivered, {again}",
+                id = item.id
+            ),
+            Some(item) => format!(
+                "#{id} {place} makes it testable: once #{id} is delivered, {again}",
+                id = item.id,
+                place = place(&item)
+            ),
+            None => format!(
+                "Nothing in Incoming or the queue makes it testable now. Once a task of yours does, or this computer has it, {again}"
+            ),
+        };
         Ok(format!(
-            "#{task} waits: its check fails for a reason outside the project, which no change of the task can repair. What has to work again: {need}.{filed} When it works, choose Try again on #{task}: the check runs again, and nothing is delivered before it passes.",
-            task = task.id
+            "#{task} waits: its check needs something that standard Linux does not have, so it cannot pass here. What it needs: {need}. Making it testable on standard Linux is separate work. {next}",
+            task = task.id,
+            need = need.unwrap_or("a special environment"),
         ))
+    }
+
+    /// The separate work a task waited for is delivered to the base branch, not to the task:
+    /// before the check that waited runs again, the newest base comes in, next to what the task
+    /// has done so far. Gives the failure when they conflict.
+    fn bring_in_awaited(
+        &self,
+        task: &Task,
+        step: &Step,
+        repo: &Repo,
+        version: &str,
+    ) -> Result<Option<Outcome>> {
+        let key = format!("awaits:{}", task.id);
+        if self.db.meta(&key)?.is_empty() {
+            return Ok(None);
+        }
+        self.db.set_meta(&key, "")?;
+        Ok(match self.integrate_step(task, step, repo, version)? {
+            Outcome::Pass => None,
+            conflict => Some(conflict),
+        })
     }
 
     /// Parks the task where it can go on: at the check or delivery whose failure lies outside,
@@ -1476,6 +1562,15 @@ impl Crew {
                 Ok(Outcome::Fail(sentence))
             }
         }
+    }
+}
+
+/// Where an item that describes separate work is now.
+fn place(item: &Task) -> &'static str {
+    if item.state == "incoming" {
+        "in Incoming"
+    } else {
+        "in the queue"
     }
 }
 

@@ -45,10 +45,16 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   stops. A failing check is fixed without using up a repair. When a check fails because the
   place where it runs is broken, such as a full disk or a service that is down, the developer
   says so instead of repairing: the problem goes into Incoming once, the task waits at that
-  check, and Try again runs the check again once it works. The Lead also helps when the same
-  step fails twice, and tells you about the result. `reviewed`: the Lead also designs L and XL
-  tasks first. `solo`: no review. A review's list of prompts is its list of reviewers: add your
-  own, remove one, or give one a model of its own in config.yaml.
+  check, and Try again runs the check again once it works. When something can be tried only
+  with hardware, a service or a machine setup that standard Linux lacks, the work to make it
+  testable there goes into Incoming once, and the task neither does that work nor skips a
+  check: it goes on, or, when the starting code's check needs it, waits until you approve and
+  deliver that item; Try again then checks the delivered item together with what the task did
+  so far. What the project installs in its usual way, such as a library or a service its tests
+  start, is part of the task. The Lead also helps when the same step fails twice, and tells you
+  about the result. `reviewed`: the Lead also designs L and XL tasks first. `solo`: no review. A
+  review's list of prompts is its list of reviewers: add your own, remove one, or give one a
+  model of its own in config.yaml.
 - **A good result** is defined in one place, `prompts/part-task.md`. When you mark a result as not
   what you wanted and say why, the Lead keeps it as an example for later tasks.
 - **Working time.** The top of Current says how long the task has been worked on, over all
