@@ -9,6 +9,8 @@ The Lead has checked these and left out what does not matter.
 
 You know this code best, so you decide how to fix it. Look for the cause behind each problem, not only the example. If you are adding special cases one after another, the approach is probably wrong: step back and find the design in which the problem cannot occur.
 
+{{include part-scope}}
+
 {{include part-environment}}
 
 A report can be mistaken. Reject it, with your reason, if it is not true, if it is a matter of taste, or if following it would cost something the goal asks for. If you are stuck, ask the Lead before you spend the round:

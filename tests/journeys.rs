@@ -237,6 +237,22 @@ fn assert_blocker_rule(prompt: &str, turn: &str) {
     );
 }
 
+/// Asserts that a developer prompt keeps the work to the request: no unsolicited improvements,
+/// speculative abstractions or exhaustive edge-case tests, and verification of what was asked.
+fn assert_scope_rule(prompt: &str, turn: &str) {
+    for part in [
+        "## Stay inside the task",
+        "No improvements nobody asked for",
+        "no abstraction, option or extension point for a use that might come later",
+        "Do not handle cases nobody asked for.",
+        "Verify the requested behaviour and the regressions this change could cause.",
+        "not every edge case needs a test",
+        "When this turn names a problem to mend, that problem is the work, even if it has nothing to do with the goal, and the rest waits",
+    ] {
+        assert!(prompt.contains(part), "{turn} lacks {part}: {prompt}");
+    }
+}
+
 #[test]
 fn findings_that_cannot_explain_the_user_impact_are_rejected_and_clear_ones_go_through() {
     let world = World::new();
@@ -442,6 +458,7 @@ fn starting_code_that_fails_its_check_is_mended_before_the_task_begins() {
     ] {
         assert!(mend.contains(part), "{part} is missing: {mend}");
     }
+    assert_scope_rule(&mend, "work.1");
     // Then the task begins, with the same developer.
     let begin = world.prompt("work.2");
     assert!(
@@ -1086,6 +1103,10 @@ fn three_repairs_are_the_limit_and_failing_checks_do_not_count() {
     assert!(world.prompt("work.5").contains("repair 3 of 3"));
     assert_eq!(world.prompt("work.6"), "", "a fourth repair");
     assert_blocker_rule(&world.prompt("final.1"), "final.1");
+    // Implementation, repairs and fixes all keep to what the task asks.
+    for turn in ["work.1", "work.2", "work.3"] {
+        assert_scope_rule(&world.prompt(turn), turn);
+    }
     assert!(world.ok(&["show", "1"]).contains("done"));
     assert!(world.published("fixed").is_some());
 }
@@ -1850,11 +1871,9 @@ fn pause_and_stop_keep_the_work_and_run_goes_on() {
     finish(&world);
     assert!(world.ok(&["status"]).contains("#1    ready"));
     world.ok(&["run"]);
-    assert!(
-        world
-            .prompt("work.2")
-            .contains("Your turn was interrupted.")
-    );
+    let resumed = world.prompt("work.2");
+    assert!(resumed.contains("Your turn was interrupted."), "{resumed}");
+    assert_scope_rule(&resumed, "work.2");
     assert_eq!(
         world.prompt("design.2"),
         "",

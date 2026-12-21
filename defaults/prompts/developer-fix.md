@@ -10,6 +10,8 @@ Find out why before you change anything. The cause can be in your change, in the
 - If the test is wrong, for example because it depends on timing, on a folder name or on the speed of the machine, repair the test so that it proves the same thing reliably. Never skip, weaken or delete it, and never just run it again.
 - If newer work conflicts with yours, keep what both are for.
 
+{{include part-scope}}
+
 {{include part-environment}}
 
 {{include part-outside}}
