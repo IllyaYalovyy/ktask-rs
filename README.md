@@ -42,7 +42,10 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   one runs before every review. The short check alone never delivers: a project with a focused
   check and no full one holds the finished task until you set `full`, which may be the same
   command, and choose Try again. After three repairs the Lead accepts the work or
-  stops. A failing check is fixed without using up a repair. The Lead also helps when the same
+  stops. A failing check is fixed without using up a repair. When a check fails because the
+  place where it runs is broken, such as a full disk or a service that is down, the developer
+  says so instead of repairing: the problem goes into Incoming once, the task waits at that
+  check, and Try again runs the check again once it works. The Lead also helps when the same
   step fails twice, and tells you about the result. `reviewed`: the Lead also designs L and XL
   tasks first. `solo`: no review. A review's list of prompts is its list of reviewers: add your
   own, remove one, or give one a model of its own in config.yaml.

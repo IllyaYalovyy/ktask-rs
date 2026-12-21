@@ -68,8 +68,8 @@ while os.path.exists(f"{fake}/{kind}.{n}.command.{m}"):
 # The version step retains the implementation's result unless the test says otherwise.
 work_n = len([name for name in os.listdir(fake) if re.fullmatch(r"work\.\d+\.prompt", name)])
 answer = {
-    "version": {"result": "done", "sentence": f"Work {work_n} is done.", "demo": f"Demo {work_n}.", "blocked_on": None, "answers": []},
-    "work": {"result": "done", "sentence": f"Work {n} is done.", "demo": f"Demo {n}.", "blocked_on": None, "answers": []},
+    "version": {"result": "done", "sentence": f"Work {work_n} is done.", "demo": f"Demo {work_n}.", "blocked_on": None, "answers": [], "outside": None},
+    "work": {"result": "done", "sentence": f"Work {n} is done.", "demo": f"Demo {n}.", "blocked_on": None, "answers": [], "outside": None},
     "operator": {"action": "wait", "sentence": "It has a reason to wait."},
     "tidy": {"sentence": "Everything stays.", "remove": []},
     "review": {"blockers": [], "follow_ups": []},

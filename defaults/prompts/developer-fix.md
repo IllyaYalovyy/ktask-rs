@@ -10,6 +10,8 @@ Find out why before you change anything. The cause can be in your change, in the
 - If the test is wrong, for example because it depends on timing, on a folder name or on the speed of the machine, repair the test so that it proves the same thing reliably. Never skip, weaken or delete it, and never just run it again.
 - If newer work conflicts with yours, keep what both are for.
 
+{{include part-outside}}
+
 Run the test that failed, the way the check runs it, and those around it. If you are stuck, ask the Lead:
 
     {{ask_command}} "your question"
@@ -21,3 +23,4 @@ Return:
 - sentence: what the user can do now, with the whole work.
 - demo: the demonstration of the whole result, updated if something visible changed; files go to {{demo_dir}}.
 - answers: one entry with problem (what failed) and answer (the cause, and what shows that it is gone).
+- outside: null, unless the failure lies outside the project.

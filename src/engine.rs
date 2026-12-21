@@ -21,6 +21,23 @@ use std::{fs::File, process::Command, time::Duration};
 struct Work {
     result: String,
     blocked_on: Option<String>,
+    /// A failure that no change of the project can repair. Missing in what an older version saved.
+    #[serde(default)]
+    outside: Option<Outside>,
+}
+
+/// What the developer reports about a check that fails for a reason outside the project.
+#[derive(Deserialize)]
+struct Outside {
+    /// An item in Incoming or the queue that already describes it.
+    same_as: Option<i64>,
+    title: String,
+    why: String,
+    who: String,
+    if_skipped: String,
+    advice: String,
+    technical: String,
+    complexity: String,
 }
 
 /// What every reviewer of one review step is given.
@@ -57,6 +74,12 @@ enum Outcome {
     Fail(String),
     Moved,
     Blocked(String),
+    /// The failure lies outside the project, as the developer found in that step; the task
+    /// waits, with what the owner reads.
+    Outside {
+        step: i64,
+        wait: String,
+    },
     Interrupted,
 }
 
@@ -507,6 +530,10 @@ impl Crew {
                     repo.save(id)?;
                     return self.ask_owner(id, &question);
                 }
+                Outcome::Outside { step, wait } => {
+                    repo.save(id)?;
+                    return self.wait_outside(&task, step, &wait);
+                }
                 Outcome::Interrupted => return Ok(()),
             };
             match self.enter(id, &next, &workflow, &repo)? {
@@ -528,14 +555,19 @@ impl Crew {
         }
     }
 
-    /// In how many rounds before this one the attempt came to a step.
+    /// In how many rounds before this one the attempt came to a step. A visit that found the
+    /// failure outside the project used up no try.
     fn times(&self, task: &Task, step: &str, round: i64) -> Result<i64> {
-        Ok(self.db.conn.query_row(
-            "SELECT count(DISTINCT round) FROM steps
-             WHERE task=?1 AND run=?2 AND step=?3 AND round<?4",
+        let visits = self.db.query_steps(
+            "WHERE task=?1 AND run=?2 AND step=?3 AND round<?4",
             (task.id, task.run, step, round),
-            |r| r.get(0),
-        )?)
+        )?;
+        let rounds: std::collections::BTreeSet<i64> = visits
+            .iter()
+            .filter(|visit| !reported_outside(visit))
+            .map(|visit| visit.round)
+            .collect();
+        Ok(rounds.len() as i64)
     }
 
     /// Moves on to `next`. Coming to a step with a limit begins a new round; when its limit is
@@ -1067,8 +1099,11 @@ impl Crew {
             .as_ref()
             .filter(|s| s.model == label)
             .and_then(|s| s.session.clone());
-        let resumes =
-            session.is_some() && before.is_some_and(|s| s.state != "passed" && s.step == step.id);
+        // A turn that was cut short goes on. A report of a failure outside the project is a
+        // complete answer, and the visit after it follows a new run of the check.
+        let resumes = session.is_some()
+            && before
+                .is_some_and(|s| s.state != "passed" && s.step == step.id && !reported_outside(&s));
         let starts = if resumes { "developer-resume" } else { prompt };
         let end = self.turn::<Work>(Ask {
             task: Some(task),
@@ -1088,6 +1123,22 @@ impl Crew {
             End::ModelChanged => self.developer_step(task, step, prompt, vars, version),
             End::Interrupted => Ok(Outcome::Interrupted),
             End::Blocked(question) => Ok(Outcome::Blocked(question)),
+            End::Answer {
+                step,
+                answer:
+                    Work {
+                        outside: Some(outside),
+                        blocked_on,
+                        ..
+                    },
+            } => {
+                // No work came of it, so it describes none.
+                self.db
+                    .conn
+                    .execute("UPDATE steps SET state='interrupted' WHERE id=?1", [step])?;
+                let wait = self.file_outside(task, &outside, blocked_on.as_deref())?;
+                Ok(Outcome::Outside { step, wait })
+            }
             End::Answer { step, answer } if answer.result == "blocked" => {
                 self.db
                     .conn
@@ -1109,6 +1160,80 @@ impl Crew {
                 Ok(Outcome::Pass)
             }
         }
+    }
+
+    /// Files a failure outside the project in Incoming, unless an open item already describes
+    /// it or the owner rejected it before, and says what the owner reads about the waiting task.
+    fn file_outside(&self, task: &Task, item: &Outside, need: Option<&str>) -> Result<String> {
+        let known = item
+            .same_as
+            .and_then(|id| self.db.task(id).ok())
+            .filter(|t| t.open() || t.state == "incoming");
+        let filed = match known {
+            Some(known) => Some(known.id),
+            None if [&item.title, &item.why, &item.who, &item.if_skipped]
+                .iter()
+                .any(|text| text.trim().is_empty()) =>
+            {
+                None
+            }
+            None => {
+                let id = self.db.add(&Task {
+                    title: item.title.clone(),
+                    why: item.why.clone(),
+                    who: item.who.clone(),
+                    if_skipped: item.if_skipped.clone(),
+                    advice: item.advice.clone(),
+                    details: item.technical.clone(),
+                    complexity: item.complexity.clone(),
+                    workflow: task.workflow.clone(),
+                    state: "incoming".into(),
+                    source: "lead".into(),
+                    generation: 1,
+                    ..Task::default()
+                })?;
+                self.db.event(
+                    Some(id),
+                    &format!(
+                        "#{id} is in Incoming: {}. #{} cannot pass its check until it is solved.",
+                        item.title, task.id
+                    ),
+                )?;
+                Some(id)
+            }
+        };
+        let need = need
+            .map(|n| n.trim().trim_end_matches('.'))
+            .filter(|n| !n.is_empty())
+            .unwrap_or("the place where the checks run");
+        let filed = filed
+            .map(|id| format!(" #{id} in Incoming describes it."))
+            .unwrap_or_default();
+        Ok(format!(
+            "#{task} waits: its check fails for a reason outside the project, which no change of the task can repair. What has to work again: {need}.{filed} When it works, choose Try again on #{task}: the check runs again, and nothing is delivered before it passes.",
+            task = task.id
+        ))
+    }
+
+    /// Parks the task where it can go on: at the check or delivery whose failure lies outside,
+    /// which runs again then.
+    fn wait_outside(&self, task: &Task, found: i64, wait: &str) -> Result<()> {
+        // The Lead's help and the operator's looks come in between.
+        let evidence = self
+            .db
+            .query_steps(
+                "WHERE task=?1 AND run=?2 AND id<?3 AND kind IN ('check','git','developer','reviewer')
+                 ORDER BY id DESC LIMIT 1",
+                [task.id, task.run, found],
+            )?
+            .pop()
+            .filter(|s| s.state == "failed" && matches!(s.kind.as_str(), "check" | "git"));
+        if let Some(evidence) = evidence {
+            self.db.set(task.id, "cursor", &evidence.step)?;
+        }
+        let topic = self.db.topic_for(Some(task.id))?;
+        self.db.post(topic, "lead", wait)?;
+        self.db.transition(task.id, "blocked", wait)
     }
 
     fn check_step(
@@ -1352,6 +1477,15 @@ impl Crew {
             }
         }
     }
+}
+
+/// Whether the developer found in this visit that the failure lies outside the project.
+fn reported_outside(visit: &crate::db::StepRow) -> bool {
+    visit
+        .result
+        .as_deref()
+        .and_then(|result| serde_json::from_str::<Work>(result).ok())
+        .is_some_and(|work| work.outside.is_some())
 }
 
 enum Entered {

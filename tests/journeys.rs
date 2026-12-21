@@ -482,6 +482,238 @@ fn a_task_does_not_begin_on_starting_code_that_cannot_be_mended() {
     assert_eq!(world.prompt("final.1"), "", "there is no work to accept");
 }
 
+/// What a developer returns about a check that fails because the place where it runs is broken.
+/// What an outage report says in place of a description of work.
+const OUTAGE: &str = "The shared test service is down.";
+const OUTAGE_DEMO: &str = "The service gives no answer.";
+
+fn outside(same_as: &str) -> String {
+    outside_titled(same_as, "The shared test service answers again")
+}
+
+fn outside_titled(same_as: &str, title: &str) -> String {
+    format!(
+        r#"{{"result":"blocked","sentence":"{OUTAGE}","demo":"{OUTAGE_DEMO}","blocked_on":"The shared test service answers again.","outside":{{"same_as":{same_as},"title":"{title}","why":"Every check that needs the service fails, so no task can be delivered.","who":"Every task, on every run.","if_skipped":"Nothing is delivered.","advice":"Restart the service; the check passes then. S.","technical":"`test -f ../fake/up` fails: the file is missing.","complexity":"S"}}}}"#
+    )
+}
+
+#[test]
+fn a_failure_outside_the_project_is_filed_once_and_its_tasks_wait_at_the_check() {
+    let world = World::with_exact_checks("true", "test -f ../fake/up");
+    world.fake("work.1.json", &outside("null"));
+    world.fake("work.2.json", &outside("3"));
+    world.ok(&["add", "Say hello"]);
+    world.ok(&["add", "Say more"]);
+    world.ok(&["run"]);
+    let mend = world.prompt("work.1");
+    for part in [
+        "When the failure lies outside the project",
+        "anything that this task's change causes is never outside",
+        "do not skip, weaken or delete the check",
+    ] {
+        assert!(mend.contains(part), "{part} is missing: {mend}");
+    }
+    // The second task sees the item and only points to it.
+    assert!(
+        world
+            .prompt("work.2")
+            .contains("- #3 The shared test service answers again"),
+        "{}",
+        world.prompt("work.2")
+    );
+    assert_eq!(world.prompt("work.3"), "", "a repair of what lies outside");
+    let status = world.ok(&["status"]);
+    assert!(
+        status.contains("#1    blocked") && status.contains("#2    blocked"),
+        "{status}"
+    );
+    let items = world.db().query_row(
+        "SELECT count(*) FROM tasks WHERE state='incoming'",
+        [],
+        |r| r.get::<_, i64>(0),
+    );
+    assert_eq!(items.unwrap(), 1, "{status}");
+    let item = world.ok(&["show", "3"]);
+    assert!(
+        item.contains("incoming") && item.contains("Every task, on every run."),
+        "{item}"
+    );
+    let waits = world.ok(&["show", "1"]);
+    for part in [
+        "outside the project",
+        "What has to work again: The shared test service answers again.",
+        "#3 in Incoming describes it.",
+        "choose Try again on #1",
+    ] {
+        assert!(waits.contains(part), "{part} is missing: {waits}");
+    }
+    assert!(
+        world
+            .ok(&["discussion", "1"])
+            .contains("choose Try again on #1")
+    );
+
+    // Once it works again, the check runs again and the tasks go on, with no try used up.
+    world.fake("up", "");
+    world.fake("work.3.sh", "echo hello > hello.txt");
+    world.ok(&["retry", "1"]);
+    world.ok(&["retry", "2"]);
+    world.ok(&["run"]);
+    assert!(world.prompt("work.3").contains("You own this task"));
+    assert!(world.ok(&["show", "1"]).contains("done"));
+    assert!(world.ok(&["show", "2"]).contains("done"));
+    assert!(world.published("hello.txt").is_some());
+    let starts = world.db().query_row(
+        "SELECT group_concat(state, ' ') FROM (SELECT state FROM steps
+           WHERE task=1 AND step='start' ORDER BY id)",
+        [],
+        |r| r.get::<_, String>(0),
+    );
+    assert_eq!(starts.unwrap(), "failed passed");
+}
+
+#[test]
+fn finished_work_waits_at_the_check_that_meets_an_outage_and_is_delivered_once_it_passes() {
+    // The starting code passes; the work of the task meets the outage in its full check.
+    let world = World::with_exact_checks(
+        "true",
+        r#"git diff --quiet "$KTASK_MK4_BASE_COMMIT" HEAD || test -f ../fake/up"#,
+    );
+    world.fake("work.1.sh", "echo hello > hello.txt");
+    world.fake("work.2.json", &outside("null"));
+    world.ok(&["add", "Say hello"]);
+    world.ok(&["run"]);
+    assert!(world.prompt("work.2").contains("fix 1 of 5"));
+    let waits = world.ok(&["show", "1"]);
+    for part in [
+        "blocked",
+        "#2 in Incoming describes it.",
+        "choose Try again on #1",
+    ] {
+        assert!(waits.contains(part), "{part} is missing: {waits}");
+    }
+    let cursor = || {
+        world
+            .db()
+            .query_row("SELECT cursor FROM tasks WHERE id=1", [], |r| {
+                r.get::<_, String>(0)
+            })
+            .unwrap()
+    };
+    assert_eq!(cursor(), "full");
+    assert_eq!(world.published("hello.txt"), None);
+
+    // The owner rejects the item, and the outage goes on: the developer is asked anew, sees the
+    // rejection and files nothing.
+    world.ok(&["cancel", "2", "I restart it by hand."]);
+    world.fake("work.3.json", &outside_titled("null", ""));
+    world.ok(&["retry", "1"]);
+    world.ok(&["run"]);
+    let again = world.prompt("work.3");
+    assert!(
+        again.contains("fix 1 of 5") && !again.contains("Your turn was interrupted"),
+        "{again}"
+    );
+    assert!(
+        again.contains("- The shared test service answers again: I restart it by hand."),
+        "{again}"
+    );
+    assert!(world.ok(&["show", "1"]).contains("blocked"));
+
+    // It works again, and the work goes on as it was built. The service goes down once more
+    // after the version step, at the last check before delivery.
+    world.fake("up", "");
+    world.fake("version.1.sh", r#"echo 2 > VERSION; rm "$FAKE/up""#);
+    // The version step keeps what the implementation said.
+    world.fake(
+        "version.1.json",
+        r#"{"sentence":"The user is greeted.","demo":"Demo 1."}"#,
+    );
+    world.fake("work.4.json", &outside_titled("null", ""));
+    world.ok(&["retry", "1"]);
+    world.ok(&["run"]);
+    assert_eq!(cursor(), "merged");
+    assert_eq!(world.published("hello.txt"), None);
+    for turn in [
+        "review.1",
+        "code-review.1",
+        "architecture-review.1",
+        "tests-review.1",
+        "version.1",
+    ] {
+        let prompt = world.prompt(turn);
+        assert!(prompt.contains("Demo 1."), "{turn}: {prompt}");
+        assert!(
+            !prompt.contains(OUTAGE) && !prompt.contains(OUTAGE_DEMO),
+            "{turn}: {prompt}"
+        );
+    }
+
+    // Once it works, the last check passes on the same work, which is delivered as the work.
+    world.fake("up", "");
+    world.ok(&["retry", "1"]);
+    world.ok(&["run"]);
+    let shown = world.ok(&["show", "1"]);
+    assert!(shown.contains("done"), "{shown}");
+    assert_eq!(world.published("hello.txt").as_deref(), Some("hello\n"));
+    assert_eq!(world.published("VERSION").as_deref(), Some("2\n"));
+    assert_eq!(
+        world.prompt("work.5"),
+        "",
+        "the task was built or repaired again"
+    );
+    let message = world.git("origin.git", &["log", "-1", "--format=%B", "main"]);
+    let about = shown.split(" attempt ").next().unwrap();
+    assert!(message.contains("The user is greeted."), "{message}");
+    assert!(
+        about.contains("The user is greeted.") && about.contains("Demo 1."),
+        "{about}"
+    );
+    for text in [&message, about] {
+        assert!(
+            !text.contains(OUTAGE) && !text.contains(OUTAGE_DEMO),
+            "{text}"
+        );
+    }
+    let items = world
+        .db()
+        .query_row("SELECT count(*) FROM tasks WHERE id > 1", [], |r| {
+            r.get::<_, i64>(0)
+        });
+    assert_eq!(items.unwrap(), 1, "the outage was filed again");
+    let checks = world.db().query_row(
+        "SELECT group_concat(step || ' ' || state, ', ') FROM (SELECT step, state FROM steps
+           WHERE task=1 AND step IN ('full', 'merged') ORDER BY id)",
+        [],
+        |r| r.get::<_, String>(0),
+    );
+    assert_eq!(
+        checks.unwrap(),
+        "full failed, full failed, full passed, merged failed, merged passed"
+    );
+}
+
+#[test]
+fn a_failure_caused_by_the_change_still_goes_to_repair() {
+    let world = World::new();
+    world.fake("work.2.sh", "touch ok");
+    world.ok(&["add", "Say hello"]);
+    world.ok(&["run"]);
+    let fix = world.prompt("work.2");
+    assert!(fix.contains("fix 1 of 5"), "{fix}");
+    assert!(
+        fix.contains("anything that this task's change causes is never outside"),
+        "{fix}"
+    );
+    assert!(world.ok(&["show", "1"]).contains("done"));
+    let items = world.db().query_row(
+        "SELECT count(*) FROM tasks WHERE state='incoming'",
+        [],
+        |r| r.get::<_, i64>(0),
+    );
+    assert_eq!(items.unwrap(), 0);
+}
+
 /// Sets the project's coverage command.
 fn measure_coverage_with(world: &World, command: &str) {
     world.project_setting("coverage: null", &format!("coverage: '{command}'"));
