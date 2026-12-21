@@ -32,6 +32,9 @@ Write a summary in three or four plain sentences: what a user can do now, how it
 
 ### Rejected by the owner before
 {{rejected}}
+{{#if rejected_all}}
+Only the newest are listed here. Every suggestion rejected before is in {{rejected_all}}, one per line: search it for each item before you file it, and do not file one that repeats a rejected one.
+{{/if}}
 
 {{include part-memory-rule}}
 

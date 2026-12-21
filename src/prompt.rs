@@ -193,6 +193,7 @@ fn all_names() -> Vec<&'static str> {
         "queue",
         "quiet",
         "rejected",
+        "rejected_all",
         "repair_limit",
         "review",
         "reviewed",

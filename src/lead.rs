@@ -11,7 +11,10 @@ use crate::{
 };
 use anyhow::Result;
 use serde::{Deserialize, de::DeserializeOwned};
-use std::fs::File;
+use std::{
+    fs::File,
+    sync::atomic::{AtomicUsize, Ordering},
+};
 
 #[derive(Deserialize)]
 pub struct Memory {
@@ -106,6 +109,8 @@ impl<T: DeserializeOwned> crate::turn::Answer for WithMemory<T> {}
 const LEAD_MAY_PROMOTE: i64 = 1;
 /// Edge cases are not counted: each one is filed, since only the owner can take them up.
 const FOLLOW_UPS_PER_TASK: i64 = 2;
+/// Rejected suggestions listed in a prompt; older ones are in a file the prompt names.
+const REJECTED_SHOWN: usize = 40;
 
 pub const EMPTY_MEMORY: &str = "# Project memory
 
@@ -223,6 +228,7 @@ impl Crew {
 
     /// The values every prompt about a task can use.
     pub fn vars(&self, task: Option<&Task>) -> Result<Vars> {
+        let (rejected, rejected_all) = self.rejected()?;
         let mut vars = Vars::from([
             ("memory", self.memory()?),
             ("full_check", self.command(Check::Full)?.unwrap_or_default()),
@@ -230,7 +236,8 @@ impl Crew {
             ("history", self.delivered()?),
             ("queue", list(&self.db.queue()?)),
             ("incoming", list(&self.db.incoming()?)),
-            ("rejected", self.rejected()?),
+            ("rejected", rejected),
+            ("rejected_all", rejected_all),
             ("task", String::new()),
             ("state", String::new()),
             ("task_id", String::new()),
@@ -278,16 +285,31 @@ impl Crew {
         Ok(or_none(lines.join("\n")))
     }
 
-    fn rejected(&self) -> Result<String> {
+    /// The suggestions rejected before, newest first, and the file that holds all of them when
+    /// there are more than a prompt shows. The prompt stays short however long the project runs,
+    /// and the agent can still search every earlier decision.
+    fn rejected(&self) -> Result<(String, String)> {
         let lines: Vec<String> = self
             .db
             .history()?
             .iter()
             .filter(|t| t.state == "canceled" && t.source == "lead")
-            .take(40)
             .map(|t| format!("- {}: {}", t.title, t.sentence))
             .collect();
-        Ok(or_none(lines.join("\n")))
+        if lines.len() <= REJECTED_SHOWN {
+            return Ok((or_none(lines.join("\n")), String::new()));
+        }
+        let file = self.project.dir.join("rejected.md");
+        // Each writer its own draft: the runner and a Discussion reply can build prompts at once.
+        static DRAFTS: AtomicUsize = AtomicUsize::new(0);
+        let draft = DRAFTS.fetch_add(1, Ordering::Relaxed);
+        let temporary = file.with_extension(format!("{}-{draft}", std::process::id()));
+        std::fs::write(&temporary, lines.join("\n") + "\n")?;
+        std::fs::rename(&temporary, &file)?;
+        Ok((
+            lines[..REJECTED_SHOWN].join("\n"),
+            file.to_string_lossy().into_owned(),
+        ))
     }
 
     /// Puts a follow-up into Incoming, if it tells the owner why it matters. An edge case is a

@@ -822,6 +822,74 @@ fn work_that_needs_a_special_environment_goes_to_incoming_once_and_the_task_goes
 }
 
 #[test]
+fn a_suggestion_the_owner_rejected_long_ago_is_still_known_to_the_lead() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    let cases: Vec<String> = (1..=45)
+        .map(|n| {
+            format!(
+                r#"{{"title":"Rare case {n}","why":"A user meets it.","who":"Some.","if_skipped":"It stays.","advice":"Fix it.","technical":"src","complexity":"S","caused_by_task":false}}"#
+            )
+        })
+        .collect();
+    world.fake(
+        "report.1.json",
+        &format!(
+            r#"{{"summary":"Done.","edge_cases":[{}]}}"#,
+            cases.join(",")
+        ),
+    );
+    world.ok(&["add", "First"]);
+    world.ok(&["run"]);
+    for id in 2..=46 {
+        world.ok(&["cancel", &id.to_string(), &format!("Not wanted {}", id - 1)]);
+    }
+    // The Lead of the next task looks up the oldest rejection, as a real one would.
+    world.fake("work.2.sh", "touch ok2");
+    world.fake(
+        "report.2.command.1",
+        r#"grep -h "Rare case 1:" $(find "$KTASK_MK4_HOME" -name rejected.md)"#,
+    );
+    // The owner reconsiders the oldest one: the empty-queue review leaves that to the owner.
+    world.ok(&["add", "Rare case 1", "--incoming"]);
+    world.ok(&["add", "Second"]);
+    world.ok(&["run"]);
+    let groom = world.prompt("groom.1");
+    assert!(
+        groom.contains("### #47 Rare case 1") && !groom.contains("rejected.md"),
+        "{groom}"
+    );
+    assert!(world.ok(&["show", "47"]).contains("incoming"));
+    let report = world.prompt("report.2");
+    let listed = report
+        .split("### Rejected by the owner before")
+        .nth(1)
+        .unwrap();
+    assert!(
+        listed.contains("- Rare case 45: Not wanted 45")
+            && listed.contains("- Rare case 6: Not wanted 6")
+            && !listed.contains("- Rare case 5:"),
+        "{report}"
+    );
+    assert!(
+        listed.contains("Only the newest are listed here.") && listed.contains("rejected.md"),
+        "{report}"
+    );
+    assert_eq!(
+        std::fs::read_to_string(world.path("fake/report.2.output.1")).unwrap(),
+        "- Rare case 1: Not wanted 1\n"
+    );
+    // The same reaches the developer, who may report work that needs a special environment.
+    assert!(
+        world
+            .prompt("work.2")
+            .contains("Only the newest are listed here."),
+        "{}",
+        world.prompt("work.2")
+    );
+}
+
+#[test]
 fn starting_code_that_needs_a_special_environment_waits_until_the_work_that_makes_it_testable_is_delivered()
  {
     // The check passes once the project is formatted and has a stand-in for the printer.

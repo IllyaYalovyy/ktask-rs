@@ -28,3 +28,6 @@ If the owner rejected the same work before, do not report it again. If nothing n
 
 ### Rejected by the owner before
 {{rejected}}
+{{#if rejected_all}}
+Only the newest are listed here. Everything rejected before is in {{rejected_all}}, one per line: search it before you report an item.
+{{/if}}
