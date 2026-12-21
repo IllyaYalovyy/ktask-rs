@@ -43,6 +43,15 @@ enum Ran {
     Interrupted,
 }
 
+/// Whether the project's cleanup command ran. How it went is in its step, which the owner reads
+/// in the queue's situation; a failure stops nothing.
+#[derive(PartialEq, Eq)]
+enum Cleanup {
+    NotSet,
+    Ran,
+    Interrupted,
+}
+
 /// Where a step leads.
 enum Outcome {
     Pass,
@@ -475,14 +484,15 @@ impl Crew {
                 return self.db.event(None, "Nothing is ready to run.");
             };
             // A task that is already being worked on can finish.
-            if task.state == "ready" {
-                self.need_room()?;
+            if task.state == "ready" && !self.need_room()? {
+                return Ok(());
             }
             self.run_task(task.id)?;
             self.suggest_review()?;
             let task = self.db.task(task.id)?;
             if task.state == "done" {
                 self.measure_coverage()?;
+                self.clean_up()?;
             }
             if task.stop_after && !matches!(task.state.as_str(), "active" | "ready") {
                 self.db.set(task.id, "stop_after", false)?;
@@ -494,22 +504,75 @@ impl Crew {
         }
     }
 
-    /// Halts the queue when the disk is too full to begin a task: a disk that fills up during
-    /// one breaks its checks for a reason that has nothing to do with it.
-    fn need_room(&self) -> Result<()> {
+    /// Halts the queue when the disk is too full to begin a task, after the project's cleanup
+    /// command had its chance to free space: a disk that fills up during a task breaks its checks
+    /// for a reason that has nothing to do with it. False if the owner interrupted the cleanup.
+    fn need_room(&self) -> Result<bool> {
         let Some(limit) = self.project.disk_limit()? else {
-            return Ok(());
+            return Ok(true);
         };
         let folder = self.project.work();
-        let full = disk::of(&folder)?.used_percent;
-        if full > u64::from(limit) {
-            let halt = format!(
-                "The next task waits in the queue: the disk with {} is {full}% full, and the limit is {limit}%. Free space, or change disk_limit_percent in project.yaml (0 turns the check off), then press Run.",
-                folder.display()
-            );
-            return Err(Halt(halt).into());
+        let over = || -> Result<Option<u64>> {
+            let full = disk::of(&folder)?.used_percent;
+            Ok((full > u64::from(limit)).then_some(full))
+        };
+        if over()?.is_none() {
+            return Ok(true);
         }
-        Ok(())
+        let cleaned = self.clean_up()?;
+        if cleaned == Cleanup::Interrupted {
+            return Ok(false);
+        }
+        let Some(full) = over()? else {
+            return Ok(true);
+        };
+        let held = format!(
+            "The next task waits in the queue: the disk with {} is {full}% full, and the limit is {limit}%",
+            folder.display()
+        );
+        let free =
+            "or change disk_limit_percent in project.yaml (0 turns the check off), then press Run.";
+        let halt = match cleaned {
+            Cleanup::Ran => format!(
+                "{held}, also after the cleanup command in project.yaml ran. Free space, {free}"
+            ),
+            _ => format!("{held}. Free space, {free}"),
+        };
+        Err(Halt(halt).into())
+    }
+
+    /// Runs the project's cleanup command in its folder, if it has one.
+    fn clean_up(&self) -> Result<Cleanup> {
+        let Some(command) = self.project.cleanup()? else {
+            return Ok(Cleanup::NotSet);
+        };
+        let id = self.db.start_step(&NewStep {
+            step: "cleanup",
+            kind: "check",
+            command: Some(&command),
+            ..NewStep::default()
+        })?;
+        let mut record = self.record(id, None, "cleanup")?;
+        let job = Job {
+            what: "the cleanup",
+            command: &command,
+            env: Vec::new(),
+            writes: Vec::new(),
+        };
+        let (state, sentence, cleanup) = match self.execute(None, job, &mut record)? {
+            Ran::Interrupted => (
+                "interrupted",
+                "Interrupted by the owner.".into(),
+                Cleanup::Interrupted,
+            ),
+            Ran::Exited(0) => ("passed", "Cleaned up.".into(), Cleanup::Ran),
+            ran => {
+                let log = std::fs::read_to_string(record.dir.join("log.txt"))?;
+                ("failed", self.failure(&command, ran, &log), Cleanup::Ran)
+            }
+        };
+        self.db.end_step(id, state, &sentence, None)?;
+        Ok(cleanup)
     }
 
     fn run_task(&self, id: i64) -> Result<()> {

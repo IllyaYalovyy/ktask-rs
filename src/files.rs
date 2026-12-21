@@ -128,6 +128,10 @@ pub struct Settings {
     pub disk_limit_percent: u8,
     #[serde(default)]
     pub checks: Checks,
+    /// A shell command, run in `root` after each delivered task and when the disk is too full to
+    /// begin one, that removes what the builds and checks of tasks leave there.
+    #[serde(default)]
+    pub cleanup: Option<String>,
     /// Files and folders that a task may change only with the owner's approval.
     #[serde(default)]
     pub protected: Vec<String>,
@@ -331,6 +335,11 @@ impl Project {
     pub fn disk_limit(&self) -> Result<Option<u8>> {
         let settings = self.home.project(&self.name)?.settings;
         Ok(Some(settings.disk_limit_percent).filter(|limit| *limit > 0))
+    }
+
+    /// The cleanup command as project.yaml says now, so that one set while the queue runs counts.
+    pub fn cleanup(&self) -> Result<Option<String>> {
+        Ok(self.home.project(&self.name)?.settings.cleanup)
     }
 
     /// The text in effect.

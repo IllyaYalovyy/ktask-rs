@@ -819,6 +819,22 @@ impl Db {
         Ok(asked > 0)
     }
 
+    /// What went wrong the last time `command` cleaned up the project's folder, if it failed then.
+    pub fn cleanup_failed(&self, command: &str) -> Result<Option<String>> {
+        Ok(self
+            .conn
+            .query_row(
+                "SELECT state, sentence FROM steps
+                  WHERE task IS NULL AND step='cleanup' AND command=?1
+                    AND state IN ('passed','failed')
+                  ORDER BY id DESC LIMIT 1",
+                [command],
+                |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)),
+            )
+            .optional()?
+            .and_then(|(state, sentence)| (state == "failed").then_some(sentence)))
+    }
+
     /// Why the runner does nothing, if all it has begun waits. The Lead's replies to the owner
     /// are not the runner's: work can go on beside them.
     pub fn runner_waits(&self) -> Result<Option<String>> {

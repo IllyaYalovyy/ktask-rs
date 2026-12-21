@@ -386,7 +386,7 @@ impl Card {
         self.runner = engine::runner(&self.project, &self.db)?;
         let queue = self.db.queue()?;
         self.current = self.db.next()?;
-        self.situation = cli::situation(&self.db, &self.runner)?;
+        self.situation = cli::situation(&self.project, &self.db, &self.runner)?;
         let replying = engine::replying(&self.project);
         self.waits = self.running() && self.db.runner_waits()?.is_some();
         self.limited = self.db.limited(replying, self.running())?;

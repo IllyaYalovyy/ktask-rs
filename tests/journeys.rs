@@ -1948,6 +1948,77 @@ fn a_task_waits_in_the_queue_while_the_disk_is_too_full() {
 }
 
 #[test]
+fn the_cleanup_command_frees_the_disk_before_a_task_has_to_wait() {
+    World::on_own_disk(|world| {
+        world.fake("work.1.sh", "touch ok");
+        world.fake("work.2.sh", "echo two > two");
+        let failed = |command: &str| {
+            format!(
+                "The last cleanup did not work: `{command}` ended with exit code 2: error: no permission. Fix the cleanup command in project.yaml."
+            )
+        };
+        // It frees enough for the task to start, and the owner still reads that it failed.
+        let partly = "rm -f fill; echo error: no permission >&2; exit 2";
+        world.project_setting("cleanup: null", &format!("cleanup: '{partly}'"));
+        world.fill(90);
+        world.ok(&["add", "One"]);
+        world.ok(&["run"]);
+        assert!(world.published("ok").is_some());
+        assert!(!world.path("toy/fill").exists());
+        let status = world.ok(&["status"]);
+        assert!(status.contains(&failed(partly)), "{status}");
+        // One that frees too little: the task waits, and the owner reads that it ran.
+        world.project_setting(partly, "rm -f other");
+        world.fill(90);
+        world.ok(&["add", "Two"]);
+        let why = world.refused(&["run"]);
+        let held = format!(
+            "The next task waits in the queue: the disk with {} is {} full, and the limit is 75%, also after the cleanup command in project.yaml ran. Free space, or change",
+            world.path("toy").display(),
+            world.used_percent()
+        );
+        assert!(why.contains(&held), "{why}");
+        assert!(!world.ok(&["status"]).contains("did not work"));
+        // One that fails.
+        let fails = "echo error: no permission >&2; exit 2";
+        world.project_setting("rm -f other", fails);
+        let why = world.refused(&["run"]);
+        assert!(why.contains(&held), "{why}");
+        let status = world.ok(&["status"]);
+        assert!(
+            status.contains(&held) && status.contains(&failed(fails)),
+            "{status}"
+        );
+        assert_eq!(world.prompt("work.2"), "", "nothing was started");
+        world.project_setting(fails, "rm -f fill");
+        world.ok(&["run"]);
+        assert!(world.published("two").is_some());
+        assert!(!world.ok(&["status"]).contains("did not work"));
+    });
+}
+
+#[test]
+fn the_cleanup_command_runs_after_each_delivered_task_and_a_failure_stops_nothing() {
+    let world = World::new();
+    std::fs::write(world.path("toy/.git/info/exclude"), "build\n").unwrap();
+    world.project_setting("cleanup: null", "cleanup: 'rm -r build'");
+    world.fake("work.1.sh", "touch ok; mkdir build; touch build/copy");
+    world.ok(&["add", "Start"]);
+    world.ok(&["add", "More"]);
+    world.ok(&["run"]);
+    // The first cleanup removes the build, the second finds none.
+    assert!(!world.path("toy/build").exists());
+    let status = world.ok(&["status"]);
+    assert!(
+        status.contains(
+            "The queue is empty. The last cleanup did not work: `rm -r build` ended with exit code 1. Fix the cleanup command in project.yaml."
+        ),
+        "{status}"
+    );
+    assert!(world.ok(&["show", "2"]).contains("Delivered as "));
+}
+
+#[test]
 fn pause_and_stop_keep_the_work_and_run_goes_on() {
     let world = World::new();
     world.fake(

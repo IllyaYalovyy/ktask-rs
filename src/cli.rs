@@ -217,6 +217,7 @@ pub fn main() -> Result<()> {
                 yaml.push_str(&format!("  {key}: {value}\n"));
             }
             yaml.push_str("  # Optional, for the line coverage metric: run the tests and write an lcov report to the file\n  # named in $KTASK_MK4_COVERAGE, such as  cargo llvm-cov --lcov --output-path \"$KTASK_MK4_COVERAGE\"\n  coverage: null\n");
+            yaml.push_str("# A shell command, run in the project's folder after each delivered task, and when the disk is\n# over disk_limit_percent before the next task waits. It removes what builds and checks leave\n# behind, such as  cargo clean -p my-crate  which keeps the compiled dependencies. If it fails,\n# the work goes on and you are told.\ncleanup: null\n");
             yaml.push_str("# Tests that a task may change only with your approval, such as  [tests/golden, tests/journeys.rs]\nprotected: []\n");
             yaml.push_str("# Prepared tasks that ktask-mk4 queues by itself, such as  simplify: every 20 tasks  or  dependencies: every 30 days\nschedule: {}\n");
             yaml.push_str("# Models for this project only, such as  lead: {provider: …, model: …, effort: …}\nmodels: {}\n");
@@ -270,7 +271,7 @@ pub fn main() -> Result<()> {
         }
         Cmd::Status => {
             let runner = engine::runner(&project, &db)?;
-            println!("{}: {}", project.name, situation(&db, &runner)?);
+            println!("{}: {}", project.name, situation(&project, &db, &runner)?);
             let waits = db.runner_waits()?.is_some();
             for task in db.queue()? {
                 let state = standing(&task, &runner, waits);
@@ -581,9 +582,9 @@ pub fn edit_file(project: &Project, name: &str, here: bool) -> Result<()> {
 }
 
 /// One sentence on what the project is doing and, if it stands still, why.
-pub fn situation(db: &Db, runner: &Runner) -> Result<String> {
+pub fn situation(project: &Project, db: &Db, runner: &Runner) -> Result<String> {
     let waits = db.runner_waits()?;
-    Ok(match (runner, db.next()?) {
+    let now = match (runner, db.next()?) {
         (Runner::Working, Some(task)) => match (waits, &task.cursor) {
             (Some(reason), _) => format!("#{} waits. {reason}", task.id),
             (None, Some(step)) => format!("Working on #{}: {step}.", task.id),
@@ -603,6 +604,22 @@ pub fn situation(db: &Db, runner: &Runner) -> Result<String> {
             ),
             None => "The queue is empty.".into(),
         },
+    };
+    // Until the command works again, or the owner changes it. A screen opened before a change
+    // reads it here; while project.yaml is mistyped, the command it last read counts.
+    let command = project
+        .cleanup()
+        .unwrap_or_else(|_| project.settings.cleanup.clone());
+    let failed = match &command {
+        Some(command) => db.cleanup_failed(command)?,
+        None => None,
+    };
+    Ok(match failed {
+        Some(failure) => format!(
+            "{now} The last cleanup did not work: {} Fix the cleanup command in project.yaml.",
+            text::ended(&failure)
+        ),
+        None => now,
     })
 }
 

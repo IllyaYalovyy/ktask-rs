@@ -221,7 +221,7 @@ fn report(home: &Home, process: &Record) -> String {
         Kind::Runner => {
             let now = home.project(name).and_then(|project| {
                 let db = Db::open(&project)?;
-                cli::situation(&db, &engine::runner(&project, &db)?)
+                cli::situation(&project, &db, &engine::runner(&project, &db)?)
             });
             what = now.unwrap_or_else(|error| format!("{what} Its work is kept. {error:#}"));
         }

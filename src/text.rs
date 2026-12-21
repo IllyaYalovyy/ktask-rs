@@ -32,6 +32,14 @@ pub fn amount(count: i64) -> String {
     }
 }
 
+/// A sentence that ends as one.
+pub fn ended(sentence: &str) -> String {
+    match sentence.ends_with(['.', '!', '?']) {
+        true => sentence.to_owned(),
+        false => format!("{sentence}."),
+    }
+}
+
 /// Space on a disk, as people say it.
 pub fn bytes(count: u64) -> String {
     const UNITS: [&str; 4] = ["KB", "MB", "GB", "TB"];
