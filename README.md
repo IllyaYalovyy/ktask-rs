@@ -72,12 +72,21 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   what lies beside the project's files, once that takes more than `tidy_above_mb`: it removes
   what nobody will use again, such as logs and dumps. Build results stay unless the disk is
   nearly full or too full for a new task to start. It can remove only what the task itself left
-  there and Git does not keep. Work never waits for the operator.
+  there and Git does not keep. Work never waits for the operator. To have build results removed
+  after every delivered task, give the project a cleanup command, described under Full disk.
 - **Full disk.** Before a task starts, ktask-mk4 looks at the disk with the project's folder.
   When more of it is in use than `disk_limit_percent` in project.yaml says, 75 if you do not
-  set it and 100 at most, the task waits in the queue and you read why; no attempt is used up. Free space, raise
-  the limit or set it to 0, which turns the check off, then press Run. A task that is already
-  being worked on goes on.
+  set it and 100 at most, the project's cleanup command runs, if it has one. If the disk is still
+  over the limit, the task waits in the queue and you read why; no attempt is used up. Free
+  space, raise the limit or set it to 0, which turns the check off, then press Run. A task that
+  is already being worked on goes on.
+
+  A project can clean up by itself: set `cleanup:` in its project.yaml to a shell command, such
+  as `cleanup: cargo clean -p my-crate`, which removes the build results of that package and
+  keeps the compiled dependencies. A project added before 0.18.0 has no such line, so add one.
+  The command runs in the project's folder after each delivered task, and when the disk is over
+  the limit, before a task waits. A failure stops nothing: `status`, Current and Projects say
+  what went wrong until the command works again or you change it. Mark done does not run it.
 - **Usage limits.** When a provider refuses work because a limit is reached, the step waits and is
   shown as waiting (◷), with the time of the next check. Work goes on by itself at that time.
   `l` on any screen, or `ktask-mk4 check-limit`, asks the provider at once, for example after a

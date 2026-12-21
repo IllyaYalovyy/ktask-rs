@@ -3659,17 +3659,16 @@ fn shutdown_asks_everything_at_once_and_names_what_does_not_end() {
         .stderr(std::process::Stdio::piped())
         .spawn()
         .unwrap();
-    // While it waits for the delivery, nothing starts and nobody is told that it did.
+    // While it waits for the delivery, nothing starts and nobody is told that it did. Until
+    // the shutdown has begun, a run is refused because the runner works.
     let deadline = std::time::Instant::now() + std::time::Duration::from_secs(20);
-    while !world
-        .mk4(&["-p", "toy", "run", "--detach"])
-        .stdout
-        .is_empty()
-    {
-        assert!(std::time::Instant::now() < deadline, "never refused");
+    loop {
+        let refused = world.refused(&["-p", "toy", "run", "--detach"]);
+        if refused.contains("is being shut down") {
+            break;
+        }
+        assert!(std::time::Instant::now() < deadline, "{refused}");
     }
-    let refused = world.refused(&["-p", "toy", "run", "--detach"]);
-    assert!(refused.contains("is being shut down"), "{refused}");
     let output = shutdown.wait_with_output().unwrap();
     let said = String::from_utf8(output.stdout).unwrap();
     let error = String::from_utf8(output.stderr).unwrap();
@@ -3682,11 +3681,9 @@ fn shutdown_asks_everything_at_once_and_names_what_does_not_end() {
             && said.contains("other: ended a reply of the Lead."),
         "the others did not wait for the delivery: {said}{error}"
     );
-    // The one that is left remembers that it was asked.
+    // The one that is left remembers that it was asked, and ends by itself.
     world.fake("go", "");
-    finish(&world);
-    world.ok(&["shutdown"]);
-    assert_eq!(world.processes(), Vec::<String>::new());
+    world.until_gone();
     assert!(world.ok(&["shutdown"]).contains("Nothing was running."));
     std::fs::write(&settings, good).unwrap();
     let other = world.ok(&["-p", "other", "status"]);

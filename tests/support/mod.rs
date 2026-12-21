@@ -445,6 +445,20 @@ impl World {
         found
     }
 
+    /// Waits until nothing runs for this world. A process that has given up its locks and its
+    /// record still takes a moment to be gone.
+    pub fn until_gone(&self) {
+        let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
+        loop {
+            let run = self.processes();
+            if run.is_empty() {
+                return;
+            }
+            assert!(std::time::Instant::now() < deadline, "{run:?}");
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        }
+    }
+
     /// Waits until so many processes have left a record and programs run that begin like these.
     pub fn until_started(&self, records: usize, programs: &[&str]) {
         let recorded = || {
