@@ -538,7 +538,7 @@ pub fn mark_done(project: &Project, db: &Db, id: i64, reason: &str) -> Result<()
     let task = db.task(id)?;
     // Before anything is published, which cannot be taken back.
     crate::db::may_become(&task, "done")?;
-    let sentence = match engine::hand_over(project, &task, reason)? {
+    let sentence = match engine::hand_over(project, db, &task, reason)? {
         Some(commit) => {
             db.set(id, "delivered_commit", &commit)?;
             format!("Marked as done, and its changes were delivered as they were: {reason}")

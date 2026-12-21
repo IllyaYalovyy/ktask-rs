@@ -241,7 +241,7 @@ pub fn control(project: &Project, db: &Db, what: &str) -> Result<()> {
 /// what is not committed, and what is saved on its branch, becomes one commit on the base branch,
 /// without a check or a review. Returns the commit, or None when the folder holds nothing of the
 /// task's to deliver. The task stays as it was when it cannot be delivered.
-pub fn hand_over(project: &Project, task: &Task, reason: &str) -> Result<Option<String>> {
+pub fn hand_over(project: &Project, db: &Db, task: &Task, reason: &str) -> Result<Option<String>> {
     if !Repo::holds(project, task.id) {
         return Ok(None);
     }
@@ -258,7 +258,9 @@ pub fn hand_over(project: &Project, task: &Task, reason: &str) -> Result<Option<
     if !repo.changes_anything()? {
         return Ok(None);
     }
+    // The action that the task's screen offers to let the work go on.
     let next = match task.state.as_str() {
+        _ if crate::cli::wants_approval(db, task)? => "Choose Approve the change",
         "blocked" | "failed" => "Choose Try again",
         _ => "Press Run",
     };

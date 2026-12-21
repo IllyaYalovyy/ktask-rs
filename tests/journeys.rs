@@ -3771,6 +3771,40 @@ fn marking_done_delivers_nothing_when_newer_work_conflicts() {
 }
 
 #[test]
+fn a_conflict_while_marking_done_names_the_approval_the_task_waits_for() {
+    let world = World::new();
+    world.project_setting("protected: []", "protected: [golden]");
+    world.fake(
+        "work.1.sh",
+        "echo new > golden; echo half > half.txt; touch ok",
+    );
+    world.fake("work.2.sh", "echo both > half.txt");
+    world.ok(&["add", "Say hello"]);
+    world.ok(&["run"]);
+    std::fs::write(world.path("other/half.txt"), "theirs\n").unwrap();
+    world.git("other", &["add", "--all"]);
+    world.git("other", &["commit", "-qm", "Theirs"]);
+    world.git("other", &["push", "-q"]);
+    let refused = world.refused(&["done", "1", "Good enough"]);
+    assert!(
+        refused.contains("conflicts with its changes. Choose Approve the change,")
+            && !refused.contains("Try again"),
+        "{refused}"
+    );
+    // What the message promises happens: approving lets the developer bring both together.
+    world.ok(&["approve", "1"]);
+    world.ok(&["run"]);
+    let asked = world.prompt("work.2");
+    assert!(
+        asked.contains("Resolve the conflict markers") && asked.contains("half.txt"),
+        "{asked}"
+    );
+    assert_eq!(world.published("half.txt").as_deref(), Some("both\n"));
+    assert_eq!(world.published("golden").as_deref(), Some("new\n"));
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
 fn marking_done_publishes_nothing_that_it_cannot_close() {
     let world = World::new();
     world.fake("work.1.sh", "echo half > half.txt");
