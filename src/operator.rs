@@ -25,6 +25,8 @@ struct Tidy {
     remove: Vec<Removal>,
 }
 
+impl crate::turn::Answer for Tidy {}
+
 #[derive(Deserialize, Serialize)]
 struct Removal {
     path: String,
@@ -93,6 +95,8 @@ struct Verdict {
     action: Action,
     sentence: String,
 }
+
+impl crate::turn::Answer for Verdict {}
 
 #[derive(Debug, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]

@@ -1,4 +1,5 @@
 mod agent;
+mod attempt;
 mod cli;
 mod db;
 mod disk;

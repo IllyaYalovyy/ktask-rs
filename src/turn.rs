@@ -30,6 +30,14 @@ impl fmt::Display for Halt {
 }
 impl std::error::Error for Halt {}
 
+/// What a turn answers.
+pub trait Answer: DeserializeOwned {
+    /// What its step is saved as, in the same write as the answer.
+    fn state(&self) -> &'static str {
+        "passed"
+    }
+}
+
 pub enum End<T> {
     Answer {
         step: i64,
@@ -181,7 +189,7 @@ impl Crew {
             .with_context(|| format!("config.yaml has no model for {role}"))
     }
 
-    pub fn turn<T: DeserializeOwned>(&self, ask: Ask) -> Result<End<T>> {
+    pub fn turn<T: Answer>(&self, ask: Ask) -> Result<End<T>> {
         let step = self.begin(&ask)?;
         self.take(step, ask)
     }
@@ -205,7 +213,7 @@ impl Crew {
     }
 
     /// Takes the turn of a step that `begin` opened.
-    pub fn take<T: DeserializeOwned>(&self, step: i64, ask: Ask) -> Result<End<T>> {
+    pub fn take<T: Answer>(&self, step: i64, ask: Ask) -> Result<End<T>> {
         let end = self.converse(step, ask);
         self.close(step);
         end
@@ -215,7 +223,7 @@ impl Crew {
         self.open.borrow_mut().retain(|open| *open != step);
     }
 
-    fn converse<T: DeserializeOwned>(&self, step: i64, ask: Ask) -> Result<End<T>> {
+    fn converse<T: Answer>(&self, step: i64, ask: Ask) -> Result<End<T>> {
         let provider = Provider::parse(&ask.model.provider)?;
         let developer = ask.kind == "developer";
         // Others wait for the operator's word, so it gets one quick try.
@@ -360,7 +368,8 @@ impl Crew {
                         let answer = value.to_string();
                         std::fs::write(record.dir.join("answer.json"), &answer)?;
                         let sentence = value["sentence"].as_str().unwrap_or_default();
-                        self.db.end_step(step, "passed", sentence, Some(&answer))?;
+                        self.db
+                            .end_step(step, parsed.state(), sentence, Some(&answer))?;
                         return Ok(End::Answer {
                             step,
                             answer: parsed,

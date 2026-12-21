@@ -1,7 +1,8 @@
 //! The Lead works for the whole project. What it knows lives in the project memory, a file the
 //! owner can edit, and in one provider session that goes on from task to task.
 use crate::{
-    db::{StepRow, Task},
+    attempt::Attempt,
+    db::Task,
     prompt::{Vars, render},
     review::Label,
     text::{self, or_none},
@@ -96,6 +97,8 @@ struct WithMemory<T> {
     #[serde(flatten)]
     memory: Memory,
 }
+
+impl<T: DeserializeOwned> crate::turn::Answer for WithMemory<T> {}
 
 /// The oldest generation of follow-ups that the Lead may put into the queue by itself, and only
 /// those for a fault that the task left in its own result. Older problems, improvements, edge
@@ -546,12 +549,11 @@ impl Crew {
                 stat
             },
         );
-        let claim = self
-            .db
-            .last_result(task, "kind='developer' AND state='passed'")?;
-        let claim = claim
-            .and_then(|s| s.result)
-            .and_then(|r| serde_json::from_str(&r).ok());
+        let attempt = Attempt::of(&self.db, task)?;
+        let claim = attempt
+            .work()
+            .and_then(|s| s.result.as_deref())
+            .and_then(|r| serde_json::from_str(r).ok());
         let claim: serde_json::Value = claim.unwrap_or_default();
         vars.insert(
             "claim",
@@ -561,8 +563,8 @@ impl Crew {
                 claim["demo"].as_str().unwrap_or("None.")
             ),
         );
-        let lines: Vec<String> = self
-            .checks(task)?
+        let lines: Vec<String> = attempt
+            .checks()
             .iter()
             .map(|c| format!("- {}: {}. {}", c.step, c.state, c.sentence))
             .collect();
@@ -574,18 +576,6 @@ impl Crew {
         vars.insert("discussed", self.discussed(task)?);
         vars.insert("attempts", self.attempts(task)?);
         Ok(())
-    }
-
-    /// The latest run of each check since the work last changed. Only these say something about
-    /// the work as it is.
-    pub fn checks(&self, task: &Task) -> Result<Vec<StepRow>> {
-        self.db.query_steps(
-            "WHERE id IN (SELECT max(id) FROM steps WHERE task=?1 AND run=?2 AND kind='check'
-               AND id > (SELECT coalesce(max(id), 0) FROM steps
-                 WHERE task=?1 AND run=?2 AND kind IN ('developer','git'))
-               GROUP BY step) ORDER BY id",
-            [task.id, task.run],
-        )
     }
 
     /// What the Lead sent back, what the developer answered and how the Lead helped.

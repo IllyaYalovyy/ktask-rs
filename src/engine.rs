@@ -1,5 +1,6 @@
 //! Runs a project's queue: takes the next task through its workflow, step by step.
 use crate::{
+    attempt::{Attempt, Item, Outside, Turn, Work},
     db::{Db, NewStep, Task},
     disk,
     files::{Every, Project, hash},
@@ -13,47 +14,7 @@ use crate::{
     workflow::{Action, Agent, Check, DONE, Git, Output, STOP, Step, Workflow},
 };
 use anyhow::{Context, Result, bail};
-use rusqlite::OptionalExtension;
-use serde::Deserialize;
 use std::{fs::File, process::Command, time::Duration};
-
-#[derive(Deserialize)]
-struct Work {
-    result: String,
-    blocked_on: Option<String>,
-    /// A failure that no change of the project can repair. Missing in what an older version saved.
-    #[serde(default)]
-    outside: Option<Outside>,
-    /// What can be tried only in a special environment, each to be made testable on standard
-    /// Linux as work of its own. Missing in what an older version saved.
-    #[serde(default)]
-    environment: Vec<Item>,
-}
-
-/// What the developer reports about a check that fails for a reason outside the project.
-#[derive(Deserialize)]
-struct Outside {
-    #[serde(flatten)]
-    item: Item,
-    /// The check needs a special environment: the item makes it testable on standard Linux, and
-    /// the check passes once that is delivered. Missing in what an older version saved.
-    #[serde(default)]
-    special_environment: bool,
-}
-
-/// Separate work the developer reports for Incoming.
-#[derive(Deserialize)]
-struct Item {
-    /// An item in Incoming or the queue that already describes it.
-    same_as: Option<i64>,
-    title: String,
-    why: String,
-    who: String,
-    if_skipped: String,
-    advice: String,
-    technical: String,
-    complexity: String,
-}
 
 /// What every reviewer of one review step is given.
 struct Reviewing<'a> {
@@ -561,33 +522,18 @@ impl Crew {
                 Entered::Interrupted => return Ok(()),
                 Entered::Done => {
                     self.db.set(id, "cursor", None::<String>)?;
-                    let sentence = self.last_sentence(&task)?;
+                    let sentence = Attempt::of(&self.db, &task)?.sentence();
                     repo.finish(id)?;
                     return self.db.transition(id, "done", &sentence);
                 }
                 Entered::Failed => {
                     repo.save(id)?;
                     self.db.set(id, "cursor", None::<String>)?;
-                    let sentence = self.last_sentence(&task)?;
+                    let sentence = Attempt::of(&self.db, &task)?.sentence();
                     return self.db.transition(id, "failed", &sentence);
                 }
             }
         }
-    }
-
-    /// In how many rounds before this one the attempt came to a step. A visit that found the
-    /// failure outside the project used up no try.
-    fn times(&self, task: &Task, step: &str, round: i64) -> Result<i64> {
-        let visits = self.db.query_steps(
-            "WHERE task=?1 AND run=?2 AND step=?3 AND round<?4",
-            (task.id, task.run, step, round),
-        )?;
-        let rounds: std::collections::BTreeSet<i64> = visits
-            .iter()
-            .filter(|visit| !reported_outside(visit))
-            .map(|visit| visit.round)
-            .collect();
-        Ok(rounds.len() as i64)
     }
 
     /// Moves on to `next`. Coming to a step with a limit begins a new round; when its limit is
@@ -598,16 +544,13 @@ impl Crew {
         let limited = workflow.step(&next).ok().filter(|s| s.limit.is_some());
         if let Some((step, limit)) = limited.and_then(|s| Some((s, s.limit?))) {
             let round = task.round + 1;
-            let used = self.times(&task, &next, round)?;
+            let attempt = Attempt::of(&self.db, &task)?;
+            let used = attempt.tries(&next, round);
             if used >= limit {
                 next = step.exhausted.clone().unwrap_or(workflow.exhausted.clone());
                 // It may have its say again once the developer has changed something since.
-                let name = next.replace('\'', "");
-                if let Some(visit) = self.db.last_result(&task, &format!("step='{name}'"))? {
-                    let worked = format!("kind='developer' AND id > {}", visit.id);
-                    if self.db.last_result(&task, &worked)?.is_none() {
-                        next = STOP.into();
-                    }
+                if attempt.unchanged_since(&next) {
+                    next = STOP.into();
                 }
             } else {
                 // Twice the same trouble: the Lead looks for the cause before the next try.
@@ -640,23 +583,6 @@ impl Crew {
         }
     }
 
-    /// The latest judgement in words: the developer's when the task is done, else the last one.
-    fn last_sentence(&self, task: &Task) -> Result<String> {
-        let delivered = self
-            .db
-            .last_result(task, "kind='git' AND step='deliver' AND state='passed'")?;
-        let filter = if delivered.is_some() {
-            "kind='developer' AND state='passed' AND sentence<>''"
-        } else {
-            "sentence<>''"
-        };
-        Ok(self
-            .db
-            .last_result(task, filter)?
-            .map(|s| s.sentence)
-            .unwrap_or_default())
-    }
-
     #[allow(clippy::too_many_arguments)]
     fn agent_step(
         &self,
@@ -671,20 +597,14 @@ impl Crew {
     ) -> Result<Outcome> {
         let heard = self.last_word(task.id)?;
         let mut vars = self.vars(Some(task))?;
+        let attempt = Attempt::of(&self.db, task)?;
         if let Some(limit) = step.limit {
-            let time = self.times(task, &step.id, task.round)? + 1;
+            let time = attempt.tries(&step.id, task.round) + 1;
             vars.insert("round", time.to_string());
             vars.insert("repair_limit", limit.to_string());
         }
         // An earlier round, not this one: a step that was interrupted goes on as it began.
-        let before = self.db.last_result(
-            task,
-            &format!(
-                "step='{}' AND state='passed' AND round<{}",
-                step.id.replace('\'', ""),
-                task.round
-            ),
-        )?;
+        let before = attempt.passed_before(&step.id, task.round);
         let prompts = match (&step.again, &before) {
             (Some(again), Some(_)) => std::slice::from_ref(again),
             _ => prompts,
@@ -710,30 +630,13 @@ impl Crew {
         match output {
             Output::Review => {
                 let tree = repo.tree()?;
-                let last: Option<String> = self
-                    .db
-                    .conn
-                    .query_row(
-                        "SELECT tree FROM steps WHERE id=?1",
-                        [before.map(|s| s.id)],
-                        |r| r.get(0),
-                    )
-                    .optional()?
-                    .flatten();
+                let last = before.and_then(|s| s.tree.clone());
                 vars.insert("reviewed", last.unwrap_or(repo.base()?));
                 // A review that had finished before an interruption is not asked again.
-                let mut open: Vec<&String> = Vec::new();
-                for prompt in prompts {
-                    let done: bool = self.db.conn.query_row(
-                        "SELECT EXISTS (SELECT 1 FROM steps WHERE task=?1 AND run=?2 AND round=?3
-                           AND step=?4 AND prompt=?5 AND tree=?6 AND state='passed')",
-                        (task.id, task.run, task.round, &step.id, prompt, &tree),
-                        |r| r.get(0),
-                    )?;
-                    if !done {
-                        open.push(prompt);
-                    }
-                }
+                let open: Vec<&String> = prompts
+                    .iter()
+                    .filter(|prompt| !attempt.reviewed_in(&step.id, task.round, prompt, &tree))
+                    .collect();
                 let review = Reviewing {
                     task,
                     step: &step.id,
@@ -1108,22 +1011,13 @@ impl Crew {
             .cloned()
             .collect::<Vec<_>>()
             .join(" ");
-        let before = self
-            .db
-            .query_steps(
-                "WHERE task=?1 AND run=?2 AND kind='developer' ORDER BY id DESC LIMIT 1",
-                [task.id, task.run],
-            )?
-            .pop();
+        let attempt = Attempt::of(&self.db, task)?;
+        let before = attempt.last_turn();
         let session = before
-            .as_ref()
             .filter(|s| s.model == label)
             .and_then(|s| s.session.clone());
-        // A turn that was cut short goes on. A report of a failure outside the project is a
-        // complete answer, and the visit after it follows a new run of the check.
         let resumes = session.is_some()
-            && before
-                .is_some_and(|s| s.state != "passed" && s.step == step.id && !reported_outside(&s));
+            && before.is_some_and(|s| s.step == step.id && Turn::of(s) == Turn::Unfinished);
         let starts = if resumes { "developer-resume" } else { prompt };
         let end = self.turn::<Work>(Ask {
             task: Some(task),
@@ -1154,31 +1048,25 @@ impl Crew {
                         ),
                     )?;
                 }
-                match answer {
-                    Work {
-                        outside: Some(outside),
-                        blocked_on,
-                        ..
-                    } => {
-                        // No work came of it, so it describes none.
-                        self.db
-                            .conn
-                            .execute("UPDATE steps SET state='interrupted' WHERE id=?1", [step])?;
-                        let wait = self.file_outside(task, &outside, blocked_on.as_deref())?;
+                match answer.turn() {
+                    Turn::Outside => {
+                        let outside = answer
+                            .outside
+                            .as_ref()
+                            .context("The report names no failure outside the project.")?;
+                        let wait =
+                            self.file_outside(task, outside, answer.blocked_on.as_deref())?;
                         Ok(Outcome::Outside { step, wait })
                     }
-                    Work {
-                        result, blocked_on, ..
-                    } if result == "blocked" => {
-                        self.db
-                            .conn
-                            .execute("UPDATE steps SET state='interrupted' WHERE id=?1", [step])?;
-                        let need = blocked_on.unwrap_or("something outside the project".into());
+                    Turn::Unfinished => {
+                        let need = answer
+                            .blocked_on
+                            .unwrap_or("something outside the project".into());
                         Ok(Outcome::Blocked(format!(
                             "The developer cannot go on without this: {need}"
                         )))
                     }
-                    Work { .. } => {
+                    Turn::Work => {
                         let demo: String = self.db.conn.query_row(
                             "SELECT coalesce(json_extract(result, '$.demo'), '') FROM steps WHERE id=?1",
                             [step],
@@ -1304,15 +1192,9 @@ impl Crew {
     /// Parks the task where it can go on: at the check or delivery whose failure lies outside,
     /// which runs again then.
     fn wait_outside(&self, task: &Task, found: i64, wait: &str) -> Result<()> {
-        // The Lead's help and the operator's looks come in between.
-        let evidence = self
-            .db
-            .query_steps(
-                "WHERE task=?1 AND run=?2 AND id<?3 AND kind IN ('check','git','developer','reviewer')
-                 ORDER BY id DESC LIMIT 1",
-                [task.id, task.run, found],
-            )?
-            .pop()
+        let attempt = Attempt::of(&self.db, task)?;
+        let evidence = attempt
+            .evidence_before(found)
             .filter(|s| s.state == "failed" && matches!(s.kind.as_str(), "check" | "git"));
         if let Some(evidence) = evidence {
             self.db.set(task.id, "cursor", &evidence.step)?;
@@ -1349,10 +1231,11 @@ impl Crew {
                 .end_step(id, "passed", "Passed before on exactly these files.", None)?;
             return Ok(Outcome::Pass);
         }
+        let attempt = Attempt::of(&self.db, task)?;
         if let Some(enough) = &step.once_reviewed
-            && self.reviewed(task)?
-            && self
-                .checks(task)?
+            && attempt.reviewed()
+            && attempt
+                .checks()
                 .iter()
                 .any(|run| run.step == *enough && run.state == "passed")
         {
@@ -1417,14 +1300,6 @@ impl Crew {
         )?)
     }
 
-    /// Whether a reviewer has seen the work of this attempt.
-    fn reviewed(&self, task: &Task) -> Result<bool> {
-        let seen = self
-            .db
-            .last_result(task, "kind='reviewer' AND state='passed'")?;
-        Ok(seen.is_some())
-    }
-
     fn git_step(&self, task: &Task, step: &Step, version: &str) -> Result<i64> {
         self.db.start_step(&NewStep {
             task: Some(task),
@@ -1474,10 +1349,10 @@ impl Crew {
     ) -> Result<Outcome> {
         let id = self.git_step(task, step, version)?;
         let mut vars = self.vars(Some(task))?;
-        let said = self
-            .db
-            .last_result(task, "kind='developer' AND state='passed'")?;
-        vars.insert("sentence", said.map(|s| s.sentence).unwrap_or_default());
+        let said = Attempt::of(&self.db, task)?
+            .work()
+            .map(|s| s.sentence.clone());
+        vars.insert("sentence", said.unwrap_or_default());
         let message = render(&self.project, "commit-message", &vars)?;
         // What a check or anything else left behind becomes part of the work here.
         let left = repo.changes()?;
@@ -1572,15 +1447,6 @@ fn place(item: &Task) -> &'static str {
     } else {
         "in the queue"
     }
-}
-
-/// Whether the developer found in this visit that the failure lies outside the project.
-fn reported_outside(visit: &crate::db::StepRow) -> bool {
-    visit
-        .result
-        .as_deref()
-        .and_then(|result| serde_json::from_str::<Work>(result).ok())
-        .is_some_and(|work| work.outside.is_some())
 }
 
 enum Entered {

@@ -122,6 +122,8 @@ pub struct StepRow {
     pub state: String,
     pub sentence: String,
     pub result: Option<String>,
+    /// The files it was given, for a check or a review.
+    pub tree: Option<String>,
     pub dir: String,
     pub started: i64,
     pub finished: Option<i64>,
@@ -908,6 +910,7 @@ impl Db {
                 state: row.get("state")?,
                 sentence: row.get("sentence")?,
                 result: row.get("result")?,
+                tree: row.get("tree")?,
                 dir: row.get("dir")?,
                 started: row.get("started")?,
                 finished: row.get("finished")?,

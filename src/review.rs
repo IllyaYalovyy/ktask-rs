@@ -10,6 +10,8 @@ pub struct Review {
     pub follow_ups: Vec<Suggestion>,
 }
 
+impl crate::turn::Answer for Review {}
+
 #[derive(Deserialize, Serialize)]
 pub struct Problem {
     pub title: String,
