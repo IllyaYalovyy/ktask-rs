@@ -1338,3 +1338,26 @@ fn a_new_message_appears_in_the_open_topic() {
     assert!(talk.contains("▌ Fourth question?"), "{talk}");
     screen.quit();
 }
+
+#[test]
+fn mark_done_says_that_it_delivers_the_current_task_and_history_shows_it() {
+    let world = World::new();
+    world.fake("work.1.sh", "echo half > half.txt");
+    world.fake(
+        "work.1.json",
+        r#"{"result":"blocked","sentence":"Half of it works.","blocked_on":"a key"}"#,
+    );
+    world.ok(&["add", "Say hello"]);
+    world.ok(&["run"]);
+    let mut screen = Terminal::open(&world, 120, 32);
+    screen.until("m Mark done");
+    screen.keys("m");
+    screen.until(
+        "Mark #1 as done. Its changes are committed and delivered to main as they are. Why?",
+    );
+    screen.keys("Good enough\r");
+    screen.keys("4");
+    screen.until("Delivered by you. Marked as done, and its changes were delivered");
+    assert_eq!(world.published("half.txt").as_deref(), Some("half\n"));
+    screen.quit();
+}

@@ -681,6 +681,7 @@ fn clip(text: &str, width: usize) -> String {
 /// What the task is really doing and why, as a sentence.
 fn outcome(task: &Task, standing: &str) -> String {
     let state = match standing {
+        "done" if task.manual && task.delivered_commit.is_some() => "Delivered by you",
         "done" if task.manual => "Closed",
         "done" => "Delivered",
         "ready" => "Ready",

@@ -237,6 +237,72 @@ pub fn control(project: &Project, db: &Db, what: &str) -> Result<()> {
     Ok(())
 }
 
+/// Delivers the work of the task that the folder is on as it is, for the owner who marks it done:
+/// what is not committed, and what is saved on its branch, becomes one commit on the base branch,
+/// without a check or a review. Returns the commit, or None when the folder holds nothing of the
+/// task's to deliver. The task stays as it was when it cannot be delivered.
+pub fn hand_over(project: &Project, task: &Task, reason: &str) -> Result<Option<String>> {
+    if !Repo::holds(project, task.id) {
+        return Ok(None);
+    }
+    if running(project) {
+        bail!(
+            "#{} is not marked as done: the runner works in the project's folder, where its changes are. Pause, then mark it done again.",
+            task.id
+        );
+    }
+    let _folder = claim(project)?;
+    // Nothing here needs origin: a task without a change is closed also while it is away.
+    let repo = Repo::offline(project)?;
+    repo.save(task.id)?;
+    if !repo.changes_anything()? {
+        return Ok(None);
+    }
+    let next = match task.state.as_str() {
+        "blocked" | "failed" => "Choose Try again",
+        _ => "Press Run",
+    };
+    // A conflict that was open when the task stopped is in the work now that it is saved.
+    let markers = repo.markers()?;
+    if !markers.is_empty() {
+        bail!(
+            "#{} is not marked as done: these files still contain conflict markers from newer work on the base branch:\n{}\n{next}, and the developer brings both together before the task is delivered.",
+            task.id,
+            markers.trim()
+        );
+    }
+    let crew = Crew::open(project.clone(), false)?;
+    let (message, _) = crew.commit_message(task, reason)?;
+    for _ in 0..MOVES {
+        let delivered = repo.deliver(&message, |_| Ok(true)).with_context(|| {
+            format!(
+                "#{} is not marked as done, and its changes are not delivered. Mark it done again once this is fixed; {next} to let the work go on instead",
+                task.id
+            )
+        })?;
+        match delivered {
+            Delivered::Commit(commit) => {
+                repo.finish(task.id)?;
+                return Ok(Some(commit));
+            }
+            Delivered::Moved => {
+                if repo.integrate()?.is_some() {
+                    repo.abandon_merge()?;
+                    bail!(
+                        "#{} is not marked as done: newer work on the base branch conflicts with its changes. {next}, and the developer brings both together before the task is delivered.",
+                        task.id
+                    );
+                }
+            }
+            Delivered::Unchecked => unreachable!("every tree is accepted"),
+        }
+    }
+    bail!(
+        "#{} is not marked as done: the base branch kept changing while its changes were delivered. Mark it done again.",
+        task.id
+    )
+}
+
 /// Works through the queue until it is empty, or the owner or a problem stops it.
 pub fn run(project: Project) -> Result<()> {
     let _folder = claim(&project)?;
@@ -1009,6 +1075,22 @@ impl Crew {
             .set_meta(&format!("heard:{}", task.id), &message.to_string())
     }
 
+    /// The message of the commit that delivers the task, and what it says the work is: the latest
+    /// passed developer step, or `otherwise` when there is none.
+    fn commit_message(&self, task: &Task, otherwise: &str) -> Result<(String, String)> {
+        let mut vars = self.vars(Some(task))?;
+        let said = Attempt::of(&self.db, task)?
+            .work()
+            .map_or(otherwise.to_owned(), |s| s.sentence.clone());
+        vars.insert("sentence", said.clone());
+        Ok((
+            render(&self.project, "commit-message", &vars)?
+                .text()
+                .to_owned(),
+            said,
+        ))
+    }
+
     /// Keeps what History shows about the result.
     fn deliverable(&self, task: &Task, summary: &str) -> Result<()> {
         self.db.set(task.id, "summary", summary)
@@ -1368,12 +1450,7 @@ impl Crew {
         version: &str,
     ) -> Result<Outcome> {
         let id = self.git_step(task, step, version)?;
-        let mut vars = self.vars(Some(task))?;
-        let said = Attempt::of(&self.db, task)?
-            .work()
-            .map(|s| s.sentence.clone());
-        vars.insert("sentence", said.unwrap_or_default());
-        let message = render(&self.project, "commit-message", &vars)?;
+        let (message, said) = self.commit_message(task, "")?;
         // What a check or anything else left behind becomes part of the work here.
         let left = repo.changes()?;
         repo.save(task.id)?;
@@ -1401,11 +1478,11 @@ impl Crew {
             Some(command) => self.passed(command, tree),
             None => Ok(self.command(Check::Focused)?.is_none()),
         };
-        match repo.deliver(message.text(), checked) {
+        match repo.deliver(&message, checked) {
             Ok(Delivered::Commit(commit)) => {
                 self.db.set(task.id, "delivered_commit", &commit)?;
                 if task.summary.is_empty() {
-                    self.deliverable(task, vars["sentence"].as_str())?;
+                    self.deliverable(task, &said)?;
                 }
                 self.db.end_step(
                     id,

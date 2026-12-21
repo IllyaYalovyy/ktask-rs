@@ -927,8 +927,17 @@ impl App {
             }
             Action::Done => {
                 let id = self.chosen()?.id;
+                let project = &self.card().context("no project")?.project;
+                let delivers = if crate::git::Repo::holds(project, id) {
+                    format!(
+                        " Its changes are committed and delivered to {} as they are.",
+                        project.settings.base
+                    )
+                } else {
+                    String::new()
+                };
                 self.ask(
-                    &format!("Mark #{id} as done. Why?"),
+                    &format!("Mark #{id} as done.{delivers} Why?"),
                     "",
                     Purpose::MarkDone(id),
                 );
@@ -1228,7 +1237,7 @@ impl App {
                 db.conn.execute("DELETE FROM topics WHERE id=?1", [id])?;
             }
             Purpose::CancelTask(id) => cli::cancel(db, *id, typed)?,
-            Purpose::MarkDone(id) => cli::mark_done(db, *id, typed)?,
+            Purpose::MarkDone(id) => cli::mark_done(project, db, *id, typed)?,
             Purpose::Search
             | Purpose::AddProject
             | Purpose::RemoveProject

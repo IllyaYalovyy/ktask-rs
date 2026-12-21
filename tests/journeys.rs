@@ -3697,3 +3697,153 @@ fn shutdown_ends_commands_that_wait_for_input_output_or_a_server() {
     assert!(!world.path("mk4/projects/other/tmp/export").exists());
     assert_eq!(world.ok(&["status"]).matches('#').count(), 2);
 }
+
+#[test]
+fn marking_the_current_task_done_delivers_its_changes_as_they_are() {
+    let world = World::new();
+    // Unfinished work, without the file that the full check asks for.
+    world.fake("work.1.sh", "echo half > half.txt");
+    world.fake(
+        "work.1.json",
+        r#"{"result":"blocked","sentence":"Half of it works.","blocked_on":"a key"}"#,
+    );
+    world.ok(&["add", "Say hello"]);
+    world.ok(&["run"]);
+    assert!(world.ok(&["show", "1"]).contains("blocked"));
+    // The owner finishes it by hand, and someone else delivers meanwhile.
+    std::fs::write(world.path("toy/mine.txt"), "mine\n").unwrap();
+    std::fs::write(world.path("other/theirs.txt"), "theirs\n").unwrap();
+    world.git("other", &["add", "--all"]);
+    world.git("other", &["commit", "-qm", "Theirs"]);
+    world.git("other", &["push", "-q"]);
+    world.ok(&["done", "1", "Good enough"]);
+    for (file, text) in [
+        ("half.txt", "half\n"),
+        ("mine.txt", "mine\n"),
+        ("theirs.txt", "theirs\n"),
+    ] {
+        assert_eq!(world.published(file).as_deref(), Some(text), "{file}");
+    }
+    // A blocked turn gave no work to describe, so the owner's reason does.
+    let message = world.git("origin.git", &["log", "-1", "--format=%B", "main"]);
+    assert!(
+        message.contains("Say hello") && message.contains("Good enough"),
+        "{message}"
+    );
+    // Nothing is left behind in the folder, which is back on the base branch.
+    assert_eq!(world.git("toy", &["status", "--porcelain"]), "");
+    assert_eq!(world.git("toy", &["branch", "--show-current"]), "main");
+    let shown = world.ok(&["show", "1"]);
+    assert!(
+        shown.contains("done")
+            && shown.contains("its changes were delivered as they were: Good enough"),
+        "{shown}"
+    );
+}
+
+#[test]
+fn marking_done_delivers_nothing_when_newer_work_conflicts() {
+    let world = World::new();
+    world.fake("work.1.sh", "echo half > half.txt");
+    world.fake(
+        "work.1.json",
+        r#"{"result":"blocked","sentence":"Half of it works.","blocked_on":"a key"}"#,
+    );
+    world.ok(&["add", "Say hello"]);
+    world.ok(&["run"]);
+    std::fs::write(world.path("other/half.txt"), "theirs\n").unwrap();
+    world.git("other", &["add", "--all"]);
+    world.git("other", &["commit", "-qm", "Theirs"]);
+    world.git("other", &["push", "-q"]);
+    let refused = world.refused(&["done", "1", "Good enough"]);
+    assert!(
+        refused.contains("conflicts with its changes. Choose Try again"),
+        "{refused}"
+    );
+    assert_eq!(world.published("half.txt").as_deref(), Some("theirs\n"));
+    assert!(world.ok(&["show", "1"]).contains("blocked"));
+    // The work stays as it was, with no merge left half done.
+    assert_eq!(world.git("toy", &["status", "--porcelain"]), "");
+    assert_eq!(
+        std::fs::read_to_string(world.path("toy/half.txt")).unwrap(),
+        "half\n"
+    );
+}
+
+#[test]
+fn marking_done_publishes_nothing_that_it_cannot_close() {
+    let world = World::new();
+    world.fake("work.1.sh", "echo half > half.txt");
+    world.fake(
+        "work.1.json",
+        r#"{"result":"blocked","sentence":"Half of it works.","blocked_on":"a key"}"#,
+    );
+    world.ok(&["add", "Say hello"]);
+    world.ok(&["run"]);
+    // A conflict that was left open in the folder.
+    std::fs::write(world.path("other/half.txt"), "theirs\n").unwrap();
+    world.git("other", &["add", "--all"]);
+    world.git("other", &["commit", "-qm", "Theirs"]);
+    world.git("other", &["push", "-q"]);
+    world.git("toy", &["fetch", "-q"]);
+    assert!(
+        !world
+            .command("git", "toy")
+            .args(["merge", "origin/main"])
+            .status()
+            .unwrap()
+            .success()
+    );
+    let refused = world.refused(&["done", "1", "Good enough"]);
+    assert!(
+        refused.contains("still contain conflict markers") && refused.contains("half.txt"),
+        "{refused}"
+    );
+    assert_eq!(world.published("half.txt").as_deref(), Some("theirs\n"));
+    assert!(world.ok(&["show", "1"]).contains("blocked"));
+    // A canceled task is not delivered, though the folder is still on its branch.
+    world.ok(&["cancel", "1", "Not wanted"]);
+    let refused = world.refused(&["done", "1", "Good enough"]);
+    assert!(refused.contains("cannot become done"), "{refused}");
+    assert_eq!(world.published("half.txt").as_deref(), Some("theirs\n"));
+    assert_eq!(
+        world.git("toy", &["branch", "--show-current"]),
+        "ktask-mk4/task-1"
+    );
+}
+
+#[test]
+fn a_task_without_changes_is_marked_done_without_origin_or_its_folder() {
+    let world = World::new();
+    world.fake(
+        "work.1.json",
+        r#"{"result":"blocked","sentence":"Nothing yet.","blocked_on":"a key"}"#,
+    );
+    world.ok(&["add", "Say hello"]);
+    world.ok(&["add", "Say goodbye"]);
+    world.ok(&["stop-after", "1"]);
+    world.ok(&["run"]);
+    assert_eq!(
+        world.git("toy", &["branch", "--show-current"]),
+        "ktask-mk4/task-1"
+    );
+    std::fs::rename(world.path("origin.git"), world.path("away.git")).unwrap();
+    world.ok(&["done", "1", "Not needed"]);
+    assert!(
+        world
+            .ok(&["show", "1"])
+            .contains("Marked as done: Not needed")
+    );
+    // The task that never ran, after its checkout is gone.
+    std::fs::rename(world.path("toy"), world.path("gone")).unwrap();
+    let output = world
+        .command(env!("CARGO_BIN_EXE_ktask-mk4"), "other")
+        .args(["--project", "toy", "done", "2", "Not needed"])
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+}

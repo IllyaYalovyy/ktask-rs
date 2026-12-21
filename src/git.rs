@@ -273,6 +273,26 @@ impl Repo {
         Ok(())
     }
 
+    /// Whether the project's folder holds the task's work: it is on the task's branch. A folder
+    /// that is gone, or no repository, holds none.
+    pub fn holds(project: &Project, task: i64) -> bool {
+        capture(&project.work(), "git", &["symbolic-ref", "--short", "HEAD"])
+            .is_ok_and(|branch| branch == Self::branch(task))
+    }
+
+    /// Whether the work changes any file of the commit it is compared with.
+    pub fn changes_anything(&self) -> Result<bool> {
+        Ok(!self
+            .git(&["diff", "--name-only", &self.base()?, "HEAD"])?
+            .is_empty())
+    }
+
+    /// Leaves a merge that `integrate` could not finish, with the work as it was before.
+    pub fn abandon_merge(&self) -> Result<()> {
+        self.git(&["merge", "--abort"])?;
+        Ok(())
+    }
+
     fn merging(&self) -> bool {
         self.git(&["rev-parse", "--verify", "--quiet", "MERGE_HEAD"])
             .is_ok()

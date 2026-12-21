@@ -124,7 +124,8 @@ enum Cmd {
     },
     /// Move a task directly after another one, or to the front.
     Move { id: i64, after: Option<i64> },
-    /// Mark a task as done yourself. It does not count as delivered.
+    /// Mark a task as done yourself. The changes of the task that the folder is on are delivered
+    /// as they are, without a check; the task does not count in the statistics.
     Done { id: i64, reason: String },
     /// Say whether a delivered result is what you wanted: accepted or rejected.
     Verdict { id: i64, verdict: String },
@@ -328,7 +329,7 @@ pub fn main() -> Result<()> {
         Cmd::Cancel { id, reason } => cancel(&db, id, &reason)?,
         Cmd::Retry { id, fresh } => retry(&project, &db, id, fresh)?,
         Cmd::Move { id, after } => db.move_after(id, after)?,
-        Cmd::Done { id, reason } => mark_done(&db, id, &reason)?,
+        Cmd::Done { id, reason } => mark_done(&project, &db, id, &reason)?,
         Cmd::Verdict { id, verdict } => set_verdict(&db, id, &verdict)?,
         Cmd::StopAfter { id } => db.set(id, "stop_after", !db.task(id)?.stop_after)?,
         Cmd::Say { task, message } => {
@@ -528,11 +529,23 @@ pub fn approve(db: &Db, id: i64) -> Result<()> {
     )
 }
 
-pub fn mark_done(db: &Db, id: i64, reason: &str) -> Result<()> {
-    if reason.trim().is_empty() {
+/// Closes the task. The changes of the task that the folder is on are delivered as they are.
+pub fn mark_done(project: &Project, db: &Db, id: i64, reason: &str) -> Result<()> {
+    let reason = reason.trim();
+    if reason.is_empty() {
         bail!("Say why the task is done.");
     }
-    db.transition(id, "done", &format!("Marked as done: {}", reason.trim()))?;
+    let task = db.task(id)?;
+    // Before anything is published, which cannot be taken back.
+    crate::db::may_become(&task, "done")?;
+    let sentence = match engine::hand_over(project, &task, reason)? {
+        Some(commit) => {
+            db.set(id, "delivered_commit", &commit)?;
+            format!("Marked as done, and its changes were delivered as they were: {reason}")
+        }
+        None => format!("Marked as done: {reason}"),
+    };
+    db.transition(id, "done", &sentence)?;
     db.set(id, "manual", true)
 }
 

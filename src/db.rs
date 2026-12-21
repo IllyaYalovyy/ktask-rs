@@ -657,23 +657,9 @@ impl Db {
 
     /// Changes the state if the life cycle allows it, with one sentence that says why.
     pub fn transition(&self, id: i64, to: &str, sentence: &str) -> Result<()> {
-        let from = self.task(id)?.state;
-        let allowed = matches!(
-            (from.as_str(), to),
-            ("incoming", "ready" | "canceled")
-                | (
-                    "ready",
-                    "incoming" | "active" | "blocked" | "canceled" | "done"
-                )
-                | ("active", "ready" | "blocked" | "failed" | "done")
-                | (
-                    "blocked" | "failed",
-                    "ready" | "incoming" | "canceled" | "done"
-                )
-        );
-        if !allowed {
-            bail!("Task #{id} is {from}; it cannot become {to}.");
-        }
+        let task = self.task(id)?;
+        may_become(&task, to)?;
+        let from = task.state;
         let closed = matches!(to, "done" | "canceled").then(now);
         self.conn.execute(
             "UPDATE tasks SET state=?2, sentence=?3, closed=?4 WHERE id=?1",
@@ -1079,6 +1065,31 @@ impl Db {
         )?;
         Ok(())
     }
+}
+
+/// Refuses a change of state that the life cycle does not allow.
+pub fn may_become(task: &Task, to: &str) -> Result<()> {
+    let allowed = matches!(
+        (task.state.as_str(), to),
+        ("incoming", "ready" | "canceled")
+            | (
+                "ready",
+                "incoming" | "active" | "blocked" | "canceled" | "done"
+            )
+            | ("active", "ready" | "blocked" | "failed" | "done")
+            | (
+                "blocked" | "failed",
+                "ready" | "incoming" | "canceled" | "done"
+            )
+    );
+    if !allowed {
+        bail!(
+            "Task #{} is {}; it cannot become {to}.",
+            task.id,
+            task.state
+        );
+    }
+    Ok(())
 }
 
 #[cfg(test)]
