@@ -62,6 +62,26 @@ fn add_run_watch_and_judge_a_task_by_keyboard() {
 }
 
 #[test]
+fn lists_show_their_size_in_brackets_and_no_tab_is_lost_in_a_narrow_terminal() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    world.fake("report.1.json", FOLLOW_UP);
+    world.ok(&["add", "First"]);
+    world.ok(&["run"]);
+    world.ok(&["add", "Second"]);
+    let wide = Terminal::open(&world, 120, 32);
+    wide.until(" 2 Queue (1)  3 Incoming (1)  4 History (1)  5 Discussion ");
+    drop(wide);
+    // Too long for one line: the last tabs go to the next one and still work.
+    let mut narrow = Terminal::open(&world, 80, 24);
+    let tabs = narrow.until("0 Projects");
+    assert!(tabs.contains(" 4 History (1) "), "{tabs}");
+    narrow.click("0 Projects");
+    narrow.until("Selected project");
+    narrow.quit();
+}
+
+#[test]
 fn choose_from_incoming_and_write_to_the_lead_by_mouse() {
     let world = World::new();
     world.fake("work.1.sh", "touch ok");
@@ -69,7 +89,7 @@ fn choose_from_incoming_and_write_to_the_lead_by_mouse() {
     world.ok(&["add", "First"]);
     world.ok(&["run"]);
     let mut screen = Terminal::open(&world, 120, 32);
-    screen.until("3 Incoming 1");
+    screen.until("3 Incoming (1)");
     screen.click("3 Incoming");
     let incoming = screen.until("People type it every day.");
     assert!(

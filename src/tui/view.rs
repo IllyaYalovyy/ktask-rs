@@ -41,9 +41,11 @@ pub fn draw(app: &mut App, frame: &mut Frame) {
     let buttons = button_lines(app, frame.area().width);
     let problems = problem_lines(app, frame.area().width);
     let notices = notice_lines(app, frame.area().width);
+    let places = tab_places(app, frame.area().width);
+    let tab_rows = places.last().map_or(1, |(place, ..)| place.y + 1);
     let [header, tabs, why, body, notice, bar] = Layout::vertical([
         Constraint::Length(1),
-        Constraint::Length(1),
+        Constraint::Length(tab_rows),
         Constraint::Length(problems.len() as u16),
         Constraint::Min(5),
         Constraint::Length(notices.len() as u16),
@@ -51,7 +53,7 @@ pub fn draw(app: &mut App, frame: &mut Frame) {
     ])
     .areas(frame.area());
     draw_header(app, frame, header);
-    draw_tabs(app, frame, tabs);
+    draw_tabs(app, frame, tabs, places);
     frame.render_widget(Paragraph::new(problems), why);
     if app.viewer.is_some() {
         draw_viewer(app, frame, body);
@@ -169,46 +171,69 @@ fn draw_header(app: &App, frame: &mut Frame, area: Rect) {
     frame.render_widget(Paragraph::new(Line::from(spans)), area);
 }
 
-fn draw_tabs(app: &mut App, frame: &mut Frame, area: Rect) {
-    let mut x = area.x;
-    let card = app.open.and_then(|i| app.cards.get(i));
-    let counts = card.map(|c| (c.queued, c.incoming, c.unread));
+/// Where each tab goes below the header, and what it says: the full names when they fit in one
+/// line, else the short ones, on as many lines as it takes for none to be hidden.
+fn tab_places(app: &App, width: u16) -> Vec<(Rect, Screen, String)> {
+    let full = wrap_tabs(app, width, false);
+    if full.last().is_some_and(|(place, ..)| place.y > 0) {
+        wrap_tabs(app, width, true)
+    } else {
+        full
+    }
+}
+
+fn wrap_tabs(app: &App, width: u16, short: bool) -> Vec<(Rect, Screen, String)> {
     // Settings and Projects stand apart from the screens of the daily work.
     const GAP: u16 = 3;
-    let full: usize = SCREENS.iter().map(|s| s.1.width() + 8).sum();
-    let short = full + GAP as usize > area.width as usize;
-    for (key, name, screen) in SCREENS {
+    let card = app.open.and_then(|i| app.cards.get(i));
+    let (queued, incoming, history, unread) = card.map_or((0, 0, 0, 0), |c| {
+        (c.queued, c.incoming, c.history, c.unread)
+    });
+    let (mut x, mut y) = (0, 0);
+    let place = |(key, name, screen): (char, &str, Screen)| {
+        let name = match screen {
+            Screen::Discussion if short => "Talk",
+            _ => name,
+        };
+        let count = match screen {
+            Screen::Queue if queued > 0 => format!(" ({queued})"),
+            Screen::Incoming if incoming > 0 => format!(" ({incoming})"),
+            Screen::History if history > 0 => format!(" ({history})"),
+            Screen::Discussion if unread > 0 => format!(" {unread} new"),
+            _ => String::new(),
+        };
+        let label = format!(" {key} {name}{count} ");
+        let wide = label.width() as u16;
         if screen == Screen::Prompts {
             x += GAP;
         }
-        let count = match (screen, counts) {
-            (Screen::Queue, Some((n, ..))) if n > 0 => format!(" {n}"),
-            (Screen::Incoming, Some((_, n, _))) if n > 0 => format!(" {n}"),
-            (Screen::Discussion, Some((.., n))) if n > 0 => format!(" {n} new"),
-            _ => String::new(),
-        };
-        let name = if short {
-            name.split(' ').next().unwrap_or(name)
-        } else {
-            name
-        };
-        let name = if short && name == "Discussion" {
-            "Talk"
-        } else {
-            name
-        };
-        let label = format!(" {key} {name}{count} ");
-        let place = Rect::new(x, area.y, label.width() as u16, 1).intersection(area);
+        if x > 0 && x + wide > width {
+            (x, y) = (0, y + 1);
+        }
+        let place = Rect::new(x, y, wide, 1);
+        x += wide;
+        (place, screen, label)
+    };
+    SCREENS.into_iter().map(place).collect()
+}
+
+fn draw_tabs(app: &mut App, frame: &mut Frame, area: Rect, tabs: Vec<(Rect, Screen, String)>) {
+    let news = app
+        .open
+        .and_then(|i| app.cards.get(i))
+        .is_some_and(|c| c.unread > 0);
+    for (place, screen, label) in tabs {
+        let place = Rect::new(area.x + place.x, area.y + place.y, place.width, 1);
+        let place = place.intersection(area);
         let style = if screen == app.screen {
             Style::new().fg(Color::Black).bg(ACCENT).bold()
-        } else if screen == Screen::Discussion && !count.is_empty() {
+        } else if screen == Screen::Discussion && news {
             Style::new().fg(Color::Yellow)
         } else {
             Style::new().fg(Color::Gray)
         };
-        frame.render_widget(Paragraph::new(label.clone()).style(style), place);
+        frame.render_widget(Paragraph::new(label).style(style), place);
         app.hits.push((place, Action::Go(screen)));
-        x += label.width() as u16;
     }
 }
 
