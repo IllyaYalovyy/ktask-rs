@@ -363,7 +363,12 @@ pub fn main() -> Result<()> {
                         Origin::Imported => "imported",
                         Origin::Project => "this project",
                     };
-                    println!("{:38} {state}", file.name);
+                    let notice = file.prompt_update.notice();
+                    if notice.is_empty() {
+                        println!("{:38} {state}", file.name);
+                    } else {
+                        println!("{:38} {state} — {notice}", file.name);
+                    }
                 }
             }
             Some(FileCmd::Show { name }) => print!("{}", project.read(&name)?),
@@ -577,10 +582,11 @@ pub fn say(project: &Project, db: &Db, topic: i64, message: &str) -> Result<bool
 
 pub fn edit_file(project: &Project, name: &str, here: bool) -> Result<()> {
     let before = project.read(name)?;
+    let base = project.edit_base(name);
     let suffix = format!("-{}", name.rsplit('/').next().unwrap_or(name));
     let after = files::edit_text(&before, &suffix, project)?;
     if after != before {
-        project.write(name, &after, here)?;
+        project.write(name, &after, here, base.as_deref())?;
     }
     Ok(())
 }

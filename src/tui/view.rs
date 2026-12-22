@@ -999,26 +999,53 @@ fn draw_files(app: &mut App, frame: &mut Frame, area: Rect) {
                 Origin::Project if file.name == "project.yaml" => ("", QUIET),
                 Origin::Project => ("this project", Color::Yellow),
             };
+            let marker = match file.prompt_update {
+                crate::files::PromptUpdate::Current => "",
+                crate::files::PromptUpdate::Changed
+                | crate::files::PromptUpdate::ChangedSinceObserved => "! ",
+                crate::files::PromptUpdate::Unknown => "? ",
+            };
             Line::from(vec![
+                Span::styled(marker, Color::Yellow),
                 Span::raw(format!("{:<32}", file.name)),
                 Span::styled(format!(" {state}"), color),
             ])
         })
         .collect();
+    let changed = app.data.files.iter().any(|file| {
+        matches!(
+            file.prompt_update,
+            crate::files::PromptUpdate::Changed | crate::files::PromptUpdate::ChangedSinceObserved
+        )
+    });
+    let unknown = app
+        .data
+        .files
+        .iter()
+        .any(|file| file.prompt_update == crate::files::PromptUpdate::Unknown);
+    let legend = match (changed, unknown) {
+        (true, true) => "! Built-in changed   ? Original unknown",
+        (true, false) => "! Built-in changed",
+        (false, true) => "? Original built-in unknown",
+        _ => "",
+    };
     draw_list(
         app,
         frame,
         left,
         "Every text that steers the work",
         "",
-        ("", rows),
+        (legend, rows),
     );
     let mut text = app.data.file_text.clone();
-    let name = app
-        .data
-        .files
-        .get(app.list().selected)
-        .map_or(String::new(), |f| f.name.clone());
+    let selected = app.data.files.get(app.list().selected);
+    let name = selected.map_or(String::new(), |f| f.name.clone());
+    if let Some(file) = selected {
+        let notice = file.prompt_update.notice();
+        if !notice.is_empty() {
+            text = format!("**{notice}.**\n\n{text}");
+        }
+    }
     let prompt = name
         .strip_prefix("prompts/")
         .and_then(|n| n.strip_suffix(".md"));

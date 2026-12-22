@@ -238,7 +238,7 @@ impl Crew {
             self.db
                 .remember_version(&crate::files::hash(text), "memory", text)?;
         }
-        self.project.write("memory.md", &after, true)?;
+        self.project.write("memory.md", &after, true, None)?;
         for entry in &change.memory_add {
             self.db
                 .event(None, &format!("The Lead will remember: {}", entry.text))?;

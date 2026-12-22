@@ -219,8 +219,11 @@ Start each project again that should go on; `ktask-mk4 projects` lists them:
 
 Projects, tasks, history and memory stay where they are, and there is nothing to import. New
 default prompts and workflows count at once, except where you edited one: your edit stays in
-effect. `ktask-mk4 -p example files` shows which are edited, and `files reset NAME` returns to the
-default.
+effect. Settings and `ktask-mk4 -p example files` tell you when a built-in prompt has changed
+since your edit. For edits whose original built-in text is unknown, ktask-mk4 remembers the
+first built-in text it sees and warns about changes from then on.
+`files reset NAME` gives up the copy in use. To start an edit from the new built-in text, keep a
+copy of your changes and reset until the default is in use, then edit it.
 
 Coming from a version before 0.11.0, check this once, as far as it still applies:
 

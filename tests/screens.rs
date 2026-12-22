@@ -973,6 +973,46 @@ fn every_prompt_can_be_read_and_changed() {
     editor(&world, r#"echo 'Be kind about {{title}}.' > "$1""#);
     screen.click("[e Edit]");
     screen.until("Be kind about {{title}}.");
+    screen.quit();
+    // Reopen after an upgrade, with the fingerprint of the previous built-in prompt.
+    std::fs::write(
+        world.path("mk4/prompts/review-task.md.base"),
+        "0123456789ab",
+    )
+    .unwrap();
+    let mut screen = Terminal::open(&world, 120, 60);
+    screen.click("9 Settings");
+    screen.until("! Built-in changed");
+    screen.click("! prompts/review-task.md");
+    screen.wait("the changed prompt and its notice", |s| {
+        s.contains("Built-in prompt changed since this edit")
+            && s.contains("Be kind about {{title}}.")
+    });
+    screen.quit();
+    // An edit that predates tracking gets an uncertain starting point on first sight.
+    let base = world.path("mk4/prompts/review-task.md.base");
+    std::fs::remove_file(&base).unwrap();
+    let mut screen = Terminal::open(&world, 120, 60);
+    screen.click("9 Settings");
+    screen.until("? Original built-in unknown");
+    screen.click("? prompts/review-task.md");
+    screen.until("Original built-in prompt unknown");
+    screen.quit();
+    assert!(
+        std::fs::read_to_string(&base)
+            .unwrap()
+            .starts_with("observed:")
+    );
+    // Another upgrade changes the built-in that was seen alongside this older edit.
+    std::fs::write(&base, "observed:0123456789ab").unwrap();
+    let mut screen = Terminal::open(&world, 120, 60);
+    screen.click("9 Settings");
+    screen.until("! Built-in changed");
+    screen.click("! prompts/review-task.md");
+    screen.wait("legacy upgrade notice and preserved edit", |s| {
+        s.contains("Built-in prompt changed since tracking began (original unknown)")
+            && s.contains("Be kind about {{title}}.")
+    });
     screen.click("[z Back to default]");
     screen.until("You are an independent reviewer of the result.");
     screen.quit();

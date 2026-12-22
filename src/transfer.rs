@@ -68,7 +68,11 @@ fn write(project: &Project, db: &Db, staging: &Path, file: &str, logs: bool) -> 
             true => OVERRIDDEN,
             false => INHERITED,
         };
-        put(&staging.join(folder).join(&shared.name), &shared.text)?;
+        let path = staging.join(folder).join(&shared.name);
+        put(&path, &shared.text)?;
+        if let Some(base) = shared.prompt_base {
+            copy_prompt_base(&path, &base);
+        }
         // Settings that are not in use here may be broken; then there are no values to tell.
         if shared.overridden
             && files::SETTINGS.contains(&shared.name.as_str())
@@ -120,6 +124,14 @@ fn write(project: &Project, db: &Db, staging: &Path, file: &str, logs: bool) -> 
 fn put(file: &Path, text: &[u8]) -> Result<()> {
     fs::create_dir_all(file.parent().context("file has no folder")?)?;
     Ok(fs::write(file, text)?)
+}
+
+/// A record is useful when it travels, but a failed copy cannot prevent a transfer.
+fn copy_prompt_base(prompt: &Path, base: &str) {
+    let path = files::prompt_base_path(prompt);
+    if put(&path, base.as_bytes()).is_err() {
+        let _ = fs::remove_file(path);
+    }
 }
 
 /// Adds the project in an archive and says so. `root` is the repository on this computer.
@@ -326,14 +338,15 @@ fn keep_settings(home: &Home, dir: &Path) -> Result<usize> {
     for folder in &folders {
         for name in files::texts_in(folder)? {
             let text = fs::read(folder.join(&name))?;
-            shared.push((name, text, folder.ends_with(OVERRIDDEN)));
+            let base = files::prompt_base(&name, Some(&folder.join(&name)));
+            shared.push((name, text, base, folder.ends_with(OVERRIDDEN)));
         }
         if folder.exists() {
             fs::remove_dir_all(folder)?;
         }
     }
     let mut kept = 0;
-    for (name, text, overridden) in shared {
+    for (name, text, base, overridden) in shared {
         let here = home.text(&name)?;
         // The same settings can be written in different ways.
         let same = here.as_ref() == Some(&text)
@@ -342,8 +355,14 @@ fn keep_settings(home: &Home, dir: &Path) -> Result<usize> {
                     let values = |text| files::effective(&name, &String::from_utf8_lossy(text));
                     values(&here).is_ok_and(|here| values(&text).is_ok_and(|text| text == here))
                 });
-        if overridden || !same {
-            put(&dir.join(files::IMPORTED).join(&name), &text)?;
+        let edited = home.0.join(&name);
+        let here_base = files::prompt_base(&name, edited.exists().then_some(edited.as_path()));
+        if overridden || !same || (base.is_some() && base != here_base) {
+            let path = dir.join(files::IMPORTED).join(&name);
+            put(&path, &text)?;
+            if let Some(base) = base {
+                copy_prompt_base(&path, &base);
+            }
         }
         kept += usize::from(!same);
     }

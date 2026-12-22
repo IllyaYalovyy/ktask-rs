@@ -107,6 +107,13 @@ fn read_if_there(file: &Path) -> Result<Option<Vec<u8>>> {
     }
 }
 
+fn remove_if_there(file: &Path) -> Result<()> {
+    match std::fs::remove_file(file) {
+        Err(error) if error.kind() == ErrorKind::NotFound => Ok(()),
+        result => Ok(result?),
+    }
+}
+
 pub fn home_dir() -> Result<PathBuf> {
     std::env::var_os("HOME")
         .map(PathBuf::from)
@@ -305,6 +312,7 @@ pub struct Editable {
     pub origin: Origin,
     /// Output schemas are part of what a model receives, but their fields are fixed by the code.
     pub fixed: bool,
+    pub prompt_update: PromptUpdate,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -317,6 +325,67 @@ pub enum Origin {
     Project,
 }
 
+/// Whether an override was made from today's built-in prompt.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PromptUpdate {
+    Current,
+    Changed,
+    Unknown,
+    ChangedSinceObserved,
+}
+
+impl PromptUpdate {
+    pub fn notice(self) -> &'static str {
+        match self {
+            Self::Current => "",
+            Self::Changed => "Built-in prompt changed since this edit",
+            Self::Unknown => "Original built-in prompt unknown",
+            Self::ChangedSinceObserved => {
+                "Built-in prompt changed since tracking began (original unknown)"
+            }
+        }
+    }
+}
+
+/// Stored next to the prompt, so each layer keeps its own starting point.
+pub fn prompt_base_path(path: &Path) -> PathBuf {
+    path.with_extension("md.base")
+}
+
+/// The record is optional. An unreadable record is the same as an unknown starting point.
+pub fn prompt_base(name: &str, file: Option<&Path>) -> Option<String> {
+    if !name.starts_with("prompts/") {
+        return None;
+    }
+    match file {
+        Some(file) => std::fs::read_to_string(prompt_base_path(file)).ok(),
+        None => default_text(name).ok().map(|text| hash(&text)),
+    }
+}
+
+/// Older edits have no known original. Remember the first built-in we see beside them,
+/// keeping that uncertainty separate from the fingerprint of an actual starting text.
+const OBSERVED: &str = "observed:";
+
+/// Recording history is optional, even when the prompt itself is perfectly readable.
+fn note_prompt_base(name: &str, file: &Path) {
+    if prompt_base(name, Some(file)).is_some() {
+        return;
+    }
+    let Some(current) = prompt_base(name, None) else {
+        return;
+    };
+    let observed = format!("{OBSERVED}{current}");
+    // Publish a complete fingerprint without replacing a starting point another process saved.
+    let metadata = prompt_base_path(file);
+    let temporary = metadata.with_extension(format!("base{}.new", fresh_suffix()));
+    if std::fs::write(&temporary, observed).is_ok() {
+        let _ = std::fs::hard_link(&temporary, &metadata);
+    }
+    // A failed write can leave a partially written temporary file too.
+    let _ = std::fs::remove_file(temporary);
+}
+
 /// The folder of a project with its `Origin::Imported` texts.
 pub const IMPORTED: &str = "inherited";
 
@@ -326,6 +395,7 @@ pub struct Shared {
     pub text: Vec<u8>,
     /// The project has a text of its own instead, until that is reset.
     pub overridden: bool,
+    pub prompt_base: Option<String>,
 }
 
 impl Project {
@@ -353,7 +423,11 @@ impl Project {
     /// The text in effect.
     pub fn read(&self, name: &str) -> Result<String> {
         match self.file(name) {
-            Some((_, file)) => Ok(std::fs::read_to_string(file)?),
+            Some((_, file)) => {
+                let text = std::fs::read_to_string(&file)?;
+                note_prompt_base(name, &file);
+                Ok(text)
+            }
             None if name == "memory.md" => Ok(crate::lead::EMPTY_MEMORY.into()),
             None => default_text(name),
         }
@@ -386,13 +460,30 @@ impl Project {
         }
     }
 
+    /// The starting point of the text opened in the editor, before the owner changes it.
+    pub fn edit_base(&self, name: &str) -> Option<String> {
+        let source = self.file(name);
+        prompt_base(name, source.as_ref().map(|(_, path)| path.as_path()))
+    }
+
     /// Stores `text` after checking that ktask-mk4 can still use the file.
-    pub fn write(&self, name: &str, text: &str, only_here: bool) -> Result<()> {
+    pub fn write(&self, name: &str, text: &str, only_here: bool, base: Option<&str>) -> Result<()> {
         self.check(name, text)?;
         let path = self.edit_path(name, only_here);
         std::fs::create_dir_all(path.parent().context("file has no folder")?)?;
         let temporary = path.with_extension("new");
         std::fs::write(&temporary, text)?;
+        if name.starts_with("prompts/") {
+            let metadata = prompt_base_path(&path);
+            match base {
+                Some(base) => {
+                    let temporary = metadata.with_extension("base.new");
+                    std::fs::write(&temporary, base)?;
+                    std::fs::rename(temporary, &metadata)?;
+                }
+                None => remove_if_there(&metadata)?,
+            }
+        }
         std::fs::rename(temporary, path)?;
         Ok(())
     }
@@ -430,7 +521,12 @@ impl Project {
             bail!("{name} has no default.");
         }
         match self.file(name) {
-            Some((_, file)) => std::fs::remove_file(file)?,
+            Some((_, file)) => {
+                std::fs::remove_file(&file)?;
+                if name.starts_with("prompts/") {
+                    remove_if_there(&prompt_base_path(&file))?;
+                }
+            }
             // Nothing to give up, but a mistyped name is refused.
             None => drop(default_text(name)?),
         }
@@ -472,12 +568,15 @@ impl Project {
             let overridden = file
                 .try_exists()
                 .with_context(|| format!("{} cannot be read", file.display()))?;
-            let text = match read_if_there(&imported.join(&name))? {
-                None => self.home.text(&name)?,
-                text => text,
+            let inherited = imported.join(&name);
+            let edited = self.home.0.join(&name);
+            let (text, source) = match read_if_there(&inherited)? {
+                None => (self.home.text(&name)?, edited.exists().then_some(edited)),
+                text => (text, Some(inherited)),
             };
             if let Some(text) = text {
                 found.push(Shared {
+                    prompt_base: prompt_base(&name, source.as_deref()),
                     name,
                     text,
                     overridden,
@@ -502,10 +601,32 @@ impl Project {
         names.extend(["config.yaml".into(), "project.yaml".into()]);
         Ok(names
             .into_iter()
-            .map(|name| Editable {
-                origin: self.origin(&name),
-                fixed: name.starts_with("schemas/"),
-                name,
+            .map(|name| {
+                let source = self.file(&name);
+                let origin = source
+                    .as_ref()
+                    .map_or(Origin::Default, |(origin, _)| *origin);
+                if let Some((_, path)) = &source {
+                    note_prompt_base(&name, path);
+                }
+                let prompt_update = match (source, prompt_base(&name, None)) {
+                    (Some((_, path)), Some(current)) => match prompt_base(&name, Some(&path)) {
+                        Some(base) => match base.strip_prefix(OBSERVED) {
+                            Some(seen) if seen != current => PromptUpdate::ChangedSinceObserved,
+                            Some(_) => PromptUpdate::Unknown,
+                            None if base != current => PromptUpdate::Changed,
+                            None => PromptUpdate::Current,
+                        },
+                        None => PromptUpdate::Unknown,
+                    },
+                    _ => PromptUpdate::Current,
+                };
+                Editable {
+                    origin,
+                    fixed: name.starts_with("schemas/"),
+                    name,
+                    prompt_update,
+                }
             })
             .collect())
     }

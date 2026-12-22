@@ -2942,6 +2942,317 @@ fn an_edited_prompt_is_what_the_agent_gets() {
 }
 
 #[test]
+fn prompt_edits_keep_their_starting_point_across_upgrades_and_moves() {
+    use sha2::{Digest, Sha256};
+    let world = World::new();
+    let name = "prompts/developer-implement.md";
+    let original = world.ok(&["files", "show", name]);
+    let hash = |text: &str| {
+        Sha256::digest(text.as_bytes())
+            .iter()
+            .take(6)
+            .map(|byte| format!("{byte:02x}"))
+            .collect::<String>()
+    };
+    let shared = world.path("mk4/prompts/developer-implement.md.base");
+    let own = world.path("mk4/projects/toy/prompts/developer-implement.md.base");
+    let editor = world.path("bin/editor");
+    std::fs::write(&editor, "#!/bin/sh\necho 'Build {{title}}.' > \"$1\"\n").unwrap();
+    std::fs::set_permissions(&editor, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+    let changed = "Built-in prompt changed since this edit";
+    let listed = |text: String| {
+        text.lines()
+            .find(|line| line.starts_with(name))
+            .unwrap()
+            .to_owned()
+    };
+    world.ok(&["files", "edit", name]);
+    assert_eq!(std::fs::read_to_string(&shared).unwrap(), hash(&original));
+    assert!(!listed(world.ok(&["files"])).contains(changed));
+    // The fingerprint an earlier release would have saved for its different built-in text.
+    let old = hash(&format!("{original}An earlier instruction.\n"));
+    std::fs::write(&shared, &old).unwrap();
+    assert!(listed(world.ok(&["files"])).contains(changed));
+    assert_eq!(world.ok(&["files", "show", name]), "Build {{title}}.\n");
+    std::fs::write(&editor, "#!/bin/sh\necho 'Only here {{title}}.' > \"$1\"\n").unwrap();
+    world.ok(&["files", "edit", "--here", name]);
+    assert_eq!(std::fs::read_to_string(&own).unwrap(), old);
+    assert!(listed(world.ok(&["files"])).contains(changed));
+    let archive = world.path("prompt.tar.gz");
+    world.ok(&["export", archive.to_str().unwrap()]);
+    world.git(".", &["clone", "--quiet", "origin.git", "moved"]);
+    world.there(&[
+        "import",
+        archive.to_str().unwrap(),
+        world.path("moved").to_str().unwrap(),
+    ]);
+    assert!(listed(world.there(&["files"])).contains(changed));
+    assert_eq!(
+        world.there(&["files", "show", name]),
+        "Only here {{title}}.\n"
+    );
+    world.there(&["files", "reset", name]);
+    assert!(listed(world.there(&["files"])).contains(changed));
+    assert_eq!(world.there(&["files", "show", name]), "Build {{title}}.\n");
+    world.there(&["files", "reset", name]);
+    assert!(!listed(world.there(&["files"])).contains(changed));
+    assert_eq!(world.there(&["files", "show", name]), original);
+    world.ok(&["files", "reset", name]);
+    assert!(!own.exists());
+    assert!(listed(world.ok(&["files"])).contains(changed));
+    // A legacy edit has no recorded starting point. It cannot be silently declared current.
+    std::fs::remove_file(&shared).unwrap();
+    let unknown = "Original built-in prompt unknown";
+    let tracked_change = "Built-in prompt changed since tracking began (original unknown)";
+    assert!(listed(world.ok(&["files"])).contains(unknown));
+    let observed = format!("observed:{}", hash(&original));
+    assert_eq!(std::fs::read_to_string(&shared).unwrap(), observed);
+    std::fs::write(&editor, "#!/bin/sh\necho 'Legacy {{title}}.' > \"$1\"\n").unwrap();
+    world.ok(&["files", "edit", name]);
+    assert_eq!(std::fs::read_to_string(&shared).unwrap(), observed);
+    // An upgrade after tracking began changes the built-in again. Keep the first observed
+    // fingerprint, even when listing or editing after the upgrade.
+    let observed_old = format!("observed:{old}");
+    std::fs::write(&shared, &observed_old).unwrap();
+    assert!(listed(world.ok(&["files"])).contains(tracked_change));
+    assert_eq!(world.ok(&["files", "show", name]), "Legacy {{title}}.\n");
+    std::fs::write(
+        &editor,
+        "#!/bin/sh\necho 'Still legacy {{title}}.' > \"$1\"\n",
+    )
+    .unwrap();
+    world.ok(&["files", "edit", "--here", name]);
+    assert_eq!(std::fs::read_to_string(&own).unwrap(), observed_old);
+    assert!(listed(world.ok(&["files"])).contains(tracked_change));
+    let archive = world.path("legacy.tar.gz");
+    world.ok(&["export", archive.to_str().unwrap()]);
+    world.there(&[
+        "import",
+        archive.to_str().unwrap(),
+        world.path("moved").to_str().unwrap(),
+        "--name",
+        "legacy",
+    ]);
+    assert!(listed(world.there(&["-p", "legacy", "files"])).contains(tracked_change));
+    world.there(&["-p", "legacy", "files", "reset", name]);
+    assert!(listed(world.there(&["-p", "legacy", "files"])).contains(tracked_change));
+    // Before tracking, archives had the same prompt copies without any fingerprints.
+    let repacked = world.command("sh", ".").args(["-c",
+        "mkdir old-prompts && tar -xzf legacy.tar.gz -C old-prompts && \
+         find old-prompts -name '*.md.base' -delete && tar -czf old-prompts.tar.gz -C old-prompts ."
+    ]).status().unwrap();
+    assert!(repacked.success());
+    world.there(&[
+        "import",
+        world.path("old-prompts.tar.gz").to_str().unwrap(),
+        world.path("moved").to_str().unwrap(),
+        "--name",
+        "old",
+    ]);
+    let old_own = world.path(&format!("mk4-there/projects/old/{name}.base"));
+    let old_shared = world.path(&format!("mk4-there/projects/old/inherited/{name}.base"));
+    assert!(!old_own.exists() && !old_shared.exists());
+    assert!(listed(world.there(&["-p", "old", "files"])).contains(unknown));
+    assert_eq!(std::fs::read_to_string(&old_own).unwrap(), observed);
+    assert!(!old_shared.exists());
+    world.there(&["-p", "old", "files", "reset", name]);
+    assert!(listed(world.there(&["-p", "old", "files"])).contains(unknown));
+    assert_eq!(std::fs::read_to_string(&old_shared).unwrap(), observed);
+    world.ok(&["files", "reset", name]);
+    assert!(listed(world.ok(&["files"])).contains(tracked_change));
+    world.ok(&["files", "reset", name]);
+    world.ok(&["files", "edit", name]);
+    assert_eq!(std::fs::read_to_string(&shared).unwrap(), hash(&original));
+    assert!(!listed(world.ok(&["files"])).contains(changed));
+}
+
+#[test]
+fn a_readable_prompt_needs_no_writable_upgrade_history() {
+    use std::os::unix::fs::PermissionsExt;
+    let world = World::new();
+    let name = "prompts/lead-report.md";
+    let expected = "Keep the report short.\n";
+    let all_settings = world.ok(&["files"]);
+    let folder = world.path("mk4/prompts");
+    let prompt = folder.join("lead-report.md");
+    let base = folder.join("lead-report.md.base");
+    std::fs::create_dir_all(&folder).unwrap();
+    std::fs::write(&prompt, expected).unwrap();
+    let mode =
+        |mode| std::fs::set_permissions(&folder, std::fs::Permissions::from_mode(mode)).unwrap();
+    mode(0o555);
+    // The journey runs as the ordinary user, so the directory really is unwritable.
+    let probe = folder.join("probe");
+    let refused = std::fs::write(&probe, "test");
+    if refused.is_ok() {
+        std::fs::remove_file(probe).unwrap();
+    }
+    let shown = world.mk4(&["files", "show", name]);
+    let listed = world.mk4(&["files"]);
+    let archive = world.path("readable.tar.gz");
+    let exported = world.mk4(&["export", archive.to_str().unwrap()]);
+    let remaining = std::fs::read_dir(&folder)
+        .unwrap()
+        .map(|entry| entry.unwrap().file_name())
+        .collect::<Vec<_>>();
+    mode(0o755);
+    assert_eq!(
+        refused.unwrap_err().kind(),
+        std::io::ErrorKind::PermissionDenied
+    );
+    for output in [&shown, &listed, &exported] {
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+    }
+    assert_eq!(String::from_utf8_lossy(&shown.stdout), expected);
+    let listed = String::from_utf8_lossy(&listed.stdout);
+    assert_eq!(
+        listed,
+        all_settings.replace(
+            &format!("{name:38} default"),
+            &format!("{name:38} edited — Original built-in prompt unknown"),
+        )
+    );
+    assert!(archive.exists());
+    assert_eq!(remaining, ["lead-report.md"]);
+    assert!(!base.exists());
+    assert!(
+        world
+            .ok(&["files"])
+            .contains("Original built-in prompt unknown")
+    );
+    assert!(
+        std::fs::read_to_string(&base)
+            .unwrap()
+            .starts_with("observed:")
+    );
+
+    // A transfer into another installation also leaves its unreadable history alone.
+    world.git(".", &["clone", "--quiet", "origin.git", "moved"]);
+    let there = world.path("mk4-there/prompts");
+    std::fs::create_dir_all(&there).unwrap();
+    std::fs::write(there.join("lead-report.md"), expected).unwrap();
+    std::fs::set_permissions(&there, std::fs::Permissions::from_mode(0o555)).unwrap();
+    let imported = world
+        .command(env!("CARGO_BIN_EXE_ktask-mk4"), "moved")
+        .env("KTASK_MK4_HOME", world.path("mk4-there"))
+        .args([
+            "import",
+            archive.to_str().unwrap(),
+            world.path("moved").to_str().unwrap(),
+        ])
+        .output()
+        .unwrap();
+    std::fs::set_permissions(&there, std::fs::Permissions::from_mode(0o755)).unwrap();
+    assert!(
+        imported.status.success(),
+        "{}",
+        String::from_utf8_lossy(&imported.stderr)
+    );
+    assert!(!there.join("lead-report.md.base").exists());
+    assert_eq!(world.there(&["files", "show", name]), expected);
+
+    // An unreadable shared record is optional, just as a missing one is.
+    std::fs::set_permissions(&base, std::fs::Permissions::from_mode(0o000)).unwrap();
+    let shown = world.mk4(&["files", "show", name]);
+    let listed = world.mk4(&["files"]);
+    let archive = world.path("unreadable-records.tar.gz");
+    let exported = world.mk4(&["export", archive.to_str().unwrap()]);
+    std::fs::set_permissions(&base, std::fs::Permissions::from_mode(0o644)).unwrap();
+    for output in [&shown, &listed, &exported] {
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+    }
+    assert_eq!(String::from_utf8_lossy(&shown.stdout), expected);
+    assert!(String::from_utf8_lossy(&listed.stdout).contains(&format!(
+        "{name:38} edited — Original built-in prompt unknown"
+    )));
+}
+
+#[test]
+fn an_export_preserves_a_linked_prompts_folder_with_an_edit() {
+    use std::os::unix::fs::{PermissionsExt, symlink};
+    let world = World::new();
+    let target = world.path("linked-prompts");
+    let link = world.path("mk4/projects/toy/prompts");
+    std::fs::create_dir(&target).unwrap();
+    symlink(&target, &link).unwrap();
+    let editor = world.path("bin/editor");
+    std::fs::write(
+        &editor,
+        "#!/bin/sh\necho 'Keep the report short.' > \"$1\"\n",
+    )
+    .unwrap();
+    std::fs::set_permissions(&editor, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let name = "prompts/lead-report.md";
+    world.ok(&["files", "edit", "--here", name]);
+    let record = target.join("lead-report.md.base");
+    let base = std::fs::read_to_string(&record).unwrap();
+    assert!(!base.is_empty());
+    let archive = world.path("linked-prompts.tar.gz");
+    world.ok(&["export", archive.to_str().unwrap()]);
+    world.git(".", &["clone", "--quiet", "origin.git", "moved"]);
+    world.there(&[
+        "import",
+        archive.to_str().unwrap(),
+        world.path("moved").to_str().unwrap(),
+    ]);
+    let restored = world.path("mk4-there/projects/moved/prompts");
+    assert_eq!(std::fs::read_link(&restored).unwrap(), target);
+    assert_eq!(
+        std::fs::read_to_string(restored.join("lead-report.md.base")).unwrap(),
+        base
+    );
+    assert_eq!(
+        world.there(&["files", "show", name]),
+        "Keep the report short.\n"
+    );
+}
+
+#[test]
+fn an_export_preserves_an_inaccessible_link_in_prepared_tasks() {
+    use std::os::unix::fs::{PermissionsExt, symlink};
+    let world = World::new();
+    let target = world.path("unavailable-tasks");
+    let folder = world.path("mk4/projects/toy/tasks");
+    std::fs::create_dir(&target).unwrap();
+    std::fs::create_dir(&folder).unwrap();
+    symlink(&target, folder.join("extra")).unwrap();
+    std::fs::set_permissions(&target, std::fs::Permissions::from_mode(0o000)).unwrap();
+    let inaccessible = std::fs::read_dir(&target).err();
+    let archive = world.path("linked-tasks.tar.gz");
+    let exported = world.mk4(&["export", archive.to_str().unwrap()]);
+    std::fs::set_permissions(&target, std::fs::Permissions::from_mode(0o755)).unwrap();
+    assert_eq!(
+        inaccessible.unwrap().kind(),
+        std::io::ErrorKind::PermissionDenied
+    );
+    assert!(
+        exported.status.success(),
+        "{}",
+        String::from_utf8_lossy(&exported.stderr)
+    );
+    let entries = world
+        .command("tar", ".")
+        .args(["-tvzf", archive.to_str().unwrap()])
+        .output()
+        .unwrap();
+    assert!(entries.status.success());
+    let entries = String::from_utf8_lossy(&entries.stdout);
+    assert!(
+        entries.lines().any(|line| line.starts_with('l')
+            && line.ends_with(&format!("tasks/extra -> {}", target.display()))),
+        "{entries}"
+    );
+}
+
+#[test]
 fn a_disk_limit_that_no_disk_can_reach_is_refused_with_the_accepted_range() {
     let world = World::new();
     let range = "disk_limit_percent must be from 1 to 100, or 0 to turn the check off";
@@ -3469,7 +3780,12 @@ fn a_reset_after_a_move_returns_to_the_shared_text_of_the_first_computer() {
         assert_eq!(reset(implement), "Build {{title}}.\n");
         let listed = world.there(&["-p", project, "files"]);
         for name in ["config.yaml", solo, review, implement] {
-            let line = format!("{name:38} imported");
+            let notice = if name == implement {
+                " — Original built-in prompt unknown"
+            } else {
+                ""
+            };
+            let line = format!("{name:38} imported{notice}");
             assert!(listed.lines().any(|l| l == line), "{listed}");
         }
         // One more gives up what came with the project.
