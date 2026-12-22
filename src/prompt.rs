@@ -179,6 +179,8 @@ fn all_names() -> Vec<&'static str> {
         "history",
         "incoming",
         "leftovers",
+        "limits",
+        "limits_all",
         "memory",
         "message",
         "minutes",

@@ -38,4 +38,4 @@ Only the newest are listed here. Every suggestion rejected before is in {{reject
 
 {{include part-memory-rule}}
 
-Return `report` with summary, sentence (the result in one sentence), follow_ups, edge_cases. Set the other kinds of answer to null. Next to them, return memory_add and memory_remove.
+Return `report` with summary, sentence (the result in one sentence), follow_ups, edge_cases, known_limits. Set the other kinds of answer to null. Next to them, return memory_add and memory_remove.

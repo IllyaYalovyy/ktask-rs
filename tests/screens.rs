@@ -21,6 +21,10 @@ fn add_run_watch_and_judge_a_task_by_keyboard() {
         r#"printf '# Title\nGreet people\n# Goal\nMake them feel welcome\n# Complexity\nhuge\n' > "$1""#,
     );
     world.fake("work.1.sh", "touch ok");
+    world.fake(
+        "report.1.json",
+        r#"{"known_limits":["A greeting typed during a power cut is lost; left because it is rare."]}"#,
+    );
     let mut screen = Terminal::open(&world, 120, 32);
     screen.until("The queue is empty.");
     screen.keys("a");
@@ -34,7 +38,10 @@ fn add_run_watch_and_judge_a_task_by_keyboard() {
     screen.keys("4");
     let history = screen.until("The user has it now.");
     assert!(
-        history.contains("Delivered. Work 1 is done.") && history.contains("Demo 1."),
+        history.contains("Delivered. Work 1 is done.")
+            && history.contains("Demo 1.")
+            && history.contains("Known limits")
+            && history.contains("A greeting typed during a power cut is lost"),
         "{history}"
     );
     screen.keys("\r");
@@ -173,8 +180,9 @@ fn a_click_on_a_topic_puts_the_focus_on_its_messages() {
     screen.until("Title of the new topic about the project");
     screen.keys("Empty\r");
     screen.until("To the Lead · Empty");
+    // The buttons stay visible under the dialog: wait until the dialog itself is gone.
     screen.keys("\x1b");
-    screen.until("[d Delete topic]");
+    screen.without("To the Lead · Empty");
     screen.click("0  Empty");
     screen.until("[↹ To topics]");
     screen.click("[↹ To topics]");

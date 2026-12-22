@@ -674,7 +674,12 @@ fn show(project: &Project, db: &Db, id: i64) -> Result<()> {
     let state = standing(&task, &runner, db.runner_waits()?.is_some());
     println!("{}\n{}\n", line(&task, state), task.sentence);
     println!("{}\n", text::brief(&task));
-    for (name, body) in [("Result", &task.summary), ("Demonstration", &task.demo)] {
+    let limits = text::limits(&task);
+    for (name, body) in [
+        ("Result", &task.summary),
+        ("Known limits", &limits),
+        ("Demonstration", &task.demo),
+    ] {
         if !body.is_empty() {
             println!("{name}\n{body}\n");
         }

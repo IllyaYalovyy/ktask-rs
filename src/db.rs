@@ -42,6 +42,8 @@ pub struct Task {
     pub design: String,
     pub sentence: String,
     pub summary: String,
+    /// Known limits of the delivered result, one per line.
+    pub limits: String,
     pub demo: String,
     pub stop_after: bool,
     pub manual: bool,
@@ -82,6 +84,7 @@ impl Task {
             design: row.get("design")?,
             sentence: row.get("sentence")?,
             summary: row.get("summary")?,
+            limits: row.get("limits")?,
             demo: row.get("demo")?,
             stop_after: row.get("stop_after")?,
             manual: row.get("manual")?,
@@ -278,9 +281,11 @@ const RUNNER_COULD_HAVE_ASKED: &str = "
 /// Databases made before a column existed get it here. A new database gets it from the schema.
 fn add_new_columns(conn: &Connection) -> Result<()> {
     // With what fills the column for the rows that are there.
-    const COLUMNS: [(&str, &str, &str, &str); 8] = [
+    const COLUMNS: [(&str, &str, &str, &str); 9] = [
         ("tasks", "fault", "INTEGER NOT NULL DEFAULT 0", ""),
         ("tasks", "edge_case", "INTEGER NOT NULL DEFAULT 0", ""),
+        // Older tasks filed every rare case in Incoming instead.
+        ("tasks", "limits", "TEXT NOT NULL DEFAULT ''", ""),
         // Older findings keep only their title, label and reason.
         ("findings", "details", "TEXT NOT NULL DEFAULT ''", ""),
         ("steps", "until", "INTEGER", ""),

@@ -33,6 +33,9 @@ CREATE TABLE IF NOT EXISTS tasks (
   -- One sentence: why it waits, failed or ended the way it did.
   sentence TEXT NOT NULL DEFAULT '',
   summary TEXT NOT NULL DEFAULT '',
+  -- Rare faults the Lead left in the delivered result, one plain line each: what leads to it
+  -- and why it was left.
+  limits TEXT NOT NULL DEFAULT '',
   demo TEXT NOT NULL DEFAULT '',
   stop_after INTEGER NOT NULL DEFAULT 0,
   -- Marked done by the owner: not a delivery.

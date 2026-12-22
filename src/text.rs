@@ -168,6 +168,12 @@ pub fn from_document(text: &str, task: &mut Task) -> Result<()> {
     Ok(())
 }
 
+/// The known limits a delivered task left, as a Markdown list, or nothing.
+pub fn limits(task: &Task) -> String {
+    let lines: Vec<String> = task.limits.lines().map(|l| format!("- {l}")).collect();
+    lines.join("\n")
+}
+
 /// What a task asks for, as Markdown without empty sections.
 pub fn brief(task: &Task) -> String {
     let kind = match (task.source_task, task.fault, task.edge_case) {

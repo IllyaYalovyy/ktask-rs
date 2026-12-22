@@ -951,6 +951,7 @@ impl Crew {
                 for item in &answer.edge_cases {
                     self.file_follow_up(task, item, true)?;
                 }
+                self.keep_limits(task, &answer.known_limits)?;
                 self.deliverable(task, &answer.summary)?;
                 Ok(Outcome::Pass)
             }

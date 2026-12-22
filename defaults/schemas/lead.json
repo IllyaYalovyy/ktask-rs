@@ -194,7 +194,8 @@
       "summary",
       "sentence",
       "follow_ups",
-      "edge_cases"
+      "edge_cases",
+      "known_limits"
      ],
      "properties": {
       "summary": {
@@ -213,6 +214,12 @@
        "type": "array",
        "items": {
         "$ref": "#/$defs/follow_up"
+       }
+      },
+      "known_limits": {
+       "type": "array",
+       "items": {
+        "type": "string"
        }
       }
      }

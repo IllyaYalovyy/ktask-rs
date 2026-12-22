@@ -26,8 +26,11 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   wait in Incoming until you approve them. The Lead takes one up by itself only if it repairs a
   fault that one of your tasks left in its own result. Older problems, improvements, rare cases
   that ordinary use does not reach and follow-ups of follow-ups wait for you, so the factory
-  cannot keep itself busy. Each rare case is filed on its own, besides the at most two other
-  follow-ups of a task.
+  cannot keep itself busy. A rare case reaches Incoming only when the Lead recommends doing it
+  because it loses or damages data or reports a wrong result as success; it comes besides the
+  at most two other follow-ups of a task. Every other rare case is kept with the delivered task
+  as a known limit, one line on what leads to it and why it was left, shown with the task's
+  result and in its export, and never filed or recorded again.
 - **Workflow.** Each task goes through the steps of a YAML file. `end-to-end`, the default:
   the project's full check must pass on the starting code, so that no task is blamed for an
   older failure; this costs nothing when the same files passed before. One developer takes the

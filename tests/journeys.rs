@@ -2184,6 +2184,71 @@ fn edge_cases_wait_in_incoming_until_the_owner_approves_them() {
 }
 
 #[test]
+fn a_rare_case_the_lead_advises_to_leave_stays_with_the_task_and_is_not_filed_again() {
+    let world = World::new();
+    let left = "A name typed in an odd shell shows wrong colours; left because nobody is expected to meet it.";
+    // The Lead breaks the line before its reason: it stays one limit.
+    let returned = left.replace("; left", ";\\n  left");
+    world.fake(
+        "review.1.json",
+        r#"{"follow_ups":[{"title":"Lost note after a power cut","location":"a","impact":"The note is gone."},
+            {"title":"Wrong colours in an odd shell","location":"b","impact":"It looks odd."}]}"#,
+    );
+    world.fake(
+        "report.1.json",
+        &format!(
+            r#"{{"edge_cases":[{{"title":"Lost note after a power cut","why":"The note you wrote is lost.","who":"A power cut while it saves.","if_skipped":"Notes go missing.","advice":"Do it.","technical":"src","complexity":"S","caused_by_task":true}}],
+            "known_limits":["{returned}"]}}"#
+        ),
+    );
+    world.fake("work.1.sh", "touch ok");
+    world.ok(&["add", "Notes"]);
+    world.ok(&["run"]);
+    let report = world.prompt("report.1");
+    assert!(
+        report.contains("Never file one whose advice is to leave it")
+            && report.contains("known_limits")
+            && !report.contains("File every edge case")
+            && !report.contains("it belongs in edge_cases"),
+        "{report}"
+    );
+    assert!(world.ok(&["status"]).contains("1 in Incoming"));
+    assert!(world.ok(&["show", "2"]).contains("incoming"));
+    let delivered = world.ok(&["show", "1"]);
+    assert!(
+        delivered.contains(&format!("Known limits\n- {left}")),
+        "{delivered}"
+    );
+    // A later task meets the same case: the Lead is told it is known, and records nothing new.
+    world.fake(
+        "review.2.json",
+        r#"{"follow_ups":[{"title":"Wrong colours in an odd shell","location":"b","impact":"It looks odd."}]}"#,
+    );
+    world.fake("work.2.sh", "echo 2 > two");
+    world.ok(&["add", "More notes"]);
+    world.ok(&["run"]);
+    let again = world.prompt("report.2");
+    assert!(
+        again.contains(&format!("### Known limits so far\n- #1: {left}")),
+        "{again}"
+    );
+    assert!(world.ok(&["status"]).contains("1 in Incoming"));
+    let later = world.ok(&["show", "3"]);
+    assert!(
+        later.contains("done") && !later.contains("Known limits"),
+        "{later}"
+    );
+    // The export carries it.
+    let file = world.path("notes.tar.gz");
+    let file = file.to_str().unwrap();
+    world.ok(&["export", file]);
+    world.git(".", &["clone", "--quiet", "origin.git", "moved"]);
+    world.ok(&["import", file, world.path("moved").to_str().unwrap()]);
+    let moved = world.ok(&["-p", "moved", "show", "1"]);
+    assert!(moved.contains(&format!("- {left}")), "{moved}");
+}
+
+#[test]
 fn newer_work_on_the_base_branch_is_merged_and_checked_before_delivery() {
     let world = World::new();
     world.fake("work.1.sh", "touch ok; echo mine > shared.txt");

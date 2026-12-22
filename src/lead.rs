@@ -65,6 +65,7 @@ pub struct Report {
     pub summary: String,
     pub follow_ups: Vec<FollowUp>,
     pub edge_cases: Vec<FollowUp>,
+    pub known_limits: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -107,10 +108,11 @@ impl<T: DeserializeOwned> crate::turn::Answer for WithMemory<T> {}
 /// those for a fault that the task left in its own result. Older problems, improvements, edge
 /// cases and follow-ups of follow-ups wait for the owner, so the factory cannot feed itself.
 const LEAD_MAY_PROMOTE: i64 = 1;
-/// Edge cases are not counted: each one is filed, since only the owner can take them up.
+/// Edge cases the Lead recommends are not counted, since only the owner can take them up.
 const FOLLOW_UPS_PER_TASK: i64 = 2;
-/// Rejected suggestions listed in a prompt; older ones are in a file the prompt names.
-const REJECTED_SHOWN: usize = 40;
+/// Rejected suggestions and known limits listed in a prompt; older ones are in a file the
+/// prompt names.
+const LISTED_SHOWN: usize = 40;
 
 pub const EMPTY_MEMORY: &str = "# Project memory
 
@@ -229,6 +231,7 @@ impl Crew {
     /// The values every prompt about a task can use.
     pub fn vars(&self, task: Option<&Task>) -> Result<Vars> {
         let (rejected, rejected_all) = self.rejected()?;
+        let (limits, limits_all) = self.limits()?;
         let mut vars = Vars::from([
             ("memory", self.memory()?),
             ("full_check", self.command(Check::Full)?.unwrap_or_default()),
@@ -238,6 +241,8 @@ impl Crew {
             ("incoming", list(&self.db.incoming()?)),
             ("rejected", rejected),
             ("rejected_all", rejected_all),
+            ("limits", limits),
+            ("limits_all", limits_all),
             ("task", String::new()),
             ("state", String::new()),
             ("task_id", String::new()),
@@ -286,20 +291,39 @@ impl Crew {
     }
 
     /// The suggestions rejected before, newest first, and the file that holds all of them when
-    /// there are more than a prompt shows. The prompt stays short however long the project runs,
-    /// and the agent can still search every earlier decision.
+    /// there are more than a prompt shows.
     fn rejected(&self) -> Result<(String, String)> {
-        let lines: Vec<String> = self
+        let lines = self
             .db
             .history()?
             .iter()
             .filter(|t| t.state == "canceled" && t.source == "lead")
             .map(|t| format!("- {}: {}", t.title, t.sentence))
             .collect();
-        if lines.len() <= REJECTED_SHOWN {
+        self.shortened(lines, "rejected.md")
+    }
+
+    /// The known limits that delivered tasks left, newest first, and the file that holds all of
+    /// them when there are more than a prompt shows.
+    fn limits(&self) -> Result<(String, String)> {
+        let lines = self
+            .db
+            .history()?
+            .iter()
+            .filter(|t| t.state == "done")
+            .flat_map(|t| t.limits.lines().map(move |l| format!("- #{}: {l}", t.id)))
+            .collect();
+        self.shortened(lines, "limits.md")
+    }
+
+    /// The newest lines, and the file in the project's state folder that holds all of them when
+    /// there are more than a prompt shows. The prompt stays short however long the project runs,
+    /// and the agent can still search every earlier line.
+    fn shortened(&self, lines: Vec<String>, name: &str) -> Result<(String, String)> {
+        if lines.len() <= LISTED_SHOWN {
             return Ok((or_none(lines.join("\n")), String::new()));
         }
-        let file = self.project.dir.join("rejected.md");
+        let file = self.project.dir.join(name);
         // Each writer its own draft: the runner and a Discussion reply can build prompts at once.
         static DRAFTS: AtomicUsize = AtomicUsize::new(0);
         let draft = DRAFTS.fetch_add(1, Ordering::Relaxed);
@@ -307,9 +331,21 @@ impl Crew {
         std::fs::write(&temporary, lines.join("\n") + "\n")?;
         std::fs::rename(&temporary, &file)?;
         Ok((
-            lines[..REJECTED_SHOWN].join("\n"),
+            lines[..LISTED_SHOWN].join("\n"),
             file.to_string_lossy().into_owned(),
         ))
+    }
+
+    /// Keeps the rare faults the Lead left in a delivered result with that task, one line each:
+    /// a line break inside an entry becomes a space, so its cause and its reason stay together.
+    /// An entry left blank says nothing and is not kept.
+    pub fn keep_limits(&self, task: &Task, limits: &[String]) -> Result<()> {
+        let lines: Vec<String> = limits
+            .iter()
+            .map(|l| l.split_whitespace().collect::<Vec<_>>().join(" "))
+            .filter(|l| !l.is_empty())
+            .collect();
+        self.db.set(task.id, "limits", lines.join("\n"))
     }
 
     /// Puts a follow-up into Incoming, if it tells the owner why it matters. An edge case is a

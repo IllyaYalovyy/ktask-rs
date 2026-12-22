@@ -4,7 +4,7 @@ use crate::{
     db::{StepRow, Task, Worked, now},
     files::{Checks, Origin},
     stats,
-    text::{amount, brief, duration, when},
+    text::{amount, brief, duration, limits, when},
     workflow::{Check, Step, Workflow},
 };
 use ratatui::{
@@ -685,13 +685,23 @@ fn draw_current(app: &mut App, frame: &mut Frame, area: Rect) {
     }
     if !task.summary.is_empty() {
         text = format!(
-            "**Result**\n{}\n\n**Demonstration**\n{}\n\n{text}",
-            task.summary, task.demo
+            "**Result**\n{}\n\n{}**Demonstration**\n{}\n\n{text}",
+            task.summary,
+            known_limits(&task),
+            task.demo
         );
     }
     text.push_str(&facts(app, &task, &steps));
     app.data.steps = steps;
     draw_detail(app, frame, right, "Task", &text);
+}
+
+/// The known limits of a delivered task under their heading, ending in an empty line, or nothing.
+fn known_limits(task: &Task) -> String {
+    match limits(task) {
+        list if list.is_empty() => list,
+        list => format!("**Known limits**\n{list}\n\n"),
+    }
 }
 
 /// At most `width` characters, with a mark when something is cut.
@@ -836,6 +846,10 @@ fn draw_tasks(app: &mut App, frame: &mut Frame, area: Rect) {
             }
             if !task.summary.is_empty() {
                 text.push_str(&format!("\n**Result**\n{}\n", task.summary));
+            }
+            let limits = known_limits(task);
+            if !limits.is_empty() {
+                text.push_str(&format!("\n{}\n", limits.trim_end()));
             }
             if !task.demo.is_empty() && history {
                 text.push_str(&format!("\n**Demonstration**\n{}\n", task.demo));
