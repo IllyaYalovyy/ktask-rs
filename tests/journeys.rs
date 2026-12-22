@@ -889,20 +889,57 @@ fn a_suggestion_the_owner_rejected_long_ago_is_still_known_to_the_lead() {
         "{report}"
     );
     assert!(
-        listed.contains("Only the newest are listed here.") && listed.contains("rejected.md"),
+        listed.contains("Only the newest are listed here") && listed.contains("rejected.md"),
         "{report}"
     );
     assert_eq!(
         std::fs::read_to_string(world.path("fake/report.2.output.1")).unwrap(),
-        "- Rare case 1: Not wanted 1\n"
+        "- Rare case 1: Not wanted 1 | Found during #1. | Why: A user meets it. | Who runs into it: Some. \
+         | If it was skipped: It stays. | Details: src\n"
     );
     // The same reaches the developer, who may report work that needs a special environment.
     assert!(
         world
             .prompt("work.2")
-            .contains("Only the newest are listed here."),
+            .contains("Only the newest are listed here"),
         "{}",
         world.prompt("work.2")
+    );
+}
+
+#[test]
+fn an_old_rejection_without_a_reason_still_says_what_the_case_was() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    world.fake(
+        "report.1.json",
+        r#"{"summary":"Done.","edge_cases":[{"title":"Labels  wrap","why":"A long label runs off the page.\nIt is cut.","who":"Owners of long names.","if_skipped":"Labels are cut.","advice":"Wrap.","technical":"src/label.rs","complexity":"S","caused_by_task":false}]}"#,
+    );
+    world.ok(&["add", "First"]);
+    world.ok(&["run"]);
+    world.ok(&["cancel", "2"]);
+    world.fake("work.2.sh", "touch ok2");
+    world.fake(
+        "report.2.command.1",
+        r#"grep -h "Labels  wrap:" $(find "$KTASK_MK4_HOME" -name rejected.md)"#,
+    );
+    world.ok(&["add", "Second"]);
+    world.ok(&["run"]);
+    let report = world.prompt("report.2");
+    let listed = report
+        .split("### Rejected by the owner before")
+        .nth(1)
+        .unwrap();
+    assert!(
+        listed.contains("- Labels  wrap: Rejected by the owner.\n")
+            && listed.contains("rejected.md"),
+        "{report}"
+    );
+    assert!(!listed.contains("src/label.rs"), "{report}");
+    assert_eq!(
+        std::fs::read_to_string(world.path("fake/report.2.output.1")).unwrap(),
+        "- Labels  wrap: Rejected by the owner. | Found during #1. | Why: A long label runs off the page. It is cut. \
+         | Who runs into it: Owners of long names. | If it was skipped: Labels are cut. | Details: src/label.rs\n"
     );
 }
 

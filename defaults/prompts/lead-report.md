@@ -33,7 +33,7 @@ Write a summary in three or four plain sentences: what a user can do now, how it
 ### Rejected by the owner before
 {{rejected}}
 {{#if rejected_all}}
-Only the newest are listed here. Every suggestion rejected before is in {{rejected_all}}, one per line: search it for each item before you file it, and do not file one that repeats a rejected one.
+Only the newest are listed here, each as its title and the owner's reason, which often says little. Every suggestion rejected before, the ones above too, is in {{rejected_all}}, one per line with what it said about the case: why, who, what it costs and where in the code. Before you file an item, search that file for it and read the line of each rejected one it resembles: file it only if it is a different case, and do not file one that repeats a rejected case.
 {{/if}}
 
 {{include part-memory-rule}}

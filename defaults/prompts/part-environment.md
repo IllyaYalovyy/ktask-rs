@@ -32,5 +32,5 @@ If the owner rejected the same work before, do not report it again. The entries 
 ### Rejected by the owner before
 {{rejected}}
 {{#if rejected_all}}
-Only the newest are listed here. Everything rejected before is in {{rejected_all}}, one per line: search it before you report an item.
+Only the newest are listed here, each as its title and the owner's reason, which often says little. Everything rejected before, the ones above too, is in {{rejected_all}}, one per line with what it said about the case: why, who, what it costs and where in the code. Before you report an item, search that file for it and read the line of each rejected one it resembles: report it only if it is a different case.
 {{/if}}

@@ -339,20 +339,34 @@ impl Crew {
         Ok(or_none(lines.join("\n")))
     }
 
-    /// The suggestions the owner rejected before, newest first, and the file that holds all of
-    /// them when there are more than a prompt shows.
+    /// The suggestions the owner rejected before, newest first: the newest as title and reason,
+    /// and the file that holds every one of them with what it said about the case, so that the
+    /// Lead can tell whether a new item is the same case. The prompt stays short however much a
+    /// case said.
     fn rejected(&self) -> Result<(String, String)> {
-        let lines = self
+        let decided: Vec<Task> = self
             .db
             .history()?
-            .iter()
+            .into_iter()
             .filter(|t| {
                 t.state == "canceled"
                     && matches!(t.owner_decision.as_deref(), Some("new" | "learned"))
             })
-            .map(|t| format!("- {}: {}", t.title, t.sentence))
             .collect();
-        self.shortened(lines, "rejected.md")
+        if decided.is_empty() {
+            return Ok((or_none(String::new()), String::new()));
+        }
+        let shown: Vec<String> = decided
+            .iter()
+            .take(LISTED_SHOWN)
+            .map(|t| format!("- {}", reasoned(t)))
+            .collect();
+        let everything: Vec<String> = decided
+            .iter()
+            .map(|t| format!("- {}", described(t)))
+            .collect();
+        let file = self.write_list("rejected.md", &everything)?;
+        Ok((shown.join("\n"), file))
     }
 
     /// The known limits that delivered tasks left, newest first, and the file that holds all of
@@ -375,6 +389,12 @@ impl Crew {
         if lines.len() <= LISTED_SHOWN {
             return Ok((or_none(lines.join("\n")), String::new()));
         }
+        let file = self.write_list(name, &lines)?;
+        Ok((lines[..LISTED_SHOWN].join("\n"), file))
+    }
+
+    /// Writes the lines to a file in the project's state folder, and gives its path.
+    fn write_list(&self, name: &str, lines: &[String]) -> Result<String> {
         let file = self.project.dir.join(name);
         // Each writer its own draft: the runner and a Discussion reply can build prompts at once.
         static DRAFTS: AtomicUsize = AtomicUsize::new(0);
@@ -382,10 +402,7 @@ impl Crew {
         let temporary = file.with_extension(format!("{}-{draft}", std::process::id()));
         std::fs::write(&temporary, lines.join("\n") + "\n")?;
         std::fs::rename(&temporary, &file)?;
-        Ok((
-            lines[..LISTED_SHOWN].join("\n"),
-            file.to_string_lossy().into_owned(),
-        ))
+        Ok(file.to_string_lossy().into_owned())
     }
 
     /// Keeps the rare faults the Lead left in a delivered result with that task, one line each:
@@ -646,6 +663,39 @@ fn section(text: &str, name: &str) -> String {
 }
 
 /// The parts of the topics' summaries, oldest topic first.
+/// A text on one line: each line break inside it becomes a space, and the spacing in a line
+/// stays as the owner wrote it.
+fn one_line(text: &str) -> String {
+    text.lines().collect::<Vec<_>>().join(" ")
+}
+
+/// A rejected suggestion as its title and the reason the owner gave.
+fn reasoned(task: &Task) -> String {
+    format!("{}: {}", one_line(&task.title), one_line(&task.sentence))
+}
+
+/// A rejected suggestion with what it said about the case, on one line, so that a later item can
+/// be compared with the case and not only with its title.
+fn described(task: &Task) -> String {
+    let said = [
+        ("Goal", &task.goal),
+        ("Why", &task.why),
+        ("Who runs into it", &task.who),
+        ("If it was skipped", &task.if_skipped),
+        ("Details", &task.details),
+    ];
+    let mut line = reasoned(task);
+    if let Some(from) = task.source_task {
+        line.push_str(&format!(" | Found during #{from}."));
+    }
+    for (label, text) in said {
+        if !text.trim().is_empty() {
+            line.push_str(&format!(" | {label}: {}", one_line(text)));
+        }
+    }
+    line
+}
+
 fn joined(topics: &[Summary], part: fn(&Summary) -> &str) -> String {
     let parts: Vec<&str> = topics
         .iter()
