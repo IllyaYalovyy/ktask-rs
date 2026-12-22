@@ -216,8 +216,9 @@ pub struct App {
     pub notice: String,
     /// Why each project that is missing from the list cannot be opened.
     pub unusable: Vec<String>,
-    /// A task document that could not be read; the next edit continues with it.
-    draft: Option<(Option<i64>, String)>,
+    /// A task document that could not be read, with the end of its file's name; the next
+    /// edit continues with it.
+    draft: Option<(Option<i64>, String, String)>,
     /// Where the last frame put things that can be clicked or scrolled.
     pub hits: Vec<(Rect, Action)>,
     pub list_area: Rect,
@@ -372,7 +373,7 @@ impl App {
     fn keep_unsent(&mut self) {
         let dialog = self.dialog.take().filter(|d| d.purpose.is_writing());
         let dialog = dialog.map(|d| (d.title, d.text));
-        let draft = self.draft.take().map(|(id, text)| {
+        let draft = self.draft.take().map(|(id, _, text)| {
             let task = id.map_or("a new task".into(), |id| format!("#{id}"));
             (format!("Text of {task}"), text)
         });
@@ -1302,11 +1303,12 @@ impl App {
     ) -> Result<()> {
         let card = self.card().context("Open a project first.")?;
         let project = card.project.clone();
-        let before = match self.draft.take() {
-            Some((of, text)) if of == id => text,
-            _ => text::to_document(&task),
+        let (suffix, before) = match self.draft.take() {
+            Some((of, suffix, text)) if of == id => (suffix, text),
+            _ if id.is_none() => (files::fresh_suffix(), text::to_document(&task)),
+            _ => (".md".into(), text::to_document(&task)),
         };
-        let after = suspended(terminal, || files::edit_text(&before, ".md", &project))?;
+        let after = suspended(terminal, || files::edit_text(&before, &suffix, &project))?;
         if after == before {
             self.notice = "Nothing was changed.".into();
             return Ok(());
@@ -1322,7 +1324,7 @@ impl App {
         match saved {
             Ok(id) => self.notice = format!("#{id} is saved."),
             Err(error) => {
-                self.draft = Some((id, after));
+                self.draft = Some((id, suffix, after));
                 let key = if id.is_some() { 'e' } else { 'a' };
                 return Err(error.context(format!("Not saved. Press {key} to correct it")));
             }

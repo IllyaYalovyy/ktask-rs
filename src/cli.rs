@@ -311,7 +311,8 @@ pub fn main() -> Result<()> {
                 }
                 None if prepared.is_some() => {}
                 None => {
-                    let document = files::edit_text(&text::to_document(&task), ".md", &project)?;
+                    let form = text::to_document(&task);
+                    let document = files::edit_text(&form, &files::fresh_suffix(), &project)?;
                     text::from_document(&document, &mut task)?;
                 }
             }

@@ -606,6 +606,14 @@ pub fn add_project(home: &Home, name: &str, settings: &str) -> Result<Project> {
     home.project(name)
 }
 
+/// The `suffix` for a document the editor has never been opened on, such as a new task's
+/// form: a name of its own, so that the editor starts at the top instead of where it
+/// remembers leaving an earlier file of the same name, as Vim does.
+pub fn fresh_suffix() -> String {
+    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH);
+    format!("-{}.md", now.unwrap_or_default().as_nanos())
+}
+
 /// Opens the owner's editor on `text` and returns what they saved.
 pub fn edit_text(text: &str, suffix: &str, project: &Project) -> Result<String> {
     let name = format!(".edit-{}{suffix}", std::process::id());

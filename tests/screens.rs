@@ -18,7 +18,7 @@ fn add_run_watch_and_judge_a_task_by_keyboard() {
     let world = World::reviewed();
     editor(
         &world,
-        r#"printf '# Title\nGreet people\n# Goal\nMake them feel welcome\n# Complexity\nhuge\n' > "$1""#,
+        r#"echo "$1" >> "$FAKE/opened"; printf '# Title\nGreet people\n# Goal\nMake them feel welcome\n# Complexity\nhuge\n' > "$1""#,
     );
     world.fake("work.1.sh", "touch ok");
     world.fake(
@@ -30,9 +30,24 @@ fn add_run_watch_and_judge_a_task_by_keyboard() {
     screen.keys("a");
     screen.until("Press a to correct it");
     // The text that could not be saved is offered again.
-    editor(&world, r#"sed -i 's/^huge$/L/' "$1""#);
+    editor(
+        &world,
+        r#"echo "$1" >> "$FAKE/opened"; sed -i 's/^huge$/L/' "$1""#,
+    );
     screen.keys("a");
     screen.until("#1 is saved.");
+    // A correction reopens the same file, so the editor can return to where the owner
+    // was; a new task's form is a file of its own, so the editor starts at its top.
+    editor(&world, r#"echo "$1" >> "$FAKE/opened""#);
+    screen.keys("a");
+    screen.until("Nothing was changed.");
+    let opened = std::fs::read_to_string(world.path("fake/opened")).unwrap();
+    let opened: Vec<&str> = opened.lines().collect();
+    assert_eq!(opened.len(), 3, "{opened:?}");
+    assert!(
+        opened[0] == opened[1] && opened[2] != opened[0],
+        "{opened:?}"
+    );
     screen.keys("r");
     screen.until("The queue is empty.");
     screen.keys("4");
