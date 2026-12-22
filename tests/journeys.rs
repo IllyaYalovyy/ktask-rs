@@ -840,7 +840,8 @@ fn work_that_needs_a_special_environment_goes_to_incoming_once_and_the_task_goes
 
 #[test]
 fn a_suggestion_the_owner_rejected_long_ago_is_still_known_to_the_lead() {
-    let world = World::new();
+    // Also where the state folder is under /tmp, which every agent sees empty.
+    let world = World::with_state_under_tmp();
     world.fake("work.1.sh", "touch ok");
     let cases: Vec<String> = (1..=45)
         .map(|n| {
@@ -865,7 +866,7 @@ fn a_suggestion_the_owner_rejected_long_ago_is_still_known_to_the_lead() {
     world.fake("work.2.sh", "touch ok2");
     world.fake(
         "report.2.command.1",
-        r#"grep -h "Rare case 1:" $(find "$KTASK_MK4_HOME" -name rejected.md)"#,
+        r#"grep -h "Rare case 1:" "$(sed -n 's/.* is in \(.*rejected\.md\), one per line.*/\1/p' "$FAKE/report.2.prompt" | head -1)""#,
     );
     // The owner reconsiders the oldest one: the empty-queue review leaves that to the owner.
     world.ok(&["add", "Rare case 1", "--incoming"]);
@@ -921,7 +922,7 @@ fn an_old_rejection_without_a_reason_still_says_what_the_case_was() {
     world.fake("work.2.sh", "touch ok2");
     world.fake(
         "report.2.command.1",
-        r#"grep -h "Labels  wrap:" $(find "$KTASK_MK4_HOME" -name rejected.md)"#,
+        r#"grep -h "Labels  wrap:" "$(sed -n 's/.* is in \(.*rejected\.md\), one per line.*/\1/p' "$FAKE/report.2.prompt" | head -1)""#,
     );
     world.ok(&["add", "Second"]);
     world.ok(&["run"]);

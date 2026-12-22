@@ -117,6 +117,13 @@ pub fn start(project: &Project, config: &Config, spec: Spec, limit: Duration) ->
     command.args(["--unshare-pid", "--proc", "/proc", "--die-with-parent"]);
     // First, so that what is allowed below stays visible even if it lies under /tmp.
     command.arg("--bind").arg(&scratch).arg("/tmp");
+    // The folder with the program's own state is readable everywhere else; the private /tmp
+    // would hide it, with the schema, the lists and the notes that agents are told to open.
+    let state = &project.home.0;
+    // Not /tmp itself: that would put the host's /tmp over the private one.
+    if state.starts_with("/tmp") && state != Path::new("/tmp") {
+        command.arg("--ro-bind").arg(state).arg(state);
+    }
     let mut open = vec![PathBuf::from("/run/user")];
     open.extend(writable(config)?);
     open.extend(spec.extra);

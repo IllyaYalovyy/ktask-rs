@@ -17,8 +17,13 @@ pub const FILLS_THE_DISK: &str = "touch ok; head -c 90000000 /dev/zero > fill";
 
 pub struct World {
     pub dir: PathBuf,
+    /// Where ktask-mk4 keeps its state: `mk4` in the folder of the world, unless a test puts it
+    /// elsewhere.
+    state: PathBuf,
     /// Removes the folder, unless a test that runs beside its own disk left that to its caller.
     temp: Option<TempDir>,
+    /// Removes the state folder of a world that keeps it under /tmp.
+    _state: Option<TempDir>,
 }
 
 impl World {
@@ -39,12 +44,12 @@ impl World {
     pub fn setting(&self, from: &str, to: &str) {
         let config = self.ok(&["files", "show", "config.yaml"]);
         assert!(config.contains(from), "{config}");
-        fs::write(self.path("mk4/config.yaml"), config.replace(from, to)).unwrap();
+        fs::write(self.state.join("config.yaml"), config.replace(from, to)).unwrap();
     }
 
     /// Changes one line of the project's own settings.
     pub fn project_setting(&self, from: &str, to: &str) {
-        let file = self.path("mk4/projects/toy/project.yaml");
+        let file = self.state.join("projects/toy/project.yaml");
         let settings = fs::read_to_string(&file).unwrap();
         assert!(settings.contains(from), "{settings}");
         fs::write(file, settings.replace(from, to)).unwrap();
@@ -104,9 +109,25 @@ impl World {
     /// The same with `full` as the whole check, which the code as it is may fail.
     pub fn with_exact_checks(focused: &str, full: &str) -> Self {
         let temp = Self::temporary();
-        let mut world = Self::build(temp.path().into(), focused, full);
+        let mut world = Self::build(temp.path().into(), None, focused, full);
         world.temp = Some(temp);
         // How full the disk of the build folder is must not decide a test.
+        world.project_setting("disk_limit_percent: 75", "disk_limit_percent: 0");
+        world
+    }
+
+    /// The same, with the state folder of ktask-mk4 under /tmp, outside everything the agents may
+    /// write to, as an owner can set it up with KTASK_MK4_HOME.
+    pub fn with_state_under_tmp() -> Self {
+        let temp = Self::temporary();
+        let state = tempfile::tempdir().unwrap();
+        let mut world = Self::build(
+            temp.path().into(),
+            Some(state),
+            "test -f ok",
+            &Self::passing_at_the_start("test -f ok"),
+        );
+        world.temp = Some(temp);
         world.project_setting("disk_limit_percent: 75", "disk_limit_percent: 0");
         world
     }
@@ -122,7 +143,7 @@ impl World {
     pub fn on_own_disk(journey: fn(&World)) {
         if let Some(dir) = std::env::var_os(OWN_DISK) {
             let check = "test -f ok";
-            let world = Self::build(dir.into(), check, &Self::passing_at_the_start(check));
+            let world = Self::build(dir.into(), None, check, &Self::passing_at_the_start(check));
             // What fills the disk is no part of the project.
             fs::write(world.path("toy/.git/info/exclude"), "fill\n").unwrap();
             return journey(&world);
@@ -173,8 +194,15 @@ impl World {
         said.lines().last().unwrap().trim().to_owned()
     }
 
-    fn build(dir: PathBuf, focused: &str, full: &str) -> Self {
-        let world = Self { dir, temp: None };
+    fn build(dir: PathBuf, state: Option<TempDir>, focused: &str, full: &str) -> Self {
+        let world = Self {
+            state: state
+                .as_ref()
+                .map_or_else(|| dir.join("mk4"), |s| s.path().into()),
+            dir,
+            temp: None,
+            _state: state,
+        };
         for folder in ["bin", "fake", "home"] {
             fs::create_dir(world.path(folder)).unwrap();
         }
@@ -229,7 +257,7 @@ impl World {
         vec![
             ("PATH", format!("{}:{path}", text("bin"))),
             ("HOME", text("home")),
-            ("KTASK_MK4_HOME", text("mk4")),
+            ("KTASK_MK4_HOME", self.state.to_string_lossy().into_owned()),
             ("FAKE", text("fake")),
             ("EDITOR", text("bin/editor")),
             ("GIT_CONFIG_NOSYSTEM", "1".into()),
