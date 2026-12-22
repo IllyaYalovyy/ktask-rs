@@ -1472,11 +1472,12 @@ impl Crew {
         )?)
     }
 
-    fn git_step(&self, task: &Task, step: &Step, version: &str) -> Result<i64> {
+    fn git_step(&self, task: &Task, step: &Step, git: Git, version: &str) -> Result<i64> {
         self.db.start_step(&NewStep {
             task: Some(task),
             step: &step.id,
             kind: "git",
+            git: Some(git),
             workflow_hash: Some(version),
             ..NewStep::default()
         })
@@ -1489,7 +1490,7 @@ impl Crew {
         repo: &Repo,
         version: &str,
     ) -> Result<Outcome> {
-        let id = self.git_step(task, step, version)?;
+        let id = self.git_step(task, step, Git::Integrate, version)?;
         let markers = repo.markers()?;
         let (sentence, files) = if markers.is_empty() {
             repo.save(task.id)?;
@@ -1519,7 +1520,7 @@ impl Crew {
         repo: &Repo,
         version: &str,
     ) -> Result<Outcome> {
-        let id = self.git_step(task, step, version)?;
+        let id = self.git_step(task, step, Git::Deliver, version)?;
         let (message, said) = self.commit_message(task, "")?;
         // What a check or anything else left behind becomes part of the work here.
         let left = repo.changes()?;

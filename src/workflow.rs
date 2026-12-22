@@ -93,6 +93,16 @@ pub enum Git {
     Deliver,
 }
 
+impl Git {
+    /// How a step that did it is saved.
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Integrate => "integrate",
+            Self::Deliver => "deliver",
+        }
+    }
+}
+
 pub enum Action<'a> {
     Agent(Agent, &'a [String], Output),
     Check(Check),

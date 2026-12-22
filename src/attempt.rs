@@ -5,6 +5,7 @@
 use crate::{
     db::{Db, StepRow, Task},
     turn::Answer,
+    workflow::Git,
 };
 use anyhow::Result;
 use serde::Deserialize;
@@ -174,7 +175,7 @@ impl Attempt {
         let delivered = self
             .steps
             .iter()
-            .any(|s| s.kind == "git" && s.step == "deliver" && s.state == "passed");
+            .any(|s| s.git.as_deref() == Some(Git::Deliver.name()) && s.state == "passed");
         let said = |s: &StepRow| {
             !s.sentence.is_empty()
                 && (!delivered || s.kind == "developer" && Turn::of(s) == Turn::Work)

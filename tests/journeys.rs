@@ -2076,6 +2076,74 @@ fn agents_read_the_summary_of_a_discussion_and_the_messages_after_it() {
 }
 
 #[test]
+fn history_says_what_was_delivered_when_the_delivery_step_has_another_name() {
+    let world = World::new();
+    // The owner's workflow calls the delivery `publish`; the cleanup still follows it.
+    let workflow = world.ok(&["files", "show", "workflows/end-to-end.yaml"]);
+    std::fs::create_dir_all(world.path("mk4/workflows")).unwrap();
+    std::fs::write(
+        world.path("mk4/workflows/end-to-end.yaml"),
+        workflow.replace("- id: deliver", "- id: publish"),
+    )
+    .unwrap();
+    world.fake("work.1.sh", "touch ok");
+    world.ok(&["add", "One"]);
+    world.ok(&["run"]);
+    let shown = world.ok(&["show", "1"]);
+    assert_eq!(shown.lines().nth(1), Some("Work 1 is done."), "{shown}");
+}
+
+#[test]
+fn history_says_what_was_delivered_when_the_delivery_step_is_renamed_after_it_ran() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    world.fake("report.1.sh", "touch \"$FAKE/reporting\"; sleep 600");
+    world.ok(&["add", "One"]);
+    world.ok(&["run", "--detach"]);
+    world.until_exists("reporting");
+    world.ok(&["stop"]);
+    finish(&world);
+    // The owner renames the step that already delivered, while the report waits.
+    let workflow = world.ok(&["files", "show", "workflows/end-to-end.yaml"]);
+    std::fs::create_dir_all(world.path("mk4/workflows")).unwrap();
+    std::fs::write(
+        world.path("mk4/workflows/end-to-end.yaml"),
+        workflow.replace("- id: deliver", "- id: publish"),
+    )
+    .unwrap();
+    world.ok(&["run"]);
+    let shown = world.ok(&["show", "1"]);
+    assert!(shown.contains("done"), "{shown}");
+    assert_eq!(shown.lines().nth(1), Some("Work 1 is done."), "{shown}");
+}
+
+#[test]
+fn a_delivery_recorded_before_the_upgrade_still_gives_history_its_sentence() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    world.fake("report.1.sh", "touch \"$FAKE/reporting\"; sleep 600");
+    world.ok(&["add", "One"]);
+    world.ok(&["run", "--detach"]);
+    world.until_exists("reporting");
+    world.ok(&["stop"]);
+    finish(&world);
+    // The database as the released version left it: no record of what a git step did, and a
+    // saved workflow that this version's reader refuses.
+    let db = rusqlite::Connection::open(world.path("mk4/projects/toy/project.db")).unwrap();
+    db.execute("ALTER TABLE steps DROP COLUMN git", []).unwrap();
+    db.execute(
+        "UPDATE versions SET content = content || 'repair_limit: 3\n'",
+        [],
+    )
+    .unwrap();
+    drop(db);
+    world.ok(&["run"]);
+    let shown = world.ok(&["show", "1"]);
+    assert!(shown.contains("done"), "{shown}");
+    assert_eq!(shown.lines().nth(1), Some("Work 1 is done."), "{shown}");
+}
+
+#[test]
 fn a_discussion_summary_uses_no_try_of_a_workflow_step_with_the_same_name() {
     let world = World::with_checks("test -f ok", "test ! -f bad");
     world.setting("summarize_after_words: 1500", "summarize_after_words: 3");

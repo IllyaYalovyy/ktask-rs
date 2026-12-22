@@ -1,5 +1,5 @@
 //! One project's database. Every statement is short, so a writer never holds the others up.
-use crate::{agent::Usage, files::Project};
+use crate::{agent::Usage, files::Project, workflow::Git};
 use anyhow::{Context, Result, bail};
 use rusqlite::{
     Connection, OptionalExtension, Row, Transaction, TransactionBehavior, params, params_from_iter,
@@ -123,6 +123,8 @@ pub struct StepRow {
     pub step: String,
     pub by_reply: bool,
     pub kind: String,
+    /// For a git step: what it did, as `Git::name` says.
+    pub git: Option<String>,
     pub model: String,
     pub session: Option<String>,
     pub prompt: Option<String>,
@@ -215,6 +217,7 @@ pub struct NewStep<'a> {
     pub task: Option<&'a Task>,
     pub step: &'a str,
     pub kind: &'a str,
+    pub git: Option<Git>,
     pub model: Option<&'a crate::files::Model>,
     pub workflow_hash: Option<&'a str>,
     pub prompt: Option<(&'a str, &'a str)>,
@@ -311,10 +314,16 @@ const OWNER_DECIDED: &str = "
     WHERE source = 'lead' AND EXISTS (SELECT 1 FROM events e WHERE e.task = tasks.id
         AND e.text LIKE '#' || tasks.id || ' is in Incoming%');";
 
+/// Earlier versions did not record what a git step did: they took the one named `deliver` for the
+/// delivery and every other for a merge, and so do these rows.
+const WHAT_GIT_DID: &str = "
+    UPDATE steps SET git = CASE WHEN step = 'deliver' THEN 'deliver' ELSE 'integrate' END
+     WHERE kind = 'git';";
+
 /// Databases made before a column existed get it here. A new database gets it from the schema.
 fn add_new_columns(conn: &Connection) -> Result<()> {
     // With what fills the column for the rows that are there.
-    const COLUMNS: [(&str, &str, &str, &str); 13] = [
+    const COLUMNS: [(&str, &str, &str, &str); 14] = [
         ("tasks", "fault", "INTEGER NOT NULL DEFAULT 0", ""),
         ("tasks", "edge_case", "INTEGER NOT NULL DEFAULT 0", ""),
         // Older tasks filed every rare case in Incoming instead.
@@ -338,6 +347,8 @@ fn add_new_columns(conn: &Connection) -> Result<()> {
             "INTEGER NOT NULL DEFAULT 0",
             WHO_OPENED,
         ),
+        // Every earlier version took a git step named `deliver` for the delivery.
+        ("steps", "git", "TEXT", WHAT_GIT_DID),
         (
             "steps",
             "waits_unrecorded",
@@ -779,8 +790,8 @@ impl Db {
         let task = new.task;
         self.conn.execute(
             "INSERT INTO steps (task, run, round, step, kind, provider, model, effort, workflow,
-               workflow_hash, prompt, prompt_hash, command, tree, state, started, by_reply)
-             VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,'running',?15,?16)",
+               workflow_hash, prompt, prompt_hash, command, tree, state, started, by_reply, git)
+             VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12,?13,?14,'running',?15,?16,?17)",
             params![
                 task.map(|t| t.id),
                 task.map_or(0, |t| t.run),
@@ -797,7 +808,8 @@ impl Db {
                 new.command,
                 new.tree,
                 now(),
-                new.by_reply
+                new.by_reply,
+                new.git.map(Git::name)
             ],
         )?;
         Ok(self.conn.last_insert_rowid())
@@ -1015,6 +1027,7 @@ impl Db {
                 step: row.get("step")?,
                 by_reply: row.get("by_reply")?,
                 kind: row.get("kind")?,
+                git: row.get("git")?,
                 model: [model, effort]
                     .into_iter()
                     .flatten()

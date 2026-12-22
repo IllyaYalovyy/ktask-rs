@@ -65,6 +65,8 @@ CREATE TABLE IF NOT EXISTS steps (
   step TEXT NOT NULL,
   -- lead, developer, reviewer, operator, check or git.
   kind TEXT NOT NULL,
+  -- For a git step: what it did, integrate or deliver, whatever the workflow's step is named.
+  git TEXT,
   -- A reply of the Lead in the discussion opened it, not the runner.
   by_reply INTEGER NOT NULL DEFAULT 0,
   provider TEXT, model TEXT, effort TEXT, session TEXT,
