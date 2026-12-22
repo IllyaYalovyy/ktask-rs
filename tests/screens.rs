@@ -104,6 +104,81 @@ fn lists_show_their_size_in_brackets_and_no_tab_is_lost_in_a_narrow_terminal() {
 }
 
 #[test]
+fn all_help_fits_in_a_twenty_row_terminal() {
+    let world = World::new();
+    let mut screen = Terminal::open(&world, 80, 20);
+    screen.until("? help");
+    screen.keys("?");
+    let help = screen.until("change the screen");
+    assert!(help.contains("select a row"), "{help}");
+    assert!(help.contains("memory. All of it can be changed."), "{help}");
+    screen.keys("\x1b");
+    screen.without("change the screen");
+    screen.quit();
+}
+
+#[test]
+fn clicking_the_first_row_keeps_each_screen_open() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    world.fake("report.1.json", FOLLOW_UP);
+    world.ok(&["add", "Finished task"]);
+    world.ok(&["run"]);
+    world.ok(&["add", "Queued task", "--goal", "First queued goal."]);
+    world.ok(&["add", "Next task", "--goal", "Second queued goal."]);
+    world.ok(&["say", "How is the project doing?"]);
+    world.ok(&["__reply"]);
+    let mut screen = Terminal::open(&world, 150, 60);
+
+    // Help provides a visible response to an event after the row click, even when
+    // the selected row was already highlighted and the click changes no text.
+    let stays = |screen: &mut Terminal, row: &str, title: &str| {
+        screen.click(row);
+        screen.keys("?");
+        let shown = screen.until("change the screen");
+        assert!(shown.contains(title), "{title} disappeared:\n{shown}");
+        screen.keys("\x1b");
+        screen.without("change the screen");
+    };
+
+    screen.click("1 Current");
+    screen.until("Activity, newest first");
+    screen.click("2 Queue");
+    screen.until("Queue, in order");
+    stays(&mut screen, "○ #3    M", "Queue, in order");
+    screen.click("○ #4    M");
+    screen.until("Second queued goal.");
+    screen.click("○ #3    M");
+    screen.until("First queued goal.");
+    stays(&mut screen, "○ #3    M", "Queue, in order");
+    screen.click("3 Incoming");
+    stays(&mut screen, "+ #2    S", "Incoming: nothing here runs");
+    screen.click("4 History");
+    stays(&mut screen, "✓ #1", "History, newest first");
+    screen.click("[↵ Open]");
+    let activity = screen.until("Activity, newest first");
+    let first_step: String = activity
+        .lines()
+        .skip_while(|line| !line.contains("Activity, newest first"))
+        .nth(2)
+        .unwrap()
+        .chars()
+        .take(40)
+        .collect();
+    stays(&mut screen, &first_step, "Activity, newest first");
+    screen.click("5 Discussion");
+    stays(&mut screen, "  project ", "All topics, newest first");
+    screen.until("[↹ To topics]");
+    screen.click("9 Settings");
+    stays(&mut screen, "│memory.md", "Every text that steers the work");
+    screen.click("0 Projects");
+    stays(&mut screen, "toy                  ", "Selected project");
+    screen.click("[↵ Open]");
+    screen.until("Activity, newest first");
+    screen.quit();
+}
+
+#[test]
 fn choose_from_incoming_and_write_to_the_lead_by_mouse() {
     let world = World::new();
     world.fake("work.1.sh", "touch ok");

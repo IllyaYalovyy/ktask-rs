@@ -700,6 +700,14 @@ impl App {
             _ => {}
         }
         let task = self.task();
+        if task.is_some()
+            && matches!(
+                self.screen,
+                Screen::Queue | Screen::Incoming | Screen::History
+            )
+        {
+            list.insert(0, ('↵', "Open", Action::Open));
+        }
         if self.screen == Screen::Current {
             if !self.data.steps.is_empty() {
                 list.push(('o', "Log", Action::Log));
@@ -816,7 +824,7 @@ impl App {
                 // The work is done in the messages: a click on a topic puts the focus there.
                 self.on_messages = self.screen == Screen::Discussion;
                 if !self.on_messages && self.list().selected == index {
-                    return self.act(Action::Open, terminal);
+                    return Ok(());
                 }
                 let list = self.list_mut();
                 list.selected = index;

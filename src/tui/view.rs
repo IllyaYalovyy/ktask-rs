@@ -869,7 +869,7 @@ fn draw_tasks(app: &mut App, frame: &mut Frame, area: Rect) {
             if let Some(commit) = &task.delivered_commit {
                 text.push_str(&format!("\nCommit {}", &commit[..10.min(commit.len())]));
             }
-            text.push_str("\n\nEnter shows every step.");
+            text.push_str("\n\nEnter or Open shows every step.");
             text
         });
     app.data.tasks = tasks;
@@ -1263,9 +1263,9 @@ fn draw_dialog(app: &mut App, frame: &mut Frame) {
 fn draw_help(frame: &mut Frame) {
     let text = "\
 1–5, 9, 0     change the screen
-↑ ↓ or wheel  move in a list
+↑ ↓ or wheel  move in a list · click to select a row
 PgUp PgDn     scroll the details
-Enter, click  open what is selected
+Enter         open what is selected
 Esc           go back, clear a search
 Tab           topics or messages
 q             close, quit
