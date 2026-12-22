@@ -131,8 +131,10 @@ pub struct StepRow {
     pub state: String,
     pub sentence: String,
     pub result: Option<String>,
-    /// The files it was given, for a check or a review.
+    /// The files it was given, for a check, a review or the Lead's decision.
     pub tree: Option<String>,
+    /// For the Lead's decision: the numbers of the review steps it was shown, as a list.
+    pub shown: Option<String>,
     pub dir: String,
     pub started: i64,
     pub finished: Option<i64>,
@@ -323,9 +325,12 @@ const WHAT_GIT_DID: &str = "
 /// Databases made before a column existed get it here. A new database gets it from the schema.
 fn add_new_columns(conn: &Connection) -> Result<()> {
     // With what fills the column for the rows that are there.
-    const COLUMNS: [(&str, &str, &str, &str); 14] = [
+    const COLUMNS: [(&str, &str, &str, &str); 16] = [
         ("tasks", "fault", "INTEGER NOT NULL DEFAULT 0", ""),
         ("tasks", "edge_case", "INTEGER NOT NULL DEFAULT 0", ""),
+        // The newest step there was when the owner last changed the files while a review was
+        // paused; zero if never.
+        ("tasks", "files_changed", "INTEGER NOT NULL DEFAULT 0", ""),
         // Older tasks filed every rare case in Incoming instead.
         ("tasks", "limits", "TEXT NOT NULL DEFAULT ''", ""),
         // What the owner decided before is new to the Lead.
@@ -339,6 +344,9 @@ fn add_new_columns(conn: &Connection) -> Result<()> {
         ("steps", "until", "INTEGER", ""),
         // Stays empty for older checks: whether they changed files was not recorded.
         ("steps", "verified_tree", "TEXT", ""),
+        // Which reviews the Lead was shown, as step numbers. Empty for older decisions: all of
+        // the round.
+        ("steps", "shown", "TEXT", ""),
         // Older steps that a process left open lost what they had worked.
         ("steps", "alive", "INTEGER", ""),
         (
@@ -1039,6 +1047,7 @@ impl Db {
                 sentence: row.get("sentence")?,
                 result: row.get("result")?,
                 tree: row.get("tree")?,
+                shown: row.get("shown")?,
                 dir: row.get("dir")?,
                 started: row.get("started")?,
                 finished: row.get("finished")?,

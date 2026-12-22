@@ -245,13 +245,23 @@ impl Decision {
 
 impl Crew {
     /// What the reviewers reported in one round of a task, problems first, and apart from them
-    /// those that do not explain how they affect anyone.
-    pub fn findings(&self, task: &Task, round: i64) -> Result<(Vec<Finding>, Vec<Finding>)> {
-        let steps = self.db.query_steps(
+    /// those that do not explain how they affect anyone. With `shown`, only those reviews, as the
+    /// Lead was shown them; without, every review of the round, as decisions of version 0.21.1
+    /// were.
+    pub fn findings(
+        &self,
+        task: &Task,
+        round: i64,
+        shown: Option<&[i64]>,
+    ) -> Result<(Vec<Finding>, Vec<Finding>)> {
+        let mut steps = self.db.query_steps(
             "WHERE task=?1 AND run=?2 AND round=?3 AND kind='reviewer' AND state='passed'
              ORDER BY prompt, id",
             [task.id, task.run, round],
         )?;
+        if let Some(shown) = shown {
+            steps.retain(|step| shown.contains(&step.id));
+        }
         let (mut problems, mut suggestions) = (Vec::new(), Vec::new());
         for step in steps {
             let review: Review = serde_json::from_str(&step.result.unwrap_or_default())?;
@@ -269,7 +279,8 @@ impl Crew {
         Ok(problems.into_iter().partition(Finding::explained))
     }
 
-    /// The problems the developer was last sent back with, unless they are settled.
+    /// The problems the developer was last sent back with, unless they are settled. Numbers
+    /// mean what the Lead was shown.
     pub fn open_problems(&self, task: &Task) -> Result<String> {
         let decision = self
             .db
@@ -278,7 +289,8 @@ impl Crew {
             return Ok(String::new());
         };
         let decision: Decision = serde_json::from_str(&step.result.unwrap_or_default())?;
-        Ok(decision.blocking(&self.findings(task, step.round)?.0))
+        let shown: Option<Vec<i64>> = step.shown.and_then(|list| serde_json::from_str(&list).ok());
+        Ok(decision.blocking(&self.findings(task, step.round, shown.as_deref())?.0))
     }
 
     /// Keeps the Lead's word on every finding of this round, also when it decides once more.

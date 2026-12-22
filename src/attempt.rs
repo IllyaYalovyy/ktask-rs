@@ -53,6 +53,9 @@ pub struct Item {
 /// The steps of one attempt, oldest first, as they were when it was read.
 pub struct Attempt {
     steps: Vec<StepRow>,
+    /// The newest step there was when the owner last changed the files during a pause of a
+    /// review: what was made up to then does not count. Zero if never.
+    changed: i64,
 }
 
 /// How a developer's turn ended.
@@ -105,7 +108,12 @@ impl Turn {
 impl Attempt {
     pub fn of(db: &Db, task: &Task) -> Result<Self> {
         let steps = db.query_steps("WHERE task=?1 AND run=?2 ORDER BY id", [task.id, task.run])?;
-        Ok(Self { steps })
+        let changed = db.conn.query_row(
+            "SELECT files_changed FROM tasks WHERE id=?1",
+            [task.id],
+            |row| row.get(0),
+        )?;
+        Ok(Self { steps, changed })
     }
 
     fn latest(&self, what: impl Fn(&StepRow) -> bool) -> Option<&StepRow> {
@@ -152,7 +160,8 @@ impl Attempt {
         self.latest(|s| s.step == step && s.state == "passed" && s.round < round)
     }
 
-    /// Whether this review passed in this round on exactly these files.
+    /// Whether this review passed in this round on exactly these files, after the owner last
+    /// changed them.
     pub fn reviewed_in(&self, step: &str, round: i64, prompt: &str, tree: &str) -> bool {
         self.steps.iter().any(|s| {
             s.round == round
@@ -160,7 +169,57 @@ impl Attempt {
                 && s.prompt.as_deref() == Some(prompt)
                 && s.tree.as_deref() == Some(tree)
                 && s.state == "passed"
+                && s.id > self.changed
         })
+    }
+
+    /// Whether the owner changed the files while a turn of this step in this round was paused:
+    /// the latest turn of some prompt of it ended without an answer, came after the last change
+    /// that was noted, and was given other files than `tree`. A reviewer's turn and the Lead's
+    /// decision cannot write, so nothing else could have changed them. A turn of an older
+    /// version saved no files and shows nothing.
+    pub fn changed_during_pause(&self, step: &str, round: i64, tree: &str) -> bool {
+        let turns = || {
+            self.steps.iter().filter(|s| {
+                s.step == step && s.round == round && matches!(s.kind.as_str(), "reviewer" | "lead")
+            })
+        };
+        turns().any(|cut| {
+            cut.state == "interrupted"
+                && cut.id > self.changed
+                && cut.tree.as_deref().is_some_and(|files| files != tree)
+                && !turns().any(|later| later.id > cut.id && later.prompt == cut.prompt)
+        })
+    }
+
+    /// The steps with a passed review in this round, in the order they first passed.
+    pub fn review_order(&self, round: i64) -> Vec<&str> {
+        let mut order: Vec<&str> = Vec::new();
+        for s in &self.steps {
+            let passed = s.round == round && s.kind == "reviewer" && s.state == "passed";
+            if passed && !order.contains(&s.step.as_str()) {
+                order.push(&s.step);
+            }
+        }
+        order
+    }
+
+    /// The newest passed review of each reviewer in a round that was made after the owner last
+    /// changed the files. What the workflow's own steps change after a review does not make it
+    /// outdated.
+    pub fn reviews(&self, round: i64) -> Vec<&StepRow> {
+        let mut newest: Vec<&StepRow> = Vec::new();
+        for s in &self.steps {
+            if s.round == round
+                && s.kind == "reviewer"
+                && s.state == "passed"
+                && s.id > self.changed
+            {
+                newest.retain(|n| (&n.step, &n.prompt) != (&s.step, &s.prompt));
+                newest.push(s);
+            }
+        }
+        newest
     }
 
     /// Whether a reviewer has seen the work.

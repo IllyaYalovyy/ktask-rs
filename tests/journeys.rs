@@ -359,6 +359,23 @@ fn the_lead_judges_again_when_the_owner_writes_meanwhile() {
 }
 
 #[test]
+fn the_lead_judges_again_without_new_reviews_when_the_workflow_changed_the_files_meanwhile() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    // The version step changes a file after the review.
+    world.fake("work.2.sh", "echo 2 > version");
+    let say = |text: &str| format!("{} say --task 1 '{text}'", env!("CARGO_BIN_EXE_ktask-mk4"));
+    world.fake("review.1.sh", &say("Make it blue."));
+    world.fake("decision.1.sh", &say("No, green."));
+    world.ok(&["add", "Paint"]);
+    world.ok(&["run"]);
+    assert!(world.prompt("decision.2").contains("No, green."));
+    let shown = world.ok(&["show", "1"]);
+    assert_eq!(world.prompt("review.2"), "", "{shown}");
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
 fn the_lead_designs_a_big_task_first_and_the_result_is_published() {
     let world = World::reviewed();
     world.fake("work.1.sh", "touch ok; echo hello > hello.txt");
@@ -2414,6 +2431,252 @@ fn pause_and_stop_keep_the_work_and_run_goes_on() {
         "finished steps are not repeated"
     );
     assert!(world.published("half").is_some() && world.published("ok").is_some());
+}
+
+#[test]
+fn a_resumed_review_is_judged_on_the_files_as_they_are_now() {
+    let world = World::new();
+    world.fake("work.1.sh", "echo broken > file; touch ok");
+    // The task reviewer finds a problem at once; the code reviewer is still reading when the
+    // owner pauses.
+    world.fake(
+        "review.1.json",
+        &format!(r#"{{"blockers":[{}]}}"#, problem("File is broken")),
+    );
+    world.fake("code-review.1.sh", "touch \"$FAKE/reading\"; sleep 600");
+    world.ok(&["add", "Make a file"]);
+    world.ok(&["run", "--detach"]);
+    world.until_exists("reading");
+    let db = world.db();
+    let reviewed = || -> i64 {
+        db.query_row(
+            "SELECT COUNT(*) FROM steps WHERE kind='reviewer' AND state='passed'",
+            [],
+            |row| row.get(0),
+        )
+        .unwrap()
+    };
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
+    while reviewed() < 3 {
+        assert!(
+            std::time::Instant::now() < deadline,
+            "{}",
+            world.ok(&["status"])
+        );
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+    world.ok(&["stop"]);
+    finish(&world);
+    // The owner mends what the first review found and resumes.
+    std::fs::write(world.path("toy/file"), "mended\n").unwrap();
+    world.ok(&["run"]);
+    assert_eq!(
+        world.prompt("decision.1"),
+        "",
+        "a finding about files that no longer exist is not judged"
+    );
+    assert_eq!(world.published("file").as_deref(), Some("mended\n"));
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+/// The bundled workflow, with the task review and the code review as steps of their own.
+fn two_review_steps(world: &World) {
+    let workflow = world.ok(&["files", "show", "workflows/end-to-end.yaml"]);
+    let both = "    prompt: [review-task, review-code, review-architecture, review-tests]\n";
+    assert!(workflow.contains(both), "{workflow}");
+    let split = workflow.replace(
+        &format!("{both}    again: review-repair\n    output: review\n"),
+        "    prompt: [review-task]\n    again: review-repair\n    output: review\n  \
+         - id: review-code\n    agent: reviewer\n    prompt: [review-code]\n    output: review\n",
+    );
+    assert_ne!(split, workflow);
+    std::fs::create_dir_all(world.path("mk4/workflows")).unwrap();
+    std::fs::write(world.path("mk4/workflows/end-to-end.yaml"), split).unwrap();
+}
+
+const DISMISS: &str =
+    r#"{"sentence":"Fine.","findings":[{"number":1,"label":"dismissed","reason":"Not true."}]}"#;
+
+#[test]
+fn every_review_is_made_again_when_the_files_change_during_a_pause_in_the_second_one() {
+    let world = World::new();
+    two_review_steps(&world);
+    world.fake("work.1.sh", "echo broken > file; touch ok");
+    // The first reviewer finds a problem that the owner leaves alone; the second is still
+    // reading when the owner pauses.
+    world.fake(
+        "review.1.json",
+        &format!(r#"{{"blockers":[{}]}}"#, problem("Task problem")),
+    );
+    world.fake(
+        "review.2.json",
+        &format!(r#"{{"blockers":[{}]}}"#, problem("Same task problem")),
+    );
+    world.fake("code-review.1.sh", "touch \"$FAKE/reading\"; sleep 600");
+    world.fake("decision.1.json", DISMISS);
+    world.ok(&["add", "Make a file"]);
+    world.ok(&["run", "--detach"]);
+    world.until_exists("reading");
+    world.ok(&["stop"]);
+    finish(&world);
+    std::fs::write(world.path("toy/file"), "mended\n").unwrap();
+    world.ok(&["run"]);
+    assert_ne!(
+        world.prompt("review.2"),
+        "",
+        "the first review is made again"
+    );
+    assert_ne!(
+        world.prompt("code-review.2"),
+        "",
+        "the second review is made again"
+    );
+    let asked = world.prompt("decision.1");
+    assert!(asked.contains("#### 1. Same task problem"), "{asked}");
+    assert!(
+        !asked.contains("Task problem (") && !asked.contains("1. Task problem"),
+        "{asked}"
+    );
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
+fn every_review_is_made_again_when_the_files_change_during_a_pause_in_the_decision() {
+    let world = World::new();
+    two_review_steps(&world);
+    world.fake("work.1.sh", "echo broken > file; touch ok");
+    world.fake(
+        "review.1.json",
+        &format!(r#"{{"blockers":[{}]}}"#, problem("Task problem")),
+    );
+    world.fake(
+        "review.2.json",
+        &format!(r#"{{"blockers":[{}]}}"#, problem("Same task problem")),
+    );
+    world.fake("decision.1.sh", "touch \"$FAKE/deciding\"; sleep 600");
+    world.fake("decision.2.json", DISMISS);
+    world.ok(&["add", "Make a file"]);
+    world.ok(&["run", "--detach"]);
+    world.until_exists("deciding");
+    world.ok(&["stop"]);
+    finish(&world);
+    std::fs::write(world.path("toy/file"), "mended\n").unwrap();
+    world.ok(&["run"]);
+    assert_ne!(
+        world.prompt("review.2"),
+        "",
+        "the first review is made again"
+    );
+    assert_ne!(
+        world.prompt("code-review.2"),
+        "",
+        "the second review is made again"
+    );
+    let asked = world.prompt("decision.2");
+    assert!(asked.contains("#### 1. Same task problem"), "{asked}");
+    assert!(!asked.contains("1. Task problem"), "{asked}");
+    assert_eq!(world.prompt("decision.3"), "");
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
+fn files_restored_in_a_second_pause_are_reviewed_once_more_and_then_judged() {
+    let world = World::new();
+    world.fake("work.1.sh", "echo broken > file; touch ok");
+    for n in 1..=3 {
+        world.fake(
+            &format!("review.{n}.json"),
+            &format!(r#"{{"blockers":[{}]}}"#, problem("Task problem")),
+        );
+    }
+    world.fake("decision.1.sh", "touch \"$FAKE/deciding.1\"; sleep 600");
+    world.fake("decision.2.sh", "touch \"$FAKE/deciding.2\"; sleep 600");
+    world.fake("decision.3.json", DISMISS);
+    world.ok(&["add", "Make a file"]);
+    world.ok(&["run", "--detach"]);
+    world.until_exists("deciding.1");
+    world.ok(&["stop"]);
+    finish(&world);
+    std::fs::write(world.path("toy/file"), "mended\n").unwrap();
+    world.ok(&["run", "--detach"]);
+    world.until_exists("deciding.2");
+    world.ok(&["stop"]);
+    finish(&world);
+    std::fs::write(world.path("toy/file"), "broken\n").unwrap();
+    world.ok(&["run"]);
+    for reviewer in [
+        "review",
+        "code-review",
+        "architecture-review",
+        "tests-review",
+    ] {
+        assert_ne!(world.prompt(&format!("{reviewer}.3")), "", "{reviewer}");
+        assert_eq!(world.prompt(&format!("{reviewer}.4")), "", "{reviewer}");
+    }
+    assert!(world.prompt("decision.3").contains("1. Task problem"));
+    assert_eq!(world.prompt("decision.4"), "");
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
+fn a_stopped_check_that_restores_a_file_is_no_change_by_hand() {
+    // The second run of the check, after the review, holds a temporary value until it is
+    // stopped; the third puts the original back. Its count is kept inside .git.
+    let check = "n=$(cat .git/runs 2>/dev/null || echo 0); n=$((n+1)); echo $n > .git/runs; \
+                 if [ $n = 2 ]; then echo temporary > setting; touch ../fake/checking; sleep 600; fi; \
+                 echo original > setting; test -f ok";
+    let world = World::with_exact_checks(check, "test -f ok");
+    let workflow = world.ok(&["files", "show", "workflows/end-to-end.yaml"]);
+    let stamped = workflow.replace(
+        "  - id: decide\n",
+        "  - id: stamp\n    check: focused\n    fail: fix\n  - id: decide\n",
+    );
+    assert_ne!(stamped, workflow);
+    std::fs::create_dir_all(world.path("mk4/workflows")).unwrap();
+    std::fs::write(world.path("mk4/workflows/end-to-end.yaml"), stamped).unwrap();
+    world.fake("work.1.sh", "touch ok");
+    world.fake(
+        "review.1.json",
+        &format!(r#"{{"blockers":[{}]}}"#, problem("Task problem")),
+    );
+    world.fake("decision.1.json", DISMISS);
+    world.ok(&["add", "Make a file"]);
+    world.ok(&["run", "--detach"]);
+    world.until_exists("checking");
+    world.ok(&["stop"]);
+    finish(&world);
+    world.ok(&["run"]);
+    assert!(world.prompt("decision.1").contains("1. Task problem"));
+    assert_eq!(
+        world.prompt("review.2"),
+        "",
+        "nobody changed anything by hand"
+    );
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
+fn a_check_that_changes_files_after_the_review_does_not_send_it_round_again() {
+    let world = World::with_exact_checks("echo run >> build.log; test -f ok", "test -f ok");
+    let workflow = world.ok(&["files", "show", "workflows/end-to-end.yaml"]);
+    let stamped = workflow.replace(
+        "  - id: decide\n",
+        "  - id: stamp\n    check: focused\n    fail: fix\n  - id: decide\n",
+    );
+    assert_ne!(stamped, workflow);
+    std::fs::create_dir_all(world.path("mk4/workflows")).unwrap();
+    std::fs::write(world.path("mk4/workflows/end-to-end.yaml"), stamped).unwrap();
+    world.fake("work.1.sh", "touch ok");
+    world.fake(
+        "review.1.json",
+        &format!(r#"{{"blockers":[{}]}}"#, problem("Task problem")),
+    );
+    world.fake("decision.1.json", DISMISS);
+    world.ok(&["add", "Make a file"]);
+    world.ok(&["run"]);
+    assert!(world.prompt("decision.1").contains("1. Task problem"));
+    assert_eq!(world.prompt("review.2"), "", "one review is enough");
+    assert!(world.ok(&["show", "1"]).contains("done"));
 }
 
 #[test]

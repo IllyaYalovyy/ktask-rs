@@ -58,6 +58,8 @@ enum Outcome {
     /// With what has to be fixed.
     Fail(String),
     Moved,
+    /// To a step that has to be done again, because the files changed since it passed.
+    Back(String),
     Blocked(String),
     /// The failure lies outside the project, as the developer found in that step; the task
     /// waits, with what the owner reads.
@@ -654,6 +656,7 @@ impl Crew {
                     }
                     step.moved.clone().unwrap_or_else(|| step.id.clone())
                 }
+                Outcome::Back(step) => step,
                 Outcome::Fail(guidance) => {
                     self.db.set(id, "guidance", &guidance)?;
                     step.fail.clone().unwrap_or(STOP.into())
@@ -734,6 +737,34 @@ impl Crew {
         }
     }
 
+    /// Notes that the owner changed the files while this review step or the Lead's decision was
+    /// paused, once: what was made until now no longer counts. Returns the earliest review step
+    /// of this round to make again, when it is not this one, and goes there in the same write.
+    fn note_change(
+        &self,
+        task: &Task,
+        step: &Step,
+        workflow: &Workflow,
+        repo: &Repo,
+    ) -> Result<Option<String>> {
+        let attempt = Attempt::of(&self.db, task)?;
+        if !attempt.changed_during_pause(&step.id, task.round, &repo.tree()?) {
+            return Ok(None);
+        }
+        let earliest = attempt
+            .review_order(task.round)
+            .into_iter()
+            .find(|earlier| workflow.step(earlier).is_ok())
+            .filter(|earlier| *earlier != step.id);
+        self.db.conn.execute(
+            "UPDATE tasks SET files_changed=(SELECT COALESCE(MAX(id), 0) FROM steps),
+                              cursor=COALESCE(?2, cursor)
+             WHERE id=?1",
+            (task.id, earliest),
+        )?;
+        Ok(earliest.map(str::to_owned))
+    }
+
     #[allow(clippy::too_many_arguments)]
     fn agent_step(
         &self,
@@ -749,6 +780,14 @@ impl Crew {
         // What the owner decided about suggestions is in the memory before anyone files more.
         if !self.learn()? {
             return Ok(Outcome::Interrupted);
+        }
+        if matches!(output, Output::Review | Output::Decision) {
+            // Files the owner mended by hand while the task was paused are its work now, the
+            // ones the reviewers read and the Lead is told about.
+            repo.save(task.id)?;
+            if let Some(back) = self.note_change(task, step, workflow, repo)? {
+                return Ok(Outcome::Back(back));
+            }
         }
         let heard = self.last_word(task.id)?;
         let mut vars = self.vars(Some(task))?;
@@ -864,17 +903,24 @@ impl Crew {
                 )
             }
             Output::Decision => {
-                let (findings, vague) = self.findings(task, task.round)?;
+                let tree = repo.tree()?;
+                let shown: Vec<i64> = attempt
+                    .reviews(task.round)
+                    .into_iter()
+                    .map(|review| review.id)
+                    .collect();
+                let (findings, vague) = self.findings(task, task.round, Some(&shown))?;
                 let reported = findings.iter().any(|f| matches!(f, Finding::Problem(_)));
                 let (id, decision) = if reported || self.owner_spoke_since_judgement(task.id)? {
                     vars.insert("review", review::numbered(&findings));
-                    let End::Answer { step, answer } = self.lead::<Decision>(
+                    let End::Answer { step, answer } = self.lead_on::<Decision>(
                         Some(task),
                         &step.id,
                         prompt,
                         "decision",
                         vars,
                         Some(version),
+                        Some(&tree),
                     )?
                     else {
                         return Ok(Outcome::Interrupted);
@@ -898,6 +944,11 @@ impl Crew {
                         .end_step(id, "passed", &decision.sentence, Some(&result))?;
                     (id, decision)
                 };
+                // What the Lead was shown, for reading its decision back.
+                self.db.conn.execute(
+                    "UPDATE steps SET shown=?2 WHERE id=?1",
+                    (id, serde_json::to_string(&shown)?),
+                )?;
                 self.heard(task, heard)?;
                 self.keep_findings(task, &decision, &findings)?;
                 let mut record = self.record(id, Some(task.id), &step.id)?;
@@ -992,6 +1043,7 @@ impl Crew {
                 schema: "review",
                 part: None,
                 workflow_hash: Some(review.version),
+                tree: Some(review.tree),
                 vars: review.vars.clone(),
             })?;
             match end {
@@ -1000,9 +1052,6 @@ impl Crew {
                 End::Interrupted | End::Blocked(_) => return Ok(false),
             }
         };
-        self.db
-            .conn
-            .execute("UPDATE steps SET tree=?2 WHERE id=?1", (step, review.tree))?;
         let name = review::name(prompt);
         let sentence = match &answer.blockers[..] {
             [] => format!("The {name} found nothing that blocks."),
@@ -1202,6 +1251,7 @@ impl Crew {
             schema: "work",
             part: None,
             workflow_hash: Some(version),
+            tree: None,
             vars: vars.clone(),
         })?;
         match end {

@@ -72,6 +72,8 @@ pub struct Ask<'a> {
     /// provider rereads a whole session at full price when the schema changes.
     pub part: Option<&'static str>,
     pub workflow_hash: Option<&'a str>,
+    /// The files a reviewer or the Lead's decision is given.
+    pub tree: Option<&'a str>,
     /// Values for the follow-up prompts of a developer turn.
     pub vars: Vars,
 }
@@ -206,6 +208,7 @@ impl Crew {
             model: Some(ask.model),
             workflow_hash: ask.workflow_hash,
             prompt: Some((ask.prompt.name(), ask.prompt.hash())),
+            tree: ask.tree,
             ..NewStep::default()
         })?;
         self.open.borrow_mut().push(step);

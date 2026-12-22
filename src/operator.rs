@@ -209,6 +209,7 @@ impl Crew {
             schema: "tidy",
             part: None,
             workflow_hash: Some(version),
+            tree: None,
             vars,
         });
         let (id, answer) = match end {
@@ -315,6 +316,7 @@ impl Crew {
             schema: "summary",
             part: None,
             workflow_hash: None,
+            tree: None,
             vars,
         })?;
         if let End::Answer { step, answer } = end {
@@ -394,6 +396,7 @@ impl Crew {
             schema: "operator",
             part: None,
             workflow_hash: None,
+            tree: None,
             vars,
         });
         match end {

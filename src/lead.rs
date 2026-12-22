@@ -142,6 +142,21 @@ impl Crew {
         vars: Vars,
         workflow_hash: Option<&str>,
     ) -> Result<End<T>> {
+        self.lead_on(task, step, prompt, part, vars, workflow_hash, None)
+    }
+
+    /// A turn of the Lead about the files `tree`, which its step keeps.
+    #[allow(clippy::too_many_arguments)]
+    pub fn lead_on<T: DeserializeOwned>(
+        &self,
+        task: Option<&Task>,
+        step: &str,
+        prompt: &str,
+        part: &'static str,
+        vars: Vars,
+        workflow_hash: Option<&str>,
+        tree: Option<&str>,
+    ) -> Result<End<T>> {
         loop {
             let model = self.model("lead", "lead")?;
             let mut ask = Ask {
@@ -155,6 +170,7 @@ impl Crew {
                 schema: "lead",
                 part: Some(part),
                 workflow_hash,
+                tree,
                 vars: vars.clone(),
             };
             let opened = self.begin(&ask)?;
