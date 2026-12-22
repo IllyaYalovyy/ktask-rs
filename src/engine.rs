@@ -746,6 +746,10 @@ impl Crew {
         workflow: &Workflow,
         version: &str,
     ) -> Result<Outcome> {
+        // What the owner decided about suggestions is in the memory before anyone files more.
+        if !self.learn()? {
+            return Ok(Outcome::Interrupted);
+        }
         let heard = self.last_word(task.id)?;
         let mut vars = self.vars(Some(task))?;
         let attempt = Attempt::of(&self.db, task)?;

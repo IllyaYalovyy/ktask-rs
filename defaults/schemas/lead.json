@@ -10,6 +10,7 @@
   "answer",
   "reply",
   "groom",
+  "learn",
   "memory_add",
   "memory_remove"
  ],
@@ -337,6 +338,25 @@
     }
    ]
   },
+  "learn": {
+   "anyOf": [
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "sentence"
+     ],
+     "properties": {
+      "sentence": {
+       "type": "string"
+      }
+     }
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
   "memory_add": {
    "type": "array",
    "items": {
@@ -354,7 +374,8 @@
        "Decisions",
        "Supported use",
        "Conventions",
-       "Lessons"
+       "Lessons",
+       "Suggestions"
       ]
      },
      "text": {

@@ -12,6 +12,8 @@ Write each field in plain words:
 
 If why cannot say all three in plain words, do not file it: it is vague, whatever a reviewer called it. If you cannot describe an ordinary situation where it matters, do not file it as a follow-up; if it is an edge case, the rule for edge cases below decides whether it is filed in edge_cases or kept in known_limits. Do not file tidying, naming, duplicate code or missing tests as follow-ups. A test that fails now and then is worth filing: it can stop any later task for no reason. So is work that lets something be tried on standard Linux that now needs special hardware, a service or a machine setup, when this task could not try it for that reason; a library, tool or service the project sets up in its usual way is not such a need. Do not file what Incoming or the queue already covers, or what the owner rejected before.
 
+The Suggestions section of the project memory says which kinds of suggestion this owner rejects and which they take up. Check each follow-up and edge case against those entries before you file it, not only against the titles rejected before: an item of a kind the owner rejects is not filed, however it is named. An edge case of such a kind goes to known_limits instead.
+
 ## Edge cases
 An edge case is a real fault that ordinary use does not reach: only a state built by hand, an exotic setup or an accident of timing leads to it. Take each edge case set aside for later that you can confirm in the code; findings that describe the same fault are one edge case. A fault that ordinary use reaches is a follow-up, not an edge case.
 

@@ -127,6 +127,8 @@ The Lead keeps this and reads it on every turn. Edit it freely.
 ## Conventions
 
 ## Lessons
+
+## Suggestions
 ";
 
 impl Crew {
@@ -232,8 +234,10 @@ impl Crew {
     pub fn vars(&self, task: Option<&Task>) -> Result<Vars> {
         let (rejected, rejected_all) = self.rejected()?;
         let (limits, limits_all) = self.limits()?;
+        let memory = self.memory()?;
         let mut vars = Vars::from([
-            ("memory", self.memory()?),
+            ("memory", memory.clone()),
+            ("suggestions", or_none(section(&memory, SUGGESTIONS))),
             ("full_check", self.command(Check::Full)?.unwrap_or_default()),
             ("protected", self.project.settings.protected.join(", ")),
             ("history", self.delivered()?),
@@ -290,14 +294,17 @@ impl Crew {
         Ok(or_none(lines.join("\n")))
     }
 
-    /// The suggestions rejected before, newest first, and the file that holds all of them when
-    /// there are more than a prompt shows.
+    /// The suggestions the owner rejected before, newest first, and the file that holds all of
+    /// them when there are more than a prompt shows.
     fn rejected(&self) -> Result<(String, String)> {
         let lines = self
             .db
             .history()?
             .iter()
-            .filter(|t| t.state == "canceled" && t.source == "lead")
+            .filter(|t| {
+                t.state == "canceled"
+                    && matches!(t.owner_decision.as_deref(), Some("new" | "learned"))
+            })
             .map(|t| format!("- {}: {}", t.title, t.sentence))
             .collect();
         self.shortened(lines, "rejected.md")
@@ -482,6 +489,48 @@ impl Crew {
         }
     }
 
+    /// When the owner took up or rejected suggestions since the Lead last looked, the Lead keeps
+    /// what they have in common in the project memory, as rules for what is worth filing. No
+    /// turn when the owner decided nothing. False if the owner interrupted it.
+    pub fn learn(&self) -> Result<bool> {
+        let decided = self.db.undigested_decisions()?;
+        if decided.is_empty() {
+            return Ok(true);
+        }
+        let mut vars = self.vars(None)?;
+        let (mut rejections, mut approvals) = (Vec::new(), Vec::new());
+        for t in &decided {
+            let item = format!("#### #{} {}\n{}", t.id, t.title, text::brief(t));
+            match t.state.as_str() {
+                "canceled" if t.sentence == crate::cli::REJECTED_WITHOUT_REASON => {
+                    rejections.push(item)
+                }
+                "canceled" => {
+                    let quoted: Vec<String> =
+                        t.sentence.lines().map(|l| format!("> {l}")).collect();
+                    rejections.push(format!("{item}\n\n{}", quoted.join("\n")))
+                }
+                _ => approvals.push(item),
+            }
+        }
+        vars.insert("rejections", rejections.join("\n\n"));
+        vars.insert("approvals", approvals.join("\n\n"));
+        match self.lead::<serde::de::IgnoredAny>(
+            None,
+            "learn",
+            "lead-learn",
+            "learn",
+            vars,
+            None,
+        )? {
+            End::Answer { .. } => self.db.digested(&decided)?,
+            End::Interrupted => return Ok(false),
+            // Nothing to ask the owner about: the decisions stay new for the next turn.
+            End::Blocked(_) | End::ModelChanged => {}
+        }
+        Ok(true)
+    }
+
     /// With an empty queue, the Lead looks once at what is new in Incoming. Returns whether
     /// there is work again.
     pub fn groom(&self) -> Result<bool> {
@@ -494,7 +543,7 @@ impl Crew {
             })
             .collect();
         let newest = items.iter().map(|t| t.id).max().unwrap_or(0).to_string();
-        if items.is_empty() || self.db.meta("groomed")? == newest {
+        if items.is_empty() || self.db.meta("groomed")? == newest || !self.learn()? {
             return Ok(false);
         }
         let mut vars = self.vars(None)?;
@@ -529,6 +578,22 @@ impl Crew {
         }
         Ok(promoted)
     }
+}
+
+/// The memory's section for what the owner wants filed, where the Lead keeps what it learns.
+const SUGGESTIONS: &str = "Suggestions";
+
+/// The lines of a section of the memory, without its heading.
+fn section(text: &str, name: &str) -> String {
+    let heading = format!("## {name}");
+    let lines: Vec<&str> = text
+        .lines()
+        .skip_while(|l| l.trim() != heading)
+        .skip(1)
+        .take_while(|l| !l.starts_with("## "))
+        .filter(|l| !l.trim().is_empty())
+        .collect();
+    lines.join("\n")
 }
 
 fn list(tasks: &[Task]) -> String {

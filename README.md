@@ -31,6 +31,15 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   at most two other follow-ups of a task. Every other rare case is kept with the delivered task
   as a known limit, one line on what leads to it and why it was left, shown with the task's
   result and in its export, and never filed or recorded again.
+- **The Lead learns from your decisions.** When you have rejected or approved suggestions, the
+  Lead reads them before its next step, with your reasons and what it advised at the time; a
+  rejection without a reason counts too. It keeps what they have in common as a few rules
+  under Suggestions in its memory, updating a rule rather than adding one per decision, and the
+  events say what it will remember. Every follow-up, rare case and environment item is checked
+  against those rules before it is filed, so a suggestion of a kind you reject does not come
+  back under another title. You can edit or delete the rules like any other memory entry.
+  What the Lead rejects itself while looking at Incoming is not counted as your decision. When
+  you have decided nothing new, no extra turn is spent.
 - **Workflow.** Each task goes through the steps of a YAML file. `end-to-end`, the default:
   the project's full check must pass on the starting code, so that no task is blamed for an
   older failure; this costs nothing when the same files passed before. One developer takes the

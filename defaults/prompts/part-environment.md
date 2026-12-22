@@ -18,7 +18,10 @@ Write each item in plain words:
 - technical: what needs the environment, the files involved, and what you found.
 - complexity: S, M, L or XL.
 
-If the owner rejected the same work before, do not report it again. If nothing needs a special environment, return an empty list.
+If the owner rejected the same work before, do not report it again. The entries below, from the Suggestions section of the project memory, say which kinds of suggestion this owner rejects and which they take up: check each item against those entries before you report it, and do not report one of a kind the owner rejects. If nothing needs a special environment, return an empty list.
+
+### What kinds of suggestion the owner rejects and takes up
+{{suggestions}}
 
 ### Incoming now
 {{incoming}}

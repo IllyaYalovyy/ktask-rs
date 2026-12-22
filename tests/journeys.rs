@@ -890,6 +890,134 @@ fn a_suggestion_the_owner_rejected_long_ago_is_still_known_to_the_lead() {
 }
 
 #[test]
+fn the_lead_keeps_what_the_owners_decisions_on_its_suggestions_have_in_common_and_files_by_it() {
+    // The starting code passes until someone else pushes a file that breaks it.
+    let world = World::with_exact_checks("true", "test ! -f broken");
+    let item = |title: &str, advice: &str, caused: bool| {
+        format!(
+            r#"{{"title":"{title}","why":"A user meets it.","who":"Some.","if_skipped":"It stays.","advice":"{advice}","technical":"src","complexity":"S","caused_by_task":{caused}}}"#
+        )
+    };
+    world.fake("work.1.sh", "touch ok");
+    world.fake(
+        "report.1.json",
+        &format!(
+            r#"{{"summary":"Done.","follow_ups":[{}],"edge_cases":[{},{},{}]}}"#,
+            item("Lead drops this", "Fix it.", true),
+            item("Hand-built folder loses a file", "Fix it, small.", false),
+            item(
+                "Hand-edited database loses a row",
+                "Fix it, it is rare.",
+                false
+            ),
+            item("Two runners at once lose a step", "Worth doing.", false),
+        ),
+    );
+    world.ok(&["add", "First"]);
+    world.ok(&["run"]);
+    // The owner approves the fault, thinks again and returns it; the rest they decide on.
+    world.ok(&["promote", "2"]);
+    world.ok(&["demote", "2"]);
+    world.ok(&["cancel", "3", "Deliberately constructed setup"]);
+    world.ok(&["cancel", "4", ""]);
+    world.ok(&["promote", "5"]);
+    let rule = "Rare cases that only a setup built by hand reaches are rejected: do not file them.";
+    world.fake(
+        "learn.1.json",
+        &format!(
+            r#"{{"sentence":"Hand-built setups are not wanted.","memory_add":[{{"section":"Suggestions","text":"{rule}"}}]}}"#
+        ),
+    );
+    world.fake("work.2.sh", "touch ok2");
+    world.fake("work.3.sh", "touch ok3");
+    world.fake(
+        "report.3.json",
+        &format!(
+            r#"{{"summary":"Done.","follow_ups":[{}]}}"#,
+            item("Another fault", "Fix it.", true)
+        ),
+    );
+    // With the queue empty, the Lead rejects the fault the owner returned.
+    world.fake(
+        "groom.2.json",
+        r#"{"items":[{"id":2,"action":"reject","reason":"Too small."}]}"#,
+    );
+    world.ok(&["add", "Second"]);
+    world.ok(&["run"]);
+    assert!(world.ok(&["show", "2"]).contains("The Lead rejected it"));
+    // At its next turn the Lead reads what the owner decided, with its own advice at the time.
+    let learn = world.prompt("learn.1");
+    let decided = learn.split("## What the owner decided").nth(1).unwrap();
+    let (rejected, taken) = decided.split_once("### Taken up").unwrap();
+    assert!(
+        rejected.contains("#### #3 Hand-built folder loses a file")
+            && rejected.contains("> Deliberately constructed setup")
+            && rejected.contains("#### #4 Hand-edited database loses a row")
+            && rejected.contains("Fix it, it is rare.")
+            && taken.contains("#### #5 Two runners at once lose a step")
+            && taken.contains("Worth doing."),
+        "{learn}"
+    );
+    assert!(!decided.contains("Rejected by the owner."), "{learn}");
+    assert!(!learn.contains("Lead drops this"), "{learn}");
+    // It keeps one rule for the kind, which the owner sees as any other memory entry.
+    let memory = world.ok(&["files", "show", "memory.md"]);
+    let suggestions = memory.split("## Suggestions").nth(1).unwrap();
+    assert_eq!(suggestions.matches("- [M").count(), 1, "{memory}");
+    assert!(suggestions.contains(rule), "{memory}");
+    let events: String = world
+        .db()
+        .query_row("SELECT group_concat(text, '\n') FROM events", [], |r| {
+            r.get(0)
+        })
+        .unwrap();
+    assert!(
+        events.contains(&format!("The Lead will remember: {rule}")),
+        "{events}"
+    );
+    // Someone else breaks the starting code, so the next task first mends it.
+    world.git("other", &["pull", "-q"]);
+    std::fs::write(world.path("other/broken"), "").unwrap();
+    world.git("other", &["add", "broken"]);
+    world.git("other", &["commit", "-qm", "Break"]);
+    world.git("other", &["push", "-q"]);
+    world.fake("work.4.sh", "rm broken");
+    world.fake("work.5.sh", "touch ok4");
+    world.ok(&["add", "Third"]);
+    world.ok(&["run"]);
+    assert!(world.ok(&["show", "8"]).contains("done"));
+    // Whoever files suggestions afterwards sees the rule and checks each item against it, also
+    // when mending the starting code is the developer's first turn.
+    let mend = world.prompt("work.4");
+    assert!(mend.contains("broken"), "{mend}");
+    for prompt in [world.prompt("report.2"), world.prompt("work.2"), mend] {
+        assert!(prompt.contains(rule), "{prompt}");
+        let asks = [
+            "check each item against those entries",
+            "Check each follow-up and edge case",
+        ];
+        assert!(
+            prompt.contains("Suggestions section of the project memory")
+                && asks.iter().any(|a| prompt.contains(a)),
+            "{prompt}"
+        );
+    }
+    // The owner's rejections are listed, not the one the Lead gave after the owner's approval.
+    let report = world.prompt("report.4");
+    let rejected = report
+        .split("### Rejected by the owner before")
+        .nth(1)
+        .unwrap();
+    assert!(
+        rejected.contains("Hand-built folder loses a file: Deliberately constructed setup")
+            && !rejected.contains("Lead drops this"),
+        "{report}"
+    );
+    // With nothing decided since, no second turn learned anything.
+    assert_eq!(world.prompt("learn.2"), "");
+}
+
+#[test]
 fn starting_code_that_needs_a_special_environment_waits_until_the_work_that_makes_it_testable_is_delivered()
  {
     // The check passes once the project is formatted and has a stand-in for the printer.
@@ -2489,10 +2617,27 @@ fn scheduled_tasks_come_back_after_enough_deliveries() {
     );
     assert!(world.prompt("work.3").contains("without a user noticing"));
     assert!(world.refused(&["show", "4"]).contains("no task #4"));
-    world.ok(&["add", "--prepared", "performance"]);
+    // Skipping an occurrence is not rejecting a suggestion: the Lead has nothing to learn.
+    world.fake("work.4.sh", "touch three");
+    world.fake("work.5.sh", "touch four");
+    world.fake(
+        "work.6.json",
+        r#"{"result":"blocked","blocked_on":"A key."}"#,
+    );
+    world.ok(&["add", "Three"]);
+    world.ok(&["add", "Four"]);
+    world.ok(&["run"]);
+    assert!(world.ok(&["show", "6"]).contains("blocked"));
+    world.ok(&["cancel", "6", "Not this time."]);
+    world.fake("work.7.sh", "touch five");
+    world.ok(&["add", "Five"]);
+    world.ok(&["run"]);
+    assert!(world.ok(&["show", "7"]).contains("done"));
+    assert_eq!(world.prompt("learn.1"), "");
+    let added = world.ok(&["add", "--prepared", "performance"]);
     assert!(
         world
-            .ok(&["show", "4"])
+            .ok(&["show", added.trim().trim_start_matches('#')])
             .contains("Speed up what users wait for most")
     );
 }

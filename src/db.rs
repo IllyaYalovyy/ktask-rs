@@ -48,6 +48,9 @@ pub struct Task {
     pub stop_after: bool,
     pub manual: bool,
     pub verdict: String,
+    /// For a suggestion in Incoming: whether the owner's decision on it stands, and whether the
+    /// Lead has learned from it. See the schema.
+    pub owner_decision: Option<String>,
     pub delivered_commit: Option<String>,
     pub created: i64,
     pub started: Option<i64>,
@@ -89,6 +92,7 @@ impl Task {
             stop_after: row.get("stop_after")?,
             manual: row.get("manual")?,
             verdict: row.get("verdict")?,
+            owner_decision: row.get("owner_decision")?,
             delivered_commit: row.get("delivered_commit")?,
             created: row.get("created")?,
             started: row.get("started")?,
@@ -278,14 +282,32 @@ const RUNNER_COULD_HAVE_ASKED: &str = "
                       OR later.kind = 'reviewer' AND later.step <> asker.step))
            ELSE asker.finished >= s.finished END)";
 
+/// What was suggested in Incoming, and what the owner decided on it, as the events tell: a
+/// rejection that the Lead's grooming did not give, or an approval that is the newest decision.
+const OWNER_DECIDED: &str = "
+    UPDATE tasks SET owner_decision = CASE
+        WHEN state = 'canceled' AND sentence NOT LIKE 'The Lead rejected it:%' THEN 'new'
+        WHEN state NOT IN ('incoming', 'canceled')
+          AND (SELECT e.text FROM events e WHERE e.task = tasks.id
+                 AND (e.text LIKE '#' || tasks.id || ' is ready. Approved by the owner.'
+                   OR e.text LIKE '#' || tasks.id || ' is ready. The Lead chose it:%'
+                   OR e.text LIKE '#' || tasks.id || ' is incoming.%')
+                 ORDER BY e.id DESC LIMIT 1) = '#' || tasks.id || ' is ready. Approved by the owner.'
+          THEN 'new'
+        ELSE '' END
+    WHERE source = 'lead' AND EXISTS (SELECT 1 FROM events e WHERE e.task = tasks.id
+        AND e.text LIKE '#' || tasks.id || ' is in Incoming%');";
+
 /// Databases made before a column existed get it here. A new database gets it from the schema.
 fn add_new_columns(conn: &Connection) -> Result<()> {
     // With what fills the column for the rows that are there.
-    const COLUMNS: [(&str, &str, &str, &str); 9] = [
+    const COLUMNS: [(&str, &str, &str, &str); 10] = [
         ("tasks", "fault", "INTEGER NOT NULL DEFAULT 0", ""),
         ("tasks", "edge_case", "INTEGER NOT NULL DEFAULT 0", ""),
         // Older tasks filed every rare case in Incoming instead.
         ("tasks", "limits", "TEXT NOT NULL DEFAULT ''", ""),
+        // What the owner decided before is new to the Lead.
+        ("tasks", "owner_decision", "TEXT", OWNER_DECIDED),
         // Older findings keep only their title, label and reason.
         ("findings", "details", "TEXT NOT NULL DEFAULT ''", ""),
         ("steps", "until", "INTEGER", ""),
@@ -528,10 +550,12 @@ impl Db {
         self.conn.execute(
             "INSERT INTO tasks (title, goal, in_scope, out_scope, details, criteria, complexity,
                workflow, state, position, source, generation, source_task, why, who, if_skipped,
-               advice, created, fault, edge_case)
+               advice, created, fault, edge_case, owner_decision)
              VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,
                (SELECT coalesce(max(position), 0) + 1 FROM tasks),
-               ?10,?11,?12,?13,?14,?15,?16,?17,?18,?19)",
+               ?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,
+               -- What an agent or the program puts into Incoming is a suggestion.
+               CASE WHEN ?10 = 'lead' AND ?9 = 'incoming' THEN '' END)",
             params![
                 task.title,
                 task.goal,
@@ -662,13 +686,30 @@ impl Db {
 
     /// Changes the state if the life cycle allows it, with one sentence that says why.
     pub fn transition(&self, id: i64, to: &str, sentence: &str) -> Result<()> {
+        self.change(id, to, sentence, false)
+    }
+
+    /// A change the owner makes to where a task stands. Taking up or rejecting a suggestion is
+    /// a decision the Lead learns from.
+    pub fn owner_decides(&self, id: i64, to: &str, sentence: &str) -> Result<()> {
+        self.change(id, to, sentence, true)
+    }
+
+    fn change(&self, id: i64, to: &str, sentence: &str, owner: bool) -> Result<()> {
         let task = self.task(id)?;
         may_become(&task, to)?;
         let from = task.state;
         let closed = matches!(to, "done" | "canceled").then(now);
+        // In the same write as the state: a decision on a suggestion is the owner's only while
+        // nobody else has taken it out of Incoming, closed it or returned it there since.
         self.conn.execute(
-            "UPDATE tasks SET state=?2, sentence=?3, closed=?4 WHERE id=?1",
-            params![id, to, sentence, closed],
+            "UPDATE tasks SET state=?2, sentence=?3, closed=?4, owner_decision = CASE
+               WHEN owner_decision IS NULL THEN NULL
+               WHEN ?5 AND (?2 = 'canceled' OR ?6 = 'incoming' AND ?2 = 'ready') THEN 'new'
+               WHEN ?2 IN ('canceled', 'incoming') OR ?6 = 'incoming' THEN ''
+               ELSE owner_decision END
+             WHERE id=?1",
+            params![id, to, sentence, closed, owner, from],
         )?;
         if from == "incoming" && to == "ready" {
             // Approved work joins the end of the queue, or goes before what already waits for it.
@@ -684,6 +725,23 @@ impl Db {
             )?;
         }
         self.event(Some(id), &format!("#{id} is {to}. {sentence}"))
+    }
+
+    /// The suggestions that the owner took up or rejected since the Lead last learned.
+    pub fn undigested_decisions(&self) -> Result<Vec<Task>> {
+        self.tasks("WHERE owner_decision = 'new' ORDER BY id")
+    }
+
+    /// The Lead has learned from these decisions; one the owner changed meanwhile stays new.
+    pub fn digested(&self, decided: &[Task]) -> Result<()> {
+        for task in decided {
+            self.conn.execute(
+                "UPDATE tasks SET owner_decision = 'learned'
+                 WHERE id = ?1 AND owner_decision = 'new' AND state = ?2",
+                params![task.id, task.state],
+            )?;
+        }
+        Ok(())
     }
 
     /// The next task that can run: the active one, else the first ready one whose needs are met.
@@ -1122,7 +1180,26 @@ mod tests {
         let conn = Connection::open_in_memory().unwrap();
         add_new_columns(&conn).unwrap();
         conn.execute_batch(
-            "CREATE TABLE tasks (id INTEGER PRIMARY KEY); INSERT INTO tasks VALUES (4);",
+            "CREATE TABLE tasks (id INTEGER PRIMARY KEY, source TEXT, state TEXT, sentence TEXT);
+             CREATE TABLE events (id INTEGER PRIMARY KEY, task INTEGER, text TEXT);
+             INSERT INTO tasks VALUES (4, 'owner', 'canceled', 'No.'),
+               (5, 'lead', 'canceled', 'Not important'),
+               (6, 'lead', 'canceled', 'The Lead rejected it: Too small.'),
+               (7, 'lead', 'done', 'Delivered.'), (8, 'lead', 'incoming', ''),
+               (9, 'lead', 'done', 'Delivered.'),
+               (10, 'lead', 'canceled', 'The Lead rejected it: Too small.'),
+               (11, 'lead', 'canceled', 'Skip this week.');
+             INSERT INTO events (task, text) VALUES
+               (5, '#5 is in Incoming: A'), (6, '#6 is in Incoming: B'),
+               (7, '#7 is in Incoming: C'), (8, '#8 is in Incoming: D'),
+               (9, '#9 is in Incoming: E'), (10, '#10 is in Incoming: F'),
+               (7, '#7 is ready. Approved by the owner.'),
+               (9, '#9 is ready. Approved by the owner.'),
+               (10, '#10 is ready. Approved by the owner.'),
+               (9, '#9 is incoming. Returned by the owner.'),
+               (10, '#10 is incoming. Returned by the owner.'),
+               (9, '#9 is ready. The Lead chose it: Worth it.'),
+               (11, '#11 is queued, as scheduled: review.');",
         )
         .unwrap();
         for _ in 0..2 {
@@ -1132,6 +1209,17 @@ mod tests {
             .query_row("SELECT fault FROM tasks WHERE id=4", [], |r| r.get(0))
             .unwrap();
         assert!(!fault);
+        // The Lead learns from what the owner decided on suggestions before: not from its own
+        // grooming, from an approval someone else overruled, or from skipping scheduled work.
+        let decided: String = conn
+            .query_row(
+                "SELECT group_concat(id || ':' || coalesce(owner_decision, 'none'), ' ')
+                 FROM tasks",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(decided, "4:none 5:new 6: 7:new 8: 9: 10: 11:none");
     }
 
     #[test]

@@ -159,6 +159,7 @@ pub fn variables(name: &str) -> Result<Vec<String>> {
 fn all_names() -> Vec<&'static str> {
     vec![
         "answer",
+        "approvals",
         "ask_command",
         "attempts",
         "base",
@@ -196,6 +197,7 @@ fn all_names() -> Vec<&'static str> {
         "quiet",
         "rejected",
         "rejected_all",
+        "rejections",
         "repair_limit",
         "review",
         "reviewed",
@@ -204,6 +206,7 @@ fn all_names() -> Vec<&'static str> {
         "settled",
         "state",
         "suggested",
+        "suggestions",
         "task",
         "task_id",
         "title",

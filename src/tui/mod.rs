@@ -903,7 +903,7 @@ impl App {
             Action::Promote => {
                 let task = self.chosen()?;
                 self.db()?
-                    .transition(task.id, "ready", "Approved by the owner.")?;
+                    .owner_decides(task.id, "ready", "Approved by the owner.")?;
                 self.notice = format!("#{} is in the queue.", task.id);
             }
             Action::Demote => {

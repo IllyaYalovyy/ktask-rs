@@ -83,6 +83,7 @@ answer = {
     "answer": {"answer": "Do it the simple way.", "owner_question": None},
     "reply": {"reply": "Understood.", "tell_developer": False, "note": None, "unblock": False},
     "groom": {"items": [], "sentence": "Nothing to do."},
+    "learn": {"sentence": "Nothing in common."},
     "help": {"plan": "Delete the extra code.", "sentence": "The approach was too big."},
 }[kind]
 path = f"{fake}/{kind}.{n}.json"

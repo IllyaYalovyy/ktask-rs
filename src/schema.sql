@@ -42,6 +42,10 @@ CREATE TABLE IF NOT EXISTS tasks (
   manual INTEGER NOT NULL DEFAULT 0,
   -- The owner's verdict on a delivered result: '', 'accepted' or 'rejected'.
   verdict TEXT NOT NULL DEFAULT '',
+  -- NULL unless an agent or the program suggested it in Incoming. For a suggestion: '' while the
+  -- owner's decision on it does not stand, 'new' once they took it up or rejected it, until the
+  -- Lead has drawn its lessons from that, then 'learned'.
+  owner_decision TEXT,
   delivered_commit TEXT,
   created INTEGER NOT NULL,
   started INTEGER,

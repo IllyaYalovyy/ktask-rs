@@ -324,7 +324,7 @@ pub fn main() -> Result<()> {
             project.workflow(&task.workflow)?;
             db.update(&task)?;
         }
-        Cmd::Promote { id } => db.transition(id, "ready", "Approved by the owner.")?,
+        Cmd::Promote { id } => db.owner_decides(id, "ready", "Approved by the owner.")?,
         Cmd::Approve { id } => approve(&db, id)?,
         Cmd::Demote { id } => db.transition(id, "incoming", "Returned by the owner.")?,
         Cmd::Cancel { id, reason } => cancel(&db, id, &reason)?,
@@ -485,13 +485,16 @@ pub fn add_task(project: &Project, db: &Db, task: &Task) -> Result<i64> {
     db.add(task)
 }
 
+/// What a rejection says when the owner gave no reason.
+pub const REJECTED_WITHOUT_REASON: &str = "Rejected by the owner.";
+
 pub fn cancel(db: &Db, id: i64, reason: &str) -> Result<()> {
     let reason = if reason.trim().is_empty() {
-        "Rejected by the owner."
+        REJECTED_WITHOUT_REASON
     } else {
         reason
     };
-    db.transition(id, "canceled", reason)
+    db.owner_decides(id, "canceled", reason)
 }
 
 pub fn retry(project: &Project, db: &Db, id: i64, fresh: bool) -> Result<()> {
