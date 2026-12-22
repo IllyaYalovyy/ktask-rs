@@ -1191,16 +1191,12 @@ impl App {
                 if typed.is_empty() {
                     bail!("The message is empty.");
                 }
-                // The Lead has to read the new words.
-                db.conn.execute(
-                    "UPDATE messages SET body=?2, edited=?3, answered=0 WHERE id=?1",
-                    (id, typed, crate::db::now()),
-                )?;
+                db.edit_message(*id, typed)?;
                 let wakes = engine::detach(project, "__reply")?;
                 self.sent(wakes);
             }
             Purpose::DeleteMessage(id) => {
-                db.conn.execute("DELETE FROM messages WHERE id=?1", [id])?;
+                db.delete_message(*id)?;
             }
             Purpose::NewTopic(task) => {
                 if typed.is_empty() {

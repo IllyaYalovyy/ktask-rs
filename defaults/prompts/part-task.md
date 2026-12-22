@@ -1,11 +1,17 @@
 ## Task #{{task_id}}: {{title}}
 
 {{task}}
-{{#if owner_messages}}
+{{#if owner_asked}}
+### What the owner asked for in earlier messages about this task
+Their own words, kept from those messages. Newer words win over older ones and over the task text.
+
+{{owner_asked}}
+{{/if}}
+{{#if owner_messages_since}}
 ### What the owner said about this task
 Newer messages win over older ones and over the task text.
 
-{{owner_messages}}
+{{owner_messages_since}}
 {{/if}}
 Everything the goal names is required. Only the owner can drop or weaken any of it; a finding or a side effect is no reason to.
 

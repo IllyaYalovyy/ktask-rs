@@ -1,8 +1,8 @@
 //! The operator: a small, quick model for what needs a look but no engineer. It decides whether
-//! a command that has gone quiet is stuck, and what is left over once a task is delivered. It
-//! is a help, never a condition: without it work goes on.
+//! a command that has gone quiet is stuck, what is left over once a task is delivered, and what
+//! a long discussion said. It is a help, never a condition: without it work goes on.
 use crate::{
-    db::{NewStep, Task},
+    db::{NewStep, Task, now},
     disk,
     git::Repo,
     process::{Command, Running},
@@ -89,6 +89,15 @@ impl Leftover {
         lines.join("\n")
     }
 }
+
+/// The record of a discussion that agents read instead of its earlier messages.
+#[derive(Deserialize)]
+struct Summary {
+    asked: String,
+    summary: String,
+}
+
+impl crate::turn::Answer for Summary {}
 
 #[derive(Debug, Deserialize)]
 struct Verdict {
@@ -257,6 +266,80 @@ impl Crew {
             self.db.event(Some(task.id), &sentence)?;
         }
         Ok(true)
+    }
+
+    /// Once the messages after a topic's summary hold more words than the settings allow, the
+    /// operator writes the summary anew from the old one and those messages. Only what the Lead
+    /// has answered goes into it, so that a reply still reads its new messages in full. A summary
+    /// that cannot be written leaves the old one, and agents read more messages until the next.
+    /// Its step belongs to the project, not to a task's attempt: a summary is about a topic, and
+    /// must not count as a visit of a workflow step that has the same name.
+    pub fn summarize(&self, topic: i64) -> Result<()> {
+        let Err(error) = self.summarize_now(topic) else {
+            return Ok(());
+        };
+        let text = format!("The operator could not summarize a discussion: {error:#}");
+        self.db.event(None, &text)
+    }
+
+    fn summarize_now(&self, topic: i64) -> Result<()> {
+        let limit = self.summarize_after()?;
+        let Some(before) = self.db.summaries("t.id = ?1", topic)?.pop() else {
+            return Ok(());
+        };
+        let at = now();
+        let mut read = self.db.messages("m.topic = ?1", topic)?;
+        read.retain(|m| m.id > before.upto);
+        if let Some(open) = read.iter().position(|m| !m.answered) {
+            read.truncate(open);
+        }
+        let words: usize = read.iter().map(|m| m.body.split_whitespace().count()).sum();
+        if limit == 0 || words <= limit {
+            return Ok(());
+        }
+        let vars = Vars::from([
+            ("topic", before.title.clone()),
+            ("asked", before.asked.clone()),
+            ("summary", before.summary.clone()),
+            ("messages", text::conversation(&read)),
+        ]);
+        let model = self.model("operator", "operator")?;
+        let end = self.turn::<Summary>(Ask {
+            task: None,
+            step: "summary",
+            kind: "operator",
+            role: "operator",
+            model: &model,
+            session: None,
+            prompt: render(&self.project, "operator-summary", &vars)?,
+            schema: "summary",
+            part: None,
+            workflow_hash: None,
+            vars,
+        })?;
+        if let End::Answer { step, answer } = end {
+            let kept = self.db.keep_summary(
+                topic,
+                before.upto,
+                &read,
+                at,
+                &answer.asked,
+                &answer.summary,
+            )?;
+            if !kept {
+                let sentence = "Not kept: the discussion changed meanwhile.";
+                self.db
+                    .conn
+                    .execute("UPDATE steps SET sentence=?2 WHERE id=?1", (step, sentence))?;
+            }
+        }
+        Ok(())
+    }
+
+    /// The setting as it is now, so that a change counts from the next prompt on.
+    pub fn summarize_after(&self) -> Result<usize> {
+        let project = self.project.home.project(&self.project.name)?;
+        Ok(project.config()?.summarize_after_words)
     }
 
     pub fn watch(&self) -> Watch {

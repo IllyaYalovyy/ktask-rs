@@ -226,6 +226,35 @@ fn choose_from_incoming_and_write_to_the_lead_by_mouse() {
 }
 
 #[test]
+fn a_message_edited_after_its_summary_is_read_as_it_is_now() {
+    let world = World::new();
+    world.setting("summarize_after_words: 1500", "summarize_after_words: 3");
+    world.ok(&["say", "Make it blue, please."]);
+    world.ok(&["__reply"]);
+    assert!(world.prompt("summary.1").contains("Make it blue, please."));
+    let mut screen = Terminal::open(&world, 120, 32);
+    screen.click("5 Discussion");
+    screen.until("Make it blue, please.");
+    screen.click("Make it blue, please.");
+    screen.click("[e Edit]");
+    screen.until("Edit your message");
+    screen.keys(" Green, not blue.");
+    screen.click("[Enter OK]");
+    screen.until("edited");
+    screen.quit();
+    // Waits for the reply that the edit started.
+    world.ok(&["__reply"]);
+    for turn in ["reply.2", "summary.2"] {
+        let prompt = world.prompt(turn);
+        assert!(
+            prompt.contains("Make it blue, please. Green, not blue.")
+                && !prompt.contains("Asked 1."),
+            "{turn}: {prompt}"
+        );
+    }
+}
+
+#[test]
 fn a_click_on_a_topic_puts_the_focus_on_its_messages() {
     let world = World::new();
     world.ok(&["add", "Greet"]);

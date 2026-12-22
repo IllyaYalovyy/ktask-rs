@@ -194,6 +194,19 @@ pub struct Message {
     pub answered: bool,
 }
 
+/// What agents read of a topic instead of its messages up to `upto`, the id of the last one it
+/// covers; 0 without a summary.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Summary {
+    pub topic: i64,
+    pub title: String,
+    /// The owner's requests, in their own words.
+    pub asked: String,
+    /// What else was said, in short.
+    pub summary: String,
+    pub upto: i64,
+}
+
 /// What a step starts with; the rest is recorded when it ends.
 #[derive(Default)]
 pub struct NewStep<'a> {
@@ -301,13 +314,17 @@ const OWNER_DECIDED: &str = "
 /// Databases made before a column existed get it here. A new database gets it from the schema.
 fn add_new_columns(conn: &Connection) -> Result<()> {
     // With what fills the column for the rows that are there.
-    const COLUMNS: [(&str, &str, &str, &str); 10] = [
+    const COLUMNS: [(&str, &str, &str, &str); 13] = [
         ("tasks", "fault", "INTEGER NOT NULL DEFAULT 0", ""),
         ("tasks", "edge_case", "INTEGER NOT NULL DEFAULT 0", ""),
         // Older tasks filed every rare case in Incoming instead.
         ("tasks", "limits", "TEXT NOT NULL DEFAULT ''", ""),
         // What the owner decided before is new to the Lead.
         ("tasks", "owner_decision", "TEXT", OWNER_DECIDED),
+        // Older discussions are summarized once they grow again.
+        ("topics", "asked", "TEXT NOT NULL DEFAULT ''", ""),
+        ("topics", "summary", "TEXT NOT NULL DEFAULT ''", ""),
+        ("topics", "summarized", "INTEGER NOT NULL DEFAULT 0", ""),
         // Older findings keep only their title, label and reason.
         ("findings", "details", "TEXT NOT NULL DEFAULT ''", ""),
         ("steps", "until", "INTEGER", ""),
@@ -1109,6 +1126,89 @@ impl Db {
             })
         })?;
         Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// The topics that `filter` picks, a condition on `t`, with what their summaries say.
+    pub fn summaries(&self, filter: &str, value: i64) -> Result<Vec<Summary>> {
+        let mut statement = self.conn.prepare(&format!(
+            "SELECT t.id, t.title, t.asked, t.summary, t.summarized
+             FROM topics t WHERE {filter} ORDER BY t.id"
+        ))?;
+        let rows = statement.query_map([value], |r| {
+            Ok(Summary {
+                topic: r.get(0)?,
+                title: r.get(1)?,
+                asked: r.get(2)?,
+                summary: r.get(3)?,
+                upto: r.get(4)?,
+            })
+        })?;
+        Ok(rows.collect::<rusqlite::Result<_>>()?)
+    }
+
+    /// Keeps a new summary of a topic, made from its summary up to `from` and the messages after
+    /// it that were `read` at `at`. In the same statement it makes sure that the summary is still
+    /// up to `from` and that those messages are still all there and unchanged; if not, nothing is
+    /// kept and the result is false, as the new summary would not say what they say.
+    pub fn keep_summary(
+        &self,
+        topic: i64,
+        from: i64,
+        read: &[Message],
+        at: i64,
+        asked: &str,
+        summary: &str,
+    ) -> Result<bool> {
+        let Some(last) = read.last() else {
+            return Ok(false);
+        };
+        let kept = self.conn.execute(
+            "UPDATE topics SET asked=?4, summary=?5, summarized=?3
+             WHERE id=?1 AND summarized=?2
+               AND (SELECT count(*) FROM messages WHERE topic=?1 AND id>?2 AND id<=?3) = ?6
+               AND NOT EXISTS (SELECT 1 FROM messages
+                     WHERE topic=?1 AND id>?2 AND id<=?3 AND edited>=?7)",
+            params![
+                topic,
+                from,
+                last.id,
+                asked.trim(),
+                summary.trim(),
+                read.len() as i64,
+                at
+            ],
+        )?;
+        Ok(kept == 1)
+    }
+
+    /// Gives a message new words, which the Lead has to read.
+    pub fn edit_message(&self, id: i64, body: &str) -> Result<()> {
+        let change = Transaction::new_unchecked(&self.conn, TransactionBehavior::Immediate)?;
+        self.forget_summary_of(id)?;
+        self.conn.execute(
+            "UPDATE messages SET body=?2, edited=?3, answered=0 WHERE id=?1",
+            params![id, body, now()],
+        )?;
+        Ok(change.commit()?)
+    }
+
+    pub fn delete_message(&self, id: i64) -> Result<()> {
+        let change = Transaction::new_unchecked(&self.conn, TransactionBehavior::Immediate)?;
+        self.forget_summary_of(id)?;
+        self.conn
+            .execute("DELETE FROM messages WHERE id=?1", [id])?;
+        Ok(change.commit()?)
+    }
+
+    /// A summary that covers a message no longer says what the topic says once the message is
+    /// changed or gone. Agents read the messages again, until the operator summarizes anew.
+    fn forget_summary_of(&self, message: i64) -> Result<()> {
+        self.conn.execute(
+            "UPDATE topics SET asked='', summary='', summarized=0
+             WHERE summarized >= ?1 AND id = (SELECT topic FROM messages WHERE id=?1)",
+            [message],
+        )?;
+        Ok(())
     }
 
     // Small things

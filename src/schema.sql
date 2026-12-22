@@ -108,7 +108,12 @@ CREATE TABLE IF NOT EXISTS topics (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   task INTEGER REFERENCES tasks(id),
   title TEXT NOT NULL,
-  created INTEGER NOT NULL
+  created INTEGER NOT NULL,
+  -- What agents read instead of the messages up to `summarized`, the id of the last one it
+  -- covers (0 without a summary): the owner's requests in their own words, and the rest in short.
+  asked TEXT NOT NULL DEFAULT '',
+  summary TEXT NOT NULL DEFAULT '',
+  summarized INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS messages (
   id INTEGER PRIMARY KEY AUTOINCREMENT,

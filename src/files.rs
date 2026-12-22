@@ -232,6 +232,10 @@ fn month() -> i64 {
     30
 }
 
+fn long_talk() -> usize {
+    1500
+}
+
 fn main_branch() -> String {
     "main".into()
 }
@@ -269,6 +273,10 @@ pub struct Config {
     /// takes more space than this.
     #[serde(default = "worth_a_look")]
     pub tidy_above_mb: u64,
+    /// The operator summarizes a topic once its messages after the summary hold more words than
+    /// this; 0 turns it off.
+    #[serde(default = "long_talk")]
+    pub summarize_after_words: usize,
     /// The project's coverage command runs after a delivery, at most once in this many days.
     #[serde(default = "week")]
     pub coverage_every_days: u64,

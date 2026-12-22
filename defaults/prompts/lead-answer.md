@@ -5,7 +5,19 @@ You are the Lead engineer. The developer of task #{{task_id}} is waiting for you
 {{include part-task}}
 
 ### Earlier in this task
-{{discussion}}
+{{#if discussion_asked}}
+What the owner asked for in earlier messages, in their own words:
+
+{{discussion_asked}}
+
+{{/if}}
+{{#if discussion_summary}}
+What else was said in those messages, in short:
+
+{{discussion_summary}}
+
+{{/if}}
+{{discussion_since}}
 
 ### The question
 {{question}}

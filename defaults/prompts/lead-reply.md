@@ -14,7 +14,19 @@ State of the task: {{state}}
 {{history}}
 
 ### The discussion
-{{discussion}}
+{{#if discussion_asked}}
+What the owner asked for in earlier messages, in their own words:
+
+{{discussion_asked}}
+
+{{/if}}
+{{#if discussion_summary}}
+What else was said in those messages, in short:
+
+{{discussion_summary}}
+
+{{/if}}
+{{discussion_since}}
 
 ### New from the owner
 {{message}}

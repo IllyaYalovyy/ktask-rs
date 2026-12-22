@@ -2,7 +2,7 @@
 //! owner can edit, and in one provider session that goes on from task to task.
 use crate::{
     attempt::Attempt,
-    db::Task,
+    db::{Message, Summary, Task},
     prompt::{Vars, render},
     review::Label,
     text::{self, or_none},
@@ -251,12 +251,21 @@ impl Crew {
             ("state", String::new()),
             ("task_id", String::new()),
             ("title", String::new()),
+            ("owner_asked", String::new()),
             ("owner_messages", String::new()),
+            ("owner_messages_since", String::new()),
         ]);
         if let Some(task) = task {
             let said = self
                 .db
                 .messages("t.task = ?1 AND m.author = 'owner'", task.id)?;
+            // What the owner asked for in earlier messages is in the summaries of the topics.
+            let topics = self.summaries("t.task = ?1", task.id, &said)?;
+            vars.insert("owner_asked", joined(&topics, |t| &t.asked));
+            vars.insert(
+                "owner_messages_since",
+                text::conversation(&since(&topics, &said)),
+            );
             vars.insert("task", text::brief(task));
             vars.insert("state", format!("{}. {}", task.state, task.sentence));
             vars.insert("task_id", task.id.to_string());
@@ -273,6 +282,26 @@ impl Crew {
             vars.insert("ask_command", format!("{} ask", program.display()));
         }
         Ok(vars)
+    }
+
+    /// The summaries that agents can read in place of the `messages` they cover: none while the
+    /// setting turns summaries off. A summary stands before every message it does not cover, so
+    /// each of those must be newer than all it covers. Otherwise, as when the owner wrote in two
+    /// topics of a task, an older word could read as the newest, and that topic is read in full.
+    fn summaries(&self, topics: &str, value: i64, messages: &[Message]) -> Result<Vec<Summary>> {
+        if self.summarize_after()? == 0 {
+            return Ok(Vec::new());
+        }
+        let mut usable = self.db.summaries(topics, value)?;
+        usable.retain(|t| t.upto > 0);
+        loop {
+            let oldest = since(&usable, messages).first().map_or(i64::MAX, |m| m.id);
+            let before = usable.len();
+            usable.retain(|t| t.upto < oldest);
+            if usable.len() == before {
+                return Ok(usable);
+            }
+        }
     }
 
     fn delivered(&self) -> Result<String> {
@@ -399,7 +428,8 @@ impl Crew {
         let topic = self.db.topic_for(Some(task.id))?;
         let mut vars = self.vars(Some(task))?;
         let before = self.db.messages("t.task = ?1", task.id)?;
-        vars.insert("discussion", or_none(text::conversation(&before)));
+        let topics = self.summaries("t.task = ?1", task.id, &before)?;
+        discussion(&mut vars, &topics, &before);
         vars.insert("question", question.to_owned());
         let End::Answer { answer, .. } =
             self.lead::<Answer>(Some(task), "answer", "lead-answer", "answer", vars, None)?
@@ -408,6 +438,7 @@ impl Crew {
         };
         self.db.post(topic, from, question)?;
         self.db.post(topic, "lead", &answer.answer)?;
+        self.summarize(topic)?;
         Ok(Some(answer))
     }
 
@@ -448,6 +479,7 @@ impl Crew {
             let before = self
                 .db
                 .messages("m.answered AND m.topic = ?1", first.topic)?;
+            let summary = self.summaries("t.id = ?1", first.topic, &before)?;
             let task_id: Option<i64> = self.db.conn.query_row(
                 "SELECT task FROM topics WHERE id=?1",
                 [first.topic],
@@ -455,7 +487,7 @@ impl Crew {
             )?;
             let task = task_id.map(|id| self.db.task(id)).transpose()?;
             let mut vars = self.vars(task.as_ref())?;
-            vars.insert("discussion", or_none(text::conversation(&before)));
+            discussion(&mut vars, &summary, &before);
             let words = text::conversation(&new);
             vars.insert("message", words.clone());
             let End::Answer { answer, .. } =
@@ -469,23 +501,24 @@ impl Crew {
                     .execute("UPDATE messages SET answered=1 WHERE id=?1", [message.id])?;
             }
             self.db.post(first.topic, "lead", &answer.reply)?;
-            let Some(task) = task_id.map(|id| self.db.task(id)).transpose()? else {
-                continue;
-            };
-            if answer.tell_developer && task.open() {
-                let mut note = words;
-                if let Some(extra) = answer.note.filter(|n| !n.trim().is_empty()) {
-                    note.push_str(&format!("\n\n[lead]\n{extra}"));
+            if let Some(task) = task_id.map(|id| self.db.task(id)).transpose()? {
+                if answer.tell_developer && task.open() {
+                    let mut note = words;
+                    if let Some(extra) = answer.note.filter(|n| !n.trim().is_empty()) {
+                        note.push_str(&format!("\n\n[lead]\n{extra}"));
+                    }
+                    self.db.conn.execute(
+                        "INSERT INTO notes (task, body) VALUES (?1, ?2)",
+                        (task.id, &note),
+                    )?;
                 }
-                self.db.conn.execute(
-                    "INSERT INTO notes (task, body) VALUES (?1, ?2)",
-                    (task.id, &note),
-                )?;
+                if answer.unblock && task.state == "blocked" {
+                    self.db
+                        .transition(task.id, "ready", "The owner answered.")?;
+                }
             }
-            if answer.unblock && task.state == "blocked" {
-                self.db
-                    .transition(task.id, "ready", "The owner answered.")?;
-            }
+            // The reply and what it does come first: they never wait for the summary.
+            self.summarize(first.topic)?;
         }
     }
 
@@ -594,6 +627,45 @@ fn section(text: &str, name: &str) -> String {
         .filter(|l| !l.trim().is_empty())
         .collect();
     lines.join("\n")
+}
+
+/// The parts of the topics' summaries, oldest topic first.
+fn joined(topics: &[Summary], part: fn(&Summary) -> &str) -> String {
+    let parts: Vec<&str> = topics
+        .iter()
+        .map(part)
+        .filter(|text| !text.trim().is_empty())
+        .collect();
+    parts.join("\n\n")
+}
+
+/// The messages that come after the summaries of their topics.
+fn since(topics: &[Summary], messages: &[Message]) -> Vec<Message> {
+    let upto = |topic| {
+        topics
+            .iter()
+            .find(|t| t.topic == topic)
+            .map_or(0, |t| t.upto)
+    };
+    messages
+        .iter()
+        .filter(|m| m.id > upto(m.topic))
+        .cloned()
+        .collect()
+}
+
+/// A discussion as the Lead reads it: the summaries of its topics and the messages after them.
+/// `discussion` keeps every message, for a prompt the owner edited before there were summaries.
+fn discussion(vars: &mut Vars, topics: &[Summary], messages: &[Message]) {
+    let (asked, summary) = (joined(topics, |t| &t.asked), joined(topics, |t| &t.summary));
+    let mut later = text::conversation(&since(topics, messages));
+    if asked.is_empty() && summary.is_empty() {
+        later = or_none(later);
+    }
+    vars.insert("discussion", or_none(text::conversation(messages)));
+    vars.insert("discussion_asked", asked);
+    vars.insert("discussion_summary", summary);
+    vars.insert("discussion_since", later);
 }
 
 fn list(tasks: &[Task]) -> String {

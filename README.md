@@ -77,15 +77,23 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   (`about`, or `~` in a table).
 - **The Lead** works for the whole project. Its memory is a file you can edit, and its session
   goes on from task to task. It answers you, and the developer, in Discussion.
-- **The operator** is a small model for what needs a look but no engineer. It has two jobs.
-  When a command has done almost nothing for `stuck_after_minutes`, it decides whether the
-  command is stuck. If so, only that command is stopped and the agent reads why; when it happens
-  again in the same task, the Lead says how to go on. And after each delivered task it looks at
-  what lies beside the project's files, once that takes more than `tidy_above_mb`: it removes
-  what nobody will use again, such as logs and dumps. Build results stay unless the disk is
-  nearly full or too full for a new task to start. It can remove only what the task itself left
-  there and Git does not keep. Work never waits for the operator. To have build results removed
-  after every delivered task, give the project a cleanup command, described under Full disk.
+- **The operator** is a small model for what needs a look but no engineer. It has three jobs. When
+  a command has done almost nothing for `stuck_after_minutes`, it decides whether the command is
+  stuck. If so, only that command is stopped and the agent reads why; when it happens again in the
+  same task, the Lead says how to go on. And after each delivered task it looks at what lies
+  beside the project's files, once that takes more than `tidy_above_mb`: it removes what nobody
+  will use again, such as logs and dumps. Build results stay unless the disk is nearly full or too
+  full for a new task to start. It can remove only what the task itself left there and Git does
+  not keep. And it keeps a summary of each Discussion topic, so that agents read the summary and
+  the messages after it instead of every message again. Once the messages after a topic's summary
+  hold more than `summarize_after_words` (1,500 unless you set it; 0 sends every message in full
+  again, also where a summary exists), it writes the summary anew after the Lead has replied. What
+  you asked for stays in your own words, apart from the rest: tasks get only that part and your
+  later messages, and the Lead gets both. When you edit or delete a message that a summary covers,
+  agents read the messages in full again until the next summary. When you write in several topics
+  of one task, a topic is read in full where its summary would put an older word of yours after a
+  newer one. Work never waits for the operator. To have build results removed after every
+  delivered task, give the project a cleanup command, described under Full disk.
 - **Full disk.** Before a task starts, ktask-mk4 looks at the disk with the project's folder.
   When more of it is in use than `disk_limit_percent` in project.yaml says, 75 if you do not
   set it and 100 at most, the project's cleanup command runs, if it has one. If the disk is still

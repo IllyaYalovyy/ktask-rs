@@ -1978,6 +1978,182 @@ fn the_owners_words_reach_a_working_developer() {
 }
 
 #[test]
+fn agents_read_the_summary_of_a_discussion_and_the_messages_after_it() {
+    let world = World::new();
+    world.setting("summarize_after_words: 1500", "summarize_after_words: 6");
+    world.fake(
+        "summary.1.json",
+        r#"{"asked":"[owner] Make it blue.","summary":"The Lead agreed."}"#,
+    );
+    world.ok(&["add", "Paint"]);
+    // Eight words of the owner and one of the Lead are more than six: the operator summarizes
+    // them once the Lead has replied.
+    world.ok(&[
+        "say",
+        "--task",
+        "1",
+        "Make it blue, and keep the old frame.",
+    ]);
+    world.ok(&["__reply"]);
+    let summarized = world.prompt("summary.1");
+    assert!(
+        summarized.contains("Make it blue, and keep the old frame.")
+            && summarized.contains("Understood."),
+        "{summarized}"
+    );
+    world.ok(&["say", "--task", "1", "Use a darker blue."]);
+    world.ok(&["__reply"]);
+    let reply = world.prompt("reply.2");
+    assert!(
+        reply.contains("[owner] Make it blue.")
+            && reply.contains("The Lead agreed.")
+            && reply.contains("Use a darker blue.")
+            && !reply.contains("keep the old frame"),
+        "{reply}"
+    );
+    // Five words since the summary are not enough for a new one.
+    assert_eq!(world.prompt("summary.2"), "");
+
+    // The summary moves with the project.
+    let file = world.path("toy.tar.gz");
+    let file = file.to_str().unwrap();
+    replied(&world);
+    world.ok(&["export", file]);
+    world.git(".", &["clone", "--quiet", "origin.git", "moved"]);
+    let moved = world.path("moved");
+    world.there(&["import", file, moved.to_str().unwrap(), "--name", "toy"]);
+    let ask = format!(
+        "{} ask 'Which shade?' > answer.txt; touch ok",
+        env!("CARGO_BIN_EXE_ktask-mk4")
+    );
+    world.fake("work.1.sh", &ask);
+    world.there(&["run"]);
+    // The task gets what the owner asked for, not what the others said.
+    let work = world.prompt("work.1");
+    assert!(
+        work.contains("[owner] Make it blue.")
+            && work.contains("Use a darker blue.")
+            && !work.contains("keep the old frame")
+            && !work.contains("The Lead agreed."),
+        "{work}"
+    );
+    let answer = world.prompt("answer.1");
+    assert!(
+        answer.contains("[owner] Make it blue.")
+            && answer.contains("The Lead agreed.")
+            && answer.contains("Use a darker blue.")
+            && !answer.contains("keep the old frame"),
+        "{answer}"
+    );
+    // The answer made the discussion long enough again: the next summary starts from this one.
+    let summarized = world.prompt("summary.2");
+    assert!(
+        summarized.contains("[owner] Make it blue.")
+            && summarized.contains("Which shade?")
+            && !summarized.contains("keep the old frame"),
+        "{summarized}"
+    );
+    let there =
+        rusqlite::Connection::open(world.path("mk4-there/projects/toy/project.db")).unwrap();
+    let kept: (String, bool) = there
+        .query_row(
+            "SELECT asked, summarized = (SELECT max(id) FROM messages) FROM topics",
+            [],
+            |r| Ok((r.get(0)?, r.get(1)?)),
+        )
+        .unwrap();
+    assert_eq!(kept, ("Asked 2.".into(), true));
+
+    // Without summaries, agents read every message again, also where there is one.
+    world.setting("summarize_after_words: 6", "summarize_after_words: 0");
+    world.ok(&["say", "--task", "1", "Thanks."]);
+    world.ok(&["__reply"]);
+    let reply = world.prompt("reply.3");
+    assert!(
+        reply.contains("keep the old frame") && !reply.contains("The Lead agreed."),
+        "{reply}"
+    );
+}
+
+#[test]
+fn a_discussion_summary_uses_no_try_of_a_workflow_step_with_the_same_name() {
+    let world = World::with_checks("test -f ok", "test ! -f bad");
+    world.setting("summarize_after_words: 1500", "summarize_after_words: 3");
+    // The owner's workflow calls its fix step `summary` and gives it one try.
+    let workflow = world.ok(&["files", "show", "workflows/end-to-end.yaml"]);
+    std::fs::create_dir_all(world.path("mk4/workflows")).unwrap();
+    std::fs::write(
+        world.path("mk4/workflows/end-to-end.yaml"),
+        workflow
+            .replace("- id: fix", "- id: summary")
+            .replace("fail: fix", "fail: summary")
+            .replace("limit: 5", "limit: 1"),
+    )
+    .unwrap();
+    let ask = format!("{} ask 'Which file?'", env!("CARGO_BIN_EXE_ktask-mk4"));
+    world.fake("work.1.sh", &ask);
+    world.fake("work.2.sh", "touch ok");
+    world.ok(&["add", "Start"]);
+    world.ok(&["run"]);
+    assert!(!world.prompt("summary.1").is_empty());
+    assert!(world.prompt("work.2").contains("fix 1 of 1"));
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
+fn what_the_owner_wrote_last_in_any_topic_of_a_task_comes_last() {
+    let world = World::new();
+    world.setting("summarize_after_words: 1500", "summarize_after_words: 3");
+    world.fake(
+        "summary.1.json",
+        r#"{"asked":"[owner] Use green, not blue.","summary":"Green it is."}"#,
+    );
+    world.ok(&["add", "Paint"]);
+    // Three words in the first topic are not enough for a summary.
+    world.ok(&["say", "--task", "1", "Use blue."]);
+    world.ok(&["__reply"]);
+    // A second topic about the task, where the owner changes their mind, as the screen writes it.
+    let db = world.db();
+    db.execute_batch(
+        "INSERT INTO topics (task, title, created) VALUES (1, 'Colour', 0);
+         INSERT INTO messages (topic, author, body, created, seen, answered)
+           VALUES (last_insert_rowid(), 'owner', 'Use green, not blue.', 0, 1, 0);",
+    )
+    .unwrap();
+    world.ok(&["__reply"]);
+    assert!(world.prompt("summary.1").contains("Use green, not blue."));
+    world.fake("work.1.sh", "touch ok");
+    world.ok(&["run"]);
+    let work = world.prompt("work.1");
+    let (blue, green) = (work.find("Use blue."), work.find("Use green, not blue."));
+    assert!(blue.is_some() && green.is_some() && blue < green, "{work}");
+}
+
+#[test]
+fn a_prompt_edited_before_there_were_summaries_still_gets_every_message() {
+    let world = World::new();
+    world.setting("summarize_after_words: 1500", "summarize_after_words: 3");
+    let editor = world.path("bin/editor");
+    std::fs::write(
+        &editor,
+        "#!/bin/sh\nprintf 'Earlier: {{discussion}}\\nNew: {{message}}\\nReturn `reply` with reply.\\n' > \"$1\"\n",
+    )
+    .unwrap();
+    std::fs::set_permissions(&editor, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+    world.ok(&["files", "edit", "prompts/lead-reply.md"]);
+    world.ok(&["say", "Make it blue, please."]);
+    world.ok(&["__reply"]);
+    assert!(!world.prompt("summary.1").is_empty());
+    world.ok(&["say", "Darker."]);
+    world.ok(&["__reply"]);
+    let reply = world.prompt("reply.2");
+    assert!(
+        reply.contains("Earlier: [owner") && reply.contains("Make it blue, please."),
+        "{reply}"
+    );
+}
+
+#[test]
 fn a_step_has_a_short_temporary_folder_of_its_own_that_goes_away() {
     let world = World::with_checks("test -f ok", "python3 -I socket.py");
     let name = world.dir.file_name().unwrap().to_str().unwrap();

@@ -1,0 +1,16 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "asked",
+  "summary"
+ ],
+ "properties": {
+  "asked": {
+   "type": "string"
+  },
+  "summary": {
+   "type": "string"
+  }
+ }
+}

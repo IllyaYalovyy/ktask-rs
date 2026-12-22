@@ -32,6 +32,11 @@ stuck_after_minutes: 5
 # build results, once that takes more megabytes than this. It removes what nobody needs.
 tidy_above_mb: 100
 
+# Agents read a summary of a discussion and the messages after it, not every message. Once the
+# messages after a topic's summary hold more words than this, the operator writes the summary
+# anew, keeping what you asked for in your own words. 0 sends every message in full.
+summarize_after_words: 1500
+
 # A project can name a command that measures how much of its code the tests reach (checks:
 # coverage: in its project.yaml). It runs after a delivery, at most once in this many days.
 coverage_every_days: 7

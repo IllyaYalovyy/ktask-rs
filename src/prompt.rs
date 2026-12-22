@@ -115,6 +115,14 @@ fn tags(source: &str) -> Vec<String> {
         .collect()
 }
 
+/// Values that the default prompts no longer use, each with the one that replaced it. They are
+/// still filled in wherever their replacement is, so that a prompt the owner edited before keeps
+/// what it had and can be saved again.
+const FORMER: [(&str, &str); 2] = [
+    ("discussion", "discussion_since"),
+    ("owner_messages", "owner_messages_since"),
+];
+
 /// An edited prompt may use the values its default uses; any other would fail during a task.
 pub fn check(file: &str, text: &str) -> Result<()> {
     let name = file
@@ -134,7 +142,12 @@ pub fn check(file: &str, text: &str) -> Result<()> {
         0,
     )?;
     if default(name).is_ok() && !name.starts_with("part-") {
-        let known = tags(&expand(&default, name, 0)?);
+        let mut known = tags(&expand(&default, name, 0)?);
+        let former = FORMER
+            .iter()
+            .filter(|(_, now)| known.iter().any(|k| k == now));
+        let former: Vec<String> = former.map(|(value, _)| value.to_string()).collect();
+        known.extend(former);
         if let Some(tag) = tags(&edited).iter().find(|tag| !known.contains(tag)) {
             bail!(
                 "{{{{{tag}}}}} is not available in {file}. Available: {}",
@@ -161,6 +174,7 @@ fn all_names() -> Vec<&'static str> {
         "answer",
         "approvals",
         "ask_command",
+        "asked",
         "attempts",
         "base",
         "checks",
@@ -174,6 +188,9 @@ fn all_names() -> Vec<&'static str> {
         "disk_limit",
         "discussed",
         "discussion",
+        "discussion_asked",
+        "discussion_since",
+        "discussion_summary",
         "earlier",
         "full_check",
         "guidance",
@@ -184,10 +201,13 @@ fn all_names() -> Vec<&'static str> {
         "limits_all",
         "memory",
         "message",
+        "messages",
         "minutes",
         "note",
         "output",
+        "owner_asked",
         "owner_messages",
+        "owner_messages_since",
         "problem",
         "problems",
         "processes",
@@ -207,9 +227,11 @@ fn all_names() -> Vec<&'static str> {
         "state",
         "suggested",
         "suggestions",
+        "summary",
         "task",
         "task_id",
         "title",
+        "topic",
         "waiting",
     ]
 }
@@ -236,6 +258,13 @@ mod tests {
         for name in crate::files::default_names("prompts") {
             check(&name, &default_text(&name).unwrap()).unwrap();
         }
+    }
+
+    #[test]
+    fn an_edit_that_uses_a_value_of_an_earlier_default_can_still_be_saved() {
+        check("prompts/developer-implement.md", "{{owner_messages}}").unwrap();
+        check("prompts/lead-reply.md", "{{discussion}} {{owner_messages}}").unwrap();
+        assert!(check("prompts/operator-tidy.md", "{{owner_messages}}").is_err());
     }
 
     #[test]
