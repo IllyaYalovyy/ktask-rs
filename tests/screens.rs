@@ -1732,6 +1732,15 @@ fn a_long_reply_can_be_read_in_both_directions() {
     screen.without("Reply line 24");
     screen.keys("\x1b[B");
     screen.until("▌ Reply line 24");
+    // End shows the conclusion of the last reply, from the start of the conversation and from
+    // inside the reply itself.
+    screen.keys("\x1b[H");
+    screen.until("▌ A question before the reply.");
+    screen.keys("\x1b[B");
+    screen.until("▌ Reply line 01");
+    screen.keys("\x1b[F");
+    screen.until("▌ Reply line 24");
+    screen.without("Reply line 01");
     // A new short exchange still comes into view automatically.
     world.ok(&["say", "A question after the reply."]);
     world.ok(&["__reply"]);

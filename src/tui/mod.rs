@@ -622,7 +622,12 @@ impl App {
             let selected = self.message.saturating_add_signed(by).min(last);
             if selected != self.message || by != 1 && by != -1 {
                 self.message = selected;
-                self.message_offset = if by == -1 { limit(selected) } else { 0 };
+                // Moving back, and End, show the end of a long message; Home and moving on, its start.
+                self.message_offset = if by == -1 || by == isize::MAX {
+                    limit(selected)
+                } else {
+                    0
+                };
             }
         }
     }
