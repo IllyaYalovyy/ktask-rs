@@ -1749,6 +1749,180 @@ fn mark_done_delivers_while_the_screen_works_and_history_shows_it() {
     }
 }
 
+/// A push hook that refuses until `$FAKE/go` exists, and waits for `$FAKE/release` first when
+/// `slow`.
+fn refusing_hook(world: &World, slow: bool) {
+    let hook = world.path("toy/.git/hooks/pre-push");
+    let wait = if slow {
+        "touch \"$FAKE/pushing\"\nwhile [ ! -e \"$FAKE/release\" ]; do sleep 0.05; done\n"
+    } else {
+        ""
+    };
+    std::fs::write(
+        &hook,
+        format!(
+            "#!/bin/sh\n{wait}[ -e \"$FAKE/go\" ] && exit 0\necho 'Hook says no' >&2\nexit 1\n"
+        ),
+    )
+    .unwrap();
+    std::fs::set_permissions(&hook, std::fs::Permissions::from_mode(0o755)).unwrap();
+}
+
+/// Mark done chosen on the stopped task, which the push hook refuses; the refusal is on screen.
+fn refused_mark_done(world: &World, width: u16, height: u16) -> Terminal {
+    refusing_hook(world, false);
+    let mut screen = Terminal::open(world, width, height);
+    screen.until("m Mark done");
+    screen.keys("m");
+    screen.until("Mark #1 as done");
+    screen.keys("Good enough\r");
+    screen.wait("the refusal over the reason", |s| {
+        s.contains("Good enough")
+            && s.contains("Hook says no")
+            && s.contains("Enter Mark done again")
+    });
+    screen
+}
+
+#[test]
+fn the_key_a_refusal_names_works_on_the_first_press() {
+    let world = stopped_delivery();
+    let mut screen = refused_mark_done(&world, 120, 32);
+    screen.keys("y");
+    let ready = screen.until("#1 is ready again.");
+    assert!(
+        !ready.contains("Good enoughy") && !ready.contains("Mark done failed"),
+        "{ready}"
+    );
+    assert!(world.ok(&["show", "1"]).contains("ready"));
+    // The refusal ended with the task's state: nothing is left to send when the screens close.
+    assert!(world.ok(&["shutdown"]).contains("Everything has ended."));
+    assert!(!screen.closed().contains("not sent or saved"));
+}
+
+#[test]
+fn a_refused_mark_done_tries_again_with_the_kept_reason_or_a_corrected_one() {
+    for corrects in [false, true] {
+        let world = stopped_delivery();
+        let mut screen = refused_mark_done(&world, 120, 32);
+        world.fake("go", "");
+        if corrects {
+            screen.keys("m");
+            screen.wait("the reason to type in", |s| {
+                s.contains("Good enough") && s.contains("Alt+Enter: new line")
+            });
+            screen.keys(&"\x7f".repeat(6));
+            screen.keys("fine\x1b\rmore\r");
+        } else {
+            screen.keys("\r");
+        }
+        screen.until("toy #1: Marked as done. Changes delivered as");
+        assert_eq!(world.published("half.txt").as_deref(), Some("half\n"));
+        let shown = world.ok(&["show", "1"]);
+        assert!(
+            shown.contains(if corrects {
+                "Good fine\nmore"
+            } else {
+                "Good enough"
+            }),
+            "{shown}"
+        );
+        screen.quit();
+    }
+}
+
+#[test]
+fn a_click_on_the_refusal_does_not_reach_what_lies_under_it() {
+    let world = stopped_delivery();
+    let mut screen = refused_mark_done(&world, 80, 20);
+    // Every place of the box, where tabs, rows and buttons lie hidden under it.
+    for row in 2..17 {
+        for column in [10, 12, 14, 20, 40, 70] {
+            screen.keys(&format!("\x1b[<0;{column};{row}M\x1b[<0;{column};{row}m"));
+        }
+    }
+    // The refusal was still being read when all the clicks were taken in: Esc discards it, and
+    // Mark done then asks for a new reason.
+    screen.keys("\x1b");
+    screen.without("Mark done again");
+    screen.keys("m");
+    let asked = screen.until("Mark #1 as done");
+    assert!(!asked.contains("Hook says no"), "{asked}");
+    screen.keys("\x1b");
+    assert!(world.ok(&["show", "1"]).contains("blocked"));
+    screen.quit();
+}
+
+#[test]
+fn a_refusal_that_arrives_over_a_log_waits_and_is_read_when_the_log_is_closed() {
+    let world = stopped_delivery();
+    refusing_hook(&world, true);
+    let mut screen = Terminal::open(&world, 120, 32);
+    screen.until("m Mark done");
+    screen.keys("m");
+    screen.until("Mark #1 as done");
+    screen.keys("Good enough\r");
+    world.until_exists("pushing");
+    screen.keys("o");
+    screen.until("q Close");
+    world.fake("release", "");
+    let waiting = screen.until("toy #1: Mark done failed. Open its task and choose Mark done");
+    assert!(!waiting.contains("Mark done again"), "{waiting}");
+    screen.keys("q");
+    screen.until("m Mark done");
+    screen.keys("m");
+    let read = screen.until("Hook says no");
+    assert!(
+        read.contains("Good enough") && !read.contains("Open its task and choose Mark done"),
+        "{read}"
+    );
+    screen.keys("y");
+    screen.until("#1 is ready again.");
+    screen.quit();
+}
+
+#[test]
+fn a_kept_refusal_ends_when_its_task_moves_on_by_any_way() {
+    let world = stopped_delivery();
+    refusing_hook(&world, true);
+    let mut screen = Terminal::open(&world, 120, 32);
+    screen.until("m Mark done");
+    screen.keys("m");
+    screen.until("Mark #1 as done");
+    screen.keys("Good enough\r");
+    world.until_exists("pushing");
+    screen.keys("o");
+    screen.until("q Close");
+    world.fake("release", "");
+    screen.until("toy #1: Mark done failed. Open its task and choose Mark done");
+    // Another terminal takes the task on: the refusal has nothing left to say.
+    world.ok(&["retry", "1"]);
+    screen.without("Mark done failed");
+    screen.keys("q");
+    screen.until("r Run");
+    assert!(world.ok(&["shutdown"]).contains("Everything has ended."));
+    assert!(!screen.closed().contains("not sent or saved"));
+}
+
+#[test]
+fn a_refusal_that_is_read_keeps_the_reason_until_the_task_moves_on() {
+    let world = stopped_delivery();
+    let mut screen = refused_mark_done(&world, 120, 32);
+    // Another key of the task leaves the reading and the refusal stays for the next Mark done.
+    screen.keys("o");
+    screen.until("q Close");
+    screen.keys("q");
+    screen.until("m Mark done");
+    screen.keys("m");
+    screen.wait("the same refusal", |s| {
+        s.contains("Good enough") && s.contains("Hook says no")
+    });
+    screen.keys("y");
+    screen.until("#1 is ready again.");
+    screen.without("Mark done failed");
+    screen.quit();
+}
+
 #[test]
 fn mark_done_keeps_the_reason_and_scrolls_a_long_refusal_on_repeated_tries() {
     let world = stopped_delivery();

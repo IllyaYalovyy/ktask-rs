@@ -201,6 +201,14 @@ impl App {
             changed = true;
             card.version = version;
             card.load()?;
+            // A refused Mark done ends when its task is gone or no longer as it was.
+            self.refused_deliveries.retain(|refusal| {
+                refusal.dialog.project.as_deref() != Some(&card.project.name)
+                    || card
+                        .db
+                        .task(super::task_of(&refusal.dialog))
+                        .is_ok_and(|task| task.state == refusal.state)
+            });
             if self.screen == Screen::Projects {
                 let full = card.project.settings.checks.full.as_deref();
                 card.groups = stats::groups(&card.db, stats::GROUPS[compare], full)?;

@@ -203,6 +203,33 @@ struct Delivery {
     task: i64,
     worker: JoinHandle<Result<Option<String>>>,
     dialog: Dialog,
+    /// What the task was when Mark done was chosen.
+    state: String,
+}
+
+fn task_of(dialog: &Dialog) -> i64 {
+    match dialog.purpose {
+        Purpose::MarkDone(task) => task,
+        _ => 0,
+    }
+}
+
+/// A Mark done that was refused, from the refusal until it ends: when Mark done is tried again,
+/// when the owner discards it, or when its task is no longer as it was.
+struct Refusal {
+    /// The reason that was typed, to try again with, and the refusal's scroll.
+    dialog: Dialog,
+    message: String,
+    state: String,
+    /// The owner has read it once.
+    seen: bool,
+}
+
+impl Refusal {
+    fn is_for(&self, project: &str, task: i64) -> bool {
+        self.dialog.project.as_deref() == Some(project)
+            && self.dialog.purpose == Purpose::MarkDone(task)
+    }
 }
 
 impl Delivery {
@@ -213,7 +240,7 @@ impl Delivery {
         )
     }
 
-    fn finish(self) -> (String, Option<Dialog>) {
+    fn finish(self) -> (String, Option<Refusal>) {
         let (what, refused) = match self.worker.join() {
             Ok(Ok(Some(commit))) => (
                 format!("Marked as done. Changes delivered as {commit}."),
@@ -226,10 +253,14 @@ impl Delivery {
                 true,
             ),
         };
-        (
-            format!("{} #{}: {what}", self.project, self.task),
-            refused.then_some(self.dialog),
-        )
+        let message = format!("{} #{}: {what}", self.project, self.task);
+        let refusal = refused.then(|| Refusal {
+            dialog: self.dialog,
+            message: message.clone(),
+            state: self.state,
+            seen: false,
+        });
+        (message, refusal)
     }
 }
 
@@ -259,8 +290,9 @@ pub struct App {
     pub help: bool,
     pub notice: String,
     deliveries: Vec<Delivery>,
-    /// Refusals from tasks the owner was no longer looking at when their delivery ended.
-    refused_deliveries: Vec<(Dialog, String)>,
+    refused_deliveries: Vec<Refusal>,
+    /// The refusal of this project's task that is being read, in a box that does not type.
+    reading: Option<(String, i64)>,
     pub delivery_result: String,
     /// Why each project that is missing from the list cannot be opened.
     pub unusable: Vec<String>,
@@ -295,9 +327,7 @@ pub fn open(home: Home, project: Option<Project>, entry: Entry) -> Result<()> {
         println!("{}", delivery.progress());
         let (message, refused) = delivery.finish();
         println!("{message}");
-        if let Some(dialog) = refused {
-            app.refused_deliveries.push((dialog, message));
-        }
+        app.refused_deliveries.extend(refused);
     }
     if shutdown::asked(&app.home) {
         println!("The screens were closed by `ktask-mk4 shutdown`.");
@@ -335,6 +365,7 @@ impl App {
             notice: String::new(),
             deliveries: Vec::new(),
             refused_deliveries: Vec::new(),
+            reading: None,
             delivery_result: String::new(),
             unusable: Vec::new(),
             draft: None,
@@ -451,7 +482,7 @@ impl App {
             .chain(
                 std::mem::take(&mut self.refused_deliveries)
                     .into_iter()
-                    .map(|(dialog, _)| dialog),
+                    .map(|refusal| refusal.dialog),
             )
             .filter(|d| d.purpose.is_writing())
             .map(|d| (d.title, d.text, d.project));
@@ -521,6 +552,13 @@ impl App {
     /// The pane under the pointer moves; anywhere else, the one that has the focus.
     fn wheel(&mut self, down: bool, at: Position) {
         // A dialog lies over the lists: the wheel reads what it says.
+        if let Some(at) = self.reading_index() {
+            let refusal = &mut self.refused_deliveries[at].dialog;
+            refusal.scroll = refusal
+                .scroll
+                .saturating_add_signed(if down { 1 } else { -1 });
+            return;
+        }
         if let Some(dialog) = &mut self.dialog {
             dialog.scroll = dialog
                 .scroll
@@ -632,6 +670,21 @@ impl App {
             return Some(Action::Quit);
         }
         let page = self.detail_area.height.saturating_sub(2).max(1) as usize;
+        if let Some(at) = self.reading_index() {
+            // Nothing is typed here: the letters are the keys of the task.
+            let refusal = &mut self.refused_deliveries[at].dialog;
+            match code {
+                KeyCode::Esc => return Some(Action::Dismiss),
+                KeyCode::Enter => return Some(Action::Confirm),
+                KeyCode::PageUp => refusal.scroll = refusal.scroll.saturating_sub(refusal.page),
+                KeyCode::PageDown => refusal.scroll += refusal.page,
+                KeyCode::Char(c) if !modifiers.contains(KeyModifiers::CONTROL) => {
+                    return self.actions().into_iter().find(|a| a.0 == c).map(|a| a.2);
+                }
+                _ => {}
+            }
+            return None;
+        }
         if let Some(viewer) = &mut self.viewer {
             let before = viewer.top;
             match code {
@@ -682,14 +735,17 @@ impl App {
         let mut finished = Vec::new();
         let mut pending = Vec::new();
         let mut changed = false;
+        let mut arrived = false;
         for delivery in self.deliveries.drain(..) {
             if delivery.worker.is_finished() {
                 changed = true;
                 let (message, refused) = delivery.finish();
-                if let Some(dialog) = refused {
-                    self.refused_deliveries.push((dialog, message));
-                } else {
-                    finished.push(message);
+                match refused {
+                    Some(refusal) => {
+                        self.refused_deliveries.push(refusal);
+                        arrived = true;
+                    }
+                    None => finished.push(message),
                 }
             } else {
                 pending.push(delivery);
@@ -699,37 +755,57 @@ impl App {
         if !finished.is_empty() {
             self.delivery_result = finished.join("\n");
         }
-        if changed
-            && self.dialog.is_none()
+        // The refusal is read at once where the task's keys are on offer; anywhere else it
+        // waits, and the footer points to its task.
+        if arrived
+            && let Some(card) = self.card()
             && let Some(task) = self.task()
+            && self.offers(&card.project.name, task.id)
+            && let Some(at) = self
+                .refused_deliveries
+                .iter()
+                .position(|r| r.is_for(&card.project.name, task.id) && !r.seen)
         {
-            self.reopen_delivery_refusal(task.id);
+            self.read(at);
         }
         changed
     }
 
-    fn reopen_delivery_refusal(&mut self, task: i64) -> bool {
-        let Some(project) = self.card().map(|card| &card.project.name) else {
-            return false;
-        };
-        let Some(index) = self.refused_deliveries.iter().position(|(dialog, _)| {
-            dialog.project.as_ref() == Some(project) && dialog.purpose == Purpose::MarkDone(task)
-        }) else {
-            return false;
-        };
-        let (mut dialog, message) = self.refused_deliveries.remove(index);
-        dialog.scroll = 0;
-        self.notice = message;
-        self.dialog = Some(dialog);
-        true
+    /// Whether the keys on offer are those of this task: nothing lies over the screen.
+    fn offers(&self, project: &str, task: i64) -> bool {
+        self.dialog.is_none()
+            && self.viewer.is_none()
+            && self.card().is_some_and(|card| card.project.name == project)
+            && self.task().is_some_and(|t| t.id == task)
+    }
+
+    /// The refusal that is being read, if the task's keys are still on offer.
+    pub(super) fn reading_index(&self) -> Option<usize> {
+        let (project, task) = self.reading.as_ref()?;
+        if !self.offers(project, *task) {
+            return None;
+        }
+        self.refused_deliveries
+            .iter()
+            .position(|r| r.is_for(project, *task))
+    }
+
+    fn read(&mut self, at: usize) {
+        let refusal = &mut self.refused_deliveries[at];
+        refusal.seen = true;
+        refusal.dialog.scroll = 0;
+        self.reading = Some((
+            refusal.dialog.project.clone().unwrap_or_default(),
+            task_of(&refusal.dialog),
+        ));
     }
 
     pub fn delivery_notices(&self) -> impl Iterator<Item = String> + '_ {
         self.deliveries.iter().map(Delivery::progress).chain(
-            self.refused_deliveries.iter().filter_map(|(dialog, _)| {
-                let Purpose::MarkDone(task) = dialog.purpose else { return None; };
-                let project = dialog.project.as_deref()?;
-                Some(format!("{project} #{task}: Mark done failed. Open its task and choose Mark done to read the refusal and retry."))
+            self.refused_deliveries.iter().filter(|r| !r.seen).filter_map(|r| {
+                let project = r.dialog.project.as_deref()?;
+                let task = task_of(&r.dialog);
+                Some(format!("{project} #{task}: Mark done failed. Open its task and choose Mark done to read the refusal."))
             })
         )
     }
@@ -993,6 +1069,10 @@ impl App {
             bail!("Mark done is still in progress for this project.");
         }
         self.help = false;
+        // Any other choice leaves the reading; the refusal stays until it ends.
+        if !matches!(action, Action::Confirm | Action::Dismiss | Action::Done) {
+            self.reading = None;
+        }
         match action {
             Action::Go(screen) => {
                 if self.screen == Screen::Projects {
@@ -1128,7 +1208,21 @@ impl App {
             }
             Action::Done => {
                 let id = self.chosen()?.id;
-                if self.reopen_delivery_refusal(id) {
+                let name = self.card().context("no project")?.project.name.clone();
+                if let Some(at) = self
+                    .refused_deliveries
+                    .iter()
+                    .position(|r| r.is_for(&name, id))
+                {
+                    if self.reading_index().is_some() {
+                        // From reading to typing: the kept reason in the ordinary box.
+                        let refusal = self.refused_deliveries.remove(at);
+                        self.reading = None;
+                        self.notice = refusal.message;
+                        self.dialog = Some(refusal.dialog);
+                    } else {
+                        self.read(at);
+                    }
                     return Ok(());
                 }
                 let project = &self.card().context("no project")?.project;
@@ -1284,8 +1378,23 @@ impl App {
             Action::ImportProject => {
                 self.ask("The exported file", "", Purpose::ImportProject);
             }
-            Action::Confirm => self.confirm()?,
-            Action::Dismiss => self.dialog = None,
+            Action::Confirm => match self.reading_index() {
+                Some(at) => {
+                    // Mark done again with the kept reason; its outcome replaces the refusal.
+                    let dialog = self.refused_deliveries[at].dialog.clone();
+                    self.submit(&dialog)?;
+                    self.refused_deliveries.remove(at);
+                    self.reading = None;
+                }
+                None => self.confirm()?,
+            },
+            Action::Dismiss => match self.reading_index() {
+                Some(at) => {
+                    self.refused_deliveries.remove(at);
+                    self.reading = None;
+                }
+                None => self.dialog = None,
+            },
             Action::Help => self.help = true,
             Action::Quit => self.quit = true,
         }
@@ -1447,6 +1556,7 @@ impl App {
                 let name = project.name.clone();
                 let task = *id;
                 let reason = typed.to_owned();
+                let state = self.db()?.task(task)?.state;
                 let worker = thread::Builder::new().spawn(move || {
                     if shutdown::asked(&project.home) {
                         return Err(shutdown::Refused.into());
@@ -1459,6 +1569,7 @@ impl App {
                     task,
                     worker,
                     dialog: dialog.clone(),
+                    state,
                 });
             }
             Purpose::Search

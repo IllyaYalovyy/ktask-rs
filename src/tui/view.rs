@@ -83,7 +83,7 @@ pub fn draw(app: &mut App, frame: &mut Frame) {
     if app.help {
         draw_help(frame);
     }
-    if app.dialog.is_some() {
+    if app.dialog.is_some() || app.reading_index().is_some() {
         draw_dialog(app, frame);
     }
 }
@@ -1227,19 +1227,31 @@ fn typed(dialog: &Dialog, width: u16) -> (Vec<String>, (usize, usize)) {
 }
 
 fn draw_dialog(app: &mut App, frame: &mut Frame) {
-    let Some(dialog) = &mut app.dialog else {
-        return;
+    // The box that types, or the refusal that is read: that one shows the kept reason and takes
+    // no clicks for what lies under it.
+    let reading = app.dialog.is_none();
+    let read = app.reading_index();
+    let (dialog, notice) = match (&mut app.dialog, read) {
+        (Some(dialog), _) => (dialog, app.notice.as_str()),
+        (None, Some(at)) => {
+            let refusal = &mut app.refused_deliveries[at];
+            (&mut refusal.dialog, refusal.message.as_str())
+        }
+        (None, None) => return,
     };
     let confirms = dialog.confirms();
     let pane = frame.area().width;
     let width = (pane * 4 / 5).clamp(30, 100).min(pane);
     let text_width = width.saturating_sub(4);
     let title = wrap(&dialog.title, text_width, Style::new().bold());
-    let refusal = wrap(&app.notice, text_width, Style::new().fg(Color::Yellow));
+    let refusal = wrap(notice, text_width, Style::new().fg(Color::Yellow));
     let (lines, cursor) = typed(dialog, text_width.saturating_sub(1));
     let room = if confirms { 0 } else { 8 };
     let height = (title.len() + refusal.len()) as u16 + room + 4;
     let area = centered(frame, width, height);
+    if reading {
+        app.hits.retain(|(place, _)| !place.intersects(area));
+    }
     frame.render_widget(Clear, area);
     let frame_block = Block::bordered()
         .border_type(BorderType::Rounded)
@@ -1273,10 +1285,12 @@ fn draw_dialog(app: &mut App, frame: &mut Frame) {
             Paragraph::new(visible).style(Style::new().bg(Color::Rgb(30, 34, 42))),
             body,
         );
-        frame.set_cursor_position(Position::new(
-            body.x + cursor.1 as u16,
-            body.y + (cursor.0 - top) as u16,
-        ));
+        if !reading {
+            frame.set_cursor_position(Position::new(
+                body.x + cursor.1 as u16,
+                body.y + (cursor.0 - top) as u16,
+            ));
+        }
     }
     let highest = refusal.len() - usize::from(refusal_rows);
     dialog.page = usize::from(refusal_rows).max(1);
@@ -1285,16 +1299,27 @@ fn draw_dialog(app: &mut App, frame: &mut Frame) {
     frame.render_widget(Paragraph::new(in_sight), error);
     scroll_hint(frame, area, dialog.scroll, highest);
     let mut x = bar.x;
-    for (label, action) in [
-        ("[Enter OK]", Action::Confirm),
-        ("[Esc Cancel]", Action::Dismiss),
-    ] {
-        let place = Rect::new(x, bar.y, label.width() as u16, 1);
+    let buttons = if reading {
+        [
+            ("[Enter Mark done again]", Action::Confirm),
+            ("[m Change the reason]", Action::Done),
+            ("[Esc Discard]", Action::Dismiss),
+        ]
+        .to_vec()
+    } else {
+        [
+            ("[Enter OK]", Action::Confirm),
+            ("[Esc Cancel]", Action::Dismiss),
+        ]
+        .to_vec()
+    };
+    for (label, action) in buttons {
+        let place = Rect::new(x, bar.y, label.width() as u16, 1).intersection(bar);
         frame.render_widget(Paragraph::new(label).style(ACCENT), place);
         app.hits.push((place, action));
-        x += place.width + 1;
+        x += label.width() as u16 + 1;
     }
-    if !confirms && bar.right() > x + 22 {
+    if !confirms && !reading && bar.right() > x + 22 {
         let place = Rect::new(x, bar.y, 22, 1);
         frame.render_widget(Paragraph::new("Alt+Enter: new line").style(QUIET), place);
     }
