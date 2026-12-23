@@ -2268,6 +2268,38 @@ fn history_says_what_was_delivered_when_the_delivery_step_is_renamed_after_it_ra
 }
 
 #[test]
+fn a_task_stopped_by_a_step_after_its_delivery_says_why_it_stopped() {
+    // The focused check is never run before the delivery in this workflow, and always fails
+    // when a step after the delivery runs it.
+    let world = World::with_checks("test -f published", "test -f ok");
+    let workflow = world.ok(&["files", "show", "workflows/end-to-end.yaml"]);
+    std::fs::create_dir_all(world.path("mk4/workflows")).unwrap();
+    std::fs::write(
+        world.path("mk4/workflows/end-to-end.yaml"),
+        workflow
+            .replace(
+                "- id: check\n    check: focused",
+                "- id: check\n    check: full",
+            )
+            .replace(
+                "  - id: report\n",
+                "  - id: try-it\n    check: focused\n    fail: stop\n  - id: report\n",
+            ),
+    )
+    .unwrap();
+    world.fake("work.1.sh", "touch ok");
+    world.ok(&["add", "One"]);
+    world.ok(&["run"]);
+    let shown = world.ok(&["show", "1"]);
+    assert!(shown.contains("failed"), "{shown}");
+    let sentence = shown.lines().nth(1).unwrap_or_default();
+    assert!(
+        sentence.contains("test -f published") && !sentence.contains("is done"),
+        "{shown}"
+    );
+}
+
+#[test]
 fn a_delivery_recorded_before_the_upgrade_still_gives_history_its_sentence() {
     let world = World::new();
     world.fake("work.1.sh", "touch ok");

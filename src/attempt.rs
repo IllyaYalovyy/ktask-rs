@@ -229,7 +229,16 @@ impl Attempt {
             .any(|s| s.kind == "reviewer" && s.state == "passed")
     }
 
-    /// The latest judgement in words: the work's when the task is delivered, else the last one.
+    /// The sentence of a task that stopped: the last thing said, also after a delivery, since
+    /// what stopped it is what the owner has to read.
+    pub fn stop_sentence(&self) -> String {
+        self.latest(|s| !s.sentence.is_empty())
+            .map(|s| s.sentence.clone())
+            .unwrap_or_default()
+    }
+
+    /// The latest judgement in words of a finished task: the work's when it was delivered, else
+    /// the last one.
     pub fn sentence(&self) -> String {
         let delivered = self
             .steps

@@ -735,7 +735,7 @@ impl Crew {
                 Entered::Failed => {
                     repo.save(id)?;
                     self.db.set(id, "cursor", None::<String>)?;
-                    let sentence = Attempt::of(&self.db, &task)?.sentence();
+                    let sentence = Attempt::of(&self.db, &task)?.stop_sentence();
                     return self.db.transition(id, "failed", &sentence);
                 }
             }
