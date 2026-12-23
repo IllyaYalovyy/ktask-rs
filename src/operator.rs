@@ -289,11 +289,13 @@ impl Crew {
             return Ok(());
         };
         let at = now();
-        let mut read = self.db.messages("m.topic = ?1", topic)?;
-        read.retain(|m| m.id > before.upto);
-        if let Some(open) = read.iter().position(|m| !m.answered) {
-            read.truncate(open);
-        }
+        let messages = self.db.messages("m.topic = ?1", topic)?;
+        let start = messages.partition_point(|m| m.id <= before.upto);
+        let covered_end = messages[start..]
+            .iter()
+            .position(|m| !m.answered)
+            .map_or(messages.len(), |open| start + open);
+        let read = &messages[start..covered_end];
         let words: usize = read.iter().map(|m| m.body.split_whitespace().count()).sum();
         if limit == 0 || words <= limit {
             return Ok(());
@@ -302,7 +304,7 @@ impl Crew {
             ("topic", before.title.clone()),
             ("asked", before.asked.clone()),
             ("summary", before.summary.clone()),
-            ("messages", text::conversation(&read)),
+            ("messages", text::conversation(read)),
         ]);
         let model = self.model("operator", "operator")?;
         let end = self.turn::<Summary>(Ask {
@@ -320,10 +322,36 @@ impl Crew {
             vars,
         })?;
         if let End::Answer { step, answer } = end {
+            let valid = answer
+                .asked
+                .lines()
+                .filter(|line| !line.trim().is_empty())
+                .all(|line| {
+                    before.asked.lines().any(|old| old == line)
+                        || messages[..covered_end]
+                            .iter()
+                            .filter(|message| message.author == "owner")
+                            .any(|message| {
+                                let prefix = format!("{} ", text::message_header(message));
+                                line.strip_prefix(&prefix).is_some_and(|quote| {
+                                    !quote.trim().is_empty() && message.body.contains(quote)
+                                })
+                            })
+                });
+            if !valid {
+                self.db.conn.execute(
+                    "UPDATE steps SET sentence=?2 WHERE id=?1",
+                    (
+                        step,
+                        "Not kept: the summary quotes words the owner did not write.",
+                    ),
+                )?;
+                return Ok(());
+            }
             let kept = self.db.keep_summary(
                 topic,
                 before.upto,
-                &read,
+                read,
                 at,
                 &answer.asked,
                 &answer.summary,

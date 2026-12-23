@@ -918,6 +918,32 @@ fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
             .map_or("the project".into(), |id| format!("task #{id}"));
         format!("{} · about {about}", topic.title)
     });
+    if app.show_summary
+        && let Some(summary) = &app.data.summary
+    {
+        let covered = app
+            .data
+            .messages
+            .iter()
+            .filter(|m| m.id <= summary.upto)
+            .count();
+        let text = format!(
+            "Covers the first {covered} of {} messages.\n\n**What you asked for**\n{}\n\n**What else was said**\n{}",
+            app.data.messages.len(),
+            if summary.asked.is_empty() {
+                "(Nothing recorded)"
+            } else {
+                &summary.asked
+            },
+            if summary.summary.is_empty() {
+                "(Nothing recorded)"
+            } else {
+                &summary.summary
+            }
+        );
+        draw_detail(app, frame, right, &format!("Summary · {title}"), &text);
+        return;
+    }
     let frame_block = block(&title, app.on_messages);
     let mut inner = frame_block.inner(right);
     frame.render_widget(frame_block, right);

@@ -72,7 +72,7 @@ answer = {
     "work": {"result": "done", "sentence": f"Work {n} is done.", "demo": f"Demo {n}.", "blocked_on": None, "answers": [], "outside": None, "environment": []},
     "operator": {"action": "wait", "sentence": "It has a reason to wait."},
     "tidy": {"sentence": "Everything stays.", "remove": []},
-    "summary": {"asked": f"Asked {n}.", "summary": f"Summary {n}."},
+    "summary": {"asked": "", "summary": f"Summary {n}."},
     "review": {"blockers": [], "follow_ups": []},
     "code-review": {"blockers": [], "follow_ups": []},
     "architecture-review": {"blockers": [], "follow_ups": []},
@@ -90,6 +90,10 @@ answer = {
 path = f"{fake}/{kind}.{n}.json"
 if os.path.exists(path):
     answer |= json.load(open(path))
+if kind == "summary" and "{{owner_header}}" in answer["asked"]:
+    # A journey can quote the owner's actual dated header without depending on the clock.
+    header = re.search(r"^\[owner · [^\]\n]+\]", prompt, re.M)[0]
+    answer["asked"] = answer["asked"].replace("{{owner_header}}", header)
 if lead:
     answer = {**dict.fromkeys(fields), "memory_add": [], "memory_remove": [], kind: answer}
     for name in ("memory_add", "memory_remove"):

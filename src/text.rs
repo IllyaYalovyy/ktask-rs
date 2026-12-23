@@ -216,10 +216,14 @@ pub fn brief(task: &Task) -> String {
         .join("\n\n")
 }
 
+pub fn message_header(message: &Message) -> String {
+    format!("[{} · {}]", message.author, when(message.created))
+}
+
 pub fn conversation(messages: &[Message]) -> String {
     messages
         .iter()
-        .map(|m| format!("[{} · {}]\n{}", m.author, when(m.created), m.body))
+        .map(|m| format!("{}\n{}", message_header(m), m.body))
         .collect::<Vec<_>>()
         .join("\n\n")
 }

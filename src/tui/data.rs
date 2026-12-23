@@ -2,7 +2,7 @@
 use super::{App, Screen};
 use crate::{
     cli,
-    db::{Db, Effort, Message, StepRow, Task, Topic, Worked},
+    db::{Db, Effort, Message, StepRow, Summary, Task, Topic, Worked},
     engine::{self, Runner},
     files::{Editable, Project},
     stats::{self, Group},
@@ -46,6 +46,7 @@ pub struct Data {
     pub workflow: Option<Workflow>,
     pub topics: Vec<Topic>,
     pub messages: Vec<Message>,
+    pub summary: Option<Summary>,
     pub files: Vec<Editable>,
     pub file_text: String,
     /// What each listed task took.
@@ -292,6 +293,10 @@ impl App {
                 let selected = kept.unwrap_or(self.list().selected);
                 if let Some(topic) = data.topics.get(selected) {
                     data.messages = db.messages("m.topic = ?1", topic.id)?;
+                    data.summary = db
+                        .summaries("t.id = ?1", topic.id)?
+                        .pop()
+                        .filter(|s| s.upto > 0);
                     // A message that arrives in the topic already shown is selected, so it comes
                     // into view. Ids only grow, so a deletion never looks like an arrival.
                     let newest = data.messages.last().map(|m| m.id);
@@ -323,9 +328,14 @@ impl App {
         }
         if self.shown_topic.map(|t| t.0) != open_topic.map(|t| t.0) {
             self.message_offset = 0;
+            self.show_summary = false;
+        }
+        if data.summary.is_none() {
+            self.show_summary = false;
         }
         self.shown_topic = open_topic;
         if arrived {
+            self.show_summary = false;
             self.message_offset = 0;
             self.message = usize::MAX;
         }

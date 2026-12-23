@@ -2068,7 +2068,7 @@ fn agents_read_the_summary_of_a_discussion_and_the_messages_after_it() {
     world.setting("summarize_after_words: 1500", "summarize_after_words: 6");
     world.fake(
         "summary.1.json",
-        r#"{"asked":"[owner] Make it blue.","summary":"The Lead agreed."}"#,
+        r#"{"asked":"{{owner_header}} Make it blue,","summary":"The Lead agreed."}"#,
     );
     world.ok(&["add", "Paint"]);
     // Eight words of the owner and one of the Lead are more than six: the operator summarizes
@@ -2090,7 +2090,7 @@ fn agents_read_the_summary_of_a_discussion_and_the_messages_after_it() {
     world.ok(&["__reply"]);
     let reply = world.prompt("reply.2");
     assert!(
-        reply.contains("[owner] Make it blue.")
+        reply.contains("Make it blue,")
             && reply.contains("The Lead agreed.")
             && reply.contains("Use a darker blue.")
             && !reply.contains("keep the old frame"),
@@ -2107,6 +2107,10 @@ fn agents_read_the_summary_of_a_discussion_and_the_messages_after_it() {
     world.git(".", &["clone", "--quiet", "origin.git", "moved"]);
     let moved = world.path("moved");
     world.there(&["import", file, moved.to_str().unwrap(), "--name", "toy"]);
+    world.fake(
+        "summary.2.json",
+        r#"{"asked":"{{owner_header}} Make it blue,\n{{owner_header}} keep the old frame.","summary":"The Lead answered."}"#,
+    );
     let ask = format!(
         "{} ask 'Which shade?' > answer.txt; touch ok",
         env!("CARGO_BIN_EXE_ktask-mk4")
@@ -2116,7 +2120,7 @@ fn agents_read_the_summary_of_a_discussion_and_the_messages_after_it() {
     // The task gets what the owner asked for, not what the others said.
     let work = world.prompt("work.1");
     assert!(
-        work.contains("[owner] Make it blue.")
+        work.contains("Make it blue,")
             && work.contains("Use a darker blue.")
             && !work.contains("keep the old frame")
             && !work.contains("The Lead agreed."),
@@ -2124,7 +2128,7 @@ fn agents_read_the_summary_of_a_discussion_and_the_messages_after_it() {
     );
     let answer = world.prompt("answer.1");
     assert!(
-        answer.contains("[owner] Make it blue.")
+        answer.contains("Make it blue,")
             && answer.contains("The Lead agreed.")
             && answer.contains("Use a darker blue.")
             && !answer.contains("keep the old frame"),
@@ -2133,7 +2137,7 @@ fn agents_read_the_summary_of_a_discussion_and_the_messages_after_it() {
     // The answer made the discussion long enough again: the next summary starts from this one.
     let summarized = world.prompt("summary.2");
     assert!(
-        summarized.contains("[owner] Make it blue.")
+        summarized.contains("Make it blue,")
             && summarized.contains("Which shade?")
             && !summarized.contains("keep the old frame"),
         "{summarized}"
@@ -2147,7 +2151,10 @@ fn agents_read_the_summary_of_a_discussion_and_the_messages_after_it() {
             |r| Ok((r.get(0)?, r.get(1)?)),
         )
         .unwrap();
-    assert_eq!(kept, ("Asked 2.".into(), true));
+    assert!(
+        kept.0.contains("Make it blue,") && kept.0.ends_with("keep the old frame.") && kept.1,
+        "{kept:?}"
+    );
 
     // Without summaries, agents read every message again, also where there is one.
     world.setting("summarize_after_words: 6", "summarize_after_words: 0");
@@ -2156,6 +2163,55 @@ fn agents_read_the_summary_of_a_discussion_and_the_messages_after_it() {
     let reply = world.prompt("reply.3");
     assert!(
         reply.contains("keep the old frame") && !reply.contains("The Lead agreed."),
+        "{reply}"
+    );
+}
+
+#[test]
+fn summaries_with_words_the_owner_did_not_write_are_refused() {
+    let world = World::new();
+    world.setting("summarize_after_words: 1500", "summarize_after_words: 3");
+    world.fake(
+        "summary.1.json",
+        r#"{"asked":"{{owner_header}} Paint it blue.\n{{owner_header}} Understood.","summary":"Bad first summary."}"#,
+    );
+    world.fake(
+        "summary.2.json",
+        r#"{"asked":"{{owner_header}} Paint it blue.\n{{owner_header}} Keep the old frame.","summary":"The Lead agreed."}"#,
+    );
+    world.fake(
+        "summary.3.json",
+        r#"{"asked":"{{owner_header}} Paint it blue.\n{{owner_header}} Replace the frame.","summary":"Bad replacement."}"#,
+    );
+    world.ok(&["say", "Paint it blue. Keep the old frame."]);
+    world.ok(&["__reply"]);
+    let db = world.db();
+    let stored = || -> (String, String, i64) {
+        db.query_row("SELECT asked, summary, summarized FROM topics", [], |r| {
+            Ok((r.get(0)?, r.get(1)?, r.get(2)?))
+        })
+        .unwrap()
+    };
+    assert_eq!(stored(), (String::new(), String::new(), 0));
+    world.ok(&["say", "Use a darker shade."]);
+    world.ok(&["__reply"]);
+    let first = stored();
+    assert!(
+        first.0.contains("Keep the old frame.") && first.1 == "The Lead agreed." && first.2 > 0,
+        "{first:?}"
+    );
+    assert!(world.prompt("reply.2").contains("Keep the old frame."));
+    world.ok(&["say", "Do not change anything else."]);
+    world.ok(&["__reply"]);
+    assert_eq!(stored(), first);
+    world.ok(&["say", "Is that clear?"]);
+    world.ok(&["__reply"]);
+    let reply = world.prompt("reply.4");
+    assert!(
+        reply.contains("Keep the old frame.")
+            && reply.contains("Do not change anything else.")
+            && !reply.contains("Replace the frame.")
+            && !reply.contains("Bad replacement."),
         "{reply}"
     );
 }
@@ -2259,7 +2315,7 @@ fn what_the_owner_wrote_last_in_any_topic_of_a_task_comes_last() {
     world.setting("summarize_after_words: 1500", "summarize_after_words: 3");
     world.fake(
         "summary.1.json",
-        r#"{"asked":"[owner] Use green, not blue.","summary":"Green it is."}"#,
+        r#"{"asked":"{{owner_header}} Use green, not blue.","summary":"Green it is."}"#,
     );
     world.ok(&["add", "Paint"]);
     // Three words in the first topic are not enough for a summary.

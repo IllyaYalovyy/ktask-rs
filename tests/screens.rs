@@ -272,6 +272,10 @@ fn choose_from_incoming_and_write_to_the_lead_by_mouse() {
 fn a_message_edited_after_its_summary_is_read_as_it_is_now() {
     let world = World::new();
     world.setting("summarize_after_words: 1500", "summarize_after_words: 3");
+    world.fake(
+        "summary.1.json",
+        r#"{"asked":"{{owner_header}} Make it blue, please.","summary":"The Lead agreed."}"#,
+    );
     world.ok(&["say", "Make it blue, please."]);
     world.ok(&["__reply"]);
     assert!(world.prompt("summary.1").contains("Make it blue, please."));
@@ -291,10 +295,121 @@ fn a_message_edited_after_its_summary_is_read_as_it_is_now() {
         let prompt = world.prompt(turn);
         assert!(
             prompt.contains("Make it blue, please. Green, not blue.")
-                && !prompt.contains("Asked 1."),
+                && !prompt.contains("The Lead agreed."),
             "{turn}: {prompt}"
         );
     }
+}
+
+#[test]
+fn a_missing_request_in_a_summary_can_be_seen_and_recovered() {
+    let world = World::new();
+    world.setting("summarize_after_words: 1500", "summarize_after_words: 3");
+    world.fake(
+        "summary.1.json",
+        &serde_json::json!({
+            "asked": "{{owner_header}} Paint it blue.",
+            "summary": format!("The Lead agreed.\n{}\nEnd of the summary.", "More discussion context.\n".repeat(12)),
+        }).to_string(),
+    );
+    world.ok(&["add", "Paint"]);
+    world.ok(&["say", "--task", "1", "Paint it blue. Keep the old frame."]);
+    world.ok(&["__reply"]);
+    let mut screen = Terminal::open(&world, 80, 24);
+    screen.until("toy");
+    screen.keys("5");
+    screen.until("[u Summary]");
+    screen.click("[u Summary]");
+    let summary = screen.until("What else was said");
+    assert!(
+        summary.contains("Paint it blue.") && summary.contains("The Lead agreed."),
+        "{summary}"
+    );
+    assert!(!summary.contains("Keep the old frame."), "{summary}");
+    assert!(
+        summary.contains("Covers the first 2 of 2 messages."),
+        "{summary}"
+    );
+    println!("Summary with omitted request:\n{summary}");
+    screen.keys("\x1b[6~\x1b[6~");
+    let end = screen.until("End of the summary.");
+    println!("End of the summary after scrolling:\n{end}");
+    screen.click("[u Messages]");
+    let messages = screen.until("Keep the old frame.");
+    println!("Original discussion:\n{messages}");
+    screen.click("[u Summary]");
+    screen.click("[z Discard summary]");
+    let discarded = screen.until("Summary discarded.");
+    assert!(discarded.contains("Keep the old frame."), "{discarded}");
+    println!("After discarding:\n{discarded}");
+    screen.without("[u Summary]");
+    screen.quit();
+
+    let db = world.db();
+    let saved: (String, String, i64) = db
+        .query_row("SELECT asked, summary, summarized FROM topics", [], |r| {
+            Ok((r.get(0)?, r.get(1)?, r.get(2)?))
+        })
+        .unwrap();
+    assert_eq!(saved, (String::new(), String::new(), 0));
+    world.fake("work.1.sh", "touch ok");
+    world.ok(&["run"]);
+    let work = world.prompt("work.1");
+    assert!(work.contains("Keep the old frame."), "{work}");
+    world.ok(&["say", "--task", "1", "What about the frame?"]);
+    world.ok(&["__reply"]);
+    let reply = world.prompt("reply.2");
+    assert!(
+        reply.contains("Keep the old frame.") && !reply.contains("The Lead agreed."),
+        "{reply}"
+    );
+}
+
+#[test]
+fn a_reply_appears_while_the_owner_reads_the_summary() {
+    let world = World::new();
+    world.setting("summarize_after_words: 1500", "summarize_after_words: 6");
+    world.fake(
+        "summary.1.json",
+        r#"{"asked":"{{owner_header}} Paint it blue.","summary":"The Lead agreed."}"#,
+    );
+    world.fake("reply.2.json", r#"{"reply":"Keep it intact."}"#);
+    world.fake(
+        "reply.2.sh",
+        "while [ ! -e \"$FAKE/release-reply\" ]; do sleep 0.05; done",
+    );
+    world.ok(&["add", "Paint"]);
+    world.ok(&["say", "--task", "1", "Paint it blue. Keep the old frame."]);
+    world.ok(&["__reply"]);
+
+    let mut screen = Terminal::open(&world, 120, 24);
+    screen.click("5 Discussion");
+    screen.click("[u Summary]");
+    screen.until("What else was said");
+    screen.click("[w Write]");
+    screen.until("[Enter OK]");
+    screen.keys("And the frame?");
+    screen.click("[Enter OK]");
+    world.began("reply.2");
+    // The question itself arrives first, and the owner returns to the summary while waiting.
+    screen.until("▌ And the frame?");
+    screen.click("[u Summary]");
+    let waiting = screen.until("Covers the first 2 of 3 messages.");
+    println!("Reading the summary while waiting for the reply:\n{waiting}");
+    world.fake("release-reply", "");
+    let answered = screen.until("▌ Keep it intact.");
+    assert!(answered.contains("[u Summary]"), "{answered}");
+    println!("The arriving reply replaces the summary:\n{answered}");
+    let seen: bool = world
+        .db()
+        .query_row(
+            "SELECT seen FROM messages WHERE body='Keep it intact.'",
+            [],
+            |r| r.get(0),
+        )
+        .unwrap();
+    assert!(seen);
+    screen.quit();
 }
 
 #[test]

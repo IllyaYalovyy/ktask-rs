@@ -80,6 +80,8 @@ pub enum Action {
     MessageToTopic,
     RenameTopic,
     DeleteTopic,
+    ShowSummary,
+    DiscardSummary,
     Log,
     Sent,
     Follow,
@@ -279,6 +281,7 @@ pub struct App {
     /// The last frame's scroll limit for each message, in wrapped lines.
     pub message_limits: Vec<usize>,
     pub on_messages: bool,
+    pub show_summary: bool,
     /// Discussion shows only the topics of this task.
     pub talk_about: Option<i64>,
     /// The selected topic, so that the selection stays on it when topics are added.
@@ -356,6 +359,7 @@ impl App {
             message_offset: 0,
             message_limits: Vec::new(),
             on_messages: false,
+            show_summary: false,
             talk_about: None,
             at_topic: None,
             shown_topic: None,
@@ -567,7 +571,7 @@ impl App {
         }
         let step = |value: &mut usize, by: usize| {
             *value = if down {
-                *value + by
+                value.saturating_add(by)
             } else {
                 value.saturating_sub(by)
             }
@@ -578,7 +582,7 @@ impl App {
             step(&mut viewer.top, 3);
         } else if self.detail_area.contains(at) {
             // Beside the list are the messages in Discussion, elsewhere the details.
-            if self.screen == Screen::Discussion {
+            if self.screen == Screen::Discussion && !self.show_summary {
                 self.select_message_by(by);
             } else {
                 step(&mut self.list_mut().detail, 3);
@@ -592,7 +596,10 @@ impl App {
 
     /// Moves in the pane that has the focus.
     fn select_by(&mut self, by: isize) {
-        if self.screen == Screen::Discussion && self.on_messages {
+        if self.screen == Screen::Discussion && self.show_summary && self.on_messages {
+            let detail = &mut self.list_mut().detail;
+            *detail = detail.saturating_add_signed(by);
+        } else if self.screen == Screen::Discussion && self.on_messages {
             self.select_message_by(by);
         } else {
             self.select_row_by(by);
@@ -716,7 +723,10 @@ impl App {
                 let list = self.list_mut();
                 list.detail = list.detail.saturating_sub(page);
             }
-            KeyCode::PageDown => self.list_mut().detail += page,
+            KeyCode::PageDown => {
+                let list = self.list_mut();
+                list.detail = list.detail.saturating_add(page);
+            }
             KeyCode::Tab if self.screen == Screen::Discussion => {
                 self.on_messages = !self.on_messages
             }
@@ -914,7 +924,21 @@ impl App {
                 } else if topic.task.is_some() {
                     list.push(('f', "Only this task", Action::Narrow));
                 }
-                if self.on_messages {
+                if self.data.summary.is_some() {
+                    list.push((
+                        'u',
+                        if self.show_summary {
+                            "Messages"
+                        } else {
+                            "Summary"
+                        },
+                        Action::ShowSummary,
+                    ));
+                    if self.show_summary {
+                        list.push(('z', "Discard summary", Action::DiscardSummary));
+                    }
+                }
+                if self.on_messages && !self.show_summary {
                     if let Some(message) = self.data.messages.get(self.message) {
                         if message.author == "owner" {
                             list.push(('e', "Edit", Action::EditMessage));
@@ -922,7 +946,7 @@ impl App {
                         list.push(('d', "Delete", Action::DeleteMessage));
                         list.push(('t', "To a new topic", Action::MessageToTopic));
                     }
-                } else {
+                } else if !self.on_messages {
                     list.push(('e', "Rename", Action::RenameTopic));
                     list.push(('d', "Delete topic", Action::DeleteTopic));
                 }
@@ -1082,6 +1106,7 @@ impl App {
                     bail!("Add a project first.");
                 }
                 self.viewer = None;
+                self.show_summary = false;
                 self.talk_about = None;
                 self.at_topic = None;
                 self.looked_at = None;
@@ -1091,6 +1116,7 @@ impl App {
             Action::Select(index) => {
                 // The work is done in the messages: a click on a topic puts the focus there.
                 self.on_messages = self.screen == Screen::Discussion;
+                self.show_summary = false;
                 if !self.on_messages && self.list().selected == index {
                     return Ok(());
                 }
@@ -1133,6 +1159,8 @@ impl App {
                     self.screen = from;
                 } else if !self.list().filter.is_empty() {
                     self.list_mut().filter.clear();
+                } else if self.show_summary {
+                    self.show_summary = false;
                 } else if self.on_messages {
                     self.on_messages = false;
                 } else if self.screen == Screen::Discussion && self.talk_about.take().is_some() {
@@ -1335,6 +1363,26 @@ impl App {
                     format!("Delete “{}” and its {} messages?", topic.title, topic.total),
                 );
                 self.ask(&title, "", Purpose::DeleteTopic(id));
+            }
+            Action::ShowSummary => {
+                self.show_summary = !self.show_summary;
+                self.on_messages = true;
+                self.list_mut().detail = 0;
+            }
+            Action::DiscardSummary => {
+                let summary = self
+                    .data
+                    .summary
+                    .as_ref()
+                    .context("There is no summary to discard.")?;
+                let topic = self.topic().context("Select a topic first.")?.id;
+                if self.show_summary && summary.topic == topic {
+                    self.db()?.forget_summary(topic)?;
+                } else {
+                    return Ok(());
+                }
+                self.show_summary = false;
+                self.notice = "Summary discarded. Agents will read the original messages.".into();
             }
             Action::Log | Action::Sent => self.show_step(action == Action::Sent)?,
             Action::Follow => {

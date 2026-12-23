@@ -1306,6 +1306,15 @@ impl Db {
         Ok(())
     }
 
+    /// The owner can discard the record without changing any of the original messages.
+    pub fn forget_summary(&self, topic: i64) -> Result<()> {
+        self.conn.execute(
+            "UPDATE topics SET asked='', summary='', summarized=0 WHERE id=?1",
+            [topic],
+        )?;
+        Ok(())
+    }
+
     // Small things
 
     pub fn event(&self, task: Option<i64>, text: &str) -> Result<()> {
