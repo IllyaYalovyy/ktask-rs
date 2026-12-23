@@ -3590,6 +3590,97 @@ fn scheduled_tasks_come_back_after_enough_deliveries() {
     );
 }
 
+/// A report that files these suggestions: two follow-ups at most, the others as edge cases.
+fn suggestions(titles: &[&str]) -> String {
+    let item = |title: &&str| {
+        format!(
+            r#"{{"title":"{title}","why":"A user meets it.","who":"Some.","if_skipped":"It stays.","advice":"Fix it.","technical":"src","complexity":"S","caused_by_task":true}}"#
+        )
+    };
+    let (follow_ups, edge_cases) = titles.split_at(titles.len().min(2));
+    let list = |titles: &[&str]| titles.iter().map(item).collect::<Vec<_>>().join(",");
+    format!(
+        r#"{{"summary":"Done.","follow_ups":[{}],"edge_cases":[{}]}}"#,
+        list(follow_ups),
+        list(edge_cases)
+    )
+}
+
+#[test]
+fn the_statistics_and_the_export_say_how_many_suggestions_the_owner_rejects() {
+    let world = World::new();
+    // The developer files one while it works, the report two more.
+    world.fake("work.1.sh", "touch ok");
+    world.fake(
+        "work.1.json",
+        &format!(r#"{{"environment":[{}]}}"#, printer_item("null")),
+    );
+    world.fake("report.1.json", &suggestions(&["Two", "Three"]));
+    world.ok(&["add", "First"]);
+    world.ok(&["run"]);
+    // The owner takes up the one from the developer, rejects another and leaves the third.
+    world.ok(&["promote", "2"]);
+    world.ok(&["cancel", "3", "Not needed"]);
+    let figures = [
+        "Delivered              1",
+        "Suggestions per task   3.0",
+        "Suggestions you reject 50%",
+        "Lead's own rejections  0%",
+    ];
+    let stats = world.ok(&["stats"]);
+    for line in figures {
+        assert!(stats.contains(line), "{line} is missing: {stats}");
+    }
+    // A database from before the upgrade knows who filed an item only from what the events say.
+    let db = world.db();
+    db.execute("ALTER TABLE tasks DROP COLUMN filed_by", [])
+        .unwrap();
+    drop(db);
+    let upgraded = world.ok(&["stats"]);
+    for line in figures {
+        assert!(upgraded.contains(line), "{line} is missing: {upgraded}");
+    }
+    // The same follows the project to another computer, and is told for other groups, too.
+    let file = world.path("toy.tar.gz");
+    let file = file.to_str().unwrap();
+    world.ok(&["export", file]);
+    world.git(".", &["clone", "--quiet", "origin.git", "moved"]);
+    let moved = world.path("moved");
+    world.there(&["import", file, moved.to_str().unwrap(), "--name", "toy"]);
+    for by in ["all", "workflow", "prompts", "model", "week"] {
+        let here = world.ok(&["stats", by]);
+        assert!(here.contains("Suggestions you reject 50%"), "{by}: {here}");
+        assert_eq!(world.there(&["stats", by]), here, "{by}");
+    }
+}
+
+#[test]
+fn the_leads_own_rejections_are_counted_apart_from_the_owners() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    world.fake(
+        "report.1.json",
+        &suggestions(&["One", "Two", "Three", "Four"]),
+    );
+    world.fake(
+        "groom.1.json",
+        r#"{"items":[{"id":2,"action":"reject","reason":"Too small."}]}"#,
+    );
+    world.ok(&["add", "First"]);
+    world.ok(&["run"]);
+    assert!(world.ok(&["show", "2"]).contains("The Lead rejected it"));
+    world.ok(&["cancel", "3", "Not needed"]);
+    world.ok(&["promote", "4"]);
+    let stats = world.ok(&["stats"]);
+    for line in [
+        "Suggestions per task   4.0",
+        "Suggestions you reject 50%",
+        "Lead's own rejections  25%",
+    ] {
+        assert!(stats.contains(line), "{line} is missing: {stats}");
+    }
+}
+
 #[test]
 fn an_exported_project_goes_on_in_another_place() {
     let world = World::new();

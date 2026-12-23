@@ -1385,6 +1385,7 @@ impl Crew {
             state: "incoming".into(),
             source: "lead".into(),
             generation: 1,
+            filed_by: Some(task.id),
             ..Task::default()
         })?;
         self.db.event(

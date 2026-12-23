@@ -15,6 +15,8 @@ CREATE TABLE IF NOT EXISTS tasks (
   -- 0 for the owner's work, one more than its source task for a follow-up.
   generation INTEGER NOT NULL DEFAULT 0,
   source_task INTEGER REFERENCES tasks(id),
+  -- The task whose work led to the suggestion: its source task, or the one that filed it.
+  filed_by INTEGER REFERENCES tasks(id),
   -- A follow-up for a fault that its source task left in its own result, not for an older
   -- problem or an improvement.
   fault INTEGER NOT NULL DEFAULT 0,

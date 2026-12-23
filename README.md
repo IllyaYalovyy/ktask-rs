@@ -133,8 +133,10 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   the exact prompt it was given. The agent CLIs add system prompts of their own, and they read
   the project's AGENTS.md or CLAUDE.md.
 - **Metrics.** `ktask-mk4 stats workflow` compares results by workflow version; also by prompts, model,
-  complexity and week. Among them: how many findings were duplicates, and how long one complete
-  run of the full check takes. `ktask-mk4 stats` and `ktask-mk4 stats week` add the project as a whole: the
+  complexity and week. Among them: how many findings were duplicates, how long one complete
+  run of the full check takes, and how the Lead's suggestions fare: how many its delivered tasks
+  filed into Incoming per task, what share of those you decided on you rejected, and how many the
+  Lead rejected itself (not part of your share). `ktask-mk4 stats` and `ktask-mk4 stats week` add the project as a whole: the
   backlog (every task that is neither done nor cancelled), its growth in the week, and the line
   coverage. For coverage, name a command under `checks: coverage:` in project.yaml that runs
   the tests and writes an lcov report to the file named in `$KTASK_MK4_COVERAGE`. It runs after a

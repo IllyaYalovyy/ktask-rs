@@ -29,6 +29,9 @@ pub struct Task {
     pub source: String,
     pub generation: i64,
     pub source_task: Option<i64>,
+    /// The task whose work led to this item being suggested: its source task for a follow-up, the
+    /// task that filed it while it was developed otherwise.
+    pub filed_by: Option<i64>,
     pub fault: bool,
     pub edge_case: bool,
     pub why: String,
@@ -74,6 +77,7 @@ impl Task {
             source: row.get("source")?,
             generation: row.get("generation")?,
             source_task: row.get("source_task")?,
+            filed_by: row.get("filed_by")?,
             fault: row.get("fault")?,
             edge_case: row.get("edge_case")?,
             why: row.get("why")?,
@@ -324,6 +328,21 @@ const OWNER_DECIDED: &str = "
     WHERE source = 'lead' AND EXISTS (SELECT 1 FROM events e WHERE e.task = tasks.id
         AND e.text LIKE '#' || tasks.id || ' is in Incoming%');";
 
+/// Where the task that filed a suggestion is told: a follow-up has it as its source task, and
+/// what a developer or a failing check filed has it in the event that says the item is in
+/// Incoming, as "#N cannot pass its check until it is …" or "part of #N can be tried only in …".
+const FILED_BY: &str = "
+    UPDATE tasks SET filed_by = coalesce(source_task,
+        (SELECT NULLIF(CAST(substr(before, length(rtrim(before, '0123456789')) + 1) AS INTEGER), 0)
+         FROM (SELECT substr(e.text, 1, instr(e.text, m.marker) - 1) AS before
+               FROM events e,
+                 (SELECT ' cannot pass its check until it is ' AS marker
+                  UNION ALL SELECT ' can be tried only in a special environment.') m
+               WHERE e.task = tasks.id AND e.text LIKE '#' || tasks.id || ' is in Incoming: %'
+                 AND instr(e.text, m.marker) > 0
+               LIMIT 1)))
+    WHERE owner_decision IS NOT NULL;";
+
 /// Earlier versions did not record what a git step did: they took the one named `deliver` for the
 /// delivery and every other for a merge, and so do these rows.
 const WHAT_GIT_DID: &str = "
@@ -333,7 +352,7 @@ const WHAT_GIT_DID: &str = "
 /// Databases made before a column existed get it here. A new database gets it from the schema.
 fn add_new_columns(conn: &Connection) -> Result<()> {
     // With what fills the column for the rows that are there.
-    const COLUMNS: [(&str, &str, &str, &str); 16] = [
+    const COLUMNS: [(&str, &str, &str, &str); 17] = [
         ("tasks", "fault", "INTEGER NOT NULL DEFAULT 0", ""),
         ("tasks", "edge_case", "INTEGER NOT NULL DEFAULT 0", ""),
         // The newest step there was when the owner last changed the files while a review was
@@ -343,6 +362,13 @@ fn add_new_columns(conn: &Connection) -> Result<()> {
         ("tasks", "limits", "TEXT NOT NULL DEFAULT ''", ""),
         // What the owner decided before is new to the Lead.
         ("tasks", "owner_decision", "TEXT", OWNER_DECIDED),
+        // Which task's work led to a suggestion.
+        (
+            "tasks",
+            "filed_by",
+            "INTEGER REFERENCES tasks(id)",
+            FILED_BY,
+        ),
         // Older discussions are summarized once they grow again.
         ("topics", "asked", "TEXT NOT NULL DEFAULT ''", ""),
         ("topics", "summary", "TEXT NOT NULL DEFAULT ''", ""),
@@ -594,10 +620,10 @@ impl Db {
         self.conn.execute(
             "INSERT INTO tasks (title, goal, in_scope, out_scope, details, criteria, complexity,
                workflow, state, position, source, generation, source_task, why, who, if_skipped,
-               advice, created, fault, edge_case, owner_decision)
+               advice, created, fault, edge_case, filed_by, owner_decision)
              VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,
                (SELECT coalesce(max(position), 0) + 1 FROM tasks),
-               ?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,
+               ?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,coalesce(?20, ?12),
                -- What an agent or the program puts into Incoming is a suggestion.
                CASE WHEN ?10 = 'lead' AND ?9 = 'incoming' THEN '' END)",
             params![
@@ -619,7 +645,8 @@ impl Db {
                 task.advice,
                 now(),
                 task.fault,
-                task.edge_case
+                task.edge_case,
+                task.filed_by
             ],
         )?;
         let id = self.conn.last_insert_rowid();
@@ -1348,15 +1375,17 @@ mod tests {
         let conn = Connection::open_in_memory().unwrap();
         add_new_columns(&conn).unwrap();
         conn.execute_batch(
-            "CREATE TABLE tasks (id INTEGER PRIMARY KEY, source TEXT, state TEXT, sentence TEXT);
+            "CREATE TABLE tasks (id INTEGER PRIMARY KEY, source TEXT, state TEXT, sentence TEXT,
+               source_task INTEGER);
              CREATE TABLE events (id INTEGER PRIMARY KEY, task INTEGER, text TEXT);
-             INSERT INTO tasks VALUES (4, 'owner', 'canceled', 'No.'),
-               (5, 'lead', 'canceled', 'Not important'),
-               (6, 'lead', 'canceled', 'The Lead rejected it: Too small.'),
-               (7, 'lead', 'done', 'Delivered.'), (8, 'lead', 'incoming', ''),
-               (9, 'lead', 'done', 'Delivered.'),
-               (10, 'lead', 'canceled', 'The Lead rejected it: Too small.'),
-               (11, 'lead', 'canceled', 'Skip this week.');
+             INSERT INTO tasks VALUES (4, 'owner', 'canceled', 'No.', NULL),
+               (5, 'lead', 'canceled', 'Not important', NULL),
+               (6, 'lead', 'canceled', 'The Lead rejected it: Too small.', NULL),
+               (7, 'lead', 'done', 'Delivered.', 4), (8, 'lead', 'incoming', '', NULL),
+               (9, 'lead', 'done', 'Delivered.', NULL),
+               (10, 'lead', 'canceled', 'The Lead rejected it: Too small.', NULL),
+               (11, 'lead', 'canceled', 'Skip this week.', NULL),
+               (12, 'lead', 'incoming', '', NULL), (13, 'lead', 'incoming', '', NULL);
              INSERT INTO events (task, text) VALUES
                (5, '#5 is in Incoming: A'), (6, '#6 is in Incoming: B'),
                (7, '#7 is in Incoming: C'), (8, '#8 is in Incoming: D'),
@@ -1367,7 +1396,9 @@ mod tests {
                (9, '#9 is incoming. Returned by the owner.'),
                (10, '#10 is incoming. Returned by the owner.'),
                (9, '#9 is ready. The Lead chose it: Worth it.'),
-               (11, '#11 is queued, as scheduled: review.');",
+               (11, '#11 is queued, as scheduled: review.'),
+               (12, '#12 is in Incoming: G. #6 cannot pass its check until it is solved.'),
+               (13, '#13 is in Incoming: H. Until it is done, part of #5 can be tried only in a special environment.');",
         )
         .unwrap();
         for _ in 0..2 {
@@ -1387,7 +1418,20 @@ mod tests {
                 |r| r.get(0),
             )
             .unwrap();
-        assert_eq!(decided, "4:none 5:new 6: 7:new 8: 9: 10: 11:none");
+        assert_eq!(decided, "4:none 5:new 6: 7:new 8: 9: 10: 11:none 12: 13:");
+        // Which task led to a suggestion: its source task, or the one named where it was filed.
+        let filed: String = conn
+            .query_row(
+                "SELECT group_concat(id || ':' || coalesce(filed_by, 'none'), ' ')
+                 FROM tasks",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(
+            filed,
+            "4:none 5:none 6:none 7:4 8:none 9:none 10:none 11:none 12:6 13:5"
+        );
     }
 
     #[test]

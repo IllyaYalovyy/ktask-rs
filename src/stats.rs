@@ -71,6 +71,12 @@ pub struct Group {
     /// Complete runs of the full check that passed, and the time they took together.
     pub full_checks: i64,
     pub full_check_seconds: i64,
+    /// Suggestions that these tasks filed into Incoming; of them, the ones the owner took up or
+    /// rejected, and the ones the Lead rejected itself.
+    pub suggested: i64,
+    pub taken_up: i64,
+    pub owner_rejected: i64,
+    pub lead_rejected: i64,
     /// Only where the group is a period: all tasks, or one week.
     pub period: Option<Period>,
 }
@@ -121,6 +127,21 @@ impl Group {
             (
                 "Questions per task",
                 number(self.per(self.questions as f64), |v| format!("{v:.1}")),
+            ),
+            (
+                "Suggestions per task",
+                number(self.per(self.suggested as f64), |v| format!("{v:.1}")),
+            ),
+            (
+                "Suggestions you reject",
+                number(
+                    share(self.owner_rejected, self.owner_rejected + self.taken_up),
+                    percent,
+                ),
+            ),
+            (
+                "Lead's own rejections",
+                number(share(self.lead_rejected, self.suggested), percent),
             ),
             (
                 "Duplicate findings",
@@ -224,6 +245,14 @@ pub fn groups(db: &Db, by: &str, full_check: Option<&str>) -> Result<Vec<Group>>
                AND state = 'passed' AND dir <> '' AND command = ?1))"
         )
     };
+    // What the tasks of a group filed into Incoming. The owner's decision stands only while
+    // `owner_decision` says so; the Lead's own rejection is told by its sentence.
+    let suggestions = |which: &str| {
+        format!(
+            "sum((SELECT count(*) FROM tasks s WHERE s.filed_by = t.id
+               AND s.owner_decision IS NOT NULL{which}))"
+        )
+    };
     let query = format!(
         "SELECT {key} AS name, count(*),
            sum(t.run = 1 AND NOT EXISTS (SELECT 1 FROM steps WHERE task = t.id AND round > 0)),
@@ -236,7 +265,7 @@ pub fn groups(db: &Db, by: &str, full_check: Option<&str>) -> Result<Vec<Group>>
            {}, {},
            coalesce(sum(t.closed - t.started), 0),
            sum((SELECT count(*) FROM events WHERE task = t.id AND text LIKE '%is blocked.%')),
-           {}, {}, {}, {}
+           {}, {}, {}, {}, {}, {}, {}, {}
          FROM tasks t WHERE t.state = 'done' AND NOT t.manual
          GROUP BY name ORDER BY max(t.closed) DESC",
         spent("= 'check'"),
@@ -245,6 +274,13 @@ pub fn groups(db: &Db, by: &str, full_check: Option<&str>) -> Result<Vec<Group>>
         findings(" AND label = 'duplicate'"),
         full_checks("count(*)"),
         full_checks("sum(finished - started)"),
+        suggestions(""),
+        suggestions(" AND s.state <> 'canceled' AND s.owner_decision <> ''"),
+        suggestions(" AND s.state = 'canceled' AND s.owner_decision <> ''"),
+        suggestions(
+            " AND s.state = 'canceled' AND s.owner_decision = ''
+               AND s.sentence LIKE 'The Lead rejected it:%'"
+        ),
     );
     let mut statement = db.conn.prepare(&query)?;
     let rows = statement.query_map([full_check.unwrap_or_default()], |r| {
@@ -265,6 +301,10 @@ pub fn groups(db: &Db, by: &str, full_check: Option<&str>) -> Result<Vec<Group>>
             duplicates: r.get(13)?,
             full_checks: r.get(14)?,
             full_check_seconds: r.get(15)?,
+            suggested: r.get(16)?,
+            taken_up: r.get(17)?,
+            owner_rejected: r.get(18)?,
+            lead_rejected: r.get(19)?,
             period: None,
         })
     })?;
