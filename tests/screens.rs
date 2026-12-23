@@ -959,6 +959,45 @@ fn the_queue_screen_says_why_the_next_task_is_held_back() {
 }
 
 #[test]
+fn current_says_the_whole_reason_the_queue_stopped_also_when_it_is_long() {
+    World::on_own_disk(|world| {
+        let fails = "echo error: no permission >&2; exit 2";
+        world.project_setting("cleanup: null", &format!("cleanup: '{fails}'"));
+        world.fill(90);
+        world.ok(&["add", "Alpha"]);
+        let mut screen = Terminal::open(world, 110, 32);
+        screen.until("Ready. Run starts #1.");
+        screen.keys("r");
+        let told = format!(
+            "Stopped: The next task waits in the queue: the disk with {} is {} full, and the limit \
+             is 75%, also after the cleanup command in project.yaml ran. Free space, or change \
+             disk_limit_percent in project.yaml (0 turns the check off), then press Run. \
+             The last cleanup did not work: `{fails}` ended with exit code 2: error: no permission. \
+             Fix the cleanup command in project.yaml.",
+            world.path("toy").display(),
+            world.used_percent()
+        );
+        // The text is read from inside the frame of the box that holds it.
+        let inside = |s: &str| {
+            s.lines()
+                .map(|row| {
+                    row.trim_start_matches('│')
+                        .trim_end_matches('│')
+                        .trim()
+                        .to_owned()
+                })
+                .collect::<Vec<_>>()
+                .join("\n")
+        };
+        let shown = screen.wait("the whole reason on Current", |s| {
+            shows_wrapped(&inside(s), &told)
+        });
+        assert!(shown.contains("[r Run]"), "{shown}");
+        screen.quit();
+    });
+}
+
+#[test]
 fn pause_and_order_the_queue_in_a_small_terminal() {
     let world = World::new();
     world.fake("work.1.sh", "sleep 600");

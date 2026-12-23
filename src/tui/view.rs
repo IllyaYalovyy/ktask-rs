@@ -588,11 +588,7 @@ fn draw_current(app: &mut App, frame: &mut Frame, area: Rect) {
     };
     let standing = app.card().map_or("", |c| c.standing(&task));
     let (_, color) = state_style(standing);
-    top.extend(
-        wrap(&situation, width, Style::new().fg(color).bold())
-            .into_iter()
-            .take(4),
-    );
+    top.extend(wrap(&situation, width, Style::new().fg(color).bold()));
     if let Some(workflow) = &app.data.workflow {
         let checks = app.card().map(|c| c.project.settings.checks.clone());
         let checks = checks.unwrap_or_default();
