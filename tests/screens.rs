@@ -1824,6 +1824,42 @@ fn refused_mark_done(world: &World, width: u16, height: u16) -> Terminal {
 }
 
 #[test]
+fn each_existing_task_is_edited_under_a_name_of_its_own() {
+    let world = World::new();
+    world.ok(&["add", "First"]);
+    world.ok(&["add", "Second"]);
+    editor(
+        &world,
+        r#"echo "$1" >> "$FAKE/opened"; n=$(wc -l < "$FAKE/opened"); touch "$FAKE/edited.$n"
+[ "$n" = 3 ] && sed -i 's/^First$/Third/' "$1""#,
+    );
+    let mut screen = Terminal::open(&world, 120, 32);
+    screen.until("Ready.");
+    // The editor returns to the place it remembers for a name, so one task's name must
+    // not be another's, and must be the same each time that task is edited.
+    screen.keys("2");
+    screen.until("Second");
+    // The first task, the second, the first again.
+    for (time, key) in ["e", "\x1b[Be", "\x1b[Ae"].iter().enumerate() {
+        screen.keys(key);
+        world.until_exists(&format!("edited.{}", time + 1));
+    }
+    // Only a saved change is told, and tells that the editor has been left.
+    screen.until("#1 is saved.");
+    screen.quit();
+    let opened = std::fs::read_to_string(world.path("fake/opened")).unwrap();
+    let opened: Vec<&str> = opened.lines().collect();
+    assert_eq!(opened.len(), 3, "{opened:?}");
+    assert!(
+        opened[0] == opened[2] && opened[1] != opened[0],
+        "{opened:?}"
+    );
+    // A settings file is opened as `.edit-<pid>-<file name>`, so a prompt named `task-1.md`
+    // must not get the name of task #1.
+    assert!(opened[0].ends_with(".task-1.md"), "{opened:?}");
+}
+
+#[test]
 fn the_key_a_refusal_names_works_on_the_first_press() {
     let world = stopped_delivery();
     let mut screen = refused_mark_done(&world, 120, 32);

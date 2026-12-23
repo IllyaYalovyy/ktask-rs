@@ -1639,7 +1639,7 @@ impl App {
         let (suffix, before) = match self.draft.take() {
             Some((of, suffix, text)) if of == id => (suffix, text),
             _ if id.is_none() => (files::fresh_suffix(), text::to_document(&task)),
-            _ => (".md".into(), text::to_document(&task)),
+            _ => (files::task_suffix(task.id), text::to_document(&task)),
         };
         let after = suspended(terminal, || files::edit_text(&before, &suffix, &project))?;
         if after == before {

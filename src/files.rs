@@ -743,6 +743,15 @@ pub fn fresh_suffix() -> String {
     format!("-{}.md", now.unwrap_or_default().as_nanos())
 }
 
+/// The `suffix` for an existing task's document: the same name every time that task is
+/// edited and another for each other task, so that the editor returns the owner to their
+/// place in that task and not to where they left a different one. It begins with a dot,
+/// where the suffix of a settings file (`-<file name>`) and of a new task's form
+/// (`fresh_suffix`) begin with a dash, so that no file's name can ever be a task's.
+pub fn task_suffix(id: i64) -> String {
+    format!(".task-{id}.md")
+}
+
 /// Opens the owner's editor on `text` and returns what they saved.
 pub fn edit_text(text: &str, suffix: &str, project: &Project) -> Result<String> {
     let name = format!(".edit-{}{suffix}", std::process::id());

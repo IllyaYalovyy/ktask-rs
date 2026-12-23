@@ -320,7 +320,8 @@ pub fn main() -> Result<()> {
         }
         Cmd::Edit { id } => {
             let mut task = db.task(id)?;
-            let document = files::edit_text(&text::to_document(&task), ".md", &project)?;
+            let document =
+                files::edit_text(&text::to_document(&task), &files::task_suffix(id), &project)?;
             text::from_document(&document, &mut task)?;
             project.workflow(&task.workflow)?;
             db.update(&task)?;
