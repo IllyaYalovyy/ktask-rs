@@ -2476,6 +2476,33 @@ fn the_cleanup_command_runs_after_each_delivered_task_and_a_failure_stops_nothin
 }
 
 #[test]
+fn a_cleanup_that_failed_once_is_told_until_the_queue_is_started_again() {
+    let world = World::new();
+    std::fs::write(world.path("toy/.git/info/exclude"), "build\n").unwrap();
+    world.project_setting("cleanup: null", "cleanup: 'rm -r build'");
+    // The first cleanup finds no build to remove; the second one works.
+    world.fake("work.1.sh", "touch ok");
+    world.fake("work.2.sh", "touch ok; mkdir build");
+    world.fake("work.3.sh", "touch ok; mkdir build");
+    world.ok(&["add", "First"]);
+    world.ok(&["add", "Second"]);
+    world.ok(&["run"]);
+    let status = world.ok(&["status"]);
+    let told = "The queue is empty. A cleanup did not work: `rm -r build` ended with exit code 1";
+    assert!(status.contains(told), "{status}");
+    assert!(
+        status
+            .contains("The same command has worked since. This note goes away when you press Run."),
+        "{status}"
+    );
+    assert!(!status.contains("Fix the cleanup command"), "{status}");
+    // Run again: the failure was read, and the command works.
+    world.ok(&["add", "Third"]);
+    world.ok(&["run"]);
+    assert!(!world.ok(&["status"]).contains("did not work"));
+}
+
+#[test]
 fn pause_and_stop_keep_the_work_and_run_goes_on() {
     let world = World::new();
     world.fake(

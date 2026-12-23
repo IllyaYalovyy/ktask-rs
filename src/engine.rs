@@ -327,6 +327,7 @@ pub fn run(project: Project) -> Result<()> {
     alive.lock()?;
     let crew = Crew::open(project, true)?;
     crew.db.set_meta("control", "")?;
+    crew.db.note_runner_start()?;
     // What an earlier version left is settled before this runner writes its own.
     crew.db.recover_stop(DIED)?;
     // Stays if this process ends before it can say how it ended.

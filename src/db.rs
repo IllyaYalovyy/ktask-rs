@@ -114,6 +114,14 @@ impl Task {
     }
 }
 
+/// A cleanup that failed: what went wrong, how many times since a runner was last started, and
+/// whether the newest cleanup of the same command failed too.
+pub struct CleanupFailure {
+    pub sentence: String,
+    pub times: u32,
+    pub still: bool,
+}
+
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct StepRow {
     pub id: i64,
@@ -919,20 +927,58 @@ impl Db {
         Ok(asked > 0)
     }
 
-    /// What went wrong the last time `command` cleaned up the project's folder, if it failed then.
-    pub fn cleanup_failed(&self, command: &str) -> Result<Option<String>> {
-        Ok(self
+    /// Remembers the newest step at the moment a runner starts: what failed before it was there
+    /// for the owner to read.
+    pub fn note_runner_start(&self) -> Result<()> {
+        let newest: i64 =
+            self.conn
+                .query_row("SELECT COALESCE(max(id), 0) FROM steps", [], |r| r.get(0))?;
+        self.set_meta("runner_started_after", &newest.to_string())
+    }
+
+    /// How `command` failed when it cleaned up the project's folder: the last time, if it failed
+    /// then, and otherwise the newest failure since a runner was last started, if there was one.
+    pub fn cleanup_failed(&self, command: &str) -> Result<Option<CleanupFailure>> {
+        let cleanups = "task IS NULL AND step='cleanup' AND command=?1";
+        let newest: Option<(i64, String, String)> = self
             .conn
             .query_row(
-                "SELECT state, sentence FROM steps
-                  WHERE task IS NULL AND step='cleanup' AND command=?1
-                    AND state IN ('passed','failed')
-                  ORDER BY id DESC LIMIT 1",
+                &format!(
+                    "SELECT id, state, sentence FROM steps
+                      WHERE {cleanups} AND state IN ('passed','failed')
+                      ORDER BY id DESC LIMIT 1"
+                ),
                 [command],
-                |r| Ok((r.get::<_, String>(0)?, r.get::<_, String>(1)?)),
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
             )
-            .optional()?
-            .and_then(|(state, sentence)| (state == "failed").then_some(sentence)))
+            .optional()?;
+        let Some((worked, state, sentence)) = newest else {
+            return Ok(None);
+        };
+        if state == "failed" {
+            return Ok(Some(CleanupFailure {
+                sentence,
+                times: 1,
+                still: true,
+            }));
+        }
+        // Only failures before the success just read, so it is one that came after them.
+        let mark: i64 = self.meta("runner_started_after")?.parse().unwrap_or(0);
+        let (times, sentence): (u32, Option<String>) = self.conn.query_row(
+            &format!(
+                "SELECT count(*), (SELECT sentence FROM steps WHERE {cleanups} AND state='failed'
+                                     AND id BETWEEN ?2 AND ?3
+                                     ORDER BY id DESC LIMIT 1)
+                   FROM steps WHERE {cleanups} AND state='failed' AND id BETWEEN ?2 AND ?3"
+            ),
+            params![command, mark + 1, worked],
+            |r| Ok((r.get(0)?, r.get(1)?)),
+        )?;
+        Ok(sentence.map(|sentence| CleanupFailure {
+            sentence,
+            times,
+            still: false,
+        }))
     }
 
     /// Why the runner does nothing, if all it has begun waits. The Lead's replies to the owner

@@ -1,6 +1,6 @@
 //! The command line: everything the screens can do, for scripts and for other agents.
 use crate::{
-    db::{Db, StepRow, Task},
+    db::{CleanupFailure, Db, StepRow, Task},
     engine::{self, Runner},
     files::{self, Home, Origin, Project},
     shutdown::{self, Entry, Kind},
@@ -635,10 +635,26 @@ pub fn situation(project: &Project, db: &Db, runner: &Runner) -> Result<String> 
         None => None,
     };
     Ok(match failed {
-        Some(failure) => format!(
+        Some(CleanupFailure {
+            sentence,
+            still: true,
+            ..
+        }) => format!(
             "{now} The last cleanup did not work: {} Fix the cleanup command in project.yaml.",
-            text::ended(&failure)
+            text::ended(&sentence)
         ),
+        Some(CleanupFailure {
+            sentence, times, ..
+        }) => {
+            let which = match times {
+                1 => "A cleanup did not work".to_owned(),
+                times => format!("A cleanup did not work {times} times. The last time"),
+            };
+            format!(
+                "{now} {which}: {} The same command has worked since. This note goes away when you press Run.",
+                text::ended(&sentence)
+            )
+        }
         None => now,
     })
 }
