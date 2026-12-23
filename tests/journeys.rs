@@ -1,6 +1,6 @@
 //! What the owner relies on, from a task to its delivery, through the real program.
 mod support;
-use support::{FILLS_THE_DISK, World};
+use support::{FILLS_THE_DISK, World, stats_without_the_day};
 
 #[test]
 fn one_developer_takes_a_task_from_the_goal_to_the_delivery() {
@@ -3999,7 +3999,12 @@ fn the_statistics_and_the_export_say_how_many_suggestions_the_owner_rejects() {
     for by in ["all", "workflow", "prompts", "model", "week"] {
         let here = world.ok(&["stats", by]);
         assert!(here.contains("Suggestions you reject 50%"), "{by}: {here}");
-        assert_eq!(world.there(&["stats", by]), here, "{by}");
+        let there = world.there(&["stats", by]);
+        assert_eq!(
+            stats_without_the_day(&there),
+            stats_without_the_day(&here),
+            "{by}"
+        );
     }
 }
 
@@ -4204,7 +4209,11 @@ fn everything_about_a_project_reaches_another_computer() {
         &["files", "show", "workflows/team/mine.yaml"],
         &["files", "show", "tasks/team/paint.md"],
     ] {
-        assert_eq!(world.there(look), world.ok(look), "{look:?}");
+        let (mut there, mut here) = (world.there(look), world.ok(look));
+        if look[0] == "stats" {
+            (there, here) = (stats_without_the_day(&there), stats_without_the_day(&here));
+        }
+        assert_eq!(there, here, "{look:?}");
     }
     let same = world
         .command("diff", ".")

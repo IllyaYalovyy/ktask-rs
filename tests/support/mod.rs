@@ -15,6 +15,35 @@ const OWN_DISK: &str = "KTASK_TEST_OWN_DISK";
 /// A developer's script that leaves the project's own disk far above the default limit.
 pub const FILLS_THE_DISK: &str = "touch ok; head -c 90000000 /dev/zero > fill";
 
+/// What `stats` printed, without what depends on the day it is asked: the weeks in which nothing
+/// was delivered, which exist only once their Monday has begun, and this week's growth of the
+/// backlog under "All tasks". Two reads on either side of a Monday differ in them although the
+/// project is the same.
+pub fn stats_without_the_day(stats: &str) -> String {
+    let mut groups: Vec<Vec<&str>> = Vec::new();
+    for line in stats.split_inclusive('\n') {
+        match groups.last_mut() {
+            Some(group) if line.starts_with(' ') => group.push(line),
+            _ => groups.push(vec![line]),
+        }
+    }
+    groups
+        .into_iter()
+        .filter(|group| {
+            let idle = group
+                .iter()
+                .any(|line| line.starts_with("  Delivered") && line.trim_end().ends_with(" 0"));
+            !(idle && group[0].starts_with("Week of "))
+        })
+        .flat_map(|group| {
+            let all = group[0].starts_with("All tasks");
+            group
+                .into_iter()
+                .filter(move |line| !(all && line.starts_with("  Backlog growth, week")))
+        })
+        .collect()
+}
+
 pub struct World {
     pub dir: PathBuf,
     /// Where ktask-mk4 keeps its state: `mk4` in the folder of the world, unless a test puts it
