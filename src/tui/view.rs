@@ -115,11 +115,21 @@ fn problem_lines(app: &App, width: u16) -> Vec<Line<'static>> {
 
 /// What the last action had to say, in full, or else where to get help.
 fn notice_lines(app: &App, width: u16) -> Vec<Line<'static>> {
-    if app.notice.is_empty() {
-        vec![Line::styled("? help   q quit", QUIET)]
-    } else {
-        wrap(&app.notice, width, Style::new().fg(Color::Yellow))
+    let style = Style::new().fg(Color::Yellow);
+    let mut lines: Vec<_> = app
+        .delivery_notices()
+        .flat_map(|text| wrap(&text, width, style))
+        .collect();
+    if !app.delivery_result.is_empty() {
+        lines.extend(wrap(&app.delivery_result, width, style));
     }
+    if app.dialog.is_none() && !app.notice.is_empty() {
+        lines.extend(wrap(&app.notice, width, style));
+    }
+    if lines.is_empty() {
+        lines.push(Line::styled("? help   q quit", QUIET));
+    }
+    lines
 }
 
 /// The buttons, wrapped so that none is ever hidden.

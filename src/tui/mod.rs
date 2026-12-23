@@ -19,7 +19,10 @@ use crossterm::event::{
 use crossterm::terminal::{BeginSynchronizedUpdate, EndSynchronizedUpdate};
 use data::{Card, Data, Viewer};
 use ratatui::layout::{Position, Rect};
-use std::time::{Duration, Instant};
+use std::{
+    thread::{self, JoinHandle},
+    time::{Duration, Instant},
+};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Screen {
@@ -139,6 +142,7 @@ impl Purpose {
     }
 }
 
+#[derive(Clone)]
 pub struct Dialog {
     pub title: String,
     pub text: String,
@@ -192,6 +196,43 @@ pub struct List {
     pub detail: usize,
 }
 
+/// A Mark done runs with its own database connection. The screen's shutdown entry
+/// stays alive until this worker and the Git commands it uses have ended.
+struct Delivery {
+    project: String,
+    task: i64,
+    worker: JoinHandle<Result<Option<String>>>,
+    dialog: Dialog,
+}
+
+impl Delivery {
+    fn progress(&self) -> String {
+        format!(
+            "{} #{}: Marking done and delivering any changes…",
+            self.project, self.task
+        )
+    }
+
+    fn finish(self) -> (String, Option<Dialog>) {
+        let (what, refused) = match self.worker.join() {
+            Ok(Ok(Some(commit))) => (
+                format!("Marked as done. Changes delivered as {commit}."),
+                false,
+            ),
+            Ok(Ok(None)) => ("Marked as done.".into(), false),
+            Ok(Err(error)) => (format!("Mark done failed: {error:#}"), true),
+            Err(_) => (
+                "Mark done ended unexpectedly. Check the task before trying again.".into(),
+                true,
+            ),
+        };
+        (
+            format!("{} #{}: {what}", self.project, self.task),
+            refused.then_some(self.dialog),
+        )
+    }
+}
+
 pub struct App {
     pub home: Home,
     pub cards: Vec<Card>,
@@ -217,6 +258,10 @@ pub struct App {
     pub dialog: Option<Dialog>,
     pub help: bool,
     pub notice: String,
+    deliveries: Vec<Delivery>,
+    /// Refusals from tasks the owner was no longer looking at when their delivery ended.
+    refused_deliveries: Vec<(Dialog, String)>,
+    pub delivery_result: String,
     /// Why each project that is missing from the list cannot be opened.
     pub unusable: Vec<String>,
     /// A task document that could not be read, with the end of its file's name; the next
@@ -245,6 +290,15 @@ pub fn open(home: Home, project: Option<Project>, entry: Entry) -> Result<()> {
     )
     .ok();
     ratatui::restore();
+    // A quit or terminal error must not abandon a delivery or its Git helpers.
+    for delivery in app.deliveries.drain(..) {
+        println!("{}", delivery.progress());
+        let (message, refused) = delivery.finish();
+        println!("{message}");
+        if let Some(dialog) = refused {
+            app.refused_deliveries.push((dialog, message));
+        }
+    }
     if shutdown::asked(&app.home) {
         println!("The screens were closed by `ktask-mk4 shutdown`.");
         app.keep_unsent();
@@ -279,6 +333,9 @@ impl App {
             dialog: None,
             help: false,
             notice: String::new(),
+            deliveries: Vec::new(),
+            refused_deliveries: Vec::new(),
+            delivery_result: String::new(),
             unusable: Vec::new(),
             draft: None,
             hits: Vec::new(),
@@ -305,6 +362,10 @@ impl App {
         let mut looked = Instant::now();
         let mut draw = true;
         while !self.quit && !shutdown::asked(&self.home) {
+            if self.finish_deliveries() {
+                self.refresh(true)?;
+                draw = true;
+            }
             if draw {
                 // The terminal shows the frame at once, never half of it.
                 crossterm::execute!(std::io::stdout(), BeginSynchronizedUpdate)?;
@@ -363,7 +424,14 @@ impl App {
             _ => None,
         };
         if let Some(action) = action {
+            // A click beside a dialog must not act on what lies behind it or clear a refusal.
+            if self.dialog.is_some() && !matches!(action, Action::Confirm | Action::Dismiss) {
+                return;
+            }
             self.notice.clear();
+            if self.dialog.is_none() {
+                self.delivery_result.clear();
+            }
             if let Err(error) = self.act(action, terminal) {
                 self.notice = format!("{error:#}");
                 if shutdown::asked(&self.home) {
@@ -376,20 +444,33 @@ impl App {
     /// Writes what the owner had typed but not sent, and a task that still has to be corrected,
     /// to files.
     fn keep_unsent(&mut self) {
-        let dialog = self.dialog.take().filter(|d| d.purpose.is_writing());
-        let dialog = dialog.map(|d| (d.title, d.text));
+        let dialogs = self
+            .dialog
+            .take()
+            .into_iter()
+            .chain(
+                std::mem::take(&mut self.refused_deliveries)
+                    .into_iter()
+                    .map(|(dialog, _)| dialog),
+            )
+            .filter(|d| d.purpose.is_writing())
+            .map(|d| (d.title, d.text, d.project));
         let draft = self.draft.take().map(|(id, _, text)| {
             let task = id.map_or("a new task".into(), |id| format!("#{id}"));
-            (format!("Text of {task}"), text)
+            (format!("Text of {task}"), text, None)
         });
         let dir = self
             .card()
             .map_or(self.home.0.clone(), |c| c.project.dir.clone());
-        for (number, (title, text)) in dialog.into_iter().chain(draft).enumerate() {
+        for (number, (title, text, project)) in dialogs.chain(draft).enumerate() {
             if text.trim().is_empty() {
                 continue;
             }
-            let file = dir.join(format!(
+            let folder = project
+                .map(|name| self.home.0.join("projects").join(name))
+                .filter(|folder| folder.is_dir())
+                .unwrap_or_else(|| dir.clone());
+            let file = folder.join(format!(
                 "unsent-{}-{}-{number}.md",
                 crate::db::now(),
                 std::process::id()
@@ -597,8 +678,98 @@ impl App {
         None
     }
 
+    fn finish_deliveries(&mut self) -> bool {
+        let mut finished = Vec::new();
+        let mut pending = Vec::new();
+        let mut changed = false;
+        for delivery in self.deliveries.drain(..) {
+            if delivery.worker.is_finished() {
+                changed = true;
+                let (message, refused) = delivery.finish();
+                if let Some(dialog) = refused {
+                    self.refused_deliveries.push((dialog, message));
+                } else {
+                    finished.push(message);
+                }
+            } else {
+                pending.push(delivery);
+            }
+        }
+        self.deliveries = pending;
+        if !finished.is_empty() {
+            self.delivery_result = finished.join("\n");
+        }
+        if changed
+            && self.dialog.is_none()
+            && let Some(task) = self.task()
+        {
+            self.reopen_delivery_refusal(task.id);
+        }
+        changed
+    }
+
+    fn reopen_delivery_refusal(&mut self, task: i64) -> bool {
+        let Some(project) = self.card().map(|card| &card.project.name) else {
+            return false;
+        };
+        let Some(index) = self.refused_deliveries.iter().position(|(dialog, _)| {
+            dialog.project.as_ref() == Some(project) && dialog.purpose == Purpose::MarkDone(task)
+        }) else {
+            return false;
+        };
+        let (mut dialog, message) = self.refused_deliveries.remove(index);
+        dialog.scroll = 0;
+        self.notice = message;
+        self.dialog = Some(dialog);
+        true
+    }
+
+    pub fn delivery_notices(&self) -> impl Iterator<Item = String> + '_ {
+        self.deliveries.iter().map(Delivery::progress).chain(
+            self.refused_deliveries.iter().filter_map(|(dialog, _)| {
+                let Purpose::MarkDone(task) = dialog.purpose else { return None; };
+                let project = dialog.project.as_deref()?;
+                Some(format!("{project} #{task}: Mark done failed. Open its task and choose Mark done to read the refusal and retry."))
+            })
+        )
+    }
+
+    fn delivery_prevents(&self, action: Action) -> bool {
+        let Some(card) = self.card() else {
+            return false;
+        };
+        let Some(delivery) = self
+            .deliveries
+            .iter()
+            .find(|d| d.project == card.project.name)
+        else {
+            return false;
+        };
+        match action {
+            Action::Run
+            | Action::Pause
+            | Action::Stop
+            | Action::Done
+            | Action::ExportProject
+            | Action::RemoveProject => true,
+            Action::Cancel
+            | Action::Demote
+            | Action::Retry
+            | Action::ApproveChange
+            | Action::Edit => self.task().is_some_and(|task| task.id == delivery.task),
+            _ => false,
+        }
+    }
+
     /// The actions that make sense now, with their keys: the only list of them.
     pub fn actions(&self) -> Vec<(char, &'static str, Action)> {
+        self.available_actions()
+            .into_iter()
+            .filter(|&(_, _, action)| !self.delivery_prevents(action))
+            .collect()
+    }
+
+    fn available_actions(&self) -> Vec<(char, &'static str, Action)> {
         if let Some(viewer) = &self.viewer {
             let follow = if viewer.follow { "Following" } else { "Follow" };
             return vec![
@@ -818,9 +989,8 @@ impl App {
     }
 
     fn act(&mut self, action: Action, terminal: &mut ratatui::DefaultTerminal) -> Result<()> {
-        // A click beside a dialog must not act on what lies behind it.
-        if self.dialog.is_some() && !matches!(action, Action::Confirm | Action::Dismiss) {
-            return Ok(());
+        if self.delivery_prevents(action) {
+            bail!("Mark done is still in progress for this project.");
         }
         self.help = false;
         match action {
@@ -958,6 +1128,9 @@ impl App {
             }
             Action::Done => {
                 let id = self.chosen()?.id;
+                if self.reopen_delivery_refusal(id) {
+                    return Ok(());
+                }
                 let project = &self.card().context("no project")?.project;
                 let delivers = if crate::git::Repo::holds(project, id) {
                     format!(
@@ -1266,7 +1439,28 @@ impl App {
                 db.conn.execute("DELETE FROM topics WHERE id=?1", [id])?;
             }
             Purpose::CancelTask(id) => cli::cancel(db, *id, typed)?,
-            Purpose::MarkDone(id) => cli::mark_done(project, db, *id, typed)?,
+            Purpose::MarkDone(id) => {
+                if typed.is_empty() {
+                    bail!("Say why the task is done.");
+                }
+                let project = project.clone();
+                let name = project.name.clone();
+                let task = *id;
+                let reason = typed.to_owned();
+                let worker = thread::Builder::new().spawn(move || {
+                    if shutdown::asked(&project.home) {
+                        return Err(shutdown::Refused.into());
+                    }
+                    let db = Db::open(&project)?;
+                    cli::mark_done(&project, &db, task, &reason)
+                })?;
+                self.deliveries.push(Delivery {
+                    project: name,
+                    task,
+                    worker,
+                    dialog: dialog.clone(),
+                });
+            }
             Purpose::Search
             | Purpose::AddProject
             | Purpose::RemoveProject

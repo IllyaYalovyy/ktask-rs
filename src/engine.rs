@@ -96,6 +96,9 @@ fn free(project: &Project) -> Result<()> {
 pub fn claim(project: &Project) -> Result<File> {
     let file = File::create(project.dir.join("project.lock"))?;
     loop {
+        if shutdown::asked(&project.home) {
+            return Err(shutdown::Refused.into());
+        }
         // Also a runner of an earlier version, which holds only its own lock.
         free(project)?;
         match file.try_lock() {

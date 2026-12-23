@@ -1621,8 +1621,8 @@ fn the_selected_message_stays_selected_when_an_earlier_one_is_deleted_elsewhere(
     screen.quit();
 }
 
-#[test]
-fn mark_done_says_that_it_delivers_the_current_task_and_history_shows_it() {
+/// Kept work on the current task's branch, ready for the owner to mark done.
+fn stopped_delivery() -> World {
     let world = World::new();
     world.fake("work.1.sh", "echo half > half.txt");
     world.fake(
@@ -1631,15 +1631,225 @@ fn mark_done_says_that_it_delivers_the_current_task_and_history_shows_it() {
     );
     world.ok(&["add", "Say hello"]);
     world.ok(&["run"]);
+    world
+}
+
+#[test]
+fn mark_done_delivers_while_the_screen_works_and_history_shows_it() {
+    for accepts in [true, false] {
+        let world = stopped_delivery();
+        world.other_project(0);
+        let hook = world.path("toy/.git/hooks/pre-push");
+        let status = if accepts { 0 } else { 1 };
+        std::fs::write(
+            &hook,
+            format!(
+                "#!/bin/sh\ntouch \"$FAKE/pushing\"\nwhile [ ! -e \"$FAKE/go\" ]; do sleep 0.05; done\nexit {status}\n"
+            ),
+        )
+        .unwrap();
+        std::fs::set_permissions(&hook, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let mut screen = Terminal::open(&world, 120, 32);
+        screen.until("m Mark done");
+        screen.keys("m");
+        screen.until(
+            "Mark #1 as done. Its changes are committed and delivered to main as they are. Why?",
+        );
+        screen.keys("Good enough\r");
+        world.until_exists("pushing");
+        let progress = "toy #1: Marking done and delivering any changes";
+        let current = screen.until(progress);
+        assert!(!current.contains("m Mark done"), "{current}");
+        assert!(!current.contains("r Run"), "{current}");
+        // Navigate to another project while the push cannot yet finish.
+        screen.keys("0");
+        screen.until("In/Queue/Done");
+        screen.keys("\x1b[A");
+        screen.until("# other");
+        screen.keys("\r");
+        let other = screen.wait("the other project's Current screen", |s| {
+            s.starts_with(" other ") && s.contains("The queue is empty.")
+        });
+        assert!(other.contains(progress), "{other}");
+        assert!(world.published("half.txt").is_none());
+
+        world.fake("go", "");
+        if accepts {
+            screen.until("toy #1: Marked as done. Changes delivered as");
+            screen.keys("0");
+            screen.until("In/Queue/Done");
+            screen.keys("\x1b[B");
+            screen.until("# toy");
+            screen.keys("4");
+            screen.until("Delivered by you. Marked as done, and its changes were delivered");
+            assert_eq!(world.published("half.txt").as_deref(), Some("half\n"));
+        } else {
+            screen.until("toy #1: Mark done failed.");
+            assert!(world.published("half.txt").is_none());
+            screen.keys("0");
+            screen.until("In/Queue/Done");
+            screen.keys("\x1b[B");
+            screen.until("# toy");
+            screen.keys("1");
+            screen.until("m Mark done");
+            screen.keys("m");
+            screen.wait("the original reason and push refusal", |s| {
+                s.contains("Good enough") && s.contains("was refused: git push")
+            });
+            std::fs::remove_file(hook).unwrap();
+            screen.keys("\r");
+            screen.until("toy #1: Marked as done. Changes delivered as");
+            assert_eq!(world.published("half.txt").as_deref(), Some("half\n"));
+            assert!(world.ok(&["show", "1"]).contains("Good enough"));
+        }
+        screen.quit();
+    }
+}
+
+#[test]
+fn mark_done_keeps_the_reason_and_scrolls_a_long_refusal_on_repeated_tries() {
+    let world = stopped_delivery();
+    let hook = world.path("toy/.git/hooks/pre-push");
+    std::fs::write(
+        &hook,
+        "#!/bin/sh\n[ -e \"$FAKE/go\" ] && exit 0\nfor n in $(seq 1 40); do echo \"Hook diagnostic $n\" >&2; done\necho 'LAST HOOK DIAGNOSTIC' >&2\nexit 1\n",
+    ).unwrap();
+    std::fs::set_permissions(&hook, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let mut screen = Terminal::open(&world, 80, 20);
+    screen.until("m Mark done");
+    screen.keys("m");
+    screen.until("Mark #1 as done");
+    screen.keys("Good enough\r");
+    for _ in 0..2 {
+        screen.wait("the reason and scrollable refusal", |s| {
+            s.contains("Good enough") && s.contains("PgDn for more")
+        });
+        screen.keys(&"\x1b[6~".repeat(10));
+        let tail = screen.until("LAST HOOK DIAGNOSTIC");
+        assert!(tail.contains("Good enough"), "{tail}");
+        assert!(world.published("half.txt").is_none());
+        screen.keys("\r");
+    }
+    // The third refusal also retains the reason. Fix the hook and confirm again.
+    screen.wait("the third refusal", |s| {
+        s.contains("Good enough") && s.contains("PgDn for more")
+    });
+    world.fake("go", "");
+    screen.keys("\r");
+    screen.until("Marked as done. Changes delivered");
+    assert_eq!(world.published("half.txt").as_deref(), Some("half\n"));
+    assert!(world.ok(&["show", "1"]).contains("Good enough"));
+    screen.quit();
+}
+
+#[test]
+fn mark_done_does_not_wait_for_a_successful_fetch_helpers_stderr() {
+    let world = stopped_delivery();
+    let wrapper = world.path("bin/git");
+    std::fs::write(
+        &wrapper,
+        r#"#!/bin/sh
+PATH=${PATH#*:}; export PATH
+if [ "$1" = fetch ]; then
+    git "$@" || exit $?
+    (while [ -d "$FAKE" ] && [ ! -e "$FAKE/release-helper" ]; do sleep 0.05; done) </dev/null >/dev/null &
+    touch "$FAKE/helper-open"
+    exit 0
+fi
+exec git "$@"
+"#,
+    )
+    .unwrap();
+    std::fs::set_permissions(&wrapper, std::fs::Permissions::from_mode(0o755)).unwrap();
     let mut screen = Terminal::open(&world, 120, 32);
     screen.until("m Mark done");
     screen.keys("m");
-    screen.until(
-        "Mark #1 as done. Its changes are committed and delivered to main as they are. Why?",
-    );
+    screen.until("Mark #1 as done");
     screen.keys("Good enough\r");
-    screen.keys("4");
-    screen.until("Delivered by you. Marked as done, and its changes were delivered");
+    world.until_exists("helper-open");
+    screen.until("Marked as done. Changes delivered");
     assert_eq!(world.published("half.txt").as_deref(), Some("half\n"));
-    screen.quit();
+    assert!(world.ok(&["shutdown"]).contains("Everything has ended."));
+    assert!(screen.closed().contains("closed by `ktask-mk4 shutdown`"));
+    world.fake("release-helper", "");
+    world.until_gone();
+}
+
+#[test]
+fn shutdown_ends_a_mark_done_waiting_for_git() {
+    let world = stopped_delivery();
+    let file = world.path("bin/slow");
+    std::fs::write(&file, "#!/bin/sh\ntouch \"$FAKE/asking\"; sleep 600\n").unwrap();
+    std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o755)).unwrap();
+    world.git(
+        "toy",
+        &["config", "remote.origin.uploadpack", file.to_str().unwrap()],
+    );
+    let mut screen = Terminal::open(&world, 120, 32);
+    screen.until("m Mark done");
+    screen.keys("m");
+    screen.until("Mark #1 as done");
+    screen.keys("Good enough\r");
+    world.until_exists("asking");
+    screen.until("toy #1: Marking done and delivering any changes");
+    let said = world.ok(&["shutdown"]);
+    assert!(said.contains("Everything has ended."), "{said}");
+    assert!(screen.closed().contains("Mark done failed"));
+    world.until_gone();
+    assert!(world.published("half.txt").is_none());
+    assert!(world.ok(&["show", "1"]).contains("blocked"));
+}
+
+#[test]
+fn shutdown_waits_for_a_mark_done_commit_hook_to_end() {
+    let world = stopped_delivery();
+    world.project_setting("deliver: push", "deliver: local");
+    let hook = world.path("toy/.git/hooks/pre-commit");
+    std::fs::write(
+        &hook,
+        "#!/bin/sh\ntouch \"$FAKE/committing\"\nwhile [ ! -e \"$FAKE/go\" ]; do sleep 0.05; done\n",
+    )
+    .unwrap();
+    std::fs::set_permissions(&hook, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let mut screen = Terminal::open(&world, 120, 32);
+    screen.until("m Mark done");
+    screen.keys("m");
+    screen.until("Mark #1 as done");
+    screen.keys("Good enough\r");
+    world.until_exists("committing");
+    screen.until("toy #1: Marking done and delivering any changes");
+    let mut shutdown = world
+        .command(env!("CARGO_BIN_EXE_ktask-mk4"), "toy")
+        .arg("shutdown")
+        .stdout(std::process::Stdio::piped())
+        .spawn()
+        .unwrap();
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(20);
+    loop {
+        let requested = std::fs::read_dir(world.path("mk4/processes"))
+            .unwrap()
+            .flatten()
+            .any(|entry| entry.path().extension().is_some_and(|e| e == "end"));
+        if requested {
+            break;
+        }
+        assert!(
+            std::time::Instant::now() < deadline,
+            "shutdown did not begin"
+        );
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    assert!(shutdown.try_wait().unwrap().is_none());
+    world.fake("go", "");
+    let ended = shutdown.wait_with_output().unwrap();
+    assert!(ended.status.success());
+    assert!(String::from_utf8_lossy(&ended.stdout).contains("Everything has ended."));
+    assert!(
+        screen
+            .closed()
+            .contains("Marked as done. Changes delivered")
+    );
+    world.until_gone();
+    assert!(world.ok(&["show", "1"]).contains("done"));
+    assert_eq!(world.git("toy", &["show", "main:half.txt"]), "half");
 }

@@ -5020,3 +5020,58 @@ fn a_task_without_changes_is_marked_done_without_origin_or_its_folder() {
         String::from_utf8_lossy(&output.stderr)
     );
 }
+
+#[test]
+fn marking_done_without_delivery_closes_after_an_unrelated_database_write() {
+    let world = World::new();
+    world.ok(&["add", "Nothing to publish"]);
+    // Pause the checkout probe after Mark done has read its task, before it closes it.
+    let wrapper = world.path("bin/git");
+    std::fs::write(
+        &wrapper,
+        r#"#!/bin/sh
+PATH=${PATH#*:}; export PATH
+if [ "$1" = symbolic-ref ]; then
+    touch "$FAKE/probing"
+    while [ ! -e "$FAKE/go" ]; do sleep 0.05; done
+    git "$@"
+    status=$?
+    touch "$FAKE/probed"
+    exit "$status"
+fi
+exec git "$@"
+"#,
+    )
+    .unwrap();
+    use std::os::unix::fs::PermissionsExt;
+    std::fs::set_permissions(&wrapper, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let done = world
+        .command(env!("CARGO_BIN_EXE_ktask-mk4"), "toy")
+        .args(["done", "1", "No work needed"])
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .unwrap();
+    world.until_exists("probing");
+    let db = world.db();
+    db.execute_batch(
+        "BEGIN IMMEDIATE;
+         INSERT INTO events (at, text) VALUES (0, 'An unrelated event');",
+    )
+    .unwrap();
+    world.fake("go", "");
+    world.until_exists("probed");
+    db.execute_batch("COMMIT").unwrap();
+    let output = done.wait_with_output().unwrap();
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let task: (String, bool) = db
+        .query_row("SELECT state, manual FROM tasks WHERE id=1", [], |r| {
+            Ok((r.get(0)?, r.get(1)?))
+        })
+        .unwrap();
+    assert_eq!(task, ("done".into(), true));
+    assert!(world.ok(&["show", "1"]).contains("No work needed"));
+}

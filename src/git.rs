@@ -6,7 +6,8 @@ use crate::{
 };
 use anyhow::{Context, Result, bail};
 use std::{
-    io::Read,
+    fs::File,
+    os::unix::fs::FileExt,
     path::{Path, PathBuf},
     process::{Command, Stdio},
 };
@@ -88,21 +89,23 @@ impl Repo {
 
     /// Waits for a server, so unlike other Git commands it ends with a shutdown.
     fn download(&self) -> Result<()> {
+        // A helper may keep stderr open after Git exits. Capture to a regular file so
+        // neither a successful fetch nor a refusal has to wait for the last writer.
+        let stderr = File::from(nix::sys::memfd::memfd_create(
+            "git-fetch",
+            nix::sys::memfd::MFdFlags::MFD_CLOEXEC,
+        )?);
         let mut child = Command::new("git")
             .args(["fetch", "--quiet", "origin"])
             .current_dir(&self.work)
             .stdin(Stdio::null())
             .stdout(Stdio::null())
-            .stderr(Stdio::piped())
+            .stderr(stderr.try_clone()?)
             .spawn()?;
-        let mut stderr = child.stderr.take().context("no standard error")?;
-        let said = std::thread::spawn(move || {
-            let mut said = String::new();
-            stderr.read_to_string(&mut said).ok();
-            said
-        });
         if !shutdown::wait_for(&self.home, &mut child)?.success() {
-            bail!("git fetch: {}", said.join().unwrap_or_default().trim());
+            let mut said = vec![0; usize::try_from(stderr.metadata()?.len())?];
+            stderr.read_exact_at(&mut said, 0)?;
+            bail!("git fetch: {}", String::from_utf8_lossy(&said).trim());
         }
         Ok(())
     }
