@@ -1591,6 +1591,37 @@ fn a_new_message_appears_in_the_open_topic() {
 }
 
 #[test]
+fn the_selected_message_stays_selected_when_an_earlier_one_is_deleted_elsewhere() {
+    let world = World::new();
+    world.ok(&["add", "Greet"]);
+    for question in ["First question?", "Second question?", "Third question?"] {
+        world.ok(&["say", "--task", "1", question]);
+        world.ok(&["__reply"]);
+    }
+    let mut screen = Terminal::open(&world, 120, 20);
+    screen.click("5 Discussion");
+    screen.click("#1      ");
+    screen.until("[↹ To topics]");
+    screen.click("Second question?");
+    screen.until("▌ Second question?");
+    // Another screen deletes the first message of the topic.
+    let mut other = Terminal::open(&world, 120, 20);
+    other.click("5 Discussion");
+    other.click("#1      ");
+    other.until("▌lead");
+    other.keys("\x1b[H");
+    other.until("▌ First question?");
+    other.click("[d Delete]");
+    other.until("[Enter OK]");
+    other.click("[Enter OK]");
+    other.without("First question?");
+    other.quit();
+    let talk = screen.without("First question?");
+    assert!(talk.contains("▌ Second question?"), "{talk}");
+    screen.quit();
+}
+
+#[test]
 fn mark_done_says_that_it_delivers_the_current_task_and_history_shows_it() {
     let world = World::new();
     world.fake("work.1.sh", "echo half > half.txt");

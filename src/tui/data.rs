@@ -343,7 +343,12 @@ impl App {
         let last = self.rows().saturating_sub(1);
         let list = self.list_mut();
         list.selected = list.selected.min(last);
-        self.message = self.message.min(self.data.messages.len().saturating_sub(1));
+        // The selected message stays selected when others before it come or go; one that went
+        // leaves the selection at its place.
+        let moved = before.and_then(|id| self.data.messages.iter().position(|m| m.id == id));
+        self.message = moved
+            .unwrap_or(self.message)
+            .min(self.data.messages.len().saturating_sub(1));
         if before != self.data.messages.get(self.message).map(|m| m.id) {
             self.message_offset = 0;
         }
