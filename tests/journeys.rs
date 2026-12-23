@@ -1545,6 +1545,36 @@ fn what_a_commit_hook_changes_is_checked_before_it_is_published() {
 }
 
 #[test]
+fn a_commit_hook_that_leaves_edits_out_of_the_commit_sends_work_back_for_checking() {
+    let world = World::with_exact_checks("true", NOTED);
+    let hook = world.path("toy/.git/hooks/pre-commit");
+    std::fs::write(
+        &hook,
+        "#!/bin/sh\nif grep -qx hi greeting; then echo 'hi!' > greeting; fi\n",
+    )
+    .unwrap();
+    std::fs::set_permissions(&hook, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+    world.fake("work.1.sh", "echo hi > greeting");
+    world.fake(
+        "work.2.sh",
+        "test -z \"$(git ls-tree origin/main greeting)\"; grep -qx 'hi!' greeting",
+    );
+    world.ok(&["add", "Greet"]);
+    world.ok(&["run"]);
+    let fix = world.prompt("work.2");
+    assert!(
+        fix.contains("A commit hook left changes out of the commit") && fix.contains("M greeting"),
+        "{fix}"
+    );
+    assert_eq!(world.published("greeting").as_deref(), Some("hi!\n"));
+    let delivered = world.git("origin.git", &["rev-parse", "main^{tree}"]);
+    assert_eq!(full_runs(&world).last(), Some(&delivered));
+    assert!(world.ok(&["show", "1"]).contains("done"));
+    assert_eq!(world.git("toy", &["status", "--porcelain"]), "");
+    assert_eq!(world.git("toy", &["branch", "--show-current"]), "main");
+}
+
+#[test]
 fn a_full_check_that_rewrites_a_file_does_not_pass_the_files_it_was_given() {
     // It refreshes the lock file and then tests what it wrote.
     let world = World::with_exact_checks("true", &format!("echo new > lock; {NOTED}"));
@@ -4877,6 +4907,175 @@ fn marking_the_current_task_done_delivers_its_changes_as_they_are() {
         shown.contains("done")
             && shown.contains("its changes were delivered as they were: Good enough"),
         "{shown}"
+    );
+}
+
+#[test]
+fn marking_done_keeps_edits_left_by_a_commit_hook_on_the_task_until_retry() {
+    for delivery in ["local", "push"] {
+        let world = World::new();
+        world.project_setting("deliver: push", &format!("deliver: {delivery}"));
+        world.fake("work.1.sh", "echo half > half.txt");
+        world.fake(
+            "work.1.json",
+            r#"{"result":"blocked","sentence":"Half of it works.","blocked_on":"a key"}"#,
+        );
+        world.ok(&["add", "Say hello"]);
+        world.ok(&["run"]);
+        let hook = world.path("toy/.git/hooks/pre-commit");
+        std::fs::write(
+            &hook,
+            "#!/bin/sh\nif grep -qx half half.txt; then echo 'half!' > half.txt; fi\n",
+        )
+        .unwrap();
+        std::fs::set_permissions(&hook, std::os::unix::fs::PermissionsExt::from_mode(0o755))
+            .unwrap();
+        let repository = if delivery == "local" {
+            "toy"
+        } else {
+            "origin.git"
+        };
+        let base = world.git(repository, &["rev-parse", "main"]);
+        let refused = world.refused(&["done", "1", "Good enough"]);
+        assert!(
+            refused.contains("A commit hook left changes out of the commit")
+                && refused.contains("M half.txt"),
+            "{refused}"
+        );
+        assert_eq!(world.git(repository, &["rev-parse", "main"]), base);
+        assert!(world.ok(&["show", "1"]).contains("blocked"));
+        assert_eq!(
+            world.git("toy", &["branch", "--show-current"]),
+            "ktask-mk4/task-1"
+        );
+        assert_eq!(
+            std::fs::read_to_string(world.path("toy/half.txt")).unwrap(),
+            "half!\n"
+        );
+
+        world.ok(&["done", "1", "Good enough"]);
+        assert_eq!(world.git(repository, &["show", "main:half.txt"]), "half!");
+        assert_eq!(
+            world.git(
+                repository,
+                &["rev-list", "--count", &format!("{base}..main")]
+            ),
+            "1"
+        );
+        assert!(world.ok(&["show", "1"]).contains("done"));
+        assert_eq!(world.git("toy", &["status", "--porcelain"]), "");
+        assert_eq!(world.git("toy", &["branch", "--show-current"]), "main");
+    }
+}
+
+fn stopped_parent_with_submodule() -> World {
+    let world = World::new();
+    world.git(".", &["init", "--quiet", "dependency"]);
+    std::fs::write(world.path("dependency/file"), "original\n").unwrap();
+    world.git("dependency", &["add", "file"]);
+    world.git("dependency", &["commit", "-qm", "Start"]);
+    world.git(
+        "toy",
+        &[
+            "-c",
+            "protocol.file.allow=always",
+            "submodule",
+            "add",
+            "../dependency",
+            "dependency",
+        ],
+    );
+    world.git("toy", &["commit", "-qm", "Add dependency"]);
+    world.git("toy", &["push", "-q"]);
+    world.fake(
+        "work.1.json",
+        r#"{"result":"blocked","sentence":"Waiting.","blocked_on":"a key"}"#,
+    );
+    world.ok(&["add", "Edit the parent"]);
+    world.ok(&["run"]);
+    assert!(world.ok(&["show", "1"]).contains("blocked"));
+    std::fs::write(world.path("toy/README.md"), "parent edit\n").unwrap();
+    world
+}
+
+#[test]
+fn marking_done_can_deliver_parent_changes_while_a_submodule_has_uncommitted_work() {
+    let world = stopped_parent_with_submodule();
+    let revision = world.git("toy/dependency", &["rev-parse", "HEAD"]);
+    std::fs::write(world.path("toy/dependency/file"), "unfinished edit\n").unwrap();
+
+    world.ok(&["done", "1", "Good enough"]);
+    assert_eq!(
+        world.published("README.md").as_deref(),
+        Some("parent edit\n")
+    );
+    assert_eq!(
+        world.git("origin.git", &["rev-parse", "main:dependency"]),
+        revision
+    );
+    assert_eq!(
+        world.git("toy/dependency", &["rev-parse", "HEAD"]),
+        revision
+    );
+    assert_eq!(
+        std::fs::read_to_string(world.path("toy/dependency/file")).unwrap(),
+        "unfinished edit\n"
+    );
+    assert_eq!(
+        world.git("toy/dependency", &["status", "--porcelain"]),
+        "M file"
+    );
+    assert_eq!(world.git("toy", &["branch", "--show-current"]), "main");
+    assert_eq!(world.git("toy", &["status", "--porcelain"]), "M dependency");
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
+fn marking_done_respects_an_ignored_submodules_local_revision() {
+    let world = stopped_parent_with_submodule();
+    world.git("toy", &["config", "submodule.dependency.ignore", "all"]);
+    std::fs::write(world.path("toy/dependency/file"), "local revision\n").unwrap();
+    world.git("toy/dependency", &["add", "file"]);
+    world.git("toy/dependency", &["commit", "-qm", "Local revision"]);
+    let revision = world.git("toy/dependency", &["rev-parse", "HEAD"]);
+
+    world.ok(&["done", "1", "Good enough"]);
+    assert_eq!(
+        world.published("README.md").as_deref(),
+        Some("parent edit\n")
+    );
+    assert_eq!(
+        world.git("toy/dependency", &["rev-parse", "HEAD"]),
+        revision
+    );
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
+fn marking_done_reports_only_new_commit_hook_edits() {
+    let world = stopped_parent_with_submodule();
+    std::fs::write(world.path("toy/dependency/file"), "unfinished edit\n").unwrap();
+    let hook = world.path("toy/.git/hooks/pre-commit");
+    std::fs::write(&hook, "#!/bin/sh\necho 'hook edit' > README.md\n").unwrap();
+    std::fs::set_permissions(&hook, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+
+    let base = world.git("origin.git", &["rev-parse", "main"]);
+    let refused = world.refused(&["done", "1", "Good enough"]);
+    assert!(
+        refused.contains("A commit hook left changes out of the commit")
+            && refused.contains("M README.md")
+            && !refused.contains("dependency"),
+        "{refused}"
+    );
+    assert_eq!(world.git("origin.git", &["rev-parse", "main"]), base);
+    assert!(world.ok(&["show", "1"]).contains("blocked"));
+    assert_eq!(
+        std::fs::read_to_string(world.path("toy/README.md")).unwrap(),
+        "hook edit\n"
+    );
+    assert_eq!(
+        std::fs::read_to_string(world.path("toy/dependency/file")).unwrap(),
+        "unfinished edit\n"
     );
 }
 

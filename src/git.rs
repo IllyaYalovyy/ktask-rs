@@ -395,11 +395,25 @@ impl Repo {
         {
             return Ok(Delivered::Moved);
         }
+        // Remember what saving the task left uncommitted, before staging the delivery commit.
+        let before = self.changes()?;
         self.git(&["reset", "--quiet", "--soft", &base])?;
         // The project's own hooks run here, as they would for the owner.
         if let Err(error) = self.git(&["commit", "--quiet", "-m", message]) {
             self.git(&["reset", "--quiet", "--soft", &saved])?;
             return Err(error.context("The commit was refused"));
+        }
+        let after = self.changes()?;
+        let left = after
+            .lines()
+            .filter(|line| !before.lines().any(|old| old == *line))
+            .collect::<Vec<_>>()
+            .join("\n");
+        if !left.is_empty() {
+            self.git(&["reset", "--quiet", "--soft", &saved])?;
+            bail!(
+                "A commit hook left changes out of the commit. They are kept in the task's folder. Review these files and fix the hook if it keeps changing them before trying again:\n{left}"
+            );
         }
         let commit = self.git(&["rev-parse", "HEAD"])?;
         if !checked(&self.tree()?)? {
