@@ -5204,6 +5204,95 @@ fn a_conflict_while_marking_done_names_the_approval_the_task_waits_for() {
     assert!(world.ok(&["show", "1"]).contains("done"));
 }
 
+const CONFLICT_GUIDE: &str =
+    "How a conflict looks:\n<<<<<<< ours\none\n=======\ntwo\n>>>>>>> theirs\n";
+
+#[test]
+fn a_project_with_a_conflict_example_in_its_files_delivers_by_the_workflow_and_by_mark_done() {
+    let world = World::new();
+    std::fs::write(world.path("other/guide.md"), CONFLICT_GUIDE).unwrap();
+    world.git("other", &["add", "--all"]);
+    world.git("other", &["commit", "-qm", "A guide"]);
+    world.git("other", &["push", "-q"]);
+    world.fake("work.1.sh", "echo hello > hello.txt; touch ok");
+    world.fake("work.2.sh", "echo half > half.txt");
+    world.fake(
+        "work.2.json",
+        r#"{"result":"blocked","sentence":"Half of it works.","blocked_on":"a key"}"#,
+    );
+    world.ok(&["add", "Say hello"]);
+    world.ok(&["run"]);
+    assert_eq!(world.published("hello.txt").as_deref(), Some("hello\n"));
+    assert!(world.ok(&["show", "1"]).contains("done"));
+    // A task that stopped is delivered as it is, and the example is not an open conflict.
+    world.ok(&["add", "Say half"]);
+    world.ok(&["run"]);
+    world.ok(&["done", "2", "Good enough"]);
+    assert_eq!(world.published("half.txt").as_deref(), Some("half\n"));
+    assert_eq!(world.published("guide.md").as_deref(), Some(CONFLICT_GUIDE));
+}
+
+#[test]
+fn conflict_free_work_is_delivered_while_git_prints_trace_lines() {
+    let mut world = World::new();
+    world.fake("work.1.sh", "echo hello > hello.txt; touch ok");
+    world.fake("work.2.sh", "echo half > half.txt");
+    world.fake(
+        "work.2.json",
+        r#"{"result":"blocked","sentence":"Half of it works.","blocked_on":"a key"}"#,
+    );
+    world.trace_git();
+    world.ok(&["add", "Say hello"]);
+    world.ok(&["run"]);
+    assert_eq!(world.published("hello.txt").as_deref(), Some("hello\n"));
+    assert!(world.ok(&["show", "1"]).contains("done"));
+    world.ok(&["add", "Say half"]);
+    world.ok(&["run"]);
+    world.ok(&["done", "2", "Good enough"]);
+    assert_eq!(world.published("half.txt").as_deref(), Some("half\n"));
+}
+
+#[test]
+fn removing_a_conflict_example_does_not_hide_a_real_conflict_in_the_same_file() {
+    let world = World::new();
+    // An example that carries the labels a real merge writes, in a file whose patch is hidden.
+    let example = "<<<<<<< HEAD\none\n=======\ntwo\n>>>>>>> origin/main\n";
+    let guide = |paragraph: &str| format!("Intro\n{paragraph}\n{example}");
+    std::fs::write(world.path("other/.gitattributes"), "guide.md -diff\n").unwrap();
+    std::fs::write(world.path("other/guide.md"), guide("old")).unwrap();
+    world.git("other", &["add", "--all"]);
+    world.git("other", &["commit", "-qm", "A guide"]);
+    world.git("other", &["push", "-q"]);
+    // Git colours what it prints, wherever the owner asked for it.
+    world.git("toy", &["config", "color.ui", "always"]);
+    world.fake("work.1.sh", "printf 'Intro\\nmine\\n' > guide.md");
+    world.fake(
+        "work.1.json",
+        r#"{"result":"blocked","sentence":"Half of it works.","blocked_on":"a key"}"#,
+    );
+    world.ok(&["add", "Reword the guide"]);
+    world.ok(&["run"]);
+    std::fs::write(world.path("other/guide.md"), guide("theirs")).unwrap();
+    world.git("other", &["add", "--all"]);
+    world.git("other", &["commit", "-qm", "Theirs"]);
+    world.git("other", &["push", "-q"]);
+    world.git("toy", &["fetch", "-q"]);
+    assert!(
+        !world
+            .command("git", "toy")
+            .args(["merge", "origin/main"])
+            .status()
+            .unwrap()
+            .success()
+    );
+    let refused = world.refused(&["done", "1", "Good enough"]);
+    assert!(
+        refused.contains("still contain conflict markers") && refused.contains("guide.md"),
+        "{refused}"
+    );
+    assert_eq!(world.published("guide.md"), Some(guide("theirs")));
+}
+
 #[test]
 fn marking_done_publishes_nothing_that_it_cannot_close() {
     let world = World::new();

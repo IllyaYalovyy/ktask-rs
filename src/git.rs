@@ -359,12 +359,43 @@ impl Repo {
         ])?))
     }
 
-    /// Files that still contain conflict markers.
+    /// Files that still contain conflict markers, except those the work has not changed: a file
+    /// that is as the base branch has it can hold nothing of the work, so a conflict example that
+    /// a project keeps on purpose does not stop its other tasks. A file the work changed that has
+    /// marker lines is named, whether or not the marker lines are its own.
     pub fn markers(&self) -> Result<String> {
-        Ok(self
-            .git(&["grep", "-lE", "^(<<<<<<<|>>>>>>>) ", "HEAD"])
-            .unwrap_or_default()
-            .replace("HEAD:", ""))
+        // `capture` does not give the status, and only the status says what the search found.
+        let search = Command::new("git")
+            .args(["grep", "--no-color", "-lzE", "^(<<<<<<<|>>>>>>>) ", "HEAD"])
+            .current_dir(&self.work)
+            .output()?;
+        let found = match search.status.code() {
+            Some(0) => String::from_utf8_lossy(&search.stdout).into_owned(),
+            // Nothing found, whatever else Git printed.
+            Some(1) => return Ok(String::new()),
+            // The search did not happen, or a signal ended it.
+            _ => bail!(
+                "git grep: {}",
+                String::from_utf8_lossy(&search.stderr).trim()
+            ),
+        };
+        // Both lists are read the same way, so a name that is not text matches itself.
+        let changed = self.git(&[
+            "diff",
+            "--name-only",
+            "-z",
+            "--no-renames",
+            "--no-ext-diff",
+            &self.base()?,
+            "HEAD",
+        ])?;
+        let changed: Vec<&str> = changed.split('\0').collect();
+        Ok(found
+            .split('\0')
+            .filter_map(|file| file.strip_prefix("HEAD:"))
+            .filter(|file| changed.contains(file))
+            .collect::<Vec<_>>()
+            .join("\n"))
     }
 
     /// Makes one commit on the base branch and publishes it, if `checked` accepts its tree. It

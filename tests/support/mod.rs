@@ -24,6 +24,8 @@ pub struct World {
     temp: Option<TempDir>,
     /// Removes the state folder of a world that keeps it under /tmp.
     _state: Option<TempDir>,
+    /// Whether every Git command, the program's own too, is run with Git's tracing on.
+    git_trace: bool,
 }
 
 impl World {
@@ -202,6 +204,7 @@ impl World {
             dir,
             temp: None,
             _state: state,
+            git_trace: false,
         };
         for folder in ["bin", "fake", "home"] {
             fs::create_dir(world.path(folder)).unwrap();
@@ -262,6 +265,15 @@ impl World {
             ("EDITOR", text("bin/editor")),
             ("GIT_CONFIG_NOSYSTEM", "1".into()),
         ]
+        .into_iter()
+        .chain(self.git_trace.then(|| ("GIT_TRACE", "1".into())))
+        .collect()
+    }
+
+    /// From now on Git prints a line of trace beside whatever it does, as an owner who looks into
+    /// a delivery can ask it to.
+    pub fn trace_git(&mut self) {
+        self.git_trace = true;
     }
 
     pub fn command(&self, program: &str, folder: &str) -> Command {
