@@ -2476,6 +2476,41 @@ fn the_cleanup_command_runs_after_each_delivered_task_and_a_failure_stops_nothin
 }
 
 #[test]
+fn a_cleanup_or_coverage_command_the_computer_cannot_start_stops_nothing() {
+    let world = World::new();
+    // A zero byte is accepted in the file and by no program.
+    world.project_setting("cleanup: null", "cleanup: \"echo a\\0b\"");
+    world.project_setting("coverage: null", "coverage: \"echo a\\0b\"");
+    world.fake("work.1.sh", "touch ok");
+    world.ok(&["add", "Start"]);
+    world.ok(&["add", "More"]);
+    world.ok(&["run"]);
+    let status = world.ok(&["status"]);
+    assert!(
+        status.contains("The queue is empty. The last cleanup did not work: `echo a\0b` could not be started: bwrap could not be started."),
+        "{status}"
+    );
+    assert!(world.ok(&["show", "2"]).contains("Delivered as "));
+    let db = rusqlite::Connection::open(world.path("mk4/projects/toy/project.db")).unwrap();
+    let open: i64 = db
+        .query_row(
+            "SELECT count(*) FROM steps WHERE state = 'running'",
+            [],
+            |r| r.get(0),
+        )
+        .unwrap();
+    assert_eq!(open, 0, "no step stays open");
+    let coverage: String = db
+        .query_row(
+            "SELECT sentence FROM steps WHERE step = 'coverage'",
+            [],
+            |r| r.get(0),
+        )
+        .unwrap();
+    assert!(coverage.contains("could not be started"), "{coverage}");
+}
+
+#[test]
 fn a_cleanup_that_failed_once_is_told_until_the_queue_is_started_again() {
     let world = World::new();
     std::fs::write(world.path("toy/.git/info/exclude"), "build\n").unwrap();

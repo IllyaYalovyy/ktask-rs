@@ -41,6 +41,8 @@ enum Ran {
     TimedOut,
     Stuck(crate::operator::Stuck),
     Interrupted,
+    /// The computer could not begin it, with the reason.
+    NotStarted(String),
 }
 
 /// Whether the project's cleanup command ran. How it went is in its step, which the owner reads
@@ -49,6 +51,7 @@ enum Ran {
 enum Cleanup {
     NotSet,
     Ran,
+    NotStarted,
     Interrupted,
 }
 
@@ -574,7 +577,11 @@ impl Crew {
             Ran::Exited(0) => ("passed", "Cleaned up.".into(), Cleanup::Ran),
             ran => {
                 let log = std::fs::read_to_string(record.dir.join("log.txt"))?;
-                ("failed", self.failure(&command, ran, &log), Cleanup::Ran)
+                let cleanup = match ran {
+                    Ran::NotStarted(_) => Cleanup::NotStarted,
+                    _ => Cleanup::Ran,
+                };
+                ("failed", self.failure(&command, ran, &log), cleanup)
             }
         };
         self.db.end_step(id, state, &sentence, None)?;
@@ -1083,7 +1090,10 @@ impl Crew {
             extra: job.writes,
         };
         let limit = Duration::from_secs(self.config.check_timeout_minutes * 60);
-        let mut running = process::start(&self.project, &self.config, spec, limit)?;
+        let mut running = match process::start(&self.project, &self.config, spec, limit) {
+            Ok(running) => running,
+            Err(why) => return Ok(Ran::NotStarted(format!("{why:#}"))),
+        };
         let mut looked = std::time::Instant::now();
         let mut watch = self.watch();
         let whole = process::Command {
@@ -1118,6 +1128,7 @@ impl Crew {
                 format!("was stopped after {}, stuck", stuck.minutes),
                 Some(stuck.sentence),
             ),
+            Ran::NotStarted(why) => (format!("could not be started: {why}"), None),
             Ran::TimedOut | Ran::Interrupted => (
                 format!(
                     "took longer than {} minutes",
@@ -1478,6 +1489,8 @@ impl Crew {
         };
         let ran = self.execute(Some(task), job, &mut record)?;
         match ran {
+            // Nothing can be checked, so the queue stops, as it always did.
+            Ran::NotStarted(why) => bail!("The check could not be started: {why}"),
             Ran::Interrupted => {
                 self.db
                     .end_step(id, "interrupted", "Interrupted by the owner.", None)?;
