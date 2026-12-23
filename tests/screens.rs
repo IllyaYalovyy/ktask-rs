@@ -1993,6 +1993,62 @@ exec git "$@"
 }
 
 #[test]
+fn mark_done_cleanup_keeps_the_screen_responsive_and_ends_on_shutdown() {
+    for interrupt in [false, true] {
+        let world = stopped_delivery();
+        world.other_project(0);
+        world.project_setting(
+            "cleanup: null",
+            r#"cleanup: 'touch "$FAKE/cleaning"; while [ ! -e "$FAKE/go" ]; do sleep 0.05; done'"#,
+        );
+        let mut screen = Terminal::open(&world, 120, 32);
+        screen.until("m Mark done");
+        screen.keys("m");
+        screen.until("Mark #1 as done");
+        screen.keys("Good enough\r");
+        world.until_exists("cleaning");
+        assert_eq!(world.published("half.txt").as_deref(), Some("half\n"));
+        let progress = "toy #1: Marking done and delivering any changes";
+        let current = screen.until(progress);
+        assert!(!current.contains("r Run"), "{current}");
+        screen.keys("0");
+        screen.until("In/Queue/Done");
+        screen.keys("\x1b[A");
+        screen.until("# other");
+        screen.keys("\r");
+        let other = screen.wait("the other project's Current screen", |s| {
+            s.starts_with(" other ") && s.contains("The queue is empty.")
+        });
+        assert!(other.contains(progress), "{other}");
+        if interrupt {
+            assert!(world.ok(&["shutdown"]).contains("Everything has ended."));
+            assert!(
+                screen
+                    .closed()
+                    .contains("Marked as done. Changes delivered as")
+            );
+        } else {
+            world.fake("go", "");
+            screen.until("toy #1: Marked as done. Changes delivered as");
+            screen.quit();
+        }
+        world.until_gone();
+        let state: String = world
+            .db()
+            .query_row("SELECT state FROM steps WHERE step='cleanup'", [], |r| {
+                r.get(0)
+            })
+            .unwrap();
+        assert_eq!(state, if interrupt { "interrupted" } else { "passed" });
+        assert!(
+            world
+                .ok(&["show", "1"])
+                .contains("its changes were delivered")
+        );
+    }
+}
+
+#[test]
 fn shutdown_ends_a_mark_done_waiting_for_git() {
     let world = stopped_delivery();
     let file = world.path("bin/slow");

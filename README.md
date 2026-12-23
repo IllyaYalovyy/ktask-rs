@@ -104,11 +104,11 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   A project can clean up by itself: set `cleanup:` in its project.yaml to a shell command, such
   as `cleanup: cargo clean -p my-crate`, which removes the build results of that package and
   keeps the compiled dependencies. A project added before 0.18.0 has no such line, so add one.
-  The command runs in the project's folder after each delivered task, and when the disk is over
-  the limit, before a task waits. A failure stops nothing: `status`, Current and Projects say
-  what went wrong while the newest cleanup failed, until the command works again or you change
-  it. A failure that was followed by a cleanup that worked is still told, with the words that the
-  command has worked since, until you press Run. Mark done does not run it.
+  The command runs in the project's folder after each delivered task (including Mark done),
+  and when the disk is over the limit, before a task waits. A failure stops nothing: `status`,
+  Current and Projects say what went wrong while the newest cleanup failed, until the command
+  works again or you change it. A failure that was followed by a cleanup that worked is still told, with the words that the
+  command has worked since, until you press Run.
 - **Usage limits.** When a provider refuses work because a limit is reached, the step waits and is
   shown as waiting (◷), with the time of the next check. Work goes on by itself at that time.
   `l` on any screen, or `ktask-mk4 check-limit`, asks the provider at once, for example after a

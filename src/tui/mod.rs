@@ -1562,7 +1562,7 @@ impl App {
                         return Err(shutdown::Refused.into());
                     }
                     let db = Db::open(&project)?;
-                    cli::mark_done(&project, &db, task, &reason)
+                    engine::mark_done(&project, &db, task, &reason)
                 })?;
                 self.deliveries.push(Delivery {
                     project: name,

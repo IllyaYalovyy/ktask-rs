@@ -4932,8 +4932,16 @@ fn shutdown_ends_commands_that_wait_for_input_output_or_a_server() {
 #[test]
 fn marking_the_current_task_done_delivers_its_changes_as_they_are() {
     let world = World::new();
+    std::fs::write(world.path("toy/.git/info/exclude"), "build\n").unwrap();
+    world.project_setting(
+        "cleanup: null",
+        "cleanup: 'test -f mine.txt && test -f theirs.txt && rm -r build'",
+    );
     // Unfinished work, without the file that the full check asks for.
-    world.fake("work.1.sh", "echo half > half.txt");
+    world.fake(
+        "work.1.sh",
+        "echo half > half.txt; mkdir build; touch build/copy",
+    );
     world.fake(
         "work.1.json",
         r#"{"result":"blocked","sentence":"Half of it works.","blocked_on":"a key"}"#,
@@ -4961,6 +4969,7 @@ fn marking_the_current_task_done_delivers_its_changes_as_they_are() {
         message.contains("Say hello") && message.contains("Good enough"),
         "{message}"
     );
+    assert!(!world.path("toy/build").exists());
     // Nothing is left behind in the folder, which is back on the base branch.
     assert_eq!(world.git("toy", &["status", "--porcelain"]), "");
     assert_eq!(world.git("toy", &["branch", "--show-current"]), "main");
@@ -4970,6 +4979,76 @@ fn marking_the_current_task_done_delivers_its_changes_as_they_are() {
             && shown.contains("its changes were delivered as they were: Good enough"),
         "{shown}"
     );
+}
+
+#[test]
+fn marking_done_reports_cleanup_failure_and_skips_cleanup_without_delivery() {
+    let world = World::new();
+    world.project_setting(
+        "cleanup: null",
+        "cleanup: 'echo cleanup failed >&2; exit 2'",
+    );
+    world.fake("work.1.sh", "echo half > half.txt");
+    world.fake(
+        "work.1.json",
+        r#"{"result":"blocked","sentence":"Half of it works.","blocked_on":"a key"}"#,
+    );
+    world.ok(&["add", "Say hello"]);
+    world.ok(&["add", "Never started"]);
+    world.ok(&["stop-after", "1"]);
+    world.ok(&["run"]);
+    world.ok(&["done", "2", "Not needed"]);
+    assert!(!world.ok(&["status"]).contains("cleanup did not work"));
+    world.ok(&["done", "1", "Good enough"]);
+    assert_eq!(world.published("half.txt").as_deref(), Some("half\n"));
+    assert!(
+        world
+            .ok(&["show", "1"])
+            .contains("its changes were delivered")
+    );
+    let status = world.ok(&["status"]);
+    assert!(
+        status.contains("The last cleanup did not work") && status.contains("cleanup failed"),
+        "{status}"
+    );
+}
+
+#[test]
+fn shutdown_ends_the_done_commands_cleanup_after_delivery() {
+    let world = World::new();
+    world.project_setting(
+        "cleanup: null",
+        r#"cleanup: 'touch "$FAKE/cleaning"; sleep 600'"#,
+    );
+    world.fake("work.1.sh", "echo half > half.txt");
+    world.fake(
+        "work.1.json",
+        r#"{"result":"blocked","sentence":"Half of it works.","blocked_on":"a key"}"#,
+    );
+    world.ok(&["add", "Say hello"]);
+    world.ok(&["run"]);
+    let mut done = world
+        .command(env!("CARGO_BIN_EXE_ktask-mk4"), "toy")
+        .args(["done", "1", "Good enough"])
+        .spawn()
+        .unwrap();
+    world.until_exists("cleaning");
+    assert_eq!(world.published("half.txt").as_deref(), Some("half\n"));
+    assert!(
+        world
+            .ok(&["show", "1"])
+            .contains("its changes were delivered")
+    );
+    assert!(world.ok(&["shutdown"]).contains("Everything has ended."));
+    assert!(done.wait().unwrap().success());
+    world.until_gone();
+    let state: String = world
+        .db()
+        .query_row("SELECT state FROM steps WHERE step='cleanup'", [], |r| {
+            r.get(0)
+        })
+        .unwrap();
+    assert_eq!(state, "interrupted");
 }
 
 #[test]
@@ -5144,6 +5223,7 @@ fn marking_done_reports_only_new_commit_hook_edits() {
 #[test]
 fn marking_done_delivers_nothing_when_newer_work_conflicts() {
     let world = World::new();
+    world.project_setting("cleanup: null", "cleanup: 'touch \"$FAKE/cleaned\"'");
     world.fake("work.1.sh", "echo half > half.txt");
     world.fake(
         "work.1.json",
@@ -5162,6 +5242,7 @@ fn marking_done_delivers_nothing_when_newer_work_conflicts() {
     );
     assert_eq!(world.published("half.txt").as_deref(), Some("theirs\n"));
     assert!(world.ok(&["show", "1"]).contains("blocked"));
+    assert!(!world.path("fake/cleaned").exists());
     // The work stays as it was, with no merge left half done.
     assert_eq!(world.git("toy", &["status", "--porcelain"]), "");
     assert_eq!(

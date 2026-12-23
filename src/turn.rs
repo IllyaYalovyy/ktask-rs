@@ -78,6 +78,13 @@ pub struct Ask<'a> {
     pub vars: Vars,
 }
 
+#[derive(Clone, Copy)]
+pub enum CrewKind {
+    Runner,
+    Reply,
+    ManualDelivery,
+}
+
 pub struct Crew {
     pub project: Project,
     pub config: Config,
@@ -132,11 +139,13 @@ fn append(path: &Path, text: &str) -> Result<()> {
 }
 
 impl Crew {
-    pub fn open(project: Project, obeys: bool) -> Result<Self> {
+    pub fn open(project: Project, kind: CrewKind) -> Result<Self> {
         let lock = project.dir.join(crate::engine::REPLY_WORKS);
         Ok(Self {
-            obeys,
-            reply_works: (!obeys).then(|| File::create(lock)).transpose()?,
+            obeys: matches!(kind, CrewKind::Runner),
+            reply_works: matches!(kind, CrewKind::Reply)
+                .then(|| File::create(lock))
+                .transpose()?,
             open: RefCell::default(),
             config: project.config()?,
             db: Db::open(&project)?,
@@ -201,7 +210,7 @@ impl Crew {
         self.db
             .remember_version(ask.prompt.hash(), ask.prompt.name(), ask.prompt.source())?;
         let step = self.db.start_step(&NewStep {
-            by_reply: !self.obeys,
+            by_reply: self.reply_works.is_some(),
             task: ask.task,
             step: ask.step,
             kind: ask.kind,

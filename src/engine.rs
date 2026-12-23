@@ -10,7 +10,7 @@ use crate::{
     prompt::{Vars, render},
     review::{self, Decision, Finding, Review},
     shutdown, text,
-    turn::{Ask, Crew, End, Halt, Record},
+    turn::{Ask, Crew, CrewKind, End, Halt, Record},
     workflow::{Action, Agent, Check, DONE, Git, Output, STOP, Step, Workflow},
 };
 use anyhow::{Context, Result, bail};
@@ -254,13 +254,18 @@ pub fn control(project: &Project, db: &Db, what: &str) -> Result<()> {
     Ok(())
 }
 
-/// Delivers the work of the task that the folder is on as it is, for the owner who marks it done:
-/// what is not committed, and what is saved on its branch, becomes one commit on the base branch,
-/// without a check or a review. Returns the commit, or None when the folder holds nothing of the
-/// task's to deliver. The task stays as it was when it cannot be delivered.
-pub fn hand_over(project: &Project, db: &Db, task: &Task, reason: &str) -> Result<Option<String>> {
-    if !Repo::holds(project, task.id) {
-        return Ok(None);
+/// Closes the task, delivering any work in the project's folder as it is and cleaning up
+/// after delivery, while still holding the folder.
+pub fn mark_done(project: &Project, db: &Db, id: i64, reason: &str) -> Result<Option<String>> {
+    let reason = reason.trim();
+    if reason.is_empty() {
+        bail!("Say why the task is done.");
+    }
+    let task = db.task(id)?;
+    // Before anything is published, which cannot be taken back.
+    crate::db::may_become(&task, "done")?;
+    if !Repo::holds(project, id) {
+        return close_manual(db, id, reason, None);
     }
     if running(project) {
         bail!(
@@ -273,11 +278,11 @@ pub fn hand_over(project: &Project, db: &Db, task: &Task, reason: &str) -> Resul
     let repo = Repo::offline(project)?;
     repo.save(task.id)?;
     if !repo.changes_anything()? {
-        return Ok(None);
+        return close_manual(db, id, reason, None);
     }
     // The action that the task's screen offers to let the work go on.
     let next = match task.state.as_str() {
-        _ if crate::cli::wants_approval(db, task)? => "Choose Approve the change",
+        _ if crate::cli::wants_approval(db, &task)? => "Choose Approve the change",
         "blocked" | "failed" => "Choose Try again",
         _ => "Press Run",
     };
@@ -290,8 +295,8 @@ pub fn hand_over(project: &Project, db: &Db, task: &Task, reason: &str) -> Resul
             markers.trim()
         );
     }
-    let crew = Crew::open(project.clone(), false)?;
-    let (message, _) = crew.commit_message(task, reason)?;
+    let crew = Crew::open(project.clone(), CrewKind::ManualDelivery)?;
+    let (message, _) = crew.commit_message(&task, reason)?;
     for _ in 0..MOVES {
         let delivered = repo.deliver(&message, |_| Ok(true)).with_context(|| {
             format!(
@@ -302,7 +307,10 @@ pub fn hand_over(project: &Project, db: &Db, task: &Task, reason: &str) -> Resul
         match delivered {
             Delivered::Commit(commit) => {
                 repo.finish(task.id)?;
-                return Ok(Some(commit));
+                // Delivery is already complete even if the cleanup is interrupted.
+                let delivered = close_manual(db, id, reason, Some(commit))?;
+                crew.clean_up()?;
+                return Ok(delivered);
             }
             Delivered::Moved => {
                 if repo.integrate()?.is_some() {
@@ -322,13 +330,38 @@ pub fn hand_over(project: &Project, db: &Db, task: &Task, reason: &str) -> Resul
     )
 }
 
+/// Records the owner's closing state and the delivered commit, if any, together.
+fn close_manual(
+    db: &Db,
+    id: i64,
+    reason: &str,
+    delivered: Option<String>,
+) -> Result<Option<String>> {
+    // A screen can now read the task while this command finishes. Publish its closing
+    // state, commit and manual flag together. Take the write lock before reading the
+    // task again so an unrelated writer cannot invalidate a deferred read snapshot.
+    let closed =
+        rusqlite::Transaction::new_unchecked(&db.conn, rusqlite::TransactionBehavior::Immediate)?;
+    let sentence = match &delivered {
+        Some(commit) => {
+            db.set(id, "delivered_commit", commit)?;
+            format!("Marked as done, and its changes were delivered as they were: {reason}")
+        }
+        None => format!("Marked as done: {reason}"),
+    };
+    db.transition(id, "done", &sentence)?;
+    db.set(id, "manual", true)?;
+    closed.commit()?;
+    Ok(delivered)
+}
+
 /// Works through the queue until it is empty, or the owner or a problem stops it.
 pub fn run(project: Project) -> Result<()> {
     let _folder = claim(&project)?;
     // Says that a runner is alive. Those that look hold it for a moment.
     let alive = File::create(project.dir.join("runner.lock"))?;
     alive.lock()?;
-    let crew = Crew::open(project, true)?;
+    let crew = Crew::open(project, CrewKind::Runner)?;
     crew.db.set_meta("control", "")?;
     crew.db.note_runner_start()?;
     // What an earlier version left is settled before this runner writes its own.
@@ -554,6 +587,14 @@ impl Crew {
     fn clean_up(&self) -> Result<Cleanup> {
         let Some(command) = self.project.cleanup()? else {
             return Ok(Cleanup::NotSet);
+        };
+        let _alive = if self.obeys {
+            None
+        } else {
+            // Like the runner, this delivery owns the folder. Do not keep steps of a
+            // previous process alive while recording the cleanup's time.
+            self.db.end_abandoned(false)?;
+            Some(keep_alive(&self.project)?)
         };
         let id = self.db.start_step(&NewStep {
             step: "cleanup",
@@ -856,10 +897,9 @@ impl Crew {
                         let reviews: Vec<_> = several
                             .iter()
                             .map(|prompt| {
-                                let (review, project, obeys) =
-                                    (&review, self.project.clone(), self.obeys);
+                                let (review, project) = (&review, self.project.clone());
                                 scope.spawn(move || {
-                                    Self::open(project, obeys)?.review(review, prompt)
+                                    Self::open(project, CrewKind::Runner)?.review(review, prompt)
                                 })
                             })
                             .collect();

@@ -256,7 +256,7 @@ pub fn main() -> Result<()> {
         }
         Cmd::Run { detach: false } | Cmd::RunHere => engine::run(project)?,
         Cmd::Reply => {
-            let crew = turn::Crew::open(project, false)?;
+            let crew = turn::Crew::open(project, turn::CrewKind::Reply)?;
             if let Err(error) = crew.reply_to_owner() {
                 crew.db
                     .event(None, &format!("The Lead could not reply: {error:#}"))?;
@@ -332,7 +332,7 @@ pub fn main() -> Result<()> {
         Cmd::Retry { id, fresh } => retry(&project, &db, id, fresh)?,
         Cmd::Move { id, after } => db.move_after(id, after)?,
         Cmd::Done { id, reason } => {
-            mark_done(&project, &db, id, &reason)?;
+            engine::mark_done(&project, &db, id, &reason)?;
         }
         Cmd::Verdict { id, verdict } => set_verdict(&db, id, &verdict)?,
         Cmd::StopAfter { id } => db.set(id, "stop_after", !db.task(id)?.stop_after)?,
@@ -539,34 +539,6 @@ pub fn approve(db: &Db, id: i64) -> Result<()> {
         "ready",
         "The owner approved the change of protected files.",
     )
-}
-
-/// Closes the task. The changes of the task that the folder is on are delivered as they are.
-pub fn mark_done(project: &Project, db: &Db, id: i64, reason: &str) -> Result<Option<String>> {
-    let reason = reason.trim();
-    if reason.is_empty() {
-        bail!("Say why the task is done.");
-    }
-    let task = db.task(id)?;
-    // Before anything is published, which cannot be taken back.
-    crate::db::may_become(&task, "done")?;
-    let delivered = engine::hand_over(project, db, &task, reason)?;
-    // A screen can now read the task while this command finishes. Publish its closing
-    // state, commit and manual flag together. Take the write lock before reading the
-    // task again so an unrelated writer cannot invalidate a deferred read snapshot.
-    let closed =
-        rusqlite::Transaction::new_unchecked(&db.conn, rusqlite::TransactionBehavior::Immediate)?;
-    let sentence = match &delivered {
-        Some(commit) => {
-            db.set(id, "delivered_commit", commit)?;
-            format!("Marked as done, and its changes were delivered as they were: {reason}")
-        }
-        None => format!("Marked as done: {reason}"),
-    };
-    db.transition(id, "done", &sentence)?;
-    db.set(id, "manual", true)?;
-    closed.commit()?;
-    Ok(delivered)
 }
 
 pub fn set_verdict(db: &Db, id: i64, verdict: &str) -> Result<()> {
