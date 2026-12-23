@@ -3377,6 +3377,76 @@ fn prompt_edits_keep_their_starting_point_across_upgrades_and_moves() {
 }
 
 #[test]
+fn prompt_changes_can_be_taken_in_without_resetting_any_copy() {
+    let world = World::new();
+    let name = "prompts/developer-implement.md";
+    let built_in = world.ok(&["files", "show", name]);
+    let editor = world.path("bin/editor");
+    std::fs::write(&editor, "#!/bin/sh\necho 'Build {{title}}.' > \"$1\"\n").unwrap();
+    std::fs::set_permissions(&editor, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+    world.ok(&["files", "edit", name]);
+    let shared = world.path(&format!("mk4/{name}.base"));
+    let current = std::fs::read_to_string(&shared).unwrap();
+    let old = "0123456789ab";
+    std::fs::write(&shared, old).unwrap();
+    std::fs::write(&editor, "#!/bin/sh\necho 'Only here {{title}}.' > \"$1\"\n").unwrap();
+    world.ok(&["files", "edit", "--here", name]);
+    let own = world.path(&format!("mk4/projects/toy/{name}.base"));
+    let changed = "Built-in prompt changed since this edit";
+    assert!(world.ok(&["files"]).contains(changed));
+    assert_eq!(world.ok(&["files", "built-in", name]), built_in);
+    assert_eq!(world.ok(&["files", "show", name]), "Only here {{title}}.\n");
+    assert_eq!(std::fs::read_to_string(&own).unwrap(), old);
+
+    world.ok(&["files", "taken-in", name]);
+    assert!(!world.ok(&["files"]).contains(changed));
+    assert_eq!(world.ok(&["files", "show", name]), "Only here {{title}}.\n");
+    assert_eq!(std::fs::read_to_string(&own).unwrap(), current);
+    assert_eq!(std::fs::read_to_string(&shared).unwrap(), old);
+
+    let archive = world.path("prompt.tar.gz");
+    world.ok(&["export", archive.to_str().unwrap()]);
+    world.git(".", &["clone", "--quiet", "origin.git", "moved"]);
+    world.there(&[
+        "import",
+        archive.to_str().unwrap(),
+        world.path("moved").to_str().unwrap(),
+    ]);
+    assert!(!world.there(&["files"]).contains(changed));
+    world.there(&["files", "reset", name]);
+    assert!(world.there(&["files"]).contains(changed));
+    assert_eq!(world.there(&["files", "built-in", name]), built_in);
+    world.there(&["files", "taken-in", name]);
+    assert!(!world.there(&["files"]).contains(changed));
+    assert_eq!(world.there(&["files", "show", name]), "Build {{title}}.\n");
+    assert_eq!(std::fs::read_to_string(&shared).unwrap(), old);
+
+    world.ok(&["files", "reset", name]);
+    assert!(world.ok(&["files"]).contains(changed));
+    world.ok(&["files", "taken-in", name]);
+    assert!(!world.ok(&["files"]).contains(changed));
+    assert_eq!(world.ok(&["files", "show", name]), "Build {{title}}.\n");
+    // A later upgrade still warns, and a legacy copy can explicitly be brought up to date.
+    std::fs::write(&shared, format!("observed:{old}")).unwrap();
+    assert!(
+        world
+            .ok(&["files"])
+            .contains("Built-in prompt changed since tracking began")
+    );
+    world.ok(&["files", "taken-in", name]);
+    assert_eq!(std::fs::read_to_string(&shared).unwrap(), current);
+    assert!(!world.ok(&["files"]).contains("Built-in prompt changed"));
+    world.ok(&["add", "Sail"]);
+    world.ok(&["run"]);
+    assert_eq!(world.prompt("work.1"), "session=None\nBuild Sail.\n");
+
+    world.ok(&["files", "reset", name]);
+    world.refused(&["files", "taken-in", name]);
+    world.refused(&["files", "taken-in", "config.yaml"]);
+    world.refused(&["files", "built-in", "prompts/nonexistent.md"]);
+}
+
+#[test]
 fn a_readable_prompt_needs_no_writable_upgrade_history() {
     use std::os::unix::fs::PermissionsExt;
     let world = World::new();

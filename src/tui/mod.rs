@@ -88,6 +88,8 @@ pub enum Action {
     EditFile,
     EditHere,
     ResetFile,
+    ShowBuiltIn,
+    TakenIn,
     Search,
     Compare,
     AddProject,
@@ -282,6 +284,7 @@ pub struct App {
     pub message_limits: Vec<usize>,
     pub on_messages: bool,
     pub show_summary: bool,
+    pub show_builtin: Option<String>,
     /// Discussion shows only the topics of this task.
     pub talk_about: Option<i64>,
     /// The selected topic, so that the selection stays on it when topics are added.
@@ -360,6 +363,7 @@ impl App {
             message_limits: Vec::new(),
             on_messages: false,
             show_summary: false,
+            show_builtin: None,
             talk_about: None,
             at_topic: None,
             shown_topic: None,
@@ -978,6 +982,20 @@ impl App {
                     list.push(('e', "Edit", Action::EditFile));
                     if global {
                         list.push(('h', "Edit for this project only", Action::EditHere));
+                        if self.data.built_in.is_some() {
+                            list.push((
+                                'b',
+                                if self.show_builtin.is_some() {
+                                    "Text in use"
+                                } else {
+                                    "Built-in prompt"
+                                },
+                                Action::ShowBuiltIn,
+                            ));
+                            if file.prompt_update != files::PromptUpdate::Current {
+                                list.push(('u', "Mark taken in", Action::TakenIn));
+                            }
+                        }
                         if file.origin != files::Origin::Default {
                             list.push(('z', "Back to default", Action::ResetFile));
                         }
@@ -1106,6 +1124,7 @@ impl App {
                     bail!("Add a project first.");
                 }
                 self.viewer = None;
+                self.show_builtin = None;
                 self.show_summary = false;
                 self.talk_about = None;
                 self.at_topic = None;
@@ -1157,6 +1176,8 @@ impl App {
                 } else if let Some((_, from)) = self.looked_at.take() {
                     *self.list_mut() = List::default();
                     self.screen = from;
+                } else if self.show_builtin.take().is_some() {
+                    self.list_mut().detail = 0;
                 } else if !self.list().filter.is_empty() {
                     self.list_mut().filter.clear();
                 } else if self.show_summary {
@@ -1390,7 +1411,22 @@ impl App {
                     viewer.follow = true;
                 }
             }
+            Action::ShowBuiltIn => {
+                self.show_builtin = if self.show_builtin.is_some() {
+                    None
+                } else {
+                    Some(self.file()?)
+                };
+                self.list_mut().detail = 0;
+            }
+            Action::TakenIn => {
+                let name = self.file()?;
+                self.notice = self.card().context("no project")?.project.taken_in(&name)?;
+                self.show_builtin = None;
+                self.list_mut().detail = 0;
+            }
             Action::EditFile | Action::EditHere => {
+                self.show_builtin = None;
                 let name = self.file()?;
                 let project = self.card().context("no project")?.project.clone();
                 suspended(terminal, || {
@@ -1400,6 +1436,7 @@ impl App {
                 self.notice = "Saved. The next step uses it.".into();
             }
             Action::ResetFile => {
+                self.show_builtin = None;
                 let name = self.file()?;
                 self.notice = self.card().context("no project")?.project.reset(&name)?;
             }

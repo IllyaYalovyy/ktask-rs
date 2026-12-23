@@ -1185,6 +1185,24 @@ fn every_prompt_can_be_read_and_changed() {
         s.contains("Built-in prompt changed since this edit")
             && s.contains("Be kind about {{title}}.")
     });
+    screen.click("[b Built-in prompt]");
+    screen.wait("built-in prompt", |s| {
+        s.contains("Built-in · prompts/review-task.md")
+            && s.contains("You are an independent reviewer of the result.")
+            && !s.contains("Be kind about {{title}}.")
+    });
+    screen.click("[b Text in use]");
+    screen.until("Be kind about {{title}}.");
+    editor(&world, r#"sed -i 's/Be kind/Be kind and thorough/' "$1""#);
+    screen.click("[e Edit]");
+    screen.until("Be kind and thorough about {{title}}.");
+    screen.until("Built-in prompt changed since this edit");
+    screen.click("[u Mark taken in]");
+    screen.wait("edit up to date", |s| {
+        s.contains("Be kind and thorough about {{title}}.")
+            && !s.contains("Built-in prompt changed since this edit")
+            && !s.contains("[u Mark taken in]")
+    });
     screen.quit();
     // An edit that predates tracking gets an uncertain starting point on first sight.
     let base = world.path("mk4/prompts/review-task.md.base");
@@ -1208,7 +1226,7 @@ fn every_prompt_can_be_read_and_changed() {
     screen.click("! prompts/review-task.md");
     screen.wait("legacy upgrade notice and preserved edit", |s| {
         s.contains("Built-in prompt changed since tracking began (original unknown)")
-            && s.contains("Be kind about {{title}}.")
+            && s.contains("Be kind and thorough about {{title}}.")
     });
     screen.click("[z Back to default]");
     screen.until("You are an independent reviewer of the result.");

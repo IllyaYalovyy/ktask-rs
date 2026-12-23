@@ -363,6 +363,23 @@ pub fn prompt_base(name: &str, file: Option<&Path>) -> Option<String> {
     }
 }
 
+/// Today's bundled prompt, even while an edited copy is in use.
+pub fn built_in_prompt(name: &str) -> Result<String> {
+    if !name.starts_with("prompts/") {
+        bail!("There is no built-in prompt named {name}.");
+    }
+    default_text(name)
+}
+
+fn save_prompt_base(path: &Path, base: &str) -> Result<()> {
+    let metadata = prompt_base_path(path);
+    let temporary = metadata.with_extension(format!("base{}.new", fresh_suffix()));
+    let result =
+        std::fs::write(&temporary, base).and_then(|()| std::fs::rename(&temporary, metadata));
+    let _ = std::fs::remove_file(temporary);
+    Ok(result?)
+}
+
 /// Older edits have no known original. Remember the first built-in we see beside them,
 /// keeping that uncertainty separate from the fingerprint of an actual starting text.
 const OBSERVED: &str = "observed:";
@@ -476,11 +493,7 @@ impl Project {
         if name.starts_with("prompts/") {
             let metadata = prompt_base_path(&path);
             match base {
-                Some(base) => {
-                    let temporary = metadata.with_extension("base.new");
-                    std::fs::write(&temporary, base)?;
-                    std::fs::rename(temporary, &metadata)?;
-                }
+                Some(base) => save_prompt_base(&path, base)?,
                 None => remove_if_there(&metadata)?,
             }
         }
@@ -513,6 +526,20 @@ impl Project {
             )?;
         }
         Ok(())
+    }
+
+    /// The owner has taken today's built-in prompt into the copy in effect.
+    pub fn taken_in(&self, name: &str) -> Result<String> {
+        let current = hash(&built_in_prompt(name)?);
+        let (origin, path) = self
+            .file(name)
+            .context("The built-in prompt is already in use.")?;
+        save_prompt_base(&path, &current)?;
+        Ok(match origin {
+            Origin::Edited => "Your edit for all projects is marked up to date.",
+            _ => "This project's copy is marked up to date.",
+        }
+        .into())
     }
 
     /// Gives up the file in effect. Says which text counts now and whom another reset concerns.

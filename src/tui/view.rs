@@ -1072,9 +1072,16 @@ fn draw_files(app: &mut App, frame: &mut Frame, area: Rect) {
         "",
         (legend, rows),
     );
-    let mut text = app.data.file_text.clone();
     let selected = app.data.files.get(app.list().selected);
     let name = selected.map_or(String::new(), |f| f.name.clone());
+    if app.show_builtin.as_deref() == Some(name.as_str())
+        && let Some(text) = &app.data.built_in
+    {
+        let text = text.clone();
+        draw_detail(app, frame, right, &format!("Built-in · {name}"), &text);
+        return;
+    }
+    let mut text = app.data.file_text.clone();
     if let Some(file) = selected {
         let notice = file.prompt_update.notice();
         if !notice.is_empty() {

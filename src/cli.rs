@@ -161,6 +161,10 @@ enum Cmd {
 enum FileCmd {
     /// Print the text in effect.
     Show { name: String },
+    /// Print today's built-in prompt, even when your edit is in use.
+    BuiltIn { name: String },
+    /// Mark the prompt in use as having taken in today's built-in changes.
+    TakenIn { name: String },
     /// Change a file in your editor.
     Edit {
         name: String,
@@ -375,6 +379,8 @@ pub fn main() -> Result<()> {
                 }
             }
             Some(FileCmd::Show { name }) => print!("{}", project.read(&name)?),
+            Some(FileCmd::BuiltIn { name }) => print!("{}", files::built_in_prompt(&name)?),
+            Some(FileCmd::TakenIn { name }) => println!("{}", project.taken_in(&name)?),
             Some(FileCmd::Edit { name, here }) => edit_file(&project, &name, here)?,
             Some(FileCmd::Reset { name }) => println!("{}", project.reset(&name)?),
         },
@@ -420,7 +426,7 @@ fn kind(command: Option<&Cmd>) -> Kind {
             | Cmd::Discussion { .. }
             | Cmd::Stats { .. }
             | Cmd::Files {
-                command: None | Some(FileCmd::Show { .. }),
+                command: None | Some(FileCmd::Show { .. } | FileCmd::BuiltIn { .. }),
             },
         ) => Kind::Look,
         Some(_) => Kind::Change,

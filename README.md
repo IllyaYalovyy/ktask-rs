@@ -226,8 +226,11 @@ default prompts and workflows count at once, except where you edited one: your e
 effect. Settings and `ktask-mk4 -p example files` tell you when a built-in prompt has changed
 since your edit. For edits whose original built-in text is unknown, ktask-mk4 remembers the
 first built-in text it sees and warns about changes from then on.
-`files reset NAME` gives up the copy in use. To start an edit from the new built-in text, keep a
-copy of your changes and reset until the default is in use, then edit it.
+Read today's built-in prompt with `files built-in NAME` or **Built-in prompt** in Settings.
+Use **Text in use** to return to your copy. Edit it as usual to take in the changes you want,
+then use `files taken-in NAME` or **Mark taken in** to clear the notice. This marks the copy in
+use as up to date, for all projects if it is your shared edit, or for this project if it is
+its own or imported copy. `files reset NAME` gives up the copy in use.
 
 Coming from a version before 0.11.0, check this once, as far as it still applies:
 

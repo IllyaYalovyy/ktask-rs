@@ -49,6 +49,7 @@ pub struct Data {
     pub summary: Option<Summary>,
     pub files: Vec<Editable>,
     pub file_text: String,
+    pub built_in: Option<String>,
     /// What each listed task took.
     pub efforts: HashMap<i64, Effort>,
     /// The working time of the shown task, or of each in History.
@@ -322,6 +323,14 @@ impl App {
                 let last = data.files.len().saturating_sub(1);
                 if let Some(file) = data.files.get(self.list().selected.min(last)) {
                     data.file_text = card.project.read(&file.name)?;
+                    if file.origin != crate::files::Origin::Default {
+                        data.built_in = crate::files::built_in_prompt(&file.name).ok();
+                    }
+                    if data.built_in.is_none() || self.show_builtin.as_deref() != Some(&file.name) {
+                        self.show_builtin = None;
+                    }
+                } else {
+                    self.show_builtin = None;
                 }
             }
             Screen::Projects => {}
