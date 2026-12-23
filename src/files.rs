@@ -437,6 +437,12 @@ impl Project {
         Ok(self.home.project(&self.name)?.settings.cleanup)
     }
 
+    /// The coverage command as project.yaml says now, so that a change ends the notice about a
+    /// failed measurement.
+    pub fn coverage(&self) -> Result<Option<String>> {
+        Ok(self.home.project(&self.name)?.settings.checks.coverage)
+    }
+
     /// The text in effect.
     pub fn read(&self, name: &str) -> Result<String> {
         match self.file(name) {

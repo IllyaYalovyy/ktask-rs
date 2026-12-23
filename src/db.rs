@@ -1008,6 +1008,23 @@ impl Db {
         }))
     }
 
+    /// Why the newest finished measurement of `command` failed, if it did: the coverage figure
+    /// is then not a fresh one. It ends when the command works again or is changed.
+    pub fn coverage_failed(&self, command: &str) -> Result<Option<String>> {
+        let newest: Option<(String, String)> = self
+            .conn
+            .query_row(
+                "SELECT state, sentence FROM steps
+                  WHERE task IS NULL AND step='coverage' AND command=?1
+                    AND state IN ('passed','failed')
+                  ORDER BY id DESC LIMIT 1",
+                [command],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .optional()?;
+        Ok(newest.and_then(|(state, sentence)| (state == "failed").then_some(sentence)))
+    }
+
     /// Why the runner does nothing, if all it has begun waits. The Lead's replies to the owner
     /// are not the runner's: work can go on beside them.
     pub fn runner_waits(&self) -> Result<Option<String>> {

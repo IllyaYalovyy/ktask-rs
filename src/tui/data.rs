@@ -213,7 +213,9 @@ impl App {
             });
             if self.screen == Screen::Projects {
                 let full = card.project.settings.checks.full.as_deref();
-                card.groups = stats::groups(&card.db, stats::GROUPS[compare], full)?;
+                let failed = cli::coverage_failure(&card.project, &card.db)?;
+                card.groups =
+                    stats::groups(&card.db, stats::GROUPS[compare], full, failed.as_deref())?;
                 card.health = crate::health::of(&card.db)?.sentence;
                 card.grouped_by = compare;
             } else {

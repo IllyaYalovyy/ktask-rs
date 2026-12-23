@@ -48,6 +48,9 @@ pub struct Period {
     pub growth: i64,
     /// The latest measurement by then.
     pub coverage: Option<Coverage>,
+    /// Why the newest measurement failed, so that `coverage` is an old one. Only the current
+    /// week has it.
+    pub coverage_failed: Option<String>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -157,8 +160,17 @@ impl Group {
             metrics.extend([
                 ("Backlog", period.backlog.to_string()),
                 ("Backlog growth, week", format!("{:+}", period.growth)),
-                ("Line coverage", coverage),
             ]);
+            match &period.coverage_failed {
+                Some(why) => metrics.extend([
+                    (
+                        "Line coverage",
+                        format!("{coverage}, the newest measurement failed"),
+                    ),
+                    ("Why it failed", crate::text::ended(why)),
+                ]),
+                None => metrics.push(("Line coverage", coverage)),
+            }
         }
         metrics
     }
@@ -197,6 +209,7 @@ fn weeks(db: &Db) -> Result<Vec<Period>> {
             backlog: end,
             growth: end - start,
             coverage: coverage.and_then(|c| serde_json::from_str(&c).ok()),
+            coverage_failed: None,
         })
     })?;
     Ok(rows.collect::<rusqlite::Result<_>>()?)
@@ -207,7 +220,12 @@ const MONDAY: &str = "'weekday 0', '-6 days'";
 
 /// Counts only tasks that were really delivered: marked as done by hand does not count.
 /// `full_check` is the project's full check, whose run time is a metric.
-pub fn groups(db: &Db, by: &str, full_check: Option<&str>) -> Result<Vec<Group>> {
+pub fn groups(
+    db: &Db,
+    by: &str,
+    full_check: Option<&str>,
+    coverage_failed: Option<&str>,
+) -> Result<Vec<Group>> {
     let key = match by {
         "all" => "'All tasks'",
         // The version matters: a changed workflow is another workflow.
@@ -312,14 +330,19 @@ pub fn groups(db: &Db, by: &str, full_check: Option<&str>) -> Result<Vec<Group>>
     match by {
         // The project as it is now, and how this week changed it.
         "all" => {
-            if let (Some(all), Some(now)) = (groups.first_mut(), weeks(db)?.into_iter().next()) {
+            if let (Some(all), Some(mut now)) = (groups.first_mut(), weeks(db)?.into_iter().next())
+            {
+                now.coverage_failed = coverage_failed.map(str::to_owned);
                 all.period = Some(now);
             }
         }
         // Every week counts, also one in which nothing was delivered.
         "week" => {
             let delivered = std::mem::take(&mut groups);
-            for week in weeks(db)? {
+            for (index, mut week) in weeks(db)?.into_iter().enumerate() {
+                if index == 0 {
+                    week.coverage_failed = coverage_failed.map(str::to_owned);
+                }
                 let group = delivered.iter().find(|g| g.name == week.name).cloned();
                 groups.push(Group {
                     name: week.name.clone(),

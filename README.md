@@ -140,7 +140,9 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   backlog (every task that is neither done nor cancelled), its growth in the week, and the line
   coverage. For coverage, name a command under `checks: coverage:` in project.yaml that runs
   the tests and writes an lcov report to the file named in `$KTASK_MK4_COVERAGE`. It runs after a
-  delivery, at most once in `coverage_every_days`, and never holds up a task.
+  delivery, at most once in `coverage_every_days`, and never holds up a task. When the newest
+  measurement fails, `status`, the screens and the line coverage in the statistics say so and why,
+  until the command works again or you change it.
 - **Protected tests.** List files or folders under `protected:` in project.yaml. A task that
   changes them waits, finished, until you approve exactly that change.
 - **Prepared tasks.** `tasks/` holds tasks such as `simplify` or `dependencies`. Add one with

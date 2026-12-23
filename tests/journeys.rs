@@ -1332,7 +1332,16 @@ fn a_coverage_command_that_fails_stops_nothing() {
     assert!(status.contains("The queue is empty."), "{status}");
     let stats = world.ok(&["stats"]);
     assert!(stats.contains("Delivered              2"), "{stats}");
-    assert!(stats.contains("Line coverage          N/A"), "{stats}");
+    assert!(
+        stats.contains("Line coverage          N/A, the newest measurement failed")
+            && stats
+                .contains("Why it failed          `echo error: no llvm-tools >&2; exit 3` ended"),
+        "{stats}"
+    );
+    assert!(
+        status.contains("The last coverage measurement did not work: `echo error: no llvm-tools"),
+        "{status}"
+    );
     // It is not tried again after every task.
     let db = rusqlite::Connection::open(world.path("mk4/projects/toy/project.db")).unwrap();
     let failed: Vec<String> = db
@@ -2653,6 +2662,96 @@ fn the_cleanup_command_runs_after_each_delivered_task_and_a_failure_stops_nothin
         "{status}"
     );
     assert!(world.ok(&["show", "2"]).contains("Delivered as "));
+}
+
+#[test]
+fn a_failed_coverage_measurement_is_told_beside_the_old_number_until_it_works_or_changes() {
+    let world = World::new();
+    let works = r#"printf "LF:40\nLH:30\n" > "$KTASK_MK4_COVERAGE""#;
+    measure_coverage_with(&world, works);
+    world.fake("work.1.sh", "touch ok");
+    world.ok(&["add", "Start"]);
+    world.ok(&["run"]);
+    assert!(!world.ok(&["status"]).contains("coverage measurement"));
+    // Another command is tried at once and fails; the number is the one before.
+    let broken = "echo no tool >&2; exit 2";
+    world.project_setting(
+        &format!("coverage: '{works}'"),
+        &format!("coverage: '{broken}'"),
+    );
+    world.fake("work.2.sh", "touch ok");
+    world.ok(&["add", "More"]);
+    world.ok(&["run"]);
+    let status = world.ok(&["status"]);
+    assert!(
+        status.contains("The last coverage measurement did not work: `echo no tool >&2; exit 2` ended with exit code 2."),
+        "{status}"
+    );
+    let stats = world.ok(&["stats"]);
+    assert!(
+        stats.contains("Line coverage          75.0%, the newest measurement failed")
+            && stats.contains("Why it failed          `echo no tool"),
+        "{stats}"
+    );
+    // The week list tells it for the current week only.
+    let weeks = world.ok(&["stats", "week"]);
+    assert_eq!(weeks.matches("Why it failed").count(), 1, "{weeks}");
+    // Changing the command ends the notice at once, also before it has run.
+    world.project_setting(
+        &format!("coverage: '{broken}'"),
+        &format!("coverage: '{works} '"),
+    );
+    assert!(!world.ok(&["status"]).contains("coverage measurement"));
+    assert!(!world.ok(&["stats"]).contains("Why it failed"));
+    // A command that works again after failing ends it too.
+    world.project_setting(
+        &format!("coverage: '{works} '"),
+        &format!("coverage: '{broken}'"),
+    );
+    assert!(
+        world
+            .ok(&["status"])
+            .contains("coverage measurement did not work")
+    );
+    world.project_setting(
+        &format!("coverage: '{broken}'"),
+        &format!("coverage: '{works}'"),
+    );
+    let status = world.ok(&["status"]);
+    assert!(!status.contains("coverage measurement"), "{status}");
+}
+
+#[test]
+fn a_coverage_command_changed_while_the_queue_runs_is_the_one_tried_and_told() {
+    let world = World::new();
+    let broken = "echo no tool >&2; exit 2";
+    let works = r#"printf "LF:40\nLH:30\n" > "$KTASK_MK4_COVERAGE""#;
+    measure_coverage_with(&world, broken);
+    // The owner follows the notice during the run: the second task's agent stands for them.
+    let file = world.path("mk4/projects/toy/project.yaml");
+    let changed = world.path("changed.yaml");
+    let yaml = std::fs::read_to_string(&file).unwrap();
+    std::fs::write(
+        &changed,
+        yaml.replace(
+            &format!("coverage: '{broken}'"),
+            &format!("coverage: '{works}'"),
+        ),
+    )
+    .unwrap();
+    world.fake("work.1.sh", "touch ok");
+    world.fake(
+        "work.2.sh",
+        &format!("touch ok; cp '{}' '{}'", changed.display(), file.display()),
+    );
+    world.ok(&["add", "Start"]);
+    world.ok(&["add", "More"]);
+    world.ok(&["add", "Last"]);
+    world.ok(&["run"]);
+    let status = world.ok(&["status"]);
+    assert!(!status.contains("coverage measurement"), "{status}");
+    let stats = world.ok(&["stats"]);
+    assert!(stats.contains("Line coverage          75.0%\n"), "{stats}");
 }
 
 #[test]

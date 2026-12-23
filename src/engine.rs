@@ -1186,9 +1186,12 @@ impl Crew {
     /// Measures how much of the code the tests reach, when the project has a command for it
     /// and the last measurement is old enough. Whatever happens there, work goes on.
     fn measure_coverage(&self) -> Result<()> {
-        let Some(command) = &self.project.settings.checks.coverage else {
+        // As project.yaml says now, like the cleanup: the notice about a failed measurement reads
+        // it the same way, so a command the owner changed meanwhile is the one tried and told.
+        let Some(command) = self.project.coverage()? else {
             return Ok(());
         };
+        let command = &command;
         // A changed command is tried at once, the same one only when its time has come.
         let last: Option<i64> = self.db.conn.query_row(
             "SELECT max(started) FROM steps WHERE task IS NULL AND step='coverage'

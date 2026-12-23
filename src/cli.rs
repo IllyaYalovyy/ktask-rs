@@ -387,7 +387,8 @@ pub fn main() -> Result<()> {
         Cmd::Stats { by } => {
             println!("{}\n", crate::health::of(&db)?.sentence);
             let full = project.settings.checks.full.as_deref();
-            for group in stats::groups(&db, &by, full)? {
+            let failed = coverage_failure(&project, &db)?;
+            for group in stats::groups(&db, &by, full, failed.as_deref())? {
                 println!("{}", group.name);
                 for (name, value) in group.metrics() {
                     println!("  {name:22} {value}");
@@ -613,7 +614,7 @@ pub fn situation(project: &Project, db: &Db, runner: &Runner) -> Result<String> 
         Some(command) => db.cleanup_failed(command)?,
         None => None,
     };
-    Ok(match failed {
+    let now = match failed {
         Some(CleanupFailure {
             sentence,
             still: true,
@@ -635,7 +636,27 @@ pub fn situation(project: &Project, db: &Db, runner: &Runner) -> Result<String> 
             )
         }
         None => now,
+    };
+    Ok(match coverage_failure(project, db)? {
+        Some(why) => format!(
+            "{now} The last coverage measurement did not work: {} The coverage figure in the statistics is an old one, or missing. Fix the coverage command in project.yaml; it is tried again after a delivery once a few days have passed, and at once when you change it.",
+            text::ended(&why)
+        ),
+        None => now,
     })
+}
+
+/// Why the newest coverage measurement of the project's current command failed, if it did. A
+/// screen opened before a change reads the command as project.yaml says now; while that is
+/// mistyped, the command it last read counts.
+pub fn coverage_failure(project: &Project, db: &Db) -> Result<Option<String>> {
+    let command = project
+        .coverage()
+        .unwrap_or_else(|_| project.settings.checks.coverage.clone());
+    match command {
+        Some(command) => db.coverage_failed(&command),
+        None => Ok(None),
+    }
 }
 
 /// What a task is really doing: an active one works only while a runner does, and not while that
