@@ -195,7 +195,7 @@ fn tab_places(app: &App, width: u16) -> Vec<(Rect, Screen, String)> {
 fn wrap_tabs(app: &App, width: u16, short: bool) -> Vec<(Rect, Screen, String)> {
     // Settings and Projects stand apart from the screens of the daily work.
     const GAP: u16 = 3;
-    let card = app.open.and_then(|i| app.cards.get(i));
+    let card = app.card();
     let (queued, incoming, history, unread) = card.map_or((0, 0, 0, 0), |c| {
         (c.queued, c.incoming, c.history, c.unread)
     });
@@ -228,10 +228,7 @@ fn wrap_tabs(app: &App, width: u16, short: bool) -> Vec<(Rect, Screen, String)> 
 }
 
 fn draw_tabs(app: &mut App, frame: &mut Frame, area: Rect, tabs: Vec<(Rect, Screen, String)>) {
-    let news = app
-        .open
-        .and_then(|i| app.cards.get(i))
-        .is_some_and(|c| c.unread > 0);
+    let news = app.card().is_some_and(|c| c.unread > 0);
     for (place, screen, label) in tabs {
         let place = Rect::new(area.x + place.x, area.y + place.y, place.width, 1);
         let place = place.intersection(area);

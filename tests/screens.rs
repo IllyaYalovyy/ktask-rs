@@ -104,6 +104,49 @@ fn lists_show_their_size_in_brackets_and_no_tab_is_lost_in_a_narrow_terminal() {
 }
 
 #[test]
+fn project_selection_sets_tab_counts_and_the_project_opened_by_a_tab() {
+    let world = World::new();
+    world.other_project(0);
+    world.fake("work.1.sh", "touch ok");
+    world.fake("report.1.json", FOLLOW_UP);
+    world.ok(&["add", "First"]);
+    world.ok(&["run"]);
+    world.ok(&["add", "Toy queued"]);
+    world.ok(&["say", "How is the project doing?"]);
+    world.ok(&["__reply"]);
+
+    let toy_tabs = "2 Queue (1)  3 Incoming (1)  4 History (1)  5 Discussion 1 new";
+    let mut screen = Terminal::open(&world, 150, 40);
+    screen.until(toy_tabs);
+    screen.keys("0");
+    screen.until("Selected project");
+    screen.keys("\x1b[A");
+    screen.wait("empty counts for the highlighted other project", |s| {
+        s.contains("# other") && s.contains("2 Queue  3 Incoming  4 History  5 Discussion ")
+    });
+
+    // Changes to the highlighted project are reflected without leaving Projects.
+    world.ok(&["-p", "other", "add", "Other queued"]);
+    screen.until("2 Queue (1)  3 Incoming  4 History  5 Discussion ");
+    screen.click("2 Queue (1)");
+    screen.wait("the other project's queue", |s| {
+        s.starts_with(" other ") && s.contains("Queue, in order") && s.contains("Other queued")
+    });
+
+    screen.keys("0");
+    screen.until("Selected project");
+    screen.click("toy                  ");
+    screen.wait("counts for the highlighted toy project", |s| {
+        s.contains("# toy") && s.contains(toy_tabs)
+    });
+    screen.keys("3");
+    screen.wait("the toy project's incoming list", |s| {
+        s.starts_with(" toy ") && s.contains(toy_tabs) && s.contains("Remember the name")
+    });
+    screen.quit();
+}
+
+#[test]
 fn all_help_fits_in_a_twenty_row_terminal() {
     let world = World::new();
     let mut screen = Terminal::open(&world, 80, 20);
