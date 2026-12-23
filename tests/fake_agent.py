@@ -90,10 +90,11 @@ answer = {
 path = f"{fake}/{kind}.{n}.json"
 if os.path.exists(path):
     answer |= json.load(open(path))
-if kind == "summary" and "{{owner_header}}" in answer["asked"]:
-    # A journey can quote the owner's actual dated header without depending on the clock.
-    header = re.search(r"^\[owner · [^\]\n]+\]", prompt, re.M)[0]
-    answer["asked"] = answer["asked"].replace("{{owner_header}}", header)
+if kind == "summary" and any(tag in answer["asked"] for tag in ("{{owner_header}}", "{{last_owner_header}}")):
+    # A journey can quote the owner's actual message header without depending on the clock.
+    headers = re.findall(r"^\[owner · [^\]\n]+\]", prompt, re.M)
+    answer["asked"] = answer["asked"].replace("{{owner_header}}", headers[0])
+    answer["asked"] = answer["asked"].replace("{{last_owner_header}}", headers[-1])
 if lead:
     answer = {**dict.fromkeys(fields), "memory_add": [], "memory_remove": [], kind: answer}
     for name in ("memory_add", "memory_remove"):

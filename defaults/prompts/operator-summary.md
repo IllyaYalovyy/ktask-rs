@@ -18,9 +18,9 @@ Return asked and summary. Both replace what is above.
 
 asked: what the owner asked for. Agents take it as the owner's requirements, so it must keep everything they asked, required, decided or answered, in their own words.
 {{#if asked}}
-- Carry over every quote under "What the owner asked for so far" exactly as it is, word for word, with its date.
+- Carry over every quote under "What the owner asked for so far" exactly as it is, word for word, with its header.
 {{/if}}
-- Add from the owner's new messages each sentence that asks for, requires, decides or answers something: word for word, each one once, in a line that begins with the exact message header (for example, [owner · Dec  1 12:34]) followed by one space and the quote. If a quote spans several lines in the message, quote each line separately with the same header.
+- Add from the owner's new messages each sentence that asks for, requires, decides or answers something: word for word, each one once, in a line that begins with the exact message header (for example, [owner · Dec  1 12:34 · #42]) followed by one space and the quote. If a quote spans several lines in the message, quote each line separately with the same header.
 - Remove a quote only when a later message of the owner replaced or withdrew it, and explain which later message did in summary.
 - Never shorten, soften, merge or explain the owner's words. Each nonempty line of asked must be an exact quote with its header, or an unchanged line from the previous asked. Leave out greetings and thanks.
 

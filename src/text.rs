@@ -228,6 +228,49 @@ pub fn conversation(messages: &[Message]) -> String {
         .join("\n\n")
 }
 
+/// The operator quotes a message with its unique id, even when several messages share a date.
+pub fn quote_header(message: &Message) -> String {
+    format!(
+        "[{} · {} · #{}]",
+        message.author,
+        when(message.created),
+        message.id
+    )
+}
+
+pub fn summary_conversation(messages: &[Message]) -> String {
+    messages
+        .iter()
+        .map(|m| format!("{}\n{}", quote_header(m), m.body))
+        .collect::<Vec<_>>()
+        .join("\n\n")
+}
+
+/// Locate a saved quote in its original topic. Older summaries have only a dated header;
+/// use those quotes only when the message can be identified unambiguously.
+pub fn quote_message<'a>(
+    line: &str,
+    messages: impl Iterator<Item = &'a Message>,
+) -> Option<&'a Message> {
+    let (header, quote) = line.split_once("] ")?;
+    if quote.trim().is_empty() {
+        return None;
+    }
+    let id = header
+        .rsplit_once(" · #")
+        .and_then(|(_, id)| id.parse::<i64>().ok());
+    let mut matching = messages.filter(|m| {
+        m.author == "owner"
+            && m.body.contains(quote)
+            && match id {
+                Some(id) => m.id == id && header.starts_with("[owner · "),
+                None => message_header(m).strip_suffix(']') == Some(header),
+            }
+    });
+    let first = matching.next()?;
+    matching.next().is_none().then_some(first)
+}
+
 /// The last part of a log, cut at a line.
 pub fn tail(text: &str, lines: usize, bytes: usize) -> String {
     let all: Vec<&str> = text.lines().collect();

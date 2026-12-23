@@ -296,15 +296,34 @@ impl Crew {
             .position(|m| !m.answered)
             .map_or(messages.len(), |open| start + open);
         let read = &messages[start..covered_end];
-        let words: usize = read.iter().map(|m| m.body.split_whitespace().count()).sum();
-        if limit == 0 || words <= limit {
+        // Upgrade dated quotes to message ids when their source is clear. If an old quote
+        // could come from more than one message, rebuild from the original discussion.
+        let asked: Option<Vec<_>> = before
+            .asked
+            .lines()
+            .filter(|line| !line.trim().is_empty())
+            .map(|line| {
+                let message = text::quote_message(line, messages[..start].iter())?;
+                let (_, quote) = line.split_once("] ")?;
+                Some(format!("{} {quote}", text::quote_header(message)))
+            })
+            .collect();
+        let (asked, summary, to_read) = match asked {
+            Some(asked) => (asked.join("\n"), before.summary.clone(), read),
+            None => (String::new(), String::new(), &messages[..covered_end]),
+        };
+        let words: usize = to_read
+            .iter()
+            .map(|m| m.body.split_whitespace().count())
+            .sum();
+        if limit == 0 || read.is_empty() || words <= limit {
             return Ok(());
         }
         let vars = Vars::from([
             ("topic", before.title.clone()),
-            ("asked", before.asked.clone()),
-            ("summary", before.summary.clone()),
-            ("messages", text::conversation(read)),
+            ("asked", asked),
+            ("summary", summary),
+            ("messages", text::summary_conversation(to_read)),
         ]);
         let model = self.model("operator", "operator")?;
         let end = self.turn::<Summary>(Ask {
@@ -327,16 +346,15 @@ impl Crew {
                 .lines()
                 .filter(|line| !line.trim().is_empty())
                 .all(|line| {
-                    before.asked.lines().any(|old| old == line)
-                        || messages[..covered_end]
-                            .iter()
-                            .filter(|message| message.author == "owner")
-                            .any(|message| {
-                                let prefix = format!("{} ", text::message_header(message));
-                                line.strip_prefix(&prefix).is_some_and(|quote| {
-                                    !quote.trim().is_empty() && message.body.contains(quote)
-                                })
+                    messages[..covered_end]
+                        .iter()
+                        .filter(|message| message.author == "owner")
+                        .any(|message| {
+                            let prefix = format!("{} ", text::quote_header(message));
+                            line.strip_prefix(&prefix).is_some_and(|quote| {
+                                !quote.trim().is_empty() && message.body.contains(quote)
                             })
+                        })
                 });
             if !valid {
                 self.db.conn.execute(

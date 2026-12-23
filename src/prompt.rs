@@ -118,9 +118,14 @@ fn tags(source: &str) -> Vec<String> {
 /// Values that the default prompts no longer use, each with the one that replaced it. They are
 /// still filled in wherever their replacement is, so that a prompt the owner edited before keeps
 /// what it had and can be saved again.
-const FORMER: [(&str, &str); 2] = [
-    ("discussion", "discussion_since"),
-    ("owner_messages", "owner_messages_since"),
+const FORMER: [(&str, &str); 7] = [
+    ("discussion", "discussion_thread"),
+    ("discussion_asked", "discussion_thread"),
+    ("discussion_since", "discussion_thread"),
+    ("discussion_summary", "discussion_context"),
+    ("owner_messages", "owner_thread"),
+    ("owner_asked", "owner_thread"),
+    ("owner_messages_since", "owner_thread"),
 ];
 
 /// An edited prompt may use the values its default uses; any other would fail during a task.
@@ -189,6 +194,8 @@ fn all_names() -> Vec<&'static str> {
         "discussed",
         "discussion",
         "discussion_asked",
+        "discussion_context",
+        "discussion_thread",
         "discussion_since",
         "discussion_summary",
         "earlier",
@@ -206,6 +213,7 @@ fn all_names() -> Vec<&'static str> {
         "note",
         "output",
         "owner_asked",
+        "owner_thread",
         "owner_messages",
         "owner_messages_since",
         "problem",

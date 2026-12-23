@@ -268,6 +268,7 @@ impl Crew {
             ("task_id", String::new()),
             ("title", String::new()),
             ("owner_asked", String::new()),
+            ("owner_thread", String::new()),
             ("owner_messages", String::new()),
             ("owner_messages_since", String::new()),
         ]);
@@ -276,7 +277,9 @@ impl Crew {
                 .db
                 .messages("t.task = ?1 AND m.author = 'owner'", task.id)?;
             // What the owner asked for in earlier messages is in the summaries of the topics.
-            let topics = self.summaries("t.task = ?1", task.id, &said)?;
+            let topics = self.summaries("t.task = ?1", task.id)?;
+            vars.insert("owner_thread", merged(&topics, &said).0);
+            let topics = legacy_summaries(&topics, &said);
             vars.insert("owner_asked", joined(&topics, |t| &t.asked));
             vars.insert(
                 "owner_messages_since",
@@ -300,24 +303,14 @@ impl Crew {
         Ok(vars)
     }
 
-    /// The summaries that agents can read in place of the `messages` they cover: none while the
-    /// setting turns summaries off. A summary stands before every message it does not cover, so
-    /// each of those must be newer than all it covers. Otherwise, as when the owner wrote in two
-    /// topics of a task, an older word could read as the newest, and that topic is read in full.
-    fn summaries(&self, topics: &str, value: i64, messages: &[Message]) -> Result<Vec<Summary>> {
+    /// Saved summaries are used unless the owner has turned them off.
+    fn summaries(&self, topics: &str, value: i64) -> Result<Vec<Summary>> {
         if self.summarize_after()? == 0 {
             return Ok(Vec::new());
         }
         let mut usable = self.db.summaries(topics, value)?;
         usable.retain(|t| t.upto > 0);
-        loop {
-            let oldest = since(&usable, messages).first().map_or(i64::MAX, |m| m.id);
-            let before = usable.len();
-            usable.retain(|t| t.upto < oldest);
-            if usable.len() == before {
-                return Ok(usable);
-            }
-        }
+        Ok(usable)
     }
 
     fn delivered(&self) -> Result<String> {
@@ -461,7 +454,7 @@ impl Crew {
         let topic = self.db.topic_for(Some(task.id))?;
         let mut vars = self.vars(Some(task))?;
         let before = self.db.messages("t.task = ?1", task.id)?;
-        let topics = self.summaries("t.task = ?1", task.id, &before)?;
+        let topics = self.summaries("t.task = ?1", task.id)?;
         discussion(&mut vars, &topics, &before);
         vars.insert("question", question.to_owned());
         let End::Answer { answer, .. } =
@@ -512,7 +505,7 @@ impl Crew {
             let before = self
                 .db
                 .messages("m.answered AND m.topic = ?1", first.topic)?;
-            let summary = self.summaries("t.id = ?1", first.topic, &before)?;
+            let summary = self.summaries("t.id = ?1", first.topic)?;
             let task_id: Option<i64> = self.db.conn.query_row(
                 "SELECT task FROM topics WHERE id=?1",
                 [first.topic],
@@ -662,7 +655,6 @@ fn section(text: &str, name: &str) -> String {
     lines.join("\n")
 }
 
-/// The parts of the topics' summaries, oldest topic first.
 /// A text on one line: each line break inside it becomes a space, and the spacing in a line
 /// stays as the owner wrote it.
 fn one_line(text: &str) -> String {
@@ -720,11 +712,80 @@ fn since(topics: &[Summary], messages: &[Message]) -> Vec<Message> {
         .collect()
 }
 
+/// The old prompt layout puts all quotes before all raw messages. Keep its original
+/// conservative selection for edited prompts that still use those variables.
+fn legacy_summaries(topics: &[Summary], messages: &[Message]) -> Vec<Summary> {
+    let mut usable = topics.to_vec();
+    loop {
+        let oldest = since(&usable, messages).first().map_or(i64::MAX, |m| m.id);
+        let before = usable.len();
+        usable.retain(|t| t.upto < oldest);
+        if usable.len() == before {
+            return usable;
+        }
+    }
+}
+
+/// Merge the owner's quotes and the unsummarized messages by their original message ids.
+/// A topic with an unidentifiable old quote is read in full, so no instruction can move
+/// past another one because the old dated header was ambiguous.
+fn merged(topics: &[Summary], messages: &[Message]) -> (String, String) {
+    let mut entries = Vec::new();
+    let mut usable = Vec::new();
+    for topic in topics {
+        let quotes: Option<Vec<_>> = topic
+            .asked
+            .lines()
+            .filter(|line| !line.trim().is_empty())
+            .map(|line| {
+                let message = text::quote_message(
+                    line,
+                    messages
+                        .iter()
+                        .filter(|m| m.topic == topic.topic && m.id <= topic.upto),
+                )?;
+                Some((message.id, line.to_owned()))
+            })
+            .collect();
+        if let Some(quotes) = quotes {
+            entries.extend(quotes);
+            usable.push(topic.clone());
+        }
+    }
+    entries.extend(
+        since(&usable, messages)
+            .iter()
+            .map(|m| (m.id, text::conversation(std::slice::from_ref(m)))),
+    );
+    entries.sort_by_key(|(id, _)| *id);
+    usable.sort_by_key(|t| t.upto);
+    let thread = entries
+        .into_iter()
+        .map(|(_, words)| words)
+        .collect::<Vec<_>>()
+        .join("\n\n");
+    (thread, joined(&usable, |t| &t.summary))
+}
+
 /// A discussion as the Lead reads it: the summaries of its topics and the messages after them.
 /// `discussion` keeps every message, for a prompt the owner edited before there were summaries.
 fn discussion(vars: &mut Vars, topics: &[Summary], messages: &[Message]) {
-    let (asked, summary) = (joined(topics, |t| &t.asked), joined(topics, |t| &t.summary));
-    let mut later = text::conversation(&since(topics, messages));
+    let (thread, context) = merged(topics, messages);
+    vars.insert(
+        "discussion_thread",
+        if context.is_empty() {
+            or_none(thread)
+        } else {
+            thread
+        },
+    );
+    vars.insert("discussion_context", context);
+    let topics = legacy_summaries(topics, messages);
+    let (asked, summary) = (
+        joined(&topics, |t| &t.asked),
+        joined(&topics, |t| &t.summary),
+    );
+    let mut later = text::conversation(&since(&topics, messages));
     if asked.is_empty() && summary.is_empty() {
         later = or_none(later);
     }

@@ -2099,6 +2099,15 @@ fn agents_read_the_summary_of_a_discussion_and_the_messages_after_it() {
     // Five words since the summary are not enough for a new one.
     assert_eq!(world.prompt("summary.2"), "");
 
+    // A summary written by the preceding release has a dated quote without a message id.
+    world
+        .db()
+        .execute_batch(
+            "UPDATE topics SET asked = substr(asked, 1, instr(asked, ' · #') - 1)
+         || substr(asked, instr(asked, ']'))",
+        )
+        .unwrap();
+
     // The summary moves with the project.
     let file = world.path("toy.tar.gz");
     let file = file.to_str().unwrap();
@@ -2326,16 +2335,99 @@ fn what_the_owner_wrote_last_in_any_topic_of_a_task_comes_last() {
     db.execute_batch(
         "INSERT INTO topics (task, title, created) VALUES (1, 'Colour', 0);
          INSERT INTO messages (topic, author, body, created, seen, answered)
-           VALUES (last_insert_rowid(), 'owner', 'Use green, not blue.', 0, 1, 0);",
+           VALUES (last_insert_rowid(), 'owner', 'Use green, not blue. Thanks for the explanation.', 0, 1, 0);",
     )
     .unwrap();
     world.ok(&["__reply"]);
     assert!(world.prompt("summary.1").contains("Use green, not blue."));
-    world.fake("work.1.sh", "touch ok");
+    world.fake(
+        "work.1.sh",
+        &format!(
+            "{} ask 'Which colour?'; touch ok",
+            env!("CARGO_BIN_EXE_ktask-mk4")
+        ),
+    );
     world.ok(&["run"]);
-    let work = world.prompt("work.1");
-    let (blue, green) = (work.find("Use blue."), work.find("Use green, not blue."));
-    assert!(blue.is_some() && green.is_some() && blue < green, "{work}");
+    for turn in ["work.1", "answer.1"] {
+        let prompt = world.prompt(turn);
+        let (blue, green) = (
+            prompt.find("Use blue."),
+            prompt.find("Use green, not blue."),
+        );
+        assert!(
+            blue.is_some() && green.is_some() && blue < green,
+            "{prompt}"
+        );
+        assert!(!prompt.contains("Thanks for the explanation."), "{prompt}");
+        assert_eq!(
+            prompt.contains("Green it is."),
+            turn == "answer.1",
+            "{prompt}"
+        );
+    }
+}
+
+#[test]
+fn quotes_from_two_summarized_topics_follow_message_order_even_in_the_same_minute() {
+    let world = World::new();
+    world.setting("summarize_after_words: 1500", "summarize_after_words: 6");
+    world.fake(
+        "summary.1.json",
+        r#"{"asked":"{{owner_header}} Use blue, please.","summary":"Blue agreed."}"#,
+    );
+    world.fake(
+        "summary.2.json",
+        r#"{"asked":"{{last_owner_header}} Use green, please.","summary":"Green agreed."}"#,
+    );
+    world.ok(&["add", "Paint"]);
+    // Topic order is the reverse of the order in which the owner gives their instructions.
+    let db = world.db();
+    db.execute_batch(
+        "INSERT INTO topics (task, title, created) VALUES (1, 'First topic', 0), (1, 'Second topic', 0);
+         INSERT INTO messages (topic, author, body, created, seen, answered)
+           VALUES ((SELECT min(id) FROM topics), 'owner', 'Use green, please.', 0, 1, 0);",
+    ).unwrap();
+    world.ok(&["__reply"]);
+    assert!(world.prompt("summary.1").is_empty());
+    db.execute_batch(
+        "INSERT INTO messages (topic, author, body, created, seen, answered)
+           VALUES ((SELECT max(id) FROM topics), 'owner', 'Use blue, please. Thanks for your help.', 0, 1, 0);",
+    ).unwrap();
+    world.ok(&["__reply"]);
+    db.execute_batch(
+        "INSERT INTO messages (topic, author, body, created, seen, answered)
+           VALUES ((SELECT min(id) FROM topics), 'owner', 'Use green, please. Thanks for your help.', 0, 1, 0);",
+    ).unwrap();
+    world.ok(&["__reply"]);
+    world.fake(
+        "work.1.sh",
+        &format!(
+            "{} ask 'Which colour?'; touch ok",
+            env!("CARGO_BIN_EXE_ktask-mk4")
+        ),
+    );
+    world.ok(&["run"]);
+    for turn in ["work.1", "answer.1"] {
+        let prompt = world.prompt(turn);
+        let blue = prompt.find("Use blue, please.").unwrap();
+        let green = prompt.find("Use green, please.").unwrap();
+        assert!(
+            blue < green && !prompt.contains("Thanks for your help."),
+            "{prompt}"
+        );
+        if turn == "answer.1" {
+            let earlier = prompt.split_once("### Earlier in this task").unwrap().1;
+            assert!(
+                earlier.find("Use blue, please.").unwrap()
+                    < earlier.find("Use green, please.").unwrap(),
+                "{earlier}"
+            );
+            assert!(
+                earlier.contains("Blue agreed.") && earlier.contains("Green agreed."),
+                "{earlier}"
+            );
+        }
+    }
 }
 
 #[test]
