@@ -1479,6 +1479,70 @@ fn a_crash_that_version_0_8_0_recorded_is_no_pause_either() {
 }
 
 #[test]
+fn a_long_reply_can_be_read_in_both_directions() {
+    let world = World::new();
+    let reply = (1..=24)
+        .map(|n| format!("Reply line {n:02} contains more details about the question now."))
+        .collect::<Vec<_>>()
+        .join(" ");
+    world.fake(
+        "reply.1.json",
+        &serde_json::json!({"reply": reply}).to_string(),
+    );
+    world.ok(&["say", "A question before the reply."]);
+    world.ok(&["__reply"]);
+    let mut screen = Terminal::open(&world, 120, 16);
+    screen.click("5 Discussion");
+    screen.click("  project ");
+    let beginning = screen.until("▌ Reply line 01");
+    assert!(!beginning.contains("Reply line 24"), "{beginning}");
+    // Advance one visible line at a time, with the wheel over the message pane.
+    let visible = (1..=24)
+        .rev()
+        .find(|n| beginning.contains(&format!("Reply line {n:02}")))
+        .unwrap();
+    for n in visible + 1..=24 {
+        screen.wheel("Project · about the project", true);
+        screen.until(&format!("▌ Reply line {n:02}"));
+    }
+    let end = screen.screen();
+    assert!(!end.contains("Reply line 01"), "{end}");
+    assert!(
+        end.contains("Reply line 24 contains more details about the question now."),
+        "{end}"
+    );
+    // A click in the selected reply keeps the place where it is being read.
+    screen.click("Reply line 24");
+    screen.keys("\x1b[A");
+    screen.without("Reply line 24");
+    screen.keys("\x1b[B");
+    screen.until("▌ Reply line 24");
+    // A new short exchange still comes into view automatically.
+    world.ok(&["say", "A question after the reply."]);
+    world.ok(&["__reply"]);
+    screen.until("▌ Understood.");
+    screen.keys("\x1b[A");
+    screen.until("▌ A question after the reply.");
+    screen.keys("\x1b[A");
+    screen.until("▌ Reply line 24");
+    // Moving backward into a long reply starts at its end, then reveals each earlier line.
+    let first = (1..=24)
+        .find(|n| screen.screen().contains(&format!("Reply line {n:02}")))
+        .unwrap();
+    for n in (1..first).rev() {
+        screen.keys("\x1b[A");
+        screen.until(&format!("▌ Reply line {n:02}"));
+    }
+    screen.keys("\x1b[A");
+    screen.until("▌lead");
+    screen.keys("\x1b[A");
+    screen.until("▌ A question before the reply.");
+    screen.keys("\x1b[B");
+    screen.until("▌ Reply line 01");
+    screen.quit();
+}
+
+#[test]
 fn a_new_message_appears_in_the_open_topic() {
     let world = World::new();
     world.ok(&["add", "Greet"]);

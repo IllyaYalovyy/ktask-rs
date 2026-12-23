@@ -928,7 +928,10 @@ fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
         frame.render_widget(Paragraph::new(lines), place);
     }
     let mut lines: Vec<(usize, Line)> = Vec::new();
+    let height = inner.height as usize;
+    app.message_limits.clear();
     for (index, message) in app.data.messages.iter().enumerate() {
+        let start = lines.len();
         let color = match message.author.as_str() {
             "owner" => Color::Green,
             "lead" => ACCENT,
@@ -960,16 +963,19 @@ fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
             spans.extend(line.spans.into_iter().map(|s| s.patch_style(line.style)));
             lines.push((index, Line::from(spans)));
         }
+        app.message_limits
+            .push((lines.len() - start).saturating_sub(height));
         lines.push((index, Line::default()));
     }
     // Keep the selected message in view; the newest is selected at first.
-    let height = inner.height as usize;
     let end = lines
         .iter()
         .rposition(|l| l.0 == app.message)
         .map_or(0, |i| i + 1);
     let start = lines.iter().position(|l| l.0 == app.message).unwrap_or(0);
-    let top = end.saturating_sub(height).min(start);
+    let limit = app.message_limits.get(app.message).copied().unwrap_or(0);
+    app.message_offset = app.message_offset.min(limit);
+    let top = end.saturating_sub(height).min(start) + app.message_offset;
     for (row, (index, line)) in lines.into_iter().skip(top).take(height).enumerate() {
         let place = Rect::new(inner.x, inner.y + row as u16, inner.width, 1);
         frame.render_widget(Paragraph::new(line), place);

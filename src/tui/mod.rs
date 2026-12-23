@@ -203,6 +203,9 @@ pub struct App {
     pub looked_at: Option<(i64, Screen)>,
     pub viewer: Option<Viewer>,
     pub message: usize,
+    pub message_offset: usize,
+    /// The last frame's scroll limit for each message, in wrapped lines.
+    pub message_limits: Vec<usize>,
     pub on_messages: bool,
     /// Discussion shows only the topics of this task.
     pub talk_about: Option<i64>,
@@ -266,6 +269,8 @@ impl App {
             looked_at: None,
             viewer: None,
             message: 0,
+            message_offset: 0,
+            message_limits: Vec::new(),
             on_messages: false,
             talk_about: None,
             at_topic: None,
@@ -476,8 +481,20 @@ impl App {
     }
 
     fn select_message_by(&mut self, by: isize) {
-        let last = self.data.messages.len().saturating_sub(1);
-        self.message = self.message.saturating_add_signed(by).min(last);
+        let limit = |index| self.message_limits.get(index).copied().unwrap_or(0);
+        let end = limit(self.message);
+        if by == 1 && self.message_offset < end {
+            self.message_offset += 1;
+        } else if by == -1 && self.message_offset > 0 {
+            self.message_offset -= 1;
+        } else {
+            let last = self.data.messages.len().saturating_sub(1);
+            let selected = self.message.saturating_add_signed(by).min(last);
+            if selected != self.message || by != 1 && by != -1 {
+                self.message = selected;
+                self.message_offset = if by == -1 { limit(selected) } else { 0 };
+            }
+        }
     }
 
     fn select_row_by(&mut self, by: isize) {
@@ -488,6 +505,7 @@ impl App {
             list.selected = selected;
             list.detail = 0;
             self.message = usize::MAX;
+            self.message_offset = 0;
             self.at_topic = None;
         }
     }
@@ -830,11 +848,15 @@ impl App {
                 list.selected = index;
                 list.detail = 0;
                 self.message = usize::MAX;
+                self.message_offset = 0;
                 self.at_topic = None;
             }
             Action::SelectMessage(index) => {
                 self.on_messages = true;
-                self.message = index;
+                if self.message != index {
+                    self.message = index;
+                    self.message_offset = 0;
+                }
             }
             Action::Open => match self.screen {
                 Screen::Projects => {
@@ -998,6 +1020,7 @@ impl App {
                 self.at_topic = Some(topic);
                 *self.list_mut() = List::default();
                 self.message = usize::MAX;
+                self.message_offset = 0;
             }
             Action::Write => {
                 let topic = self.topic().context("Select a topic first.")?;
@@ -1185,6 +1208,7 @@ impl App {
             Purpose::Message(topic) => {
                 let wakes = cli::say(project, db, *topic, typed)?;
                 self.message = usize::MAX;
+                self.message_offset = 0;
                 self.sent(wakes);
             }
             Purpose::EditMessage(id) => {

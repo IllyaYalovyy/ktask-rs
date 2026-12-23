@@ -313,8 +313,12 @@ impl App {
             }
             Screen::Projects => {}
         }
+        if self.shown_topic.map(|t| t.0) != open_topic.map(|t| t.0) {
+            self.message_offset = 0;
+        }
         self.shown_topic = open_topic;
         if arrived {
+            self.message_offset = 0;
             self.message = usize::MAX;
         }
         let at = match self.at_topic {
@@ -334,11 +338,15 @@ impl App {
         if let Some(card) = self.open.and_then(|i| self.cards.get_mut(i)) {
             card.unread -= read;
         }
+        let before = self.data.messages.get(self.message).map(|m| m.id);
         self.data = data;
         let last = self.rows().saturating_sub(1);
         let list = self.list_mut();
         list.selected = list.selected.min(last);
         self.message = self.message.min(self.data.messages.len().saturating_sub(1));
+        if before != self.data.messages.get(self.message).map(|m| m.id) {
+            self.message_offset = 0;
+        }
         Ok(())
     }
 
