@@ -93,9 +93,14 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   later messages, and the Lead gets both. When you edit or delete a message that a summary covers,
   agents read the messages in full again until the next summary. A summary that does not quote
   you exactly is not kept: Discussion says so under that topic, and Summary shows the line, until
-  one is kept. When you write in several topics
-  of one task, a topic is read in full where its summary would put an older word of yours after a
-  newer one. Work never waits for the operator. To have build results removed after every
+  one is kept. Each quote carries the number of the message it comes from, as in
+  `[owner · date · #12]`. When you write in several topics of one task, agents read what the
+  summaries quote and the messages after them from all those topics in the order they were
+  written, so the summaries stay in use. A topic is still read in full in two cases: for a prompt
+  you edited that still takes the summaries as the built-in prompts did before 0.25.3, where its
+  summary would put an older word of yours after a newer one; and for a summary saved before 0.25.3
+  with a quote that cannot be traced to exactly one of your messages, until a new summary of the
+  topic is written. Work never waits for the operator. To have build results removed after every
   delivered task, give the project a cleanup command, described under Full disk.
 - **Full disk.** Before a task starts, ktask-mk4 looks at the disk with the project's folder.
   When more of it is in use than `disk_limit_percent` in project.yaml says, 75 if you do not
