@@ -144,7 +144,9 @@ enum Cmd {
         #[command(subcommand)]
         command: Option<FileCmd>,
     },
-    /// Compare results. Group by all, workflow, prompts, model, complexity or week.
+    /// Compare results. Group by all, workflow, prompts, model, report, complexity or
+    /// week. By report, only the Lead's suggestions are compared: by the report prompt and the
+    /// model that made them.
     Stats {
         #[arg(default_value = "all")]
         by: String,
@@ -388,7 +390,11 @@ pub fn main() -> Result<()> {
             println!("{}\n", crate::health::of(&db)?.sentence);
             let full = project.settings.checks.full.as_deref();
             let failed = coverage_failure(&project, &db)?;
-            for group in stats::groups(&db, &by, full, failed.as_deref())? {
+            let groups = stats::groups(&db, &by, full, failed.as_deref())?;
+            if groups.is_empty() {
+                println!("{}", stats::no_groups(&by));
+            }
+            for group in groups {
                 println!("{}", group.name);
                 for (name, value) in group.metrics() {
                     println!("  {name:22} {value}");

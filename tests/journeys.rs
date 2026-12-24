@@ -4009,6 +4009,153 @@ fn the_statistics_and_the_export_say_how_many_suggestions_the_owner_rejects() {
 }
 
 #[test]
+fn suggestions_are_compared_by_the_report_prompt_and_the_model_that_made_them() {
+    let world = World::new();
+    let rows = || -> Vec<(String, String)> {
+        let stats = world.ok(&["stats", "report"]);
+        let (_, groups) = stats.split_once("\n\n").unwrap();
+        let mut rows: Vec<(String, String)> = Vec::new();
+        for line in groups.lines() {
+            match rows.last_mut() {
+                Some((_, figures)) if line.starts_with(' ') => {
+                    figures.push_str(line);
+                    figures.push('\n');
+                }
+                _ => rows.push((line.into(), String::new())),
+            }
+        }
+        rows
+    };
+    let figures = |per_task: &str, share: &str| {
+        format!(
+            "  Delivered              1\n  Suggestions per task   {per_task}\n  \
+             Suggestions you reject {share}\n  Lead's own rejections  0%\n"
+        )
+    };
+    // What the developer files is not the report's.
+    world.fake("work.1.sh", "touch ok");
+    world.fake(
+        "work.1.json",
+        &format!(r#"{{"environment":[{}]}}"#, printer_item("null")),
+    );
+    world.fake("report.1.json", &suggestions(&["One", "Two"]));
+    world.ok(&["add", "First"]);
+    world.ok(&["run"]);
+    world.ok(&["cancel", "2", "Not needed"]);
+    world.ok(&["cancel", "3", "Not needed"]);
+    world.ok(&["cancel", "4", "Not needed"]);
+    let first = rows();
+    assert_eq!(first.len(), 1, "{first:?}");
+    assert!(first[0].0.starts_with("lead-report:"), "{first:?}");
+    assert_eq!(first[0].1, figures("2.0", "100%"));
+
+    // The owner edits only the follow-up rule, which the report prompt includes.
+    let rule = world.ok(&["files", "show", "prompts/part-follow-up-rule.md"]);
+    std::fs::create_dir_all(world.path("mk4/prompts")).unwrap();
+    std::fs::write(
+        world.path("mk4/prompts/part-follow-up-rule.md"),
+        rule + "\nSuggest only what many users meet.\n",
+    )
+    .unwrap();
+    world.fake("work.2.sh", "touch two");
+    world.fake("report.2.json", &suggestions(&["Three", "Four"]));
+    world.ok(&["add", "Second"]);
+    world.ok(&["run"]);
+    world.ok(&["cancel", "6", "Not needed"]);
+    world.ok(&["promote", "7"]);
+    let second = rows();
+    assert_eq!(second.len(), 2, "{second:?}");
+    assert_eq!(second[1], first[0]);
+    assert_ne!(second[0].0, first[0].0);
+    assert_eq!(second[0].1, figures("2.0", "50%"));
+
+    // Then only the Lead gets another model. The next task is the suggestion just taken up.
+    let config = world.ok(&["files", "show", "config.yaml"]);
+    let other = config.replace(
+        "lead:     {provider: claude, model: claude-fable-5-2, effort: high}",
+        "lead:     {provider: claude, model: another-model, effort: high}",
+    );
+    assert_ne!(other, config);
+    std::fs::write(world.path("mk4/config.yaml"), other).unwrap();
+    world.fake("work.3.sh", "touch three");
+    world.fake("report.3.json", &suggestions(&["Five"]));
+    world.ok(&["run"]);
+    let third = rows();
+    assert_eq!(third.len(), 3, "{third:?}");
+    assert_eq!(third[1..], second[..]);
+    let (prompt, model) = third[0].0.split_once(' ').unwrap();
+    assert_eq!(model, "another-model high");
+    assert!(second[0].0.starts_with(prompt), "{third:?}");
+    assert_eq!(third[0].1, figures("1.0", "N/A"));
+    // Tasks that closed within the same second keep that order.
+    world
+        .db()
+        .execute("UPDATE tasks SET closed = 1 WHERE state = 'done'", [])
+        .unwrap();
+    assert_eq!(rows(), third);
+}
+
+#[test]
+fn a_replacement_for_a_stopped_task_is_not_counted_as_its_later_reports_suggestion() {
+    let world = World::new();
+    // A workflow in which the Lead's last call comes right after the work.
+    let solo = world.ok(&["files", "show", "workflows/solo.yaml"]);
+    let asked = solo
+        .replace("name: solo", "name: asked")
+        .replace(
+            "  - id: integrate\n",
+            "  - id: ask\n    agent: lead\n    prompt: lead-final\n    output: final\n    fail: stop\n  - id: integrate\n",
+        )
+        .replace(
+            "    pass: tidy\n",
+            "    pass: report\n  - id: report\n    agent: lead\n    prompt: lead-report\n    output: report\n    pass: tidy\n",
+        );
+    std::fs::create_dir_all(world.path("mk4/workflows")).unwrap();
+    std::fs::write(world.path("mk4/workflows/asked.yaml"), asked).unwrap();
+    world.fake("work.1.sh", "touch ok");
+    world.fake(
+        "final.1.json",
+        r#"{"action":"stop","sentence":"Too big.","replacement":{"title":"Smaller","why":"A user meets it.","who":"Some.","if_skipped":"It stays.","advice":"Do it.","technical":"src","complexity":"S","caused_by_task":false}}"#,
+    );
+    world.fake(
+        "final.2.json",
+        r#"{"action":"accept","summary":"It works."}"#,
+    );
+    world.fake("report.1.json", &suggestions(&["One"]));
+    world.ok(&["add", "First", "--workflow", "asked"]);
+    world.ok(&["run"]);
+    assert!(world.ok(&["show", "2"]).contains("Smaller"));
+    // The owner retries a day later. An older database tells the stop from the report only by
+    // these times, which are whole seconds.
+    world
+        .db()
+        .execute_batch(
+            "UPDATE steps SET started = started - 86400, finished = finished - 86400;
+             UPDATE tasks SET created = created - 86400, started = started - 86400;",
+        )
+        .unwrap();
+    world.ok(&["cancel", "2", "Not needed"]);
+    world.ok(&["retry", "1"]);
+    world.ok(&["run"]);
+    world.ok(&["promote", "3"]);
+    let check = || {
+        let all = world.ok(&["stats"]);
+        assert!(all.contains("Suggestions per task   2.0"), "{all}");
+        assert!(all.contains("Suggestions you reject 50%"), "{all}");
+        let report = world.ok(&["stats", "report"]);
+        assert!(report.contains("Suggestions per task   1.0"), "{report}");
+        assert!(report.contains("Suggestions you reject 0%"), "{report}");
+    };
+    check();
+    // A database from before the upgrade does not say which answer made a suggestion.
+    let db = world.db();
+    db.execute("ALTER TABLE tasks DROP COLUMN suggested_in", [])
+        .unwrap();
+    drop(db);
+    check();
+}
+
+#[test]
 fn the_leads_own_rejections_are_counted_apart_from_the_owners() {
     let world = World::new();
     world.fake("work.1.sh", "touch ok");

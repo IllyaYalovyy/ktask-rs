@@ -17,6 +17,9 @@ CREATE TABLE IF NOT EXISTS tasks (
   source_task INTEGER REFERENCES tasks(id),
   -- The task whose work led to the suggestion: its source task, or the one that filed it.
   filed_by INTEGER REFERENCES tasks(id),
+  -- The Lead's step whose answer made the suggestion: a report, or the last call that stopped a
+  -- task and gave a replacement. NULL for what others filed.
+  suggested_in INTEGER REFERENCES steps(id),
   -- A follow-up for a fault that its source task left in its own result, not for an older
   -- problem or an improvement.
   fault INTEGER NOT NULL DEFAULT 0,

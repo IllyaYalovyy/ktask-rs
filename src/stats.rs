@@ -80,11 +80,22 @@ pub struct Group {
     pub taken_up: i64,
     pub owner_rejected: i64,
     pub lead_rejected: i64,
+    /// Whether the group stands for the report that made the suggestions, which decides nothing
+    /// else about its tasks: only the suggestions are compared then.
+    pub by_report: bool,
     /// Only where the group is a period: all tasks, or one week.
     pub period: Option<Period>,
 }
 
-pub const GROUPS: [&str; 6] = ["all", "workflow", "prompts", "model", "complexity", "week"];
+pub const GROUPS: [&str; 7] = [
+    "all",
+    "workflow",
+    "prompts",
+    "model",
+    "report",
+    "complexity",
+    "week",
+];
 
 impl Group {
     fn per(&self, total: f64) -> Option<f64> {
@@ -98,8 +109,29 @@ impl Group {
         let percent = |v: f64| format!("{:.0}%", v * 100.0);
         let tokens = |v: i64| number(self.per(v as f64), |v| crate::text::amount(v as i64));
         let share = |part: i64, of: i64| (of > 0).then(|| part as f64 / of as f64);
+        let delivered = ("Delivered", self.delivered.to_string());
+        let suggestions = [
+            (
+                "Suggestions per task",
+                number(self.per(self.suggested as f64), |v| format!("{v:.1}")),
+            ),
+            (
+                "Suggestions you reject",
+                number(
+                    share(self.owner_rejected, self.owner_rejected + self.taken_up),
+                    percent,
+                ),
+            ),
+            (
+                "Lead's own rejections",
+                number(share(self.lead_rejected, self.suggested), percent),
+            ),
+        ];
+        if self.by_report {
+            return std::iter::once(delivered).chain(suggestions).collect();
+        }
         let mut metrics = vec![
-            ("Delivered", self.delivered.to_string()),
+            delivered,
             (
                 "Without repairs",
                 number(self.per(self.first_pass as f64), percent),
@@ -131,21 +163,9 @@ impl Group {
                 "Questions per task",
                 number(self.per(self.questions as f64), |v| format!("{v:.1}")),
             ),
-            (
-                "Suggestions per task",
-                number(self.per(self.suggested as f64), |v| format!("{v:.1}")),
-            ),
-            (
-                "Suggestions you reject",
-                number(
-                    share(self.owner_rejected, self.owner_rejected + self.taken_up),
-                    percent,
-                ),
-            ),
-            (
-                "Lead's own rejections",
-                number(share(self.lead_rejected, self.suggested), percent),
-            ),
+        ];
+        metrics.extend(suggestions);
+        metrics.extend([
             (
                 "Duplicate findings",
                 number(share(self.duplicates, self.findings), percent),
@@ -154,7 +174,7 @@ impl Group {
                 "Full check, one run",
                 number(share(self.full_check_seconds, self.full_checks), time),
             ),
-        ];
+        ]);
         if let Some(period) = &self.period {
             let coverage = period.coverage.map_or("N/A".into(), |c| c.percent());
             metrics.extend([
@@ -218,6 +238,23 @@ fn weeks(db: &Db) -> Result<Vec<Period>> {
 /// The Monday of a day's week, as SQLite date modifiers.
 const MONDAY: &str = "'weekday 0', '-6 days'";
 
+/// The step with the report on task `t`. It is told by its answer, as a workflow can give it a
+/// prompt of any name.
+const REPORT: &str = "(SELECT id FROM steps WHERE task = t.id AND state = 'passed'
+    AND CASE WHEN kind = 'lead' THEN json_type(result, '$.follow_ups') END IS NOT NULL
+    ORDER BY id DESC LIMIT 1)";
+
+/// What the owner reads when a comparison has no rows.
+pub fn no_groups(by: &str) -> &'static str {
+    match by {
+        "report" => {
+            "No delivered task has a report of the Lead yet. This compares the suggestions in \
+             those reports, so it needs a workflow with a report step, such as end-to-end."
+        }
+        _ => "Nothing is delivered yet.",
+    }
+}
+
 /// Counts only tasks that were really delivered: marked as done by hand does not count.
 /// `full_check` is the project's full check, whose run time is a metric.
 pub fn groups(
@@ -244,6 +281,10 @@ pub fn groups(
             "coalesce((SELECT model || ' ' || coalesce(effort, '') FROM steps WHERE task = t.id
                AND kind = 'developer' ORDER BY id LIMIT 1), '')"
         }
+        "report" => &format!(
+            "(SELECT prompt || ':' || substr(prompt_hash, 1, 6) || ' ' || model || ' ' ||
+               coalesce(effort, '') FROM steps WHERE id = {REPORT})"
+        ),
         "complexity" => "t.complexity",
         "week" => &format!("'Week of ' || date(t.closed, 'unixepoch', 'localtime', {MONDAY})"),
         _ => bail!("Group by one of: {}.", GROUPS.join(", ")),
@@ -265,10 +306,17 @@ pub fn groups(
     };
     // What the tasks of a group filed into Incoming. The owner's decision stands only while
     // `owner_decision` says so; the Lead's own rejection is told by its sentence.
+    // A report's row counts only what that very report made.
+    let by_report = by == "report";
+    let made = if by_report {
+        format!(" AND s.suggested_in = {REPORT}")
+    } else {
+        String::new()
+    };
     let suggestions = |which: &str| {
         format!(
             "sum((SELECT count(*) FROM tasks s WHERE s.filed_by = t.id
-               AND s.owner_decision IS NOT NULL{which}))"
+               AND s.owner_decision IS NOT NULL{made}{which}))"
         )
     };
     let query = format!(
@@ -285,7 +333,8 @@ pub fn groups(
            sum((SELECT count(*) FROM events WHERE task = t.id AND text LIKE '%is blocked.%')),
            {}, {}, {}, {}, {}, {}, {}, {}
          FROM tasks t WHERE t.state = 'done' AND NOT t.manual
-         GROUP BY name ORDER BY max(t.closed) DESC",
+         -- A task without a report belongs to none.
+         GROUP BY name HAVING name IS NOT NULL ORDER BY max(t.closed) DESC, max(t.id) DESC",
         spent("= 'check'"),
         spent("IN ('lead','developer','reviewer')"),
         findings(""),
@@ -323,6 +372,7 @@ pub fn groups(
             taken_up: r.get(17)?,
             owner_rejected: r.get(18)?,
             lead_rejected: r.get(19)?,
+            by_report,
             period: None,
         })
     })?;

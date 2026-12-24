@@ -1163,7 +1163,7 @@ fn draw_projects(app: &mut App, frame: &mut Frame, area: Rect) {
             stats::GROUPS[app.compare]
         );
         if card.groups.is_empty() {
-            text.push_str("Nothing is delivered yet.");
+            text.push_str(stats::no_groups(stats::GROUPS[app.compare]));
         }
         for group in &card.groups {
             text.push_str(&format!("\n**{}**\n", group.name));

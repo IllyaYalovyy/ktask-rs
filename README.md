@@ -137,7 +137,10 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   complexity and week. Among them: how many findings were duplicates, how long one complete
   run of the full check takes, and how the Lead's suggestions fare: how many its delivered tasks
   filed into Incoming per task, what share of those you decided on you rejected, and how many the
-  Lead rejected itself (not part of your share). `ktask-mk4 stats` and `ktask-mk4 stats week` add the project as a whole: the
+  Lead rejected itself (not part of your share). To see whether an edit of the follow-up rule or
+  of the report prompt, or another model for the Lead, brought better suggestions, use
+  `ktask-mk4 stats report`: it compares only the suggestions that the Lead's reports made, with a
+  row for each version of the report prompt and each model. `ktask-mk4 stats` and `ktask-mk4 stats week` add the project as a whole: the
   backlog (every task that is neither done nor cancelled), its growth in the week, and the line
   coverage. For coverage, name a command under `checks: coverage:` in project.yaml that runs
   the tests and writes an lcov report to the file named in `$KTASK_MK4_COVERAGE`. It runs after a

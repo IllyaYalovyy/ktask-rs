@@ -32,6 +32,8 @@ pub struct Task {
     /// The task whose work led to this item being suggested: its source task for a follow-up, the
     /// task that filed it while it was developed otherwise.
     pub filed_by: Option<i64>,
+    /// The Lead's step whose answer made the suggestion, if the Lead made it.
+    pub suggested_in: Option<i64>,
     pub fault: bool,
     pub edge_case: bool,
     pub why: String,
@@ -78,6 +80,7 @@ impl Task {
             generation: row.get("generation")?,
             source_task: row.get("source_task")?,
             filed_by: row.get("filed_by")?,
+            suggested_in: row.get("suggested_in")?,
             fault: row.get("fault")?,
             edge_case: row.get("edge_case")?,
             why: row.get("why")?,
@@ -343,6 +346,17 @@ const FILED_BY: &str = "
                LIMIT 1)))
     WHERE owner_decision IS NOT NULL;";
 
+/// Which step of the Lead made a suggestion with a source task. Earlier versions filed it as soon
+/// as the turn had ended, so it is the newest one that had answered by then with follow-ups or
+/// with room for a replacement.
+const SUGGESTED_IN: &str = "
+    UPDATE tasks SET suggested_in = (SELECT s.id FROM steps s
+        WHERE s.task = tasks.source_task AND s.finished <= tasks.created
+          AND CASE WHEN s.kind = 'lead' THEN coalesce(json_type(s.result, '$.follow_ups'),
+                json_type(s.result, '$.replacement')) END IS NOT NULL
+        ORDER BY s.id DESC LIMIT 1)
+    WHERE owner_decision IS NOT NULL;";
+
 /// Earlier versions did not record what a git step did: they took the one named `deliver` for the
 /// delivery and every other for a merge, and so do these rows.
 const WHAT_GIT_DID: &str = "
@@ -352,7 +366,7 @@ const WHAT_GIT_DID: &str = "
 /// Databases made before a column existed get it here. A new database gets it from the schema.
 fn add_new_columns(conn: &Connection) -> Result<()> {
     // With what fills the column for the rows that are there.
-    const COLUMNS: [(&str, &str, &str, &str); 17] = [
+    const COLUMNS: [(&str, &str, &str, &str); 18] = [
         ("tasks", "fault", "INTEGER NOT NULL DEFAULT 0", ""),
         ("tasks", "edge_case", "INTEGER NOT NULL DEFAULT 0", ""),
         // The newest step there was when the owner last changed the files while a review was
@@ -368,6 +382,12 @@ fn add_new_columns(conn: &Connection) -> Result<()> {
             "filed_by",
             "INTEGER REFERENCES tasks(id)",
             FILED_BY,
+        ),
+        (
+            "tasks",
+            "suggested_in",
+            "INTEGER REFERENCES steps(id)",
+            SUGGESTED_IN,
         ),
         // Older discussions are summarized once they grow again.
         ("topics", "asked", "TEXT NOT NULL DEFAULT ''", ""),
@@ -620,10 +640,10 @@ impl Db {
         self.conn.execute(
             "INSERT INTO tasks (title, goal, in_scope, out_scope, details, criteria, complexity,
                workflow, state, position, source, generation, source_task, why, who, if_skipped,
-               advice, created, fault, edge_case, filed_by, owner_decision)
+               advice, created, fault, edge_case, filed_by, suggested_in, owner_decision)
              VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,
                (SELECT coalesce(max(position), 0) + 1 FROM tasks),
-               ?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,coalesce(?20, ?12),
+               ?10,?11,?12,?13,?14,?15,?16,?17,?18,?19,coalesce(?20, ?12),?21,
                -- What an agent or the program puts into Incoming is a suggestion.
                CASE WHEN ?10 = 'lead' AND ?9 = 'incoming' THEN '' END)",
             params![
@@ -646,7 +666,8 @@ impl Db {
                 now(),
                 task.fault,
                 task.edge_case,
-                task.filed_by
+                task.filed_by,
+                task.suggested_in
             ],
         )?;
         let id = self.conn.last_insert_rowid();
@@ -1411,9 +1432,12 @@ mod tests {
         add_new_columns(&conn).unwrap();
         conn.execute_batch(
             "CREATE TABLE tasks (id INTEGER PRIMARY KEY, source TEXT, state TEXT, sentence TEXT,
-               source_task INTEGER);
+               source_task INTEGER, created INTEGER);
+             CREATE TABLE steps (id INTEGER PRIMARY KEY, task INTEGER, kind TEXT, result TEXT,
+               finished INTEGER, until, verified_tree, shown, alive, by_reply, git,
+               waits_unrecorded);
              CREATE TABLE events (id INTEGER PRIMARY KEY, task INTEGER, text TEXT);
-             INSERT INTO tasks VALUES (4, 'owner', 'canceled', 'No.', NULL),
+             INSERT INTO tasks (id, source, state, sentence, source_task) VALUES (4, 'owner', 'canceled', 'No.', NULL),
                (5, 'lead', 'canceled', 'Not important', NULL),
                (6, 'lead', 'canceled', 'The Lead rejected it: Too small.', NULL),
                (7, 'lead', 'done', 'Delivered.', 4), (8, 'lead', 'incoming', '', NULL),
@@ -1421,7 +1445,15 @@ mod tests {
                (10, 'lead', 'canceled', 'The Lead rejected it: Too small.', NULL),
                (11, 'lead', 'canceled', 'Skip this week.', NULL),
                (12, 'lead', 'incoming', '', NULL), (13, 'lead', 'incoming', '', NULL);
+             INSERT INTO tasks VALUES (14, 'lead', 'incoming', '', 4, 20),
+               (15, 'lead', 'incoming', '', 4, 40);
+             INSERT INTO steps (id, task, kind, result, finished) VALUES
+               (1, 4, 'lead', '{\"action\":\"stop\",\"replacement\":{\"title\":\"I\"}}', 20),
+               (2, 4, 'developer', 'Not JSON', 30),
+               (3, 4, 'lead', '{\"follow_ups\":[{\"title\":\"J\"}]}', 40),
+               (4, 4, 'lead', '{\"answer\":\"Yes.\"}', 40);
              INSERT INTO events (task, text) VALUES
+               (14, '#14 is in Incoming: I'), (15, '#15 is in Incoming: J'),
                (5, '#5 is in Incoming: A'), (6, '#6 is in Incoming: B'),
                (7, '#7 is in Incoming: C'), (8, '#8 is in Incoming: D'),
                (9, '#9 is in Incoming: E'), (10, '#10 is in Incoming: F'),
@@ -1453,7 +1485,10 @@ mod tests {
                 |r| r.get(0),
             )
             .unwrap();
-        assert_eq!(decided, "4:none 5:new 6: 7:new 8: 9: 10: 11:none 12: 13:");
+        assert_eq!(
+            decided,
+            "4:none 5:new 6: 7:new 8: 9: 10: 11:none 12: 13: 14: 15:"
+        );
         // Which task led to a suggestion: its source task, or the one named where it was filed.
         let filed: String = conn
             .query_row(
@@ -1465,8 +1500,17 @@ mod tests {
             .unwrap();
         assert_eq!(
             filed,
-            "4:none 5:none 6:none 7:4 8:none 9:none 10:none 11:none 12:6 13:5"
+            "4:none 5:none 6:none 7:4 8:none 9:none 10:none 11:none 12:6 13:5 14:4 15:4"
         );
+        // Which answer of the Lead made it: the last call that stopped the task, or its report.
+        let made: String = conn
+            .query_row(
+                "SELECT group_concat(id || ':' || suggested_in, ' ') FROM tasks",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap();
+        assert_eq!(made, "14:1 15:3");
     }
 
     #[test]

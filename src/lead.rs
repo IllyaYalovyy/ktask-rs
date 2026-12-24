@@ -412,7 +412,14 @@ impl Crew {
 
     /// Puts a follow-up into Incoming, if it tells the owner why it matters. An edge case is a
     /// fault that ordinary use does not reach.
-    pub fn file_follow_up(&self, task: &Task, item: &FollowUp, edge_case: bool) -> Result<()> {
+    /// `step` is the Lead's step whose answer holds the item.
+    pub fn file_follow_up(
+        &self,
+        task: &Task,
+        step: i64,
+        item: &FollowUp,
+        edge_case: bool,
+    ) -> Result<()> {
         if [&item.title, &item.why, &item.who, &item.if_skipped]
             .iter()
             .any(|text| text.trim().is_empty())
@@ -440,6 +447,7 @@ impl Crew {
             source: "lead".into(),
             generation: task.generation + 1,
             source_task: Some(task.id),
+            suggested_in: Some(step),
             fault: item.caused_by_task,
             edge_case,
             ..Task::default()

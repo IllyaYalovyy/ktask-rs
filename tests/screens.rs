@@ -84,6 +84,24 @@ fn add_run_watch_and_judge_a_task_by_keyboard() {
 }
 
 #[test]
+fn a_project_without_reports_is_told_why_their_comparison_is_empty() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    world.ok(&["add", "First", "--workflow", "solo"]);
+    world.ok(&["run"]);
+    let why = "No delivered task has a report of the Lead yet.";
+    assert!(world.ok(&["stats", "report"]).contains(why));
+    let mut screen = Terminal::open(&world, 160, 32);
+    screen.until("0 Projects");
+    screen.keys("0");
+    screen.until("Results by all");
+    screen.keys("gggg");
+    let projects = screen.until("Results by report");
+    assert!(projects.contains(why), "{projects}");
+    screen.quit();
+}
+
+#[test]
 fn lists_show_their_size_in_brackets_and_no_tab_is_lost_in_a_narrow_terminal() {
     let world = World::new();
     world.fake("work.1.sh", "touch ok");
