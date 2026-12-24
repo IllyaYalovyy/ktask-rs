@@ -224,6 +224,8 @@ pub struct Summary {
     /// What else was said, in short.
     pub summary: String,
     pub upto: i64,
+    /// The line for which the newest summary was refused; empty once one is kept.
+    pub refused: String,
 }
 
 /// What a step starts with; the rest is recorded when it ends.
@@ -366,7 +368,7 @@ const WHAT_GIT_DID: &str = "
 /// Databases made before a column existed get it here. A new database gets it from the schema.
 fn add_new_columns(conn: &Connection) -> Result<()> {
     // With what fills the column for the rows that are there.
-    const COLUMNS: [(&str, &str, &str, &str); 18] = [
+    const COLUMNS: [(&str, &str, &str, &str); 19] = [
         ("tasks", "fault", "INTEGER NOT NULL DEFAULT 0", ""),
         ("tasks", "edge_case", "INTEGER NOT NULL DEFAULT 0", ""),
         // The newest step there was when the owner last changed the files while a review was
@@ -393,6 +395,8 @@ fn add_new_columns(conn: &Connection) -> Result<()> {
         ("topics", "asked", "TEXT NOT NULL DEFAULT ''", ""),
         ("topics", "summary", "TEXT NOT NULL DEFAULT ''", ""),
         ("topics", "summarized", "INTEGER NOT NULL DEFAULT 0", ""),
+        // Earlier refusals did not record which line they were about.
+        ("topics", "refused", "TEXT NOT NULL DEFAULT ''", ""),
         // Older findings keep only their title, label and reason.
         ("findings", "details", "TEXT NOT NULL DEFAULT ''", ""),
         ("steps", "until", "INTEGER", ""),
@@ -1273,7 +1277,7 @@ impl Db {
     /// The topics that `filter` picks, a condition on `t`, with what their summaries say.
     pub fn summaries(&self, filter: &str, value: i64) -> Result<Vec<Summary>> {
         let mut statement = self.conn.prepare(&format!(
-            "SELECT t.id, t.title, t.asked, t.summary, t.summarized
+            "SELECT t.id, t.title, t.asked, t.summary, t.summarized, t.refused
              FROM topics t WHERE {filter} ORDER BY t.id"
         ))?;
         let rows = statement.query_map([value], |r| {
@@ -1283,6 +1287,7 @@ impl Db {
                 asked: r.get(2)?,
                 summary: r.get(3)?,
                 upto: r.get(4)?,
+                refused: r.get(5)?,
             })
         })?;
         Ok(rows.collect::<rusqlite::Result<_>>()?)
@@ -1305,7 +1310,7 @@ impl Db {
             return Ok(false);
         };
         let kept = self.conn.execute(
-            "UPDATE topics SET asked=?4, summary=?5, summarized=?3
+            "UPDATE topics SET asked=?4, summary=?5, summarized=?3, refused=''
              WHERE id=?1 AND summarized=?2
                AND (SELECT count(*) FROM messages WHERE topic=?1 AND id>?2 AND id<=?3) = ?6
                AND NOT EXISTS (SELECT 1 FROM messages
@@ -1321,6 +1326,15 @@ impl Db {
             ],
         )?;
         Ok(kept == 1)
+    }
+
+    /// Remembers why the operator's newest summary of a topic was not kept, for the owner.
+    pub fn refuse_summary(&self, topic: i64, line: &str) -> Result<()> {
+        self.conn.execute(
+            "UPDATE topics SET refused=?2 WHERE id=?1",
+            params![topic, line],
+        )?;
+        Ok(())
     }
 
     /// Gives a message new words, which the Lead has to read.

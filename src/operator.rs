@@ -341,12 +341,12 @@ impl Crew {
             vars,
         })?;
         if let End::Answer { step, answer } = end {
-            let valid = answer
+            let refused = answer
                 .asked
                 .lines()
                 .filter(|line| !line.trim().is_empty())
-                .all(|line| {
-                    messages[..covered_end]
+                .find(|line| {
+                    !messages[..covered_end]
                         .iter()
                         .filter(|message| message.author == "owner")
                         .any(|message| {
@@ -356,7 +356,8 @@ impl Crew {
                             })
                         })
                 });
-            if !valid {
+            if let Some(line) = refused {
+                self.db.refuse_summary(topic, line)?;
                 self.db.conn.execute(
                     "UPDATE steps SET sentence=?2 WHERE id=?1",
                     (

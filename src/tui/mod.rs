@@ -961,7 +961,7 @@ impl App {
                 } else if topic.task.is_some() {
                     list.push(('f', "Only this task", Action::Narrow));
                 }
-                if self.data.summary.is_some() {
+                if let Some(summary) = &self.data.summary {
                     list.push((
                         'u',
                         if self.show_summary {
@@ -971,7 +971,7 @@ impl App {
                         },
                         Action::ShowSummary,
                     ));
-                    if self.show_summary {
+                    if self.show_summary && summary.upto > 0 {
                         list.push(('z', "Discard summary", Action::DiscardSummary));
                     }
                 }

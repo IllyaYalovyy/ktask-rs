@@ -1,7 +1,7 @@
 //! Draws the screens. Whatever can be clicked is noted in `hits` while it is drawn.
 use super::{Action, App, Dialog, SCREENS, Screen};
 use crate::{
-    db::{StepRow, Task, Worked, now},
+    db::{Message, StepRow, Summary, Task, Worked, now},
     files::{Checks, Origin},
     stats,
     text::{amount, brief, duration, limits, when},
@@ -879,6 +879,40 @@ fn draw_tasks(app: &mut App, frame: &mut Frame, area: Rect) {
     draw_detail(app, frame, right, "Details", &text);
 }
 
+/// What the owner reads about a topic's summary: why the newest one was refused, if it was,
+/// and what agents read instead of the earlier messages, if anything.
+fn summary_text(summary: &Summary, messages: &[Message]) -> String {
+    let mut parts = Vec::new();
+    if !summary.refused.is_empty() {
+        let instead = match summary.upto {
+            0 => "the messages",
+            _ => "the older summary below and the messages after it",
+        };
+        parts.push(format!(
+            "**The last summary was not kept**\nThe operator gave this line as your words, but it \
+             is not an exact quote of one of your messages with that message's date and number:\n\n\
+             {}\n\nAgents read {instead}. The operator tries again after the Lead's next reply; \
+             you need not do anything.",
+            summary.refused
+        ));
+    }
+    if summary.upto > 0 {
+        let covered = messages.iter().filter(|m| m.id <= summary.upto).count();
+        let or_nothing = |text: &'_ str| match text {
+            "" => "(Nothing recorded)".to_owned(),
+            text => text.to_owned(),
+        };
+        parts.push(format!(
+            "Covers the first {covered} of {} messages.\n\n**What you asked for**\n{}\n\n\
+             **What else was said**\n{}",
+            messages.len(),
+            or_nothing(&summary.asked),
+            or_nothing(&summary.summary)
+        ));
+    }
+    parts.join("\n\n")
+}
+
 fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
     let [left, right] = halves(area, 45);
     let rows = app
@@ -921,26 +955,7 @@ fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
     if app.show_summary
         && let Some(summary) = &app.data.summary
     {
-        let covered = app
-            .data
-            .messages
-            .iter()
-            .filter(|m| m.id <= summary.upto)
-            .count();
-        let text = format!(
-            "Covers the first {covered} of {} messages.\n\n**What you asked for**\n{}\n\n**What else was said**\n{}",
-            app.data.messages.len(),
-            if summary.asked.is_empty() {
-                "(Nothing recorded)"
-            } else {
-                &summary.asked
-            },
-            if summary.summary.is_empty() {
-                "(Nothing recorded)"
-            } else {
-                &summary.summary
-            }
-        );
+        let text = summary_text(summary, &app.data.messages);
         draw_detail(app, frame, right, &format!("Summary · {title}"), &text);
         return;
     }
@@ -948,8 +963,14 @@ fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
     let mut inner = frame_block.inner(right);
     frame.render_widget(frame_block, right);
     app.detail_area = right;
-    if let Some(reason) = &app.data.reply_waits {
-        let text = format!("◷ The Lead's reply waits. {reason}");
+    let refused = app.data.summary.as_ref();
+    let refused = refused.filter(|s| !s.refused.is_empty()).map(|_| {
+        "✗ The last summary was not kept: it did not quote you exactly. Press u to see the line."
+            .to_owned()
+    });
+    let waits = app.data.reply_waits.as_ref();
+    let waits = waits.map(|reason| format!("◷ The Lead's reply waits. {reason}"));
+    for text in refused.into_iter().chain(waits) {
         let lines = wrap(&text, inner.width, Style::new().fg(Color::Yellow));
         let height = (lines.len() as u16).min(inner.height);
         inner.height -= height;

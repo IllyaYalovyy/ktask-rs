@@ -91,7 +91,9 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   again, also where a summary exists), it writes the summary anew after the Lead has replied. What
   you asked for stays in your own words, apart from the rest: tasks get only that part and your
   later messages, and the Lead gets both. When you edit or delete a message that a summary covers,
-  agents read the messages in full again until the next summary. When you write in several topics
+  agents read the messages in full again until the next summary. A summary that does not quote
+  you exactly is not kept: Discussion says so under that topic, and Summary shows the line, until
+  one is kept. When you write in several topics
   of one task, a topic is read in full where its summary would put an older word of yours after a
   newer one. Work never waits for the operator. To have build results removed after every
   delivered task, give the project a cleanup command, described under Full disk.

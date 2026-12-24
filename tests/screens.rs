@@ -409,6 +409,47 @@ fn a_missing_request_in_a_summary_can_be_seen_and_recovered() {
 }
 
 #[test]
+fn a_refused_summary_is_told_with_its_line_until_one_is_kept() {
+    let world = World::new();
+    world.setting("summarize_after_words: 1500", "summarize_after_words: 3");
+    for (turn, asked) in [
+        (1, "{{owner_header}} Paint it green."),
+        (2, "{{owner_header}} Paint it blue."),
+        (3, "{{owner_header}} Replace the frame."),
+    ] {
+        let answer = serde_json::json!({"asked": asked, "summary": "The Lead agreed."});
+        world.fake(&format!("summary.{turn}.json"), &answer.to_string());
+    }
+    world.ok(&["say", "Paint it blue. Keep the old frame."]);
+    world.ok(&["__reply"]);
+    let mut screen = Terminal::open(&world, 100, 30);
+    screen.until("toy");
+    screen.keys("5");
+    screen.until("The last summary was not kept");
+    screen.click("[u Summary]");
+    let refused = screen.until("Paint it green.");
+    assert!(refused.contains("Agents read the messages."), "{refused}");
+    screen.without("[z Discard summary]");
+
+    // A kept summary ends the refusal.
+    world.ok(&["say", "Use a darker shade."]);
+    world.ok(&["__reply"]);
+    screen.without("The last summary was not kept");
+
+    // A later refusal stands beside the summary that stays.
+    world.ok(&["say", "Do not change anything else."]);
+    world.ok(&["__reply"]);
+    screen.until("The last summary was not kept");
+    screen.click("[u Summary]");
+    let refused = screen.until("Replace the frame.");
+    assert!(
+        refused.contains("the older summary below") && refused.contains("Paint it blue."),
+        "{refused}"
+    );
+    screen.quit();
+}
+
+#[test]
 fn a_reply_appears_while_the_owner_reads_the_summary() {
     let world = World::new();
     world.setting("summarize_after_words: 1500", "summarize_after_words: 6");
