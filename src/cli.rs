@@ -124,7 +124,7 @@ enum Cmd {
     },
     /// Move a task directly after another one, or to the front.
     Move { id: i64, after: Option<i64> },
-    /// Mark a task as done yourself. The changes of the task that the folder is on are delivered
+    /// Mark a task, also one in Incoming, as done yourself. The changes of the task that the folder is on are delivered
     /// as they are, without a check; the task does not count in the statistics.
     Done { id: i64, reason: String },
     /// Say whether a delivered result is what you wanted: accepted or rejected.

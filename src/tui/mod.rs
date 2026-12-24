@@ -1036,6 +1036,7 @@ impl App {
                     list.push(('v', "Approve", Action::Promote));
                     list.push(('e', "Edit", Action::Edit));
                     list.push(('c', "Reject", Action::Cancel));
+                    list.push(('m', "Mark done", Action::Done));
                 }
                 "ready" | "active" | "blocked" | "failed" => {
                     if self

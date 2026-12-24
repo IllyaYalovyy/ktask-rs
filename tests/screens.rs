@@ -269,6 +269,31 @@ fn choose_from_incoming_and_write_to_the_lead_by_mouse() {
 }
 
 #[test]
+fn an_item_in_incoming_is_marked_done_and_goes_to_history_without_being_delivered() {
+    let world = World::new();
+    world.ok(&[
+        "add",
+        "--incoming",
+        "--goal",
+        "It was fixed by hand.",
+        "Already fixed",
+    ]);
+    let mut screen = Terminal::open(&world, 120, 32);
+    screen.until("3 Incoming (1)");
+    screen.click("3 Incoming");
+    screen.until("It was fixed by hand.");
+    screen.keys("m");
+    screen.until("Mark #1 as done. Why?");
+    screen.keys("Done on Friday\r");
+    screen.until("Nothing new.");
+    screen.click("4 History");
+    screen.until("Already fixed");
+    let shown = world.ok(&["show", "1"]);
+    assert!(shown.contains("Marked as done: Done on Friday"), "{shown}");
+    screen.quit();
+}
+
+#[test]
 fn a_message_edited_after_its_summary_is_read_as_it_is_now() {
     let world = World::new();
     world.setting("summarize_after_words: 1500", "summarize_after_words: 3");

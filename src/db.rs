@@ -1371,7 +1371,7 @@ impl Db {
 pub fn may_become(task: &Task, to: &str) -> Result<()> {
     let allowed = matches!(
         (task.state.as_str(), to),
-        ("incoming", "ready" | "canceled")
+        ("incoming", "ready" | "canceled" | "done")
             | (
                 "ready",
                 "incoming" | "active" | "blocked" | "canceled" | "done"

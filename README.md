@@ -23,7 +23,8 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
 ## How it works
 
 - **Queue and Incoming.** The queue holds approved work only. Follow-ups that the Lead suggests
-  wait in Incoming until you approve them. The Lead takes one up by itself only if it repairs a
+  wait in Incoming until you approve them, reject them, or mark them done when they have been
+  addressed already (`m`; they go to History and nothing is delivered). The Lead takes one up by itself only if it repairs a
   fault that one of your tasks left in its own result. Older problems, improvements, rare cases
   that ordinary use does not reach and follow-ups of follow-ups wait for you, so the factory
   cannot keep itself busy. A rare case reaches Incoming only when the Lead recommends doing it
