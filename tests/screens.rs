@@ -2250,8 +2250,12 @@ fn mark_done_cleanup_keeps_the_screen_responsive_and_ends_on_shutdown() {
         screen.keys("Good enough\r");
         world.until_exists("cleaning");
         assert_eq!(world.published("half.txt").as_deref(), Some("half\n"));
-        let progress = "toy #1: Marking done and delivering any changes";
+        let progress = "toy #1: Marked as done and its changes are delivered. Cleaning up";
         let current = screen.until(progress);
+        assert!(
+            !current.contains("Marking done and delivering"),
+            "{current}"
+        );
         assert!(!current.contains("r Run"), "{current}");
         screen.keys("0");
         screen.until("In/Queue/Done");

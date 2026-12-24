@@ -211,6 +211,14 @@ struct Delivery {
     state: String,
 }
 
+/// Where a Mark done that is still running has got to.
+enum Progress {
+    Delivering,
+    /// The changes are published; only the end of the work is left.
+    Delivered,
+    CleaningUp,
+}
+
 fn task_of(dialog: &Dialog) -> i64 {
     match dialog.purpose {
         Purpose::MarkDone(task) => task,
@@ -237,11 +245,13 @@ impl Refusal {
 }
 
 impl Delivery {
-    fn progress(&self) -> String {
-        format!(
-            "{} #{}: Marking done and delivering any changes…",
-            self.project, self.task
-        )
+    fn progress(&self, now: Progress) -> String {
+        let what = match now {
+            Progress::Delivering => "Marking done and delivering any changes…",
+            Progress::Delivered => "Marked as done and its changes are delivered.",
+            Progress::CleaningUp => "Marked as done and its changes are delivered. Cleaning up…",
+        };
+        format!("{} #{}: {what}", self.project, self.task)
     }
 
     fn finish(self) -> (String, Option<Refusal>) {
@@ -329,8 +339,8 @@ pub fn open(home: Home, project: Option<Project>, entry: Entry) -> Result<()> {
     .ok();
     ratatui::restore();
     // A quit or terminal error must not abandon a delivery or its Git helpers.
-    for delivery in app.deliveries.drain(..) {
-        println!("{}", delivery.progress());
+    for delivery in std::mem::take(&mut app.deliveries) {
+        println!("{}", app.progress(&delivery));
         let (message, refused) = delivery.finish();
         println!("{message}");
         app.refused_deliveries.extend(refused);
@@ -820,13 +830,31 @@ impl App {
     }
 
     pub fn delivery_notices(&self) -> impl Iterator<Item = String> + '_ {
-        self.deliveries.iter().map(Delivery::progress).chain(
+        self.deliveries.iter().map(|d| self.progress(d)).chain(
             self.refused_deliveries.iter().filter(|r| !r.seen).filter_map(|r| {
                 let project = r.dialog.project.as_deref()?;
                 let task = task_of(&r.dialog);
                 Some(format!("{project} #{task}: Mark done failed. Open its task and choose Mark done to read the refusal."))
             })
         )
+    }
+
+    /// The words for a delivery that is running, read from its own project's database.
+    fn progress(&self, delivery: &Delivery) -> String {
+        // A task that is closed without changes is done too, but has no commit.
+        let card = self
+            .cards
+            .iter()
+            .find(|card| card.project.name == delivery.project);
+        let delivered = card
+            .and_then(|card| card.db.task(delivery.task).ok())
+            .is_some_and(|task| task.state == "done" && task.delivered_commit.is_some());
+        let cleaning = delivered && card.is_some_and(|card| card.db.cleaning_up().unwrap_or(false));
+        delivery.progress(match (delivered, cleaning) {
+            (false, _) => Progress::Delivering,
+            (true, false) => Progress::Delivered,
+            (true, true) => Progress::CleaningUp,
+        })
     }
 
     fn delivery_prevents(&self, action: Action) -> bool {

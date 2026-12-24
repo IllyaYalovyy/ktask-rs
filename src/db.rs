@@ -829,6 +829,15 @@ impl Db {
 
     // Steps
 
+    /// Whether the project's cleanup command is running.
+    pub fn cleaning_up(&self) -> Result<bool> {
+        Ok(self.conn.query_row(
+            "SELECT EXISTS (SELECT 1 FROM steps WHERE step='cleanup' AND state='running')",
+            [],
+            |row| row.get(0),
+        )?)
+    }
+
     pub fn start_step(&self, new: &NewStep) -> Result<i64> {
         let task = new.task;
         self.conn.execute(
