@@ -198,6 +198,9 @@ pub struct List {
     pub filter: String,
     /// How far the details beside the list are scrolled.
     pub detail: usize,
+    /// In Settings, which has two texts for a file, the file and how far the one
+    /// that is not shown is scrolled.
+    pub other_detail: (String, usize),
 }
 
 /// A Mark done runs with its own database connection. The screen's shutdown entry
@@ -565,6 +568,15 @@ impl App {
 
     fn index(&self) -> usize {
         SCREENS.iter().position(|s| s.2 == self.screen).unwrap_or(0)
+    }
+
+    /// Changes between a file's text in use and the built-in one. Each keeps its own place.
+    fn show_built_in(&mut self, file: Option<String>) {
+        if self.show_builtin.is_some() != file.is_some() {
+            let list = self.list_mut();
+            std::mem::swap(&mut list.detail, &mut list.other_detail.1);
+        }
+        self.show_builtin = file;
     }
 
     /// The pane under the pointer moves; anywhere else, the one that has the focus.
@@ -1158,7 +1170,7 @@ impl App {
                     bail!("Add a project first.");
                 }
                 self.viewer = None;
-                self.show_builtin = None;
+                self.show_built_in(None);
                 self.show_summary = false;
                 self.talk_about = None;
                 self.at_topic = None;
@@ -1210,8 +1222,8 @@ impl App {
                 } else if let Some((_, from)) = self.looked_at.take() {
                     *self.list_mut() = List::default();
                     self.screen = from;
-                } else if self.show_builtin.take().is_some() {
-                    self.list_mut().detail = 0;
+                } else if self.show_builtin.is_some() {
+                    self.show_built_in(None);
                 } else if !self.list().filter.is_empty() {
                     self.list_mut().filter.clear();
                 } else if self.show_summary {
@@ -1446,21 +1458,19 @@ impl App {
                 }
             }
             Action::ShowBuiltIn => {
-                self.show_builtin = if self.show_builtin.is_some() {
-                    None
-                } else {
-                    Some(self.file()?)
+                let file = match self.show_builtin {
+                    Some(_) => None,
+                    None => Some(self.file()?),
                 };
-                self.list_mut().detail = 0;
+                self.show_built_in(file);
             }
             Action::TakenIn => {
                 let name = self.file()?;
                 self.notice = self.card().context("no project")?.project.taken_in(&name)?;
-                self.show_builtin = None;
-                self.list_mut().detail = 0;
+                self.show_built_in(None);
             }
             Action::EditFile | Action::EditHere => {
-                self.show_builtin = None;
+                self.show_built_in(None);
                 let name = self.file()?;
                 let project = self.card().context("no project")?.project.clone();
                 suspended(terminal, || {
@@ -1473,6 +1483,8 @@ impl App {
                 self.show_builtin = None;
                 let name = self.file()?;
                 self.notice = self.card().context("no project")?.project.reset(&name)?;
+                // There is one text again.
+                self.list_mut().other_detail = Default::default();
             }
             Action::Search => {
                 let filter = self.list().filter.clone();

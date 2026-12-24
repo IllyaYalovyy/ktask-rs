@@ -1318,6 +1318,57 @@ fn every_prompt_can_be_read_and_changed() {
 }
 
 #[test]
+fn each_of_the_two_prompt_texts_keeps_its_place() {
+    let world = World::new();
+    editor(&world, r#"seq -f 'My line %g.' 100 > "$1""#);
+    let mut screen = Terminal::open(&world, 120, 30);
+    screen.click("9 Settings");
+    screen.click("prompts/lead-decide.md");
+    // The text beside the list, without what the screen says around it.
+    let text = |s: &str| {
+        s.lines()
+            .filter_map(|row| row.split_once("││").map(|panes| panes.1.to_owned()))
+            .collect::<Vec<_>>()
+    };
+    screen.click("[e Edit]");
+    let top = text(&screen.until("My line 1."));
+    screen.keys("\x1b[6~");
+    let mine = text(&screen.without("My line 1."));
+    screen.keys("b");
+    let built_in = text(&screen.until("[b Text in use]"));
+    // The built-in text is opened at its start, then read further on.
+    screen.keys("\x1b[6~");
+    let further = text(&screen.wait("the built-in text paged", |s| text(s) != built_in));
+    screen.keys("b");
+    screen.wait("my text where it was left", |s| text(s) == mine);
+    screen.keys("b");
+    screen.wait("the built-in text where it was left", |s| {
+        text(s) == further
+    });
+    screen.keys("\x1b");
+    screen.wait("my text after Esc", |s| text(s) == mine);
+    // Leaving Settings while the built-in text shows loses neither place.
+    screen.keys("b");
+    screen.wait("the built-in text again", |s| text(s) == further);
+    screen.keys("1");
+    screen.without("Every text that steers the work");
+    screen.keys("9");
+    screen.wait("my text on return", |s| text(s) == mine);
+    screen.keys("b");
+    screen.wait("the built-in text on return", |s| text(s) == further);
+    // Another file starts both texts anew.
+    screen.keys("b");
+    screen.wait("my text", |s| text(s) == mine);
+    screen.keys("\x1b[B");
+    screen.without("My line");
+    screen.keys("\x1b[A");
+    screen.wait("my text from its start", |s| text(s) == top);
+    screen.keys("b");
+    screen.wait("the built-in text from its start", |s| text(s) == built_in);
+    screen.quit();
+}
+
+#[test]
 fn the_screens_show_the_accepted_range_of_the_disk_limit() {
     let world = World::new();
     let range = "disk_limit_percent must be from 1 to 100, or 0 to turn the check off, not 175";

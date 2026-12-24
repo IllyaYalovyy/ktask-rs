@@ -325,6 +325,11 @@ impl App {
                 let last = data.files.len().saturating_sub(1);
                 if let Some(file) = data.files.get(self.list().selected.min(last)) {
                     data.file_text = card.project.read(&file.name)?;
+                    // Places belong to one file: another one is read from its start.
+                    let other = &mut self.list_mut().other_detail;
+                    if other.0 != file.name {
+                        *other = (file.name.clone(), 0);
+                    }
                     if file.origin != crate::files::Origin::Default {
                         data.built_in = crate::files::built_in_prompt(&file.name).ok();
                     }
