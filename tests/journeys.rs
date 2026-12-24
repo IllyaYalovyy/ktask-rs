@@ -1358,6 +1358,30 @@ fn a_coverage_command_that_fails_stops_nothing() {
 }
 
 #[test]
+fn a_failed_command_tells_its_last_words_when_none_of_them_says_error() {
+    let world = World::new();
+    measure_coverage_with(
+        &world,
+        "echo Measuring; no-such-tool; status=$?; echo; exit $status",
+    );
+    // A command of several lines that writes nothing has no words to tell.
+    world.project_setting("cleanup: null", "cleanup: \"true\\nexit 4\"");
+    world.fake("work.1.sh", "touch ok");
+    world.ok(&["add", "Start"]);
+    world.ok(&["run"]);
+    let status = world.ok(&["status"]);
+    assert!(
+        status.contains("ended with exit code 127: sh: ")
+            && status.contains("no-such-tool: command not found"),
+        "{status}"
+    );
+    assert!(
+        status.contains("`true\nexit 4` ended with exit code 4."),
+        "{status}"
+    );
+}
+
+#[test]
 fn three_repairs_are_the_limit_and_failing_checks_do_not_count() {
     let world = World::new();
     world.fake("work.1.sh", "touch ok");
@@ -2657,7 +2681,7 @@ fn the_cleanup_command_runs_after_each_delivered_task_and_a_failure_stops_nothin
     let status = world.ok(&["status"]);
     assert!(
         status.contains(
-            "The queue is empty. The last cleanup did not work: `rm -r build` ended with exit code 1. Fix the cleanup command in project.yaml."
+            "The queue is empty. The last cleanup did not work: `rm -r build` ended with exit code 1: rm: cannot remove 'build': No such file or directory. Fix the cleanup command in project.yaml."
         ),
         "{status}"
     );
@@ -2684,7 +2708,7 @@ fn a_failed_coverage_measurement_is_told_beside_the_old_number_until_it_works_or
     world.ok(&["run"]);
     let status = world.ok(&["status"]);
     assert!(
-        status.contains("The last coverage measurement did not work: `echo no tool >&2; exit 2` ended with exit code 2."),
+        status.contains("The last coverage measurement did not work: `echo no tool >&2; exit 2` ended with exit code 2: no tool."),
         "{status}"
     );
     let stats = world.ok(&["stats"]);

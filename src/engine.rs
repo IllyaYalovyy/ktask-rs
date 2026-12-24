@@ -1160,10 +1160,15 @@ impl Crew {
         }
     }
 
-    /// One sentence on a command that did not succeed, with the most telling line of its log.
+    /// One sentence on a command that did not succeed, with the most telling line of its output.
     fn failure(&self, command: &str, ran: Ran, log: &str) -> String {
+        let output = output_of(command, log);
         let (how, line) = match ran {
-            Ran::Exited(code) => (format!("ended with exit code {code}"), telling_line(log)),
+            // A shell's "not found" and most programs' last words say why, in words of their own.
+            Ran::Exited(code) => (
+                format!("ended with exit code {code}"),
+                telling_line(&output).or_else(|| output.last().map(|line| shortened(line))),
+            ),
             Ran::Stuck(stuck) => (
                 format!("was stopped after {}, stuck", stuck.minutes),
                 Some(stuck.sentence),
@@ -1174,7 +1179,7 @@ impl Crew {
                     "took longer than {} minutes",
                     self.config.check_timeout_minutes
                 ),
-                telling_line(log),
+                telling_line(&output),
             ),
         };
         match line {
@@ -1735,13 +1740,29 @@ enum Entered {
     Interrupted,
 }
 
-/// The line of a failed check that most likely says what is wrong.
-fn telling_line(log: &str) -> Option<String> {
+/// What the command itself wrote into its step's log: not the command, which opens the log and
+/// may take several lines, and not the program's own notes.
+fn output_of<'a>(command: &str, log: &'a str) -> Vec<&'a str> {
+    let opening = format!("$ {command}");
+    log.strip_prefix(opening.trim_end())
+        .unwrap_or(log)
+        .lines()
+        .filter(|line| !line.trim().is_empty() && !line.starts_with("── "))
+        .collect()
+}
+
+/// The line of a failed command's output that names a failure, if one does.
+fn telling_line(output: &[&str]) -> Option<String> {
     let words = ["panicked at", "error", "failed", "failure"];
     words.iter().find_map(|word| {
-        log.lines()
-            .skip(1)
+        output
+            .iter()
             .find(|line| line.to_lowercase().contains(word))
-            .map(|line| line.trim().chars().take(160).collect())
+            .map(|line| shortened(line))
     })
+}
+
+/// A line of output, short enough to stand in a sentence.
+fn shortened(line: &str) -> String {
+    line.trim().chars().take(160).collect()
 }
