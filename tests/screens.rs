@@ -450,6 +450,56 @@ fn a_refused_summary_is_told_with_its_line_until_one_is_kept() {
 }
 
 #[test]
+fn a_summary_that_could_not_be_written_is_told_with_its_reason_until_one_is_kept() {
+    let world = World::new();
+    world.setting("summarize_after_words: 1500", "summarize_after_words: 3");
+    // The operator's program fails, then its answer cannot be read, then it works.
+    world.fake(
+        "summary.1.sh",
+        "echo 'API Error: the model is overloaded' >&2; kill $PPID",
+    );
+    for turn in 2..=4 {
+        world.fake(&format!("summary.{turn}.json"), r#"{"summary":5}"#);
+    }
+    world.fake(
+        "summary.5.json",
+        r#"{"asked":"{{owner_header}} Paint it blue.","summary":"The Lead agreed."}"#,
+    );
+    world.fake("reply.2.json", r#"{"reply":"Darker it is."}"#);
+    world.ok(&["say", "Paint it blue. Keep the old frame."]);
+    world.ok(&["__reply"]);
+    let mut screen = Terminal::open(&world, 100, 30);
+    screen.until("toy");
+    screen.keys("5");
+    screen.until("✗ The last summary could not be written.");
+    screen.click("[u Summary]");
+    let failed = screen.until("the model is overloaded");
+    println!("The program failed:\n{failed}");
+    assert!(failed.contains("Agents read the messages."), "{failed}");
+    screen.without("was not kept");
+    screen.without("[z Discard summary]");
+
+    world.ok(&["say", "Use a darker shade."]);
+    world.ok(&["__reply"]);
+    // The arriving reply brings the messages back. Summary opened before the screen has the
+    // reply would be closed by its arrival.
+    screen.until("Darker it is.");
+    screen.click("[u Summary]");
+    let unread = screen.until("could not be read");
+    println!("The answer could not be read:\n{unread}");
+
+    // A kept summary ends the notice.
+    world.ok(&["say", "Do not change anything else."]);
+    world.ok(&["__reply"]);
+    screen.until("Do not change anything else.");
+    screen.without("could not be written");
+    screen.click("[u Summary]");
+    let kept = screen.until("What else was said");
+    println!("A summary was kept:\n{kept}");
+    screen.quit();
+}
+
+#[test]
 fn a_reply_appears_while_the_owner_reads_the_summary() {
     let world = World::new();
     world.setting("summarize_after_words: 1500", "summarize_after_words: 6");

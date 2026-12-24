@@ -1,7 +1,7 @@
 //! Draws the screens. Whatever can be clicked is noted in `hits` while it is drawn.
 use super::{Action, App, Dialog, SCREENS, Screen};
 use crate::{
-    db::{Message, StepRow, Summary, Task, Worked, now},
+    db::{Message, Missed, StepRow, Summary, Task, Worked, now},
     files::{Checks, Origin},
     stats,
     text::{amount, brief, duration, limits, when},
@@ -879,22 +879,27 @@ fn draw_tasks(app: &mut App, frame: &mut Frame, area: Rect) {
     draw_detail(app, frame, right, "Details", &text);
 }
 
-/// What the owner reads about a topic's summary: why the newest one was refused, if it was,
+/// What the owner reads about a topic's summary: why the newest try left none, if it did,
 /// and what agents read instead of the earlier messages, if anything.
 fn summary_text(summary: &Summary, messages: &[Message]) -> String {
     let mut parts = Vec::new();
-    if !summary.refused.is_empty() {
-        let instead = match summary.upto {
-            0 => "the messages",
-            _ => "the older summary below and the messages after it",
-        };
-        parts.push(format!(
+    let instead = match summary.upto {
+        0 => "the messages",
+        _ => "the older summary below and the messages after it",
+    };
+    match &summary.missed {
+        Some(Missed::Refused(line)) => parts.push(format!(
             "**The last summary was not kept**\nThe operator gave this line as your words, but it \
              is not an exact quote of one of your messages with that message's date and number:\n\n\
-             {}\n\nAgents read {instead}. The operator tries again after the Lead's next reply; \
-             you need not do anything.",
-            summary.refused
-        ));
+             {line}\n\nAgents read {instead}. The operator tries again after the Lead's next reply; \
+             you need not do anything."
+        )),
+        Some(Missed::Failed(reason)) => parts.push(format!(
+            "**The last summary could not be written**\n{reason}\n\nAgents read {instead}. The \
+             operator tries again after the Lead's next reply. If it keeps failing, check the \
+             operator's model in config.yaml under Settings."
+        )),
+        None => {}
     }
     if summary.upto > 0 {
         let covered = messages.iter().filter(|m| m.id <= summary.upto).count();
@@ -963,14 +968,20 @@ fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
     let mut inner = frame_block.inner(right);
     frame.render_widget(frame_block, right);
     app.detail_area = right;
-    let refused = app.data.summary.as_ref();
-    let refused = refused.filter(|s| !s.refused.is_empty()).map(|_| {
-        "✗ The last summary was not kept: it did not quote you exactly. Press u to see the line."
-            .to_owned()
+    let missed = app.data.summary.as_ref().and_then(|s| s.missed.as_ref());
+    let missed = missed.map(|missed| {
+        match missed {
+            Missed::Refused(_) => {
+                "✗ The last summary was not kept: it did not quote you exactly. Press u to see \
+                 the line."
+            }
+            Missed::Failed(_) => "✗ The last summary could not be written. Press u to see why.",
+        }
+        .to_owned()
     });
     let waits = app.data.reply_waits.as_ref();
     let waits = waits.map(|reason| format!("◷ The Lead's reply waits. {reason}"));
-    for text in refused.into_iter().chain(waits) {
+    for text in missed.into_iter().chain(waits) {
         let lines = wrap(&text, inner.width, Style::new().fg(Color::Yellow));
         let height = (lines.len() as u16).min(inner.height);
         inner.height -= height;

@@ -2,7 +2,7 @@
 //! a command that has gone quiet is stuck, what is left over once a task is delivered, and what
 //! a long discussion said. It is a help, never a condition: without it work goes on.
 use crate::{
-    db::{NewStep, Task, now},
+    db::{Missed, NewStep, Task, now},
     disk,
     git::Repo,
     process::{Command, Running},
@@ -279,8 +279,8 @@ impl Crew {
         let Err(error) = self.summarize_now(topic) else {
             return Ok(());
         };
-        let text = format!("The operator could not summarize a discussion: {error:#}");
-        self.db.event(None, &text)
+        let reason = format!("{error:#}");
+        self.db.miss_summary(topic, &Missed::Failed(reason))
     }
 
     fn summarize_now(&self, topic: i64) -> Result<()> {
@@ -357,7 +357,8 @@ impl Crew {
                         })
                 });
             if let Some(line) = refused {
-                self.db.refuse_summary(topic, line)?;
+                self.db
+                    .miss_summary(topic, &Missed::Refused(line.to_owned()))?;
                 self.db.conn.execute(
                     "UPDATE steps SET sentence=?2 WHERE id=?1",
                     (

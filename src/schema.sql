@@ -121,8 +121,10 @@ CREATE TABLE IF NOT EXISTS topics (
   asked TEXT NOT NULL DEFAULT '',
   summary TEXT NOT NULL DEFAULT '',
   summarized INTEGER NOT NULL DEFAULT 0,
-  -- The line for which the operator's newest summary was refused; empty once one is kept.
-  refused TEXT NOT NULL DEFAULT ''
+  -- Why the operator's newest try left no summary: the line for which it was refused, or why its
+  -- turn failed. At most one is set; both are empty once a summary is kept.
+  refused TEXT NOT NULL DEFAULT '',
+  failed TEXT NOT NULL DEFAULT ''
 );
 CREATE TABLE IF NOT EXISTS messages (
   id INTEGER PRIMARY KEY AUTOINCREMENT,

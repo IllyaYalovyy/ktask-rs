@@ -93,7 +93,8 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   later messages, and the Lead gets both. When you edit or delete a message that a summary covers,
   agents read the messages in full again until the next summary. A summary that does not quote
   you exactly is not kept: Discussion says so under that topic, and Summary shows the line, until
-  one is kept. Each quote carries the number of the message it comes from, as in
+  one is kept. A summary that cannot be written at all, because the operator's program fails or
+  its answer cannot be read, is told there in the same way, with the reason. Each quote carries the number of the message it comes from, as in
   `[owner · date · #12]`. When you write in several topics of one task, agents read what the
   summaries quote and the messages after them from all those topics in the order they were
   written, so the summaries stay in use. A topic is still read in full in two cases: for a prompt

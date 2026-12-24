@@ -224,8 +224,17 @@ pub struct Summary {
     /// What else was said, in short.
     pub summary: String,
     pub upto: i64,
-    /// The line for which the newest summary was refused; empty once one is kept.
-    pub refused: String,
+    /// Why the newest try left no summary; gone once one is kept.
+    pub missed: Option<Missed>,
+}
+
+/// Why the operator's try at a summary left none.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Missed {
+    /// It gave this line as the owner's words, which it is not.
+    Refused(String),
+    /// Its turn failed, for this reason.
+    Failed(String),
 }
 
 /// What a step starts with; the rest is recorded when it ends.
@@ -368,7 +377,7 @@ const WHAT_GIT_DID: &str = "
 /// Databases made before a column existed get it here. A new database gets it from the schema.
 fn add_new_columns(conn: &Connection) -> Result<()> {
     // With what fills the column for the rows that are there.
-    const COLUMNS: [(&str, &str, &str, &str); 19] = [
+    const COLUMNS: [(&str, &str, &str, &str); 20] = [
         ("tasks", "fault", "INTEGER NOT NULL DEFAULT 0", ""),
         ("tasks", "edge_case", "INTEGER NOT NULL DEFAULT 0", ""),
         // The newest step there was when the owner last changed the files while a review was
@@ -397,6 +406,7 @@ fn add_new_columns(conn: &Connection) -> Result<()> {
         ("topics", "summarized", "INTEGER NOT NULL DEFAULT 0", ""),
         // Earlier refusals did not record which line they were about.
         ("topics", "refused", "TEXT NOT NULL DEFAULT ''", ""),
+        ("topics", "failed", "TEXT NOT NULL DEFAULT ''", ""),
         // Older findings keep only their title, label and reason.
         ("findings", "details", "TEXT NOT NULL DEFAULT ''", ""),
         ("steps", "until", "INTEGER", ""),
@@ -1277,17 +1287,23 @@ impl Db {
     /// The topics that `filter` picks, a condition on `t`, with what their summaries say.
     pub fn summaries(&self, filter: &str, value: i64) -> Result<Vec<Summary>> {
         let mut statement = self.conn.prepare(&format!(
-            "SELECT t.id, t.title, t.asked, t.summary, t.summarized, t.refused
+            "SELECT t.id, t.title, t.asked, t.summary, t.summarized, t.refused, t.failed
              FROM topics t WHERE {filter} ORDER BY t.id"
         ))?;
         let rows = statement.query_map([value], |r| {
+            let (refused, failed): (String, String) = (r.get(5)?, r.get(6)?);
+            let missed = match (refused.is_empty(), failed.is_empty()) {
+                (false, _) => Some(Missed::Refused(refused)),
+                (_, false) => Some(Missed::Failed(failed)),
+                _ => None,
+            };
             Ok(Summary {
                 topic: r.get(0)?,
                 title: r.get(1)?,
                 asked: r.get(2)?,
                 summary: r.get(3)?,
                 upto: r.get(4)?,
-                refused: r.get(5)?,
+                missed,
             })
         })?;
         Ok(rows.collect::<rusqlite::Result<_>>()?)
@@ -1310,7 +1326,7 @@ impl Db {
             return Ok(false);
         };
         let kept = self.conn.execute(
-            "UPDATE topics SET asked=?4, summary=?5, summarized=?3, refused=''
+            "UPDATE topics SET asked=?4, summary=?5, summarized=?3, refused='', failed=''
              WHERE id=?1 AND summarized=?2
                AND (SELECT count(*) FROM messages WHERE topic=?1 AND id>?2 AND id<=?3) = ?6
                AND NOT EXISTS (SELECT 1 FROM messages
@@ -1328,11 +1344,15 @@ impl Db {
         Ok(kept == 1)
     }
 
-    /// Remembers why the operator's newest summary of a topic was not kept, for the owner.
-    pub fn refuse_summary(&self, topic: i64, line: &str) -> Result<()> {
+    /// Remembers why the operator's newest try at a topic's summary left none, for the owner.
+    pub fn miss_summary(&self, topic: i64, missed: &Missed) -> Result<()> {
+        let (refused, failed) = match missed {
+            Missed::Refused(line) => (line.as_str(), ""),
+            Missed::Failed(reason) => ("", reason.as_str()),
+        };
         self.conn.execute(
-            "UPDATE topics SET refused=?2 WHERE id=?1",
-            params![topic, line],
+            "UPDATE topics SET refused=?2, failed=?3 WHERE id=?1",
+            params![topic, refused, failed],
         )?;
         Ok(())
     }

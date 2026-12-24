@@ -299,7 +299,7 @@ impl App {
                     data.summary = db
                         .summaries("t.id = ?1", topic.id)?
                         .pop()
-                        .filter(|s| s.upto > 0 || !s.refused.is_empty());
+                        .filter(|s| s.upto > 0 || s.missed.is_some());
                     // A message that arrives in the topic already shown is selected, so it comes
                     // into view. Ids only grow, so a deletion never looks like an arrival.
                     let newest = data.messages.last().map(|m| m.id);
