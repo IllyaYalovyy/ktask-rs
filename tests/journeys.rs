@@ -4014,7 +4014,7 @@ fn the_statistics_and_the_export_say_how_many_suggestions_the_owner_rejects() {
     }
     // A database from before the upgrade knows who filed an item only from what the events say.
     let db = world.db();
-    db.execute("ALTER TABLE tasks DROP COLUMN filed_by", [])
+    db.execute_batch("DROP INDEX tasks_filed_by; ALTER TABLE tasks DROP COLUMN filed_by")
         .unwrap();
     drop(db);
     let upgraded = world.ok(&["stats"]);

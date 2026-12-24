@@ -9,13 +9,15 @@ use crate::{
     workflow::Workflow,
 };
 use anyhow::{Context, Result};
-use std::{collections::HashMap, path::PathBuf};
+use std::{collections::HashMap, path::PathBuf, time::SystemTime};
 
 /// One project as the list of projects shows it. Its connection stays open.
 pub struct Card {
     pub project: Project,
     pub db: Db,
-    version: i64,
+    /// What the last read of the card was made from; none before the first.
+    seen: Option<Seen>,
+    replying: bool,
     /// As the last read of the card saw it.
     runner: Runner,
     pub current: Option<Task>,
@@ -33,9 +35,21 @@ pub struct Card {
     pub history: usize,
     pub attention: usize,
     pub unread: i64,
+    /// The statistics, which only the selected project shows and which take the longest to read.
     pub groups: Vec<Group>,
     pub health: String,
-    grouped_by: usize,
+    /// The comparison they are for, and when they were read. None once the card changed.
+    figures: Option<(usize, i64)>,
+}
+
+/// Tells whether anything a card shows can have changed since it was read.
+#[derive(PartialEq)]
+struct Seen {
+    /// Writes of other connections, and of the card's own.
+    others: i64,
+    own: u64,
+    /// When the owner last saved the project's settings.
+    settings: Option<SystemTime>,
 }
 
 #[derive(Default)]
@@ -100,7 +114,8 @@ impl App {
                 Ok(Card {
                     db: Db::open(&project)?,
                     project,
-                    version: -1,
+                    seen: None,
+                    replying: false,
                     runner: Runner::Idle,
                     current: None,
                     front: None,
@@ -115,7 +130,7 @@ impl App {
                     unread: 0,
                     groups: Vec::new(),
                     health: String::new(),
-                    grouped_by: usize::MAX,
+                    figures: None,
                 })
             })
             .collect::<Result<_>>()?;
@@ -189,38 +204,27 @@ impl App {
             self.load_projects()?;
             changed = true;
         }
-        let compare = self.compare;
-        for (index, card) in self.cards.iter_mut().enumerate() {
-            let version = card.db.data_version()?;
-            let running = engine::running(&card.project);
-            let touched = acted && (self.open == Some(index) || self.screen == Screen::Projects);
-            let regroup = self.screen == Screen::Projects && card.grouped_by != compare;
+        for card in &mut self.cards {
             // Elapsed times move on while something runs.
-            changed |= running;
-            if version == card.version && running == card.running() && !touched && !regroup {
-                continue;
+            changed |= card.refresh()? || card.running();
+        }
+        if self.screen == Screen::Projects {
+            let (selected, compare) = (self.list().selected, self.compare);
+            if let Some(card) = self.cards.get_mut(selected) {
+                changed |= card.read_figures(compare)?;
             }
-            changed = true;
-            card.version = version;
-            card.load()?;
+        }
+        if changed {
             // A refused Mark done ends when its task is gone or no longer as it was.
             self.refused_deliveries.retain(|refusal| {
-                refusal.dialog.project.as_deref() != Some(&card.project.name)
-                    || card
-                        .db
+                let named =
+                    |card: &&Card| Some(&card.project.name) == refusal.dialog.project.as_ref();
+                self.cards.iter().find(named).is_none_or(|card| {
+                    card.db
                         .task(super::task_of(&refusal.dialog))
                         .is_ok_and(|task| task.state == refusal.state)
+                })
             });
-            if self.screen == Screen::Projects {
-                let full = card.project.settings.checks.full.as_deref();
-                let failed = cli::coverage_failure(&card.project, &card.db)?;
-                card.groups =
-                    stats::groups(&card.db, stats::GROUPS[compare], full, failed.as_deref())?;
-                card.health = crate::health::of(&card.db)?.sentence;
-                card.grouped_by = compare;
-            } else {
-                card.grouped_by = usize::MAX;
-            }
         }
         if let Some(viewer) = &mut self.viewer {
             changed |= viewer.read()?;
@@ -428,15 +432,53 @@ impl App {
 }
 
 impl Card {
+    /// Reads the card again if anything it shows can have changed. Returns whether it did.
+    fn refresh(&mut self) -> Result<bool> {
+        let settings = self.project.dir.join("project.yaml");
+        // Taken before the card is read: what is written meanwhile is read the next time.
+        let mut now = Seen {
+            others: self.db.data_version()?,
+            own: self.db.conn.total_changes(),
+            settings: std::fs::metadata(settings).and_then(|m| m.modified()).ok(),
+        };
+        if self.seen.as_ref() == Some(&now)
+            && self.running() == engine::running(&self.project)
+            && self.replying == engine::replying(&self.project)
+        {
+            return Ok(false);
+        }
+        self.load()?;
+        // Reading can record why the queue stopped, which the card then already says.
+        now.own = self.db.conn.total_changes();
+        self.seen = Some(now);
+        self.figures = None;
+        Ok(true)
+    }
+
+    /// Reads the statistics unless those at hand still hold. Returns whether it did.
+    fn read_figures(&mut self, compare: usize) -> Result<bool> {
+        // A new week changes them too. In every time zone it begins at a quarter of an hour.
+        let wanted = Some((compare, crate::db::now() / 900));
+        if self.figures == wanted {
+            return Ok(false);
+        }
+        let full = self.project.settings.checks.full.as_deref();
+        let failed = cli::coverage_failure(&self.project, &self.db)?;
+        self.groups = stats::groups(&self.db, stats::GROUPS[compare], full, failed.as_deref())?;
+        self.health = crate::health::of(&self.db)?.sentence;
+        self.figures = wanted;
+        Ok(true)
+    }
+
     fn load(&mut self) -> Result<()> {
         // One look for all that the card says about the runner, and for the keys it offers.
         self.runner = engine::runner(&self.project, &self.db)?;
         let queue = self.db.queue()?;
         self.current = self.db.next()?;
         self.situation = cli::situation(&self.project, &self.db, &self.runner)?;
-        let replying = engine::replying(&self.project);
+        self.replying = engine::replying(&self.project);
         self.waits = self.running() && self.db.runner_waits()?.is_some();
-        self.limited = self.db.limited(replying, self.running())?;
+        self.limited = self.db.limited(self.replying, self.running())?;
         self.queued = queue.len();
         self.attention = queue
             .iter()

@@ -56,6 +56,8 @@ CREATE TABLE IF NOT EXISTS tasks (
   started INTEGER,
   closed INTEGER
 );
+-- So the statistics find what each task filed, its findings and its events without reading all.
+CREATE INDEX IF NOT EXISTS tasks_filed_by ON tasks(filed_by);
 CREATE TABLE IF NOT EXISTS needs (
   task INTEGER NOT NULL REFERENCES tasks(id),
   needs INTEGER NOT NULL REFERENCES tasks(id),
@@ -111,6 +113,7 @@ CREATE TABLE IF NOT EXISTS findings (
   -- What the reviewer said about it: where, when, the impact and the evidence.
   details TEXT NOT NULL DEFAULT ''
 );
+CREATE INDEX IF NOT EXISTS findings_task ON findings(task, label);
 CREATE TABLE IF NOT EXISTS topics (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   task INTEGER REFERENCES tasks(id),
@@ -152,6 +155,7 @@ CREATE TABLE IF NOT EXISTS events (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   at INTEGER NOT NULL, task INTEGER, text TEXT NOT NULL
 );
+CREATE INDEX IF NOT EXISTS events_task ON events(task);
 -- The exact prompt, workflow and memory texts that were in use.
 CREATE TABLE IF NOT EXISTS versions (
   hash TEXT PRIMARY KEY, name TEXT NOT NULL, content TEXT NOT NULL, first_used INTEGER NOT NULL

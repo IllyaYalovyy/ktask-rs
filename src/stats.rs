@@ -244,6 +244,9 @@ const REPORT: &str = "(SELECT id FROM steps WHERE task = t.id AND state = 'passe
     AND CASE WHEN kind = 'lead' THEN json_type(result, '$.follow_ups') END IS NOT NULL
     ORDER BY id DESC LIMIT 1)";
 
+/// A complete run of the project's full check that passed.
+const FULL_CHECK: &str = "kind = 'check' AND state = 'passed' AND dir <> '' AND command = ?1";
+
 /// What the owner reads when a comparison has no rows.
 pub fn no_groups(by: &str) -> &'static str {
     match by {
@@ -289,21 +292,8 @@ pub fn groups(
         "week" => &format!("'Week of ' || date(t.closed, 'unixepoch', 'localtime', {MONDAY})"),
         _ => bail!("Group by one of: {}.", GROUPS.join(", ")),
     };
-    let spent = |kinds: &str| {
-        format!(
-            "coalesce(sum((SELECT sum(finished - started) FROM steps
-               WHERE task = t.id AND kind {kinds} AND finished IS NOT NULL)), 0)"
-        )
-    };
     let findings =
         |which: &str| format!("sum((SELECT count(*) FROM findings WHERE task = t.id{which}))");
-    // Complete runs only: one that passed before on the same files took no time.
-    let full_checks = |what: &str| {
-        format!(
-            "sum((SELECT coalesce({what}, 0) FROM steps WHERE task = t.id AND kind = 'check'
-               AND state = 'passed' AND dir <> '' AND command = ?1))"
-        )
-    };
     // What the tasks of a group filed into Incoming. The owner's decision stands only while
     // `owner_decision` says so; the Lead's own rejection is told by its sentence.
     // A report's row counts only what that very report made.
@@ -320,27 +310,39 @@ pub fn groups(
         )
     };
     let query = format!(
-        "SELECT {key} AS name, count(*),
-           sum(t.run = 1 AND NOT EXISTS (SELECT 1 FROM steps WHERE task = t.id AND round > 0)),
+        "WITH runs AS (
+           SELECT task, max(round) AS rounds, sum(input) AS input, sum(cached) AS cached,
+             sum(output) AS output,
+             sum(CASE WHEN kind = 'check' THEN finished - started END) AS checks,
+             sum(CASE WHEN kind IN ('lead','developer','reviewer')
+                   THEN finished - started END) AS agents,
+             -- Complete runs only: one that passed before on the same files took no time.
+             count(CASE WHEN {FULL_CHECK} THEN 1 END) AS full_checks,
+             sum(CASE WHEN {FULL_CHECK} THEN finished - started END) AS full_seconds
+           FROM steps WHERE task IS NOT NULL GROUP BY task, run),
+         -- All that the steps tell, read once: they hold whole answers of models, so reading them
+         -- again for each figure takes long.
+         work AS MATERIALIZED (
+           SELECT task, sum(rounds) AS rounds, sum(input) AS input, sum(cached) AS cached,
+             sum(output) AS output, sum(checks) AS checks, sum(agents) AS agents,
+             sum(full_checks) AS full_checks, sum(full_seconds) AS full_seconds
+           FROM runs GROUP BY task)
+         SELECT {key} AS name, count(*),
+           sum(t.run = 1 AND coalesce(w.rounds, 0) = 0),
            sum(t.verdict = 'rejected'),
-           sum((SELECT coalesce(sum(m), 0) FROM
-             (SELECT max(round) AS m FROM steps WHERE task = t.id GROUP BY run))),
-           sum((SELECT coalesce(sum(input), 0) FROM steps WHERE task = t.id)),
-           sum((SELECT coalesce(sum(cached), 0) FROM steps WHERE task = t.id)),
-           sum((SELECT coalesce(sum(output), 0) FROM steps WHERE task = t.id)),
-           {}, {},
+           coalesce(sum(w.rounds), 0),
+           coalesce(sum(w.input), 0), coalesce(sum(w.cached), 0), coalesce(sum(w.output), 0),
+           coalesce(sum(w.checks), 0), coalesce(sum(w.agents), 0),
            coalesce(sum(t.closed - t.started), 0),
            sum((SELECT count(*) FROM events WHERE task = t.id AND text LIKE '%is blocked.%')),
-           {}, {}, {}, {}, {}, {}, {}, {}
-         FROM tasks t WHERE t.state = 'done' AND NOT t.manual
+           {}, {}, coalesce(sum(w.full_checks), 0), coalesce(sum(w.full_seconds), 0),
+           {}, {}, {}, {}
+         FROM tasks t LEFT JOIN work w ON w.task = t.id
+         WHERE t.state = 'done' AND NOT t.manual
          -- A task without a report belongs to none.
          GROUP BY name HAVING name IS NOT NULL ORDER BY max(t.closed) DESC, max(t.id) DESC",
-        spent("= 'check'"),
-        spent("IN ('lead','developer','reviewer')"),
         findings(""),
         findings(" AND label = 'duplicate'"),
-        full_checks("count(*)"),
-        full_checks("sum(finished - started)"),
         suggestions(""),
         suggestions(" AND s.state <> 'canceled' AND s.owner_decision <> ''"),
         suggestions(" AND s.state = 'canceled' AND s.owner_decision <> ''"),

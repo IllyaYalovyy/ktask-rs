@@ -165,6 +165,34 @@ fn project_selection_sets_tab_counts_and_the_project_opened_by_a_tab() {
 }
 
 #[test]
+fn statistics_are_read_only_for_the_project_that_shows_them() {
+    let world = World::new();
+    world.other_project(0);
+    world.fake("work.1.sh", "touch ok");
+    world.ok(&["add", "First", "--workflow", "solo"]);
+    world.ok(&["run"]);
+    let mut screen = Terminal::open(&world, 150, 40);
+    screen.until("0 Projects");
+    // Without this table the other project has no statistics to read.
+    let other = world.path("mk4/projects/other/project.db");
+    let other = rusqlite::Connection::open(other).unwrap();
+    other.execute_batch("DROP TABLE findings").unwrap();
+    screen.keys("0");
+    screen.wait("the statistics of the selected project", |s| {
+        s.contains("# toy") && s.contains("Delivered               1")
+    });
+    // They follow what is written elsewhere, and the comparison.
+    world
+        .db()
+        .execute_batch("UPDATE tasks SET verdict='rejected'")
+        .unwrap();
+    screen.until("Rejected by you         100%");
+    screen.keys("g");
+    screen.until("Results by workflow");
+    screen.quit();
+}
+
+#[test]
 fn all_help_fits_in_a_twenty_row_terminal() {
     let world = World::new();
     let mut screen = Terminal::open(&world, 80, 20);
