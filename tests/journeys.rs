@@ -1284,7 +1284,7 @@ fn the_metrics_show_duplicates_the_backlog_the_check_and_the_coverage() {
         "Duplicate findings     50%",
         "Full check, one run    1m 30s",
         "Backlog                1",
-        "Backlog growth, week   +1",
+        "Backlog growth, week",
         "Line coverage          75.0%",
     ] {
         assert!(stats.contains(line), "{line} is missing: {stats}");
@@ -1294,6 +1294,14 @@ fn the_metrics_show_duplicates_the_backlog_the_check_and_the_coverage() {
         weeks.contains("\nWeek of 2") && weeks.contains("Line coverage          75.0%"),
         "{weeks}"
     );
+    // A Monday may begin at any point above, so no one week's growth is certain. All weeks
+    // together grew from nothing to the one item that is left.
+    let growth: i64 = weeks
+        .lines()
+        .filter_map(|line| line.trim().strip_prefix("Backlog growth, week"))
+        .map(|growth| growth.trim().parse::<i64>().unwrap())
+        .sum();
+    assert_eq!(growth, 1, "{weeks}");
     // Other comparisons are not periods, so they say nothing about the project as a whole.
     let workflows = world.ok(&["stats", "workflow"]);
     assert!(
