@@ -4,6 +4,7 @@ use crate::{
     attempt::Attempt,
     cli,
     db::{Db, Message, Summary, Task},
+    engine,
     files::Project,
     prompt::{Vars, render},
     review::Label,
@@ -282,8 +283,14 @@ impl Crew {
             ("full_check", self.command(Check::Full)?.unwrap_or_default()),
             ("protected", self.project.settings.protected.join(", ")),
             ("history", self.delivered()?),
-            ("queue", list(&self.db.queue()?)),
-            ("incoming", list(&self.db.incoming()?)),
+            (
+                "queue",
+                or_none(list(&self.db, &self.db.queue()?)?.join("\n")),
+            ),
+            (
+                "incoming",
+                or_none(list(&self.db, &self.db.incoming()?)?.join("\n")),
+            ),
             ("rejected", rejected),
             ("rejected_all", rejected_all),
             ("limits", limits),
@@ -708,6 +715,22 @@ impl Crew {
                 }
             });
         }
+        // Only now: what an item needs may have started in this same reply.
+        for (item, line) in wanted.iter().zip(&mut lines) {
+            let look = |project: &Project, db: &Db| {
+                let runner = engine::runner(project, db)?;
+                cli::waits_for(db, item.id, &runner, db.runner_waits()?.is_some())
+            };
+            let waits = match self.other(item.project.as_deref()) {
+                None => look(&self.project, &self.db),
+                Some(name) => (self.project.home.project(name))
+                    .and_then(|project| look(&project, &Db::open(&project)?)),
+            };
+            // An item that could not be read has told so in its line.
+            if let Ok(Some(what)) = waits {
+                *line = format!("{} It waits for {what}.", text::ended(line));
+            }
+        }
         Ok(lines)
     }
 
@@ -727,12 +750,17 @@ impl Crew {
             }
             let name = &project.name;
             names.push(format!("- {name}: {}", project.settings.root.display()));
-            let open = Db::open(&project).and_then(|db| Ok((db.queue()?, db.incoming()?)));
+            let open = Db::open(&project).and_then(|db| {
+                let queue = list(&db, &db.queue()?)?;
+                Ok((queue, list(&db, &db.incoming()?)?))
+            });
             match open {
                 Ok((queue, incoming)) => {
-                    for (place, list) in [("queue", queue), ("Incoming", incoming)] {
-                        let line = |t: &Task| format!("- {name}, {place}: #{} {}", t.id, t.title);
-                        tasks.extend(list.iter().map(line));
+                    for (place, lines) in [("queue", queue), ("Incoming", incoming)] {
+                        let there = |line: &String| {
+                            format!("- {name}, {place}: {}", line.trim_start_matches("- "))
+                        };
+                        tasks.extend(lines.iter().map(there));
                     }
                 }
                 Err(error) => tasks.push(format!("- {name} cannot be read: {error:#}")),
@@ -1059,12 +1087,16 @@ fn discussion(vars: &mut Vars, topics: &[Summary], messages: &[Message]) {
     vars.insert("discussion_since", later);
 }
 
-fn list(tasks: &[Task]) -> String {
-    let lines: Vec<String> = tasks
-        .iter()
-        .map(|t| format!("- #{} {}", t.id, t.title))
-        .collect();
-    or_none(lines.join("\n"))
+/// One line per task, with what it cannot start without.
+fn list(db: &Db, tasks: &[Task]) -> Result<Vec<String>> {
+    let line = |t: &Task| {
+        let needs: Vec<String> = db.unmet(t)?.iter().map(|n| format!("#{}", n.id)).collect();
+        Ok(match needs.is_empty() {
+            true => format!("- #{} {}", t.id, t.title),
+            false => format!("- #{} {} (needs {})", t.id, t.title, needs.join(", ")),
+        })
+    };
+    tasks.iter().map(line).collect()
 }
 
 /// The mark that a text begins with, such as [M12], and what follows it.

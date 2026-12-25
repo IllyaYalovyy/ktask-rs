@@ -880,6 +880,18 @@ impl Db {
             .pop())
     }
 
+    /// The tasks that this one needs and that are not finished.
+    pub fn unmet(&self, task: &Task) -> Result<Vec<Task>> {
+        let mut unmet = Vec::new();
+        for need in &task.needs {
+            let need = self.task(*need)?;
+            if !need.closed() {
+                unmet.push(need);
+            }
+        }
+        Ok(unmet)
+    }
+
     // Steps
 
     /// Whether the project's cleanup command is running.

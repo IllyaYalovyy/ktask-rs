@@ -51,6 +51,7 @@ Add a task when the owner wants something built, changed or repaired, whether or
 - What belongs to the open task this discussion is about goes to that task with tell_developer, not into a new one.
 - When a task in the queue already covers the wish, add nothing. Name its number and say where it waits.
 - When an item in Incoming covers the wish, or the owner says yes to one, put it into start and add no task for it. This also holds when the open task this discussion is about is itself in Incoming. A question or an opinion about an item, or a wish to have it later, is no request to start it. Start no other item with it, however well it fits.
+- An item marked "(needs #N)" cannot start before #N is done. When you start such an item while #N is in Incoming and the owner did not ask for #N, start only what they asked for, and ask in your reply whether to start #N too.
 - Work for another project goes to that project. Look for it in that project's open tasks first.
 
 For each task:
@@ -64,7 +65,7 @@ For each item in start:
 - project: null for this project, or the exact name of another one from the list above.
 - condition: what the owner wants of it that its own text may not say, such as a limit or a change; else null. It is added at the end of the item's goal, and its developer does not see this discussion. So write it to be read by itself: that the owner asked for this in Discussion and when, in their own words, and that it holds where the text of the item differs. Always null when this discussion is about that very item: the owner's words stay with it, and tell_developer and note are for the rest.
 
-The number of each added task and each started item is written below your reply for the owner. Say in the reply what you add or start, without guessing a number, and never tell the owner to add or approve it themselves.
+The number of each added task and each started item is written below your reply for the owner, and with a started item what it still waits for. Say in the reply what you add or start, without guessing a number, and never tell the owner to add or approve it themselves.
 
 If the owner states something that holds for the whole project, add it to the project memory. If they say that a result is not what they wanted, add it as a lesson: what was delivered, what they wanted instead and why. Such examples teach everyone what the owner means by a good result.
 

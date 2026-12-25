@@ -613,13 +613,7 @@ pub fn situation(project: &Project, db: &Db, runner: &Runner) -> Result<String> 
         (Runner::Stopped(why), _) => format!("Stopped: {why}"),
         (Runner::Idle, Some(task)) if task.state == "active" => format!("Paused at #{}.", task.id),
         (Runner::Idle, Some(task)) => format!("Ready. Run starts #{}.", task.id),
-        (Runner::Idle, None) => match db.queue()?.first() {
-            Some(task) => format!(
-                "Nothing can run. #{} is {}. {}",
-                task.id, task.state, task.sentence
-            ),
-            None => "The queue is empty.".into(),
-        },
+        (Runner::Idle, None) => nothing_runs(db)?,
     };
     // Until the command works again, or the owner changes it. A screen opened before a change
     // reads it here; while project.yaml is mistyped, the command it last read counts.
@@ -660,6 +654,66 @@ pub fn situation(project: &Project, db: &Db, runner: &Runner) -> Result<String> 
         ),
         None => now,
     })
+}
+
+/// What has to be done before a ready task can start, and how each of it stands, in the owner's
+/// words: what it needs, and what that needs in turn. None if it waits for nothing. `runner` and
+/// `waits` are the look that everything else said together with this comes from.
+pub fn waits_for(db: &Db, id: i64, runner: &Runner, waits: bool) -> Result<Option<String>> {
+    let task = db.task(id)?;
+    if task.state != "ready" {
+        return Ok(None);
+    }
+    let mut found = db.unmet(&task)?;
+    let mut next = 0;
+    while let Some(task) = found.get(next) {
+        for need in db.unmet(task)? {
+            if need.id != id && found.iter().all(|t| t.id != need.id) {
+                found.push(need);
+            }
+        }
+        next += 1;
+    }
+    let parts: Vec<String> = found
+        .iter()
+        .map(|t| {
+            let place = match standing(t, runner, waits) {
+                "incoming" => "in Incoming, not approved yet",
+                "ready" => "in the queue",
+                "active" => "being worked on",
+                state => state,
+            };
+            format!("#{} {} ({place})", t.id, t.title)
+        })
+        .collect();
+    Ok(match parts.split_last() {
+        None => None,
+        Some((last, [])) => Some(last.clone()),
+        Some((last, rest)) => Some(format!("{} and {last}", rest.join(", "))),
+    })
+}
+
+/// What the queue's first task says for itself, and what its first ready one waits for.
+fn nothing_runs(db: &Db) -> Result<String> {
+    let queue = db.queue()?;
+    let Some(first) = queue.first() else {
+        return Ok("The queue is empty.".into());
+    };
+    let mut told = format!("Nothing can run. #{} is {}.", first.id, first.state);
+    if !first.sentence.is_empty() {
+        told = format!("{told} {}", first.sentence);
+    }
+    if let Some(ready) = queue.iter().find(|t| t.state == "ready")
+        // Only asked while no runner works and nothing has begun.
+        && let Some(what) = waits_for(db, ready.id, &Runner::Idle, false)?
+    {
+        let which = match ready.id == first.id {
+            true => "It".to_owned(),
+            false => format!("#{}", ready.id),
+        };
+        told = format!("{} {which} waits for {what}.", text::ended(&told));
+    }
+    Ok(told)
 }
 
 /// Why the newest coverage measurement of the project's current command failed, if it did. A
@@ -723,8 +777,13 @@ fn line(task: &Task, state: &str) -> String {
 fn show(project: &Project, db: &Db, id: i64) -> Result<()> {
     let task = db.task(id)?;
     let runner = engine::runner(project, db)?;
-    let state = standing(&task, &runner, db.runner_waits()?.is_some());
-    println!("{}\n{}\n", line(&task, state), task.sentence);
+    let waits = db.runner_waits()?.is_some();
+    let state = standing(&task, &runner, waits);
+    println!("{}\n{}", line(&task, state), task.sentence);
+    if let Some(what) = waits_for(db, id, &runner, waits)? {
+        println!("It waits for {what}.");
+    }
+    println!();
     println!("{}\n", text::brief(&task));
     let limits = text::limits(&task);
     for (name, body) in [

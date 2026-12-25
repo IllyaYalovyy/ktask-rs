@@ -2336,6 +2336,133 @@ fn an_item_in_incoming_that_the_owner_asks_for_goes_to_the_queue_with_what_they_
 }
 
 #[test]
+fn asking_for_an_item_that_needs_another_one_says_what_it_waits_for() {
+    let world = World::new();
+    for title in ["Sing", "Dance", "Bow"] {
+        world.ok(&["add", title, "--incoming"]);
+    }
+    let editor = world.path("bin/editor");
+    for (id, need) in [("2", "#1"), ("3", "#2")] {
+        std::fs::write(
+            &editor,
+            format!("#!/bin/sh\nprintf '# Needs\\n{need}\\n' > \"$1\"\n"),
+        )
+        .unwrap();
+        std::fs::set_permissions(&editor, std::os::unix::fs::PermissionsExt::from_mode(0o755))
+            .unwrap();
+        world.ok(&["edit", id]);
+    }
+    world.fake(
+        "reply.1.json",
+        r#"{"reply":"I start it. Start the others too?","start":[
+            {"id":3,"project":null,"condition":null}]}"#,
+    );
+    world.ok(&["say", "Do #3."]);
+    let said = world.until(&["discussion"], "Start the others too?");
+    // What it needs, and what that needs in turn. The screen may break the line anywhere.
+    let line = "Moved from Incoming to the queue: #3 Bow. It waits for #2 Dance (in Incoming, \
+                not approved yet) and #1 Sing (in Incoming, not approved yet).";
+    assert!(flat(&said).contains(line), "{said}");
+    replied(&world);
+    // The Lead saw what each item needs before it answered.
+    let asked = world.prompt("reply.1");
+    assert!(
+        asked.contains("- #2 Dance (needs #1)") && asked.contains("- #3 Bow (needs #2)"),
+        "{asked}"
+    );
+    world.fake("groom.1.json", r#"{"items":[]}"#);
+    world.ok(&["run"]);
+    let status = world.ok(&["status"]);
+    let why = "Nothing can run. #3 is ready. The owner asked for it in Discussion. It waits \
+               for #2 Dance (in Incoming, not approved yet) and #1 Sing (in Incoming, not \
+               approved yet).";
+    assert!(status.contains(why), "{status}");
+    assert!(world.ok(&["show", "3"]).contains("It waits for #2 Dance"));
+
+    // Asked for in one reply, the needed items are told as they are after it.
+    world.fake(
+        "reply.2.json",
+        r#"{"reply":"All of them.","start":[
+            {"id":3,"project":null,"condition":null},
+            {"id":2,"project":null,"condition":null},
+            {"id":1,"project":null,"condition":null}]}"#,
+    );
+    world.ok(&["say", "Yes, the others too."]);
+    let said = flat(&world.until(&["discussion"], "All of them."));
+    for line in [
+        "Not started: #3 Bow is already in the queue. Nothing was changed on it. It waits for \
+         #2 Dance (in the queue) and #1 Sing (in the queue).",
+        "Moved from Incoming to the queue: #2 Dance. It waits for #1 Sing (in the queue).",
+        "Moved from Incoming to the queue: #1 Sing",
+    ] {
+        assert!(said.contains(line), "{said}");
+    }
+    replied(&world);
+    let status = world.ok(&["status"]);
+    assert!(status.contains("Ready. Run starts #1."), "{status}");
+}
+
+#[test]
+fn a_needed_task_that_has_begun_is_told_as_it_stands() {
+    let world = World::new();
+    world.ok(&["add", "Sing", "--incoming"]);
+    world.ok(&["add", "Dance", "--incoming"]);
+    let editor = world.path("bin/editor");
+    std::fs::write(&editor, "#!/bin/sh\nprintf '# Needs\\n#1\\n' > \"$1\"\n").unwrap();
+    std::fs::set_permissions(&editor, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+    world.ok(&["edit", "2"]);
+    world.ok(&["promote", "1"]);
+    let start = r#"{"reply":"I start it.","start":[{"id":2,"project":null,"condition":null}]}"#;
+    world.fake("reply.1.json", start);
+    world.fake("reply.2.json", start);
+    world.fake(
+        "work.1.sh",
+        "while [ ! -e \"$FAKE/go\" ]; do sleep 0.05; done",
+    );
+    let told = |word: &str| {
+        let shown = world.ok(&["show", "2"]);
+        let line = format!("It waits for #1 Sing ({word}).");
+        assert!(shown.contains(&line), "{shown}");
+    };
+
+    world.ok(&["run", "--detach"]);
+    world.began("work.1");
+    world.ok(&["say", "Do #2."]);
+    let said = flat(&world.until(&["discussion"], "I start it."));
+    assert!(
+        said.contains("It waits for #1 Sing (being worked on)."),
+        "{said}"
+    );
+    replied(&world);
+    told("being worked on");
+
+    world.ok(&["pause"]);
+    finish(&world);
+    told("paused");
+    world.ok(&["say", "Do #2!"]);
+    let said = flat(&world.until(&["discussion"], "Nothing was changed on it."));
+    assert!(
+        said.contains("Nothing was changed on it. It waits for #1 Sing (paused)."),
+        "{said}"
+    );
+    replied(&world);
+
+    world.limit("work.2");
+    let mut runner = world.runner();
+    world.until(&["status"], "#1 waits.");
+    told("waiting");
+    runner.kill().unwrap();
+    runner.wait().unwrap();
+    assert!(world.ok(&["status"]).contains("#1    stopped"));
+    told("stopped");
+}
+
+/// Screen or command output without its line breaks.
+fn flat(text: &str) -> String {
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+#[test]
 fn an_item_that_left_incoming_while_the_lead_answered_stays_as_it_is() {
     let world = World::new();
     world.ok(&["add", "Sing", "--incoming"]);
@@ -2378,6 +2505,11 @@ fn an_item_in_another_projects_incoming_starts_there() {
     let world = World::new();
     world.ok(&["init", "../other"]);
     world.ok(&["-p", "other", "add", "Dance", "--incoming"]);
+    world.ok(&["-p", "other", "add", "Music", "--incoming"]);
+    let editor = world.path("bin/editor");
+    std::fs::write(&editor, "#!/bin/sh\nprintf '# Needs\\n#2\\n' > \"$1\"\n").unwrap();
+    std::fs::set_permissions(&editor, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+    world.ok(&["-p", "other", "edit", "1"]);
     world.fake(
         "reply.1.json",
         r#"{"reply":"I start it.","start":[
@@ -2387,11 +2519,18 @@ fn an_item_in_another_projects_incoming_starts_there() {
     world.ok(&["say", "Let other dance in the rain."]);
     let said = world.until(&["discussion"], "I start it.");
     assert!(
-        said.contains("Moved from Incoming to the queue of other: #1 Dance")
-            && said.contains("Not started in nowhere: #1. There is no project named nowhere."),
+        flat(&said).contains(
+            "Moved from Incoming to the queue of other: #1 Dance. It waits for #2 Music \
+             (in Incoming, not approved yet)."
+        ) && said.contains("Not started in nowhere: #1. There is no project named nowhere."),
         "{said}"
     );
     replied(&world);
+    let list = std::fs::read_to_string(world.path("mk4/projects/toy/other-projects.md")).unwrap();
+    assert!(
+        list.contains("- other, Incoming: #1 Dance (needs #2)"),
+        "{list}"
+    );
     let there = world.ok(&["-p", "other", "show", "1"]);
     assert!(
         there.contains("ready") && there.contains("In the rain."),
