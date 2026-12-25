@@ -33,6 +33,9 @@ pub struct Spec<'a> {
     /// May change the project's folder.
     pub write: bool,
     pub extra: Vec<PathBuf>,
+    /// Standard output and errors go through one pipe, so that their lines arrive in the order
+    /// they were written. Every line is then told as `Line::Out`.
+    pub one_stream: bool,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -141,12 +144,20 @@ pub fn start(project: &Project, config: &Config, spec: Spec, limit: Duration) ->
     command.arg("--").arg(spec.program).args(&spec.args);
     command.env("TMPDIR", "/tmp");
     command.envs(&config.environment).envs(spec.env);
+    command.stdin(Stdio::piped());
+    let together = if spec.one_stream {
+        let (reader, writer) = std::io::pipe()?;
+        command.stdout(writer.try_clone()?).stderr(writer);
+        Some(reader)
+    } else {
+        command.stdout(Stdio::piped()).stderr(Stdio::piped());
+        None
+    };
     let mut child = command
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
         .spawn()
         .context("bwrap could not be started. Install bubblewrap.")?;
+    // It holds the writing end of the shared pipe, which would then never end.
+    drop(command);
     let (sender, lines) = mpsc::channel();
     let mut readers = Vec::new();
     let mut stdin = child.stdin.take().context("no standard input")?;
@@ -155,11 +166,15 @@ pub fn start(project: &Project, config: &Config, spec: Spec, limit: Duration) ->
         // A program that exits without reading its input is not an error of ours.
         stdin.write_all(input.as_bytes()).ok();
     }));
-    let out = sender.clone();
-    let stdout = child.stdout.take().context("no standard output")?;
-    readers.push(std::thread::spawn(move || read(stdout, &out, Line::Out)));
-    let stderr = child.stderr.take().context("no standard error")?;
-    readers.push(std::thread::spawn(move || read(stderr, &sender, Line::Err)));
+    if let Some(output) = together {
+        readers.push(std::thread::spawn(move || read(output, &sender, Line::Out)));
+    } else {
+        let out = sender.clone();
+        let stdout = child.stdout.take().context("no standard output")?;
+        readers.push(std::thread::spawn(move || read(stdout, &out, Line::Out)));
+        let stderr = child.stderr.take().context("no standard error")?;
+        readers.push(std::thread::spawn(move || read(stderr, &sender, Line::Err)));
+    }
     Ok(Running {
         child,
         lines,

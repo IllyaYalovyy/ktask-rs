@@ -204,8 +204,10 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   `d` on a task opens its topics, and a topic started there belongs to it. Topics stay in the
   order they were started; one with new messages is marked. After a look at another screen,
   Discussion opens the topic you left, at its newest message.
-  The developer of a task reads what you say in its topics and what the Lead adds for it, also when nobody works on the task at that
-  moment, or it still waits in Incoming. What you say about the project goes into the Lead's memory.
+  The developer of a task reads what you say in its topics and what the Lead adds for it, also when
+  nobody works on the task at that moment, or it still waits in Incoming. The Lead reads the same
+  before it starts or rejects an item from Incoming by itself. What you say about the project goes
+  into the Lead's memory.
   When you ask for work, the Lead adds the task to the end of the queue as yours, also for another
   of your projects, and the reply names its number, so that you can change, move or cancel it. If
   the queue or Incoming has such a task already, the reply names that one instead. What you still

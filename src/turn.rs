@@ -284,6 +284,7 @@ impl Crew {
                 env,
                 write: developer,
                 extra,
+                one_stream: false,
             };
             let mut report = Report::new(provider);
             let limit = Duration::from_secs(minutes * 60);

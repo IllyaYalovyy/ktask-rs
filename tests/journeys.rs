@@ -1405,9 +1405,10 @@ fn a_coverage_command_that_fails_stops_nothing() {
 #[test]
 fn a_failed_command_tells_its_last_words_when_none_of_them_says_error() {
     let world = World::new();
+    // Words and complaints in turn, so that lines arriving in another order would show.
     measure_coverage_with(
         &world,
-        "echo Measuring; no-such-tool; status=$?; echo; exit $status",
+        "for i in $(seq 200); do echo out $i; echo complaint $i >&2; done; no-such-tool; status=$?; echo; exit $status",
     );
     // A command of several lines that writes nothing has no words to tell.
     world.project_setting("cleanup: null", "cleanup: \"true\\nexit 4\"");
@@ -1424,6 +1425,23 @@ fn a_failed_command_tells_its_last_words_when_none_of_them_says_error() {
         status.contains("`true\nexit 4` ended with exit code 4."),
         "{status}"
     );
+    let db = rusqlite::Connection::open(world.path("mk4/projects/toy/project.db")).unwrap();
+    let folder: String = db
+        .query_row("SELECT dir FROM steps WHERE step = 'coverage'", [], |r| {
+            r.get(0)
+        })
+        .unwrap();
+    let log = std::fs::read_to_string(
+        world
+            .path("mk4/projects/toy/artifacts")
+            .join(folder)
+            .join("log.txt"),
+    )
+    .unwrap();
+    let written: Vec<String> = (1..=200)
+        .flat_map(|i| [format!("out {i}"), format!("complaint {i}")])
+        .collect();
+    assert!(log.contains(&written.join("\n")), "{log}");
 }
 
 #[test]
@@ -2269,6 +2287,53 @@ fn work_for_another_project_is_queued_there() {
     assert!(asked.contains(list.to_str().unwrap()), "{asked}");
     let list = std::fs::read_to_string(list).unwrap();
     assert_eq!(list, "- other, Incoming: #1 Dance\n");
+}
+
+#[test]
+fn the_lead_reads_what_you_wrote_about_an_item_when_it_looks_through_incoming() {
+    let world = World::new();
+    world.fake(
+        "reply.1.json",
+        r#"{"reply":"It waits.","tell_developer":true,"note":"Not before the release."}"#,
+    );
+    world.ok(&["add", "Sing", "--incoming"]);
+    world.ok(&["add", "Dance", "--incoming"]);
+    world.ok(&["say", "--task", "1", "Wait until the release is out."]);
+    world.until(&["discussion", "1"], "It waits.");
+    replied(&world);
+    // The queue is empty, so the Lead looks through Incoming by itself.
+    world.ok(&["run"]);
+    let asked = world.prompt("groom.1");
+    let (_, items) = asked.split_once("### #1 Sing").expect(&asked);
+    let (sing, dance) = items.split_once("### #2 Dance").expect(&asked);
+    assert!(
+        sing.contains("Wait until the release is out.") && sing.contains("Not before the release."),
+        "{asked}"
+    );
+    assert!(!dance.contains("What the owner wrote about it"), "{asked}");
+}
+
+#[test]
+fn what_you_write_while_the_look_through_incoming_waits_counts_for_it() {
+    let world = World::new();
+    world.limit("groom.1");
+    // Asked again after the limit, the Lead still has the text from before it.
+    world.fake(
+        "groom.2.json",
+        r#"{"items":[{"id":1,"action":"promote","reason":"Worth it."}]}"#,
+    );
+    world.ok(&["add", "Sing", "--incoming"]);
+    world.ok(&["run", "--detach"]);
+    world.clocks_stopped(1);
+    world.ok(&["say", "--task", "1", "Not before the release."]);
+    world.ok(&["check-limit"]);
+    finish(&world);
+    replied(&world);
+    let asked = world.prompt("groom.3");
+    assert!(asked.contains("Not before the release."), "{asked}");
+    let item = world.ok(&["show", "1"]);
+    assert!(item.contains("incoming"), "{item}");
+    assert_eq!(world.prompt("work.1"), "");
 }
 
 #[test]

@@ -1196,6 +1196,7 @@ impl Crew {
             env: job.env,
             write: true,
             extra: job.writes,
+            one_stream: true,
         };
         let limit = Duration::from_secs(self.config.check_timeout_minutes * 60);
         let mut running = match process::start(&self.project, &self.config, spec, limit) {

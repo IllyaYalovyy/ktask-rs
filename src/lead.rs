@@ -748,7 +748,7 @@ impl Crew {
     }
 
     /// With an empty queue, the Lead looks once at what is new in Incoming. Returns whether
-    /// there is work again.
+    /// to look at the queue again: there is work, or the look has to be made anew.
     pub fn groom(&self) -> Result<bool> {
         let items: Vec<Task> = self
             .db
@@ -762,17 +762,35 @@ impl Crew {
         if items.is_empty() || self.db.meta("groomed")? == newest || !self.learn()? {
             return Ok(false);
         }
+        // Read before the prompt is made from it, so nothing written later counts as heard.
+        let heard = self.written_about(&items)?;
         let mut vars = self.vars(None)?;
-        let described: Vec<String> = items
+        let described = items
             .iter()
-            .map(|t| format!("### #{} {}\n{}", t.id, t.title, text::brief(t)))
-            .collect();
+            .map(|t| {
+                let mut vars = Vars::from([
+                    ("task_id", t.id.to_string()),
+                    ("title", t.title.clone()),
+                    ("task", text::brief(t)),
+                ]);
+                self.said(t.id, &mut vars)?;
+                let item = render(&self.project, "part-incoming-item", &vars)?;
+                Ok(item.text().trim_end().to_owned())
+            })
+            .collect::<Result<Vec<_>>>()?;
         vars.insert("incoming", described.join("\n\n"));
         let End::Answer { answer, .. } =
             self.lead::<Groom>(None, "groom", "lead-groom", "groom", vars, None)?
         else {
             return Ok(false);
         };
+        // In one write with the choices: nothing can be written between the look and them.
+        let change = Transaction::new_unchecked(&self.db.conn, TransactionBehavior::Immediate)?;
+        // The turn may have waited hours for a limit or for its turn. A choice made without
+        // what the owner has written or taken back meanwhile does not count.
+        if self.written_about(&items)? != heard {
+            return Ok(true);
+        }
         self.db.set_meta("groomed", &newest)?;
         let mut promoted = false;
         for choice in &answer.items {
@@ -792,7 +810,20 @@ impl Crew {
                 _ => {}
             }
         }
+        change.commit()?;
         Ok(promoted)
+    }
+
+    /// Every message of the owner about these items, as it reads now.
+    fn written_about(&self, items: &[Task]) -> Result<Vec<(i64, String)>> {
+        let mut written = Vec::new();
+        for item in items {
+            let messages = self
+                .db
+                .messages("t.task = ?1 AND m.author = 'owner'", item.id)?;
+            written.extend(messages.into_iter().map(|m| (m.id, m.body)));
+        }
+        Ok(written)
     }
 }
 

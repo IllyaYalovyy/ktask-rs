@@ -16,6 +16,8 @@ For each item choose:
 - reject: it is wrong, outdated, a duplicate, or too small to be worth the work.
 - keep: the owner should decide. That includes every item that turns out to be an older problem or an improvement, however real.
 
+What the owner wrote about an item holds for your choice. Keep an item that they told you to wait with, or whose condition for starting is not met yet. Do not reject one over a question they have answered.
+
 When in doubt, keep. An empty queue is fine: do not promote work to stay busy.
 
 {{include part-memory-rule}}
