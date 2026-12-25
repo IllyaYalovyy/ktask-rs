@@ -574,6 +574,11 @@ fn what_the_owner_takes_back_is_no_instruction_for_the_developer_any_more() {
     screen.without("#2      ");
     // A message goes while the Lead still answers it.
     world.fake(
+        "reply.3.json",
+        r#"{"reply":"I pass it on.","unblock":true,"tell_developer":true,"note":"Remove option 3.",
+            "tasks":[{"title":"Clean up more","goal":"","complexity":"S","project":null}]}"#,
+    );
+    world.fake(
         "reply.3.sh",
         "while [ ! -e \"$FAKE/release-reply\" ]; do sleep 0.05; done",
     );
@@ -596,6 +601,7 @@ fn what_the_owner_takes_back_is_no_instruction_for_the_developer_any_more() {
     assert!(!world.ok(&["discussion", "3"]).contains("I pass it on."));
     let status = world.ok(&["status"]);
     assert!(status.contains("#3    blocked"), "{status}");
+    assert!(!status.contains("Clean up more"), "{status}");
 }
 
 #[test]

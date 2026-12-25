@@ -212,6 +212,8 @@ fn all_names() -> Vec<&'static str> {
         "messages",
         "minutes",
         "note",
+        "other_projects",
+        "other_projects_tasks",
         "output",
         "owner_asked",
         "owner_thread",

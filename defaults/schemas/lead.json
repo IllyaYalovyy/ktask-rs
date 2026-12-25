@@ -265,7 +265,8 @@
       "reply",
       "tell_developer",
       "note",
-      "unblock"
+      "unblock",
+      "tasks"
      ],
      "properties": {
       "reply": {
@@ -282,6 +283,42 @@
       },
       "unblock": {
        "type": "boolean"
+      },
+      "tasks": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "title",
+         "goal",
+         "complexity",
+         "project"
+        ],
+        "properties": {
+         "title": {
+          "type": "string"
+         },
+         "goal": {
+          "type": "string"
+         },
+         "complexity": {
+          "type": "string",
+          "enum": [
+           "S",
+           "M",
+           "L",
+           "XL"
+          ]
+         },
+         "project": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
       }
      }
     },

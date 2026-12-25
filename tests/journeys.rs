@@ -2183,6 +2183,149 @@ fn what_the_lead_tells_the_developer_reaches_a_task_that_was_blocked() {
 }
 
 #[test]
+fn work_the_owner_asks_for_in_discussion_is_queued_as_theirs() {
+    let world = World::new();
+    world.ok(&["add", "Paint"]);
+    world.ok(&["add", "Sing", "--incoming"]);
+    world.fake(
+        "reply.1.json",
+        r#"{"reply":"I add it.","tasks":[
+            {"title":"Links show\nwhether they work","goal":"A broken link looks different.","complexity":"S","project":null},
+            {"title":"Old links go","goal":"","complexity":"L","project":"toy"}]}"#,
+    );
+    world.fake("reply.2.json", r#"{"reply":"That is #2, in Incoming."}"#);
+    world.ok(&["say", "Show whether a link works, and remove old ones."]);
+    let said = world.until(&["discussion"], "I add it.");
+    assert!(
+        said.contains("Added to the queue: #3 Links show whether they work")
+            && said.contains("Added to the queue: #4 Old links go"),
+        "{said}"
+    );
+    replied(&world);
+    let status = world.ok(&["status"]);
+    let places: Vec<_> = ["#1 ", "#3 ", "#4 "].map(|id| status.find(id)).into();
+    assert!(places.is_sorted() && places[0].is_some(), "{status}");
+    assert!(status.contains("1 in Incoming"), "{status}");
+    let shown = world.ok(&["show", "3"]);
+    assert!(shown.contains("A broken link looks different."), "{shown}");
+    let owners: i64 = world
+        .db()
+        .query_row(
+            "SELECT count(*) FROM tasks WHERE id > 2 AND source='owner' AND state='ready'
+               AND generation=0 AND owner_decision IS NULL",
+            [],
+            |r| r.get(0),
+        )
+        .unwrap();
+    assert_eq!(owners, 2);
+    // The Lead sees what waits, so that it does not add that again.
+    let asked = world.prompt("reply.1");
+    assert!(
+        asked.contains("- #1 Paint") && asked.contains("- #2 Sing"),
+        "{asked}"
+    );
+    assert!(!asked.contains("other projects"), "{asked}");
+    world.ok(&["say", "And let it sing."]);
+    let said = world.until(&["discussion"], "That is #2, in Incoming.");
+    assert_eq!(said.matches("Added to the queue").count(), 2, "{said}");
+    // The number is all the owner needs to change their mind.
+    world.ok(&["cancel", "4"]);
+    world.fake("work.1.sh", "touch ok");
+    world.fake("work.2.sh", "touch ok2");
+    world.ok(&["run"]);
+    assert!(world.ok(&["show", "3"]).contains("done"));
+}
+
+#[test]
+fn work_for_another_project_is_queued_there() {
+    let world = World::new();
+    world.ok(&["init", "../other"]);
+    world.ok(&["-p", "other", "add", "Dance", "--incoming"]);
+    world.fake(
+        "reply.1.json",
+        r#"{"reply":"I add them.","tasks":[
+            {"title":"The menu stays open","goal":"No crash.","complexity":"M","project":"other"},
+            {"title":"Lost","goal":"","complexity":"M","project":"nowhere"}]}"#,
+    );
+    world.ok(&["say", "Read the report about other and add what it takes."]);
+    let said = world.until(&["discussion"], "I add them.");
+    assert!(
+        said.contains("Added to the queue of other: #2 The menu stays open")
+            && said.contains("Not added to nowhere: Lost. There is no project named nowhere."),
+        "{said}"
+    );
+    replied(&world);
+    assert!(world.ok(&["status"]).contains("The queue is empty."));
+    let there = world.ok(&["-p", "other", "show", "2"]);
+    assert!(
+        there.contains("The menu stays open") && there.contains("No crash."),
+        "{there}"
+    );
+    // The Lead can look up what is open there.
+    let asked = world.prompt("reply.1");
+    let other = format!("- other: {}", world.path("other").display());
+    assert!(asked.contains(&other), "{asked}");
+    let list = world.path("mk4/projects/toy/other-projects.md");
+    assert!(asked.contains(list.to_str().unwrap()), "{asked}");
+    let list = std::fs::read_to_string(list).unwrap();
+    assert_eq!(list, "- other, Incoming: #1 Dance\n");
+}
+
+#[test]
+fn words_about_a_task_nobody_works_on_are_never_lost_in_silence() {
+    let world = World::new();
+    let passes_on = r#"{"reply":"I pass it on.","tell_developer":true,"note":"Loud enough."}"#;
+    world.fake("reply.1.json", passes_on);
+    world.ok(&["add", "Sing", "--incoming"]);
+    world.ok(&["say", "--task", "1", "I must hear it."]);
+    let said = world.until(&["discussion", "1"], "I pass it on.");
+    assert!(!said.contains("Nobody works on"), "{said}");
+    replied(&world);
+    // In Incoming, they stay with the item.
+    world.ok(&["promote", "1"]);
+    world.fake("work.1.sh", "touch ok");
+    world.ok(&["run"]);
+    let told = world.prompt("work.1");
+    assert!(
+        told.contains("I must hear it.") && told.contains("Loud enough."),
+        "{told}"
+    );
+    // After the delivery there is nobody to tell.
+    world.fake("reply.2.json", passes_on);
+    world.ok(&["say", "--task", "1", "Louder."]);
+    let said = world.until(&["discussion", "1"], "Nobody works on #1 any more");
+    assert!(said.contains("ask for a new task."), "{said}");
+    replied(&world);
+
+    // The task ends while the Lead answers: it looks at the words again.
+    world.ok(&["add", "Dance"]);
+    world.fake("reply.3.json", passes_on);
+    world.fake(
+        "reply.3.sh",
+        "while [ ! -e \"$FAKE/release\" ]; do sleep 0.05; done",
+    );
+    world.fake(
+        "reply.4.json",
+        r#"{"reply":"It gets a task.","tasks":[
+            {"title":"Dance faster","goal":"Twice as fast.","complexity":"S","project":null}]}"#,
+    );
+    world.ok(&["say", "--task", "2", "Faster."]);
+    world.began("reply.3");
+    world.ok(&["done", "2", "Good enough."]);
+    world.fake("release", "");
+    let said = world.until(&["discussion", "2"], "It gets a task.");
+    assert!(
+        said.contains("Added to the queue: #3 Dance faster") && !said.contains("I pass it on."),
+        "{said}"
+    );
+    let again = world.prompt("reply.4");
+    assert!(
+        again.contains("done. Marked as done: Good enough."),
+        "{again}"
+    );
+}
+
+#[test]
 fn what_is_said_while_the_developer_waits_for_a_limit_reaches_it_when_it_goes_on() {
     let world = World::new();
     world.limit("work.1");

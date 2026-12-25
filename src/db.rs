@@ -119,6 +119,11 @@ impl Task {
             "ready" | "active" | "blocked" | "failed"
         )
     }
+
+    /// Delivered, marked done or cancelled: nobody works on it any more.
+    pub fn closed(&self) -> bool {
+        matches!(self.state.as_str(), "done" | "canceled")
+    }
 }
 
 /// A cleanup that failed: what went wrong, how many times since a runner was last started, and
@@ -704,7 +709,7 @@ impl Db {
 
     /// Stores the owner's changes to what the task asks for.
     pub fn update(&self, task: &Task) -> Result<()> {
-        if matches!(task.state.as_str(), "done" | "canceled") {
+        if task.closed() {
             bail!("Task #{} is closed and cannot be edited.", task.id);
         }
         let before = self.task(task.id)?.needs;

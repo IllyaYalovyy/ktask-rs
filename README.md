@@ -202,7 +202,11 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   `d` on a task opens its topics, and a topic started there belongs to it. Topics stay in the
   order they were started; one with new messages is marked. The developer of a task reads what you
   say in its topics and what the Lead adds for it, also when nobody works on the task at that
-  moment. What you say about the project goes into the Lead's memory. If the Lead cannot reply, the
+  moment, or it still waits in Incoming. What you say about the project goes into the Lead's memory.
+  When you ask for work, the Lead adds the task to the end of the queue as yours, also for another
+  of your projects, and the reply names its number, so that you can change, move or cancel it. If
+  the queue or Incoming has such a task already, the reply names that one instead. What you still
+  want from a task that is delivered or cancelled becomes a new task. If the Lead cannot reply, the
   topic says why until your next message is answered.
 - **Versions.** Every screen shows ktask-mk4's version. Each change raises it by semantic versioning,
   and each task that changes a versioned project must raise that project's version as well.

@@ -2,7 +2,9 @@
 //! owner can edit, and in one provider session that goes on from task to task.
 use crate::{
     attempt::Attempt,
-    db::{Message, Summary, Task},
+    cli,
+    db::{Db, Message, Summary, Task},
+    files::Project,
     prompt::{Vars, render},
     review::Label,
     text::{self, or_none},
@@ -81,6 +83,19 @@ struct Reply {
     tell_developer: bool,
     note: Option<String>,
     unblock: bool,
+    /// Not in the schema that a project keeps which was imported from an earlier version.
+    #[serde(default)]
+    tasks: Vec<Wanted>,
+}
+
+/// Work the owner asked for in Discussion.
+#[derive(Deserialize)]
+struct Wanted {
+    title: String,
+    goal: String,
+    complexity: String,
+    /// Another project that the work is for.
+    project: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -552,6 +567,9 @@ impl Crew {
             discussion(&mut vars, &summary, &before);
             let words = text::conversation(&new);
             vars.insert("message", words.clone());
+            let (others, others_tasks) = self.other_projects()?;
+            vars.insert("other_projects", others);
+            vars.insert("other_projects_tasks", others_tasks);
             let End::Answer { answer, .. } =
                 self.lead::<Reply>(task.as_ref(), "reply", "lead-reply", "reply", vars, None)?
             else {
@@ -572,9 +590,27 @@ impl Crew {
                 // what is left is answered anew.
                 continue;
             }
-            self.db.post(first.topic, "lead", &answer.reply)?;
-            if let Some(task) = task_id.map(|id| self.db.task(id)).transpose()? {
-                if answer.tell_developer && task.open() {
+            let before = task;
+            let task = task_id.map(|id| self.db.task(id)).transpose()?;
+            let closed = |task: &Option<Task>| task.as_ref().is_some_and(Task::closed);
+            let nobody_to_tell = answer.tell_developer && closed(&task);
+            if nobody_to_tell && !closed(&before) {
+                // The task ended during the turn, so its developer cannot be told any more. The
+                // Lead decides anew what becomes of the owner's words.
+                continue;
+            }
+            let mut reply = vec![answer.reply.trim().to_owned()];
+            let added = self.add_wanted(&answer.tasks)?;
+            if let Some(task) = task.as_ref().filter(|_| nobody_to_tell && added.is_empty()) {
+                reply.push(format!(
+                    "Nobody works on #{} any more, so nothing was passed on. If something should still change, ask for a new task.",
+                    task.id
+                ));
+            }
+            reply.extend(added);
+            self.db.post(first.topic, "lead", &reply.join("\n\n"))?;
+            if let Some(task) = task {
+                if answer.tell_developer && !task.closed() {
                     let added = answer.note.filter(|n| !n.trim().is_empty());
                     let added = added.map_or(String::new(), |note| {
                         format!("[lead · {}]\n{note}", text::when(crate::db::now()))
@@ -600,6 +636,73 @@ impl Crew {
             // The reply and what it does come first: they never wait for the summary.
             self.summarize(first.topic)?;
         }
+    }
+
+    /// Puts the work that the owner asked for into the queue as theirs. Gives a line on each task
+    /// for the owner, with its number.
+    fn add_wanted(&self, wanted: &[Wanted]) -> Result<Vec<String>> {
+        let mut lines = Vec::new();
+        for item in wanted {
+            let title = item.title.split_whitespace().collect::<Vec<_>>().join(" ");
+            if title.is_empty() {
+                continue;
+            }
+            let add = |project: &Project, db: &Db| {
+                let task = Task {
+                    title: title.clone(),
+                    goal: item.goal.clone(),
+                    complexity: item.complexity.clone(),
+                    ..cli::new_task(project)?
+                };
+                cli::add_task(project, db, &task)
+            };
+            let other = item.project.as_deref().map(str::trim);
+            let other = other.filter(|name| !name.is_empty() && *name != self.project.name);
+            lines.push(match other {
+                None => {
+                    let id = add(&self.project, &self.db)?;
+                    format!("Added to the queue: #{id} {title}")
+                }
+                // Its database cannot share this write. The caller has made sure that the reply
+                // stands, and a problem there is told in it.
+                Some(name) => {
+                    let there = self.project.home.project(name);
+                    match there.and_then(|project| add(&project, &Db::open(&project)?)) {
+                        Ok(id) => format!("Added to the queue of {name}: #{id} {title}"),
+                        Err(error) => format!("Not added to {name}: {title}. {error:#}"),
+                    }
+                }
+            });
+        }
+        Ok(lines)
+    }
+
+    /// The other projects, one per line, and the file that lists what is open in them. Both are
+    /// empty when there is no other project.
+    fn other_projects(&self) -> Result<(String, String)> {
+        let (mut names, mut tasks) = (Vec::new(), Vec::new());
+        for project in self.project.home.projects()?.usable {
+            if project.name == self.project.name {
+                continue;
+            }
+            let name = &project.name;
+            names.push(format!("- {name}: {}", project.settings.root.display()));
+            let open = Db::open(&project).and_then(|db| Ok((db.queue()?, db.incoming()?)));
+            match open {
+                Ok((queue, incoming)) => {
+                    for (place, list) in [("queue", queue), ("Incoming", incoming)] {
+                        let line = |t: &Task| format!("- {name}, {place}: #{} {}", t.id, t.title);
+                        tasks.extend(list.iter().map(line));
+                    }
+                }
+                Err(error) => tasks.push(format!("- {name} cannot be read: {error:#}")),
+            }
+        }
+        if names.is_empty() {
+            return Ok((String::new(), String::new()));
+        }
+        let file = self.write_list("other-projects.md", &tasks)?;
+        Ok((names.join("\n"), file))
     }
 
     /// When the owner took up or rejected suggestions since the Lead last looked, the Lead keeps
