@@ -143,6 +143,15 @@ pub fn replying(project: &Project) -> bool {
     held(project, "reply.lock")
 }
 
+/// Has the Lead take up what the owner wrote and has no answer yet, unless a reply is on it: the
+/// one that was may have been shut down or killed, or have failed.
+pub fn wake_lead(project: &Project, db: &Db) -> Result<()> {
+    if db.unanswered()? && !replying(project) {
+        detach(project, "__reply")?;
+    }
+    Ok(())
+}
+
 /// Held by a reply of the Lead while it can change something, but not while it only waits for a
 /// provider's limit, and by an export.
 pub const REPLY_WORKS: &str = "reply-work.lock";
@@ -163,14 +172,26 @@ pub fn reply(project: Project, db: &Db) -> Result<()> {
     end
 }
 
+/// The name under which the owner can start a runner now: after a pause it goes on. `None` while
+/// one works. A screen offers it and a text names it only by this.
+pub fn run_name(runner: &Runner, next: Option<&Task>) -> Option<&'static str> {
+    match runner {
+        Runner::Working => None,
+        Runner::Idle if next.is_some_and(|task| task.state == "active") => Some("Resume"),
+        Runner::Idle | Runner::Stopped(_) => Some("Run"),
+    }
+}
+
 /// What the owner reads beside messages that the Lead has not answered, if its latest try failed.
-pub fn reply_failed(project: &Project, db: &Db) -> Result<Option<String>> {
+pub fn reply_failed(project: &Project, db: &Db, runner: &Runner) -> Result<Option<String>> {
     let why = db.meta(REPLY_FAILED)?;
     if why.is_empty() || replying(project) {
         return Ok(None);
     }
+    let press = run_name(runner, db.next()?.as_ref())
+        .map_or(String::new(), |run| format!(" or press {run}"));
     Ok(Some(format!(
-        "The Lead could not reply: {}. Write again once that is solved, and the Lead answers everything that is still open.",
+        "The Lead could not reply: {}. Write again{press} once that is solved, and the Lead answers everything that is still open.",
         why.trim_end_matches('.')
     )))
 }
@@ -234,7 +255,8 @@ pub fn start(project: &Project) -> Result<()> {
 }
 
 /// Starts a runner, or a reply of the Lead, that lives on when this program ends. Returns once
-/// a shutdown would find it, and false if one goes on that refused it.
+/// a shutdown would find it, and false if one goes on that refused it. A reply is also seen by
+/// then by whoever asks whether one is at work.
 pub fn detach(project: &Project, command: &str) -> Result<bool> {
     let log = File::options()
         .create(true)
@@ -252,7 +274,8 @@ pub fn detach(project: &Project, command: &str) -> Result<bool> {
         if let Some(status) = child.try_wait()? {
             return Ok(status.code() != Some(shutdown::Refused::CODE.into()));
         }
-        if shutdown::knows(&project.home, child.id()) {
+        if shutdown::knows(&project.home, child.id()) && (command != "__reply" || replying(project))
+        {
             // The screens can outlive it and must not keep it as a dead process.
             std::thread::spawn(move || child.wait());
             return Ok(true);
@@ -396,7 +419,7 @@ pub fn run(project: Project) -> Result<()> {
     crew.db.recover_stop(DIED)?;
     // Stays if this process ends before it can say how it ended.
     crew.db.set_meta("halted", DIED)?;
-    let mut end = crew.work();
+    let mut end = wake_lead(&crew.project, &crew.db).and_then(|()| crew.work());
     if end.is_err() && shutdown::asked(&crew.project.home) {
         // Cut off in the middle of a step, which is repeated like after Pause.
         end = Ok(());
@@ -550,8 +573,17 @@ impl Crew {
                 return Err(Halt(format!("{gone}, then press Run.")).into());
             }
             self.queue_scheduled()?;
+            // Looked up before the next task: a reply that ends in between has made it ready.
+            let answering = self.answering()?;
             let Some(task) = self.db.next()? else {
                 if self.groom()? {
+                    continue;
+                }
+                if answering {
+                    // The answer can unblock a task, which this runner then works on.
+                    while self.answering()? && self.db.next()?.is_none() && !self.interrupted()? {
+                        std::thread::sleep(Duration::from_millis(200));
+                    }
                     continue;
                 }
                 return self.db.event(None, "Nothing is ready to run.");
@@ -575,6 +607,11 @@ impl Crew {
                 );
             }
         }
+    }
+
+    /// Whether the Lead is at what the owner wrote about a blocked task.
+    fn answering(&self) -> Result<bool> {
+        Ok(replying(&self.project) && self.db.blocked_unanswered()?.is_some())
     }
 
     /// Halts the queue when the disk is too full to begin a task, after the project's cleanup

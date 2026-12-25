@@ -19,7 +19,7 @@ pub struct Card {
     seen: Option<Seen>,
     replying: bool,
     /// As the last read of the card saw it.
-    runner: Runner,
+    pub runner: Runner,
     pub current: Option<Task>,
     /// What Current shows unless the owner looks at another task: the current one, or else the
     /// first of the queue, which stands in the way of the rest.
@@ -32,6 +32,8 @@ pub struct Card {
     pub queued: usize,
     pub incoming: usize,
     pub incoming_is_empty: bool,
+    /// The owner wrote something that the Lead has not answered.
+    pub unanswered: bool,
     pub history: usize,
     pub attention: usize,
     pub unread: i64,
@@ -120,6 +122,7 @@ impl App {
                     queued: 0,
                     incoming: 0,
                     incoming_is_empty: true,
+                    unanswered: false,
                     history: 0,
                     attention: 0,
                     unread: 0,
@@ -390,6 +393,7 @@ impl Card {
         self.runner = engine::runner(&self.project, &self.db)?;
         let queue = self.db.queue()?;
         self.current = self.db.next()?;
+        self.unanswered = self.db.unanswered()?;
         self.situation = cli::situation(&self.project, &self.db, &self.runner)?;
         self.replying = engine::replying(&self.project);
         self.waits = self.running() && self.db.runner_waits()?.is_some();

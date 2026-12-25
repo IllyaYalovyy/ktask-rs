@@ -1810,10 +1810,15 @@ echo saved > "$1"; touch "$FAKE/editing"; while :; do sleep 0.05; done"#,
     kept.sort();
     assert_eq!(kept, ["saved\n", "unsaved\n"]);
 
+    // Opening the screens has the Lead take the message up. It meets the limit again.
+    world.limit("reply.2");
     let mut screen = Terminal::open(&world, 120, 32);
     screen.keys("5");
     let open = screen.until("What next?");
     assert!(open.contains("not answered yet"), "{open}");
+    screen.until("[l Check the limit now]");
+    screen.keys("l");
+    screen.until("Understood.");
     screen.quit();
 }
 
@@ -1868,6 +1873,73 @@ fn a_message_sent_during_a_shutdown_is_kept_and_no_answer_is_promised() {
     screen.until("not answered yet");
     drop(gate);
     screen.quit();
+}
+
+#[test]
+fn what_a_restart_left_unanswered_is_answered_once_the_screens_open() {
+    let world = World::new();
+    world.limit("reply.1");
+    world.limit("reply.2");
+    world.ok(&["say", "Are you there?"]);
+    world.began("reply.1");
+    // Another project, which the screens do not show first.
+    world.other_project(0);
+    world.ok(&["-p", "other", "say", "And you?"]);
+    world.began("reply.2");
+    // As before an upgrade: both replies end without having answered.
+    world.ok(&["shutdown"]);
+    world.until_gone();
+
+    let mut screen = Terminal::open(&world, 100, 30);
+    screen.until("toy");
+    screen.keys("5");
+    screen.until("Understood.");
+    screen.without("not answered yet");
+    world.until(&["-p", "other", "discussion"], "Understood.");
+    screen.quit();
+}
+
+#[test]
+fn run_is_offered_where_it_brings_the_answer_that_a_blocked_task_waits_for() {
+    let world = World::reviewed();
+    world.fake(
+        "design.1.json",
+        r#"{"owner_question":"Delete old files too?"}"#,
+    );
+    // The first reply fails, the next one meets a limit, and then it answers. A failed call is
+    // tried three times.
+    for turn in 1..=3 {
+        world.fake(
+            &format!("reply.{turn}.sh"),
+            "echo 'No such model: fable-9' >&2; kill $PPID",
+        );
+    }
+    world.limit("reply.4");
+    world.fake(
+        "reply.5.json",
+        r#"{"reply":"Then I keep them.","unblock":true}"#,
+    );
+    world.fake("work.1.sh", "touch ok");
+    world.ok(&["add", "Clean up", "--complexity", "L"]);
+    world.ok(&["run"]);
+
+    // The blocked task is all there is.
+    let mut screen = Terminal::open(&world, 120, 32);
+    screen.until("Delete old files too?");
+    screen.without("[r Run]");
+    world.ok(&["say", "--task", "1", "No, keep them."]);
+    screen.keys("5");
+    screen.until("Write again or press Run");
+    screen.until("[r Run]");
+    screen.keys("r");
+    screen.until("answer you about #1. The claude limit is reached");
+    screen.until("[l Check the limit now]");
+    screen.keys("l");
+    screen.until("Then I keep them.");
+    // The same Run goes on with the task.
+    screen.until("The queue is empty.");
+    screen.quit();
+    assert!(world.ok(&["show", "1"]).contains("done"));
 }
 
 #[test]

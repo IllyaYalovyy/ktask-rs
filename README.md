@@ -128,7 +128,8 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
 - **Shutdown.** `ktask-mk4 shutdown` ends every ktask-mk4 process that uses this state folder, such as
   before an upgrade or before you turn the computer off. It works from any folder and for all
   projects. Running tasks are paused, so `run` continues each at the same step with its files. A
-  reply of the Lead ends, and your message is answered with the next reply. Screens and editors
+  reply of the Lead ends, and the Lead takes your message up again by itself when you next press
+  Run or open the screens. Screens and editors
   close, and each terminal says in which file the text is that you had not sent or saved.
   Commands that wait for input or for a server end without having changed anything. Nothing new
   starts meanwhile. The command returns when all have ended. What has not ended after 30 seconds,
@@ -180,7 +181,8 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   removes depends on what `ktask-mk4 files` shows for that name: `this project` and `imported` are
   texts of this project only, and the other projects keep theirs; `edited` is your text for all
   projects on that computer, and a reset removes it for every one of them. So look before you reset
-  a second time. A message that the Lead had not answered yet is answered with your next one.
+  a second time. A message that the Lead had not answered yet is answered when you press Run or open the screens
+  there, or with your next one.
   To analyze a project, unpack the file. This shows the steps of task 42, their time and tokens,
   and the folder with the log of each:
 
@@ -207,7 +209,11 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   of your projects, and the reply names its number, so that you can change, move or cancel it. If
   the queue or Incoming has such a task already, the reply names that one instead. What you still
   want from a task that is delivered or cancelled becomes a new task. If the Lead cannot reply, the
-  topic says why until your next message is answered.
+  topic says why until the Lead tries again. A message without an answer, because the reply was
+  shut down, the computer went off or the reply failed, is taken up again when you press Run (Resume
+  after a pause) or open the screens. While the queue works there is no Run to press: write again
+  then, if the reply failed. When nothing else can run, Run waits for an answer about a blocked task, and
+  goes on with that task if the answer unblocks it.
 - **Versions.** Every screen shows ktask-mk4's version. Each change raises it by semantic versioning,
   and each task that changes a versioned project must raise that project's version as well.
   Fixes and maintenance raise the patch, new functionality raises the minor, and major increases

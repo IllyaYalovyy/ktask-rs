@@ -242,7 +242,7 @@ impl Discussion {
                 db.query_steps("WHERE by_reply AND state='waiting' AND task IS ?1", [task])?;
             self.reply_waits = waits.into_iter().next().map(|s| s.sentence);
         } else if self.messages.iter().any(|m| !m.answered) {
-            self.reply_failed = engine::reply_failed(&card.project, db)?;
+            self.reply_failed = engine::reply_failed(&card.project, db, &card.runner)?;
         }
         db.conn.execute(
             "UPDATE messages SET seen=1 WHERE topic=?1 AND NOT seen",

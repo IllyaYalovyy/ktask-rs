@@ -346,7 +346,10 @@ pub fn main() -> Result<()> {
             let topic = db.topic_for(task)?;
             let messages = db.messages("m.topic = ?1", topic)?;
             let failed = match messages.iter().any(|m| !m.answered) {
-                true => engine::reply_failed(&project, &db)?,
+                true => {
+                    let runner = engine::runner(&project, &db)?;
+                    engine::reply_failed(&project, &db, &runner)?
+                }
                 false => None,
             };
             for message in messages {
@@ -568,7 +571,7 @@ pub fn set_verdict(db: &Db, id: i64, verdict: &str) -> Result<()> {
 }
 
 /// What the owner reads about a message that came in the middle of a shutdown.
-pub const KEPT: &str = "Your message is kept, but ktask-mk4 is being shut down. The Lead answers it with its next reply.";
+pub const KEPT: &str = "Your message is kept, but ktask-mk4 is being shut down. The Lead answers it when you next press Run or open the screens.";
 
 /// Posts the owner's message and wakes the Lead, whether or not a runner works. Returns false
 /// if a shutdown goes on, so that the Lead does not answer now.
@@ -597,9 +600,15 @@ pub fn situation(project: &Project, db: &Db, runner: &Runner) -> Result<String> 
             (None, Some(step)) => format!("Working on #{}: {step}.", task.id),
             (None, None) => format!("Starting #{}.", task.id),
         },
-        (Runner::Working, None) => match waits {
-            Some(reason) => format!("The Lead waits to look through Incoming. {reason}"),
-            None => "The Lead looks through Incoming.".into(),
+        (Runner::Working, None) => match (waits, db.blocked_unanswered()?) {
+            (Some(reason), _) => format!("The Lead waits to look through Incoming. {reason}"),
+            // With no step of its own, the runner waits for the reply.
+            (None, Some(id)) if engine::replying(project) && !db.runner_busy()? => {
+                let why = db.reply_waits()?;
+                let why = why.map_or(String::new(), |why| format!(" {why}"));
+                format!("Waiting for the Lead to answer you about #{id}.{why}")
+            }
+            (None, _) => "The Lead looks through Incoming.".into(),
         },
         (Runner::Stopped(why), _) => format!("Stopped: {why}"),
         (Runner::Idle, Some(task)) if task.state == "active" => format!("Paused at #{}.", task.id),

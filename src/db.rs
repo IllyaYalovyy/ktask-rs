@@ -1102,6 +1102,29 @@ impl Db {
             .optional()?)
     }
 
+    /// Whether the runner is at a step, waiting or not.
+    pub fn runner_busy(&self) -> Result<bool> {
+        Ok(self.conn.query_row(
+            "SELECT EXISTS (SELECT 1 FROM steps
+               WHERE state IN ('running', 'waiting') AND NOT by_reply)",
+            [],
+            |r| r.get(0),
+        )?)
+    }
+
+    /// Why the reply to the owner waits, if it does. Only asked while one is at work.
+    pub fn reply_waits(&self) -> Result<Option<String>> {
+        Ok(self
+            .conn
+            .query_row(
+                "SELECT sentence FROM steps WHERE state='waiting' AND by_reply
+                 ORDER BY id DESC LIMIT 1",
+                [],
+                |r| r.get(0),
+            )
+            .optional()?)
+    }
+
     /// Once after an upgrade, and only while no runner works: records `reason` as why the queue
     /// stopped if the steps show that a runner of the earlier version died. A reason that is
     /// recorded already stays.
@@ -1373,6 +1396,29 @@ impl Db {
             params![topic, refused, failed],
         )?;
         Ok(())
+    }
+
+    /// Whether the owner wrote something that the Lead has not answered.
+    pub fn unanswered(&self) -> Result<bool> {
+        Ok(self.conn.query_row(
+            "SELECT EXISTS (SELECT 1 FROM messages WHERE NOT answered)",
+            [],
+            |r| r.get(0),
+        )?)
+    }
+
+    /// A blocked task about which the owner wrote something that the Lead has not answered.
+    pub fn blocked_unanswered(&self) -> Result<Option<i64>> {
+        Ok(self
+            .conn
+            .query_row(
+                "SELECT k.id FROM messages m JOIN topics t ON t.id = m.topic
+                 JOIN tasks k ON k.id = t.task
+                 WHERE NOT m.answered AND k.state = 'blocked' ORDER BY m.id LIMIT 1",
+                [],
+                |r| r.get(0),
+            )
+            .optional()?)
     }
 
     /// Gives a message new words, which the Lead has to read.

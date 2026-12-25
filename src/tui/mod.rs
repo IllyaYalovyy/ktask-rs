@@ -390,6 +390,12 @@ impl App {
         }
         app.lists[6].selected = here.or(named(last.trim())).unwrap_or(0);
         app.open_selected();
+        // In every project: what the owner wrote there waits for nothing but a reply.
+        for card in &app.cards {
+            if let Err(error) = engine::wake_lead(&card.project, &card.db) {
+                app.notice = format!("{}: {error:#}", card.project.name);
+            }
+        }
         app.refresh(true)?;
         Ok(app)
     }
@@ -886,22 +892,24 @@ impl App {
             return list;
         };
         // On Projects these act on the selected project, elsewhere on the open one.
-        if card.running() {
-            list.push(('p', "Pause", Action::Pause));
-            list.push(('s', "Stop", Action::Stop));
-        } else {
-            let paused = card.current.as_ref().is_some_and(|t| t.state == "active");
-            if card.current.is_some()
-                || !card.incoming_is_empty
-                || !card.project.settings.schedule.is_empty()
-                || card.stopped()
-            {
-                // Only a pause is resumed; what stopped by itself is told to press Run.
-                let resume = paused && !card.stopped();
-                list.push(('r', if resume { "Resume" } else { "Run" }, Action::Run));
-            }
-            if paused {
+        // Run also has the Lead answer what the owner wrote, and goes on with what that unblocks.
+        let something = card.current.is_some()
+            || !card.incoming_is_empty
+            || !card.project.settings.schedule.is_empty()
+            || card.stopped()
+            || card.unanswered;
+        match engine::run_name(&card.runner, card.current.as_ref()) {
+            None => {
+                list.push(('p', "Pause", Action::Pause));
                 list.push(('s', "Stop", Action::Stop));
+            }
+            Some(run) => {
+                if something {
+                    list.push(('r', run, Action::Run));
+                }
+                if card.current.as_ref().is_some_and(|t| t.state == "active") {
+                    list.push(('s', "Stop", Action::Stop));
+                }
             }
         }
         if card.limited {

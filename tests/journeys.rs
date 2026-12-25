@@ -2351,6 +2351,55 @@ fn what_is_said_while_the_developer_waits_for_a_limit_reaches_it_when_it_goes_on
 }
 
 #[test]
+fn an_answer_cut_off_by_a_shutdown_comes_with_run_and_the_task_goes_on() {
+    let world = World::reviewed();
+    world.fake(
+        "design.1.json",
+        r#"{"owner_question":"Delete old files too?"}"#,
+    );
+    world.limit("reply.1");
+    world.fake(
+        "reply.2.json",
+        r#"{"reply":"Then I keep them.","unblock":true}"#,
+    );
+    world.fake("work.1.sh", "touch ok");
+    world.ok(&["add", "Clean up", "--complexity", "L"]);
+    world.ok(&["run"]);
+    world.ok(&["say", "--task", "1", "No, keep them."]);
+    world.until(&["show", "1"], "reply      waiting");
+    world.ok(&["shutdown"]);
+    let talk = world.ok(&["discussion", "1"]);
+    assert!(talk.contains("(not answered yet)"), "{talk}");
+
+    // The limit is reached still when the runner starts, so it waits for the answer.
+    world.limit("reply.2");
+    std::fs::rename(
+        world.path("fake/reply.2.json"),
+        world.path("fake/reply.3.json"),
+    )
+    .unwrap();
+    world.ok(&["run", "--detach"]);
+    let status = world.until(&["status"], "Waiting for the Lead to answer you about #1.");
+    assert!(status.contains("#1    blocked"), "{status}");
+    world.began("reply.2");
+    world.until(
+        &["status"],
+        "answer you about #1. The claude limit is reached for claude-",
+    );
+    world.ok(&["check-limit"]);
+    finish(&world);
+
+    let talk = world.ok(&["discussion", "1"]);
+    assert!(
+        talk.contains("Then I keep them.") && !talk.contains("(not answered yet)"),
+        "{talk}"
+    );
+    let shown = world.ok(&["show", "1"]);
+    assert!(shown.contains("done"), "{shown}");
+    assert!(world.published("ok").is_some());
+}
+
+#[test]
 fn a_reply_that_failed_is_told_with_its_reason_until_the_lead_answers() {
     let world = World::new();
     // Neither line has the word "error" in it.
@@ -2365,15 +2414,14 @@ fn a_reply_that_failed_is_told_with_its_reason_until_the_lead_answers() {
     world.ok(&["say", "Is red fine?"]);
     let failed = world.until(&["discussion"], "The Lead could not reply: ");
     assert!(
-        failed.contains("No such model: fable-9. Write again once that is solved"),
+        failed.contains("No such model: fable-9. Write again or press Run once that is solved"),
         "{failed}"
     );
 
     world.ok(&["say", "And blue?"]);
     let failed = world.until(&["discussion"], "is signed out");
     assert!(failed.contains("run `claude` and use /login."), "{failed}");
-    // Run does not make the Lead answer.
-    assert!(!failed.contains("press Run"), "{failed}");
+    assert!(failed.contains("Write again or press Run"), "{failed}");
 
     world.ok(&["say", "Well?"]);
     let answered = world.until(&["discussion"], "Both are fine.");
