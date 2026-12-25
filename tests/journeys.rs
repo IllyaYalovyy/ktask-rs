@@ -2434,7 +2434,10 @@ fn what_you_write_while_the_look_through_incoming_waits_counts_for_it() {
     );
     world.ok(&["add", "Sing", "--incoming"]);
     world.ok(&["run", "--detach"]);
-    world.clocks_stopped(1);
+    world.until(
+        &["status"],
+        "The Lead waits to look through Incoming. The claude limit is reached",
+    );
     world.ok(&["say", "--task", "1", "Not before the release."]);
     world.ok(&["check-limit"]);
     finish(&world);
@@ -2511,7 +2514,7 @@ fn what_is_said_while_the_developer_waits_for_a_limit_reaches_it_when_it_goes_on
     world.fake("work.2.sh", "touch ok");
     world.ok(&["add", "Paint"]);
     world.ok(&["run", "--detach"]);
-    world.clocks_stopped(1);
+    world.until(&["status"], "#1 waits. The claude limit is reached");
     world.ok(&["say", "--task", "1", "Make it blue."]);
     world.until(&["discussion", "1"], "Blue it is.");
     world.ok(&["check-limit"]);
