@@ -91,7 +91,8 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   again, also where a summary exists), it writes the summary anew after the Lead has replied. What
   you asked for stays in your own words, apart from the rest: tasks get only that part and your
   later messages, and the Lead gets both. When you edit or delete a message that a summary covers,
-  agents read the messages in full again until the next summary. A summary that does not quote
+  agents read the messages in full again until the next summary. What the Lead told a developer
+  because of that message is dropped as well. A summary that does not quote
   you exactly is not kept: Discussion says so under that topic, and Summary shows the line, until
   one is kept. A summary that cannot be written at all, because the operator's program fails or
   its answer cannot be read, is told there in the same way, with the reason. Each quote carries the number of the message it comes from, as in
@@ -199,8 +200,10 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   project.yaml come before those in config.yaml.
 - **Discussion.** One screen for the project. A topic is about the project or about one task:
   `d` on a task opens its topics, and a topic started there belongs to it. Topics stay in the
-  order they were started; one with new messages is marked. The developer of a task reads its
-  topics, and what you say about the project goes into the Lead's memory.
+  order they were started; one with new messages is marked. The developer of a task reads what you
+  say in its topics and what the Lead adds for it, also when nobody works on the task at that
+  moment. What you say about the project goes into the Lead's memory. If the Lead cannot reply, the
+  topic says why until your next message is answered.
 - **Versions.** Every screen shows ktask-mk4's version. Each change raises it by semantic versioning,
   and each task that changes a versioned project must raise that project's version as well.
   Fixes and maintenance raise the patch, new functionality raises the minor, and major increases

@@ -107,6 +107,9 @@ pub struct Report {
     /// Set when the provider refuses work until a time (0 if it names none).
     pub limited_until: Option<i64>,
     pub error: String,
+    /// The last line it wrote beside its answer: usually a mere warning, but all there is to tell
+    /// when it ends without a word on what went wrong.
+    pub last_words: String,
     /// The commands it waits for, oldest first.
     pub commands: Vec<Command>,
 }
@@ -122,6 +125,7 @@ impl Report {
             context: 0,
             limited_until: None,
             error: String::new(),
+            last_words: String::new(),
             commands: Vec::new(),
         }
     }

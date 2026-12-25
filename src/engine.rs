@@ -147,6 +147,34 @@ pub fn replying(project: &Project) -> bool {
 /// provider's limit, and by an export.
 pub const REPLY_WORKS: &str = "reply-work.lock";
 
+/// Why the Lead's latest try to answer the owner failed; empty when it did not.
+pub const REPLY_FAILED: &str = "reply_failed";
+
+/// Lets the Lead answer what the owner wrote. Nobody watches this process, so Discussion tells
+/// why it failed.
+pub fn reply(project: Project, db: &Db) -> Result<()> {
+    let home = project.home.clone();
+    let end = Crew::open(project, CrewKind::Reply).and_then(|crew| crew.reply_to_owner());
+    if let Err(error) = &end
+        && !shutdown::asked(&home)
+    {
+        db.set_meta(REPLY_FAILED, &format!("{error:#}"))?;
+    }
+    end
+}
+
+/// What the owner reads beside messages that the Lead has not answered, if its latest try failed.
+pub fn reply_failed(project: &Project, db: &Db) -> Result<Option<String>> {
+    let why = db.meta(REPLY_FAILED)?;
+    if why.is_empty() || replying(project) {
+        return Ok(None);
+    }
+    Ok(Some(format!(
+        "The Lead could not reply: {}. Write again once that is solved, and the Lead answers everything that is still open.",
+        why.trim_end_matches('.')
+    )))
+}
+
 /// Keeps everything that can change the project waiting or out while the result is held, for an
 /// export. Refuses while something works.
 pub fn hold_still(project: &Project) -> Result<[File; 3]> {
@@ -517,6 +545,9 @@ impl Crew {
         loop {
             if self.interrupted()? {
                 return Ok(());
+            }
+            if let Err(gone) = self.project.folder() {
+                return Err(Halt(format!("{gone}, then press Run.")).into());
             }
             self.queue_scheduled()?;
             let Some(task) = self.db.next()? else {
@@ -1283,9 +1314,10 @@ impl Crew {
         task: &Task,
         step: &Step,
         prompt: &str,
-        vars: Vars,
+        mut vars: Vars,
         version: &str,
     ) -> Result<Outcome> {
+        self.tell_developer(task.id, &mut vars)?;
         let model = self.model(&task.complexity, "developer")?;
         // The developer keeps its session for the whole task while the model stays the same.
         let label = [Some(&model.model), model.effort.as_ref()];

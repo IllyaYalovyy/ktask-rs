@@ -421,6 +421,18 @@ impl Project {
         self.settings.root.clone()
     }
 
+    /// Fails when the project's own folder was moved or removed, with what the owner can do.
+    pub fn folder(&self) -> Result<()> {
+        let root = &self.settings.root;
+        if !root.is_dir() {
+            bail!(
+                "The project's folder {} is not there. Put it back, or correct root in project.yaml",
+                root.display()
+            );
+        }
+        Ok(())
+    }
+
     pub fn artifacts(&self) -> PathBuf {
         self.dir.join("artifacts")
     }

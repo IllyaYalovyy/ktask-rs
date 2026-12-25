@@ -203,6 +203,7 @@ fn all_names() -> Vec<&'static str> {
         "guidance",
         "history",
         "incoming",
+        "lead_notes",
         "leftovers",
         "limits",
         "limits_all",

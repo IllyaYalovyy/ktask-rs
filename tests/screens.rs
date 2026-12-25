@@ -528,6 +528,108 @@ fn a_summary_that_could_not_be_written_is_told_with_its_reason_until_one_is_kept
 }
 
 #[test]
+fn what_the_owner_takes_back_is_no_instruction_for_the_developer_any_more() {
+    let world = World::reviewed();
+    for task in 1..=3 {
+        world.fake(
+            &format!("design.{task}.json"),
+            r#"{"owner_question":"Anything else?"}"#,
+        );
+        world.fake(
+            &format!("reply.{task}.json"),
+            &format!(
+                r#"{{"reply":"I pass it on.","unblock":true,"tell_developer":true,"note":"Remove option {task}."}}"#
+            ),
+        );
+        world.ok(&["add", &format!("Clean up {task}"), "--complexity", "L"]);
+    }
+    world.fake("work.1.sh", "touch ok");
+    world.fake("work.2.sh", "touch ok2");
+    world.ok(&["run"]);
+    for task in ["1", "2"] {
+        world.ok(&["say", "--task", task, "One option can go."]);
+        world.until(&["discussion", task], "I pass it on.");
+    }
+    let mut screen = Terminal::open(&world, 120, 24);
+    let delete = |screen: &mut Terminal| {
+        screen.until("[↹ To topics]");
+        screen.click("One option can go.");
+        screen.until("▌ One option can go.");
+        screen.click("[d Delete]");
+        screen.until("[Enter OK]");
+        screen.click("[Enter OK]");
+        screen.without("One option can go.");
+    };
+    screen.click("5 Discussion");
+    // A message goes.
+    screen.click("#1      ");
+    delete(&mut screen);
+    // A whole topic goes.
+    screen.click("#2      ");
+    screen.until("[↹ To topics]");
+    screen.keys("\t");
+    screen.click("[d Delete topic]");
+    screen.until("[Enter OK]");
+    screen.click("[Enter OK]");
+    screen.without("#2      ");
+    // A message goes while the Lead still answers it.
+    world.fake(
+        "reply.3.sh",
+        "while [ ! -e \"$FAKE/release-reply\" ]; do sleep 0.05; done",
+    );
+    world.ok(&["say", "--task", "3", "One option can go."]);
+    world.began("reply.3");
+    screen.click("#3      ");
+    delete(&mut screen);
+    world.fake("release-reply", "");
+    // Waits for the reply.
+    world.ok(&["__reply"]);
+    screen.quit();
+
+    world.ok(&["run"]);
+    for turn in ["work.1", "work.2"] {
+        let told = world.prompt(turn);
+        assert!(told.contains("Clean up"), "{told}");
+        assert!(!told.contains("Remove option"), "{told}");
+    }
+    // Its question is still open, since the answer was taken back.
+    assert!(!world.ok(&["discussion", "3"]).contains("I pass it on."));
+    let status = world.ok(&["status"]);
+    assert!(status.contains("#3    blocked"), "{status}");
+}
+
+#[test]
+fn a_reply_that_failed_is_told_under_its_topic_until_the_lead_answers() {
+    let world = World::new();
+    for turn in 1..=3 {
+        world.fake(
+            &format!("reply.{turn}.sh"),
+            "echo 'No such model: fable-9' >&2; kill $PPID",
+        );
+    }
+    world.fake("reply.4.json", r#"{"reply":"Both are fine."}"#);
+    let mut screen = Terminal::open(&world, 100, 30);
+    screen.until("toy");
+    screen.keys("5n");
+    screen.until("[Enter OK]");
+    screen.keys("Colours\r");
+    screen.until("To the Lead · Colours");
+    screen.keys("Is red fine?\r");
+    let failed = screen.until("✗ The Lead could not reply: ");
+    println!("The reply failed:\n{failed}");
+    assert!(failed.contains("No such model: fable-9."), "{failed}");
+    assert!(failed.contains("not answered yet"), "{failed}");
+    screen.keys("w");
+    screen.until("[Enter OK]");
+    screen.keys("And blue?\r");
+    screen.until("Both are fine.");
+    screen.without("could not reply");
+    let answered = screen.without("not answered yet");
+    println!("The next message is answered with the first:\n{answered}");
+    screen.quit();
+}
+
+#[test]
 fn a_reply_appears_while_the_owner_reads_the_summary() {
     let world = World::new();
     world.setting("summarize_after_words: 1500", "summarize_after_words: 6");

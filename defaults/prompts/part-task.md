@@ -7,6 +7,13 @@ Their own words, in the order they were written. Newer words win over older ones
 
 {{owner_thread}}
 {{/if}}
+{{#if lead_notes}}
+
+### What the Lead told the developer about it
+In the order it was written. Newer notes win over older ones, and the owner's words win over all of them.
+
+{{lead_notes}}
+{{/if}}
 Everything the goal names is required. Only the owner can drop or weaken any of it; a finding or a side effect is no reason to.
 
 ### The standard for every change

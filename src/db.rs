@@ -374,10 +374,15 @@ const WHAT_GIT_DID: &str = "
     UPDATE steps SET git = CASE WHEN step = 'deliver' THEN 'deliver' ELSE 'integrate' END
      WHERE kind = 'git';";
 
+/// Older notes hold what the Lead added only behind the owner's words, under a header.
+const LEADS_PART: &str = "UPDATE notes
+    SET lead = substr(body, instr(body, char(10, 10) || '[lead]' || char(10)) + 2)
+    WHERE instr(body, char(10, 10) || '[lead]' || char(10))";
+
 /// Databases made before a column existed get it here. A new database gets it from the schema.
 fn add_new_columns(conn: &Connection) -> Result<()> {
     // With what fills the column for the rows that are there.
-    const COLUMNS: [(&str, &str, &str, &str); 20] = [
+    const COLUMNS: [(&str, &str, &str, &str); 22] = [
         ("tasks", "fault", "INTEGER NOT NULL DEFAULT 0", ""),
         ("tasks", "edge_case", "INTEGER NOT NULL DEFAULT 0", ""),
         // The newest step there was when the owner last changed the files while a review was
@@ -407,6 +412,14 @@ fn add_new_columns(conn: &Connection) -> Result<()> {
         // Earlier refusals did not record which line they were about.
         ("topics", "refused", "TEXT NOT NULL DEFAULT ''", ""),
         ("topics", "failed", "TEXT NOT NULL DEFAULT ''", ""),
+        ("notes", "lead", "TEXT NOT NULL DEFAULT ''", LEADS_PART),
+        // Older notes did not record which messages they came from.
+        (
+            "messages",
+            "note",
+            "INTEGER REFERENCES notes(id) ON DELETE SET NULL",
+            "",
+        ),
         // Older findings keep only their title, label and reason.
         ("findings", "details", "TEXT NOT NULL DEFAULT ''", ""),
         ("steps", "until", "INTEGER", ""),
@@ -1360,7 +1373,7 @@ impl Db {
     /// Gives a message new words, which the Lead has to read.
     pub fn edit_message(&self, id: i64, body: &str) -> Result<()> {
         let change = Transaction::new_unchecked(&self.conn, TransactionBehavior::Immediate)?;
-        self.forget_summary_of(id)?;
+        self.forget_what_came_of(id)?;
         self.conn.execute(
             "UPDATE messages SET body=?2, edited=?3, answered=0 WHERE id=?1",
             params![id, body, now()],
@@ -1370,15 +1383,30 @@ impl Db {
 
     pub fn delete_message(&self, id: i64) -> Result<()> {
         let change = Transaction::new_unchecked(&self.conn, TransactionBehavior::Immediate)?;
-        self.forget_summary_of(id)?;
+        self.forget_what_came_of(id)?;
         self.conn
             .execute("DELETE FROM messages WHERE id=?1", [id])?;
         Ok(change.commit()?)
     }
 
+    pub fn delete_topic(&self, id: i64) -> Result<()> {
+        let change = Transaction::new_unchecked(&self.conn, TransactionBehavior::Immediate)?;
+        self.conn.execute(
+            "DELETE FROM notes WHERE id IN (SELECT note FROM messages WHERE topic=?1)",
+            [id],
+        )?;
+        self.conn.execute("DELETE FROM topics WHERE id=?1", [id])?;
+        Ok(change.commit()?)
+    }
+
     /// A summary that covers a message no longer says what the topic says once the message is
-    /// changed or gone. Agents read the messages again, until the operator summarizes anew.
-    fn forget_summary_of(&self, message: i64) -> Result<()> {
+    /// changed or gone. Agents read the messages again, until the operator summarizes anew. What
+    /// the Lead told the developer because of the message no longer holds either.
+    fn forget_what_came_of(&self, message: i64) -> Result<()> {
+        self.conn.execute(
+            "DELETE FROM notes WHERE id = (SELECT note FROM messages WHERE id=?1)",
+            [message],
+        )?;
         self.conn.execute(
             "UPDATE topics SET asked='', summary='', summarized=0
              WHERE summarized >= ?1 AND id = (SELECT topic FROM messages WHERE id=?1)",

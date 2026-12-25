@@ -1,0 +1,1 @@
+Entries carry a mark such as [M12]. To change one, return its mark in memory_remove and the new text in memory_add, beginning with the same mark: the entry keeps it, so that others can refer to it. Begin a new entry without a mark; it gets one. Text without a mark is the owner's: leave it.

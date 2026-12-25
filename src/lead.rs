@@ -10,6 +10,7 @@ use crate::{
     workflow::Check,
 };
 use anyhow::Result;
+use rusqlite::{Transaction, TransactionBehavior};
 use serde::{Deserialize, de::DeserializeOwned};
 use std::{
     fs::File,
@@ -271,25 +272,14 @@ impl Crew {
             ("owner_thread", String::new()),
             ("owner_messages", String::new()),
             ("owner_messages_since", String::new()),
+            ("lead_notes", String::new()),
         ]);
         if let Some(task) = task {
-            let said = self
-                .db
-                .messages("t.task = ?1 AND m.author = 'owner'", task.id)?;
-            // What the owner asked for in earlier messages is in the summaries of the topics.
-            let topics = self.summaries("t.task = ?1", task.id)?;
-            vars.insert("owner_thread", merged(&topics, &said).0);
-            let topics = legacy_summaries(&topics, &said);
-            vars.insert("owner_asked", joined(&topics, |t| &t.asked));
-            vars.insert(
-                "owner_messages_since",
-                text::conversation(&since(&topics, &said)),
-            );
+            self.said(task.id, &mut vars)?;
             vars.insert("task", text::brief(task));
             vars.insert("state", format!("{}. {}", task.state, task.sentence));
             vars.insert("task_id", task.id.to_string());
             vars.insert("title", task.title.clone());
-            vars.insert("owner_messages", text::conversation(&said));
             vars.insert("guidance", task.guidance.clone());
             vars.insert("design", task.design.clone());
             vars.insert("round", task.round.to_string());
@@ -301,6 +291,41 @@ impl Crew {
             vars.insert("ask_command", format!("{} ask", program.display()));
         }
         Ok(vars)
+    }
+
+    /// What the owner said about a task and what the Lead told its developer, as it is now.
+    fn said(&self, task: i64, vars: &mut Vars) -> Result<()> {
+        let said = self
+            .db
+            .messages("t.task = ?1 AND m.author = 'owner'", task)?;
+        // What the owner asked for in earlier messages is in the summaries of the topics.
+        let topics = self.summaries("t.task = ?1", task)?;
+        vars.insert("owner_thread", merged(&topics, &said).0);
+        let topics = legacy_summaries(&topics, &said);
+        vars.insert("owner_asked", joined(&topics, |t| &t.asked));
+        vars.insert(
+            "owner_messages_since",
+            text::conversation(&since(&topics, &said)),
+        );
+        vars.insert("owner_messages", text::conversation(&said));
+        let mut statement = self
+            .db
+            .conn
+            .prepare("SELECT lead FROM notes WHERE task=?1 AND lead <> '' ORDER BY id")?;
+        let notes = statement
+            .query_map([task], |r| r.get::<_, String>(0))?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        vars.insert("lead_notes", notes.join("\n\n"));
+        Ok(())
+    }
+
+    /// Brings `vars` up to date for a prompt that a developer's turn begins or goes on with. The
+    /// notes are marked first: one that comes meanwhile is told again rather than never.
+    pub fn tell_developer(&self, task: i64, vars: &mut Vars) -> Result<()> {
+        self.db
+            .conn
+            .execute("UPDATE notes SET delivered=1 WHERE task=?1", [task])?;
+        self.said(task, vars)
     }
 
     /// Saved summaries are used unless the owner has turned them off.
@@ -493,6 +518,8 @@ impl Crew {
         if let Some(lock) = &self.reply_works {
             lock.lock()?;
         }
+        // This try decides whether there is a failure to tell.
+        self.db.set_meta(crate::engine::REPLY_FAILED, "")?;
         // Only one replies at a time, so what is still open is of one that is gone.
         self.db.end_abandoned(true)?;
         loop {
@@ -507,6 +534,7 @@ impl Crew {
             else {
                 return Ok(());
             };
+            self.project.folder()?;
             let new = self
                 .db
                 .messages("NOT m.answered AND m.topic = ?1", first.topic)?;
@@ -529,28 +557,46 @@ impl Crew {
             else {
                 return Ok(());
             };
+            // In one write: whoever sees the reply finds what it does.
+            let conn = &self.db.conn;
+            let change = Transaction::new_unchecked(conn, TransactionBehavior::Immediate)?;
+            let mut stand = true;
             for message in &new {
-                self.db
-                    .conn
-                    .execute("UPDATE messages SET answered=1 WHERE id=?1", [message.id])?;
+                stand &= conn.execute(
+                    "UPDATE messages SET answered=1 WHERE id=?1 AND body=?2",
+                    (message.id, &message.body),
+                )? == 1;
+            }
+            if !stand {
+                // The owner took back or changed what this answers: nothing of it counts, and
+                // what is left is answered anew.
+                continue;
             }
             self.db.post(first.topic, "lead", &answer.reply)?;
             if let Some(task) = task_id.map(|id| self.db.task(id)).transpose()? {
                 if answer.tell_developer && task.open() {
-                    let mut note = words;
-                    if let Some(extra) = answer.note.filter(|n| !n.trim().is_empty()) {
-                        note.push_str(&format!("\n\n[lead]\n{extra}"));
-                    }
-                    self.db.conn.execute(
-                        "INSERT INTO notes (task, body) VALUES (?1, ?2)",
-                        (task.id, &note),
+                    let added = answer.note.filter(|n| !n.trim().is_empty());
+                    let added = added.map_or(String::new(), |note| {
+                        format!("[lead · {}]\n{note}", text::when(crate::db::now()))
+                    });
+                    conn.execute(
+                        "INSERT INTO notes (task, body, lead) VALUES (?1, ?2, ?3)",
+                        (task.id, format!("{words}\n\n{added}").trim_end(), &added),
                     )?;
+                    let note = conn.last_insert_rowid();
+                    for message in &new {
+                        conn.execute(
+                            "UPDATE messages SET note=?2 WHERE id=?1",
+                            [message.id, note],
+                        )?;
+                    }
                 }
                 if answer.unblock && task.state == "blocked" {
                     self.db
                         .transition(task.id, "ready", "The owner answered.")?;
                 }
             }
+            change.commit()?;
             // The reply and what it does come first: they never wait for the summary.
             self.summarize(first.topic)?;
         }
@@ -811,15 +857,19 @@ fn list(tasks: &[Task]) -> String {
     or_none(lines.join("\n"))
 }
 
+/// The mark that a text begins with, such as [M12], and what follows it.
+fn marked(text: &str) -> Option<(i64, &str)> {
+    let (number, rest) = text.strip_prefix("[M")?.split_once(']')?;
+    Some((number.parse().ok()?, rest.trim_start()))
+}
+
 impl Memory {
-    /// Adds and removes marked entries; everything the owner wrote stays as it is.
+    /// Adds and removes marked entries; everything the owner wrote stays as it is. An entry that
+    /// is removed and comes back changed under its mark keeps it, since others refer to it.
     fn apply(&self, text: &str) -> String {
-        let mark = |line: &str| -> Option<i64> {
-            let (number, _) = line.trim_start().strip_prefix("- [M")?.split_once(']')?;
-            number.parse().ok()
-        };
+        let mark = |line: &str| Some(marked(line.trim_start().strip_prefix("- ")?)?.0);
         let mut next = text.lines().filter_map(mark).max().unwrap_or(0);
-        let removed: Vec<i64> = self
+        let mut removed: Vec<i64> = self
             .memory_remove
             .iter()
             .filter_map(|m| {
@@ -836,10 +886,22 @@ impl Memory {
             .collect();
         for entry in &self.memory_add {
             let body = entry.text.split_whitespace().collect::<Vec<_>>().join(" ");
+            // The Lead also writes the mark that it expects a new entry to get.
+            let (mut body, mut kept) = (body.as_str(), None);
+            while let Some((number, rest)) = marked(body) {
+                body = rest;
+                kept = kept.or_else(|| removed.iter().position(|id| *id == number));
+            }
             if body.is_empty() {
                 continue;
             }
-            next += 1;
+            let number = match kept {
+                Some(at) => removed.swap_remove(at),
+                None => {
+                    next += 1;
+                    next
+                }
+            };
             let heading = format!("## {}", entry.section);
             let start = lines
                 .iter()
@@ -855,7 +917,7 @@ impl Memory {
             while at > start + 1 && lines[at - 1].trim().is_empty() {
                 at -= 1;
             }
-            lines.insert(at, format!("- [M{next}] {body}"));
+            lines.insert(at, format!("- [M{number}] {body}"));
         }
         lines.join("\n") + "\n"
     }
@@ -998,6 +1060,31 @@ mod tests {
         assert_eq!(
             change.apply(text),
             "# Project memory\n\nMy own note.\n\n## Decisions\n- [M2] One database per project.\n\n## Lessons\n\n## New\n- [M3] Added.\n"
+        );
+    }
+
+    #[test]
+    fn a_changed_entry_keeps_its_mark_and_no_entry_gets_two() {
+        let text = "## Lessons\n- [M1] Tests wait for events.\n- [M2] See M1.\n- [M3] [M7] Old.\n";
+        let add = |text: &str| Entry {
+            section: "Lessons".into(),
+            text: text.into(),
+        };
+        let change = Memory {
+            memory_add: vec![
+                add("[M1] Tests wait for events, never for time."),
+                // The Lead wrote the mark that it expects.
+                add("[M4] [M5] New."),
+                add("[M3] [M7] Newer."),
+                // One entry was split in two.
+                add("[M1] Screens are read as whole frames."),
+                add("[Meson] builds it."),
+            ],
+            memory_remove: vec!["M1".into(), "[M3]".into()],
+        };
+        assert_eq!(
+            change.apply(text),
+            "## Lessons\n- [M2] See M1.\n- [M1] Tests wait for events, never for time.\n- [M4] New.\n- [M3] Newer.\n- [M5] Screens are read as whole frames.\n- [M6] [Meson] builds it.\n"
         );
     }
 }

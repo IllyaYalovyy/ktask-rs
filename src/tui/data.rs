@@ -74,6 +74,8 @@ pub struct Data {
     pub talk: (i64, i64),
     /// Why the Lead's reply in the selected topic does not come yet.
     pub reply_waits: Option<String>,
+    /// Why messages of the topic have no answer, if the Lead's reply failed.
+    pub reply_failed: Option<String>,
 }
 
 /// A log or a prompt over the whole screen.
@@ -316,6 +318,8 @@ impl App {
                             [topic.task],
                         )?;
                         data.reply_waits = waits.into_iter().next().map(|s| s.sentence);
+                    } else if data.messages.iter().any(|m| !m.answered) {
+                        data.reply_failed = engine::reply_failed(&card.project, &card.db)?;
                     }
                     db.conn.execute(
                         "UPDATE messages SET seen=1 WHERE topic=?1 AND NOT seen",

@@ -261,14 +261,7 @@ pub fn main() -> Result<()> {
             println!("{} runs in the background.", project.name);
         }
         Cmd::Run { detach: false } | Cmd::RunHere => engine::run(project)?,
-        Cmd::Reply => {
-            let crew = turn::Crew::open(project, turn::CrewKind::Reply)?;
-            if let Err(error) = crew.reply_to_owner() {
-                crew.db
-                    .event(None, &format!("The Lead could not reply: {error:#}"))?;
-                return Err(error);
-            }
-        }
+        Cmd::Reply => engine::reply(project, &db)?,
         Cmd::Pause => engine::control(&project, &db, "pause")?,
         Cmd::Stop => engine::control(&project, &db, "stop")?,
         Cmd::CheckLimit => {
@@ -351,13 +344,21 @@ pub fn main() -> Result<()> {
         }
         Cmd::Discussion { task } => {
             let topic = db.topic_for(task)?;
-            for message in db.messages("m.topic = ?1", topic)? {
+            let messages = db.messages("m.topic = ?1", topic)?;
+            let failed = match messages.iter().any(|m| !m.answered) {
+                true => engine::reply_failed(&project, &db)?,
+                false => None,
+            };
+            for message in messages {
                 let open = if message.answered {
                     ""
                 } else {
                     "\n(not answered yet)"
                 };
                 println!("{}{open}\n", text::conversation(&[message]));
+            }
+            if let Some(failed) = failed {
+                println!("{failed}");
             }
             db.conn
                 .execute("UPDATE messages SET seen=1 WHERE topic=?1", [topic])?;

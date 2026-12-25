@@ -270,9 +270,6 @@ impl Crew {
                 std::fs::create_dir_all(&mailbox)?;
                 env.push(("KTASK_MK4_MAILBOX", mailbox.to_string_lossy().into_owned()));
                 extra.extend([demo, mailbox]);
-                self.db
-                    .conn
-                    .execute("UPDATE notes SET delivered=1 WHERE task=?1", [task.id])?;
             }
             let spec = Spec {
                 program: provider.program(),
@@ -309,7 +306,10 @@ impl Crew {
                         if let Some(question) = self.answer_developer(task, &mut record)? {
                             break Reason::Blocked(question);
                         }
-                        if let Some(note) = self.note_for(task.id)? {
+                        // Only a session that is known can go on with it.
+                        if (session.is_some() || report.session.is_some())
+                            && let Some(note) = self.note_for(task.id)?
+                        {
                             break Reason::Note(note);
                         }
                     }
@@ -362,19 +362,22 @@ impl Crew {
                     )?;
                     return Ok(End::Blocked(question));
                 }
-                Reason::Note(note) if session.is_some() => {
+                Reason::Note(note) => {
                     record.log("── New information for the developer")?;
                     let mut vars = ask.vars.clone();
                     vars.insert("note", note);
                     prompt = render(&self.project, "developer-note", &vars)?;
                     continue;
                 }
-                Reason::Note(_) => continue,
                 Reason::TimedOut => {
                     report.fail(&format!("The turn took longer than {minutes} minutes."));
                 }
                 Reason::Exited(code) if !report.completed && report.error.is_empty() => {
-                    report.fail(&format!("It ended early with exit code {code}."));
+                    let ended = format!("It ended early with exit code {code}");
+                    report.fail(&match report.last_words.as_str() {
+                        "" => format!("{ended}."),
+                        words => format!("{ended}: {words}"),
+                    });
                 }
                 Reason::Exited(_) => {}
             }
@@ -431,8 +434,13 @@ impl Crew {
                 if report.signed_out() {
                     self.db.end_step(step, "error", &sentence, None)?;
                     let fix = provider.sign_in();
+                    // Run goes on with the queue, not with a reply in Discussion.
+                    let then = match self.reply_works {
+                        Some(_) => "",
+                        None => ", then press Run",
+                    };
                     return Err(Halt(format!(
-                        "{} is signed out: {fix}, then press Run.",
+                        "{} is signed out: {fix}{then}.",
                         ask.model.provider
                     ))
                     .into());
@@ -446,10 +454,14 @@ impl Crew {
             if report.session.is_none() {
                 session = None;
             }
-            prompt = if developer && session.is_some() {
-                render(&self.project, "developer-resume", &ask.vars)?
-            } else {
-                ask.prompt.clone()
+            prompt = match ask.task {
+                Some(task) if developer && session.is_some() => {
+                    // Waiting for a limit takes hours, in which much can be said.
+                    let mut vars = ask.vars.clone();
+                    self.tell_developer(task.id, &mut vars)?;
+                    render(&self.project, "developer-resume", &vars)?
+                }
+                _ => ask.prompt.clone(),
             };
         }
     }
@@ -474,6 +486,9 @@ impl Crew {
             Line::Err(text) => {
                 // Warnings are normal here; the text matters only if the turn fails.
                 record.log(text)?;
+                if !text.trim().is_empty() {
+                    report.last_words = text.trim().to_owned();
+                }
                 if !report.completed
                     && report.error.is_empty()
                     && text.to_lowercase().contains("error")
@@ -494,15 +509,24 @@ impl Crew {
         self.db.step_usage(step, &report.usage)
     }
 
+    /// What a working developer has to hear and has not heard, which counts as told from now on.
     fn note_for(&self, task: i64) -> Result<Option<String>> {
         let mut statement = self
             .db
             .conn
-            .prepare("SELECT body FROM notes WHERE task=?1 AND NOT delivered ORDER BY id")?;
+            .prepare("SELECT id, body FROM notes WHERE task=?1 AND NOT delivered ORDER BY id")?;
         let notes = statement
-            .query_map([task], |r| r.get::<_, String>(0))?
-            .collect::<rusqlite::Result<Vec<_>>>()?;
-        Ok((!notes.is_empty()).then(|| notes.join("\n\n")))
+            .query_map([task], |r| Ok((r.get(0)?, r.get(1)?)))?
+            .collect::<rusqlite::Result<Vec<(i64, String)>>>()?;
+        let Some((last, _)) = notes.last() else {
+            return Ok(None);
+        };
+        self.db.conn.execute(
+            "UPDATE notes SET delivered=1 WHERE task=?1 AND id<=?2",
+            [task, *last],
+        )?;
+        let bodies: Vec<String> = notes.into_iter().map(|(_, body)| body).collect();
+        Ok(Some(bodies.join("\n\n")))
     }
 
     /// Answers the questions the developer asked with `ktask-mk4 ask`. Returns the question that only

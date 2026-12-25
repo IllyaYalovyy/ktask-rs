@@ -1073,6 +1073,43 @@ fn the_lead_keeps_what_the_owners_decisions_on_its_suggestions_have_in_common_an
 }
 
 #[test]
+fn a_rule_about_suggestions_keeps_its_number_when_the_owners_decisions_change_it() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    world.fake(
+        "report.1.json",
+        r#"{"summary":"Done.","edge_cases":[{"title":"Rare loss","why":"A user meets it.","who":"Few.","if_skipped":"It stays.","advice":"Fix it.","technical":"src","complexity":"S","caused_by_task":false}]}"#,
+    );
+    world.ok(&["add", "First"]);
+    world.ok(&["run"]);
+    world.ok(&["cancel", "2", "Too rare"]);
+    let memory = world.path("mk4/projects/toy/memory.md");
+    std::fs::write(
+        &memory,
+        "## Lessons\n- [M4] A refinement of the kind in M3.\n\n## Suggestions\n- [M3] Rare cases wait.\n",
+    )
+    .unwrap();
+    world.fake(
+        "learn.1.json",
+        r#"{"sentence":"No rare cases.","memory_remove":["M3"],"memory_add":[{"section":"Suggestions","text":"[M3] Rare cases are rejected."}]}"#,
+    );
+    world.fake("work.2.sh", "touch ok2");
+    world.ok(&["add", "Second"]);
+    world.ok(&["run"]);
+    let learn = world.prompt("learn.1");
+    // The one rule that every turn of the Lead gets.
+    assert_eq!(learn.matches("in memory_remove").count(), 1, "{learn}");
+    assert!(
+        learn.contains("the new text in memory_add, beginning with the same mark"),
+        "{learn}"
+    );
+    assert_eq!(
+        std::fs::read_to_string(memory).unwrap(),
+        "## Lessons\n- [M4] A refinement of the kind in M3.\n\n## Suggestions\n- [M3] Rare cases are rejected.\n"
+    );
+}
+
+#[test]
 fn starting_code_that_needs_a_special_environment_waits_until_the_work_that_makes_it_testable_is_delivered()
  {
     // The check passes once the project is formatted and has a stand-in for the printer.
@@ -2101,6 +2138,149 @@ fn the_owners_words_reach_a_working_developer() {
     assert!(told.starts_with("session=work-session-1\n"));
     finish(&world);
     assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
+fn what_the_lead_tells_the_developer_reaches_a_task_that_was_blocked() {
+    let world = World::reviewed();
+    world.fake(
+        "design.1.json",
+        r#"{"owner_question":"Delete old files too?"}"#,
+    );
+    world.fake(
+        "reply.1.json",
+        r#"{"reply":"Then I keep them.","unblock":true,"tell_developer":true,"note":"Remove the --purge option."}"#,
+    );
+    world.fake("work.2.sh", "touch ok");
+    world.ok(&["add", "Clean up", "--complexity", "L"]);
+    world.ok(&["run"]);
+    world.ok(&["say", "--task", "1", "No, keep them."]);
+    world.until(&["discussion", "1"], "Then I keep them.");
+    replied(&world);
+    // As a version before 0.29.8 left it: the Lead's words only behind the owner's.
+    world
+        .db()
+        .execute_batch(
+            "UPDATE notes SET body = substr(body, 1, instr(body, '[lead') - 1)
+               || '[lead]' || char(10) || 'Remove the --purge option.';
+             ALTER TABLE notes DROP COLUMN lead",
+        )
+        .unwrap();
+    world.ok(&["run"]);
+    let told = world.prompt("work.1");
+    assert!(
+        told.contains("Remove the --purge option.") && told.contains("No, keep them."),
+        "{told}"
+    );
+    assert_eq!(told.matches("No, keep them.").count(), 1, "{told}");
+    // It is part of the task from then on, also for the turn that fixes the check.
+    let fixes = world.prompt("work.2");
+    assert!(
+        fixes.contains("does not pass yet") && fixes.contains("Remove the --purge option."),
+        "{fixes}"
+    );
+    assert!(world.ok(&["show", "1"]).contains("done"));
+}
+
+#[test]
+fn what_is_said_while_the_developer_waits_for_a_limit_reaches_it_when_it_goes_on() {
+    let world = World::new();
+    world.limit("work.1");
+    world.fake(
+        "reply.1.json",
+        r#"{"reply":"Blue it is.","tell_developer":true,"note":"Change the colour first."}"#,
+    );
+    world.fake("work.2.sh", "touch ok");
+    world.ok(&["add", "Paint"]);
+    world.ok(&["run", "--detach"]);
+    world.clocks_stopped(1);
+    world.ok(&["say", "--task", "1", "Make it blue."]);
+    world.until(&["discussion", "1"], "Blue it is.");
+    world.ok(&["check-limit"]);
+    finish(&world);
+    assert!(world.ok(&["show", "1"]).contains("done"));
+    let told = world.prompt("work.2");
+    assert!(told.starts_with("session=work-session-1\n"), "{told}");
+    assert!(
+        told.contains("Make it blue.") && told.contains("Change the colour first."),
+        "{told}"
+    );
+}
+
+#[test]
+fn a_reply_that_failed_is_told_with_its_reason_until_the_lead_answers() {
+    let world = World::new();
+    // Neither line has the word "error" in it.
+    for turn in 1..=3 {
+        world.fake(
+            &format!("reply.{turn}.sh"),
+            "echo 'Reading the settings' >&2; echo 'No such model: fable-9' >&2; kill $PPID",
+        );
+    }
+    world.fake("reply.4.sh", "echo 'Error: not logged in' >&2; kill $PPID");
+    world.fake("reply.5.json", r#"{"reply":"Both are fine."}"#);
+    world.ok(&["say", "Is red fine?"]);
+    let failed = world.until(&["discussion"], "The Lead could not reply: ");
+    assert!(
+        failed.contains("No such model: fable-9. Write again once that is solved"),
+        "{failed}"
+    );
+
+    world.ok(&["say", "And blue?"]);
+    let failed = world.until(&["discussion"], "is signed out");
+    assert!(failed.contains("run `claude` and use /login."), "{failed}");
+    // Run does not make the Lead answer.
+    assert!(!failed.contains("press Run"), "{failed}");
+
+    world.ok(&["say", "Well?"]);
+    let answered = world.until(&["discussion"], "Both are fine.");
+    assert!(!answered.contains("could not reply"), "{answered}");
+    assert!(!answered.contains("not answered yet"), "{answered}");
+}
+
+#[test]
+fn a_project_whose_folder_is_gone_says_so_and_goes_on_where_it_is_now() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    world.ok(&["add", "Paint"]);
+    let mk4 = |args: &[&str]| {
+        let output = world
+            .command(env!("CARGO_BIN_EXE_ktask-mk4"), ".")
+            .args(["--project", "toy"])
+            .args(args)
+            .output()
+            .unwrap();
+        let text = |bytes: &[u8]| String::from_utf8_lossy(bytes).into_owned();
+        text(&output.stdout) + &text(&output.stderr)
+    };
+    std::fs::rename(world.path("toy"), world.path("renamed")).unwrap();
+    let missing = format!(
+        "The project's folder {} is not there. Put it back, or correct root in project.yaml",
+        world.path("toy").display()
+    );
+    mk4(&["run"]);
+    let status = mk4(&["status"]);
+    assert!(
+        status.contains(&format!("Stopped: {missing}, then press Run.")),
+        "{status}"
+    );
+    mk4(&["say", "What now?"]);
+    // The reply that `say` started tells why it failed once it is over.
+    let told = format!("The Lead could not reply: {missing}. Write again");
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(60);
+    loop {
+        let discussion = mk4(&["discussion"]);
+        if discussion.contains(&told) {
+            break;
+        }
+        assert!(std::time::Instant::now() < deadline, "{discussion}");
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+
+    world.project_setting("/toy\"\n", "/renamed\"\n");
+    mk4(&["run"]);
+    let status = mk4(&["show", "1"]);
+    assert!(status.contains("done"), "{status}");
 }
 
 #[test]

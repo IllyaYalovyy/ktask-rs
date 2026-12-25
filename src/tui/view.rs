@@ -981,7 +981,9 @@ fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
     });
     let waits = app.data.reply_waits.as_ref();
     let waits = waits.map(|reason| format!("◷ The Lead's reply waits. {reason}"));
-    for text in missed.into_iter().chain(waits) {
+    let failed = app.data.reply_failed.as_ref();
+    let failed = failed.map(|reason| format!("✗ {reason}"));
+    for text in missed.into_iter().chain(waits).chain(failed) {
         let lines = wrap(&text, inner.width, Style::new().fg(Color::Yellow));
         let height = (lines.len() as u16).min(inner.height);
         inner.height -= height;

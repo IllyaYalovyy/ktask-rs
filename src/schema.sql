@@ -139,7 +139,9 @@ CREATE TABLE IF NOT EXISTS messages (
   edited INTEGER,
   -- The owner has seen it; the Lead has answered it.
   seen INTEGER NOT NULL DEFAULT 0,
-  answered INTEGER NOT NULL DEFAULT 0
+  answered INTEGER NOT NULL DEFAULT 0,
+  -- What the Lead told the developer because of it, which goes when the message does.
+  note INTEGER REFERENCES notes(id) ON DELETE SET NULL
 );
 -- So Current counts the messages about its task without reading those about every other.
 CREATE INDEX IF NOT EXISTS topics_task ON topics(task);
@@ -148,7 +150,11 @@ CREATE INDEX IF NOT EXISTS messages_topic ON messages(topic);
 CREATE TABLE IF NOT EXISTS notes (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   task INTEGER NOT NULL REFERENCES tasks(id),
+  -- All of it: the owner's words and what the Lead adds.
   body TEXT NOT NULL,
+  -- What the Lead adds, which every later prompt about the task repeats beside the owner's words.
+  lead TEXT NOT NULL DEFAULT '',
+  -- A working developer has it, or the prompt that its turn began with had it.
   delivered INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS events (

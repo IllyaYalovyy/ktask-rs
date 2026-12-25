@@ -1675,9 +1675,7 @@ impl App {
                 db.conn
                     .execute("UPDATE topics SET title=?2 WHERE id=?1", (id, typed))?;
             }
-            Purpose::DeleteTopic(id) => {
-                db.conn.execute("DELETE FROM topics WHERE id=?1", [id])?;
-            }
+            Purpose::DeleteTopic(id) => db.delete_topic(*id)?,
             Purpose::CancelTask(id) => cli::cancel(db, *id, typed)?,
             Purpose::MarkDone(id) => {
                 if typed.is_empty() {
