@@ -710,7 +710,7 @@ dependencies = [
 
 [[package]]
 name = "ktask-mk4"
-version = "0.29.8"
+version = "0.29.9"
 dependencies = [
  "anyhow",
  "clap",

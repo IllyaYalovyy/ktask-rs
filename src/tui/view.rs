@@ -282,7 +282,10 @@ fn draw_list(
     } else {
         format!("{title} · “{filter}”")
     };
-    let frame_block = block(&title, !app.on_messages);
+    let frame_block = block(
+        &title,
+        app.screen != Screen::Discussion || !app.discussion.on_messages(),
+    );
     let mut inner = frame_block.inner(area);
     frame.render_widget(frame_block, area);
     app.list_area = area;
@@ -921,7 +924,7 @@ fn summary_text(summary: &Summary, messages: &[Message]) -> String {
 fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
     let [left, right] = halves(area, 45);
     let rows = app
-        .data
+        .discussion
         .topics
         .iter()
         .map(|topic| {
@@ -940,7 +943,7 @@ fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
         })
         .collect();
     let header = format!("  {:<8}{:<13}{:>4}  Topic", "About", "Started", "Msgs");
-    let (title, empty) = match app.talk_about {
+    let (title, empty) = match app.discussion.narrowed() {
         Some(task) => (
             format!("Topics about #{task}, newest first · f shows all"),
             "No topic about this task yet. Press n to start one with the Lead.",
@@ -951,24 +954,22 @@ fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
         ),
     };
     draw_list(app, frame, left, &title, empty, (&header, rows));
-    let title = app.topic().map_or(String::new(), |topic| {
+    let title = app.discussion.topic().map_or(String::new(), |topic| {
         let about = topic
             .task
             .map_or("the project".into(), |id| format!("task #{id}"));
         format!("{} · about {about}", topic.title)
     });
-    if app.show_summary
-        && let Some(summary) = &app.data.summary
-    {
-        let text = summary_text(summary, &app.data.messages);
+    if let Some(summary) = app.discussion.open_summary() {
+        let text = summary_text(summary, &app.discussion.messages);
         draw_detail(app, frame, right, &format!("Summary · {title}"), &text);
         return;
     }
-    let frame_block = block(&title, app.on_messages);
+    let frame_block = block(&title, app.discussion.on_messages());
     let mut inner = frame_block.inner(right);
     frame.render_widget(frame_block, right);
     app.detail_area = right;
-    let missed = app.data.summary.as_ref().and_then(|s| s.missed.as_ref());
+    let missed = app.discussion.summary().and_then(|s| s.missed.as_ref());
     let missed = missed.map(|missed| {
         match missed {
             Missed::Refused(_) => {
@@ -979,9 +980,9 @@ fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
         }
         .to_owned()
     });
-    let waits = app.data.reply_waits.as_ref();
+    let waits = app.discussion.reply_waits.as_ref();
     let waits = waits.map(|reason| format!("◷ The Lead's reply waits. {reason}"));
-    let failed = app.data.reply_failed.as_ref();
+    let failed = app.discussion.reply_failed.as_ref();
     let failed = failed.map(|reason| format!("✗ {reason}"));
     for text in missed.into_iter().chain(waits).chain(failed) {
         let lines = wrap(&text, inner.width, Style::new().fg(Color::Yellow));
@@ -992,8 +993,9 @@ fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
     }
     let mut lines: Vec<(usize, Line)> = Vec::new();
     let height = inner.height as usize;
-    app.message_limits.clear();
-    for (index, message) in app.data.messages.iter().enumerate() {
+    let mut limits = Vec::new();
+    let selected = app.discussion.selected();
+    for (index, message) in app.discussion.messages.iter().enumerate() {
         let start = lines.len();
         let color = match message.author.as_str() {
             "owner" => Color::Green,
@@ -1011,7 +1013,7 @@ fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
         } else {
             " · not answered yet"
         };
-        let chosen = app.on_messages && index == app.message;
+        let chosen = app.discussion.on_messages() && index == selected;
         let mark = if chosen { "▌" } else { " " };
         lines.push((
             index,
@@ -1026,25 +1028,22 @@ fn draw_discussion(app: &mut App, frame: &mut Frame, area: Rect) {
             spans.extend(line.spans.into_iter().map(|s| s.patch_style(line.style)));
             lines.push((index, Line::from(spans)));
         }
-        app.message_limits
-            .push((lines.len() - start).saturating_sub(height));
+        limits.push((lines.len() - start).saturating_sub(height));
         lines.push((index, Line::default()));
     }
-    // Keep the selected message in view; the newest is selected at first.
+    // Keep the selected message in view.
     let end = lines
         .iter()
-        .rposition(|l| l.0 == app.message)
+        .rposition(|l| l.0 == selected)
         .map_or(0, |i| i + 1);
-    let start = lines.iter().position(|l| l.0 == app.message).unwrap_or(0);
-    let limit = app.message_limits.get(app.message).copied().unwrap_or(0);
-    app.message_offset = app.message_offset.min(limit);
-    let top = end.saturating_sub(height).min(start) + app.message_offset;
+    let start = lines.iter().position(|l| l.0 == selected).unwrap_or(0);
+    let top = end.saturating_sub(height).min(start) + app.discussion.measured(limits);
     for (row, (index, line)) in lines.into_iter().skip(top).take(height).enumerate() {
         let place = Rect::new(inner.x, inner.y + row as u16, inner.width, 1);
         frame.render_widget(Paragraph::new(line), place);
         app.hits.push((place, Action::SelectMessage(index)));
     }
-    if app.data.messages.is_empty() && !app.data.topics.is_empty() {
+    if app.discussion.messages.is_empty() && !app.discussion.topics.is_empty() {
         frame.render_widget(
             Paragraph::new("No messages. Press w to write.".fg(QUIET)),
             inner,

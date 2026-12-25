@@ -2160,6 +2160,62 @@ fn the_selected_message_stays_selected_when_an_earlier_one_is_deleted_elsewhere(
     screen.quit();
 }
 
+#[test]
+fn the_discussion_tab_opens_a_long_topic_at_its_newest_message() {
+    let world = World::new();
+    let reply = "It is a long story. ".repeat(60);
+    world.fake(
+        "reply.1.json",
+        &serde_json::json!({ "reply": reply }).to_string(),
+    );
+    for question in ["First question?", "Second question?"] {
+        world.ok(&["say", question]);
+        world.ok(&["__reply"]);
+    }
+    let mut screen = Terminal::open(&world, 120, 16);
+    screen.click("5 Discussion");
+    let talk = screen.until("Understood.");
+    assert!(!talk.contains("First question?"), "{talk}");
+    // The keys are still on the topics.
+    assert!(talk.contains("[d Delete topic]"), "{talk}");
+    // The tab chosen again opens no other topic: the place in this one stays.
+    screen.keys("\t\x1b[H");
+    screen.until("▌ First question?");
+    screen.keys("5");
+    let talk = screen.until("[d Delete topic]");
+    assert!(talk.contains("First question?"), "{talk}");
+    // Coming back from another screen opens it again.
+    screen.keys("1");
+    screen.without("First question?");
+    screen.keys("5");
+    screen.until("Understood.");
+    screen.quit();
+}
+
+#[test]
+fn deleting_the_last_topic_of_the_list_shows_the_messages_of_the_next() {
+    let world = World::new();
+    for (task, title, question) in [("1", "Greet", "How loud?"), ("2", "Paint", "Which colour?")] {
+        world.ok(&["add", title]);
+        world.ok(&["say", "--task", task, question]);
+        world.ok(&["__reply"]);
+    }
+    let mut screen = Terminal::open(&world, 120, 16);
+    screen.click("5 Discussion");
+    screen.until("Which colour?");
+    screen.keys("\x1b[F");
+    screen.until("How loud?");
+    screen.click("[d Delete topic]");
+    screen.until("Delete “Greet” and its 2 messages?");
+    screen.click("[Enter OK]");
+    let talk = screen.until("Paint · about task #2");
+    assert!(
+        talk.contains("Which colour?") && talk.contains("Understood."),
+        "{talk}"
+    );
+    screen.quit();
+}
+
 /// Kept work on the current task's branch, ready for the owner to mark done.
 fn stopped_delivery() -> World {
     let world = World::new();

@@ -1,11 +1,12 @@
 //! The screens. Keys and mouse lead to the same `Action`, and every change goes through the
 //! functions the command line uses.
 mod data;
+mod discussion;
 mod view;
 
 use crate::{
     cli,
-    db::{Db, Task},
+    db::{Db, Message, Task},
     engine,
     files::{self, Home, Project},
     shutdown::{self, Entry},
@@ -18,6 +19,7 @@ use crossterm::event::{
 };
 use crossterm::terminal::{BeginSynchronizedUpdate, EndSynchronizedUpdate};
 use data::{Card, Data, Viewer};
+use discussion::Discussion;
 use ratatui::layout::{Position, Rect};
 use std::{
     thread::{self, JoinHandle},
@@ -291,19 +293,8 @@ pub struct App {
     /// A task opened from Queue or History, shown with the layout of Current.
     pub looked_at: Option<(i64, Screen)>,
     pub viewer: Option<Viewer>,
-    pub message: usize,
-    pub message_offset: usize,
-    /// The last frame's scroll limit for each message, in wrapped lines.
-    pub message_limits: Vec<usize>,
-    pub on_messages: bool,
-    pub show_summary: bool,
+    pub discussion: Discussion,
     pub show_builtin: Option<String>,
-    /// Discussion shows only the topics of this task.
-    pub talk_about: Option<i64>,
-    /// The selected topic, so that the selection stays on it when topics are added.
-    pub at_topic: Option<i64>,
-    /// The topic Discussion showed at the last reload, with its newest message then.
-    shown_topic: Option<(i64, Option<i64>)>,
     pub compare: usize,
     pub dialog: Option<Dialog>,
     pub help: bool,
@@ -371,15 +362,8 @@ impl App {
             data: Data::default(),
             looked_at: None,
             viewer: None,
-            message: 0,
-            message_offset: 0,
-            message_limits: Vec::new(),
-            on_messages: false,
-            show_summary: false,
+            discussion: Discussion::default(),
             show_builtin: None,
-            talk_about: None,
-            at_topic: None,
-            shown_topic: None,
             compare: 0,
             dialog: None,
             help: false,
@@ -549,8 +533,6 @@ impl App {
             *list = List::default();
         }
         self.draft = None;
-        self.talk_about = None;
-        self.at_topic = None;
         let name = &self.cards[selected].project.name;
         self.entry.about(Some(name)).ok();
         // Only a convenience for the next start.
@@ -608,8 +590,8 @@ impl App {
             step(&mut viewer.top, 3);
         } else if self.detail_area.contains(at) {
             // Beside the list are the messages in Discussion, elsewhere the details.
-            if self.screen == Screen::Discussion && !self.show_summary {
-                self.select_message_by(by);
+            if self.screen == Screen::Discussion && self.discussion.open_summary().is_none() {
+                self.discussion.move_by(by);
             } else {
                 step(&mut self.list_mut().detail, 3);
             }
@@ -622,48 +604,33 @@ impl App {
 
     /// Moves in the pane that has the focus.
     fn select_by(&mut self, by: isize) {
-        if self.screen == Screen::Discussion && self.show_summary && self.on_messages {
+        if self.screen != Screen::Discussion || !self.discussion.on_messages() {
+            self.select_row_by(by);
+        } else if self.discussion.open_summary().is_some() {
             let detail = &mut self.list_mut().detail;
             *detail = detail.saturating_add_signed(by);
-        } else if self.screen == Screen::Discussion && self.on_messages {
-            self.select_message_by(by);
         } else {
-            self.select_row_by(by);
-        }
-    }
-
-    fn select_message_by(&mut self, by: isize) {
-        let limit = |index| self.message_limits.get(index).copied().unwrap_or(0);
-        let end = limit(self.message);
-        if by == 1 && self.message_offset < end {
-            self.message_offset += 1;
-        } else if by == -1 && self.message_offset > 0 {
-            self.message_offset -= 1;
-        } else {
-            let last = self.data.messages.len().saturating_sub(1);
-            let selected = self.message.saturating_add_signed(by).min(last);
-            if selected != self.message || by != 1 && by != -1 {
-                self.message = selected;
-                // Moving back, and End, show the end of a long message; Home and moving on, its start.
-                self.message_offset = if by == -1 || by == isize::MAX {
-                    limit(selected)
-                } else {
-                    0
-                };
-            }
+            self.discussion.move_by(by);
         }
     }
 
     fn select_row_by(&mut self, by: isize) {
         let last = self.rows().saturating_sub(1);
+        let selected = self.list().selected;
+        let index = selected.saturating_add_signed(by).min(last);
+        if index != selected {
+            self.select_row(index);
+        }
+    }
+
+    fn select_row(&mut self, index: usize) {
         let list = self.list_mut();
-        let selected = list.selected.saturating_add_signed(by).min(last);
-        if selected != list.selected {
-            list.selected = selected;
-            list.detail = 0;
-            self.message = usize::MAX;
-            self.message_offset = 0;
-            self.at_topic = None;
+        list.selected = index;
+        list.detail = 0;
+        if self.screen == Screen::Discussion
+            && let Some(topic) = self.discussion.topics.get(index)
+        {
+            self.discussion.open(topic.id);
         }
     }
 
@@ -758,9 +725,7 @@ impl App {
                 let list = self.list_mut();
                 list.detail = list.detail.saturating_add(page);
             }
-            KeyCode::Tab if self.screen == Screen::Discussion => {
-                self.on_messages = !self.on_messages
-            }
+            KeyCode::Tab if self.screen == Screen::Discussion => self.discussion.switch_focus(),
             KeyCode::Char(c) => {
                 if let Some(screen) = SCREENS.iter().find(|s| s.0 == c) {
                     return Some(Action::Go(screen.2));
@@ -955,55 +920,53 @@ impl App {
                 return list;
             }
             Screen::Discussion => {
-                let new = match self.talk_about {
+                let new = match self.discussion.narrowed() {
                     Some(_) => "New topic about this task",
                     None => "New topic about the project",
                 };
-                let Some(topic) = self.topic() else {
+                let Some(topic) = self.discussion.topic() else {
                     list.push(('n', new, Action::NewTopic));
-                    if self.talk_about.is_some() {
+                    if self.discussion.narrowed().is_some() {
                         list.push(('f', "All topics", Action::Narrow));
                     }
                     return list;
                 };
                 list.push(('w', "Write", Action::Write));
                 list.push(('n', new, Action::NewTopic));
-                if self.talk_about.is_some() {
+                if self.discussion.narrowed().is_some() {
                     list.push(('f', "All topics", Action::Narrow));
                 } else if topic.task.is_some() {
                     list.push(('f', "Only this task", Action::Narrow));
                 }
-                if let Some(summary) = &self.data.summary {
+                let in_summary = self.discussion.open_summary().is_some();
+                if let Some(summary) = self.discussion.summary() {
                     list.push((
                         'u',
-                        if self.show_summary {
-                            "Messages"
-                        } else {
-                            "Summary"
-                        },
+                        if in_summary { "Messages" } else { "Summary" },
                         Action::ShowSummary,
                     ));
-                    if self.show_summary && summary.upto > 0 {
+                    if in_summary && summary.upto > 0 {
                         list.push(('z', "Discard summary", Action::DiscardSummary));
                     }
                 }
-                if self.on_messages && !self.show_summary {
-                    if let Some(message) = self.data.messages.get(self.message) {
+                let on_messages = self.discussion.on_messages();
+                if on_messages && !in_summary {
+                    if let Some(message) = self.discussion.message() {
                         if message.author == "owner" {
                             list.push(('e', "Edit", Action::EditMessage));
                         }
                         list.push(('d', "Delete", Action::DeleteMessage));
                         list.push(('t', "To a new topic", Action::MessageToTopic));
                     }
-                } else if !self.on_messages {
+                } else if !on_messages {
                     list.push(('e', "Rename", Action::RenameTopic));
                     list.push(('d', "Delete topic", Action::DeleteTopic));
                 }
                 // Also in a topic without messages, or a click on it would leave no way back.
-                if self.on_messages || topic.total > 0 {
+                if on_messages || topic.total > 0 {
                     list.push((
                         '↹',
-                        if self.on_messages {
+                        if on_messages {
                             "To topics"
                         } else {
                             "To messages"
@@ -1131,6 +1094,10 @@ impl App {
         Ok(&self.card().context("Open a project first.")?.db)
     }
 
+    fn message(&self) -> Result<&Message> {
+        self.discussion.message().context("Select a message first.")
+    }
+
     /// What an action on `task` needs.
     fn chosen(&self) -> Result<Task> {
         self.task().context("Select a task first.")
@@ -1171,34 +1138,24 @@ impl App {
                 }
                 self.viewer = None;
                 self.show_built_in(None);
-                self.show_summary = false;
-                self.talk_about = None;
-                self.at_topic = None;
                 self.looked_at = None;
-                self.on_messages = false;
+                if self.screen == screen {
+                    self.discussion.tab_chosen();
+                } else {
+                    self.discussion = Discussion::default();
+                }
                 self.screen = screen;
             }
             Action::Select(index) => {
-                // The work is done in the messages: a click on a topic puts the focus there.
-                self.on_messages = self.screen == Screen::Discussion;
-                self.show_summary = false;
-                if !self.on_messages && self.list().selected == index {
+                if self.screen == Screen::Discussion {
+                    // The work is done in the messages: a click on a topic puts the focus there.
+                    self.discussion.focus_messages(true);
+                } else if self.list().selected == index {
                     return Ok(());
                 }
-                let list = self.list_mut();
-                list.selected = index;
-                list.detail = 0;
-                self.message = usize::MAX;
-                self.message_offset = 0;
-                self.at_topic = None;
+                self.select_row(index);
             }
-            Action::SelectMessage(index) => {
-                self.on_messages = true;
-                if self.message != index {
-                    self.message = index;
-                    self.message_offset = 0;
-                }
-            }
+            Action::SelectMessage(index) => self.discussion.select_message(index),
             Action::Open => match self.screen {
                 Screen::Projects => {
                     self.open_selected();
@@ -1207,7 +1164,7 @@ impl App {
                     }
                 }
                 Screen::Current => return self.act(Action::Log, terminal),
-                Screen::Discussion => self.on_messages = !self.on_messages,
+                Screen::Discussion => self.discussion.switch_focus(),
                 Screen::Queue | Screen::Incoming | Screen::History => {
                     if let Some(task) = self.task() {
                         self.looked_at = Some((task.id, self.screen));
@@ -1226,13 +1183,8 @@ impl App {
                     self.show_built_in(None);
                 } else if !self.list().filter.is_empty() {
                     self.list_mut().filter.clear();
-                } else if self.show_summary {
-                    self.show_summary = false;
-                } else if self.on_messages {
-                    self.on_messages = false;
-                } else if self.screen == Screen::Discussion && self.talk_about.take().is_some() {
-                    // Back to all topics, still on the one that was selected.
-                    self.at_topic = self.topic().map(|t| t.id);
+                } else {
+                    self.discussion.back();
                 }
             }
             Action::Run => {
@@ -1377,34 +1329,23 @@ impl App {
                 let topic = self.db()?.topic_for(Some(id))?;
                 self.looked_at = None;
                 self.screen = Screen::Discussion;
-                self.on_messages = false;
-                self.talk_about = Some(id);
-                self.at_topic = Some(topic);
+                self.discussion = Discussion::about(id, topic);
                 *self.list_mut() = List::default();
-                self.message = usize::MAX;
-                self.message_offset = 0;
             }
             Action::Write => {
-                let topic = self.topic().context("Select a topic first.")?;
+                let topic = self.discussion.topic().context("Select a topic first.")?;
                 let (id, title) = (topic.id, format!("To the Lead · {}", topic.title));
                 self.ask(&title, "", Purpose::Message(id));
             }
             Action::NewTopic => {
-                let title = match self.talk_about {
+                let task = self.discussion.narrowed();
+                let title = match task {
                     Some(task) => format!("Title of the new topic about #{task}"),
                     None => "Title of the new topic about the project".into(),
                 };
-                self.ask(&title, "", Purpose::NewTopic(self.talk_about));
+                self.ask(&title, "", Purpose::NewTopic(task));
             }
-            Action::Narrow => {
-                let topic = self.topic().map(|t| (t.id, t.task));
-                self.talk_about = match self.talk_about {
-                    Some(_) => None,
-                    None => topic.and_then(|t| t.1),
-                };
-                self.on_messages = false;
-                self.at_topic = topic.map(|t| t.0);
-            }
+            Action::Narrow => self.discussion.narrow(),
             Action::EditMessage => {
                 let message = self.message()?;
                 let (id, body) = (message.id, message.body.clone());
@@ -1419,12 +1360,12 @@ impl App {
                 self.ask("Title of the new topic", "", Purpose::TopicFrom(id));
             }
             Action::RenameTopic => {
-                let topic = self.topic().context("Select a topic first.")?;
+                let topic = self.discussion.topic().context("Select a topic first.")?;
                 let (id, title) = (topic.id, topic.title.clone());
                 self.ask("Rename the topic", &title, Purpose::RenameTopic(id));
             }
             Action::DeleteTopic => {
-                let topic = self.topic().context("Select a topic first.")?;
+                let topic = self.discussion.topic().context("Select a topic first.")?;
                 let (id, title) = (
                     topic.id,
                     format!("Delete “{}” and its {} messages?", topic.title, topic.total),
@@ -1432,23 +1373,15 @@ impl App {
                 self.ask(&title, "", Purpose::DeleteTopic(id));
             }
             Action::ShowSummary => {
-                self.show_summary = !self.show_summary;
-                self.on_messages = true;
+                self.discussion.switch_summary();
                 self.list_mut().detail = 0;
             }
             Action::DiscardSummary => {
-                let summary = self
-                    .data
-                    .summary
-                    .as_ref()
-                    .context("There is no summary to discard.")?;
-                let topic = self.topic().context("Select a topic first.")?.id;
-                if self.show_summary && summary.topic == topic {
-                    self.db()?.forget_summary(topic)?;
-                } else {
+                let Some(topic) = self.discussion.open_summary().map(|s| s.topic) else {
                     return Ok(());
-                }
-                self.show_summary = false;
+                };
+                self.db()?.forget_summary(topic)?;
+                self.discussion.close_summary();
                 self.notice = "Summary discarded. Agents will read the original messages.".into();
             }
             Action::Log | Action::Sent => self.show_step(action == Action::Sent)?,
@@ -1620,8 +1553,6 @@ impl App {
         match &dialog.purpose {
             Purpose::Message(topic) => {
                 let wakes = cli::say(project, db, *topic, typed)?;
-                self.message = usize::MAX;
-                self.message_offset = 0;
                 self.sent(wakes);
             }
             Purpose::EditMessage(id) => {
@@ -1641,7 +1572,7 @@ impl App {
                 }
                 let topic = db.new_topic(*task, typed)?;
                 *self.list_mut() = List::default();
-                self.at_topic = Some(topic);
+                self.discussion.open(topic);
                 self.ask(
                     &format!("To the Lead · {typed}"),
                     "",
@@ -1664,9 +1595,9 @@ impl App {
                      SELECT ?2, author, body, created, 1, 1 FROM messages WHERE id=?1",
                     [*id, topic],
                 )?;
-                self.on_messages = false;
                 *self.list_mut() = List::default();
-                self.at_topic = Some(topic);
+                self.discussion.open(topic);
+                self.discussion.focus_messages(false);
             }
             Purpose::RenameTopic(id) => {
                 if typed.is_empty() {

@@ -1,8 +1,8 @@
 //! What the screens show. It is read again only when a database, a log or the clock changed.
-use super::{App, Screen};
+use super::{App, Screen, discussion::Discussion};
 use crate::{
     cli,
-    db::{Db, Effort, Message, StepRow, Summary, Task, Topic, Worked},
+    db::{Db, Effort, StepRow, Task, Worked},
     engine::{self, Runner},
     files::{Editable, Project},
     stats::{self, Group},
@@ -58,9 +58,6 @@ pub struct Data {
     pub steps: Vec<StepRow>,
     pub shown: Option<Task>,
     pub workflow: Option<Workflow>,
-    pub topics: Vec<Topic>,
-    pub messages: Vec<Message>,
-    pub summary: Option<Summary>,
     pub files: Vec<Editable>,
     pub file_text: String,
     pub built_in: Option<String>,
@@ -72,10 +69,6 @@ pub struct Data {
     pub developer: String,
     /// Messages about the shown task: all and unread.
     pub talk: (i64, i64),
-    /// Why the Lead's reply in the selected topic does not come yet.
-    pub reply_waits: Option<String>,
-    /// Why messages of the topic have no answer, if the Lead's reply failed.
-    pub reply_failed: Option<String>,
 }
 
 /// A log or a prompt over the whole screen.
@@ -147,6 +140,7 @@ impl App {
         // The open project can no longer be opened: another one takes its place.
         if open.is_some() && self.open.is_none() {
             self.screen = Screen::Projects;
+            self.discussion = Discussion::default();
             self.open_selected();
         }
         Ok(())
@@ -159,17 +153,6 @@ impl App {
             _ => self.open,
         };
         self.cards.get(index?)
-    }
-
-    pub fn topic(&self) -> Option<&Topic> {
-        self.data.topics.get(self.list().selected)
-    }
-
-    pub(super) fn message(&self) -> Result<&Message> {
-        self.data
-            .messages
-            .get(self.message)
-            .context("Select a message first.")
     }
 
     pub(super) fn file(&self) -> Result<String> {
@@ -192,7 +175,7 @@ impl App {
         match self.screen {
             Screen::Current => self.data.steps.len(),
             Screen::Queue | Screen::Incoming | Screen::History => self.data.tasks.len(),
-            Screen::Discussion => self.data.topics.len(),
+            Screen::Discussion => self.discussion.topics.len(),
             Screen::Prompts => self.data.files.len(),
             Screen::Projects => self.cards.len(),
         }
@@ -246,8 +229,6 @@ impl App {
             return Ok(());
         };
         let db = &card.db;
-        // The topic shown now, with its newest message, and whether one arrived in it.
-        let (mut open_topic, mut arrived) = (None, false);
         match self.screen {
             Screen::Current => {
                 let shown = match self.looked_at {
@@ -292,39 +273,9 @@ impl App {
                 }
             }
             Screen::Discussion => {
-                data.topics = db.topics()?;
-                if let Some(task) = self.talk_about {
-                    data.topics.retain(|t| t.task == Some(task));
-                }
-                // The selection stays on its topic when others are added or go.
-                let kept = self.at_topic;
-                let kept = kept.and_then(|id| data.topics.iter().position(|t| t.id == id));
-                let selected = kept.unwrap_or(self.list().selected);
-                if let Some(topic) = data.topics.get(selected) {
-                    data.messages = db.messages("m.topic = ?1", topic.id)?;
-                    data.summary = db
-                        .summaries("t.id = ?1", topic.id)?
-                        .pop()
-                        .filter(|s| s.upto > 0 || s.missed.is_some());
-                    // A message that arrives in the topic already shown is selected, so it comes
-                    // into view. Ids only grow, so a deletion never looks like an arrival.
-                    let newest = data.messages.last().map(|m| m.id);
-                    arrived = matches!(self.shown_topic,
-                        Some((id, before)) if id == topic.id && newest > before);
-                    open_topic = Some((topic.id, newest));
-                    if engine::replying(&card.project) {
-                        let waits = db.query_steps(
-                            "WHERE by_reply AND state='waiting' AND task IS ?1",
-                            [topic.task],
-                        )?;
-                        data.reply_waits = waits.into_iter().next().map(|s| s.sentence);
-                    } else if data.messages.iter().any(|m| !m.answered) {
-                        data.reply_failed = engine::reply_failed(&card.project, &card.db)?;
-                    }
-                    db.conn.execute(
-                        "UPDATE messages SET seen=1 WHERE topic=?1 AND NOT seen",
-                        [topic.id],
-                    )?;
+                let index = self.index();
+                if let Some(card) = self.open.and_then(|at| self.cards.get_mut(at)) {
+                    card.unread -= self.discussion.read(card, &mut self.lists[index])?;
                 }
             }
             Screen::Prompts => {
@@ -350,50 +301,10 @@ impl App {
             }
             Screen::Projects => {}
         }
-        if self.shown_topic.map(|t| t.0) != open_topic.map(|t| t.0) {
-            self.message_offset = 0;
-            self.show_summary = false;
-        }
-        if data.summary.is_none() {
-            self.show_summary = false;
-        }
-        self.shown_topic = open_topic;
-        if arrived {
-            self.show_summary = false;
-            self.message_offset = 0;
-            self.message = usize::MAX;
-        }
-        let at = match self.at_topic {
-            Some(id) => data.topics.iter().position(|t| t.id == id),
-            None => None,
-        };
-        if self.screen == Screen::Discussion {
-            let last = data.topics.len().saturating_sub(1);
-            let selected = at.unwrap_or(self.list().selected).min(last);
-            self.list_mut().selected = selected;
-            self.at_topic = data.topics.get(selected).map(|t| t.id);
-        }
-        let read = data
-            .topics
-            .get_mut(self.list().selected)
-            .map_or(0, |t| std::mem::take(&mut t.unread));
-        if let Some(card) = self.open.and_then(|i| self.cards.get_mut(i)) {
-            card.unread -= read;
-        }
-        let before = self.data.messages.get(self.message).map(|m| m.id);
         self.data = data;
         let last = self.rows().saturating_sub(1);
         let list = self.list_mut();
         list.selected = list.selected.min(last);
-        // The selected message stays selected when others before it come or go; one that went
-        // leaves the selection at its place.
-        let moved = before.and_then(|id| self.data.messages.iter().position(|m| m.id == id));
-        self.message = moved
-            .unwrap_or(self.message)
-            .min(self.data.messages.len().saturating_sub(1));
-        if before != self.data.messages.get(self.message).map(|m| m.id) {
-            self.message_offset = 0;
-        }
         Ok(())
     }
 
