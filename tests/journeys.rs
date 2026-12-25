@@ -6076,7 +6076,7 @@ fn shutdown_ends_commands_that_wait_for_input_output_or_a_server() {
     world.until_exists("asking");
     let staged = || {
         let all = std::fs::read_dir(world.path("mk4")).unwrap().flatten();
-        all.filter(|e| e.file_name().to_string_lossy().starts_with("import-"))
+        all.filter(|e| e.file_name().to_string_lossy().starts_with("new-"))
             .count()
     };
     world.until_started(5, &["tar --extract", "tar --create"]);

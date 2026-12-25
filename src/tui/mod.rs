@@ -304,6 +304,8 @@ pub struct App {
     /// The refusal of this project's task that is being read, in a box that does not type.
     reading: Option<(String, i64)>,
     pub delivery_result: String,
+    /// The folders of all projects when the list was last read.
+    folders: Vec<std::path::PathBuf>,
     /// Why each project that is missing from the list cannot be opened.
     pub unusable: Vec<String>,
     /// A task document that could not be read, with the end of its file's name; the next
@@ -372,6 +374,7 @@ impl App {
             refused_deliveries: Vec::new(),
             reading: None,
             delivery_result: String::new(),
+            folders: Vec::new(),
             unusable: Vec::new(),
             draft: None,
             hits: Vec::new(),

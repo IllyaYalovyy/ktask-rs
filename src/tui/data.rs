@@ -102,6 +102,8 @@ impl App {
         let name = |index: usize| self.cards.get(index).map(|c| c.project.name.clone());
         let open = self.open.and_then(name);
         let highlighted = name(self.lists[6].selected);
+        // Before the projects: one that is added meanwhile is found at the next look.
+        self.folders = self.home.folders()?;
         let found = self.home.projects()?;
         self.unusable = found.unusable;
         self.cards = found
@@ -186,8 +188,11 @@ impl App {
     /// Reads what changed. Returns whether the screen has to be drawn again.
     pub(super) fn refresh(&mut self, acted: bool) -> Result<bool> {
         let mut changed = acted;
-        // The owner corrects such a file outside these screens.
-        if !self.unusable.is_empty() && self.home.projects()?.unusable != self.unusable {
+        // Projects also come and go outside these screens, and the owner corrects a file that
+        // cannot be read there. Looking for new ones opens none of them.
+        if self.screen == Screen::Projects && self.home.folders()? != self.folders
+            || !self.unusable.is_empty() && self.home.projects()?.unusable != self.unusable
+        {
             self.load_projects()?;
             changed = true;
         }

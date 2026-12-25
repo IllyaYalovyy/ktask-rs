@@ -1,6 +1,6 @@
 //! Everything the owner can edit is a plain file: settings, prompts, workflows, project memory.
 //! Defaults are built in. A file exists on disk only once it was edited, so defaults can improve.
-use crate::shutdown;
+use crate::{db::Db, shutdown};
 use anyhow::{Context, Result, bail};
 use include_dir::{Dir, include_dir};
 use serde::{Deserialize, Deserializer, Serialize, de::Error as _};
@@ -28,25 +28,34 @@ impl Home {
         Ok(Self(path.canonicalize()?))
     }
 
-    /// Every project. One whose settings cannot be read hides none of the others.
-    pub fn projects(&self) -> Result<Projects> {
-        let mut found = Projects::default();
+    /// The folder of every project, by name. Reads none of the projects.
+    pub fn folders(&self) -> Result<Vec<PathBuf>> {
+        let mut folders = Vec::new();
         for entry in std::fs::read_dir(self.0.join("projects"))? {
             let dir = entry?.path();
             if dir.join("project.yaml").exists() {
-                match self.load(dir) {
-                    Ok(project) => found.usable.push(project),
-                    Err(error) => found.unusable.push(format!("{error:#}")),
-                }
+                folders.push(dir);
             }
         }
-        found.usable.sort_by(|a, b| a.name.cmp(&b.name));
-        found.unusable.sort();
+        folders.sort();
+        Ok(folders)
+    }
+
+    /// Every project. One whose settings cannot be read hides none of the others.
+    pub fn projects(&self) -> Result<Projects> {
+        let mut found = Projects::default();
+        for dir in self.folders()? {
+            match self.load(dir) {
+                Ok(project) => found.usable.push(project),
+                Err(error) => found.unusable.push(format!("{error:#}")),
+            }
+        }
         Ok(found)
     }
 
-    /// The folder for a project that does not exist yet.
-    pub fn new_project(&self, name: &str) -> Result<PathBuf> {
+    /// Adds a project whose files `fill` writes into the folder it is given. The project appears
+    /// among the others only when it is complete, as open screens look for new ones.
+    pub fn new_project<T>(&self, name: &str, fill: impl FnOnce(&Path) -> Result<T>) -> Result<T> {
         if name.is_empty() || name.starts_with('.') || name.contains('/') {
             bail!("{name:?} cannot be used as a project name.");
         }
@@ -54,7 +63,18 @@ impl Home {
         if dir.exists() {
             bail!("A project named {name} already exists.");
         }
-        Ok(dir)
+        let staging = self.0.join(format!("new-{}", std::process::id()));
+        std::fs::create_dir_all(&staging)?;
+        let added = fill(&staging).and_then(|filled| {
+            // Here nobody else can open the database while it is made or upgraded.
+            Db::open(&self.load(staging.clone())?)?;
+            std::fs::rename(&staging, &dir)?;
+            Ok(filled)
+        });
+        if added.is_err() {
+            std::fs::remove_dir_all(&staging)?;
+        }
+        added
     }
 
     pub fn project(&self, name: &str) -> Result<Project> {
@@ -773,10 +793,10 @@ pub fn hash(text: &str) -> String {
 
 /// Registers a folder as a project.
 pub fn add_project(home: &Home, name: &str, settings: &str) -> Result<Project> {
-    let dir = home.new_project(name)?;
     serde_yaml_ng::from_str::<Settings>(settings)?;
-    std::fs::create_dir_all(&dir)?;
-    std::fs::write(dir.join("project.yaml"), settings)?;
+    home.new_project(name, |dir| {
+        Ok(std::fs::write(dir.join("project.yaml"), settings)?)
+    })?;
     home.project(name)
 }
 

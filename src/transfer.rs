@@ -141,28 +141,16 @@ pub fn import(home: &Home, file: &str, root: &Path, name: &str) -> Result<String
         .with_context(|| format!("{} does not exist", root.display()))?;
     capture(&root, "git", &["rev-parse", "--git-dir"])
         .with_context(|| format!("{} is not a Git repository", root.display()))?;
-    let dir = home.new_project(name)?;
-    let staging = home.0.join(format!("import-{}", std::process::id()));
-    fs::create_dir_all(&staging)?;
-    let added = unpack(home, file, &staging, &root)
-        .and_then(|()| keep_values(&staging, &root))
-        .and_then(|expected| {
-            let kept = keep_settings(home, &staging)?;
-            // Read as every run reads them, before the project has its name.
-            if let Some(expected) = expected {
-                expected.verify(&home.load(staging.clone())?)?;
-            }
-            Ok(kept)
-        })
-        .and_then(|kept| Ok((kept, fs::rename(&staging, &dir)?)));
-    let kept = match added {
-        Ok((kept, ())) => kept,
-        Err(error) => {
-            fs::remove_dir_all(&staging)?;
-            return Err(error);
+    let kept = home.new_project(name, |dir| {
+        unpack(home, file, dir, &root)?;
+        let expected = keep_values(dir, &root)?;
+        let kept = keep_settings(home, dir)?;
+        // Read as every run reads them, before the project has its name.
+        if let Some(expected) = expected {
+            expected.verify(&home.load(dir.to_path_buf())?)?;
         }
-    };
-    home.project(name)?;
+        Ok(kept)
+    })?;
     Ok(match kept {
         0 => format!("{name} is imported."),
         n => format!(

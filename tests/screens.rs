@@ -1670,6 +1670,47 @@ fn a_refused_import_can_be_read_and_corrected_in_a_small_pane() {
 }
 
 #[test]
+fn a_project_added_or_imported_elsewhere_appears_in_the_list_by_itself() {
+    let world = World::new();
+    let archive = world.path("toy.tar.gz");
+    let archive = archive.to_str().unwrap();
+    world.ok(&["export", archive]);
+    world.git(".", &["clone", "--quiet", "origin.git", "moved"]);
+    world.git(".", &["clone", "--quiet", "origin.git", "third"]);
+    let folder = |name: &str| world.path(name).to_string_lossy().into_owned();
+    let mut screen = Terminal::open(&world, 150, 40);
+    screen.until("0 Projects");
+    screen.keys("0");
+    screen.until("# toy");
+    // Without a key. Those above toy in the list do not take the selection from it.
+    world.ok(&["init", &folder("other"), "--deliver", "local"]);
+    world.ok(&["-p", "other", "add", "Its first task"]);
+    screen.wait("the added project with its task", |s| {
+        s.contains("Its first task") && s.contains("# toy") && s.starts_with(" toy ")
+    });
+    world.ok(&["import", archive, &folder("moved")]);
+    screen.wait("the imported project", |s| {
+        s.contains("– moved ") && s.contains("# toy")
+    });
+    // One that is added while another screen is shown is there on the way back.
+    screen.keys("2");
+    screen.until("Queue, in order");
+    world.ok(&["init", &folder("third"), "--deliver", "local"]);
+    screen.keys("0");
+    screen.wait("the third project", |s| {
+        s.contains("– third ") && s.contains("# toy")
+    });
+    // It can be opened like any other.
+    screen.click("other                ");
+    screen.until("# other");
+    screen.click("2 Queue (1)");
+    screen.wait("the queue of the added project", |s| {
+        s.starts_with(" other ") && s.contains("Its first task")
+    });
+    screen.quit();
+}
+
+#[test]
 fn a_question_about_one_project_never_acts_on_another() {
     let world = World::new();
     // With one project that cannot be opened from the start, the screens watch the files.
