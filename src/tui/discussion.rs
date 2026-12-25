@@ -71,6 +71,15 @@ impl Discussion {
         self.in_summary = false;
     }
 
+    /// Another screen is chosen. On the return the same topic is open, as the tab opens it: at
+    /// its newest message.
+    pub fn leave(&mut self) {
+        self.tab_chosen();
+        if let Some(topic) = self.topic {
+            self.open(topic);
+        }
+    }
+
     /// Lists only the topics of the open topic's task, or all of them again.
     pub fn narrow(&mut self) {
         self.narrowed = match self.narrowed {

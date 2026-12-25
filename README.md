@@ -202,8 +202,9 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   project.yaml come before those in config.yaml.
 - **Discussion.** One screen for the project. A topic is about the project or about one task:
   `d` on a task opens its topics, and a topic started there belongs to it. Topics stay in the
-  order they were started; one with new messages is marked. The developer of a task reads what you
-  say in its topics and what the Lead adds for it, also when nobody works on the task at that
+  order they were started; one with new messages is marked. After a look at another screen,
+  Discussion opens the topic you left, at its newest message.
+  The developer of a task reads what you say in its topics and what the Lead adds for it, also when nobody works on the task at that
   moment, or it still waits in Incoming. What you say about the project goes into the Lead's memory.
   When you ask for work, the Lead adds the task to the end of the queue as yours, also for another
   of your projects, and the reply names its number, so that you can change, move or cancel it. If

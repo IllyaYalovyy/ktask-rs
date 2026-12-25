@@ -1,5 +1,5 @@
 //! What the screens show. It is read again only when a database, a log or the clock changed.
-use super::{App, Screen, discussion::Discussion};
+use super::{App, Screen};
 use crate::{
     cli,
     db::{Db, Effort, StepRow, Task, Worked},
@@ -143,7 +143,6 @@ impl App {
         // The open project can no longer be opened: another one takes its place.
         if open.is_some() && self.open.is_none() {
             self.screen = Screen::Projects;
-            self.discussion = Discussion::default();
             self.open_selected();
         }
         Ok(())

@@ -2271,6 +2271,68 @@ fn the_discussion_tab_opens_a_long_topic_at_its_newest_message() {
 }
 
 #[test]
+fn coming_back_to_discussion_opens_the_topic_that_was_left() {
+    let world = World::new();
+    world.other_project(75);
+    for (task, title) in [("1", "Greet"), ("2", "Paint"), ("3", "Sing")] {
+        world.ok(&["add", title]);
+        world.ok(&["say", "--task", task, &format!("What about {title}?")]);
+        world.ok(&["__reply"]);
+    }
+    for question in ["Elsewhere?", "And here?"] {
+        world.ok(&["-p", "other", "say", question]);
+        world.ok(&["-p", "other", "__reply"]);
+    }
+    let mut screen = Terminal::open(&world, 120, 24);
+    let back = |screen: &mut Terminal| {
+        screen.keys("1");
+        screen.without("[w Write]");
+        screen.keys("5");
+        screen.until("[w Write]")
+    };
+    let all_topics_with_paint_open = |talk: &str| {
+        talk.contains("Greet")
+            && talk.contains("Sing")
+            && talk.contains("What about Paint?")
+            && talk.contains("[d Delete topic]")
+    };
+
+    // Discussed from a task whose topic is not the newest.
+    screen.keys("2");
+    screen.click("#2 ");
+    screen.click("[d Discuss]");
+    screen.until("[f All topics]");
+    let talk = back(&mut screen);
+    assert!(all_topics_with_paint_open(&talk), "{talk}");
+
+    // The tab chosen in the list of one task's topics.
+    screen.click("[f Only this task]");
+    screen.without("What about Sing?");
+    screen.until("[f All topics]");
+    screen.keys("5");
+    let talk = screen.until("[f Only this task]");
+    assert!(all_topics_with_paint_open(&talk), "{talk}");
+
+    // A topic started from elsewhere takes the row that the open one had.
+    screen.keys("1");
+    screen.without("[w Write]");
+    world.ok(&["say", "Anything new?"]);
+    world.ok(&["__reply"]);
+    screen.keys("5");
+    let talk = screen.until("2  Project");
+    assert!(all_topics_with_paint_open(&talk), "{talk}");
+
+    // Another project has topics of its own under the same numbers.
+    screen.keys("0");
+    screen.until("Selected project");
+    screen.click("other ");
+    screen.until("# other");
+    screen.keys("5");
+    screen.until("And here?");
+    screen.quit();
+}
+
+#[test]
 fn deleting_the_last_topic_of_the_list_shows_the_messages_of_the_next() {
     let world = World::new();
     for (task, title, question) in [("1", "Greet", "How loud?"), ("2", "Paint", "Which colour?")] {

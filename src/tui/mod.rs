@@ -538,6 +538,8 @@ impl App {
         for list in &mut self.lists[..6] {
             *list = List::default();
         }
+        // Topics are numbered in each project's own database.
+        self.discussion = Discussion::default();
         self.draft = None;
         let name = &self.cards[selected].project.name;
         self.entry.about(Some(name)).ok();
@@ -1150,7 +1152,7 @@ impl App {
                 if self.screen == screen {
                     self.discussion.tab_chosen();
                 } else {
-                    self.discussion = Discussion::default();
+                    self.discussion.leave();
                 }
                 self.screen = screen;
             }
