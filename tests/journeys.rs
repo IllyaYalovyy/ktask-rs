@@ -2290,6 +2290,116 @@ fn work_for_another_project_is_queued_there() {
 }
 
 #[test]
+fn an_item_in_incoming_that_the_owner_asks_for_goes_to_the_queue_with_what_they_said() {
+    let world = World::new();
+    world.fake("work.1.sh", "touch ok");
+    world.fake("report.1.json", &suggestions(&["Sing", "Dance"]));
+    world.ok(&["add", "Paint"]);
+    world.ok(&["run"]);
+    world.ok(&["add", "Rest"]);
+    world.fake(
+        "reply.1.json",
+        r#"{"reply":"I start it.","start":[
+            {"id":2,"project":null,"condition":"The owner asked in Discussion: only at night."}]}"#,
+    );
+    world.ok(&["say", "Yes, do #2, but only at night."]);
+    let said = world.until(&["discussion"], "I start it.");
+    assert!(
+        said.contains("Moved from Incoming to the queue: #2 Sing"),
+        "{said}"
+    );
+    replied(&world);
+    let status = world.ok(&["status"]);
+    assert!(status.find("#4 ") < status.find("#2 "), "{status}");
+    // Only what the owner asked for starts.
+    assert!(status.contains("1 in Incoming"), "{status}");
+    let shown = world.ok(&["show", "2"]);
+    assert!(
+        shown.contains("The owner asked for it in Discussion.") && shown.contains("only at night."),
+        "{shown}"
+    );
+
+    world.fake("work.2.sh", "touch ok2");
+    world.fake("work.3.sh", "touch ok3");
+    world.ok(&["run"]);
+    let told = world.prompt("work.3");
+    assert!(
+        told.contains("Sing") && told.contains("only at night."),
+        "{told}"
+    );
+    // The suggestion counts as taken up by the owner, so the Lead learns from it.
+    let learned = world.prompt("learn.1");
+    assert!(
+        learned.contains("#2 Sing") && !learned.contains("#3 Dance"),
+        "{learned}"
+    );
+}
+
+#[test]
+fn an_item_that_left_incoming_while_the_lead_answered_stays_as_it_is() {
+    let world = World::new();
+    world.ok(&["add", "Sing", "--incoming"]);
+    world.ok(&["add", "Dance", "--incoming"]);
+    world.fake(
+        "reply.1.json",
+        r#"{"reply":"I start them.","start":[
+            {"id":1,"project":null,"condition":"Loud."},
+            {"id":2,"project":null,"condition":"Fast."},
+            {"id":9,"project":null,"condition":null}]}"#,
+    );
+    world.fake(
+        "reply.1.sh",
+        "while [ ! -e \"$FAKE/release\" ]; do sleep 0.05; done",
+    );
+    world.ok(&["say", "Do both."]);
+    world.began("reply.1");
+    world.ok(&["cancel", "1", "Changed my mind"]);
+    world.ok(&["promote", "2"]);
+    world.fake("release", "");
+    let said = world.until(&["discussion"], "I start them.");
+    for line in [
+        "Not started: #1 Sing is cancelled. Nothing was changed on it.",
+        "Not started: #2 Dance is already in the queue. Nothing was changed on it.",
+        "Not started: There is no task #9.",
+    ] {
+        assert!(said.contains(line), "{said}");
+    }
+    replied(&world);
+    let sing = world.ok(&["show", "1"]);
+    assert!(
+        sing.contains("Changed my mind") && !sing.contains("Loud."),
+        "{sing}"
+    );
+    assert!(!world.ok(&["show", "2"]).contains("Fast."));
+}
+
+#[test]
+fn an_item_in_another_projects_incoming_starts_there() {
+    let world = World::new();
+    world.ok(&["init", "../other"]);
+    world.ok(&["-p", "other", "add", "Dance", "--incoming"]);
+    world.fake(
+        "reply.1.json",
+        r#"{"reply":"I start it.","start":[
+            {"id":1,"project":"other","condition":"In the rain."},
+            {"id":1,"project":"nowhere","condition":null}]}"#,
+    );
+    world.ok(&["say", "Let other dance in the rain."]);
+    let said = world.until(&["discussion"], "I start it.");
+    assert!(
+        said.contains("Moved from Incoming to the queue of other: #1 Dance")
+            && said.contains("Not started in nowhere: #1. There is no project named nowhere."),
+        "{said}"
+    );
+    replied(&world);
+    let there = world.ok(&["-p", "other", "show", "1"]);
+    assert!(
+        there.contains("ready") && there.contains("In the rain."),
+        "{there}"
+    );
+}
+
+#[test]
 fn the_lead_reads_what_you_wrote_about_an_item_when_it_looks_through_incoming() {
     let world = World::new();
     world.fake(

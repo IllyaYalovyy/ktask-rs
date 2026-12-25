@@ -23,8 +23,9 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
 ## How it works
 
 - **Queue and Incoming.** The queue holds approved work only. Follow-ups that the Lead suggests
-  wait in Incoming until you approve them, reject them, or mark them done when they have been
-  addressed already (`m`; they go to History and nothing is delivered). The Lead takes one up by itself only if it repairs a
+  wait in Incoming until you approve them or ask for them in Discussion, reject them, or mark
+  them done when they have been addressed already (`m`; they go to History and nothing is
+  delivered). The Lead takes one up by itself only if it repairs a
   fault that one of your tasks left in its own result. Older problems, improvements, rare cases
   that ordinary use does not reach and follow-ups of follow-ups wait for you, so the factory
   cannot keep itself busy. A rare case reaches Incoming only when the Lead recommends doing it
@@ -210,9 +211,11 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   into the Lead's memory.
   When you ask for work, the Lead adds the task to the end of the queue as yours, also for another
   of your projects, and the reply names its number, so that you can change, move or cancel it. If
-  the queue or Incoming has such a task already, the reply names that one instead. What you still
-  want from a task that is delivered or cancelled becomes a new task. If the Lead cannot reply, the
-  topic says why until the Lead tries again. A message without an answer, because the reply was
+  the queue has such a task already, the reply names that one instead. If what you ask for
+  waits in Incoming, also in another project's, the Lead moves it to the queue as approved by you,
+  and adds to its goal what you want of it beyond what it says. What you still want from a task
+  that is delivered or cancelled becomes a new task. If the Lead cannot reply, the topic says why
+  until the Lead tries again. A message without an answer, because the reply was
   shut down, the computer went off or the reply failed, is taken up again when you press Run (Resume
   after a pause) or open the screens. While the queue works there is no Run to press: write again
   then, if the reply failed. When nothing else can run, Run waits for an answer about a blocked task, and

@@ -266,7 +266,8 @@
       "tell_developer",
       "note",
       "unblock",
-      "tasks"
+      "tasks",
+      "start"
      ],
      "properties": {
       "reply": {
@@ -312,6 +313,35 @@
           ]
          },
          "project": {
+          "type": [
+           "string",
+           "null"
+          ]
+         }
+        }
+       }
+      },
+      "start": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "project",
+         "condition"
+        ],
+        "properties": {
+         "id": {
+          "type": "integer"
+         },
+         "project": {
+          "type": [
+           "string",
+           "null"
+          ]
+         },
+         "condition": {
           "type": [
            "string",
            "null"

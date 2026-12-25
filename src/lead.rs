@@ -83,9 +83,8 @@ struct Reply {
     tell_developer: bool,
     note: Option<String>,
     unblock: bool,
-    /// Not in the schema that a project keeps which was imported from an earlier version.
-    #[serde(default)]
     tasks: Vec<Wanted>,
+    start: Vec<Start>,
 }
 
 /// Work the owner asked for in Discussion.
@@ -96,6 +95,16 @@ struct Wanted {
     complexity: String,
     /// Another project that the work is for.
     project: Option<String>,
+}
+
+/// An item in Incoming that the owner asked for in Discussion.
+#[derive(Deserialize)]
+struct Start {
+    id: i64,
+    /// Another project in whose Incoming it waits.
+    project: Option<String>,
+    /// What the owner wants of it that it does not say, as a part of its goal.
+    condition: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -600,7 +609,8 @@ impl Crew {
                 continue;
             }
             let mut reply = vec![answer.reply.trim().to_owned()];
-            let added = self.add_wanted(&answer.tasks)?;
+            let mut added = self.add_wanted(&answer.tasks)?;
+            added.extend(self.start_wanted(&answer.start)?);
             if let Some(task) = task.as_ref().filter(|_| nobody_to_tell && added.is_empty()) {
                 reply.push(format!(
                     "Nobody works on #{} any more, so nothing was passed on. If something should still change, ask for a new task.",
@@ -656,9 +666,7 @@ impl Crew {
                 };
                 cli::add_task(project, db, &task)
             };
-            let other = item.project.as_deref().map(str::trim);
-            let other = other.filter(|name| !name.is_empty() && *name != self.project.name);
-            lines.push(match other {
+            lines.push(match self.other(item.project.as_deref()) {
                 None => {
                     let id = add(&self.project, &self.db)?;
                     format!("Added to the queue: #{id} {title}")
@@ -675,6 +683,38 @@ impl Crew {
             });
         }
         Ok(lines)
+    }
+
+    /// Takes up the items in Incoming that the owner asked for. Gives a line on each for the
+    /// owner.
+    fn start_wanted(&self, wanted: &[Start]) -> Result<Vec<String>> {
+        let mut lines = Vec::new();
+        for item in wanted {
+            lines.push(match self.other(item.project.as_deref()) {
+                None => start(&self.db, item, "the queue")?,
+                // As for a new task there: its own write, and a problem is told in the reply.
+                Some(name) => {
+                    let there = || {
+                        let db = Db::open(&self.project.home.project(name)?)?;
+                        let change =
+                            Transaction::new_unchecked(&db.conn, TransactionBehavior::Immediate)?;
+                        let line = start(&db, item, &format!("the queue of {name}"))?;
+                        change.commit()?;
+                        Ok::<_, anyhow::Error>(line)
+                    };
+                    there().unwrap_or_else(|error| {
+                        format!("Not started in {name}: #{}. {error:#}", item.id)
+                    })
+                }
+            });
+        }
+        Ok(lines)
+    }
+
+    /// The project that an answer names, if it is not this one.
+    fn other<'a>(&self, name: Option<&'a str>) -> Option<&'a str> {
+        name.map(str::trim)
+            .filter(|name| !name.is_empty() && *name != self.project.name)
     }
 
     /// The other projects, one per line, and the file that lists what is open in them. Both are
@@ -825,6 +865,42 @@ impl Crew {
         }
         Ok(written)
     }
+}
+
+/// Moves an item from Incoming to `queue`, together with what the owner wants of it beyond its
+/// text. The caller holds the write. The Lead may have answered hours after it read Incoming, so
+/// an item that is no longer there stays as it is.
+fn start(db: &Db, item: &Start, queue: &str) -> Result<String> {
+    let id = item.id;
+    let mut task = match db.task(id) {
+        Ok(task) => task,
+        Err(error) => return Ok(format!("Not started: {error:#}")),
+    };
+    let title = task.title.clone();
+    let now = match task.state.as_str() {
+        "incoming" => None,
+        "done" => Some("is already done".to_owned()),
+        "canceled" => Some("is cancelled".to_owned()),
+        _ => Some(format!("is already in {queue}")),
+    };
+    if let Some(now) = now {
+        return Ok(format!(
+            "Not started: #{id} {title} {now}. Nothing was changed on it."
+        ));
+    }
+    let condition = item.condition.as_deref().map_or("", str::trim);
+    if !condition.is_empty() {
+        task.goal = format!("{}\n\n{condition}", task.goal.trim_end())
+            .trim_start()
+            .to_owned();
+        db.update(&task)?;
+        db.event(
+            Some(id),
+            &format!("The Lead added to the goal what the owner said in Discussion: {condition}"),
+        )?;
+    }
+    db.owner_decides(id, "ready", "The owner asked for it in Discussion.")?;
+    Ok(format!("Moved from Incoming to {queue}: #{id} {title}"))
 }
 
 /// The memory's section for what the owner wants filed, where the Lead keeps what it learns.

@@ -82,7 +82,7 @@ answer = {
     "final": {"action": "stop", "sentence": "The approach does not work.", "summary": None, "replacement": None},
     "report": {"summary": "The user has it now.", "sentence": "It is delivered.", "follow_ups": [], "edge_cases": [], "known_limits": []},
     "answer": {"answer": "Do it the simple way.", "owner_question": None},
-    "reply": {"reply": "Understood.", "tell_developer": False, "note": None, "unblock": False, "tasks": []},
+    "reply": {"reply": "Understood.", "tell_developer": False, "note": None, "unblock": False, "tasks": [], "start": []},
     "groom": {"items": [], "sentence": "Nothing to do."},
     "learn": {"sentence": "Nothing in common."},
     "help": {"plan": "Delete the extra code.", "sentence": "The approach was too big."},
