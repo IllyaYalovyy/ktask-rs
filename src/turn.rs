@@ -1,6 +1,6 @@
 //! One agent turn: started, watched, repaired when its answer cannot be read, and recorded.
 use crate::{
-    agent::{Provider, Report},
+    agent::{Access, Provider, Report},
     db::{Db, NewStep, Task, now},
     files::{Config, Model, Project},
     process::{self, Line, Spec, Tick},
@@ -276,7 +276,11 @@ impl Crew {
                 args: provider.args(
                     ask.model,
                     session.as_deref(),
-                    developer,
+                    match (developer, ask.schema) {
+                        (true, _) => Access::Write,
+                        (_, "telegram") => Access::PromptOnly,
+                        _ => Access::Read,
+                    },
                     &schema.to_string(),
                     &schema_file,
                 ),

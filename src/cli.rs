@@ -9,7 +9,7 @@ use crate::{
 use anyhow::{Result, bail};
 use clap::{Parser, Subcommand};
 use std::{
-    io::Read,
+    io::{IsTerminal, Read},
     path::{Path, PathBuf},
     sync::mpsc::{self, TryRecvError},
 };
@@ -31,6 +31,15 @@ struct Args {
 enum Cmd {
     /// List the projects.
     Projects,
+    /// Report project changes and answer Telegram commands. Read the bot token from stdin.
+    Telegram {
+        /// Print chat and sender IDs to help set up telegram.yaml. Ignore all commands.
+        #[arg(long)]
+        identify: bool,
+        /// Use a local Telegram Bot API server on 127.0.0.1 instead of api.telegram.org.
+        #[arg(long)]
+        local_api_port: Option<u16>,
+    },
     /// Register a Git repository as a project.
     Init {
         /// The repository's folder. ktask-mk4 works in it, on a branch per task.
@@ -187,6 +196,17 @@ pub fn main() -> Result<()> {
     }
     let home = Home::open()?;
     match &args.command {
+        Some(Cmd::Telegram {
+            identify,
+            local_api_port,
+        }) => {
+            let _entry = Entry::new(&home, Kind::Telegram, None)?;
+            if std::io::stdin().is_terminal() {
+                bail!("Pipe the bot token from a secret store into ktask-mk4 telegram.");
+            }
+            let token = read_input(&home)?;
+            return crate::telegram::run(&home, token.trim(), *identify, *local_api_port);
+        }
         Some(Cmd::Projects) => {
             for project in usable_projects(&home)? {
                 let state = match engine::runner(&project, &Db::open(&project)?)? {
@@ -405,8 +425,12 @@ pub fn main() -> Result<()> {
                 }
             }
         }
-        Cmd::Projects | Cmd::Init { .. } | Cmd::Import { .. } | Cmd::Shutdown | Cmd::Ask { .. } => {
-        }
+        Cmd::Telegram { .. }
+        | Cmd::Projects
+        | Cmd::Init { .. }
+        | Cmd::Import { .. }
+        | Cmd::Shutdown
+        | Cmd::Ask { .. } => {}
     }
     Ok(())
 }

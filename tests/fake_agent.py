@@ -28,7 +28,7 @@ else:
     focus = re.match(r"You are an independent reviewer of the (\w+)", prompt)
     focus = "review" if not focus or focus[1] == "result" else f"{focus[1]}-review"
     kind = ("version" if prompt.startswith("You are the developer making the final version check")
-            else "work" if "result" in fields else "operator" if "action" in fields
+            else "telegram" if fields == {"sentence"} else "work" if "result" in fields else "operator" if "action" in fields
             else "tidy" if "remove" in fields else "summary" if "asked" in fields else focus)
 n = 1
 while True:
@@ -70,6 +70,7 @@ work_n = len([name for name in os.listdir(fake) if re.fullmatch(r"work\.\d+\.pro
 answer = {
     "version": {"result": "done", "sentence": f"Work {work_n} is done.", "demo": f"Demo {work_n}.", "blocked_on": None, "answers": [], "outside": None, "environment": []},
     "work": {"result": "done", "sentence": f"Work {n} is done.", "demo": f"Demo {n}.", "blocked_on": None, "answers": [], "outside": None, "environment": []},
+    "telegram": {"sentence": "The queue is ready."},
     "operator": {"action": "wait", "sentence": "It has a reason to wait."},
     "tidy": {"sentence": "Everything stays.", "remove": []},
     "summary": {"asked": "", "summary": f"Summary {n}."},

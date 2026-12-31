@@ -80,7 +80,9 @@ You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
   (`about`, or `~` in a table).
 - **The Lead** works for the whole project. Its memory is a file you can edit, and its session
   goes on from task to task. It answers you, and the developer, in Discussion.
-- **The operator** is a small model for what needs a look but no engineer. It has three jobs. When
+- **The operator** is a small model for what needs a look but no engineer. With [Telegram](docs/telegram.md)
+  enabled, it answers questions in a shared chat where you can also follow and direct the work
+  on several hosts. It has three jobs even without Telegram. When
   a command has done almost nothing for `stuck_after_minutes`, it decides whether the command is
   stuck. If so, only that command is stopped and the agent reads why; when it happens again in the
   same task, the Lead says how to go on. And after each delivered task it looks at what lies

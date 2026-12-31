@@ -664,6 +664,10 @@ impl Db {
         Ok(tasks.into_iter().map(worked).collect())
     }
 
+    pub fn recent_history(&self) -> Result<Vec<Task>> {
+        self.tasks("WHERE state IN ('done','canceled') ORDER BY closed DESC, id DESC LIMIT 15")
+    }
+
     pub fn history(&self) -> Result<Vec<Task>> {
         self.tasks("WHERE state IN ('done','canceled') ORDER BY closed DESC, id DESC")
     }

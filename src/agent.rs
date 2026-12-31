@@ -10,6 +10,13 @@ pub enum Provider {
     Codex,
 }
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Access {
+    Write,
+    Read,
+    PromptOnly,
+}
+
 impl Provider {
     pub fn parse(name: &str) -> Result<Self> {
         match name {
@@ -39,7 +46,7 @@ impl Provider {
         self,
         model: &Model,
         session: Option<&str>,
-        write: bool,
+        access: Access,
         schema: &str,
         schema_file: &Path,
     ) -> Vec<String> {
@@ -50,10 +57,17 @@ impl Provider {
                 add(&["-p", "--output-format", "stream-json", "--verbose"]);
                 add(&["--model", &model.model, "--json-schema", schema]);
                 // No personal hooks, plugins or servers: a turn depends on the project only.
-                add(&["--strict-mcp-config", "--setting-sources", "project,local"]);
+                let sources = if access == Access::PromptOnly {
+                    ""
+                } else {
+                    "project,local"
+                };
+                add(&["--strict-mcp-config", "--setting-sources", sources]);
                 add(&["--permission-mode", "bypassPermissions"]);
-                if !write {
-                    add(&["--tools", "Read,Grep,Glob,Bash"]);
+                match access {
+                    Access::PromptOnly => add(&["--tools", ""]),
+                    Access::Read => add(&["--tools", "Read,Grep,Glob,Bash"]),
+                    Access::Write => {}
                 }
                 if let Some(effort) = &model.effort {
                     add(&["--effort", effort]);
@@ -63,7 +77,7 @@ impl Provider {
                 }
             }
             Self::Codex => {
-                let sandbox = if write {
+                let sandbox = if access == Access::Write {
                     "danger-full-access"
                 } else {
                     "read-only"
@@ -72,6 +86,16 @@ impl Provider {
                 add(&["-m", &model.model, "-c", "approval_policy=\"never\""]);
                 add(&["-c", &format!("sandbox_mode=\"{sandbox}\"")]);
                 add(&["-c", "features.multi_agent=false"]);
+                if access == Access::PromptOnly {
+                    add(&[
+                        "-c",
+                        "features.shell_tool=false",
+                        "-c",
+                        "features.unified_exec=false",
+                        "-c",
+                        "web_search=\"disabled\"",
+                    ]);
+                }
                 add(&["--output-schema", &schema_file.to_string_lossy()]);
                 if let Some(effort) = &model.effort {
                     add(&["-c", &format!("model_reasoning_effort=\"{effort}\"")]);

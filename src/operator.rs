@@ -526,3 +526,40 @@ impl Crew {
         self.db.event(task.map(|t| t.id), &text)
     }
 }
+
+#[derive(Deserialize)]
+struct TelegramAnswer {
+    sentence: String,
+}
+
+impl crate::turn::Answer for TelegramAnswer {}
+
+impl Crew {
+    /// A standalone reply. Take the same lock as Discussion while recording a reply so a
+    /// simultaneous export or Lead cannot treat a live step as abandoned.
+    pub fn telegram_answer(&self, vars: Vars) -> Result<String> {
+        let lock = self.reply_works.as_ref().expect("a reply crew");
+        lock.try_lock().map_err(|_| {
+            anyhow::anyhow!("The project is busy answering or exporting. Try again shortly.")
+        })?;
+        let model = self.model("operator", "operator")?;
+        let end = self.turn::<TelegramAnswer>(Ask {
+            task: None,
+            step: "telegram",
+            kind: "operator",
+            role: "operator",
+            model: &model,
+            session: None,
+            prompt: render(&self.project, "operator-telegram", &vars)?,
+            schema: "telegram",
+            part: None,
+            workflow_hash: None,
+            tree: None,
+            vars,
+        })?;
+        match end {
+            End::Answer { answer, .. } if !answer.sentence.trim().is_empty() => Ok(answer.sentence),
+            _ => anyhow::bail!("The operator did not finish answering."),
+        }
+    }
+}

@@ -20,6 +20,7 @@ const PATIENCE: Duration = Duration::from_secs(30);
 
 #[derive(Clone, Copy, Debug, Deserialize, PartialEq, Eq, Serialize)]
 pub enum Kind {
+    Telegram,
     Screen,
     Runner,
     Reply,
@@ -37,6 +38,7 @@ pub enum Kind {
 impl Kind {
     fn name(self) -> &'static str {
         match self {
+            Self::Telegram => "the Telegram operator",
             Self::Screen => "an open screen",
             Self::Runner => "the runner",
             Self::Reply => "a reply of the Lead",

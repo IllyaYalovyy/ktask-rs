@@ -1,0 +1,8 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["sentence"],
+ "properties": {
+  "sentence": { "type": "string" }
+ }
+}

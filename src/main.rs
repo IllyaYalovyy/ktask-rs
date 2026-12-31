@@ -14,6 +14,7 @@ mod prompt;
 mod review;
 mod shutdown;
 mod stats;
+mod telegram;
 mod text;
 mod transfer;
 mod tui;
