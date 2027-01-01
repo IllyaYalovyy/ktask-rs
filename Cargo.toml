@@ -1,8 +1,9 @@
 [package]
 name = "ktask-mk4"
-version = "0.32.0"
+version = "0.33.0"
 edition = "2024"
 publish = false
+repository = "https://github.com/IllyaYalovyy/ktask-rs"
 description = "ktask-mk4: an autonomous software factory you can see into and change"
 
 [dependencies]
@@ -31,3 +32,18 @@ unsafe_code = "forbid"
 
 [lints.clippy]
 all = { level = "warn", priority = -1 }
+
+[package.metadata.deb]
+name = "ktask-mk4"
+maintainer = "Illya Yalovyy <yalovoy@gmail.com>"
+section = "utils"
+priority = "optional"
+extended-description = "Queue, supervise and review feature-sized development tasks with Claude Code or Codex."
+depends = "$auto, git, bubblewrap, util-linux, tar, ca-certificates"
+recommends = "sqlite3"
+assets = [
+  ["target/release/ktask-mk4", "usr/bin/", "755"],
+  ["README.md", "usr/share/doc/ktask-mk4/", "644"],
+  ["docs/telegram.md", "usr/share/doc/ktask-mk4/", "644"],
+  ["scripts/migrate-from-ktask", "usr/share/doc/ktask-mk4/", "755"],
+]

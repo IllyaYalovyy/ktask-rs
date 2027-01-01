@@ -1,0 +1,62 @@
+name: Linux packages
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deb:
+    runs-on: ubuntu-24.04
+    env:
+      RUSTUP_TOOLCHAIN: 1.100.1
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install 1.100.1 --profile minimal
+      - uses: Swatinem/rust-cache@v2
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deb
+      - name: Build DEB
+        run: |
+          sudo apt-get update
+          mkdir -p target/packages
+          cargo build --locked --release --package ktask-mk4
+          cargo deb --package ktask-mk4 --no-build --output target/packages/
+      - name: Install and test DEB
+        run: |
+          sudo apt-get install -y ./target/packages/*.deb
+          scripts/test-installed-package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ktask-mk4-ubuntu-24.04-amd64
+          path: target/packages/*.deb
+          if-no-files-found: error
+  rpm:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        fedora: [44, 45]
+    container: fedora:${{ matrix.fedora }}
+    steps:
+      - run: dnf -y install git rpm-build python3 gcc rustup pkgconf-pkg-config
+      - uses: actions/checkout@v4
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Build RPM and SRPM
+        run: scripts/package-rpm.sh --rpm
+      - name: Install and test RPM
+        run: |
+          dnf -y install ./target/packages/x86_64/*.rpm
+          scripts/test-installed-package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ktask-mk4-fedora-${{ matrix.fedora }}-x86_64
+          path: |
+            target/packages/*.src.rpm
+            target/packages/x86_64/*.rpm
+          if-no-files-found: error

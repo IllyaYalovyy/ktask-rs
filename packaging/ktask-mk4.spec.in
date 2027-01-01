@@ -1,0 +1,44 @@
+# Version is read from the committed Cargo manifest by package-rpm.sh.
+%global debug_package %{nil}
+
+Name:           ktask-mk4
+Version:        @VERSION@
+Release:        1%{?dist}
+Summary:        Autonomous software development workspace
+License:        LicenseRef-Unspecified
+URL:            https://github.com/IllyaYalovyy/ktask-rs
+Source0:        %{name}-%{version}.tar.gz
+
+BuildRequires:  gcc
+BuildRequires:  rustup
+BuildRequires:  pkgconfig
+Requires:       git
+Requires:       bubblewrap
+Requires:       util-linux
+Requires:       tar
+Requires:       ca-certificates
+Recommends:     sqlite
+
+%description
+Queue, supervise and review feature-sized development tasks with Claude Code or Codex.
+
+%prep
+%autosetup
+
+%build
+# Fedora 44 and 45 build with the same compiler, independent of system Rust.
+export CARGO_HOME="$PWD/.cargo-home" RUSTUP_HOME="$PWD/.rustup-home"
+rustup-init -y --no-modify-path --profile minimal --default-toolchain 1.100.1
+export PATH="$CARGO_HOME/bin:$PATH"
+cargo build --locked --release --package ktask-mk4
+
+%install
+install -Dm755 target/release/ktask-mk4 %{buildroot}%{_bindir}/ktask-mk4
+
+%check
+%{buildroot}%{_bindir}/ktask-mk4 --version
+%{buildroot}%{_bindir}/ktask-mk4 --help
+
+%files
+%doc README.md docs/telegram.md scripts/migrate-from-ktask
+%{_bindir}/ktask-mk4

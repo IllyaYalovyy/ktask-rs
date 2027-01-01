@@ -10,6 +10,41 @@ Lead and a developer design, build, review and deliver them, and you judge the r
 
 You need Linux, Git, bubblewrap, and Claude Code or Codex signed in.
 
+## Linux packages
+
+The Linux packages workflow builds and install-tests the x86-64 RPM for Fedora
+44 and 45 and the amd64 DEB on Ubuntu 24.04. It also produces source RPMs for COPR.
+Download the matching package from the [Linux packages workflow](https://github.com/IllyaYalovyy/ktask-rs/actions/workflows/packages.yml) artifacts.
+
+```sh
+sudo dnf install ./ktask-mk4-*.fc45.x86_64.rpm   # use fc44 on Fedora 44
+sudo apt install ./ktask-mk4_*_amd64.deb
+ktask-mk4 --version
+```
+
+To build from a committed checkout on Fedora, install `git`, `python3`,
+`rpm-build`, `gcc`, `rustup` and `pkgconf-pkg-config`, then run:
+
+```sh
+scripts/package-rpm.sh --rpm
+scripts/package-rpm.sh --srpm
+```
+
+COPR can build directly from the SRPM, or use the repository's custom source
+method (`.copr/Makefile`, `make_srpm`). Enable networking for the build to fetch
+Rust and the locked crates. Packages are written to `target/packages/`.
+
+To build the DEB on Ubuntu 24.04 with Rust and `cargo-deb` installed:
+
+```sh
+cargo build --locked --release --package ktask-mk4
+mkdir -p target/packages
+cargo deb --package ktask-mk4 --no-build --output target/packages/
+```
+
+The Claude Code or Codex CLI must be installed and signed in separately. The
+optional legacy migration script is included in the package documentation.
+
 ## Screenshots
 
 **Current task**
