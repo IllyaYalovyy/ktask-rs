@@ -289,6 +289,7 @@ impl World {
         vec![
             ("PATH", format!("{}:{path}", text("bin"))),
             ("HOME", text("home")),
+            ("LANG", "C.UTF-8".into()),
             ("KTASK_MK4_HOME", self.state.to_string_lossy().into_owned()),
             ("FAKE", text("fake")),
             ("EDITOR", text("bin/editor")),
@@ -307,10 +308,11 @@ impl World {
 
     pub fn command(&self, program: &str, folder: &str) -> Command {
         let mut command = Command::new(program);
+        // No access to desktop launchers, personal editors or askpass helpers.
         command
+            .env_clear()
             .envs(self.environment())
             .current_dir(self.path(folder));
-        command.env_remove("VISUAL").env_remove("XDG_CONFIG_HOME");
         command
     }
 
@@ -595,6 +597,10 @@ impl Terminal {
     }
 
     pub fn open_in(world: &World, folder: &str, columns: u16, rows: u16) -> Self {
+        Self::with_args(world, folder, columns, rows, &[])
+    }
+
+    pub fn with_args(world: &World, folder: &str, columns: u16, rows: u16, args: &[&str]) -> Self {
         let size = portable_pty::PtySize {
             rows,
             cols: columns,
@@ -604,7 +610,8 @@ impl Terminal {
         let pair = portable_pty::native_pty_system().openpty(size).unwrap();
         let mut command = portable_pty::CommandBuilder::new(env!("CARGO_BIN_EXE_ktask-mk4"));
         command.cwd(world.path(folder));
-        command.env_remove("VISUAL");
+        command.args(args);
+        command.env_clear();
         command.env("TERM", "xterm-256color");
         for (key, value) in world.environment() {
             command.env(key, value);
@@ -614,6 +621,7 @@ impl Terminal {
             std::sync::Arc::new(std::sync::Mutex::new(vt100::Parser::new(rows, columns, 0)));
         let mut reader = pair.master.try_clone_reader().unwrap();
         let shown = parser.clone();
+        let plain = !args.is_empty();
         let reader = std::thread::spawn(move || {
             const END: &[u8] = b"\x1b[?2026l";
             let mut bytes = [0; 8192];
@@ -621,6 +629,11 @@ impl Terminal {
             while let Ok(n) = std::io::Read::read(&mut reader, &mut bytes) {
                 if n == 0 {
                     break;
+                }
+                // Interactive commands print ordinary prompts without synchronized frames.
+                if plain {
+                    shown.lock().unwrap().process(&bytes[..n]);
+                    continue;
                 }
                 waiting.extend_from_slice(&bytes[..n]);
                 // Only whole frames count: a test must not judge a half-drawn screen.
@@ -728,6 +741,11 @@ impl Terminal {
 /// tells whether one did not do something, or the screen did not show it.
 impl Drop for Terminal {
     fn drop(&mut self) {
+        // A failed assertion can skip quit(). Reap the terminal child even on that path.
+        if matches!(self.child.try_wait(), Ok(None)) {
+            self.child.kill().ok();
+            self.child.wait().ok();
+        }
         if !std::thread::panicking() {
             return;
         }

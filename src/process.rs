@@ -140,6 +140,10 @@ pub fn start(project: &Project, config: &Config, spec: Spec, limit: Duration) ->
         // Also when a writable folder contains the project.
         command.arg("--ro-bind").arg(&work).arg(&work);
     }
+    // Hide the bot token even from a check started before Telegram was paired.
+    command
+        .arg("--tmpfs")
+        .arg(crate::telegram::private(&project.home)?);
     command.arg("--chdir").arg(&work);
     command.arg("--").arg(spec.program).args(&spec.args);
     command.env("TMPDIR", "/tmp");

@@ -21,7 +21,7 @@ impl Bot {
                     .bytes()
                     .all(|c| c.is_ascii_alphanumeric() || matches!(c, b'_' | b'-'))
         });
-        ensure!(valid, "Pass the Telegram bot token on standard input.");
+        ensure!(valid, "Paste the complete token from @BotFather.");
         let base = port.map_or_else(
             || "https://api.telegram.org".into(),
             |port| format!("http://127.0.0.1:{port}"),

@@ -2,6 +2,8 @@
 //! with group privacy on. No host has to acknowledge another host's updates.
 mod api;
 mod project;
+mod setup;
+pub use setup::{autostart, background, off, private, setup};
 
 use crate::{
     db::{Db, now},
@@ -12,7 +14,7 @@ use anyhow::{Context, Result, ensure};
 use api::Bot;
 use project::Snapshot;
 use rusqlite::{Connection, OptionalExtension, params};
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::{
     collections::BTreeMap,
@@ -21,7 +23,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 struct Settings {
     bot: String,
@@ -68,18 +70,7 @@ impl Settings {
 
     fn addressed<'a>(&self, update: &'a Value) -> Option<(i64, &'a str, &'a str)> {
         let msg = &update["message"];
-        let sender = &msg["from"];
-        if msg["chat"]["id"].as_i64()? != self.chat
-            || !self.owners.contains(&sender["id"].as_i64()?)
-            || sender["is_bot"] != false
-            || !msg["sender_chat"].is_null()
-            || !msg["forward_origin"].is_null()
-            || !msg["via_bot"].is_null()
-            || !matches!(
-                msg["chat"]["type"].as_str()?,
-                "group" | "supergroup" | "private"
-            )
-        {
+        if msg["chat"]["id"].as_i64()? != self.chat || !self.owners.contains(&sender(msg)?) {
             return None;
         }
         let (command, args) = word(msg["text"].as_str()?.strip_prefix('/')?);
@@ -89,6 +80,21 @@ impl Settings {
         }
         Some((msg["message_id"].as_i64()?, action, args))
     }
+}
+
+fn sender(msg: &Value) -> Option<i64> {
+    if msg["from"]["is_bot"] != false
+        || !msg["sender_chat"].is_null()
+        || !msg["forward_origin"].is_null()
+        || !msg["via_bot"].is_null()
+        || !matches!(
+            msg["chat"]["type"].as_str()?,
+            "group" | "supergroup" | "private"
+        )
+    {
+        return None;
+    }
+    msg["from"]["id"].as_i64().filter(|id| *id > 0)
 }
 
 fn word(text: &str) -> (&str, &str) {
@@ -115,16 +121,24 @@ pub fn run(home: &Home, token: &str, identify: bool, port: Option<u16>) -> Resul
     let lock = File::create(home.0.join("telegram.lock"))?;
     lock.try_lock()
         .context("A Telegram listener is already running here.")?;
-    let bot = Bot::connect(token, port)?;
-    let settings = (!identify)
-        .then(|| Settings::load(home, &bot))
-        .transpose()?;
+    listen(home, Bot::connect(token, port)?, identify)
+}
+
+fn database(home: &Home, bot: &Bot) -> Result<Connection> {
     let db = Connection::open(home.0.join(format!("telegram-{}.db", bot.id)))?;
     db.execute_batch("
         CREATE TABLE IF NOT EXISTS cursor (id INTEGER PRIMARY KEY, next INTEGER, seen INTEGER);
         CREATE TABLE IF NOT EXISTS replies (id INTEGER PRIMARY KEY, chat INTEGER, message INTEGER, text TEXT);
         CREATE TABLE IF NOT EXISTS reports (chat INTEGER, alias TEXT, project TEXT, digest TEXT, event INTEGER,
             PRIMARY KEY (chat, alias, project));")?;
+    Ok(db)
+}
+
+fn listen(home: &Home, bot: Bot, identify: bool) -> Result<()> {
+    let settings = (!identify)
+        .then(|| Settings::load(home, &bot))
+        .transpose()?;
+    let db = database(home, &bot)?;
     eprintln!("Listening as @{}.", bot.name);
     let mut listener = Listener {
         home,

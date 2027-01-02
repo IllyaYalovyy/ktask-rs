@@ -242,6 +242,24 @@ fn report(home: &Home, process: &Record) -> String {
     format!("{name}: {what}")
 }
 
+/// Stop only the background bot when the owner disconnects Telegram.
+pub fn disconnect_telegram(home: &Home) -> Result<()> {
+    for process in recorded(home)?
+        .into_iter()
+        .filter(|r| r.kind == Kind::Telegram)
+    {
+        fs::write(request(home, process.pid), "")?;
+        let deadline = Instant::now() + PATIENCE;
+        wait_until(home, || {
+            if Instant::now() >= deadline {
+                bail!("The Telegram operator is still stopping.");
+            }
+            Ok((!process.lives()).then_some(()))
+        })?;
+    }
+    Ok(())
+}
+
 /// Pauses the work in all projects and ends every process. Returns once all have ended.
 pub fn all(home: &Home) -> Result<()> {
     // From here on nothing starts, so the records are complete.

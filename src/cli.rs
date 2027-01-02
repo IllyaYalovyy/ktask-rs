@@ -31,15 +31,18 @@ struct Args {
 enum Cmd {
     /// List the projects.
     Projects,
-    /// Report project changes and answer Telegram commands. Read the bot token from stdin.
+    /// Connect Telegram once with `telegram setup` or disconnect with `telegram off`.
     Telegram {
-        /// Print chat and sender IDs to help set up telegram.yaml. Ignore all commands.
-        #[arg(long)]
+        #[command(subcommand)]
+        action: Option<TelegramCmd>,
+        #[arg(long, hide = true)]
         identify: bool,
         /// Use a local Telegram Bot API server on 127.0.0.1 instead of api.telegram.org.
-        #[arg(long)]
+        #[arg(long, global = true)]
         local_api_port: Option<u16>,
     },
+    #[command(hide = true, name = "__telegram")]
+    Listen,
     /// Register a Git repository as a project.
     Init {
         /// The repository's folder. ktask-mk4 works in it, on a branch per task.
@@ -169,6 +172,18 @@ enum Cmd {
 }
 
 #[derive(Subcommand)]
+enum TelegramCmd {
+    /// Pair your account and choose projects. The bot starts automatically.
+    Setup {
+        /// Send reports to a channel and keep commands in the chat.
+        #[arg(long)]
+        channel: bool,
+    },
+    /// Stop Telegram on this host and forget its token.
+    Off,
+}
+
+#[derive(Subcommand)]
 enum FileCmd {
     /// Print the text in effect.
     Show { name: String },
@@ -196,16 +211,30 @@ pub fn main() -> Result<()> {
     }
     let home = Home::open()?;
     match &args.command {
+        Some(Cmd::Listen) => {
+            let _entry = Entry::new(&home, Kind::Telegram, None)?;
+            return crate::telegram::background(&home);
+        }
         Some(Cmd::Telegram {
+            action,
             identify,
             local_api_port,
         }) => {
-            let _entry = Entry::new(&home, Kind::Telegram, None)?;
-            if std::io::stdin().is_terminal() {
-                bail!("Pipe the bot token from a secret store into ktask-mk4 telegram.");
-            }
-            let token = read_input(&home)?;
-            return crate::telegram::run(&home, token.trim(), *identify, *local_api_port);
+            let _entry = Entry::new(&home, Kind::Change, None)?;
+            return match action {
+                Some(TelegramCmd::Off) => crate::telegram::off(&home),
+                Some(TelegramCmd::Setup { channel }) => {
+                    crate::telegram::setup(&home, *channel, *local_api_port)
+                }
+                None if std::io::stdin().is_terminal() => {
+                    crate::telegram::setup(&home, false, *local_api_port)
+                }
+                None => {
+                    // Also accept the original foreground invocation from a password store.
+                    let token = read_input(&home)?;
+                    crate::telegram::run(&home, token.trim(), *identify, *local_api_port)
+                }
+            };
         }
         Some(Cmd::Projects) => {
             for project in usable_projects(&home)? {
@@ -267,6 +296,7 @@ pub fn main() -> Result<()> {
     let project = find(&home, args.project.as_deref())?;
     let Some(command) = args.command else {
         let entry = Entry::new(&home, kind(None), None)?;
+        crate::telegram::autostart(&home);
         return crate::tui::open(home, project, entry);
     };
     let Some(project) = project else {
@@ -280,7 +310,10 @@ pub fn main() -> Result<()> {
             engine::start(&project)?;
             println!("{} runs in the background.", project.name);
         }
-        Cmd::Run { detach: false } | Cmd::RunHere => engine::run(project)?,
+        Cmd::Run { detach: false } | Cmd::RunHere => {
+            crate::telegram::autostart(&home);
+            engine::run(project)?;
+        }
         Cmd::Reply => engine::reply(project, &db)?,
         Cmd::Pause => engine::control(&project, &db, "pause")?,
         Cmd::Stop => engine::control(&project, &db, "stop")?,
@@ -426,6 +459,7 @@ pub fn main() -> Result<()> {
             }
         }
         Cmd::Telegram { .. }
+        | Cmd::Listen
         | Cmd::Projects
         | Cmd::Init { .. }
         | Cmd::Import { .. }
